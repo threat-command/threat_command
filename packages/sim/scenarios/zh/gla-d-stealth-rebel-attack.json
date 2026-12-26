@@ -1,0 +1,138 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-stealth-rebel-attack",
+  "description": "The Stealth Rebel gives itself away by firing and hides again after the delay. BASIS: StealthUpdate forbids ATTACKING (the sim reads a shot in the last tick, or an attack state while standing). The Rebel stands 60 from a USA Power Plant (800 health, no weapon) and fires at it on its own from the start (an idle Rebel shoots an enemy building in sight: rifle 5 x StructureArmor SMALL_ARMS 50 percent = 2.5 a shot, so it cannot bring the plant down: the plant is destroyed at tick 200 by debug.kill). USA perceives the Rebel as visible at tick 95 and 130 (it is shooting: stealth is forbidden, and the delay runs afresh from every forbidden tick) and at tick 210 and 255 (the last forbidden tick is no earlier than a few ticks before 200, and the delay is 75 ticks, so stealth cannot start before about 269), and stealthed again at tick 330 (> 200 + 75 = 275).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLAStealthGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "glav",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla",
+        "glav"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "slth",
+      "template": "zh.Slth_GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        640,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "plant"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 340
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 95
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 130
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 210
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 255
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "stealthed",
+      "atTick": 330
+    },
+    {
+      "check": "alive",
+      "ref": "plant",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "61f918a6",
+      "36eb30b5",
+      "58c21e2d",
+      "7877cc80",
+      "4cfe50a5",
+      "9175122f",
+      "c3d7066e",
+      "84127be1",
+      "8ec0c0f6",
+      "c4bc7d92",
+      "ab0a2dbe"
+    ]
+  }
+}

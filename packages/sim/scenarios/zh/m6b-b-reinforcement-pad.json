@@ -1,0 +1,263 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-reinforcement-pad",
+  "description": "A real Reinforcement Pad (TechReinforcementPad: periodicSpawn MinDelay = MaxDelay = 120,000 ms = 3,600 ticks, CreateAtEdge, FactionTriggered, OCL_ReinforcementPadUSAVehicle for FactionAmerica) owned by America delivers an America Crusader by cargo plane and parachute. INDEPENDENT BASIS: EA OCLUpdate.cpp 124-250: a faction-triggered spawner owned by a player starts its timer at its first update (tick 1) and runs the OWNER'S side's list when the delay has passed: nothing at tick 3,600 (no plane), then at tick 3,601 one AmericaJetCargoPlane with one AmericaTankCrusader (created with the plane, as the paradrop's Rangers are), the plane delivers once. RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pad",
+      "template": "zh.TechReinforcementPad",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 4500
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaJetCargoPlane",
+      "min": 0,
+      "max": 0,
+      "atTick": 3600
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaJetCargoPlane",
+      "min": 1,
+      "max": 1,
+      "atTick": 3602
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaJetCargoPlane"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaTankCrusader"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 0,
+      "max": 0,
+      "atTick": 3600
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 1,
+      "max": 1,
+      "atTick": 4500
+    },
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "64eec4af",
+      "196c1cb0",
+      "1ec98f46",
+      "15dca22c",
+      "ce2eeea6",
+      "25a89280",
+      "cc5bd992",
+      "37b48df4",
+      "eb2434eb",
+      "7fbb06e7",
+      "4ac71713",
+      "16821f17",
+      "6664d17b",
+      "d0af1217",
+      "fd262a13",
+      "9c2c9927",
+      "ba2fabc0",
+      "749172ac",
+      "af70dadf",
+      "98c5e4d2",
+      "82822a31",
+      "e8987060",
+      "b711811b",
+      "7230c6ce",
+      "f579d0b5",
+      "2f170b33",
+      "d7f9cc64",
+      "f73c0d85",
+      "07dc1b6a",
+      "6542c037",
+      "f42ffa08",
+      "4ec7f361",
+      "6eb72403",
+      "3860d110",
+      "8f85b638",
+      "44805b9a",
+      "1eece319",
+      "85ea459b",
+      "c9db4672",
+      "2a39ab20",
+      "89a8c6e3",
+      "76ec59f1",
+      "b66107c3",
+      "cee2bdf5",
+      "94a32402",
+      "a1c39234",
+      "2d8036c9",
+      "05f1123f",
+      "4fdafd85",
+      "12a74ade",
+      "6d9a06a4",
+      "d2860d70",
+      "9b8bccb6",
+      "4fe09cf1",
+      "51b064e7",
+      "081feeaa",
+      "5cbd61fc",
+      "e1a6e2db",
+      "048f84ed",
+      "8d12130b",
+      "677fc209",
+      "3d0c6cda",
+      "2056aad8",
+      "9b0113b1",
+      "3f3605e3",
+      "833c2ebd",
+      "454a3e22",
+      "ae0f250c",
+      "b2c449fe",
+      "9c432258",
+      "e03806b2",
+      "779a77b4",
+      "a5bfb963",
+      "8f263b7d",
+      "eb38a3c7",
+      "76960c79",
+      "1f45e3bf",
+      "0fba6155",
+      "da197923",
+      "0aeda261",
+      "f75fa6b7",
+      "b7ca0a80",
+      "13d8087e",
+      "eafe4d2c",
+      "f19f2662",
+      "cc4199be",
+      "d05cfe7c",
+      "1affde72",
+      "5e373d68",
+      "ab28c6e3",
+      "5157a601",
+      "739fd507",
+      "305ca5ed",
+      "e2e729cf",
+      "047d3221",
+      "77c25753",
+      "84cf770d",
+      "1d763587",
+      "d0d5c30c",
+      "ddce800e",
+      "d7e865f8",
+      "20cb89b2",
+      "1865b366",
+      "20aad0d0",
+      "7a778bd2",
+      "fde63a54",
+      "e65da02b",
+      "62d7a515",
+      "2cf1c607",
+      "6ecae4b9",
+      "ead4d397",
+      "cb1096fd",
+      "def417d3",
+      "7ea79721",
+      "8029330f",
+      "d1792708",
+      "1a5183ce",
+      "ebbc2f4c",
+      "48f9b49a",
+      "f218ca36",
+      "1f9a796b",
+      "5730bf05",
+      "0a1ca684",
+      "124a5d02",
+      "0c54f1de",
+      "dee97db9",
+      "2b2ac34b",
+      "63d93f4c",
+      "16de1185",
+      "575331f7",
+      "0e224c6f",
+      "9b89359c",
+      "04668b07",
+      "37cb640c",
+      "e8b8cc67",
+      "892f1e94",
+      "ff70d23d",
+      "5a54ca94",
+      "2a4b2e3c",
+      "26a946c9",
+      "af242cf1",
+      "eb53c3a5",
+      "faba67a5",
+      "89624d01",
+      "1af6f14c",
+      "1753974a",
+      "26f78c3e",
+      "42be31f6",
+      "ec51653a",
+      "85771892"
+    ]
+  }
+}

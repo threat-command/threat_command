@@ -1,0 +1,221 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "zh.m6-d-shroud",
+  "description": "Fog of war on the real data (plan 8, m6-d-shroud). A USA Humvee (ShroudClearingRange 320 = 8 cells of 40, speed 60 per second = 2 per tick) stands at (1200, 600), cell (30, 15); a faster unit than the plan's Ranger so the run is 450 ticks, not 1,000. China has a Battlemaster at (940, 600) (7 cells west: inside the circle, EA scan line row 0 reaches 8; its own range 300 is 8 cells), another at (800, 600) (10 cells west: outside), and a Barracks at (1200, 780) (cells 29-30 by 18-20, rows 3 to 5 of the circle, which reach 8 and 6 either side: inside). At tick 3: the Humvee's circle is clear, including (960, 600) west and (1500, 600) east; (1500, 600) is shrouded for China (its Battlemaster at cell 23 is 14 cells away, its Barracks, range 200 = 5 cells, reaches row 4 only 3 cells either side); the near Battlemaster and the Barracks are visible, the far Battlemaster is hidden. The Humvee is ordered to (1800, 600) at tick 5, away from the enemy so nothing shoots it: 600 units at 2 per tick is at least 300 ticks. The last look covering cell (24, 15) is the one centred on cell (32, 15), dropped when the Humvee crosses x = 1320, 120 units on: no earlier than tick 5 + 60 = 65. The cell is clear for 150 ticks after, through tick 215 at the least; with ESTIMATED slack of 90 ticks for acceleration the look is dropped by tick 155 and the cell is fogged from tick 306. Clear at tick 200, fogged at tick 320. The Barracks (cells 29-30 by 18-20) is seen while any cell is clear; the last, (30, 18) on row 3 of the circle, is covered by looks centred up to cell 38, dropped when the Humvee crosses x = 1560, 180 ticks on at the least and (ESTIMATED slack 90) 270 at the most, so it is fogged from tick 5 + 270 + 151 = 426 at the latest: checked at tick 440. The Barracks is then a fogged ghost and the near Battlemaster is hidden; China's view of (1500, 600) is still shrouded.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 0,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "humvee",
+      "template": "zh.AmericaVehicleHumvee",
+      "owner": "usa",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        940,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        800,
+        600
+      ]
+    },
+    {
+      "ref": "barracks",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        1200,
+        780
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "humvee"
+      ],
+      "to": [
+        1800,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "cell",
+      "viewer": "usa",
+      "pos": [
+        1200,
+        600
+      ],
+      "is": "clear",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "usa",
+      "pos": [
+        960,
+        600
+      ],
+      "is": "clear",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "usa",
+      "pos": [
+        1500,
+        600
+      ],
+      "is": "clear",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "china",
+      "pos": [
+        1500,
+        600
+      ],
+      "is": "shrouded",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "usa",
+      "ref": "near",
+      "is": "visible",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "usa",
+      "ref": "barracks",
+      "is": "visible",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "usa",
+      "ref": "far",
+      "is": "hidden",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "usa",
+      "pos": [
+        960,
+        600
+      ],
+      "is": "clear",
+      "atTick": 200
+    },
+    {
+      "check": "cell",
+      "viewer": "usa",
+      "pos": [
+        960,
+        600
+      ],
+      "is": "fogged",
+      "atTick": 320
+    },
+    {
+      "check": "sight",
+      "viewer": "usa",
+      "ref": "barracks",
+      "is": "fogged",
+      "atTick": 440
+    },
+    {
+      "check": "sight",
+      "viewer": "usa",
+      "ref": "near",
+      "is": "hidden",
+      "atTick": 440
+    },
+    {
+      "check": "cell",
+      "viewer": "china",
+      "pos": [
+        1500,
+        600
+      ],
+      "is": "shrouded",
+      "atTick": 440
+    },
+    {
+      "check": "victory",
+      "defeated": []
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f60a2dc7",
+      "e228a070",
+      "1d2c91f1",
+      "a575c8c1",
+      "36cbcd37",
+      "c8292c2c",
+      "847c28b4",
+      "4b7c6cd9",
+      "6b5a8080",
+      "5d0d3b5f",
+      "299bcc74",
+      "fc4def63",
+      "227decf8",
+      "9113a27c",
+      "2a0f0f38"
+    ]
+  }
+}

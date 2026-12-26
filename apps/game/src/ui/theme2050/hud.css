@@ -1,0 +1,829 @@
+/*
+  The 2050 in-game bar (WP-4F; docs/skins/2050/ui view 6): the HTML UI's own control bar (ui/controlBar.ts) and the HUD's pieces, restyled for the 2050 game, plus the parts the
+  theme adds (hud.ts: the Menu button and the map and clock at the top left, the power and cash readouts at the top right, the control groups). Scoped to
+  `html[data-game-theme="u2050"]`, so the Zero Hour HTML UI and the `.wnd` UI are untouched.
+
+  Layout: one bar across the whole width at every aspect, four matte plates on a darker ground: the radar, the selection (portrait, facts | groups), the economy (cash, power
+  used and its meter) and the commands (queue over the 7 x 2 grid). The radar, the economy and the commands keep their sizes in screen units; the selection plate takes the spare
+  width, so a 21:9 screen widens the middle, and its control groups grow with it. The faction of the person playing runs along the bar's top edge as its band (Argent's ceramic,
+  Kiln's hazard stripe, Fray's weld seams) and lights the lamps. Every size is a multiple of --sh-u, so 4K is the 1080p bar at twice the pixels.
+
+  Separation (solar.io, 2026-10-21: "missing lines to separate the components"): each plate has a visible hairline edge and a lit top edge on a ground darker than the plates, and
+  a rule divides the parts inside a plate (the facts from the groups, the queue from the grid, the cash from the power). The power is shown once, in its plate (solar.io: "The
+  green power bar is above the hud too"): the radar plate's power column and the readout cards over the battlefield are gone.
+*/
+
+/* the development bar, status line and help stay one key away (backquote), as on the original UI; the corner "Change game" is in the main menu instead */
+:root[data-game-theme="u2050"]:not([data-dev]) .hud > .bar,
+:root[data-game-theme="u2050"]:not([data-dev]) .hud > .status,
+:root[data-game-theme="u2050"]:not([data-dev]) .hud > .help,
+:root[data-game-theme="u2050"]:not([data-dev]) .hud > .selection,
+:root[data-game-theme="u2050"]:not([data-dev]) .hud > .drawer { display: none; }
+:root[data-game-theme="u2050"] #fd-change-game { display: none !important; }
+:root[data-game-theme="u2050"] #start, :root[data-game-theme="u2050"] #end { display: none !important; }
+:root[data-game-theme="u2050"][data-shell] .hud > .controlbar { display: none; }
+:root[data-game-theme="u2050"][data-scenario] .hud > .controlbar[hidden] { display: none; }
+:root[data-game-theme="u2050"] body { background: var(--ed-bg); }
+
+/* ── the bar ──────────────────────────────────────────────────────────────── */
+:root[data-game-theme="u2050"] .controlbar {
+  --u: var(--sh-u);
+  height: var(--hud-h); padding: var(--hud-pad); gap: var(--hud-pad);
+  display: flex; align-items: stretch;
+  font: 400 max(11px, calc(var(--u) * 14)) / 1.4 var(--ed-font); color: var(--ed-ink-2); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  background: var(--hud-ground); border-top: 1px solid var(--sh-rule-3);
+  box-shadow: 0 calc(var(--u) * -10) calc(var(--u) * 30) rgba(0, 0, 0, 0.45);
+}
+:root[data-game-theme="u2050"] .controlbar *, :root[data-game-theme="u2050"] .controlbar *::before, :root[data-game-theme="u2050"] .controlbar *::after { box-sizing: border-box; }
+:root[data-game-theme="u2050"] .controlbar[data-faction]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: calc(var(--u) * 4); background: var(--band); opacity: 0.9; }
+/* the plates: a hairline edge all round and a lit top edge, so each reads as its own piece on the darker ground */
+:root[data-game-theme="u2050"] .controlbar .cb-left,
+:root[data-game-theme="u2050"] .controlbar .cb-mid,
+:root[data-game-theme="u2050"] .controlbar .sh-econ,
+:root[data-game-theme="u2050"] .controlbar .cb-right {
+  background: var(--ed-panel); border: 1px solid var(--hud-edge); border-top-color: var(--hud-edge-top); border-radius: var(--ed-radius); padding: var(--hud-inner);
+}
+
+/* radar plate: the minimap alone (the power is the economy plate's; hud.ts `mountEconomy` hides the column) */
+:root[data-game-theme="u2050"] .controlbar .cb-left { flex: none; display: flex; gap: calc(var(--u) * 6); }
+:root[data-game-theme="u2050"] .cb-radar { align-self: auto; width: var(--hud-well); height: var(--hud-well); background: var(--sh-well); border: 1px solid var(--ed-line); border-radius: 0; }
+:root[data-game-theme="u2050"] .cb-radar.on { background: var(--sh-well); border-color: var(--ed-line); }
+:root[data-game-theme="u2050"] .cb-radar:not(.on) { background: repeating-linear-gradient(135deg, var(--sh-well) 0 calc(var(--u) * 7), #121316 calc(var(--u) * 7) calc(var(--u) * 14)); }
+:root[data-game-theme="u2050"] .cb-radar-label { bottom: auto; top: 50%; transform: translateY(-50%); font: 650 max(9px, calc(var(--u) * 11)) / 1 var(--ed-font); letter-spacing: 0.16em; color: var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .cb-radar.on .cb-radar-label { display: none; }
+
+/* selection plate: the portrait (the unit's render), its facts, and the control groups */
+:root[data-game-theme="u2050"] .controlbar .cb-mid { flex: 1 1 auto; min-width: 0; width: auto; display: flex; gap: calc(var(--u) * 16); overflow: hidden; container-type: inline-size; /* never over the economy plate beside it, at any width */ }
+:root[data-game-theme="u2050"] .cb-portrait { width: var(--hud-well); height: var(--hud-well); background: var(--sh-well); border: 1px solid var(--ed-line); border-radius: 0; }
+:root[data-game-theme="u2050"] .cb-portrait-img .cameo-img { object-fit: cover; }
+:root[data-game-theme="u2050"] .cb-portrait-empty { width: 100%; height: 100%; background: repeating-linear-gradient(135deg, transparent 0 calc(var(--u) * 6), rgba(255, 255, 255, 0.025) calc(var(--u) * 6) calc(var(--u) * 12)); }
+/* the facts take the spare width first (up to 520 units), then the groups */
+:root[data-game-theme="u2050"] .cb-facts { flex: 4 1 calc(var(--u) * 300); min-width: 0; max-width: calc(var(--u) * 520); padding-top: calc(var(--u) * 6); overflow: hidden; font-size: max(11px, calc(var(--u) * 14)); color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .cb-name {
+  display: flex; align-items: center; gap: calc(var(--u) * 10); margin-bottom: calc(var(--u) * 6);
+  font-weight: 800; font-size: calc(var(--u) * 30); line-height: 1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-game-theme="u2050"] .controlbar[data-faction] .cb-name::before { content: ""; flex: none; width: calc(var(--u) * 8); height: calc(var(--u) * 8); background: var(--faction); }
+:root[data-game-theme="u2050"] .cb-stance { margin-bottom: calc(var(--u) * 4); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .cb-stance-enemy { color: #ff6a5a; }
+:root[data-game-theme="u2050"] .cb-stance-ally { color: #6ac0ff; }
+:root[data-game-theme="u2050"] .cb-role { margin-bottom: calc(var(--u) * 8); color: var(--ed-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root[data-game-theme="u2050"] .cb-line { margin-top: calc(var(--u) * 3); color: var(--ed-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root[data-game-theme="u2050"] .cb-warn { color: var(--ed-warn); }
+/* the health bar runs the facts' width, so a wide facts column reads as used, not as a gap */
+:root[data-game-theme="u2050"] .cb-kills { margin-inline-start: 1em; padding-inline-start: 1em; border-inline-start: 1px solid var(--ed-line-2); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+:root[data-game-theme="u2050"] .cb-health { width: 100%; height: calc(var(--u) * 4); margin: calc(var(--u) * 2) 0 calc(var(--u) * 8); background: var(--ed-line); border: 0; border-radius: 0; }
+:root[data-game-theme="u2050"] .cb-health-fill { background: var(--ed-ok); border-radius: 0; }
+:root[data-game-theme="u2050"] .cb-health-fill.hurt { background: var(--ed-err); }
+/*
+  Kiln's heat (FI-2; packages/client/src/ui/heatModel.ts): a line and a bar under the health, the panel's twin of the thin heat line under the unit. The bar runs to the cap, whose red
+  end mark is where the unit overheats and burns; dividers part the damage tiers, and the fill steps from brass through Kiln's yellow and the signal orange to red-orange, the
+  colour of the tier reached. Overheated: the word as an outline tag, the fill red, and a light mark where the heat must cool to before the burning stops. Coolant, when owned, is a
+  quiet tag on the right.
+*/
+:root[data-game-theme="u2050"] .cb-heat { --heat: #b49a6a; margin: 0 0 calc(var(--u) * 6); }
+:root[data-game-theme="u2050"] .cb-heat[hidden], :root[data-game-theme="u2050"] .cb-heat-group[hidden] { display: none; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="warm"] { --heat: #f2c443; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="hot"] { --heat: #ff8a1f; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="max"] { --heat: #ff6a3d; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="over"] { --heat: #f0473a; }
+:root[data-game-theme="u2050"] .cb-heat-head { display: flex; align-items: center; gap: calc(var(--u) * 8); min-width: 0; white-space: nowrap; overflow: hidden; }
+:root[data-game-theme="u2050"] .cb-heat-label { color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .cb-heat-value { color: var(--ed-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="over"] .cb-heat-value {
+  padding: calc(var(--u) * 1) calc(var(--u) * 6); border: 1px solid var(--heat); border-radius: var(--ed-radius); color: var(--heat);
+  font-size: 0.8em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.25;
+}
+:root[data-game-theme="u2050"] .cb-heat-note { color: var(--heat); overflow: hidden; text-overflow: ellipsis; }
+:root[data-game-theme="u2050"] .cb-heat-note[hidden], :root[data-game-theme="u2050"] .cb-heat-tag[hidden] { display: none; }
+:root[data-game-theme="u2050"] .cb-heat-tag {
+  margin-left: auto; padding: 0 calc(var(--u) * 5); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink-2);
+  font-size: 0.72em; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5;
+}
+:root[data-game-theme="u2050"] .cb-heat-bar { position: relative; height: calc(var(--u) * 6); margin-top: calc(var(--u) * 5); margin-right: 2px; background: var(--sh-well); box-shadow: inset 0 0 0 1px var(--ed-line); }
+/* the cap: where it overheats */
+:root[data-game-theme="u2050"] .cb-heat-bar::after { content: ""; position: absolute; right: -2px; top: calc(var(--u) * -2); bottom: calc(var(--u) * -2); width: 2px; background: var(--ed-err); }
+:root[data-game-theme="u2050"] .cb-heat-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--heat); transition: width 120ms linear, background-color 160ms linear; }
+:root[data-game-theme="u2050"] .cb-heat[data-tone="over"] .cb-heat-fill { animation: cb-heat-burn 1.4s ease-in-out infinite alternate; }
+@keyframes cb-heat-burn { from { opacity: 1; } to { opacity: 0.62; } }
+:root[data-game-theme="u2050"] .cb-heat-ticks { position: absolute; inset: 0; pointer-events: none; }
+:root[data-game-theme="u2050"] .cb-heat-tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ed-panel); }
+:root[data-game-theme="u2050"] .cb-heat-resume { position: absolute; top: calc(var(--u) * -3); bottom: calc(var(--u) * -3); width: 2px; margin-left: -1px; background: var(--ed-ink); }
+:root[data-game-theme="u2050"] .cb-heat-resume[hidden] { display: none; }
+/* Argent's Mesh line: a small lamp, lit in Argent's cyan while the Mesh reaches the selection, hollow while it does not */
+/* a map structure (objectives O11): who holds it, a rounded swatch in the holder's colour (open while nobody does), then what it does, wrapped rather than cut */
+:root[data-game-theme="u2050"] .cb-holder { display: flex; align-items: center; gap: calc(var(--u) * 8); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .cb-holder-swatch { flex: none; width: calc(var(--u) * 9); height: calc(var(--u) * 9); border-radius: 50%; background: var(--holder, transparent); box-shadow: 0 0 0 1px rgba(236, 234, 228, 0.7); }
+:root[data-game-theme="u2050"] .cb-holder-swatch.none { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .cb-objective { white-space: normal; line-height: 1.35; }
+:root[data-game-theme="u2050"] .cb-claim { display: flex; flex-direction: column; gap: calc(var(--u) * 4); color: var(--ed-ink); white-space: normal; }
+:root[data-game-theme="u2050"] .cb-claim-bar { display: block; height: calc(var(--u) * 5); max-width: calc(var(--u) * 220); border-radius: 999px; background: linear-gradient(to right, var(--claimer) var(--done), rgba(236, 234, 228, 0.14) var(--done)); box-shadow: inset 0 0 0 1px rgba(236, 234, 228, 0.18); }
+:root[data-game-theme="u2050"] .cb-mesh { display: flex; align-items: center; gap: calc(var(--u) * 8); }
+:root[data-game-theme="u2050"] .cb-mesh::before { content: ""; flex: none; width: calc(var(--u) * 7); height: calc(var(--u) * 7); border: 1px solid var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .cb-mesh.on { color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .cb-mesh.on::before { background: var(--fa-argent); border-color: var(--fa-argent); }
+/* the stealth line: the cue drawn over the unit (a closed eye: hidden; an amber open eye: a detector sees it) and an outline tag, then the sentence. Same eye as in the world, so one teaches the other */
+:root[data-game-theme="u2050"] .cb-stealth { --tone: var(--ed-ink-3); display: flex; align-items: center; gap: calc(var(--u) * 7); }
+:root[data-game-theme="u2050"] .cb-stealth[hidden] { display: none; }
+:root[data-game-theme="u2050"] .cb-stealth[data-tone="hidden"] { --tone: var(--ed-ink); --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M10 26Q32 48 54 26M18 36l-4 8M32 40v9M46 36l4 8'/%3E%3C/svg%3E"); }
+:root[data-game-theme="u2050"] .cb-stealth[data-tone="detected"] { --tone: var(--ed-warn); --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 32Q32 8 56 32Q32 56 8 32Z' fill='none' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='7'/%3E%3C/svg%3E"); }
+:root[data-game-theme="u2050"] .cb-stealth::before { content: ""; flex: none; width: 1.15em; height: 1.15em; background: var(--tone); -webkit-mask: var(--eye) center / contain no-repeat; mask: var(--eye) center / contain no-repeat; }
+:root[data-game-theme="u2050"] .cb-stealth[data-tone="seen"]::before { display: none; }
+:root[data-game-theme="u2050"] .cb-stealth-tag {
+  flex: none; padding: 0 calc(var(--u) * 5); border: 1px solid var(--tone); border-radius: var(--ed-radius); color: var(--tone);
+  font-size: 0.76em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5;
+}
+:root[data-game-theme="u2050"] .cb-stealth-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:root[data-game-theme="u2050"] .cb-stealth[data-tone="detected"] .cb-stealth-text { color: var(--ed-warn); }
+
+/* the control groups: 1 to 9, the first live member's picture and the count; an empty group is a dashed slot. A rule parts them from the facts; on a wide screen the slots
+   grow (66 to 96 units) with the plate, so the extra width of 21:9 goes to the groups rather than to an empty stretch beside the facts */
+.sh-groups {
+  flex: 1 1 calc(var(--sh-u) * 367); min-width: 0; max-width: calc(var(--sh-u) * 520); margin-left: auto; align-self: stretch; overflow: hidden;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--sh-u) * 5); padding-left: calc(var(--sh-u) * 16); border-left: 1px solid var(--hud-rule); font-family: var(--ed-font);
+}
+.sh-groups > .sh-label { grid-column: 1 / -1; padding-top: calc(var(--sh-u) * 2); }
+.sh-grp {
+  position: relative; display: grid; place-items: center; min-height: 0; padding: calc(var(--sh-u) * 14) calc(var(--sh-u) * 4) calc(var(--sh-u) * 16); cursor: pointer; overflow: hidden;
+  background: var(--ed-panel-2); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink);
+}
+.sh-grp:hover:not(:disabled) { border-color: var(--sh-rule-3); background: var(--ed-panel-3); }
+.sh-grp--empty { background: transparent; border: 1px dashed var(--ed-line); cursor: default; }
+.sh-grp__n { position: absolute; left: calc(var(--sh-u) * 5); top: calc(var(--sh-u) * 3); font: 650 max(9px, calc(var(--sh-u) * 11)) / 1 var(--ed-font); color: var(--ed-ink-3); }
+/* a number with no group of the player's: its default kind, as a symbol and a word with no plate behind them, so a group the player made (a picture and a count on a plate) stands out
+   beside it. Dashed as an empty slot while the player has no unit of the kind; the key still answers */
+.sh-grp--default { background: transparent; border-color: var(--ed-line); color: var(--ed-ink-2); }
+.sh-grp--default .sh-glyph { width: min(100%, calc(var(--sh-u) * 30)); height: auto; max-height: 100%; color: var(--ed-ink-3); }
+.sh-grp--default:hover .sh-glyph, .sh-grp--default:hover { color: var(--ed-ink); }
+.sh-grp--none { border-style: dashed; color: var(--ed-ink-3); }
+.sh-grp--none .sh-glyph { opacity: 0.6; }
+.sh-grp__name { position: absolute; left: 0; right: 0; bottom: calc(var(--sh-u) * 5); text-align: center; white-space: nowrap; font: 550 max(10px, calc(var(--sh-u) * 12)) / 1 var(--ed-font); }
+.sh-grp__img { width: 100%; height: 100%; object-fit: contain; }
+/* a plate too narrow for the portrait, the facts and the nine slots drops the slots (the facts keep the room); the keys still recall the groups */
+@container (max-width: 560px) { .cb-mid > .sh-groups { display: none; } }
+/* a plate narrower than the portrait at full height and a readable name (the 1054 x 640 bar with a 16-slot HQ set): the portrait shrinks to a cameo-sized picture at the top, so the name, role and health keep the width */
+@container (max-width: 400px) {
+  :root[data-game-theme="u2050"] .cb-mid { gap: calc(var(--u) * 12); }
+  :root[data-game-theme="u2050"] .cb-mid .cb-portrait { flex: none; width: calc(var(--hud-tile) * 1.2); height: calc(var(--hud-tile) * 1.2); }
+  :root[data-game-theme="u2050"] .cb-mid .cb-name { font-size: calc(var(--u) * 25); gap: calc(var(--u) * 8); }
+}
+.sh-grp__c { position: absolute; left: 0; right: 0; bottom: calc(var(--sh-u) * 3); text-align: center; font: 650 max(10px, calc(var(--sh-u) * 12)) / 1 var(--ed-font); color: var(--ed-ink); }
+
+/* command plate: the production queue over the 7 x 2 grid */
+:root[data-game-theme="u2050"] .controlbar .cb-right { flex: none; display: grid; grid-template-rows: var(--hud-queue) auto; row-gap: var(--hud-gap); align-content: start; }
+/* a rule between the queue and the grid, in the middle of the gap between them */
+:root[data-game-theme="u2050"] .cb-queue { position: relative; height: var(--hud-queue); gap: calc(var(--u) * 4); grid-template-columns: repeat(var(--q, 9), minmax(0, 1fr)); }
+:root[data-game-theme="u2050"] .cb-queue::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--hud-gap) / -2 - 0.5px); height: 1px; background: var(--hud-rule); pointer-events: none; }
+/* a selection that makes nothing has no queue to show */
+:root[data-game-theme="u2050"] .cb-queue[data-count="0"]:not([data-max]) { visibility: hidden; }
+:root[data-game-theme="u2050"] .cb-q { height: var(--hud-queue); background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); }
+:root[data-game-theme="u2050"] .cb-q.empty { opacity: 1; border-color: var(--ed-line); background: repeating-linear-gradient(135deg, transparent 0 calc(var(--u) * 5), rgba(255, 255, 255, 0.025) calc(var(--u) * 5) calc(var(--u) * 10)); }
+:root[data-game-theme="u2050"] .cb-q.front { border-color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .cb-q:hover:not(.empty) { border-color: var(--ed-err); }
+:root[data-game-theme="u2050"] .cb-q-art .cameo-img { object-fit: cover; }
+:root[data-game-theme="u2050"] .cb-pct { left: auto; right: calc(var(--u) * 3); bottom: calc(var(--u) * 2); font: 700 max(9px, calc(var(--u) * 11)) / 1 var(--ed-font); }
+:root[data-game-theme="u2050"] .cb-grid { gap: var(--hud-gap); grid-template-columns: repeat(var(--cols, 7), var(--hud-tile)); grid-auto-rows: var(--hud-tile); }
+:root[data-game-theme="u2050"] .cb-btn {
+  width: var(--hud-tile); height: var(--hud-tile); background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius);
+  transition: border-color var(--sh-fast) var(--sh-ease), filter var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .cb-btn.empty { border: 1px solid var(--ed-line); background: repeating-linear-gradient(135deg, transparent 0 calc(var(--u) * 6), rgba(255, 255, 255, 0.02) calc(var(--u) * 6) calc(var(--u) * 12)); }
+/* with nothing selected the grid has nothing to say: no empty slots */
+:root[data-game-theme="u2050"] .controlbar:has(.cb-portrait-empty) .cb-btn.empty { visibility: hidden; }
+:root[data-game-theme="u2050"] .cb-btn:hover:not(.empty):not(.state-restricted) { border-color: var(--ed-ink-2); filter: brightness(1.12); }
+:root[data-game-theme="u2050"] .cb-btn:active:not(.empty):not(.state-restricted) { filter: brightness(0.92); }
+:root[data-game-theme="u2050"] .cb-btn-art .cameo-img { object-fit: cover; }
+:root[data-game-theme="u2050"] .cb-btn-name {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--u) * 12) calc(var(--u) * 3) calc(var(--u) * 3);
+  background: linear-gradient(180deg, rgba(13, 14, 16, 0) 0%, rgba(13, 14, 16, 0.92) 45%);
+  font: 650 max(9px, calc(var(--u) * 10.5)) / 1.12 var(--ed-font); font-stretch: var(--sh-stretch-label); color: var(--ed-ink); text-align: center; pointer-events: none; text-wrap: balance; /* "Mesh Firewall I" breaks as Mesh / Firewall I, never leaving the numeral alone */
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
+}
+:root[data-game-theme="u2050"] .cb-btn-key {
+  position: absolute; left: calc(var(--u) * 4); top: calc(var(--u) * 3); pointer-events: none;
+  font: 700 max(9px, calc(var(--u) * 11)) / 1 var(--ed-font); color: var(--ed-ink); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+:root[data-game-theme="u2050"] .cb-btn.state-restricted { border-color: var(--ed-line); cursor: not-allowed; }
+:root[data-game-theme="u2050"] .cb-btn.state-restricted .cb-btn-art { filter: grayscale(1) brightness(0.38); }
+:root[data-game-theme="u2050"] .cb-btn.state-restricted::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, transparent 0 calc(var(--u) * 6), rgba(0, 0, 0, 0.3) calc(var(--u) * 6) calc(var(--u) * 12)); }
+:root[data-game-theme="u2050"] .cb-btn.state-restricted :is(.cb-btn-name, .cb-btn-key) { color: var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .cb-btn.state-cantAfford .cb-btn-art { filter: saturate(0.4) brightness(0.62); }
+:root[data-game-theme="u2050"] .cb-btn.state-queued { border-color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .cb-cost {
+  left: auto; right: 0; top: 0; bottom: auto; padding: 0 calc(var(--u) * 4); background: rgba(13, 14, 16, 0.9);
+  color: var(--sh-accent-hi); font: 700 max(9px, calc(var(--u) * 10.5)) / 1.6 var(--ed-font);
+}
+:root[data-game-theme="u2050"] .cb-count {
+  right: calc(var(--u) * 3); top: calc(var(--u) * 3); bottom: auto; min-width: calc(var(--u) * 18); padding: 0 calc(var(--u) * 4); border-radius: 0;
+  background: var(--ed-accent); color: var(--ed-accent-ink); font: 700 max(10px, calc(var(--u) * 12)) / calc(var(--u) * 18) var(--ed-font);
+}
+:root[data-game-theme="u2050"] .cb-count ~ .cb-cost { top: calc(var(--u) * 22); }
+:root[data-game-theme="u2050"] .cb-sweep { mix-blend-mode: normal; }
+:root[data-game-theme="u2050"] .cb-btn.lit { box-shadow: inset 0 0 0 2px var(--ed-accent); outline: 2px solid var(--ed-accent); outline-offset: -2px; }
+:root[data-game-theme="u2050"] .cb-btn.pending { outline: 2px dashed var(--ed-accent); outline-offset: -2px; box-shadow: inset 0 0 0 2px var(--ed-accent); animation: pw-pending 0.9s ease-in-out infinite; }
+:root[data-game-theme="u2050"] .pw-sc.lit, :root[data-game-theme="u2050"] .pw-sc.pending { border-color: var(--ed-accent); box-shadow: 0 0 8px var(--ed-accent); }
+/* the shortcut column's and the promotion panel's tiles are wider than tall: show the square power picture whole and unstretched (a circle stays round), on the
+   pictures' own near-black ground, so the Ready tag sits over the corner the pictures keep clear rather than over a stretched drawing */
+:root[data-game-theme="u2050"] :is(.pw-sc-art, .pw-sci-art) .cameo-img { object-fit: contain; }
+:root[data-game-theme="u2050"] :is(.pw-sc, .pw-sci) { background: #0d0e10; }
+/* a power whose promotion card is not taken: no clock, the rank that opens it in an outline tag, a dashed edge like an empty slot */
+:root[data-game-theme="u2050"] .pw-sc.locked { border-style: dashed; border-color: var(--ed-line-2); cursor: default; }
+:root[data-game-theme="u2050"] .pw-sc.locked .pw-sc-status { background: rgba(0, 0, 0, 0.78); color: var(--ed-ink-2); box-shadow: inset 0 0 0 1px var(--ed-ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 650; }
+:root[data-game-theme="u2050"] .cb-badge { background: var(--ed-accent); color: var(--ed-accent-ink); }
+/* a field order the sim will refuse where the unit stands (FI-5f, fieldOrders.ts: Set down with no room, a kit too far from a Chop Shop or War Rig): still clickable, so it keeps its
+   art, but it wears the error red on its edge and a stamp across its top naming why ("NO ROOM", "TOO FAR"). Partly refused (some wrecks can go down) keeps the lit edge and only the stamp. */
+:root[data-game-theme="u2050"] .cb-btn.warn:not(.lit) { border-color: var(--ed-err); box-shadow: inset 0 0 0 1px var(--ed-err); }
+:root[data-game-theme="u2050"] .cb-btn.warn:not(.lit) .cb-btn-art { filter: saturate(0.55) brightness(0.8); }
+:root[data-game-theme="u2050"] .cb-btn.warn .cb-badge {
+  left: 0; right: 0; top: 0; padding: 0 calc(var(--u) * 3); border-radius: 0; text-align: center; background: var(--ed-err); color: #1c0f0c;
+  font: 700 max(9px, calc(var(--u) * 10)) / 1.5 var(--ed-font); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; white-space: nowrap;
+}
+:root[data-game-theme="u2050"] .cb-ph { background: repeating-linear-gradient(135deg, #16171a 0 6px, #1b1c20 6px 12px); color: var(--ed-ink-3); font-size: max(9px, calc(var(--u) * 10)); }
+
+/* the tooltip: pinned above the command plate, the name and cost first, then the role and what it is strong and weak against */
+:root[data-game-theme="u2050"] .cb-tip {
+  left: auto !important; right: var(--hud-pad); bottom: calc(100% + var(--u) * 8) !important;
+  width: calc(var(--u) * 340); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(var(--u) * 12); align-items: baseline;
+  padding: calc(var(--u) * 14) calc(var(--u) * 16) calc(var(--u) * 14); border-radius: var(--ed-radius);
+  background: rgba(26, 27, 30, 0.98); border: 1px solid var(--ed-line-2); border-top: 2px solid var(--faction, var(--ed-line-2)); box-shadow: var(--ed-shadow);
+  font: 400 max(11px, calc(var(--u) * 14)) / 1.4 var(--ed-font); color: var(--ed-ink-2);
+}
+:root[data-game-theme="u2050"] .cb-tip[hidden] { display: none; }
+:root[data-game-theme="u2050"] .cb-tip > * { grid-column: 1 / -1; }
+:root[data-game-theme="u2050"] .cb-tip > .cb-tip-label { grid-column: 1; font-weight: 800; font-size: calc(var(--u) * 22); line-height: 1.05; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink); margin: 0; }
+:root[data-game-theme="u2050"] .cb-tip-label u { text-decoration-color: var(--ed-accent); text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+:root[data-game-theme="u2050"] .cb-tip > .cb-tip-facts { grid-column: 2; grid-row: 1; margin: 0; font: 700 max(11px, calc(var(--u) * 14)) / 1 var(--ed-font); color: var(--sh-accent-hi); text-align: right; white-space: nowrap; }
+:root[data-game-theme="u2050"] .cb-tip-role { margin-top: calc(var(--u) * 6); color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .cb-tip-text { margin-top: calc(var(--u) * 6); color: var(--ed-ink-3); font-size: max(11px, calc(var(--u) * 13)); line-height: 1.45; }
+:root[data-game-theme="u2050"] .cb-tip-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--u) * 5) calc(var(--u) * 14); margin: calc(var(--u) * 10) 0 0; }
+:root[data-game-theme="u2050"] .cb-tip-dl dt { font-weight: 650; font-size: max(10px, calc(var(--u) * 11)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); padding-top: 0.2em; }
+:root[data-game-theme="u2050"] .cb-tip-dl dd { margin: 0; color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .cb-tip-why { margin-top: calc(var(--u) * 10); color: var(--ed-err); font-weight: 600; }
+/* while a tooltip shows, the bar rises over the Rank pill (z 4) that sits where the tooltip's last line falls, so "why it is refused" is never hidden; the promotion panel (z 6) stays on top */
+:root[data-game-theme="u2050"] .controlbar:has(> .cb-tip:not([hidden])) { z-index: 5; }
+/* a usable button's own line ("80 scrap each", "2 of 3 are near enough"): a note, not a refusal */
+:root[data-game-theme="u2050"] .cb-tip-why--note { color: var(--ed-ink-2); font-weight: 500; }
+
+/* ── the economy plate, in the bar before the commands: cash, then power used over its meter ── */
+.sh-econ {
+  flex: none; width: var(--hud-econ); display: flex; flex-direction: column; justify-content: center; gap: calc(var(--sh-u) * 14);
+  font-family: var(--ed-font); -webkit-font-smoothing: antialiased;
+}
+.sh-econ[hidden], .sh-hudleft[hidden] { display: none; }
+.sh-econ .sh-label { color: var(--ed-ink-3); }
+.sh-ro { display: grid; align-content: start; gap: calc(var(--sh-u) * 6); padding: 0 calc(var(--sh-u) * 6); min-width: 0; }
+.sh-ro[hidden] { display: none; }
+/* the rule between the cash and the power, inside the plate */
+.sh-ro + .sh-ro { padding-top: calc(var(--sh-u) * 14); border-top: 1px solid var(--hud-rule); }
+.sh-ro__value { font-weight: 800; font-size: calc(var(--sh-u) * 28); line-height: 1; font-stretch: var(--sh-stretch-display); color: var(--ed-ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the power meter: a framed well the width of the plate's content, the green fill (power used of the power made) never past its end */
+.sh-bar { display: block; position: relative; height: calc(var(--sh-u) * 8); background: var(--sh-well); border: 1px solid var(--ed-line-2); overflow: hidden; }
+.sh-bar > i { display: block; height: 100%; width: 0; max-width: 100%; background: var(--ed-ok); transition: width 200ms var(--sh-ease); }
+.sh-brownout .sh-ro__value { color: var(--ed-err); }
+.sh-brownout .sh-bar > i { background: var(--ed-err); }
+/* a tiered brown-out (the Null Directive) names its tier under the meter: "Brownout 2: units fire slower" */
+.sh-ro__note { font-size: calc(var(--sh-u) * 11); line-height: 1.2; color: var(--ed-err); white-space: normal; }
+.sh-ro__note[hidden] { display: none; }
+
+/*
+  ── phones and narrow windows ─────────────────────────────────────────────
+  At the screen unit's floor (0.75 px, any window under 1440 x 810) the radar, the economy and the 7 x 2 commands take about 740 px before the selection plate gets any, so a
+  phone saw no selection at all: no name, health, heat or Mesh line. Under 960 px wide the bar trades its least useful parts for the facts:
+  - short (a phone on its side, 844 x 390): one row, as on a desktop. The portrait goes (the name and the faction lamp carry the unit), the economy plate narrows and the
+    buttons step down to 46 px, so the facts keep about 170 px. Under 790 px the radar goes too.
+  - tall (a phone upright, 390 x 844): the bar stacks. The radar beside the selection, the economy as one strip, then the commands across the full width, each button a
+    seventh of it (48 px at 390, never under the 44 px a thumb needs before the window is too narrow for seven).
+  --hud-h is the bar's height in both, so the panels over the field (powers, Rank, promotion, banners) still sit on top of it. 960 px and up is untouched.
+*/
+@media (max-width: 959px) {
+  :root[data-game-theme="u2050"] {
+    --hud-tile: calc(var(--sh-u) * 62);
+    --hud-h: calc(var(--hud-tile) * 2 + var(--hud-queue) + var(--hud-gap) * 2 + var(--hud-inner) * 2 + var(--hud-pad) * 2 + 2px);
+    --hud-econ: calc(var(--sh-u) * 148);
+  }
+  :root[data-game-theme="u2050"] .controlbar .sh-econ .sh-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :root[data-game-theme="u2050"] .controlbar .cb-mid > .cb-portrait { display: none; }
+  :root[data-game-theme="u2050"] .cb-facts { max-width: none; font-size: 12px; }
+  :root[data-game-theme="u2050"] .controlbar .cb-mid .cb-name { font-size: calc(var(--u) * 28); margin-bottom: calc(var(--u) * 5); }
+  :root[data-game-theme="u2050"] .cb-role { margin-bottom: calc(var(--u) * 6); }
+  /* overheated, the tag says "Overheated", so the word "Heat" before it goes, and the cool-down point and the Coolant tag take a second line rather than being cut */
+  :root[data-game-theme="u2050"] .cb-heat-head { flex-wrap: wrap; row-gap: calc(var(--u) * 4); }
+  :root[data-game-theme="u2050"] .cb-heat[data-tone="over"] .cb-heat-label { display: none; }
+}
+@media (max-width: 789px) and (orientation: landscape) {
+  :root[data-game-theme="u2050"] .controlbar .cb-left { display: none; }
+}
+@media (max-width: 819px) and (orientation: portrait) {
+  :root[data-game-theme="u2050"] {
+    --hud-tile: min(calc(var(--sh-u) * 86), (100vw - var(--hud-pad) * 2 - var(--hud-inner) * 2 - 2px - var(--hud-gap) * 6) / 7);
+    /* the radar is the selection row's height: tall enough for the facts' six lines (name, role, health bar and figures, heat, Mesh) */
+    --hud-radar: clamp(calc(var(--sh-u) * 164), 32vw, calc(var(--sh-u) * 220));
+    --hud-strip: calc(var(--sh-u) * 52);
+    --hud-h: calc(var(--hud-radar) + var(--hud-strip) + var(--hud-queue) + var(--hud-tile) * 2 + var(--hud-gap) * 2 + var(--hud-inner) * 6 + 6px + var(--hud-pad) * 4);
+  }
+  :root[data-game-theme="u2050"] .controlbar {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "radar sel" "econ econ" "cmd cmd";
+  }
+  :root[data-game-theme="u2050"] .controlbar .cb-left { grid-area: radar; }
+  :root[data-game-theme="u2050"] .controlbar .cb-mid { grid-area: sel; }
+  :root[data-game-theme="u2050"] .controlbar .sh-econ { grid-area: econ; }
+  :root[data-game-theme="u2050"] .controlbar .cb-right { grid-area: cmd; justify-content: center; }
+  :root[data-game-theme="u2050"] .cb-radar { width: var(--hud-radar); height: var(--hud-radar); }
+  /* the economy strip: Cash | Scrap | Power used, side by side and parted by rules, each its label over its figure as in the plate; the power meter beside its figure */
+  :root[data-game-theme="u2050"] .controlbar .sh-econ { width: auto; height: calc(var(--hud-strip) + var(--hud-inner) * 2 + 2px); flex-direction: row; align-items: center; justify-content: flex-start; gap: 0; }
+  :root[data-game-theme="u2050"] .controlbar .sh-ro { flex: none; min-width: 0; padding: 0 calc(var(--sh-u) * 14); }
+  :root[data-game-theme="u2050"] .controlbar .sh-ro + .sh-ro { padding-top: 0; border-top: 0; border-left: 1px solid var(--hud-rule); }
+  :root[data-game-theme="u2050"] .controlbar .sh-ro--power { flex: 1 1 auto; grid-template-columns: auto minmax(28px, 1fr); column-gap: calc(var(--sh-u) * 12); align-items: center; }
+  :root[data-game-theme="u2050"] .controlbar .sh-ro--power > .sh-label { grid-column: 1 / -1; }
+  /* a tiered brown-out's words take the meter's place: the strip has one line for the figures */
+  :root[data-game-theme="u2050"] .controlbar .sh-ro--power:has(> .sh-ro__note:not([hidden])) > .sh-bar { display: none; }
+  :root[data-game-theme="u2050"] .controlbar .sh-ro__note { grid-column: 2; grid-row: 2; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ── the top left: Menu and the map and clock ───────────────────────────── */
+/*
+  The column stops short of the music and skip buttons at the top right (music/panel.css `.mp`: 16 units in, two square buttons 6 apart), with 8 units of air, so on a narrow
+  screen the line can never run under them. Inside the line Menu and the clock keep their size; the map name gives way first, then the mode or general, each with an ellipsis.
+*/
+.sh-hudleft {
+  position: absolute; left: calc(var(--sh-u) * 16); top: calc(var(--sh-u) * 12); z-index: 6; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--sh-u) * 6);
+  max-width: calc(100vw - var(--sh-u) * 46 - 2 * max(28px, calc(var(--sh-u) * 36))); font-family: var(--ed-font); -webkit-font-smoothing: antialiased;
+}
+.sh-hudrow { display: flex; gap: calc(var(--sh-u) * 6); min-width: 0; max-width: 100%; }
+.sh-hudrow > .sh-hudbtn, .sh-hudrow > .sh-hudtaps { flex: none; }
+.sh-hudrow > .sh-hudpill { min-width: 0; overflow: hidden; }
+.sh-hudbtn, .sh-hudpill {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 8); height: max(28px, calc(var(--sh-u) * 36)); padding: 0 calc(var(--sh-u) * 12);
+  background: rgba(26, 27, 30, 0.94); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink);
+  font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+.sh-hudbtn { cursor: pointer; }
+.sh-hudbtn:hover { background: var(--ed-panel-3); border-color: var(--sh-rule-3); }
+.sh-hudbtn:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+.sh-hudbtn .sh-glyph { width: calc(var(--sh-u) * 16); height: calc(var(--sh-u) * 16); }
+.sh-hudbtn kbd {
+  display: inline-flex; align-items: center; height: max(15px, calc(var(--sh-u) * 19)); padding: 0 calc(var(--sh-u) * 5); border: 1px solid var(--sh-rule-3); border-radius: var(--ed-radius);
+  font: 500 max(10px, calc(var(--sh-u) * 11)) / 1 var(--ed-font-mono); letter-spacing: 0; text-transform: none; color: var(--ed-ink-2);
+}
+/* the dot after the map rides on the clock, so the map name can be cut short without losing it */
+.sh-hudpill__map:not(:empty) + .sh-hudpill__clock::before { content: "·"; margin-right: calc(var(--sh-u) * 8); color: var(--ed-ink-3); }
+.sh-hudpill__map, .sh-hudpill__mode { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sh-hudpill__map { flex: 0 1000 auto; }
+.sh-hudpill__clock { flex: none; font-variant-numeric: tabular-nums; }
+.sh-hudpill__mode:not(:empty)::before { content: "·"; margin: 0 calc(var(--sh-u) * 8); color: var(--ed-ink-3); }
+.sh-hudpill__mode { flex: 0 1 auto; color: var(--ed-ink-2); }
+/* a phone held upright: no F10 key to hint at, and the map name is the one part of the line nobody plays by, so both go and the clock and mode keep their words */
+@media (max-width: 480px) {
+  .sh-hudrow > .sh-hudbtn kbd, .sh-hudpill__map, .sh-hudpill__map + .sh-hudpill__clock::before { display: none; }
+  /* the mod chip keeps its name and drops the count ("12 changes"), which its tooltip and the mod app still give */
+  .sh-hudmod .mod-chip__n { display: none; }
+}
+
+/*
+  The mod chip (ui/modChip.ts; docs/plans/mod-app.md 3.6): the mod this game plays, beside the map and clock, in the same plate; a click opens the mod app. Vanilla shows no chip.
+  A mod that changes the game lights the one accent as a small lamp, never a fill; a mod with no changes (after Reset all) keeps a hollow lamp; the saved mod waiting for the
+  next game, or one that no longer applies, is an outline tag in the status colour.
+*/
+.sh-hudmod {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 8); height: max(28px, calc(var(--sh-u) * 36)); padding: 0 calc(var(--sh-u) * 12); max-width: calc(var(--sh-u) * 520);
+  background: rgba(26, 27, 30, 0.94); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink); cursor: pointer;
+  font-family: var(--ed-font); font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+.sh-hudmod[hidden], .sh-hudmod [hidden] { display: none; }
+/* the timers (No rush, superweapons) hang at the top right at the chip's height (`.pw-timers`, 10px in, 190px wide at least): while they show, the chip ends before them */
+.hud:has(> .pw-timers:not([hidden])) .sh-hudmod { max-width: min(calc(var(--sh-u) * 520), calc(100vw - var(--sh-u) * 24 - 200px)); }
+.sh-hudmod:hover { background: var(--ed-panel-3); border-color: var(--sh-rule-3); }
+.sh-hudmod:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+.sh-hudmod .mod-chip__lamp { flex: none; width: calc(var(--sh-u) * 8); height: calc(var(--sh-u) * 8); background: var(--ed-accent); }
+.sh-hudmod[data-tone="quiet"] .mod-chip__lamp { background: transparent; box-shadow: inset 0 0 0 1px var(--ed-ink-3); }
+.sh-hudmod[data-tone="warn"] .mod-chip__lamp { background: var(--ed-warn); }
+.sh-hudmod .mod-chip__k, .sh-hudmod .mod-chip__n { flex: none; color: var(--ed-ink-3); }
+.sh-hudmod .mod-chip__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sh-hudmod[data-tone="quiet"] .mod-chip__name { color: var(--ed-ink-2); }
+.sh-hudmod .mod-chip__n { font-variant-numeric: tabular-nums; }
+.sh-hudmod .mod-chip__n::before { content: "·"; margin-right: calc(var(--sh-u) * 8); }
+.sh-hudmod .mod-chip__tag:not([hidden]) { display: inline-flex; }
+.sh-hudmod .mod-chip__tag {
+  flex: none; align-items: center; height: max(16px, calc(var(--sh-u) * 20)); padding: 0 calc(var(--sh-u) * 6); border: 1px solid currentColor; border-radius: var(--ed-radius);
+  font-size: max(10px, calc(var(--sh-u) * 11)); color: var(--ed-warn);
+}
+.sh-hudmod .mod-chip__tag[data-tone="err"] { color: var(--ed-err); }
+
+/* ── messages, the selection box and the panels over the field ─────────── */
+/* the clock is stopped (Space): high over the field, clear of the top row, the notices and the timers, and never in the way of a click */
+.sh-paused {
+  position: absolute; left: 50%; top: calc((100% - var(--hud-h)) * 0.22); transform: translateX(-50%); z-index: 5; pointer-events: none;
+  padding: calc(var(--sh-u) * 10) calc(var(--sh-u) * 28); background: rgba(26, 27, 30, 0.92); border: 1px solid var(--ed-accent); border-radius: var(--ed-radius);
+  color: var(--ed-ink); font: 800 max(20px, calc(var(--sh-u) * 30)) / 1 var(--ed-font); letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase; white-space: nowrap;
+}
+.sh-paused[hidden] { display: none; }
+:root[data-game-theme="u2050"] .placement-reason {
+  background: var(--ed-panel, #1a1b1e); border: 1px solid #ff5a4a; border-radius: 3px; color: var(--ed-ink, #eceae4); font: 600 max(12px, calc(var(--sh-u) * 14)) / 1.3 var(--ed-font);
+}
+:root[data-game-theme="u2050"] .placement-reason.placement-reason--note { border-color: var(--fa-argent, #6fd3ec); }
+/* the notices sit under the top-left row (menu, clock, Taps), never on it: a long one (a Tap found, with its flush advice) used to run under the row and lose its first words.
+   They stack over the rest of that column (the mod chip under the row, z-index 6): in a window under about 1100px a long notice reaches it and was drawn beneath it, its first line hidden. */
+:root[data-game-theme="u2050"] .hud > .toast {
+  top: calc(var(--sh-u) * 20 + max(28px, calc(var(--sh-u) * 36))); z-index: 7; display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 10); padding: calc(var(--sh-u) * 9) calc(var(--sh-u) * 16); border-radius: var(--ed-radius);
+  background: rgba(26, 27, 30, 0.95); border: 1px solid var(--ed-line-2); color: var(--ed-ink); font: 500 max(12px, calc(var(--sh-u) * 15)) / 1.35 var(--ed-font); max-width: min(60vw, 820px); text-wrap: pretty;
+}
+:root[data-game-theme="u2050"] .hud > .toast[hidden] { display: none; }
+:root[data-game-theme="u2050"] .hud > .toast[data-faction]::before { content: ""; flex: none; width: calc(var(--sh-u) * 8); height: calc(var(--sh-u) * 8); background: var(--faction); }
+/*
+  While the timers show (No rush, superweapons: `.pw-timers`, top right, 10px in, 190px wide at least, as for the mod chip) a notice never reaches them. A wide window keeps it
+  centred and only narrows it if it would.
+*/
+/* (max-width is the text's width here: the plate adds 16 units of padding and a 1px border each side) */
+:root[data-game-theme="u2050"] .hud:has(> .pw-timers:not([hidden])) > .toast { max-width: min(60vw, 820px, calc(100vw - 2 * (200px + var(--sh-u) * 24 + 1px))); }
+/*
+  Under 1024px there is no room for the notice beside the timers (at 360px it was a column five lines deep), so the two stack instead. The HUD's top right becomes a one-column
+  grid holding just these two (every other HUD piece stays absolutely placed, and a grid gives those the same corner a block did): the notice first, under the Menu button and
+  as wide as the screen allows (two lines at 360px), then the timers, which drop under it while it shows and go back when it goes. The timers keep to their 190px, so the mod chip
+  and the notice can count on it: a long or paused row wraps its time or its reason to a second line instead of widening the list.
+  The first-time tip card (shell.css `.sh-tips`, in the shell layer over the HUD) and the guided game's coach panel in its place (`.sh-coach`) would cover the notice, so while one
+  shows the card steps down below a three-line notice.
+*/
+@media (max-width: 1023px) {
+  :root[data-game-theme="u2050"] {
+    --sh-notice-top: calc(var(--sh-u) * 20 + max(28px, calc(var(--sh-u) * 36)));
+    /* three lines of the notice's text, its padding and its border */
+    --sh-notice-max-h: calc(3 * 1.35 * max(12px, calc(var(--sh-u) * 15)) + var(--sh-u) * 18 + 2px);
+  }
+  :root[data-game-theme="u2050"] .hud { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+  :root[data-game-theme="u2050"] .hud > .toast,
+  :root[data-game-theme="u2050"] .hud:has(> .pw-timers:not([hidden])) > .toast {
+    position: static; transform: none; justify-self: start; box-sizing: border-box;
+    margin: var(--sh-notice-top) calc(var(--sh-u) * 16) 0; max-width: calc(100vw - var(--sh-u) * 32);
+  }
+  :root[data-game-theme="u2050"] .hud > .pw-timers { position: static; justify-self: end; box-sizing: border-box; width: 190px; min-width: 0; margin: calc(var(--sh-u) * 64) 10px 0 0; }
+  :root[data-game-theme="u2050"] .hud > .toast:not([hidden]) ~ .pw-timers { margin-top: max(6px, calc(var(--sh-u) * 10)); }
+  :root[data-game-theme="u2050"] .pw-timer { flex-wrap: wrap; justify-content: flex-end; row-gap: 0; }
+  /* the name takes what the time leaves and wraps inside it, so the time stays on the first line; a paused row's reason does not fit beside them and goes under, at the right */
+  :root[data-game-theme="u2050"] .pw-timer-name { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
+  :root[data-game-theme="u2050"] :is(.sh-tips, .sh-coach) { transition: transform 160ms ease-out; }
+  :root[data-game-theme="u2050"]:has(.hud > .toast:not([hidden])) :is(.sh-tips, .sh-coach) { transform: translateY(calc(var(--sh-notice-top) + var(--sh-notice-max-h) + var(--sh-u) * 12 - var(--sh-u) * 96)); }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  :root[data-game-theme="u2050"] :is(.sh-tips, .sh-coach) { transition: none; }
+}
+/*
+  The art download chip (content/downloadProgress.ts draws it and keeps its look inline; it shows only while art streams during a match). It stood in the very corner, over the
+  music and skip buttons. It now sits in the top row just left of them, centred on their height with the buttons' 8 units of air, at a fixed width so the row can make room:
+  while it shows, the top-left line stops short of it the way it stops short of the buttons (its mode or general gives way first).
+*/
+:root[data-game-theme="u2050"] { --sh-dlchip-w: 132px; }
+:root[data-game-theme="u2050"] #content-progress {
+  top: calc(var(--sh-u) * 12 + (max(28px, calc(var(--sh-u) * 36)) - 27px) / 2) !important; right: calc(var(--sh-u) * 30 + 2 * max(28px, calc(var(--sh-u) * 36))) !important;
+  box-sizing: border-box; width: var(--sh-dlchip-w) !important; max-width: none !important;
+}
+:root[data-game-theme="u2050"] #content-progress .text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* its progress line is a `.bar`, so it caught the dev bar's rule (styles.css: absolute at the top, padded, flex) and was drawn through the text; it is a plain line under it */
+:root[data-game-theme="u2050"] #content-progress .bar { position: static; display: block; padding: 0; }
+:root[data-game-theme="u2050"]:has(#content-progress[data-active="1"]) .sh-hudleft { max-width: calc(100vw - var(--sh-u) * 54 - 2 * max(28px, calc(var(--sh-u) * 36)) - var(--sh-dlchip-w)); }
+:root[data-game-theme="u2050"] .box { border-color: var(--ed-accent); background: var(--ed-accent-soft); }
+:root[data-game-theme="u2050"] .float-text { font-family: var(--sh-font-figures); color: var(--ed-ok); }
+:root[data-game-theme="u2050"] .pw-shortcuts { bottom: calc(var(--hud-h) + var(--sh-u) * 12); left: var(--sh-power-left); }
+:root[data-game-theme="u2050"] .pw-sc { width: var(--sh-power-w); }
+/* while the column is up, a mission's or a challenge's panel starts beside it: a long list of objectives never lies over a power (theme.css --sh-side-left) */
+:root[data-game-theme="u2050"]:has(.hud > .pw-shortcuts:not([hidden])) { --sh-side-left: calc(var(--sh-power-left) + var(--sh-power-w) + var(--sh-u) * 12); }
+:root[data-game-theme="u2050"] .pw-promo-btn { bottom: calc(var(--hud-h) + var(--sh-u) * 12); background: rgba(26, 27, 30, 0.94); border-color: var(--ed-line-2); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .pw-rank-mark { width: calc(var(--sh-u) * 15); height: calc(var(--sh-u) * 15); }
+:root[data-game-theme="u2050"] .pw-promo-btn.points { border-color: var(--ed-accent); color: var(--ed-accent); box-shadow: 0 0 0 0 var(--ed-accent); animation: pw-attention 1.6s ease-out infinite; }
+@keyframes pw-attention { 0% { box-shadow: 0 0 0 0 var(--ed-accent-soft, rgba(255, 140, 60, 0.5)); } 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+:root[data-game-theme="u2050"] .pw-badge { top: calc(var(--sh-u) * 64); background: rgba(26, 27, 30, 0.94); border-color: var(--ed-accent); color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .pw-promo { bottom: calc(var(--hud-h) + var(--sh-u) * 52); background: rgba(26, 27, 30, 0.97); border-color: var(--ed-line-2); }
+:root[data-game-theme="u2050"] .pw-timers { top: calc(var(--sh-u) * 64); }
+:root[data-game-theme="u2050"] .pw-timer { background: rgba(26, 27, 30, 0.9); border-left-color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .pw-timer.unpowered { border-left-color: #ff5a4a; }
+:root[data-game-theme="u2050"] .pw-timer.disabled { border-left-color: #9ad0ff; }
+:root[data-game-theme="u2050"] .pw-timer.dom { max-width: 190px; box-sizing: border-box; }
+:root[data-game-theme="u2050"] .pw-timer.dom.ours { border-left-color: var(--ed-ok); }
+:root[data-game-theme="u2050"] .pw-timer.dom.theirs { border-left-color: var(--ed-err); }
+:root[data-game-theme="u2050"] .pw-timer.dom .pw-timer-time { font-family: var(--sh-font-figures, inherit); }
+:root[data-game-theme="u2050"] .pw-timer.dom.ours .pw-timer-time { color: var(--ed-ok); }
+:root[data-game-theme="u2050"] .pw-timer.dom.theirs .pw-timer-time { color: #ff8a7a; }
+:root[data-game-theme="u2050"] .pw-timer.dom.ours .pw-timer-hold { background: var(--ed-ok); }
+:root[data-game-theme="u2050"] .pw-timer.dom.theirs .pw-timer-hold { background: var(--ed-err); }
+:root[data-game-theme="u2050"] .pw-banner { bottom: calc(var(--hud-h) + var(--sh-u) * 16); background: rgba(26, 27, 30, 0.94); border-color: var(--ed-warn); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .gla-tunnel { bottom: calc(var(--hud-h) + var(--sh-u) * 12); background: rgba(26, 27, 30, 0.96); border-color: var(--ed-line-2); }
+:root[data-game-theme="u2050"] .hud.skirmish .tuning { bottom: calc(var(--hud-h) + var(--sh-u) * 10); }
+
+/*
+  ── the promotion panel: 2050 cards (FI-7 P, powerUi.ts `cardPanel`) ──────────
+  A plate of the bar lifted over the field above the Rank button, with the faction's band and lamp as the hack picker has them. Read top down: the rank and, when one waits, the
+  points to spend (an outline tag in the signal orange, the one call to action); the bar to the next rank; then each level as two cards with "or" between them. A card is its
+  power's picture, its name, what it does and one status line. Taken wears a green outline tag; its rival goes grey and hatched and says which card was taken; a level not reached
+  keeps its words readable and names the rank that opens it. Orange marks only what can be clicked now: the pointer, keyboard focus and "Take it".
+  Narrower than 520 px the two cards stack and the "or" lies across the gap.
+*/
+:root[data-game-theme="u2050"] .pw-promo--cards {
+  --u: var(--sh-u);
+  --pc-art: max(56px, calc(var(--u) * 84));
+  right: calc(var(--u) * 12); bottom: calc(var(--hud-h) + max(44px, calc(var(--u) * 56)));
+  width: min(calc(100vw - var(--u) * 24 - 4px), max(540px, calc(var(--u) * 780)));
+  max-height: calc(100% - var(--hud-h) - max(44px, calc(var(--u) * 56)) - max(52px, calc(var(--u) * 64)));
+  overflow: auto; overscroll-behavior: contain; box-sizing: border-box; container-type: inline-size;
+  padding: calc(var(--u) * 22) calc(var(--u) * 24) calc(var(--u) * 24);
+  background: var(--ed-panel); border: 1px solid var(--hud-edge); border-top-color: var(--hud-edge-top); border-radius: var(--ed-radius); box-shadow: var(--ed-shadow);
+  font: 400 max(12px, calc(var(--u) * 14)) / 1.4 var(--ed-font); color: var(--ed-ink-2); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  animation: pw-pc-in 140ms var(--sh-ease) both;
+}
+:root[data-game-theme="u2050"] .pw-promo--cards *, :root[data-game-theme="u2050"] .pw-promo--cards *::before, :root[data-game-theme="u2050"] .pw-promo--cards *::after { box-sizing: border-box; }
+:root[data-game-theme="u2050"] .pw-promo--cards[data-faction]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: calc(var(--u) * 4); background: var(--band); opacity: 0.9; }
+@keyframes pw-pc-in { from { opacity: 0; transform: translateY(calc(var(--sh-u) * 8)); } }
+
+/* the head: lamp and rank, the points to spend, the close cross */
+:root[data-game-theme="u2050"] .pw-pc-head { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+:root[data-game-theme="u2050"] .pw-pc-title {
+  display: flex; align-items: center; gap: calc(var(--u) * 10); flex: 1 1 auto; min-width: 0; margin: 0;
+  font-weight: 800; font-size: max(20px, calc(var(--u) * 30)); line-height: 1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-game-theme="u2050"] .pw-promo--cards[data-faction] .pw-pc-title::before { content: ""; flex: none; width: max(7px, calc(var(--u) * 8)); height: max(7px, calc(var(--u) * 8)); background: var(--faction); }
+:root[data-game-theme="u2050"] .pw-pc-points {
+  flex: none; display: inline-flex; align-items: center; height: max(20px, calc(var(--u) * 24)); padding: 0 calc(var(--u) * 8);
+  border: 1px solid currentColor; border-radius: var(--ed-radius); color: var(--ed-accent);
+  font-weight: 700; font-size: max(11px, calc(var(--u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-game-theme="u2050"] .pw-pc-x {
+  flex: none; display: grid; place-items: center; width: max(30px, calc(var(--u) * 34)); height: max(30px, calc(var(--u) * 34)); padding: 0; margin-right: calc(var(--u) * -8);
+  background: transparent; border: 1px solid transparent; border-radius: var(--ed-radius); color: var(--ed-ink-3); cursor: pointer;
+}
+:root[data-game-theme="u2050"] .pw-pc-x:hover { background: var(--ed-panel-3); border-color: var(--sh-rule-3); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .pw-pc-x__glyph { display: block; width: max(14px, calc(var(--u) * 18)); height: max(14px, calc(var(--u) * 18)); }
+
+/* the rank's progress: the words, then a thin well filled in the faction's light */
+:root[data-game-theme="u2050"] .pw-pc-rank { margin-top: calc(var(--u) * 12); }
+:root[data-game-theme="u2050"] .pw-pc-progress { color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .pw-pc-progress b { font-weight: 700; color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .pw-promo--cards .pw-rank-bar { height: max(5px, calc(var(--u) * 6)); margin: calc(var(--u) * 8) 0 0; background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: 0; }
+:root[data-game-theme="u2050"] .pw-promo--cards .pw-rank-fill { background: var(--faction, var(--ed-ink-2)); }
+
+/* a level: its name and one line (choose one, or the rank that opens it), then the cards */
+:root[data-game-theme="u2050"] .pw-lvl { margin-top: calc(var(--u) * 20); padding-top: calc(var(--u) * 16); border-top: 1px solid var(--hud-rule); }
+:root[data-game-theme="u2050"] .pw-lvl-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: calc(var(--u) * 4) calc(var(--u) * 14); margin-bottom: calc(var(--u) * 12); }
+:root[data-game-theme="u2050"] .pw-lvl-name {
+  margin: 0; font-weight: 700; font-size: max(11px, calc(var(--u) * 13)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink);
+}
+:root[data-game-theme="u2050"] .pw-lvl-note { color: var(--sh-accent-hi); font-weight: 600; }
+:root[data-game-theme="u2050"] .pw-lvl.closed .pw-lvl-name { color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .pw-lvl.closed .pw-lvl-note { color: var(--ed-ink-2); font-weight: 500; }
+:root[data-game-theme="u2050"] .pw-lvl-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+:root[data-game-theme="u2050"] .pw-or { position: relative; display: grid; place-items: center; width: max(30px, calc(var(--u) * 44)); }
+:root[data-game-theme="u2050"] .pw-or::before { content: ""; position: absolute; top: calc(var(--u) * 6); bottom: calc(var(--u) * 6); left: 50%; width: 1px; background: var(--hud-rule); }
+:root[data-game-theme="u2050"] .pw-or > span {
+  position: relative; padding: calc(var(--u) * 5) 0; background: var(--ed-panel);
+  font-weight: 700; font-size: max(10px, calc(var(--u) * 11)); line-height: 1; font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-3);
+}
+
+/* a card: picture, then the name, what it does and its status line */
+:root[data-game-theme="u2050"] .pw-card {
+  position: relative; display: grid; grid-template-columns: var(--pc-art) minmax(0, 1fr); align-items: start; gap: calc(var(--u) * 14);
+  width: 100%; min-width: 0; margin: 0; padding: calc(var(--u) * 12); text-align: left;
+  background: var(--ed-panel-2); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink-2); font: inherit; cursor: default;
+  transition: border-color var(--sh-fast) var(--sh-ease), background var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .pw-card-art { position: relative; width: var(--pc-art); height: var(--pc-art); overflow: hidden; background: var(--sh-well); border: 1px solid var(--ed-line); }
+:root[data-game-theme="u2050"] .pw-card-art .cameo-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+:root[data-game-theme="u2050"] .pw-card-body { min-width: 0; padding-top: calc(var(--u) * 2); }
+:root[data-game-theme="u2050"] .pw-card-name {
+  font-weight: 800; font-size: max(16px, calc(var(--u) * 22)); line-height: 1.05; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+  overflow-wrap: anywhere;
+}
+:root[data-game-theme="u2050"] .pw-card-desc { margin-top: calc(var(--u) * 6); font-size: max(12px, calc(var(--u) * 14)); line-height: 1.4; color: var(--ed-ink-2); text-wrap: pretty; }
+:root[data-game-theme="u2050"] .pw-card-state { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 10); margin-top: calc(var(--u) * 10); font-size: max(12px, calc(var(--u) * 13)); line-height: 1.25; }
+:root[data-game-theme="u2050"] .pw-card-tag {
+  flex: none; display: inline-flex; align-items: center; height: max(20px, calc(var(--u) * 24)); padding: 0 calc(var(--u) * 8);
+  border: 1px solid currentColor; border-radius: var(--ed-radius);
+  font-weight: 700; font-size: max(11px, calc(var(--u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-game-theme="u2050"] .pw-card-state.tone-ok { color: var(--ed-ok); }
+:root[data-game-theme="u2050"] .pw-card-state.tone-take { color: var(--sh-accent-hi); font-weight: 650; }
+:root[data-game-theme="u2050"] .pw-card-state.tone-muted { color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .pw-card-state.tone-muted .pw-card-tag { color: var(--ed-ink-3); }
+
+/* open to take: the card lifts to the signal orange under the pointer and keyboard focus */
+:root[data-game-theme="u2050"] .pw-card.phase-available { cursor: pointer; border-color: var(--sh-rule-3); }
+:root[data-game-theme="u2050"] .pw-card.phase-available:hover { background: var(--ed-accent-soft); border-color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .pw-card.phase-available:active { filter: brightness(0.92); }
+:root[data-game-theme="u2050"] .pw-card:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+/* taken: the picture keeps its colour on the plate's own ground; the rival beside it is what goes grey */
+:root[data-game-theme="u2050"] .pw-card.phase-owned { border-color: var(--sh-rule-3); background: var(--ed-panel-3); }
+/* refused (the rival was taken, or a prerequisite is missing): grey picture under the hatch the bar's refused buttons wear, words a step down */
+:root[data-game-theme="u2050"] .pw-card:is(.phase-excluded, .phase-locked) { background: transparent; border-color: var(--ed-line); cursor: not-allowed; }
+:root[data-game-theme="u2050"] .pw-card:is(.phase-excluded, .phase-locked) .pw-card-art .cameo-img { filter: grayscale(1) brightness(0.42); }
+:root[data-game-theme="u2050"] .pw-card:is(.phase-excluded, .phase-locked) .pw-card-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(135deg, transparent 0 calc(var(--u) * 6), rgba(0, 0, 0, 0.32) calc(var(--u) * 6) calc(var(--u) * 12));
+}
+:root[data-game-theme="u2050"] .pw-card:is(.phase-excluded, .phase-locked) .pw-card-name { color: var(--ed-ink-2); }
+:root[data-game-theme="u2050"] .pw-card:is(.phase-excluded, .phase-locked, .phase-rankLocked) .pw-card-desc { color: var(--ed-ink-3); }
+/* not yet: a level the rank has not reached, or no point left; the words stay readable so the next choice can be planned */
+:root[data-game-theme="u2050"] .pw-card:is(.phase-rankLocked, .phase-noPoints) { background: transparent; border-color: var(--ed-line); }
+:root[data-game-theme="u2050"] .pw-card:is(.phase-rankLocked, .phase-noPoints) .pw-card-art .cameo-img { filter: grayscale(0.85) brightness(0.62); }
+
+/* three cards to a level (a general's ladder): three columns, the picture above the words, and a name never breaks inside a word */
+@container (min-width: 521px) {
+  :root[data-game-theme="u2050"] .pw-lvl-cards:has(> .pw-card:nth-of-type(3)) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); }
+  :root[data-game-theme="u2050"] .pw-lvl-cards:has(> .pw-card:nth-of-type(3)) > .pw-or { width: max(22px, calc(var(--u) * 28)); }
+  :root[data-game-theme="u2050"] .pw-lvl-cards:has(> .pw-card:nth-of-type(3)) > .pw-card { grid-template-columns: minmax(0, 1fr); align-content: start; gap: calc(var(--u) * 10); }
+  :root[data-game-theme="u2050"] .pw-lvl-cards:has(> .pw-card:nth-of-type(3)) .pw-card-name { font-size: max(15px, calc(var(--u) * 19)); overflow-wrap: break-word; }
+}
+
+@container (max-width: 520px) {
+  :root[data-game-theme="u2050"] .pw-lvl-cards { grid-template-columns: minmax(0, 1fr); }
+  :root[data-game-theme="u2050"] .pw-or { width: auto; height: max(28px, calc(var(--u) * 34)); }
+  :root[data-game-theme="u2050"] .pw-or::before { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 1px; }
+  :root[data-game-theme="u2050"] .pw-or > span { padding: 0 calc(var(--u) * 10); }
+}
+
+/*
+  ── the hack picker (ui/hackPicker.ts) ──────────────────────────────────────
+  A plate of the bar lifted over the field, centred above it: the faction's band along its top edge and its lamp before the title, as the bar has them. Read top down: what is
+  being launched and whether it is ready (an outline tag), the hack's three numbers now (hackers, length, cash share), then the target grid: one row per enemy, one column per
+  category, a rule before Cash (it takes money; the others shut buildings down). A cell is one click; hovering it lights its row's name and its column's head, so the target reads
+  as a cross-hair before the click. Signal orange marks the cell under the pointer and keyboard focus, nothing else.
+*/
+:root[data-game-theme="u2050"] .hk-picker {
+  --u: var(--sh-u);
+  left: 50%; top: calc((100% - var(--hud-h)) / 2); transform: translate(-50%, -50%);
+  display: block; min-width: 0; width: max-content; max-width: calc(100vw - var(--u) * 32); max-height: calc(100% - var(--hud-h) - var(--u) * 32); overflow: auto;
+  padding: calc(var(--u) * 22) calc(var(--u) * 24) calc(var(--u) * 18); box-sizing: border-box;
+  background: var(--ed-panel); border: 1px solid var(--hud-edge); border-top-color: var(--hud-edge-top); border-radius: var(--ed-radius); box-shadow: var(--ed-shadow);
+  font: 400 max(12px, calc(var(--u) * 14)) / 1.4 var(--ed-font); color: var(--ed-ink-2); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  animation: hk-in 140ms var(--sh-ease) both;
+}
+:root[data-game-theme="u2050"] .hk-picker[hidden] { display: none; }
+:root[data-game-theme="u2050"] .hk-picker *, :root[data-game-theme="u2050"] .hk-picker *::before { box-sizing: border-box; }
+:root[data-game-theme="u2050"] .hk-picker[data-faction]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: calc(var(--u) * 4); background: var(--band); opacity: 0.9; }
+@keyframes hk-in { from { opacity: 0; transform: translate(-50%, calc(-50% + var(--sh-u) * 8)); } }
+
+/* the head: lamp and title, the status tag, the close button */
+:root[data-game-theme="u2050"] .hk-head { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+:root[data-game-theme="u2050"] .hk-title {
+  display: flex; align-items: center; gap: calc(var(--u) * 10); flex: 1 1 auto; min-width: 0; margin: 0;
+  font-weight: 800; font-size: max(20px, calc(var(--u) * 30)); line-height: 1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-game-theme="u2050"] .hk-picker[data-faction] .hk-title::before { content: ""; flex: none; width: max(7px, calc(var(--u) * 8)); height: max(7px, calc(var(--u) * 8)); background: var(--faction); }
+:root[data-game-theme="u2050"] .hk-status {
+  flex: none; display: inline-flex; align-items: center; height: max(18px, calc(var(--u) * 22)); padding: 0 calc(var(--u) * 7);
+  border: 1px solid currentColor; border-radius: var(--ed-radius); color: var(--ed-ok);
+  font-weight: 700; font-size: max(11px, calc(var(--u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-game-theme="u2050"] .hk-status[data-tone="warn"] { color: var(--ed-warn); }
+:root[data-game-theme="u2050"] .hk-x {
+  flex: none; display: grid; place-items: center; width: max(30px, calc(var(--u) * 34)); height: max(30px, calc(var(--u) * 34)); padding: 0; margin-right: calc(var(--u) * -8);
+  background: transparent; border: 1px solid transparent; border-radius: var(--ed-radius); color: var(--ed-ink-3); cursor: pointer;
+}
+:root[data-game-theme="u2050"] .hk-x::after { content: none; }
+:root[data-game-theme="u2050"] .hk-x:hover { background: var(--ed-panel-3); border-color: var(--sh-rule-3); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .hk-x__glyph { display: block; width: max(14px, calc(var(--u) * 18)); height: max(14px, calc(var(--u) * 18)); }
+:root[data-game-theme="u2050"] .hk-lede { margin: calc(var(--u) * 8) 0 0; color: var(--ed-ink-2); }
+
+/* the hack's numbers now: three readouts parted by rules, as the economy plate's */
+:root[data-game-theme="u2050"] .hk-facts {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: calc(var(--u) * 16) 0 calc(var(--u) * 18);
+  padding: calc(var(--u) * 14) 0; border-top: 1px solid var(--hud-rule); border-bottom: 1px solid var(--hud-rule);
+}
+:root[data-game-theme="u2050"] .hk-fact { display: grid; gap: calc(var(--u) * 6); padding: 0 calc(var(--u) * 24) 0 0; }
+:root[data-game-theme="u2050"] .hk-fact + .hk-fact { padding-left: calc(var(--u) * 24); border-left: 1px solid var(--hud-rule); }
+:root[data-game-theme="u2050"] .hk-fact__k { font-weight: 650; font-size: max(11px, calc(var(--u) * 12)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .hk-fact__v { font-weight: 800; font-size: max(20px, calc(var(--u) * 28)); line-height: 1; font-stretch: var(--sh-stretch-display); color: var(--ed-ink); white-space: nowrap; }
+:root[data-game-theme="u2050"] .hk-fact__u { font-weight: 500; font-size: max(12px, calc(var(--u) * 14)); font-stretch: 100%; color: var(--ed-ink-3); }
+
+/* the target grid */
+:root[data-game-theme="u2050"] .hk-grid { overflow-x: auto; margin: 0 calc(var(--u) * -4); }
+:root[data-game-theme="u2050"] .hk-table { border-collapse: separate; border-spacing: calc(var(--u) * 5); }
+:root[data-game-theme="u2050"] .hk-corner, :root[data-game-theme="u2050"] .hk-col {
+  padding: 0 0 calc(var(--u) * 4); vertical-align: bottom;
+  font-weight: 650; font-size: max(10px, calc(var(--u) * 11)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3);
+  transition: color var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .hk-corner { text-align: left; }
+:root[data-game-theme="u2050"] .hk-col { text-align: center; min-width: max(48px, calc(var(--u) * 66)); }
+:root[data-game-theme="u2050"] .hk-col svg { display: block; width: max(13px, calc(var(--u) * 16)); height: max(13px, calc(var(--u) * 16)); margin: 0 auto calc(var(--u) * 5); }
+:root[data-game-theme="u2050"] :is(.hk-col--cash, .hk-cell--cash) { border-left: 1px solid var(--hud-rule); padding-left: calc(var(--u) * 10); }
+:root[data-game-theme="u2050"] .hk-who {
+  padding: 0 calc(var(--u) * 18) 0 0; text-align: left; white-space: nowrap;
+  font-weight: 650; font-size: max(12px, calc(var(--u) * 15)); color: var(--ed-ink-2); transition: color var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .hk-who > * { vertical-align: middle; }
+:root[data-game-theme="u2050"] .hk-swatch { width: max(10px, calc(var(--u) * 12)); height: max(10px, calc(var(--u) * 12)); margin: 0 calc(var(--u) * 10) 0 0; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+:root[data-game-theme="u2050"] .hk-who__emblem { display: inline-block; width: max(13px, calc(var(--u) * 16)); height: max(13px, calc(var(--u) * 16)); margin-right: calc(var(--u) * 8); color: var(--ed-ink-3); }
+:root[data-game-theme="u2050"] .hk-name { min-width: 0; font-weight: inherit; }
+:root[data-game-theme="u2050"] .hk-cell { padding: 0; }
+:root[data-game-theme="u2050"] .hk-cat {
+  display: grid; place-items: center; width: 100%; min-width: max(48px, calc(var(--u) * 66)); height: max(40px, calc(var(--u) * 52)); padding: 0;
+  background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink-2); cursor: pointer; font: inherit;
+  transition: border-color var(--sh-fast) var(--sh-ease), background var(--sh-fast) var(--sh-ease), color var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .hk-cat svg { display: block; width: max(18px, calc(var(--u) * 24)); height: max(18px, calc(var(--u) * 24)); }
+/* each target symbol's orange part (hackPicker.ts HACK_ACCENTS, solar.io's pick in docs/design/icon-picker.html); it stays orange on hover */
+:root[data-game-theme="u2050"] .hk-cat .hk-accent { color: var(--ed-accent); }
+:root[data-game-theme="u2050"] .hk-cat__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root[data-game-theme="u2050"] .hk-cat:hover { background: var(--ed-accent-soft); border-color: var(--ed-accent); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .hk-cat:active { filter: brightness(0.9); }
+:root[data-game-theme="u2050"] .hk-cat:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+/* the cross-hair: the hovered cell's row name and column head light up */
+:root[data-game-theme="u2050"] .hk-row:has(.hk-cat:is(:hover, :focus-visible)) .hk-who { color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(2) .hk-cat:is(:hover, :focus-visible)) th:nth-child(2),
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(3) .hk-cat:is(:hover, :focus-visible)) th:nth-child(3),
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(4) .hk-cat:is(:hover, :focus-visible)) th:nth-child(4),
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(5) .hk-cat:is(:hover, :focus-visible)) th:nth-child(5),
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(6) .hk-cat:is(:hover, :focus-visible)) th:nth-child(6),
+:root[data-game-theme="u2050"] .hk-table:has(td:nth-child(7) .hk-cat:is(:hover, :focus-visible)) th:nth-child(7) { color: var(--ed-accent); }
+
+/* the foot: Cancel, with its key */
+:root[data-game-theme="u2050"] .hk-foot { display: flex; justify-content: flex-end; margin-top: calc(var(--u) * 14); }
+:root[data-game-theme="u2050"] .hk-close {
+  display: inline-flex; align-items: center; gap: calc(var(--u) * 10); height: max(32px, calc(var(--u) * 40)); padding: 0 calc(var(--u) * 16);
+  background: var(--ed-panel-2); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink); cursor: pointer;
+  font: 700 max(12px, calc(var(--u) * 13)) / 1 var(--ed-font); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; text-transform: uppercase;
+}
+:root[data-game-theme="u2050"] .hk-close:hover { background: var(--ed-panel-3); border-color: var(--sh-rule-3); }
+:root[data-game-theme="u2050"] :is(.hk-close, .hk-x):focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+:root[data-game-theme="u2050"] .hk-kbd {
+  display: inline-flex; align-items: center; height: max(15px, calc(var(--u) * 19)); padding: 0 calc(var(--u) * 5); border: 1px solid var(--sh-rule-3); border-radius: var(--ed-radius);
+  font: 500 max(10px, calc(var(--u) * 11)) / 1 var(--ed-font-mono); letter-spacing: 0; text-transform: none; color: var(--ed-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-game-theme="u2050"] .cb-btn, .sh-bar > i, :root[data-game-theme="u2050"] .cb-heat-fill { transition: none; }
+  :root[data-game-theme="u2050"] .cb-heat[data-tone="over"] .cb-heat-fill { animation: none; }
+  :root[data-game-theme="u2050"] .hk-picker { animation: none; }
+  :root[data-game-theme="u2050"] .pw-promo--cards { animation: none; }
+  :root[data-game-theme="u2050"] .pw-card { transition: none; }
+}
+
+/*
+  2050 Taps (FI-5d, ui/tapUi.ts). Outline tags, the house status style (solar.io's guide 6: thin border, short uppercase words, the colour on the text and edge only), over the
+  structure on a graphite plate so they read on any ground. Your own Tap wears your faction light ("Tap · Siphon"); an enemy Tap your detector found is the error red ("Tapped").
+  A new tag rings once, then sits still. The readout beside the clock counts your Taps against the limit while you hold one.
+*/
+.tap-marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; font-family: var(--ed-font); -webkit-font-smoothing: antialiased; }
+.tap-mark {
+  position: absolute; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 6);
+  height: max(20px, calc(var(--sh-u) * 24)); padding: 0 calc(var(--sh-u) * 8); border: 1px solid currentColor; border-radius: var(--ed-radius);
+  background: rgba(19, 20, 23, 0.9); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  font-weight: 700; font-size: max(10px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+.tap-mark__lamp { flex: none; width: calc(var(--sh-u) * 7); height: calc(var(--sh-u) * 7); background: currentColor; }
+.tap-mark--mine { color: var(--faction, var(--ed-ink)); }
+.tap-mark--marked { color: var(--ed-err); }
+/* the ring a new tag draws once: an outline growing off the tag and fading, 1.6 s */
+.tap-mark--new::after {
+  content: ""; position: absolute; inset: -1px; border: 1px solid currentColor; border-radius: var(--ed-radius); animation: tap-ring 0.8s ease-out 2;
+}
+@keyframes tap-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.35, 1.9); } }
+@media (prefers-reduced-motion: reduce) { .tap-mark--new::after { animation: none; } }
+
+.sh-hudtaps {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 8); height: max(28px, calc(var(--sh-u) * 36)); padding: 0 calc(var(--sh-u) * 12);
+  background: rgba(26, 27, 30, 0.94); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink);
+  font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sh-hudtaps[hidden] { display: none; }
+.sh-hudtaps::before { content: ""; flex: none; width: calc(var(--sh-u) * 8); height: calc(var(--sh-u) * 8); background: var(--faction, var(--ed-ink-2)); }
+/* all Taps in use: the count takes the faction light's edge, so "no Tap left" reads without a second word */
+.sh-hudtaps[data-full] { border-color: var(--faction, var(--ed-line-2)); }
+
+/*
+  The guided first game (ui/theme2050/firstGame): the control-bar button the current step asks for, and the Cash readout while the harvest step watches it.
+  The button wears a ring in the signal (--sh-accent-hi) just outside its edge, and a pulse leaves the ring every 1.4 s, so it is found at a glance; the other buttons step back a
+  little while one is marked (a pointer over one brings it back), so the marked one is the brightest thing in the grid. Once pressed (lit: the player is placing it) the pulse
+  rests and the ring stays, as the next click is on the map. The Cash readout gets the same ring and pulse, and its label takes the signal. Under reduced motion nothing pulses: the ring is drawn with a steady glow.
+*/
+:root[data-game-theme="u2050"] .cb-btn.cb-btn--coach {
+  z-index: 1; border-color: var(--sh-accent-hi); outline: 2px solid var(--sh-accent-hi); outline-offset: 2px;
+  animation: cb-coach-pulse 1.4s var(--sh-ease) infinite;
+}
+@keyframes cb-coach-pulse {
+  0% { box-shadow: 0 0 0 3px rgba(255, 162, 77, 0.95), 0 0 calc(var(--u) * 14) calc(var(--u) * 3) rgba(255, 162, 77, 0.5); }
+  80%, 100% { box-shadow: 0 0 0 calc(var(--u) * 22) rgba(255, 162, 77, 0), 0 0 calc(var(--u) * 14) calc(var(--u) * 3) rgba(255, 162, 77, 0.12); }
+}
+:root[data-game-theme="u2050"] .cb-btn.cb-btn--coach.lit { animation: none; box-shadow: inset 0 0 0 2px var(--ed-accent); }
+:root[data-game-theme="u2050"] .cb-btn.cb-btn--coach.pending { animation: pw-pending 0.9s ease-in-out infinite; }
+:root[data-game-theme="u2050"] .cb-btn.cb-btn--coach .cb-btn-name { color: #fff; }
+:root[data-game-theme="u2050"] .cb-grid:has(> .cb-btn--coach) > .cb-btn:not(.cb-btn--coach):not(.empty) { filter: brightness(0.62) saturate(0.7); }
+:root[data-game-theme="u2050"] .cb-grid:has(> .cb-btn--coach) > .cb-btn:not(.cb-btn--coach):not(.empty):hover { filter: none; }
+:root[data-game-theme="u2050"] .sh-ro--coach { outline: 2px solid var(--sh-accent-hi); outline-offset: calc(var(--sh-u) * 4); animation: sh-ro-coach-pulse 1.4s var(--sh-ease) infinite; }
+:root[data-game-theme="u2050"] .sh-ro--coach > .sh-label { color: var(--sh-accent-hi); }
+@keyframes sh-ro-coach-pulse {
+  0% { box-shadow: 0 0 0 calc(var(--sh-u) * 4) rgba(255, 162, 77, 0.6); }
+  75%, 100% { box-shadow: 0 0 0 calc(var(--sh-u) * 20) rgba(255, 162, 77, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-game-theme="u2050"] .cb-btn.cb-btn--coach { animation: none; box-shadow: 0 0 0 calc(var(--u) * 6) rgba(255, 162, 77, 0.35); }
+  :root[data-game-theme="u2050"] .cb-btn.cb-btn--coach.lit { box-shadow: inset 0 0 0 2px var(--ed-accent), 0 0 0 calc(var(--u) * 6) rgba(255, 162, 77, 0.35); }
+  :root[data-game-theme="u2050"] .cb-btn.cb-btn--coach.pending { animation: none; }
+  :root[data-game-theme="u2050"] .sh-ro--coach { animation: none; box-shadow: 0 0 0 calc(var(--sh-u) * 8) rgba(255, 162, 77, 0.3); }
+}
+
+/* In a match (and a replay) a drag that starts on a panel does nothing: no panel text gets highlighted, which then stayed lit over the next game. Fields still select. */
+:root[data-game-theme="u2050"]:not([data-shell]) body, :root[data-game-theme="u2050"][data-shell="replay"] body { -webkit-user-select: none; user-select: none; }
+:root[data-game-theme="u2050"] body :is(input, textarea, [contenteditable]:not([contenteditable="false"])) { -webkit-user-select: text; user-select: text; }

@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-b-sell",
+  "description": "A USA barracks (cost 600, refund 0: sells for 600 x SellPercentage 50% = 300) and a USA supply center (refund 400: sells for 400). Both are sold at tick 5. EA's sell list: the construction percent starts at 99.9, falls by 100/90 per tick after a 45-tick scaffold delay, and at -50 the owner is paid and the object destroyed: 45 + ceil((99.9 + 50) / 1.1111) = 45 + 135 = 180 ticks, so the money arrives on tick 184 and the objects are destroyed on tick 185.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        60,
+        40
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "fx.Barracks",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "center",
+      "template": "fx.BUsaCenter",
+      "owner": "usa",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "sell",
+      "objects": [
+        "barracks",
+        "center"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 205
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 10000,
+      "atTick": 183
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 10700,
+      "atTick": 184
+    },
+    {
+      "check": "event",
+      "type": "sold",
+      "count": 1,
+      "where": {
+        "id": "barracks",
+        "refund": 300
+      }
+    },
+    {
+      "check": "event",
+      "type": "sold",
+      "count": 1,
+      "where": {
+        "id": "center",
+        "refund": 400
+      }
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "sold",
+        "where": {
+          "id": "barracks"
+        }
+      },
+      "to": {
+        "event": "objectDestroyed",
+        "where": {
+          "id": "barracks"
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "alive",
+      "ref": "barracks",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "center",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "45a48ddd",
+      "1c2b5b93",
+      "578a2fa1",
+      "1b7fd59f",
+      "0f766db1",
+      "3c864b03"
+    ]
+  }
+}

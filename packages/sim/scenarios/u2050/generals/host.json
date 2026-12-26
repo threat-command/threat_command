@@ -1,0 +1,372 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.host",
+  "description": "The Host (K12): a Kiln player with the Host general and one with none (Standard) each have power, a Command Bunker, a Drill Yard, an Assembly Plant and $100,000, and are told to train a Forge Crawler and one order of Levies. The Host builds the Forge Crawler and Standard refuses it (one notInCommandSet); the Host's order comes out as three Levies, Standard's as two, and the Host's are born half hot (50 of the 100 heat cap: infantry leave production at half heat) where Standard's are cold. Levies build 25 percent faster: the Host's first Levy is out at tick 137 (6 s less a quarter, 4.5 s) and its third at 155, and Standard's first is not out until 182. Fails when the Crawler is refused or built by Standard, when the Host order is not three Levies (and Standard's two), or when the Levies are cold or no faster.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHost"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "asA",
+      "template": "u2050.Airstrip",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "rigA",
+      "template": "u2050.Rigger",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        1600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "asC",
+      "template": "u2050.Airstrip",
+      "owner": "c",
+      "pos": [
+        800,
+        1450
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        1450
+      ]
+    },
+    {
+      "ref": "rigC",
+      "template": "u2050.Rigger",
+      "owner": "c",
+      "pos": [
+        700,
+        1700
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "apA"
+      ],
+      "template": "u2050.ForgeCrawler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "dyA"
+      ],
+      "template": "u2050.Levy",
+      "count": 1,
+      "as": "levyA"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.ForgeCrawler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "dyC"
+      ],
+      "template": "u2050.Levy",
+      "count": 1,
+      "as": "levyC"
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ForgeCrawler",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ForgeCrawler",
+      "player": "c",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Levy",
+      "player": "a",
+      "count": 3
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Levy",
+      "player": "c",
+      "count": 2
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "atTick": 160,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Levy",
+      "atTick": 160,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "levyA",
+      "field": "heat",
+      "atTick": 140,
+      "min": 49.9,
+      "max": 50.1
+    },
+    {
+      "check": "object",
+      "ref": "levyC",
+      "field": "heat",
+      "atTick": 185,
+      "min": -0.1,
+      "max": 0.1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "99871324",
+      "3e074488",
+      "5d348ae6",
+      "3ab3299e",
+      "f4b2f309",
+      "ac0336e6",
+      "6f820203",
+      "bcbbb1f8",
+      "8cba4401",
+      "9f021404",
+      "042e186d",
+      "de2e7e76",
+      "b4bc0a62",
+      "2aeef1e0",
+      "a37216d6",
+      "90f7b96f",
+      "8f6e51f8",
+      "415725bb",
+      "c2d3b04c",
+      "9b985aa3"
+    ]
+  }
+}

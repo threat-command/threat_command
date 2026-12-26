@@ -1,0 +1,263 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.null-directive-firewall",
+  "description": "P4: five Argent hackers against a Null Directive player holding its Firewall I (u2050.Upgrade_FirewallI, listed by its Core's hack module): 150 ticks become 112, the same rule as every other faction's. The hack uplink is owned from the start (the purchase has its own scenarios: unlock-*). hackEnded follows exactly once, on the tick the outage ends. hackEnded follows exactly once, on the tick the outage ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_FirewallI"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.Intake",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.Fabricator",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.Sentinel",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.Core",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 411
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 412
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": true,
+      "atTick": 411
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 412
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "durationTicks": 112
+      }
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 412,
+      "maxTick": 412
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "90333ceb",
+      "26a2b969",
+      "40edd48c",
+      "41014b3e",
+      "7e240e50",
+      "0346485c",
+      "5e441350",
+      "2e81c612",
+      "2d29206b",
+      "727f70af",
+      "8a79358f",
+      "6d1e4e6f",
+      "410afb80",
+      "4e1252fc",
+      "1248c249",
+      "908cd655",
+      "f06e96e4",
+      "8320887e",
+      "8447420b",
+      "837e5fd4"
+    ]
+  }
+}

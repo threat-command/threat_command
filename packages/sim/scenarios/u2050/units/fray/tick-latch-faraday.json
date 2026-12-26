@@ -1,0 +1,159 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.tick-latch-faraday",
+  "description": "FI-6c-8 proof (the Latch is refused in a Faraday field, docs/components/latch.md): two Fray Ticks (t1, t2) are ordered onto two Kiln Riggers at tick 5. The Rigger beside the Kiln Static (v1, 60 from it) is inside its 150 field: the order is refused invalidTarget and v1 is never disabled. The Rigger 700 away (v2) is outside it and is latched: disabled at tick 150. Fails when the Static has no Faraday aura: both Ticks latch, nothing is refused.",
+  "seed": 63,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t1",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        800,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v1",
+      "template": "u2050.Rigger",
+      "owner": "k",
+      "pos": [
+        900,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v2",
+      "template": "u2050.Rigger",
+      "owner": "k",
+      "pos": [
+        900,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Static",
+      "owner": "k",
+      "pos": [
+        940,
+        340
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enterAndCollide",
+      "objects": [
+        "t1"
+      ],
+      "target": "v1",
+      "kind": "latch"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enterAndCollide",
+      "objects": [
+        "t2"
+      ],
+      "target": "v2",
+      "kind": "latch"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      }
+    },
+    {
+      "check": "object",
+      "ref": "v1",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "v2",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 150
+    },
+    {
+      "check": "alive",
+      "ref": "t1",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ac7f0831",
+      "2f3ba9d3",
+      "2fb895a9",
+      "7923e03e",
+      "1463b664",
+      "bd76997b",
+      "c8c31655",
+      "cf56c970",
+      "f9ae6192",
+      "af98dd76"
+    ]
+  }
+}

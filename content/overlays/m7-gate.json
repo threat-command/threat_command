@@ -1,0 +1,31 @@
+{
+  "schema": "gen.overlay/1",
+  "id": "m7-gate",
+  "label": "M7 gate: cheaper Crusader, longer Tomahawk",
+  "description": "The Milestone 7 gate overlay (plan AC1.2, AC3.1, AC3.2): the Crusader costs 675 instead of 900 and the Tomahawk missile reaches 402.5 instead of 350.",
+  "targets": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "source": {
+    "tool": "hand",
+    "ref": null,
+    "exportedAt": "2026-10-19T00:00:00Z"
+  },
+  "patches": [
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "zh.AmericaTankCrusader",
+      "path": "cost.money",
+      "value": 675
+    },
+    {
+      "op": "mul",
+      "kind": "weapons",
+      "entry": "zh.TomahawkMissileWeapon",
+      "path": "range",
+      "value": 1.15
+    }
+  ]
+}

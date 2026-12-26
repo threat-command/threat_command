@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-drones",
+  "description": "A Crusader-like tank (fxc.Crusader) gets the drone upgrade at tick 5: its upgrade.spawn runs the OCL, which makes a Battle Drone and tells it its master (ObjectCreationList.cpp:1009). BASIS (SlavedUpdate.cpp:93-167): one drone exists from the upgrade on; the tank is killed at tick 100 and the drone, deciding every 7 ticks, finds its master dead, is made unmanned and crashes: none left by tick 110.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fxc.Crusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "tank"
+      ],
+      "upgrade": "fxc.UpgDrone",
+      "on": true
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 130
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 0,
+      "max": 0,
+      "atTick": 4
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 1,
+      "max": 1,
+      "atTick": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 1,
+      "max": 1,
+      "atTick": 99
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 0,
+      "max": 0,
+      "atTick": 110
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f6e048fe",
+      "7a517af2",
+      "8d9211ca",
+      "a1316c4d"
+    ]
+  }
+}

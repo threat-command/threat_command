@@ -1,0 +1,456 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.ark-thrown-clear",
+  "description": "Ark (Field Manual: riders are thrown clear when it is destroyed): a Fray Ark holds eight Partisans (p1 to p8) and a Fray Bandit holds two (q1, q2); each is ordered in at tick 5 and is inside by tick 250 (contained checks). Both carriers are destroyed at tick 300. The eight Partisans come out of the Ark alive at full health (85), within 70 of the wreck and at least 20 apart from tick 301 on (a Partisan is 20 wide); the Bandit's riders die with it, as every other transport's do. Fails when the Ark's container has damagePercentToUnits 100: the riders die in the wreck.",
+  "seed": 93,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ar",
+      "template": "u2050.Ark",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        520,
+        680
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        540,
+        680
+      ]
+    },
+    {
+      "ref": "p3",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        560,
+        680
+      ]
+    },
+    {
+      "ref": "p4",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        580,
+        680
+      ]
+    },
+    {
+      "ref": "p5",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        600,
+        680
+      ]
+    },
+    {
+      "ref": "p6",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        620,
+        680
+      ]
+    },
+    {
+      "ref": "p7",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        640,
+        680
+      ]
+    },
+    {
+      "ref": "p8",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        660,
+        680
+      ]
+    },
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "q1",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        980,
+        680
+      ]
+    },
+    {
+      "ref": "q2",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        1000,
+        680
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "target": "ar"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "q1",
+        "q2"
+      ],
+      "target": "bd"
+    },
+    {
+      "tick": 300,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "ar"
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "bd"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "contained",
+      "ref": "p1",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p2",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p3",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p4",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p5",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p6",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p7",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "p8",
+      "in": "ar",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "q1",
+      "in": "bd",
+      "atTick": 250
+    },
+    {
+      "check": "contained",
+      "ref": "q2",
+      "in": "bd",
+      "atTick": 250
+    },
+    {
+      "check": "alive",
+      "ref": "ar",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "p1",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p1",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p1",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p2",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p2",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p2",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p3",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p3",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p3",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p4",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p4",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p4",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p5",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p5",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p5",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p6",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p6",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p6",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p7",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p7",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p7",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "p8",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "p8",
+      "min": 85,
+      "max": 85
+    },
+    {
+      "check": "position",
+      "ref": "p8",
+      "near": [
+        600,
+        600
+      ],
+      "within": 70
+    },
+    {
+      "check": "alive",
+      "ref": "bd",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "q1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "q2",
+      "is": false
+    },
+    {
+      "check": "minSeparation",
+      "owner": "f",
+      "fromTick": 301,
+      "distance": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "12ac8d02",
+      "0897adef",
+      "b7aab4dd",
+      "6bb06ecf",
+      "94caef20",
+      "bc595c3b",
+      "2f646d4f",
+      "3094bb5f",
+      "25e053ab",
+      "0f46ccd1",
+      "c40e1d62",
+      "de8ff092",
+      "c38907da",
+      "365ca990"
+    ]
+  }
+}

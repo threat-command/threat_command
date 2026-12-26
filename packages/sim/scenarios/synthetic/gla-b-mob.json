@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-mob",
+  "description": "mobMemberSlaved (EA MobMemberSlavedUpdate): members stay with a moving nexus. BASIS: MustCatchUpRadius is 40, so a member more than 40 (3-D, centre to centre) from the nexus runs to it, panic set when it lags; a member acts every 16th tick. The nexus reclaims the three members placed beside it (one per 9-tick exit delay) and is ordered 300 units east at tick 60; by tick 900 (it walks 30 per second: 300 units in 300 ticks, so it has long arrived; its own crowd keeps it within 60 of the point) every member stands near it: within 100 of (600,300), where a member that ignored the radius would still be near x = 300. (The unit test pins the 40 radius itself.)",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nexus",
+      "template": "fxgb.Nexus",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "m1",
+      "template": "fxgb.Member",
+      "owner": "gla",
+      "pos": [
+        280,
+        330
+      ]
+    },
+    {
+      "ref": "m2",
+      "template": "fxgb.Member",
+      "owner": "gla",
+      "pos": [
+        295,
+        330
+      ]
+    },
+    {
+      "ref": "m3",
+      "template": "fxgb.Member",
+      "owner": "gla",
+      "pos": [
+        310,
+        330
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 60,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "nexus"
+      ],
+      "to": [
+        600,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "nexus",
+      "near": [
+        600,
+        300
+      ],
+      "within": 60
+    },
+    {
+      "check": "position",
+      "ref": "m1",
+      "near": [
+        600,
+        300
+      ],
+      "within": 100
+    },
+    {
+      "check": "position",
+      "ref": "m2",
+      "near": [
+        600,
+        300
+      ],
+      "within": 100
+    },
+    {
+      "check": "position",
+      "ref": "m3",
+      "near": [
+        600,
+        300
+      ],
+      "within": 100
+    },
+    {
+      "check": "alive",
+      "ref": "m1"
+    },
+    {
+      "check": "alive",
+      "ref": "m2"
+    },
+    {
+      "check": "alive",
+      "ref": "m3"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0abaeada",
+      "bd03717c",
+      "4acfd7a2",
+      "a37cf13e",
+      "280b563a",
+      "0b9b04e3",
+      "d6e629e6",
+      "f87c2e72",
+      "31bb1f46",
+      "662cda23",
+      "37253bf2",
+      "074cfc40",
+      "bfa86a0c",
+      "ace02537",
+      "463f8428",
+      "0cfd30f2",
+      "2b21f334",
+      "5ce6001b",
+      "014a934a",
+      "85a6aa7f",
+      "b6100343",
+      "8b94c643",
+      "2e065db3",
+      "d20f87a7",
+      "7904272b",
+      "d3eac06a",
+      "8751ee44",
+      "21923fc1",
+      "f5cdc323",
+      "95b21897"
+    ]
+  }
+}

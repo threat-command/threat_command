@@ -1,0 +1,239 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.talon-reload",
+  "description": "Skyward U1: a Talon flies home to reload. One Argent Talon beside its Flight Deck is ordered at an unarmed Kiln Bison (535 health) 500 away at tick 5 and again at tick 900. Each order is one sortie: take off, fire the clip of two missiles (48 each), land and park to re-arm (autoReload returnToBase, a clip reload of 3 s). Two orders, four missiles, two landings, and 192 of the Bison's 535 health gone. Fails when the Talon keeps firing without landing (a Mesh reload, or a clip that never empties) or never flies again.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 66,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "talon",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        560,
+        560
+      ]
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talon"
+      ],
+      "target": "bison"
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talon"
+      ],
+      "target": "bison"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "talon",
+        "weapon": "u2050.Weapon_TalonMissile"
+      },
+      "minTick": 0,
+      "maxTick": 899,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "where": {
+        "aircraft": "talon",
+        "airfield": "fd"
+      },
+      "minTick": 0,
+      "maxTick": 899,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "talon",
+        "weapon": "u2050.Weapon_TalonMissile"
+      },
+      "minTick": 900,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "tookOff",
+      "where": {
+        "aircraft": "talon",
+        "airfield": "fd"
+      },
+      "minTick": 900,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "where": {
+        "aircraft": "talon",
+        "airfield": "fd"
+      },
+      "minTick": 900,
+      "count": 1
+    },
+    {
+      "check": "health",
+      "ref": "bison",
+      "min": 342.5,
+      "max": 343.5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "dcdcac7a",
+      "cf4987d7",
+      "23fa23b4",
+      "ccdfb8de",
+      "6a273901",
+      "c409f4c8",
+      "cf923a5a",
+      "a32a40b6",
+      "d5534065",
+      "b2c85d32",
+      "d7fb6463",
+      "22e1ce06",
+      "4d4a8c66",
+      "b67cf7e0",
+      "1d5905f9",
+      "ad194e44",
+      "f26e1acb",
+      "a318a077",
+      "5f3c9ca8",
+      "1d8db9d1",
+      "038b3706",
+      "024c5711",
+      "c53a477d",
+      "efff1de2",
+      "45f46eb3",
+      "fad90a33",
+      "d5e41a8a",
+      "0187126d",
+      "a0a303f0",
+      "6c7c09c4",
+      "8309a0f2",
+      "9ba59466",
+      "a4ec1c55",
+      "4d229b1a",
+      "9c04355a",
+      "14fddbe8",
+      "ca6c1310",
+      "ed3dfa54",
+      "0df47261",
+      "df1c2483",
+      "8a067699",
+      "bd9430e1",
+      "602b27d1",
+      "ed26d6e7",
+      "dd156e78",
+      "e799353e",
+      "a3589e9b",
+      "435df8d1",
+      "b399ef47",
+      "d4f7c830",
+      "d2349e49",
+      "7f9ff9c2",
+      "da943c25",
+      "82d80fb3",
+      "51db705d",
+      "8cf4fcd0",
+      "dd28ecfa",
+      "f669dcf9",
+      "d0736cf7",
+      "12917f2d"
+    ]
+  }
+}

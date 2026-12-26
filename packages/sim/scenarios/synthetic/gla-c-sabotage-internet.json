@@ -1,0 +1,153 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-internet",
+  "description": "A Saboteur shuts an Internet Center (EA SabotageInternetCenterCrateCollide.cpp). BASIS: SabotageDuration 15,000 ms = 450 ticks; the contact T is within 150 ticks of the order at tick 3, so the centre is disabled at tick 300 and enabled again at tick 800 (T + 450 <= 600).",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        510,
+        600
+      ]
+    },
+    {
+      "ref": "net",
+      "template": "fxgc.Net",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "net",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 850
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "net",
+      "field": "disabled",
+      "is": false,
+      "atTick": 2
+    },
+    {
+      "check": "object",
+      "ref": "net",
+      "field": "disabled",
+      "is": true,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "net",
+      "field": "disabled",
+      "is": false,
+      "atTick": 800
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "internetCenter"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6fc70d7e",
+      "e9f9c923",
+      "9ac6257d",
+      "1ce97577",
+      "e6488341",
+      "9b6dde1c",
+      "50f0153d",
+      "7276662b",
+      "d87f3a1c",
+      "c7cf203a",
+      "40d89fe0",
+      "774e39ae",
+      "c31caa14",
+      "06a20752",
+      "0f8421d8",
+      "09366a86",
+      "84f83f69",
+      "ef18379a",
+      "f66744b8",
+      "e35beba6",
+      "ca7a32a4",
+      "37adae32",
+      "bb6d23d0",
+      "eb2dc71e",
+      "e9d1813c",
+      "f11e7221",
+      "5e488907",
+      "23ba831d"
+    ]
+  }
+}

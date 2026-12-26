@@ -1,0 +1,250 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.lancer-ambush",
+  "description": "Argent pass, B2: the Lancer's Overwatch also ambushes vehicles (solar.io, go-forward review 2026-12-12, 'Point defence'). Three arenas 450 apart, each a Lancer at (x,300) and an unarmed Kiln walker at (x,540), 240 away and out of the missile's 175 range. A: the Lancer presses Overwatch at tick 31, so it is primed from tick 121 and fires nothing meanwhile; at tick 100 a Hauler (vehicle, 265 health) walks to (x,330). Its first missile (launched tick 184, landing 193) is the primed one and does 110, double the 55 of a plain missile (the Hauler's armour does not reduce armorPiercing); the next two (landing 251 and 317) are plain 55s, leaving 155, 100 and 45, and the one after kills it. B: the same, with a Tinker (infantry, 80 health) walking in: the stance fires nothing, so the Tinker keeps all 80 health to the end. C: the control, a Lancer that never presses Overwatch and a Hauler walking in: its first missile (landing 200) is plain, 55, leaving 210. Fails when Overwatch refuses vehicles (A takes no damage), when it fires at infantry (B loses health), when the first missile is not primed (A's first hit is 55, not 110) or when the stance changes what a Lancer that is not on it does (C's first hit is not 55).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "la",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        150,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fa",
+      "template": "u2050.Hauler",
+      "owner": "b",
+      "pos": [
+        150,
+        540
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "lb",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fb",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        600,
+        540
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "lc",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        1050,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fc",
+      "template": "u2050.Hauler",
+      "owner": "b",
+      "pos": [
+        1050,
+        540
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "la"
+      ],
+      "power": "u2050.Ability_LancerOverwatch"
+    },
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "lb"
+      ],
+      "power": "u2050.Ability_LancerOverwatch"
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "fa"
+      ],
+      "to": [
+        150,
+        330
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "fb"
+      ],
+      "to": [
+        600,
+        330
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "fc"
+      ],
+      "to": [
+        1050,
+        330
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "fa",
+      "field": "health",
+      "min": 154.99,
+      "max": 155.01,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "fa",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 260
+    },
+    {
+      "check": "object",
+      "ref": "fa",
+      "field": "health",
+      "min": 44.99,
+      "max": 45.01,
+      "atTick": 320
+    },
+    {
+      "check": "alive",
+      "ref": "fa",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "fb",
+      "field": "health",
+      "min": 79.99,
+      "max": 80.01,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "fb",
+      "field": "health",
+      "min": 79.99,
+      "max": 80.01,
+      "atTick": 400
+    },
+    {
+      "check": "alive",
+      "ref": "fb",
+      "is": true
+    },
+    {
+      "check": "object",
+      "ref": "fc",
+      "field": "health",
+      "min": 209.99,
+      "max": 210.01,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "fc",
+      "field": "health",
+      "min": 154.99,
+      "max": 155.01,
+      "atTick": 260
+    },
+    {
+      "check": "alive",
+      "ref": "la",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bc73165a",
+      "f55bfbe6",
+      "2cb0dae6",
+      "2eb25a46",
+      "b00f7a1c",
+      "c01e1393",
+      "f9d56367",
+      "bcb11992",
+      "a9adba38",
+      "829332fa",
+      "b7504dc0",
+      "c6d51994",
+      "b0176be7"
+    ]
+  }
+}

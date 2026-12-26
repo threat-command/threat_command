@@ -1,0 +1,118 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-demo-destroyed",
+  "description": "The Demolitions upgrade (Demo_Upgrade_SuicideBomb) makes a Demo Kell explode (the Rebel carries the same two modules; the Kell is used because his rifle is SNIPER and StructureArmor says SNIPER 0 percent, so he scratches nothing before he dies) when he dies of anything but a suicide (ModuleTag999 death.fireWeapon, triggeredBy the upgrade, every death type but SUICIDED, deathWeapon Demo_DestroyedWeapon: PrimaryDamage 50 within 60, SecondaryDamage 10 within 70, EXPLOSION, RadiusDamageAffects SELF ENEMIES NEUTRALS SUICIDE NOT_SIMILAR, so allies are spared). BASIS: the Kell stands at (672, 600), 28 from the centre of a USA Power Plant (800 health, StructureArmor EXPLOSION 100 percent, a 22 x 30 box) and so inside its bounding sphere: the primary 50 applies; a GLA Worker (100 health, unarmed) 40 away from the blast is an ally of the dying Kell and takes nothing. The Kell is killed at tick 5 (debug.kill, death type NORMAL), the weapon fires on that death: the Power Plant is left with 800 - 50 = 750 health, the Worker with its 100. This scenario owns the upgrade.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLADemolitionGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ],
+      "upgrades": [
+        "zh.Demo_Upgrade_SuicideBomb"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "reb",
+      "template": "zh.Demo_GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        672,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "ally",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        660,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "reb"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "reb",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 750
+    },
+    {
+      "check": "object",
+      "ref": "ally",
+      "field": "health",
+      "is": 100
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "plant",
+        "damageType": "explosion"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ee3fc0f9",
+      "03520ff6"
+    ]
+  }
+}

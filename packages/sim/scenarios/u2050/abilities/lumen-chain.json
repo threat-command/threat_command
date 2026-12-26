@@ -1,0 +1,139 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.lumen-chain",
+  "description": "FI-6a-4 proof (the Lumen's chain): an Argent Lumen is ordered to shoot the first of four Kiln Flints (aircraft, 280 health) hovering 60, 80 and 160 apart in a line, 180 away. Its first beam (14 damage, at tick 9) hits the first Flint for 14, chains to the second (60 from it) for 75 percent (10.5) and on to the third (80 from the second) for 50 percent (7); the fourth, 160 from the third, is out of the 120 reach and untouched: 266, 244.5, 273 and 280 at tick 10 (before the second beam). Fails when the Lumen has no chain: the second and third stay at 280.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 34,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lm",
+      "template": "u2050.Lumen",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        480,
+        500
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        480,
+        560
+      ]
+    },
+    {
+      "ref": "f3",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        480,
+        640
+      ]
+    },
+    {
+      "ref": "f4",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        480,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lm"
+      ],
+      "target": "f1"
+    }
+  ],
+  "run": {
+    "maxTicks": 40
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "health",
+      "min": 265.99,
+      "max": 266.01,
+      "atTick": 10
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "health",
+      "min": 269.49,
+      "max": 269.51,
+      "atTick": 10
+    },
+    {
+      "check": "object",
+      "ref": "f3",
+      "field": "health",
+      "min": 272.99,
+      "max": 273.01,
+      "atTick": 10
+    },
+    {
+      "check": "object",
+      "ref": "f4",
+      "field": "health",
+      "min": 279.99,
+      "max": 280.01,
+      "atTick": 10
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e6adb47f"
+    ]
+  }
+}

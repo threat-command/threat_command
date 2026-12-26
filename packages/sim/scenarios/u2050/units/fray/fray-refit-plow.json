@@ -1,0 +1,238 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-refit-plow",
+  "description": "Fray scrap refit, card C3 (the Plow): a Kiln Ram is destroyed at tick 5 and leaves a wreck of 157 scrap. The Tinker (a) gathers it. At tick 700 the Magpie m1 (a) is fitted with the Plow (80 scrap) beside the Fray Chop Shop: scrap 157 - 80 = 77. The Magpie m2 (a), with no Plow, stands 250 further south on the same line. Two Kiln Hails (h1, h2) start 380 east of them, out of range, and at tick 720 are ordered to attack m1 and m2 from the east, the Magpies front (they face east). Each Hail fires its gun once at its Magpie: 11 damage (the weapon primary). The fitted Magpie (400 health) takes 60 percent of its shot, 6.6, and is left at 393.4; the other takes 11 and is left at 389. Fails when the Plow is not fitted (no 77 scrap left), when the fitted Magpie takes as much as the other, or when the Hails do not fire.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 137,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m1",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        420,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        420,
+        650
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shop",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        420,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        800,
+        650
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#8"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "m1"
+      ],
+      "kit": "u2050.Upgrade_Plow"
+    },
+    {
+      "tick": 720,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "h1"
+      ],
+      "target": "m1"
+    },
+    {
+      "tick": 720,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "h2"
+      ],
+      "target": "m2"
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 77,
+      "atTick": 710
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "m1"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "m2"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "m1",
+      "field": "health",
+      "min": 393.39,
+      "max": 393.41,
+      "atTick": 800
+    },
+    {
+      "check": "object",
+      "ref": "m2",
+      "field": "health",
+      "min": 388.99,
+      "max": 389.01,
+      "atTick": 800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3f1f2f5d",
+      "25cbcfaa",
+      "684e5ca3",
+      "b3f4b5a4",
+      "604f7dda",
+      "f372a3ff",
+      "8dabf461",
+      "f8bf765a",
+      "7d40f2c5",
+      "d598d22b",
+      "b0df35cb",
+      "601d4c1d",
+      "6c0529c1",
+      "e9b7f1fd",
+      "5b77917e",
+      "4358ca6e",
+      "866bec81",
+      "4bb23c46",
+      "94497c19",
+      "c4adac2d",
+      "540402ec",
+      "5e693f6d",
+      "8ed48fab",
+      "2fe41c06",
+      "c874bee6",
+      "844d410c"
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.blockhouse-vs-2-sabres-human",
+  "description": "Rules pass task B: the same fight with the Blockhouse owned by a human player (no computer controller). A structure only auto-acquires targets within its weapon range of its centre, and a tank stops at its own range from the footprint edge, so the casemate gun must reach past that. Target: it fires and kills two main battle tanks.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "010de956",
+      "88b586f8",
+      "0bcc6a62",
+      "ee97f558",
+      "fed35a33",
+      "e6528dc2",
+      "45fa029e",
+      "9594af69",
+      "1c2e7814",
+      "e731fa88",
+      "286f9181",
+      "c1e45309",
+      "cd3f1fc7",
+      "3cc7e762",
+      "583f75dd",
+      "fd334f65",
+      "95b3a74e",
+      "00935049",
+      "018d0410",
+      "3d1fd1db",
+      "33352b29",
+      "6adc1a39",
+      "745feeb2",
+      "7000b9a9",
+      "452d6600",
+      "4b4fda0c",
+      "0d22ed4d",
+      "956de93a",
+      "06ecda39",
+      "0f84951d",
+      "31c6b761",
+      "1e069875",
+      "2d19a172",
+      "be89e689",
+      "ca759214",
+      "7b552197",
+      "c95e53ee",
+      "140c0ddb",
+      "1d869438",
+      "161aca77",
+      "65c353d6",
+      "fa454213",
+      "575732db",
+      "e638d4d1",
+      "a105e399",
+      "3c5489d7",
+      "6fd9badb",
+      "68bdd3a1",
+      "b2e31cb0",
+      "9ca20703",
+      "a4e18f76",
+      "ae0aa97c",
+      "d89f9403",
+      "79739666",
+      "8c5421e7",
+      "817cd480",
+      "708697b3",
+      "4b8cefde",
+      "9a516a50",
+      "30159623"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.hive-no-detector",
+  "description": "FI-6b-1 proof (the Hive has no detector): a Kiln Hive stands 100 units from a stealthed Fray Nomad, well inside its sight. BASIS: the Hive's line 'Detects stealthed units' is gone; only the Static and the Hark detect. The Nomad stays stealthed to the Hive's owner at tick 150 and no detected event names it. Fails when the Hive has a detector component (the Nomad is detected from the first scan).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 62,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hive",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "gl",
+      "template": "u2050.Nomad",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "gl",
+      "is": "stealthed",
+      "atTick": 150
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "gl"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "61f97391",
+      "34587b56",
+      "65aec1ab",
+      "95f9d0f4",
+      "0b5559d3",
+      "de9d4044"
+    ]
+  }
+}

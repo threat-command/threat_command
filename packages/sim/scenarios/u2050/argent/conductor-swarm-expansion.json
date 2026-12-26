@@ -1,0 +1,134 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.conductor-swarm-expansion",
+  "description": "C2 (solar.io, 2026-12-12: build only Swarm Expansion): the Swarm Expansion upgrade raises the Conductor's drone count from 4 to 6. Player a owns the upgrade, player b does not; each has one Conductor far from the other. BASIS (docs/components/spawn.md): the spawn module's capacity is spawnNumber plus the add of every listed upgrade its player owns, re-read at every spawn tick; the module raises its count to spawnNumber plus the upgrade's add from its first update. Fails when the Conductor's spawnCountUpgrades list is empty: a keeps 4.",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_SwarmExpansion"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "coA",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "coB",
+      "template": "u2050.Conductor",
+      "owner": "b",
+      "pos": [
+        400,
+        1500
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 6,
+      "max": 6,
+      "atTick": 880
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 880
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 6,
+      "max": 6,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "64f97841",
+      "ecdf253e",
+      "18bf3e2d",
+      "0f2a56f1",
+      "674a46cd",
+      "b9c04702",
+      "4784e6f6",
+      "06bab46b",
+      "b13ef2ca",
+      "b436fb42",
+      "013dc788",
+      "36676e25",
+      "f96d6b9d",
+      "f7149cc9",
+      "1d97d637",
+      "458c61b7",
+      "679c3cb3",
+      "aa6b02ac",
+      "2ae82266",
+      "c5c60486",
+      "0c3233d0",
+      "24d7fca6",
+      "fa972ebe",
+      "8634f64e",
+      "855aefee",
+      "38d34613",
+      "5179612f",
+      "09b839c4",
+      "69875336",
+      "058bc538"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.guard-return-fights",
+  "description": "Report 20261031-195418 (troops are stuck walking away and not firing). Three Wardens are sent to guard a post 250 units east of them and walk there; a Kiln Levy 70 units ahead, inside their rifle range of 100 and inside the post's inner range, is found by the walk back's scan. BASIS: the guard machine leaves its return phase for a fight with the unit halted (EA AIGuardInnerState::onEnter), so the Wardens stop and shoot. Before, a target already in range left the walk to the post running: the Wardens marched on past the Levy, under fire, and did not shoot (a moving unit does not fire). Fails when the Levy is still alive at tick 150 (it died at tick 106 with the fix, 288 before it).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w0",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        450,
+        580
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        450,
+        600
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        450,
+        620
+      ]
+    },
+    {
+      "ref": "e",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        520,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardPosition",
+      "objects": [
+        "w0",
+        "w1",
+        "w2"
+      ],
+      "at": [
+        700,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "e",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "898cf6d6",
+      "78379d36",
+      "76207af6",
+      "9235deff",
+      "19a493b4"
+    ]
+  }
+}

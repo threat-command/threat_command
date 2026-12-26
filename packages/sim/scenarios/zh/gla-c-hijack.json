@@ -1,0 +1,108 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-hijack",
+  "description": "A Hijacker takes an enemy Dozer (ConvertToHijackedVehicleCrateCollide; an unarmed target, a Humvee would shoot him dead on the way). BASIS: the walk is 120 units; on contact the Dozer is gla's (one hijacked event); a Dozer has no EjectPilotDie module, so the Hijacker is used up (HijackerUpdate has no vehicle to give him back).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hij",
+      "template": "zh.GLAInfantryHijacker",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        720,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "hij"
+      ],
+      "target": "dozer",
+      "kind": "hijack"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "dozer",
+      "is": "gla"
+    },
+    {
+      "check": "event",
+      "type": "hijacked",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "hij",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "254839d1",
+      "f45ebb9a",
+      "12662378",
+      "77b3023a",
+      "8b4f935c",
+      "5a1713f1",
+      "98c90c5a",
+      "b264ede6",
+      "a984486d",
+      "a8c29a03",
+      "f3a6370f",
+      "9a4f39a9",
+      "4054bf6b"
+    ]
+  }
+}

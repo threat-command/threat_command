@@ -1,0 +1,205 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.flush-hackers-only",
+  "description": "hacking-roster B8: a soldier cannot end a Tap. An Argent Warden stands beside the tapped Depot from tick 300 to the end and the Kiln Splicer is still inside at tick 2400. Clearing a Tap is the hacker's job (flush.json: any Cipher, no upgrade); fails when a soldier can end a Tap.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "d1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1300,
+        760
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "s1"
+      ],
+      "target": "d1",
+      "kind": "tap"
+    },
+    {
+      "tick": 300,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "warden"
+      ],
+      "to": [
+        800,
+        480
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "s1",
+      "is": true
+    },
+    {
+      "check": "position",
+      "ref": "warden",
+      "near": [
+        800,
+        480
+      ],
+      "within": 60
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c1ccb0d3",
+      "b76ddbf9",
+      "953aa511",
+      "c6cc1e82",
+      "fe646dca",
+      "c33cc643",
+      "ee745c5a",
+      "63d07e03",
+      "4698f8b8",
+      "7081b6a5",
+      "7d524f2c",
+      "7be57fd7",
+      "c6f7d2df",
+      "70b7d612",
+      "f60e9c27",
+      "24aad005",
+      "c3d85d76",
+      "0ba96549",
+      "00e423f1",
+      "438d2caa",
+      "a1ed4976",
+      "e122ecb5",
+      "f7e86612",
+      "533c3158",
+      "1d587f41",
+      "92967774",
+      "1dc9e6bb",
+      "7f20ec75",
+      "c31b7441",
+      "43cc18fc",
+      "cb181b62",
+      "c68f5699",
+      "2dc5241b",
+      "95fb3ded",
+      "e86ad7d9",
+      "3730c5cc",
+      "ffd9f7c1",
+      "266a2e6c",
+      "1424fa19",
+      "3340001a",
+      "d3d01762",
+      "de436828",
+      "85063e44",
+      "67b974f9",
+      "94527567",
+      "babfdbf6",
+      "b934b4df",
+      "2cba2df3",
+      "bef4d3c4",
+      "11358bc4",
+      "4d953f2a",
+      "8a78274b",
+      "a355242d",
+      "b9ffb95e",
+      "cbe786bc",
+      "434d83fe",
+      "5da5f064",
+      "eab8192e",
+      "33fd1ac2",
+      "d06d1d9f",
+      "d2b033ea",
+      "4a52d009",
+      "04c3c427",
+      "2e34bbce",
+      "53d00724",
+      "6127e9a9",
+      "31c66570",
+      "1baf31cd",
+      "4c4d2295",
+      "3f7c4523",
+      "a20a0b42",
+      "272c5c17",
+      "d62aad71",
+      "594cfe3e",
+      "295eb44c",
+      "7d553db3",
+      "f198245a",
+      "c7e2ce50",
+      "b74e6d05",
+      "f2342979"
+    ]
+  }
+}

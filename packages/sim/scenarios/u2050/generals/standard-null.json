@@ -1,0 +1,316 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.standard-null",
+  "description": "Standard Null (N8): a Null Directive player with no general has a Core, a Reactor, a Fabricator, Escalation Protocol and $100,000. It is told to train every unit a general adds (the Herald and the Decree) and every unit a general removes (the Ripper, Spindle, Phalanx, Auger and Mandate), with a Stalker. It gets the six, pays full price ($96,015 left: 150 + 125 + 300 + 1,045 + 750 + 1,615 spent), and is refused the two general units (two notInCommandSet, nothing else); its supply stays the Core's 4 and the Reactor's 6, with no Herald. Fails when a general's unit is on the Standard bar or a removed one is missing or dearer.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        3000,
+        3000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Herald",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Decree",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Ripper",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Spindle",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Phalanx",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Auger",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Mandate",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Herald",
+      "min": 0,
+      "max": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Decree",
+      "min": 0,
+      "max": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Stalker",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ripper",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Spindle",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Phalanx",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Auger",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Mandate",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 1500
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 96014.5,
+      "max": 96015.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5ef47592",
+      "000281b0",
+      "eba25ab0",
+      "7411f4ae",
+      "5f99ac50",
+      "e3eee151",
+      "53bbc949",
+      "43112c0f",
+      "944ab337",
+      "aec4bcdf",
+      "53e398c1",
+      "e770708a",
+      "9f8fcf62",
+      "32999871",
+      "d76b8ef4",
+      "59108ec8",
+      "9f9649a9",
+      "2984104d",
+      "3d31ff5a",
+      "a40fe0ac",
+      "246e3425",
+      "63371e95",
+      "f8844a6d",
+      "24c7631d",
+      "508c05bd",
+      "65db0dca",
+      "11dda29d",
+      "d26e12d3",
+      "e314a1e8",
+      "e5164ee6",
+      "f4888bca",
+      "a42b19cb",
+      "5126a50e",
+      "ffa342e7",
+      "f211fc81",
+      "3fcd8e06",
+      "4156b083",
+      "2966edfd",
+      "d95574d1",
+      "6b080b9e",
+      "5d36996f",
+      "4de1b6b8",
+      "8ad97db0",
+      "fee17045",
+      "2d6c2a62",
+      "0345ad85",
+      "dc5c13d8",
+      "fadac1f6",
+      "380e83d9",
+      "57809bec"
+    ]
+  }
+}

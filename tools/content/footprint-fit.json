@@ -1,0 +1,9 @@
+{
+  "schema": "gen.footprint-fit/0",
+  "about": "How a 2050 structure's footprint is read off its model (tools/content/fit-footprints.ts): the half-extents of the model's top-down silhouette (art-index.json hulls), drawn at its bound scale and turned by its turnDeg, plus `margin` on every side, up to even numbers. Zero Hour's footprint (footprints.json) is only the design size the art's scale is fitted to. `keep` and `keepKinds` keep the design footprint: a wall fills its footprint so its segments meet; the supply dock is sized with the map generator's resource spacing (docs/decisions.md FP-4); the rebuild hole is a construction marker; the Misfire Cannon is sized by its concrete pad (6.43 m by 6.40 m, its origin 2.09 m off the pad's centre towards the barrel, so 28 by 16 world units about the origin covers it with the margin), not by the barrel's sweep; the Drone Tower by its mast (5.21 m by 5.51 m, 14 by 14 with the margin), not by the three drones that orbit it in the air at 6.25 m (the hull fit would give 26 by 26); the War Factory by the hall that blocks (about 60 by 58, 30 by 30 on the pathfinder's even numbers) and not by its front apron, which stays walkable (art-scale.json `offset` draws the hall onto the footprint); the Veto keeps its 24 by 24 rules footprint (card A7: its rules are not changed with its model). The cannon, drone tower and factory are hand-set design entries in footprints.json; the solar tower is fitted from its hull.",
+  "margin": 6,
+  "marginFraction": 0.1,
+  "keep": ["u2050.SupplyDock", "u2050.RebuildHole", "u2050.Reactor", "u2050.Fabricator", "u2050.Intake", "u2050.Sentinel", "u2050.Blackout", "u2050.obj.MisfireCannon", "u2050.obj.DroneTower", "u2050.obj.WarFactory", "u2050.Veto"],
+  "keepKinds": ["defensiveWall"],
+  "turnSign": 1
+}

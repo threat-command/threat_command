@@ -1,0 +1,173 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-tow-yield",
+  "description": "FI-6c-4 proof (the Bandit's wreck tow and yield, docs/components/wreck-tow.md `deliverAt`): a Fray Bandit (bd, no mode needed) at (300, 500), a Ram wreck beside it (object 4: the Kiln Ram dies at tick 2, 630 cost, 157 scrap) and Fray's Chop Shop (cs) at (900, 500). The Bandit is ordered at tick 5 to hitch the wreck and at tick 60 to drive to the shop; it stops at the shop's west edge (about (845, 535)) with the wreck hanging behind it. Nothing is paid while the wreck hangs (scrap 0 at tick 499). At tick 500 the Bandit sets it down within 80 of the shop's edge and the wreck is broken up: 1.5 times 157 is 235 scrap (floored) and half of that, 117, in money. The wreck is gone. Fails when the tow is refused, when the scrap or the money is not paid, and when the wreck is left standing.",
+  "seed": 65,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "cs",
+      "template": "u2050.ChopShop",
+      "owner": "f",
+      "pos": [
+        900,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "k",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "bd"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 60,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "bd"
+      ],
+      "to": [
+        880,
+        500
+      ]
+    },
+    {
+      "tick": 500,
+      "player": "f",
+      "type": "releaseWreck",
+      "objects": [
+        "bd"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 499
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 235,
+      "atTick": 700
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 117,
+      "atTick": 700
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6941bf23",
+      "a33a61eb",
+      "10535834",
+      "47292733",
+      "a1ec2b39",
+      "5e004a96",
+      "f78d00d9",
+      "70590cc7",
+      "00f9ba48",
+      "66806fef",
+      "1cebca3f",
+      "c2bfe019",
+      "0dd6a96f",
+      "2db7d15b",
+      "c08a5657",
+      "624fbaab",
+      "04101baa",
+      "f2e632cc",
+      "f30e9c73",
+      "b9db1480",
+      "29017dd5",
+      "11b8da82",
+      "e2229e2f"
+    ]
+  }
+}

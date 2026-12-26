@@ -1,0 +1,707 @@
+{
+  "faction": "kiln",
+  "treatment": "kiln_radio",
+  "style": "Disciplined, collective, industrial. Shifts, quotas, steel, the line, the furnace. Units speak for the group. Officers bark.",
+  "eva": {
+    "cast": [
+      "kiln_eva"
+    ],
+    "treatment": "kiln_eva",
+    "BaseUnderAttack": [
+      "[stern] Enemy forces are striking our compound. Repel them!",
+      "[stern] The compound is burning. All hands to the defence!",
+      "[stern] Hostiles inside the works. Drive them out!"
+    ],
+    "UnitUnderAttack": [
+      "[stern] A unit of the Bloc is under fire.",
+      "[stern] Our forces are taking losses in the field.",
+      "[stern] Enemy contact. Reinforce the line."
+    ],
+    "BuildingComplete": [
+      "[stern] The works are finished. Production may begin.",
+      "[stern] New structure raised, on schedule."
+    ],
+    "UpgradeComplete": [
+      "[stern] The improvement is issued to all forces.",
+      "[stern] Research fulfilled. The Bloc grows stronger."
+    ],
+    "LowPower": [
+      "[stern] The furnaces are starving. Production slows.",
+      "[stern] Power quota unmet. Raise more furnaces."
+    ],
+    "Victory": [
+      "[stern] The enemy is broken. The Bloc endures."
+    ],
+    "Defeat": [
+      "[stern] The works have fallen silent."
+    ],
+    "InsufficientFunds": [
+      "The Bloc's coffers are empty.",
+      "Production halted. No funds."
+    ],
+    "HackedPower": [
+      "[stern] Saboteurs in the powerhouse. The furnaces go dark."
+    ],
+    "HackedSupply": [
+      "[stern] Our supply lines are seized. The haulers stand idle."
+    ],
+    "HackedProduction": [
+      "[stern] The assembly lines are locked. Production has stopped."
+    ],
+    "HackedDefences": [
+      "[stern] The guns have been silenced by treachery."
+    ],
+    "HackedRadar": [
+      "[stern] Our watch is blinded. The scanners are dead."
+    ],
+    "HackedCash": [
+      "[stern] The treasury is being robbed. Stop the leak!"
+    ],
+    "HackIncoming": [
+      "[stern] Enemy sabotage in our systems. Hold the works!"
+    ],
+    "HackLaunched": [
+      "[stern] Our saboteurs strike the enemy works."
+    ],
+    "SystemsRestored": [
+      "[stern] The works are ours again. Resume the shift."
+    ],
+    "FirewallOnline": [
+      "[stern] The safeguards are raised. The works are sealed."
+    ],
+    "BlackoutIncoming": [
+      "[stern] Blackout inbound! The works go dark!"
+    ],
+    "BlackoutLaunched": [
+      "[stern] Our blackout falls on the enemy works."
+    ],
+    "BlackoutRestored": [
+      "[stern] Power flows again. Back to the line."
+    ]
+  },
+  "units": [
+    {
+      "name": "Levy",
+      "cast": [
+        "kiln_a",
+        "kiln_b"
+      ],
+      "select": [
+        "[shouting] Second line, present!",
+        "[shouting] Squad assembled!",
+        "[shouting] Shoulders together!",
+        "[shouting] We answer as one!"
+      ],
+      "move": [
+        "[shouting] Shoulder to shoulder, march!",
+        "[shouting] Keep the line tight!",
+        "[shouting] Advance the column!",
+        "[shouting] Step, step, step!"
+      ],
+      "attack": [
+        "[shouting] Hold the line and pour it on!",
+        "[shouting] Volley, now!",
+        "[shouting] Many guns, one target!",
+        "[shouting] Crush them together!"
+      ],
+      "create": [
+        "[shouting] Two more for the line!"
+      ],
+      "die": [
+        "[shouting] Close the gap!",
+        "The line... breaks."
+      ]
+    },
+    {
+      "name": "Breaker",
+      "cast": [
+        "kiln_c"
+      ],
+      "select": [
+        "Breaker. Rockets loaded.",
+        "Show me armour.",
+        "Shaped charges ready.",
+        "I open tanks."
+      ],
+      "move": [
+        "Closing on steel.",
+        "Getting near enough.",
+        "Hunting armour.",
+        "Crawling forward."
+      ],
+      "attack": [
+        "Shaped charge, away.",
+        "Thermite will finish it.",
+        "Punch through the plate.",
+        "That hull is mine."
+      ],
+      "create": [
+        "Breaker team, here to split their armour."
+      ],
+      "die": [
+        "Out of... rockets.",
+        "Should have... ducked."
+      ]
+    },
+    {
+      "name": "Splicer",
+      "cast": [
+        "kiln_tech"
+      ],
+      "select": [
+        "Splicer. Rig is cold.",
+        "Which network?",
+        "Cables ready.",
+        "I hear their traffic."
+      ],
+      "move": [
+        "Packing the rig.",
+        "Finding a signal.",
+        "Moving the uplink.",
+        "Relocating the tap."
+      ],
+      "attack": [
+        "Tapping their accounts.",
+        "Their building goes dark.",
+        "Inside their system.",
+        "Cutting the wires from here."
+      ],
+      "create": [
+        "Splicer reporting. Their networks belong to the Bloc."
+      ],
+      "die": [
+        "Connection... lost.",
+        "Rig's... burning."
+      ]
+    },
+    {
+      "name": "Vesper",
+      "cast": [
+        "kiln_vesper"
+      ],
+      "hero": true,
+      "select": [
+        "Speak quickly.",
+        "Vesper. I am listening.",
+        "Another door to open?",
+        "Their base is mine already.",
+        "I prefer the shadows.",
+        "Instruct me."
+      ],
+      "move": [
+        "I walk where I please.",
+        "Through the front gate.",
+        "Unseen, as always.",
+        "Moving unseen.",
+        "A short walk.",
+        "Following my own path."
+      ],
+      "attack": [
+        "The keys belong to the Bloc.",
+        "Your engines are off.",
+        "Their money, our money.",
+        "Switching them off.",
+        "Too slow to stop me.",
+        "I take what I touch."
+      ],
+      "create": [
+        "Vesper has arrived. Their locks are decoration.",
+        "The quiet hand of the Bloc reaches out."
+      ],
+      "die": [
+        "How... careless of me.",
+        "The shadows... let go."
+      ]
+    },
+    {
+      "name": "Rigger",
+      "cast": [
+        "kiln_c"
+      ],
+      "select": [
+        "Rigger. Cranes up.",
+        "Blade is down, ready.",
+        "What gets built?",
+        "Construction shift on duty."
+      ],
+      "move": [
+        "Hauling the rig.",
+        "Moving the yard.",
+        "Rolling to the site.",
+        "Clearing a path."
+      ],
+      "attack": [
+        "We build, we don't fight.",
+        "Get the soldiers.",
+        "Not my shift for that.",
+        "Too valuable to lose."
+      ],
+      "create": [
+        "Rigger off the line. The plan will be built."
+      ]
+    },
+    {
+      "name": "Ram",
+      "cast": [
+        "kiln_a"
+      ],
+      "select": [
+        "Ram. Engine running.",
+        "One of many.",
+        "Crew assembled.",
+        "Steel ready."
+      ],
+      "move": [
+        "The column rolls.",
+        "Treads forward.",
+        "With the others.",
+        "Advancing in number."
+      ],
+      "attack": [
+        "Main gun, discharge!",
+        "Hit them in mass.",
+        "Overwhelm them.",
+        "Fire as a pack."
+      ],
+      "create": [
+        "Another Ram, built by the hundred."
+      ]
+    },
+    {
+      "name": "Anvil",
+      "cast": [
+        "kiln_commander"
+      ],
+      "select": [
+        "Anvil. Speak, Command.",
+        "Twin guns at your word.",
+        "The ground shakes for us.",
+        "Heaviest steel in the field."
+      ],
+      "move": [
+        "Rolling over everything.",
+        "Nothing blocks the Anvil.",
+        "Advance. Crush the small ones.",
+        "The giant moves."
+      ],
+      "attack": [
+        "Both guns, fire!",
+        "Flatten it.",
+        "Under our treads.",
+        "Press them flat."
+      ],
+      "create": [
+        "The Anvil is forged. Let them run."
+      ]
+    },
+    {
+      "name": "Hive",
+      "cast": [
+        "kiln_driver"
+      ],
+      "select": [
+        "Hive. Eight aboard.",
+        "Crawler is full.",
+        "Squad inside, waiting.",
+        "Doors sealed."
+      ],
+      "move": [
+        "Carrying the squad.",
+        "Crawler moving.",
+        "Delivering the swarm.",
+        "Rumbling forward."
+      ],
+      "attack": [
+        "Doors open, out!",
+        "Squad, pour out!",
+        "Unload on them.",
+        "Spill the squad!"
+      ],
+      "create": [
+        "Hive crawler, eight soldiers strong."
+      ]
+    },
+    {
+      "name": "Hark",
+      "cast": [
+        "kiln_tech"
+      ],
+      "select": [
+        "Hark. Ears open.",
+        "Listening post live.",
+        "I hear everything.",
+        "Antennas spread."
+      ],
+      "move": [
+        "Folding the masts.",
+        "Repositioning to listen.",
+        "Moving to a quiet spot.",
+        "Shifting the ears."
+      ],
+      "attack": [
+        "I only listen.",
+        "Send the guns.",
+        "No weapons here.",
+        "Not for fighting."
+      ],
+      "create": [
+        "Hark online. Nothing hides from the Bloc."
+      ]
+    },
+    {
+      "name": "Thresher",
+      "cast": [
+        "kiln_c"
+      ],
+      "select": [
+        "Thresher. Barrels idle.",
+        "Rails ready to spin.",
+        "Soldiers or planes, both fall.",
+        "Spin-up on your order."
+      ],
+      "move": [
+        "Moving the turret.",
+        "Threshing ahead.",
+        "Rolling to the field.",
+        "Tracks churning."
+      ],
+      "attack": [
+        "Spinning up!",
+        "Reap them.",
+        "Faster, faster!",
+        "Rails singing."
+      ],
+      "create": [
+        "Thresher built. It cuts everything down."
+      ]
+    },
+    {
+      "name": "Brand",
+      "cast": [
+        "kiln_a"
+      ],
+      "select": [
+        "Brand. Plasma warm.",
+        "Igniters lit.",
+        "Something to burn?",
+        "Fuel pressure good."
+      ],
+      "move": [
+        "Carrying the fire.",
+        "Rolling hot.",
+        "Torch moving up.",
+        "Bringing the heat."
+      ],
+      "attack": [
+        "Burn it out.",
+        "Plasma, now!",
+        "Nothing survives the flame.",
+        "Wall of fire."
+      ],
+      "create": [
+        "Brand ready. The fire answers to the Bloc."
+      ]
+    },
+    {
+      "name": "Ember",
+      "cast": [
+        "kiln_crew"
+      ],
+      "select": [
+        "Ember. Shells loaded.",
+        "Howitzer laid.",
+        "Give us a grid.",
+        "Battery crew here."
+      ],
+      "move": [
+        "Limbering up.",
+        "Towing to position.",
+        "New firing point.",
+        "Moving the gun."
+      ],
+      "attack": [
+        "Shell away, it will burn.",
+        "Thermite incoming.",
+        "Let the ground smoulder.",
+        "Fire for effect."
+      ],
+      "create": [
+        "Ember battery, ready to set the field alight."
+      ]
+    },
+    {
+      "name": "Pyre",
+      "cast": [
+        "kiln_commander"
+      ],
+      "select": [
+        "Pyre. The core is stable.",
+        "Fusion shell chambered.",
+        "Great gun awaits.",
+        "Deploy and we strike."
+      ],
+      "move": [
+        "Packing the cannon.",
+        "The great gun moves.",
+        "Slowly, carefully.",
+        "Hauling the reactor."
+      ],
+      "attack": [
+        "Deploying. Clear the barrel!",
+        "Fusion away!",
+        "Burn the district.",
+        "Let the sun fall."
+      ],
+      "create": [
+        "The Pyre is ready. Nothing stands in its heat."
+      ]
+    },
+    {
+      "name": "Static",
+      "cast": [
+        "kiln_tech"
+      ],
+      "select": [
+        "Static. Jammers humming.",
+        "Noise on every channel.",
+        "Their missiles are blind.",
+        "Electronic war, ready."
+      ],
+      "move": [
+        "Shifting the noise.",
+        "Moving the jam.",
+        "Broadcasting as I go.",
+        "Relocating the field."
+      ],
+      "attack": [
+        "Jamming beam, on.",
+        "Lock it down.",
+        "Their systems are deaf.",
+        "Freezing that vehicle."
+      ],
+      "create": [
+        "Static online. Their screens go grey."
+      ]
+    },
+    {
+      "name": "Flint",
+      "cast": [
+        "kiln_pilot"
+      ],
+      "select": [
+        "Flint. Jet is hot.",
+        "Salvo racks heavy.",
+        "Strike run on request.",
+        "Pilot here."
+      ],
+      "move": [
+        "Climbing.",
+        "Banking out.",
+        "Vector received.",
+        "Low and fast."
+      ],
+      "attack": [
+        "Rockets, salvo!",
+        "Thermite on the area.",
+        "Strike run, now.",
+        "Burn the zone and turn."
+      ],
+      "create": [
+        "Flint fuelled and armed."
+      ]
+    },
+    {
+      "name": "Bison",
+      "cast": [
+        "kiln_pilot"
+      ],
+      "select": [
+        "Bison. Twin rotors turning.",
+        "Hold full, ready.",
+        "Heavy lift here.",
+        "Big bird listening."
+      ],
+      "move": [
+        "Lifting heavy.",
+        "Carrying the load.",
+        "Twin blades pulling.",
+        "Flying the convoy."
+      ],
+      "attack": [
+        "Bomb bay open.",
+        "Dropping thermite.",
+        "Heavy delivery.",
+        "Guns on the roof, fire."
+      ],
+      "create": [
+        "Bison airborne. It carries a tank and more."
+      ]
+    },
+    {
+      "name": "Bastion",
+      "cast": [
+        "kiln_general"
+      ],
+      "select": [
+        "Bastion commands.",
+        "My tanks hear me.",
+        "The mast is broadcasting.",
+        "Order the column."
+      ],
+      "move": [
+        "Follow the Bastion.",
+        "Lead them forward.",
+        "All tanks, with me.",
+        "The command rolls."
+      ],
+      "attack": [
+        "All guns, on my mark!",
+        "Drive them back!",
+        "Strike as one!",
+        "Break them!"
+      ],
+      "create": [
+        "Bastion forged. The tanks will follow."
+      ]
+    },
+    {
+      "name": "Rotor",
+      "cast": [
+        "kiln_b"
+      ],
+      "select": [
+        "Rotor. Gun spinning down.",
+        "Barrels cool.",
+        "Give me a crowd.",
+        "Rotary ready."
+      ],
+      "move": [
+        "Carrying the spinner.",
+        "On foot, moving.",
+        "Heavy steps.",
+        "Bringing the gun."
+      ],
+      "attack": [
+        "Spin it up!",
+        "Endless stream of lead.",
+        "Sky or ground, same.",
+        "Never stop firing."
+      ],
+      "create": [
+        "Rotor reporting, gun oiled and spinning."
+      ],
+      "die": [
+        "Gun's... stopped.",
+        "Spinning... down."
+      ]
+    },
+    {
+      "name": "Bulwark",
+      "cast": [
+        "kiln_driver"
+      ],
+      "select": [
+        "Bulwark. Bay is warm.",
+        "Medics aboard.",
+        "Squad resting inside.",
+        "Armoured, ready."
+      ],
+      "move": [
+        "Shielding the squad.",
+        "Rolling forward, slowly.",
+        "Carrying the wounded.",
+        "On the way."
+      ],
+      "attack": [
+        "Rotors, out!",
+        "Squad, disembark!",
+        "Doors open!",
+        "Unload and fight!"
+      ],
+      "create": [
+        "Bulwark carrier, a squad already aboard."
+      ]
+    },
+    {
+      "name": "Lookout",
+      "cast": [
+        "kiln_crew"
+      ],
+      "select": [
+        "Lookout. Gun mounted.",
+        "Eyes and teeth.",
+        "Masts up.",
+        "Scouting, armed."
+      ],
+      "move": [
+        "Advancing the outpost.",
+        "Driving to the ridge.",
+        "New viewpoint.",
+        "Moving up."
+      ],
+      "attack": [
+        "Turret, open up!",
+        "Troops, shoot from the slits!",
+        "Spotted, then struck.",
+        "Suppress!"
+      ],
+      "create": [
+        "Lookout ready, armed this time."
+      ]
+    },
+    {
+      "name": "Assault Bison",
+      "cast": [
+        "kiln_pilot"
+      ],
+      "select": [
+        "Assault Bison. Doors open.",
+        "Squad at the doors.",
+        "Full cabin, armed.",
+        "Gunners strapped in."
+      ],
+      "move": [
+        "Carrying the assault.",
+        "Rotors heavy.",
+        "Flying them in.",
+        "Flying the soldiers in."
+      ],
+      "attack": [
+        "Door gunners, fire!",
+        "Shoot from the doors!",
+        "Rake them!",
+        "Deliver the assault!"
+      ],
+      "create": [
+        "Assault Bison ready. The squad shoots in flight."
+      ]
+    },
+    {
+      "name": "Forge Crawler",
+      "cast": [
+        "kiln_crew"
+      ],
+      "select": [
+        "Forge Crawler. Furnace lit.",
+        "The shift is on.",
+        "Bring us broken steel.",
+        "Forge hall ready."
+      ],
+      "move": [
+        "The forge follows the line.",
+        "Treads turning, fires banked.",
+        "The furnace moves up.",
+        "Forward with the shift."
+      ],
+      "attack": [
+        "Weld it back into the line.",
+        "Arms out. Repairs first.",
+        "Hot steel on the breach.",
+        "Meet the repair quota."
+      ],
+      "create": [
+        "Forge Crawler on the line. The furnace marches with us."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+// check-no-ea-data: no Electronic Arts game data in a release tree or in git history.
+//
+//   scripts/release/check-no-ea-data <dir> [--install <dir>] [--require-fingerprint]
+//   scripts/release/check-no-ea-data --rev <range> <repo> [--install <dir>] [--require-fingerprint]
+//
+// The byte fingerprint runs against --install, else GEN_ZH_DATA. Unset, it is skipped with a loud
+// notice. --require-fingerprint makes a skipped fingerprint a failure (the release checklist uses it).
+// Exit: 0 clean, 1 a hit, 2 could not run.
+
+import { checkNoEaData } from './lib/no-ea-data.mjs';
+import { gitEntries, treeEntries } from './lib/source.mjs';
+import { parseArgs, resolveInstall } from './lib/args.mjs';
+import { errorResult, exitCodeFor, printResult } from './lib/report.mjs';
+
+const USAGE = 'usage: check-no-ea-data <dir> | --rev <range> <repo>  [--install <dir>] [--require-fingerprint]';
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help || opts.positional.length !== 1) {
+    process.stdout.write(`${USAGE}\n`);
+    return opts.help ? 0 : 2;
+  }
+  const target = opts.positional[0];
+  const installDir = await resolveInstall(opts);
+  const source = opts.rev ? gitEntries(target, opts.rev) : treeEntries(target);
+  const result = await checkNoEaData(source, { installDir, requireFingerprint: opts.requireFingerprint });
+  printResult(result);
+  return exitCodeFor([result]);
+}
+
+main().then(
+  (code) => { process.exitCode = code; },
+  (err) => {
+    printResult(errorResult('no-ea-data', err));
+    process.exitCode = 2;
+  },
+);

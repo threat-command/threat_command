@@ -1,0 +1,171 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.rookery-launch",
+  "description": "Generals U3: the Rookery launches four attack drones and they attack. The Rookery stands at (400,300) with an enemy Camp 80 away and a Command Hub 100 behind it (Argent's drones fire only inside the Mesh, docs/components/mesh.md). Its four Swarm Drones (ids 4 to 7, made after the three placed objects) exist at tick 20, and after the attack order at tick 40 each fires at least 10 DroneGun shots at the Camp's side of the field in ticks 60 to 400 while the carrier's own gun fires too, and the Camp ends damaged. The drones are the Conductor's own object (the Rookery reuses its drones ability: spawn plus slaved), not a second drone system. Fails when the Rookery has no spawn (no drone exists) or no weapon (no target to send the drones at).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ro",
+      "template": "u2050.Rookery",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "ca",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        480,
+        300
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ro"
+      ],
+      "target": "ca"
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 20
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 4,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 1,
+        "weapon": "u2050.Weapon_CarrierGun"
+      },
+      "min": 5,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "health",
+      "ref": "ca",
+      "min": 0,
+      "max": 520
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a9438bef",
+      "f8027d1f",
+      "73e3a1e5",
+      "62c4dee5",
+      "a82f4bfd",
+      "0158896a",
+      "c33e3428",
+      "e86985d6",
+      "e2148f5f",
+      "61013342",
+      "65dbbd99",
+      "366109ca",
+      "c109c09a",
+      "5ad96aba"
+    ]
+  }
+}

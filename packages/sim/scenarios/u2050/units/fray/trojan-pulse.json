@@ -1,0 +1,172 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.trojan-pulse",
+  "description": "FI-6c-1 proof (the Trojan's pulse): a Fray Trojan is ordered to detonate at tick 10. An enemy Kiln Ram 80 away (er), the Fray's own Rattler 60 away (own) and a second Ram 300 away (far) stand around it. (1) The Ram and the Rattler are both disabled at tick 60, the own side included, and the Ram 300 away is not. (2) The disable lasts 8 s: both are still disabled at tick 230 and enabled again at tick 260. Fails when the pulse spares the owner's side: the own Rattler is not disabled at tick 60.",
+  "seed": 81,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tj",
+      "template": "u2050.Trojan",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "own",
+      "template": "u2050.Rattler",
+      "owner": "f",
+      "pos": [
+        360,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "er",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        300,
+        380
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        300,
+        600
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "fireWeapon",
+      "objects": [
+        "tj"
+      ],
+      "slot": "primary"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "own",
+      "field": "disabled",
+      "is": false,
+      "atTick": 5
+    },
+    {
+      "check": "object",
+      "ref": "er",
+      "field": "disabled",
+      "is": true,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "own",
+      "field": "disabled",
+      "is": true,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "disabled",
+      "is": false,
+      "atTick": 60
+    },
+    {
+      "check": "alive",
+      "ref": "tj",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "er",
+      "field": "disabled",
+      "is": true,
+      "atTick": 230
+    },
+    {
+      "check": "object",
+      "ref": "own",
+      "field": "disabled",
+      "is": true,
+      "atTick": 230
+    },
+    {
+      "check": "object",
+      "ref": "er",
+      "field": "disabled",
+      "is": false,
+      "atTick": 260
+    },
+    {
+      "check": "object",
+      "ref": "own",
+      "field": "disabled",
+      "is": false,
+      "atTick": 260
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e18138b3",
+      "f5b6ca3a",
+      "3c563909",
+      "da50562f",
+      "2f453f91",
+      "1f0f52ff",
+      "85ac1d26",
+      "fa9dbe4d",
+      "f2f900ca",
+      "28d89f36"
+    ]
+  }
+}

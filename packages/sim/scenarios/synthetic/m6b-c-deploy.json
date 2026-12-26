@@ -1,0 +1,96 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-deploy",
+  "description": "A deploy-style tank (fxc.Deployer: UnpackTime 2000 ms = 60 ticks, tank gun range 150, 40 per shot) is ordered at tick 10 to attack a China building 120 away. BASIS (DeployStyleAIUpdate.cpp:100-277): it must deploy before it fires, so the first shot is not before tick 10 + 60 and the building (600) is untouched at tick 75; the gun's shell lands a few ticks after the shot, and by tick 100 the building has taken at least one hit (560 or less).",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "u",
+      "template": "fxc.Deployer",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "china",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "u"
+      ],
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 110
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "health",
+      "is": 600,
+      "atTick": 75
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "health",
+      "max": 560,
+      "atTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5c85a1ac",
+      "87cf4ea9",
+      "85e664a5"
+    ]
+  }
+}

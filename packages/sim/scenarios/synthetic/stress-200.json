@@ -1,0 +1,2312 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.stress-200",
+  "description": "200 fixture Crusaders (100 a side) attack-move into each other on a 200 x 120 cell map for 900 ticks. Performance probe for `npm run scenario -- <file> --profile` (tick time target: mean under 4 ms for 200 moving and fighting vehicles, plan 2.2; measured, not gated). The assertion is that fighting happens: at least 100 weaponFired events and at least one death.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "a000",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a001",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a002",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a003",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a004",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a005",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a006",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a007",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a008",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a009",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a010",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a011",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a012",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a013",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a014",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a015",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a016",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a017",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a018",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a019",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        130
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a020",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a021",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a022",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a023",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a024",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a025",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a026",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a027",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a028",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a029",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        160
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a030",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a031",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a032",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a033",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a034",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a035",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a036",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a037",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a038",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a039",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        190
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a040",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a041",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a042",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a043",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a044",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a045",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a046",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a047",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a048",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a049",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a050",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a051",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a052",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a053",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a054",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a055",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a056",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a057",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a058",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a059",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a060",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a061",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a062",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a063",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a064",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a065",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a066",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a067",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a068",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a069",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a070",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a071",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a072",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a073",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a074",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a075",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a076",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a077",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a078",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a079",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        310
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a080",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a081",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a082",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a083",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a084",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a085",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a086",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a087",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a088",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a089",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        340
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a090",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a091",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        125,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a092",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a093",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        175,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a094",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a095",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        225,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a096",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        250,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a097",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        275,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a098",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "a099",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        325,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b000",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b001",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b002",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b003",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b004",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b005",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b006",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b007",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b008",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b009",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b010",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b011",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b012",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b013",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b014",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b015",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b016",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b017",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b018",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b019",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        130
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b020",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b021",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b022",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b023",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b024",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b025",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b026",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b027",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b028",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b029",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        160
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b030",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b031",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b032",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b033",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b034",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b035",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b036",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b037",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b038",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b039",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        190
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b040",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b041",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b042",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b043",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b044",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b045",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b046",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b047",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b048",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b049",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        220
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b050",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b051",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b052",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b053",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b054",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b055",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b056",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b057",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b058",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b059",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b060",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b061",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b062",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b063",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b064",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b065",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b066",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b067",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b068",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b069",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        280
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b070",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b071",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b072",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b073",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b074",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b075",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b076",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b077",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b078",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b079",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b080",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b081",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b082",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b083",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b084",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b085",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b086",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b087",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b088",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b089",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        340
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b090",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1500,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b091",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1475,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b092",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1450,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b093",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1425,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b094",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1400,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b095",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1375,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b096",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1350,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b097",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1325,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b098",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1300,
+        370
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "b099",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        1275,
+        370
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "a000",
+        "a001",
+        "a002",
+        "a003",
+        "a004",
+        "a005",
+        "a006",
+        "a007",
+        "a008",
+        "a009",
+        "a010",
+        "a011",
+        "a012",
+        "a013",
+        "a014",
+        "a015",
+        "a016",
+        "a017",
+        "a018",
+        "a019",
+        "a020",
+        "a021",
+        "a022",
+        "a023",
+        "a024",
+        "a025",
+        "a026",
+        "a027",
+        "a028",
+        "a029",
+        "a030",
+        "a031",
+        "a032",
+        "a033",
+        "a034",
+        "a035",
+        "a036",
+        "a037",
+        "a038",
+        "a039",
+        "a040",
+        "a041",
+        "a042",
+        "a043",
+        "a044",
+        "a045",
+        "a046",
+        "a047",
+        "a048",
+        "a049",
+        "a050",
+        "a051",
+        "a052",
+        "a053",
+        "a054",
+        "a055",
+        "a056",
+        "a057",
+        "a058",
+        "a059",
+        "a060",
+        "a061",
+        "a062",
+        "a063",
+        "a064",
+        "a065",
+        "a066",
+        "a067",
+        "a068",
+        "a069",
+        "a070",
+        "a071",
+        "a072",
+        "a073",
+        "a074",
+        "a075",
+        "a076",
+        "a077",
+        "a078",
+        "a079",
+        "a080",
+        "a081",
+        "a082",
+        "a083",
+        "a084",
+        "a085",
+        "a086",
+        "a087",
+        "a088",
+        "a089",
+        "a090",
+        "a091",
+        "a092",
+        "a093",
+        "a094",
+        "a095",
+        "a096",
+        "a097",
+        "a098",
+        "a099"
+      ],
+      "to": [
+        1500,
+        250
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackMove",
+      "objects": [
+        "b000",
+        "b001",
+        "b002",
+        "b003",
+        "b004",
+        "b005",
+        "b006",
+        "b007",
+        "b008",
+        "b009",
+        "b010",
+        "b011",
+        "b012",
+        "b013",
+        "b014",
+        "b015",
+        "b016",
+        "b017",
+        "b018",
+        "b019",
+        "b020",
+        "b021",
+        "b022",
+        "b023",
+        "b024",
+        "b025",
+        "b026",
+        "b027",
+        "b028",
+        "b029",
+        "b030",
+        "b031",
+        "b032",
+        "b033",
+        "b034",
+        "b035",
+        "b036",
+        "b037",
+        "b038",
+        "b039",
+        "b040",
+        "b041",
+        "b042",
+        "b043",
+        "b044",
+        "b045",
+        "b046",
+        "b047",
+        "b048",
+        "b049",
+        "b050",
+        "b051",
+        "b052",
+        "b053",
+        "b054",
+        "b055",
+        "b056",
+        "b057",
+        "b058",
+        "b059",
+        "b060",
+        "b061",
+        "b062",
+        "b063",
+        "b064",
+        "b065",
+        "b066",
+        "b067",
+        "b068",
+        "b069",
+        "b070",
+        "b071",
+        "b072",
+        "b073",
+        "b074",
+        "b075",
+        "b076",
+        "b077",
+        "b078",
+        "b079",
+        "b080",
+        "b081",
+        "b082",
+        "b083",
+        "b084",
+        "b085",
+        "b086",
+        "b087",
+        "b088",
+        "b089",
+        "b090",
+        "b091",
+        "b092",
+        "b093",
+        "b094",
+        "b095",
+        "b096",
+        "b097",
+        "b098",
+        "b099"
+      ],
+      "to": [
+        100,
+        250
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 100
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "38c56118",
+      "030c1427",
+      "c23f97f8",
+      "0715e537",
+      "581f811b",
+      "f86d9ca2",
+      "096fb1ae",
+      "dd8f19da",
+      "47542521",
+      "9a573688",
+      "2f2bd387",
+      "bcf039c1",
+      "52e6ba79",
+      "ddee9f1b",
+      "fef64c68",
+      "933c02e3",
+      "8936d9ec",
+      "c979e245",
+      "13920d96",
+      "2604cabe",
+      "42e4e9b8",
+      "af21bc08",
+      "ceb56d19",
+      "f622112c",
+      "48c7cb22",
+      "69f33ddb",
+      "6c0170bf",
+      "c0c0a58f",
+      "d6b22811",
+      "82246401"
+    ]
+  }
+}

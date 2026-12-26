@@ -1,0 +1,149 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-b-dozer-barracks",
+  "description": "A dozer 100 units west of the site places a barracks (cost 600, 10 s build time, a completed power plant: 5 produced, none consumed, supply ratio 5). Money: 10,000 - 600 = 9400 once the command has run (tick 2). Build time: 10 s x 30 = 300 frames at ratio >= 1; the percent gains fround(100 / 300) per tick, and in float32 that sums to 100 after 300 ticks of work, so constructionBegan -> constructionCompleted is 299 ticks (+-1). Travel from placement to the first working tick is a kinematic bound, not an exact figure: the dozer drives about 37 units to its work position (the real barracks is 110 x 90; the free spot the search finds is 7.5 units west of its west edge at x = 345) at the locomotor's numbers: speed 30/s = 1 per tick, acceleration 30/s^2 = 1/30 per tick^2 (30 ticks, 15 units to full speed), braking 50/s^2 = 1/18 per tick^2 (18 ticks, 9 units); time = 30 + 18 + (d - 24) = 60 to 62 ticks, plus up to 2 ticks for the second move to the exact point; measured 60. FACING (added, decision 'Workers face their work'): the dozer starts building only once it points at the site. It stops at its work position, which the search picks on a random side of the footprint, so it may have to turn up to 180 degrees at the locomotor's 90 degrees a second = 3 degrees a tick = 60 ticks, plus 2 for the settle: the first working tick is at most 62 ticks later than before. ESTIMATED upper bound (126, from the earlier 64); measured 80. The completion checks follow the new upper bound: the barracks is complete by tick 428 (placed at tick 1, working by 127, 300 ticks of work, +1) and the run ends at 448.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        80,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "build",
+      "objects": [
+        "dozer"
+      ],
+      "template": "zh.AmericaBarracks",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 448
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 9400,
+      "atTick": 2
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionPlaced"
+      },
+      "to": {
+        "event": "constructionBegan"
+      },
+      "min": 57,
+      "max": 126
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionBegan"
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 298,
+      "max": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaBarracks",
+      "complete": true,
+      "min": 1,
+      "max": 1,
+      "atTick": 428
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaBarracks",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 356
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d610dec8",
+      "724bc339",
+      "8e5eda05",
+      "ff43073a",
+      "55dcfe17",
+      "af081e34",
+      "de068e92",
+      "416c1870",
+      "92038d2b",
+      "d2461d05",
+      "34b58921",
+      "90fe87bd",
+      "4370c7e0",
+      "5c16340c"
+    ]
+  }
+}

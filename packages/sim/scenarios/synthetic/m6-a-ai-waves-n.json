@@ -1,0 +1,675 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-a-ai-waves-n",
+  "description": "A normal China AI of the fixture plan (tests/fixtures/skirmishA.ts) with nobody to fight, for 1678 ticks. Every script of a positive delay is first evaluated at its own random offset r in [1, 60] and then every delay ticks. Escalation: +1 every 300 ticks from r1, so the counter at tick 1500 is between floor((1500 - 60) / 300) + 1 = 5 and floor(1500 / 300) + 1 = 6. The wave flag rises at escalation 3, i.e. from r1 + 600, at the next \"Wave Set\" evaluation (every 150 ticks from r2): within [601, 809]. A launch (the launch flag going up) follows at the next \"Wave Execute\" evaluation (every 270 ticks from r3): the first within [601, 1078], and the n-th 270 ticks apart exactly (tests/aiplayer/waves.test.ts pins that). The launch flag is cleared by \"Launch Clear\" (every 30 ticks) within 31 ticks of going up.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 17,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.AiUsa",
+      "money": 5000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "g",
+      "faction": "fx.AiUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "ad1",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bd1",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bd2",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1012,
+        1000
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        880,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1678
+  },
+  "expect": [
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiCounter",
+      "where": {
+        "name": "_ESCALATION",
+        "value": 1
+      },
+      "minTick": 1,
+      "maxTick": 60
+    },
+    {
+      "check": "aiState",
+      "player": "b",
+      "counter": "_ESCALATION",
+      "min": 5,
+      "max": 6,
+      "atTick": 1500
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_ATTACK_WAVE",
+        "value": true
+      },
+      "minTick": 601,
+      "maxTick": 809
+    },
+    {
+      "check": "aiState",
+      "player": "b",
+      "flag": "_ATTACK_WAVE",
+      "is": false,
+      "atTick": 600
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_LAUNCH_ATTACK",
+        "value": true
+      },
+      "nth": 1,
+      "minTick": 601,
+      "maxTick": 1078
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_LAUNCH_ATTACK",
+        "value": true
+      },
+      "nth": 2,
+      "minTick": 871,
+      "maxTick": 1348
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_LAUNCH_ATTACK",
+        "value": true
+      },
+      "nth": 3,
+      "minTick": 1141,
+      "maxTick": 1618
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_LAUNCH_ATTACK",
+        "value": false
+      },
+      "nth": 1,
+      "minTick": 602,
+      "maxTick": 1109
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "94fb957c",
+      "786b90ca",
+      "dd619d3e",
+      "fb4e323e",
+      "6d29e862",
+      "2b8db642",
+      "1451f472",
+      "f8306659",
+      "18397859",
+      "9d26a95a",
+      "4748c2d5",
+      "a8d58dc3",
+      "d7bd67c1",
+      "7f8cb11f",
+      "1c3c8f53",
+      "9bf6091a",
+      "c434b771",
+      "3ea69e64",
+      "cd42c386",
+      "e02ce3be",
+      "172bb4bb",
+      "35c77b23",
+      "794d019f",
+      "ee4f9827",
+      "4bc8a09e",
+      "f970c511",
+      "cbbaeea3",
+      "9d96e42d",
+      "2aedc085",
+      "64cd05c7",
+      "e99435ce",
+      "890f7651",
+      "3901037c",
+      "7b606eba",
+      "56c65d67",
+      "45015e93",
+      "a1eef61b",
+      "026176b5",
+      "ea89e263",
+      "4a53e4c7",
+      "9892c247",
+      "58d6f01c",
+      "80d3a476",
+      "c5f9821f",
+      "a13bcca7",
+      "53e12e98",
+      "63227611",
+      "4a6b6315",
+      "f7912bb5",
+      "c9262e9d",
+      "b55f4bfe",
+      "ab7c42f9",
+      "a8028c1d",
+      "54e2f575",
+      "f886b34a"
+    ],
+    "controllers": [
+      "ab447d89",
+      "dac7706b",
+      "79f2b2db",
+      "e0776347",
+      "0f22f3ff",
+      "0e7e59b2",
+      "f9d6d7f5",
+      "7a3924a0",
+      "77f18f3e",
+      "3c20fb10",
+      "e3c3c0e3",
+      "b4870895",
+      "735d43a4",
+      "b9307922",
+      "878fccc3",
+      "ca19d299",
+      "c99c5d89",
+      "b4ad47b0",
+      "b3eadbdd",
+      "d884d474",
+      "a8f62a0e",
+      "281c4dcf",
+      "0db1b7f6",
+      "956fa4d1",
+      "2e039d12",
+      "7d11cafb",
+      "fd63fe6e",
+      "24f0536b",
+      "87da3239",
+      "0bc2f80c",
+      "3f4ebed6",
+      "1bd0deed",
+      "951444fa",
+      "4c9ac959",
+      "2fbacdc4",
+      "559e30dd",
+      "fb5932b9",
+      "fc0dea05",
+      "4f6a6510",
+      "f8da99cb",
+      "dee2b85d",
+      "7d7b9196",
+      "b1270991",
+      "8b768c11",
+      "b697dac6",
+      "5356335d",
+      "622c9d7a",
+      "6c3b8df9",
+      "89e622c6",
+      "2be8b663",
+      "d2e9c769",
+      "a5f33431",
+      "adaab9ac",
+      "bde73606",
+      "dc759def"
+    ]
+  }
+}

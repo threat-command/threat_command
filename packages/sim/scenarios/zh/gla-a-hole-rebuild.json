@@ -1,0 +1,207 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-hole-rebuild",
+  "description": "RebuildHoleExposeDie + RebuildHoleBehavior on the stock GLABarracks / GLAHoleBarracks. BASIS: HoleMaxHealth 500, WorkerRespawnDelay 20000 ms = 600 ticks (599 after the tick the hole was made in when the death runs before the updates, as a command does), the worker rebuilds the Barracks free (isRebuild) at 10 s x 30 x 2 (G-S1) = 600 ticks; the Barracks (5000 money) is not paid for again.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.GLABarracks",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foeBase",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "bar"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "zh.GLAHoleBarracks",
+      "player": "gla",
+      "count": 1,
+      "atTick": 11
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "holeCreated"
+      },
+      "to": {
+        "event": "rebuildStarted"
+      },
+      "min": 599,
+      "max": 600
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionBegan"
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "event",
+      "type": "rebuilt",
+      "count": 1,
+      "where": {
+        "template": "zh.GLABarracks"
+      }
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAHoleBarracks",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAInfantryWorker",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLABarracks",
+      "player": "gla",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 5000
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c5c76dce",
+      "ce639f25",
+      "22417a49",
+      "af5e876a",
+      "76c89952",
+      "658bb16b",
+      "bb722d4b",
+      "ad97f783",
+      "856c2486",
+      "0cf1fdc0",
+      "b41eae72",
+      "5ee23aa1",
+      "201e536b",
+      "228edb1d",
+      "bb2e8cb7",
+      "a5c2c3d9",
+      "607e58fe",
+      "4f522242",
+      "383b095d",
+      "39fca5bc",
+      "b5a993d6",
+      "6b0f5c08",
+      "34d45e26",
+      "b82487b3",
+      "2ae6e3e0",
+      "27ff64ca",
+      "b7421149",
+      "6c4020d2",
+      "4f84f9de",
+      "8940b3b9",
+      "ecc3cb8a",
+      "a50e8f13",
+      "10606f6d",
+      "61a2c936",
+      "c4281619",
+      "bc0350c3",
+      "b41ff1d3",
+      "da7abb4d",
+      "dd3a70bb",
+      "d303b7d8",
+      "985389e3",
+      "9e141dd0",
+      "fcc60528",
+      "c7a333c2",
+      "21c97a2d",
+      "be18fe7f",
+      "d8069450",
+      "e5b2de5e",
+      "d063c5f4",
+      "d7dc6527"
+    ]
+  }
+}

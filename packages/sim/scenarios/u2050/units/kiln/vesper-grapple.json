@@ -1,0 +1,185 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 100,
+      "x": 1000,
+      "gapFrom": 800,
+      "gapTo": 900
+    }
+  },
+  "id": "u2050.units.kiln.vesper-grapple",
+  "description": "FI-6b-4 proof (the Vesper's Grapple, docs/components/jet-pack.md `maxRange`): two Vespers (Kiln, owner a; a new Vesper's first press is ready 20 s after it appears, tick 600) west of a 100-high cliff wall at x 1000 whose only gap is far north (y 800..900), each ordered at tick 610 to a point on the far side. (1) v1 at (800, 300) to (1100, 300): 300 away, inside the 500 reach. She lifts 12 ticks, crosses at 20 units a tick and lands by about tick 650, over a wall no walker could cross there. (2) v2 at (800, 600) to (1400, 600): 600 away, beyond the 500 reach, so the verdict refuses it (`invalidTarget`, one commandRejected), she stays where she is and the power is not spent. Fails when the Grapple has no jet pack component (v1 does not arrive) and when the range limit is missing (v2 flies the 600).",
+  "seed": 73,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "v1",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v2",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        800,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "watch",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        100,
+        100
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v1"
+      ],
+      "power": "u2050.Ability_VesperGrapple",
+      "pos": [
+        1100,
+        300
+      ]
+    },
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v2"
+      ],
+      "power": "u2050.Ability_VesperGrapple",
+      "pos": [
+        1400,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 720
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_VesperGrapple"
+      },
+      "minTick": 610,
+      "maxTick": 612
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "position",
+      "ref": "v1",
+      "near": [
+        800,
+        300
+      ],
+      "within": 5,
+      "byTick": 600
+    },
+    {
+      "check": "position",
+      "ref": "v1",
+      "near": [
+        1100,
+        300
+      ],
+      "within": 70,
+      "byTick": 700
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "v2",
+      "from": [
+        800,
+        600
+      ],
+      "atMost": 3,
+      "fromTick": 600
+    },
+    {
+      "check": "alive",
+      "ref": "v1",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6913bf1f",
+      "afbbe773",
+      "0545c4c5",
+      "89c44f19",
+      "23a1458c",
+      "50737f29",
+      "b067516c",
+      "66d78153",
+      "fe762679",
+      "d403c883",
+      "df390bb9",
+      "6a7e8487",
+      "0807afde",
+      "7c45fb68",
+      "59b9cee2",
+      "b4b4db7c",
+      "4f67feeb",
+      "854ca8d2",
+      "eb815343",
+      "17d548a9",
+      "aaacf963",
+      "001266ef",
+      "984414ed",
+      "fe70d691"
+    ]
+  }
+}

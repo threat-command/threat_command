@@ -1,0 +1,880 @@
+{
+  "schema": "gen.mission/0",
+  "id": "iron-tide",
+  "version": 1,
+  "number": "3.2",
+  "act": 3,
+  "words": "iron-tide",
+  "after": [
+    "redcut"
+  ],
+  "map": {
+    "core": "ironvale"
+  },
+  "difficulty": {
+    "default": "easy"
+  },
+  "setup": {
+    "cash": 10000,
+    "noRushMinutes": 6,
+    "superweapons": "none"
+  },
+  "players": [
+    {
+      "slot": 1,
+      "kind": "human",
+      "faction": "kiln",
+      "general": "ironclad",
+      "start": 1,
+      "team": 1
+    },
+    {
+      "slot": 2,
+      "kind": "ai",
+      "faction": "argent",
+      "general": "standard",
+      "start": 4,
+      "team": 2,
+      "level": {
+        "easy": "easy",
+        "normal": "normal",
+        "hard": "hard"
+      }
+    },
+    {
+      "slot": 3,
+      "kind": "script",
+      "faction": "null-directive",
+      "team": 3,
+      "color": 6
+    },
+    {
+      "slot": 4,
+      "kind": "script",
+      "faction": "null-directive",
+      "team": 3,
+      "color": 6
+    }
+  ],
+  "areas": [
+    {
+      "id": "mouth",
+      "circle": [
+        3000,
+        1350,
+        220
+      ]
+    },
+    {
+      "id": "roundhouse",
+      "circle": [
+        3000,
+        3000,
+        260
+      ],
+      "shown": true, "name": "Roundhouse"
+    },
+    {
+      "id": "crossC23",
+      "circle": [
+        1095,
+        3000,
+        150
+      ],
+      "shown": true, "name": "Westline"
+    },
+    {
+      "id": "crossC56",
+      "circle": [
+        4905,
+        3000,
+        150
+      ],
+      "shown": true, "name": "Eastline"
+    },
+    {
+      "id": "crossC34",
+      "circle": [
+        2047,
+        4650,
+        150
+      ],
+      "shown": true, "name": "Gatehouse"
+    },
+    {
+      "id": "crossC45",
+      "circle": [
+        3953,
+        4650,
+        150
+      ],
+      "shown": true, "name": "Argent gate"
+    },
+    {
+      "id": "guardC23",
+      "circle": [
+        1095,
+        3000,
+        300
+      ]
+    },
+    {
+      "id": "guardC56",
+      "circle": [
+        4905,
+        3000,
+        300
+      ]
+    },
+    {
+      "id": "guardC34",
+      "circle": [
+        2047,
+        4650,
+        300
+      ]
+    },
+    {
+      "id": "guardC45",
+      "circle": [
+        3953,
+        4650,
+        300
+      ]
+    }
+  ],
+  "units": [
+    {
+      "team": "column",
+      "owner": 1,
+      "at": "mouth",
+      "units": [
+        {
+          "template": "u2050.Ram",
+          "count": {
+            "easy": 3,
+            "normal": 4,
+            "hard": 5
+          }
+        },
+        {
+          "template": "u2050.Anvil",
+          "count": {
+            "easy": 1,
+            "normal": 2,
+            "hard": 2
+          }
+        }
+      ]
+    },
+    {
+      "team": "guardC23",
+      "owner": 3,
+      "at": "guardC23",
+      "units": [
+        {
+          "template": "u2050.Stalker",
+          "count": {
+            "easy": 4,
+            "normal": 5,
+            "hard": 6
+          }
+        },
+        {
+          "template": "u2050.Spindle",
+          "count": {
+            "easy": 2,
+            "normal": 3,
+            "hard": 4
+          }
+        }
+      ]
+    },
+    {
+      "team": "guardC56",
+      "owner": 3,
+      "at": "guardC56",
+      "units": [
+        {
+          "template": "u2050.Stalker",
+          "count": {
+            "easy": 4,
+            "normal": 5,
+            "hard": 6
+          }
+        },
+        {
+          "template": "u2050.Spindle",
+          "count": {
+            "easy": 2,
+            "normal": 3,
+            "hard": 4
+          }
+        }
+      ]
+    },
+    {
+      "team": "guardC34",
+      "owner": 3,
+      "at": "guardC34",
+      "units": [
+        {
+          "template": "u2050.Stalker",
+          "count": {
+            "easy": 6,
+            "normal": 8,
+            "hard": 10
+          }
+        },
+        {
+          "template": "u2050.Phalanx",
+          "count": {
+            "easy": 1,
+            "normal": 2,
+            "hard": 2
+          }
+        }
+      ]
+    },
+    {
+      "team": "guardC45",
+      "owner": 3,
+      "at": "guardC45",
+      "units": [
+        {
+          "template": "u2050.Stalker",
+          "count": {
+            "easy": 6,
+            "normal": 8,
+            "hard": 10
+          }
+        },
+        {
+          "template": "u2050.Phalanx",
+          "count": {
+            "easy": 1,
+            "normal": 2,
+            "hard": 2
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "team": "relay",
+      "owner": 4,
+      "template": "u2050.Reactor",
+      "at": [
+        3000,
+        3000
+      ],
+      "later": true
+    },
+    {
+      "team": "sentC23",
+      "owner": 4,
+      "template": "u2050.Sentinel",
+      "at": [
+        1095,
+        2780
+      ],
+      "later": true
+    },
+    {
+      "team": "sentC56",
+      "owner": 4,
+      "template": "u2050.Sentinel",
+      "at": [
+        4905,
+        2780
+      ],
+      "later": true
+    },
+    {
+      "team": "sentC34",
+      "owner": 4,
+      "template": "u2050.Sentinel",
+      "at": [
+        1940,
+        4450
+      ],
+      "later": true
+    },
+    {
+      "team": "sentC45",
+      "owner": 4,
+      "template": "u2050.Sentinel",
+      "at": [
+        4060,
+        4450
+      ],
+      "later": true
+    }
+  ],
+  "teams": [
+    {
+      "id": "railC23",
+      "owner": 1,
+      "units": [
+        {
+          "template": "u2050.Ram",
+          "count": {
+            "easy": 2,
+            "normal": 2,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "railC56",
+      "owner": 1,
+      "units": [
+        {
+          "template": "u2050.Ram",
+          "count": {
+            "easy": 2,
+            "normal": 2,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "railC34",
+      "owner": 1,
+      "units": [
+        {
+          "template": "u2050.Ram",
+          "count": {
+            "easy": 2,
+            "normal": 2,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "railC45",
+      "owner": 1,
+      "units": [
+        {
+          "template": "u2050.Ram",
+          "count": {
+            "easy": 2,
+            "normal": 2,
+            "hard": 3
+          }
+        }
+      ]
+    }
+  ],
+  "timers": [
+    {
+      "id": "window",
+      "shown": true
+    },
+    {
+      "id": "arm",
+      "shown": true
+    }
+  ],
+  "objectives": [
+    {
+      "id": "break",
+      "kind": "primary",
+      "start": "active"
+    },
+    {
+      "id": "cross23",
+      "kind": "optional",
+      "start": "active"
+    },
+    {
+      "id": "cross56",
+      "kind": "optional",
+      "start": "active"
+    },
+    {
+      "id": "cross34",
+      "kind": "optional",
+      "start": "active"
+    },
+    {
+      "id": "cross45",
+      "kind": "optional",
+      "start": "active"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "startTimer",
+          "timer": "window",
+          "seconds": {
+            "easy": 420,
+            "normal": 360,
+            "hard": 330
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "arm",
+          "seconds": 120
+        },
+        {
+          "type": "say",
+          "line": "intro"
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 30
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "pull"
+        }
+      ]
+    },
+    {
+      "id": "varga",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 60
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "varga"
+        }
+      ]
+    },
+    {
+      "id": "breakC23",
+      "when": [
+        {
+          "type": "teamDestroyed",
+          "team": "guardC23"
+        },
+        {
+          "type": "areaHas",
+          "area": "crossC23",
+          "player": 1,
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "cross23",
+          "state": "complete"
+        },
+        {
+          "type": "startTimer",
+          "timer": "window",
+          "seconds": {
+            "easy": 420,
+            "normal": 360,
+            "hard": 330
+          }
+        },
+        {
+          "type": "spawnTeam",
+          "team": "railC23",
+          "at": "mouth"
+        },
+        {
+          "type": "orderTeam",
+          "team": "railC23",
+          "order": "attackMove",
+          "to": "roundhouse"
+        }
+      ]
+    },
+    {
+      "id": "breakC56",
+      "when": [
+        {
+          "type": "teamDestroyed",
+          "team": "guardC56"
+        },
+        {
+          "type": "areaHas",
+          "area": "crossC56",
+          "player": 1,
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "cross56",
+          "state": "complete"
+        },
+        {
+          "type": "startTimer",
+          "timer": "window",
+          "seconds": {
+            "easy": 420,
+            "normal": 360,
+            "hard": 330
+          }
+        },
+        {
+          "type": "spawnTeam",
+          "team": "railC56",
+          "at": "mouth"
+        },
+        {
+          "type": "orderTeam",
+          "team": "railC56",
+          "order": "attackMove",
+          "to": "roundhouse"
+        }
+      ]
+    },
+    {
+      "id": "breakC34",
+      "when": [
+        {
+          "type": "teamDestroyed",
+          "team": "guardC34"
+        },
+        {
+          "type": "areaHas",
+          "area": "crossC34",
+          "player": 1,
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "cross34",
+          "state": "complete"
+        },
+        {
+          "type": "startTimer",
+          "timer": "window",
+          "seconds": {
+            "easy": 420,
+            "normal": 360,
+            "hard": 330
+          }
+        },
+        {
+          "type": "spawnTeam",
+          "team": "railC34",
+          "at": "mouth"
+        },
+        {
+          "type": "orderTeam",
+          "team": "railC34",
+          "order": "attackMove",
+          "to": "roundhouse"
+        }
+      ]
+    },
+    {
+      "id": "breakC45",
+      "when": [
+        {
+          "type": "teamDestroyed",
+          "team": "guardC45"
+        },
+        {
+          "type": "areaHas",
+          "area": "crossC45",
+          "player": 1,
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "cross45",
+          "state": "complete"
+        },
+        {
+          "type": "startTimer",
+          "timer": "window",
+          "seconds": {
+            "easy": 420,
+            "normal": 360,
+            "hard": 330
+          }
+        },
+        {
+          "type": "spawnTeam",
+          "team": "railC45",
+          "at": "mouth"
+        },
+        {
+          "type": "orderTeam",
+          "team": "railC45",
+          "order": "attackMove",
+          "to": "roundhouse"
+        }
+      ]
+    },
+    {
+      "id": "firstBreak",
+      "when": [
+        {
+          "type": "atLeast",
+          "count": 1,
+          "of": [
+            {
+              "type": "objective",
+              "id": "cross23",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross56",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross34",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross45",
+              "is": "complete"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "firstBreak"
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "arm"
+        }
+      ],
+      "do": [
+        {
+          "type": "placeObjects",
+          "team": "relay"
+        },
+        {
+          "type": "camera",
+          "to": "roundhouse"
+        },
+        {
+          "type": "say",
+          "line": "relay"
+        }
+      ]
+    },
+    {
+      "id": "armC23",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "arm"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "objective",
+            "id": "cross23",
+            "is": "complete"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "placeObjects",
+          "team": "sentC23"
+        }
+      ]
+    },
+    {
+      "id": "armC56",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "arm"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "objective",
+            "id": "cross56",
+            "is": "complete"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "placeObjects",
+          "team": "sentC56"
+        }
+      ]
+    },
+    {
+      "id": "armC34",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "arm"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "objective",
+            "id": "cross34",
+            "is": "complete"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "placeObjects",
+          "team": "sentC34"
+        }
+      ]
+    },
+    {
+      "id": "armC45",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "arm"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "objective",
+            "id": "cross45",
+            "is": "complete"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "placeObjects",
+          "team": "sentC45"
+        }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [
+        {
+          "type": "atLeast",
+          "count": 3,
+          "of": [
+            {
+              "type": "objective",
+              "id": "cross23",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross56",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross34",
+              "is": "complete"
+            },
+            {
+              "type": "objective",
+              "id": "cross45",
+              "is": "complete"
+            }
+          ]
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "break",
+          "state": "complete"
+        },
+        {
+          "type": "say",
+          "line": "won"
+        },
+        {
+          "type": "end",
+          "result": "win"
+        }
+      ]
+    },
+    {
+      "id": "lostWindow",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "window"
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "break",
+          "state": "failed"
+        },
+        {
+          "type": "say",
+          "line": "lostWindow"
+        },
+        {
+          "type": "end",
+          "result": "lose"
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [
+        {
+          "type": "playerDefeated",
+          "player": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "lost"
+        },
+        {
+          "type": "end",
+          "result": "lose"
+        }
+      ]
+    }
+  ]
+}

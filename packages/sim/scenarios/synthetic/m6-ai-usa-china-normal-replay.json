@@ -1,0 +1,2232 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-ai-usa-china-normal-replay",
+  "description": "The command log of synthetic.m6-ai-usa-china-normal replayed with the controllers off (commands with source ai included): the same world hashes. Regenerate with UPDATE_SCENARIOS=1 on tests/aiplayer/scenarios.test.ts.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 51,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.AiUsa",
+      "money": 10000,
+      "enemies": [
+        "b"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "b",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "g",
+      "faction": "fx.AiUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "ad1",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ad2",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        212,
+        200
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bd1",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bd2",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1012,
+        1000
+      ]
+    },
+    {
+      "ref": "dockA",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        300,
+        260
+      ]
+    },
+    {
+      "ref": "dockB",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        880,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "ai.giveMoney",
+      "amount": 2200,
+      "source": "ai"
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "ai.giveMoney",
+      "amount": 2200,
+      "source": "ai"
+    },
+    {
+      "tick": 18,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "#2"
+      ],
+      "template": "fx.PowerPlant",
+      "pos": [
+        79.28932188134526,
+        220.71067811865476
+      ],
+      "yawRad": 1.5707963267948966,
+      "source": "ai"
+    },
+    {
+      "tick": 27,
+      "player": "b",
+      "type": "build",
+      "objects": [
+        "#5"
+      ],
+      "template": "fx.ChinaPowerPlant",
+      "pos": [
+        979.2893218813452,
+        1120.7106781186549
+      ],
+      "yawRad": 1.5707963267948966,
+      "source": "ai"
+    },
+    {
+      "tick": 41,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "#4"
+      ],
+      "upgrade": "fx.UpgradeSupplyLines",
+      "source": "ai"
+    },
+    {
+      "tick": 50,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "#1"
+      ],
+      "upgrade": "fx.UpgradeSupplyLines",
+      "source": "ai"
+    },
+    {
+      "tick": 93,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "#3"
+      ],
+      "template": "fx.zAiSupplyCenter",
+      "pos": [
+        244.6990617247178,
+        213.87974806678378
+      ],
+      "yawRad": 0,
+      "source": "ai"
+    },
+    {
+      "tick": 102,
+      "player": "b",
+      "type": "build",
+      "objects": [
+        "#6"
+      ],
+      "template": "fx.zAiChinaSupplyCenter",
+      "pos": [
+        928.7012763103089,
+        988.7313651944756
+      ],
+      "yawRad": 0,
+      "source": "ai"
+    },
+    {
+      "tick": 695,
+      "player": "b",
+      "type": "build",
+      "objects": [
+        "#5"
+      ],
+      "template": "fx.ChinaBarracks",
+      "pos": [
+        1120.7106781186546,
+        979.2893218813452
+      ],
+      "yawRad": 3.141592653589793,
+      "source": "ai"
+    },
+    {
+      "tick": 706,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "#2"
+      ],
+      "template": "fx.Barracks",
+      "pos": [
+        220.71067811865476,
+        79.28932188134524
+      ],
+      "yawRad": 3.141592653589793,
+      "source": "ai"
+    },
+    {
+      "tick": 1033,
+      "player": "b",
+      "type": "build",
+      "objects": [
+        "#6"
+      ],
+      "template": "fx.Patriot",
+      "pos": [
+        874.2304363340556,
+        780.2024930595207
+      ],
+      "yawRad": 0,
+      "source": "ai"
+    },
+    {
+      "tick": 1034,
+      "player": "b",
+      "type": "dock",
+      "objects": [
+        "#16"
+      ],
+      "target": "#12",
+      "source": "ai"
+    },
+    {
+      "tick": 1034,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#12"
+      ],
+      "template": "fx.Truck",
+      "source": "ai"
+    },
+    {
+      "tick": 1043,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "#3"
+      ],
+      "template": "fx.Patriot",
+      "pos": [
+        348.365073001866,
+        314.8044689339007
+      ],
+      "yawRad": 0,
+      "source": "ai"
+    },
+    {
+      "tick": 1044,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "#18"
+      ],
+      "target": "#11",
+      "source": "ai"
+    },
+    {
+      "tick": 1044,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#11"
+      ],
+      "template": "fx.Chinook",
+      "source": "ai"
+    },
+    {
+      "tick": 1103,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1108,
+      "player": "b",
+      "type": "build",
+      "objects": [
+        "#5"
+      ],
+      "template": "fx.WarFactory",
+      "pos": [
+        1012.2182540694798,
+        942.2182540694798
+      ],
+      "yawRad": 4.71238898038469,
+      "source": "ai"
+    },
+    {
+      "tick": 1111,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1118,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "#2"
+      ],
+      "template": "fx.WarFactory",
+      "pos": [
+        72.21825406947977,
+        72.21825406947978
+      ],
+      "yawRad": 4.71238898038469,
+      "source": "ai"
+    },
+    {
+      "tick": 1261,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1262,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#23"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1262,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1334,
+      "player": "b",
+      "type": "dock",
+      "objects": [
+        "#24"
+      ],
+      "target": "#12",
+      "source": "ai"
+    },
+    {
+      "tick": 1334,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#12"
+      ],
+      "template": "fx.Truck",
+      "source": "ai"
+    },
+    {
+      "tick": 1411,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1421,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#27"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1421,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1494,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "#28"
+      ],
+      "target": "#11",
+      "source": "ai"
+    },
+    {
+      "tick": 1494,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#11"
+      ],
+      "template": "fx.Chinook",
+      "source": "ai"
+    },
+    {
+      "tick": 1561,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1580,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#21",
+        "#23",
+        "#26"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 1580,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#31"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1634,
+      "player": "b",
+      "type": "dock",
+      "objects": [
+        "#32"
+      ],
+      "target": "#12",
+      "source": "ai"
+    },
+    {
+      "tick": 1634,
+      "player": "b",
+      "type": "dock",
+      "objects": [
+        "#32"
+      ],
+      "target": "#12",
+      "source": "ai"
+    },
+    {
+      "tick": 1672,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#21",
+        "#23",
+        "#26"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1673,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#21",
+        "#23",
+        "#26"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1711,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1770,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#22",
+        "#25",
+        "#29"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 1779,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#19"
+      ],
+      "template": "fx.HeavyTank",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1799,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#20"
+      ],
+      "template": "fx.HeavyTank",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1861,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 1944,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "#35"
+      ],
+      "target": "#11",
+      "source": "ai"
+    },
+    {
+      "tick": 1944,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "#35"
+      ],
+      "target": "#11",
+      "source": "ai"
+    },
+    {
+      "tick": 1945,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#22",
+        "#25",
+        "#29"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 1946,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#22",
+        "#25",
+        "#29"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2215,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#33",
+        "#34",
+        "#36"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2216,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#33",
+        "#34",
+        "#36"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 2314,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#37"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 2416,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#38"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 2450,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#21",
+        "#23",
+        "#26"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 2451,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#21",
+        "#23",
+        "#26"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2482,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#37"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2483,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#37"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2485,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#38"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2486,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#38"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2522,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#33",
+        "#34",
+        "#36"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2523,
+      "player": "a",
+      "type": "followPath",
+      "objects": [
+        "#33",
+        "#34",
+        "#36"
+      ],
+      "path": "Center2",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 2524,
+      "player": "a",
+      "type": "hunt",
+      "objects": [
+        "#33",
+        "#34",
+        "#36"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 2809,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#37"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 2817,
+      "player": "a",
+      "type": "followPath",
+      "objects": [
+        "#38"
+      ],
+      "path": "Center2",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 2850,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 3000,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 3059,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#27",
+        "#30",
+        "#31"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 3104,
+      "player": "a",
+      "type": "hunt",
+      "objects": [
+        "#38"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3150,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 3171,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#37"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3292,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#27",
+        "#30",
+        "#31"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3293,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#27",
+        "#30",
+        "#31"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3300,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#20"
+      ],
+      "template": "fx.HeavyTank",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 3490,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#19"
+      ],
+      "template": "fx.HeavyTank",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 3509,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#39",
+        "#40",
+        "#41"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 3565,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#39",
+        "#40",
+        "#41"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3566,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#39",
+        "#40",
+        "#41"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 3917,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#42"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 4005,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#27",
+        "#30",
+        "#31"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4006,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#27",
+        "#30",
+        "#31"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4025,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#43"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 4051,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4102,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#43"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4103,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#43"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4105,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#42"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4106,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#42"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4121,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4201,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4280,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#46"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4280,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4351,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4412,
+      "player": "a",
+      "type": "followPath",
+      "objects": [
+        "#42"
+      ],
+      "path": "Center2",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4440,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#43"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4556,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#43"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4561,
+      "player": "a",
+      "type": "hunt",
+      "objects": [
+        "#42"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4644,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#45",
+        "#46",
+        "#48"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4645,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#45",
+        "#46",
+        "#48"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 4646,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#45",
+        "#46",
+        "#48"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4647,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#45",
+        "#46",
+        "#48"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 4648,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#45",
+        "#46",
+        "#48"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4710,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#44",
+        "#47",
+        "#50"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 4915,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#44",
+        "#47",
+        "#50"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 4916,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#44",
+        "#47",
+        "#50"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5103,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 5253,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 5279,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#49"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5279,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "#13"
+      ],
+      "template": "fx.RedGuard",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 5403,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 5438,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#54"
+      ],
+      "to": [
+        1011.8162338159264,
+        1040.1005050633883
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5478,
+      "player": "a",
+      "type": "followPath",
+      "objects": [
+        "#44",
+        "#47",
+        "#50"
+      ],
+      "path": "Center2",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 5762,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#51",
+        "#52",
+        "#55"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 5815,
+      "player": "b",
+      "type": "guardArea",
+      "objects": [
+        "#49",
+        "#53",
+        "#54"
+      ],
+      "area": "InnerPerimeter2",
+      "source": "ai"
+    },
+    {
+      "tick": 5992,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "#49",
+        "#53",
+        "#54"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5993,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "#49",
+        "#53",
+        "#54"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5995,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#51",
+        "#52",
+        "#55"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 5996,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#51",
+        "#52",
+        "#55"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 6004,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 6154,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 6304,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "#14"
+      ],
+      "template": "fx.Ranger",
+      "gather": false,
+      "source": "ai"
+    },
+    {
+      "tick": 6663,
+      "player": "a",
+      "type": "guardArea",
+      "objects": [
+        "#56",
+        "#57",
+        "#58"
+      ],
+      "area": "InnerPerimeter1",
+      "source": "ai"
+    },
+    {
+      "tick": 6711,
+      "player": "a",
+      "type": "followPath",
+      "objects": [
+        "#52",
+        "#55"
+      ],
+      "path": "Center2",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 6712,
+      "player": "a",
+      "type": "hunt",
+      "objects": [
+        "#52",
+        "#55"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 6805,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "#56",
+        "#57",
+        "#58"
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 6806,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "#56",
+        "#57",
+        "#58"
+      ],
+      "to": [
+        600,
+        600
+      ],
+      "source": "ai"
+    },
+    {
+      "tick": 6901,
+      "player": "b",
+      "type": "followPath",
+      "objects": [
+        "#53",
+        "#54"
+      ],
+      "path": "Center1",
+      "asGroup": false,
+      "source": "ai"
+    },
+    {
+      "tick": 7360,
+      "player": "b",
+      "type": "hunt",
+      "objects": [
+        "#53",
+        "#54"
+      ],
+      "source": "ai"
+    }
+  ],
+  "run": {
+    "maxTicks": 9000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "aiCounter",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "01373024",
+      "fa31501d",
+      "88d0a4f9",
+      "1fac15b6",
+      "f65620a5",
+      "1e46b5ba",
+      "60cbac2f",
+      "a8f98bdf",
+      "b34acb1d",
+      "117159c1",
+      "4043093c",
+      "3b95716f",
+      "0c369c1b",
+      "e84da0b7",
+      "cedb3f26",
+      "b87c05b0",
+      "8cbc6df5",
+      "50b73d46",
+      "855a39d5",
+      "8e38eed9",
+      "191e8dbe",
+      "4c5ccbc8",
+      "f62e617c",
+      "c41762a6",
+      "8bd1b08f",
+      "55002cf1",
+      "a6fa33e8",
+      "d3aba199",
+      "7b220e4b",
+      "d32961f3",
+      "f4a5bf56",
+      "999d5e43",
+      "41c77e28",
+      "ad141801",
+      "100a16df",
+      "3f903a1d",
+      "c76f7343",
+      "fd32b375",
+      "338441aa",
+      "cc2d13e5",
+      "6d7d9638",
+      "35b15a92",
+      "87ddfa54",
+      "c7995e1a",
+      "1e195423",
+      "958ff22d",
+      "cd078843",
+      "80ec5cef",
+      "3bd7d6a1",
+      "7dfb660e",
+      "e62ad36a",
+      "e73960e6",
+      "5f65d833",
+      "13f12a45",
+      "87a31b65",
+      "df47f658",
+      "ddfd5b1a",
+      "3e627284",
+      "8bf7e6c4",
+      "37e54758",
+      "32661991",
+      "34c1f25e",
+      "b23656e9",
+      "8b461b2f",
+      "c5edb3f7",
+      "883190c3",
+      "01cf7c26",
+      "3f21790f",
+      "93c3329d",
+      "d6de3999",
+      "ae8c44c7",
+      "262afd4e",
+      "1a4aa08f",
+      "aaff5a99",
+      "7d026f92",
+      "791551ab",
+      "a955fd45",
+      "c11b9ee1",
+      "233fd387",
+      "28fdf0ac",
+      "764e0cf0",
+      "be7f8bef",
+      "56e51d7a",
+      "fb86445c",
+      "7cc72a3e",
+      "ac74c8a2",
+      "d523fdad",
+      "7d997435",
+      "920286a2",
+      "f60a5aaf",
+      "e8d405ab",
+      "b300fb4e",
+      "2335f043",
+      "d35b72b8",
+      "836b0799",
+      "b8a49995",
+      "5173427f",
+      "531fb6a3",
+      "de677a80",
+      "e60fe63d",
+      "429b12de",
+      "14234a16",
+      "24a084d8",
+      "1e2bf3ed",
+      "a413a9fe",
+      "d5fb2cef",
+      "d8e58636",
+      "2b43cb9d",
+      "078b4b4c",
+      "03ea68c2",
+      "19d2b5dc",
+      "aacba6aa",
+      "06a74df4",
+      "b703633f",
+      "2b5e77f9",
+      "cb9609aa",
+      "1a421728",
+      "8629028d",
+      "cee9bf63",
+      "91b4394e",
+      "dc93e2fc",
+      "47c90ee0",
+      "44bcc790",
+      "8ce9a712",
+      "329eb483",
+      "34e00450",
+      "f81cc971",
+      "8519f79e",
+      "5c63be6a",
+      "1909c86c",
+      "4650e0cd",
+      "16be2105",
+      "03e2860f",
+      "0ca2e4c3",
+      "b44659d0",
+      "40c41634",
+      "ac839590",
+      "f112d2aa",
+      "96cdbf7d",
+      "82015bb9",
+      "6f63bdc0",
+      "967bbd0f",
+      "46e52c7a",
+      "e2f5e862",
+      "c16a35d4",
+      "0cb641aa",
+      "c8f23cd0",
+      "a8dff4d1",
+      "6fa601cd",
+      "f424de3d",
+      "82690775",
+      "62d15549",
+      "61b7e20f",
+      "35f03787",
+      "2ede0e35",
+      "8c1e46bd",
+      "5b89f08c",
+      "1fd67521",
+      "89850392",
+      "0a40cb5a",
+      "e28ec4c7",
+      "e0bdf643",
+      "1e4aecff",
+      "9b981767",
+      "5636cc9f",
+      "1a686f7a",
+      "8648b48f",
+      "81838da8",
+      "f2e6af76",
+      "b881487e",
+      "d3600011",
+      "f0138ea6",
+      "cd47e32e",
+      "012deacd",
+      "a0dd2d9a",
+      "23e936c7",
+      "5725378d",
+      "6391168a",
+      "a3605f81",
+      "28517c5a",
+      "55a5edcd",
+      "3cff7904",
+      "60b0c2a3",
+      "591352e7",
+      "a4dfc1f3",
+      "64399783",
+      "0e53a4ba",
+      "1e4db812",
+      "829f2e2d",
+      "dd684e8f",
+      "4b2bb0ad",
+      "acf7d79e",
+      "21ceb8b0",
+      "7b40fc9f",
+      "6b04ce2f",
+      "23df5476",
+      "713e8d94",
+      "14586a2c",
+      "a9a4484b",
+      "533d27d8",
+      "6d6263d4",
+      "37f93fea",
+      "830b3d88",
+      "3fb7d277",
+      "97f17a7e",
+      "7885d0a7",
+      "48fde6c1",
+      "c3aa6e83",
+      "fd666694",
+      "cc014df7",
+      "48c2d316",
+      "2eaa1ff5",
+      "53808e3c",
+      "a7a95b70",
+      "bc808cd4",
+      "b2df72c1",
+      "2fbf29dd",
+      "a500dc55",
+      "5c66a7d9",
+      "5f686cc8",
+      "997d175e",
+      "4182ae3a",
+      "8a4f71cd",
+      "631689d5",
+      "c26cdaf9",
+      "e19b860b",
+      "07a7a216",
+      "a96ef1e5",
+      "a89d1bf5",
+      "a50e20b8",
+      "374491a0",
+      "4f60cee0",
+      "0612ee88",
+      "dfa7f943",
+      "501d33a4",
+      "1463d3de",
+      "78c21b1a",
+      "d4e88694",
+      "7dfdd07a",
+      "5b738b1b",
+      "92d5db1f",
+      "7abf1bef",
+      "717bf33d",
+      "f27cb704",
+      "d0538ac4",
+      "1f9161a6",
+      "9cd0274c",
+      "c1cc0ca9",
+      "409b7a6c",
+      "24eea84c",
+      "3b283955",
+      "9c0299bd",
+      "e0cf2649",
+      "4ac18959",
+      "55ca76a3",
+      "87a5c875",
+      "1c94ef79",
+      "4ff85ed3",
+      "d4e6c39a",
+      "397f220d",
+      "691c1c22",
+      "89543156",
+      "6ae958ba",
+      "254baa17",
+      "606a7d60",
+      "53aa4f55",
+      "a3c80cac",
+      "805f7bcb",
+      "04904309",
+      "645439ae",
+      "1e667d17",
+      "4e0c2bce",
+      "9a312818",
+      "158013ec",
+      "2c71024f",
+      "658c8a9c",
+      "0bfc1373",
+      "a783a8dc",
+      "ae8b36be",
+      "a73dde35",
+      "742f7775",
+      "dafc920f",
+      "cb57632d",
+      "e2169e7f",
+      "c5d3aa32",
+      "acd45cae",
+      "d320e0ee",
+      "d678ec45",
+      "3c166b1a",
+      "a9b35d0f",
+      "5579a223",
+      "32899644",
+      "b7c67923",
+      "8e7cab62",
+      "43e10eea",
+      "77ca4eaf",
+      "51e596fb",
+      "6e8af636",
+      "4e64267d",
+      "4f58b287"
+    ]
+  }
+}

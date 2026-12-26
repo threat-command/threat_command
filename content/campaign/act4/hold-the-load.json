@@ -1,0 +1,1685 @@
+{
+  "schema": "gen.mission/0",
+  "id": "hold-the-load",
+  "version": 3,
+  "number": "4.5",
+  "act": 4,
+  "words": "hold-the-load",
+  "after": ["audit", "lien", "blackout"],
+  "map": {
+    "core": "hollowmere"
+  },
+  "difficulty": {
+    "default": "easy"
+  },
+  "setup": {
+    "cash": 6000,
+    "noRushMinutes": {
+      "easy": 8,
+      "normal": 6,
+      "hard": 6
+    },
+    "superweapons": "none"
+  },
+  "players": [
+    {
+      "slot": 1,
+      "kind": "human",
+      "faction": "null-directive",
+      "general": "pick",
+      "start": 1,
+      "team": 1
+    },
+    {
+      "slot": 2,
+      "kind": "ai",
+      "faction": "argent",
+      "general": "standard",
+      "start": 4,
+      "team": 2,
+      "level": {
+        "easy": "easy",
+        "normal": "normal",
+        "hard": "hard"
+      }
+    },
+    {
+      "slot": 3,
+      "kind": "script",
+      "faction": "kiln",
+      "team": 2,
+      "color": 3
+    },
+    {
+      "slot": 4,
+      "kind": "script",
+      "faction": "fray",
+      "team": 2,
+      "color": 4
+    },
+    {
+      "slot": 5,
+      "kind": "script",
+      "faction": "argent",
+      "team": 2,
+      "colorOf": 2
+    }
+  ],
+  "areas": [
+    {
+      "id": "muster",
+      "circle": [
+        3000,
+        1500,
+        200
+      ]
+    },
+    {
+      "id": "far",
+      "circle": [
+        3000,
+        4150,
+        300
+      ]
+    },
+    {
+      "id": "kilnGate",
+      "circle": [
+        1095,
+        4100,
+        200
+      ]
+    },
+    {
+      "id": "frayGate",
+      "circle": [
+        4905,
+        4100,
+        200
+      ]
+    },
+    {
+      "id": "argentGate",
+      "circle": [
+        3000,
+        4100,
+        200
+      ]
+    },
+    {
+      "id": "wren",
+      "circle": [
+        2489,
+        2114,
+        150
+      ],
+      "shown": true,
+      "name": "Wren Green"
+    },
+    {
+      "id": "tarn",
+      "circle": [
+        3511,
+        2114,
+        150
+      ],
+      "shown": true,
+      "name": "Tarn Green"
+    },
+    {
+      "id": "sedge",
+      "circle": [
+        1977,
+        3000,
+        150
+      ],
+      "shown": true,
+      "name": "Sedge Green"
+    },
+    {
+      "id": "cairn",
+      "circle": [
+        4023,
+        3000,
+        150
+      ],
+      "shown": true,
+      "name": "Cairn Green"
+    },
+    {
+      "id": "pike",
+      "circle": [
+        2489,
+        3886,
+        150
+      ],
+      "shown": true,
+      "name": "Pike Green"
+    },
+    {
+      "id": "hob",
+      "circle": [
+        3511,
+        3886,
+        150
+      ],
+      "shown": true,
+      "name": "Hob Green"
+    }
+  ],
+  "units": [
+    {
+      "team": "muster",
+      "owner": 1,
+      "at": "muster",
+      "units": [
+        {
+          "template": "u2050.Stalker",
+          "count": {
+            "easy": 8,
+            "normal": 6,
+            "hard": 5
+          }
+        },
+        {
+          "template": "u2050.Ripper",
+          "count": {
+            "easy": 5,
+            "normal": 6,
+            "hard": 3
+          }
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        2489,
+        2114
+      ]
+    },
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        3511,
+        2114
+      ]
+    },
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        1977,
+        3000
+      ]
+    },
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        4023,
+        3000
+      ]
+    },
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        2489,
+        3886
+      ]
+    },
+    {
+      "team": "grid",
+      "owner": 1,
+      "template": "u2050.Reactor",
+      "at": [
+        3511,
+        3886
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "strike1",
+      "owner": 3,
+      "units": [
+        {
+          "template": "u2050.Levy",
+          "count": {
+            "easy": 5,
+            "normal": 5,
+            "hard": 9
+          }
+        },
+        {
+          "template": "u2050.Breaker",
+          "count": {
+            "easy": 1,
+            "normal": 1,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "strike2",
+      "owner": 4,
+      "units": [
+        {
+          "template": "u2050.Rattler",
+          "count": {
+            "easy": 3,
+            "normal": 3,
+            "hard": 5
+          }
+        },
+        {
+          "template": "u2050.Bandit",
+          "count": {
+            "easy": 4,
+            "normal": 4,
+            "hard": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "strike3",
+      "owner": 3,
+      "units": [
+        {
+          "template": "u2050.Levy",
+          "count": {
+            "easy": 5,
+            "normal": 5,
+            "hard": 9
+          }
+        },
+        {
+          "template": "u2050.Breaker",
+          "count": {
+            "easy": 1,
+            "normal": 1,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "strike4",
+      "owner": 4,
+      "units": [
+        {
+          "template": "u2050.Rattler",
+          "count": {
+            "easy": 3,
+            "normal": 3,
+            "hard": 5
+          }
+        },
+        {
+          "template": "u2050.Bandit",
+          "count": {
+            "easy": 4,
+            "normal": 4,
+            "hard": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "jointKiln",
+      "owner": 3,
+      "units": [
+        {
+          "template": "u2050.Levy",
+          "count": {
+            "easy": 5,
+            "normal": 5,
+            "hard": 8
+          }
+        },
+        {
+          "template": "u2050.Breaker",
+          "count": {
+            "easy": 2,
+            "normal": 1,
+            "hard": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "jointFray",
+      "owner": 4,
+      "units": [
+        {
+          "template": "u2050.Rattler",
+          "count": {
+            "easy": 3,
+            "normal": 3,
+            "hard": 5
+          }
+        },
+        {
+          "template": "u2050.Bandit",
+          "count": {
+            "easy": 3,
+            "normal": 3,
+            "hard": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "jointArgent",
+      "owner": 5,
+      "units": [
+        {
+          "template": "u2050.Warden",
+          "count": {
+            "easy": 4,
+            "normal": 4,
+            "hard": 6
+          }
+        },
+        {
+          "template": "u2050.Lancer",
+          "count": {
+            "easy": 2,
+            "normal": 2,
+            "hard": 4
+          }
+        }
+      ]
+    }
+  ],
+  "timers": [
+    {
+      "id": "bell",
+      "shown": true
+    },
+    {
+      "id": "warn1",
+      "shown": false
+    },
+    {
+      "id": "go1",
+      "shown": false
+    },
+    {
+      "id": "warn2",
+      "shown": false
+    },
+    {
+      "id": "go2",
+      "shown": false
+    },
+    {
+      "id": "warn3",
+      "shown": false
+    },
+    {
+      "id": "go3",
+      "shown": false
+    },
+    {
+      "id": "warn4",
+      "shown": false
+    },
+    {
+      "id": "go4",
+      "shown": false
+    },
+    {
+      "id": "warnJoint",
+      "shown": false
+    },
+    {
+      "id": "goJoint",
+      "shown": false
+    },
+    {
+      "id": "three",
+      "shown": false
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hold",
+      "kind": "primary",
+      "start": "active"
+    },
+    {
+      "id": "far",
+      "kind": "optional",
+      "start": "hidden"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "startTimer",
+          "timer": "bell",
+          "seconds": {
+            "easy": 1200,
+            "normal": 1260,
+            "hard": 1320
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "warn1",
+          "seconds": {
+            "easy": 315,
+            "normal": 285,
+            "hard": 255
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "go1",
+          "seconds": {
+            "easy": 360,
+            "normal": 330,
+            "hard": 300
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "warn2",
+          "seconds": {
+            "easy": 435,
+            "normal": 405,
+            "hard": 375
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "go2",
+          "seconds": {
+            "easy": 480,
+            "normal": 450,
+            "hard": 420
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "warn3",
+          "seconds": {
+            "easy": 555,
+            "normal": 525,
+            "hard": 495
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "go3",
+          "seconds": {
+            "easy": 600,
+            "normal": 570,
+            "hard": 540
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "warn4",
+          "seconds": {
+            "easy": 675,
+            "normal": 645,
+            "hard": 615
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "go4",
+          "seconds": {
+            "easy": 720,
+            "normal": 690,
+            "hard": 660
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "warnJoint",
+          "seconds": {
+            "easy": 780,
+            "normal": 720,
+            "hard": 660
+          }
+        },
+        {
+          "type": "startTimer",
+          "timer": "goJoint",
+          "seconds": {
+            "easy": 840,
+            "normal": 780,
+            "hard": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 10
+        }
+      ],
+      "do": [
+        {
+          "type": "pingStanding",
+          "team": "grid"
+        },
+        {
+          "type": "say",
+          "line": "intro"
+        }
+      ]
+    },
+    {
+      "id": "pull",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 20
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "far",
+          "state": "active"
+        },
+        {
+          "type": "say",
+          "line": "pull"
+        }
+      ]
+    },
+    {
+      "id": "varga",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 30
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "varga"
+        }
+      ]
+    },
+    {
+      "id": "farDone",
+      "when": [
+        {
+          "type": "objective",
+          "id": "far",
+          "is": "active"
+        },
+        {
+          "type": "areaHas",
+          "area": "pike",
+          "player": 1,
+          "count": 2
+        },
+        {
+          "type": "areaHas",
+          "area": "hob",
+          "player": 1,
+          "count": 2
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "far",
+          "state": "complete"
+        },
+        {
+          "type": "say",
+          "line": "far"
+        }
+      ]
+    },
+    {
+      "id": "warn1",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warn1"
+        },
+        {
+          "type": "areaHas",
+          "area": "sedge",
+          "team": "grid",
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "sedge"
+        },
+        {
+          "type": "setFlag",
+          "name": "warned1"
+        },
+        {
+          "type": "say",
+          "line": "warn1"
+        }
+      ]
+    },
+    {
+      "id": "go1",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "go1"
+        },
+        {
+          "type": "flag",
+          "name": "warned1"
+        }
+      ],
+      "do": [
+        {
+          "type": "spawnTeam",
+          "team": "strike1",
+          "at": "kilnGate"
+        },
+        {
+          "type": "orderTeam",
+          "team": "strike1",
+          "order": "attackMove",
+          "to": "sedge"
+        }
+      ]
+    },
+    {
+      "id": "warn2",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warn2"
+        },
+        {
+          "type": "areaHas",
+          "area": "cairn",
+          "team": "grid",
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "cairn"
+        },
+        {
+          "type": "setFlag",
+          "name": "warned2"
+        },
+        {
+          "type": "say",
+          "line": "warn2"
+        }
+      ]
+    },
+    {
+      "id": "go2",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "go2"
+        },
+        {
+          "type": "flag",
+          "name": "warned2"
+        }
+      ],
+      "do": [
+        {
+          "type": "spawnTeam",
+          "team": "strike2",
+          "at": "frayGate"
+        },
+        {
+          "type": "orderTeam",
+          "team": "strike2",
+          "order": "attackMove",
+          "to": "cairn"
+        }
+      ]
+    },
+    {
+      "id": "warn3",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warn3"
+        },
+        {
+          "type": "areaHas",
+          "area": "pike",
+          "team": "grid",
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "pike"
+        },
+        {
+          "type": "setFlag",
+          "name": "warned3"
+        },
+        {
+          "type": "say",
+          "line": "warn3"
+        }
+      ]
+    },
+    {
+      "id": "go3",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "go3"
+        },
+        {
+          "type": "flag",
+          "name": "warned3"
+        }
+      ],
+      "do": [
+        {
+          "type": "spawnTeam",
+          "team": "strike3",
+          "at": "kilnGate"
+        },
+        {
+          "type": "orderTeam",
+          "team": "strike3",
+          "order": "attackMove",
+          "to": "pike"
+        }
+      ]
+    },
+    {
+      "id": "warn4",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warn4"
+        },
+        {
+          "type": "areaHas",
+          "area": "hob",
+          "team": "grid",
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "hob"
+        },
+        {
+          "type": "setFlag",
+          "name": "warned4"
+        },
+        {
+          "type": "say",
+          "line": "warn4"
+        }
+      ]
+    },
+    {
+      "id": "go4",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "go4"
+        },
+        {
+          "type": "flag",
+          "name": "warned4"
+        }
+      ],
+      "do": [
+        {
+          "type": "spawnTeam",
+          "team": "strike4",
+          "at": "frayGate"
+        },
+        {
+          "type": "orderTeam",
+          "team": "strike4",
+          "order": "attackMove",
+          "to": "hob"
+        }
+      ]
+    },
+    {
+      "id": "warnJoint",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warnJoint"
+        },
+        {
+          "type": "areaHas",
+          "area": "tarn",
+          "team": "grid",
+          "count": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "tarn"
+        },
+        {
+          "type": "setFlag",
+          "name": "jointNamed"
+        },
+        {
+          "type": "say",
+          "line": "warnJoint"
+        }
+      ]
+    },
+    {
+      "id": "warnJointDark",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "warnJoint"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "jointNamed"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "tarn"
+        },
+        {
+          "type": "setFlag",
+          "name": "jointNamed"
+        },
+        {
+          "type": "say",
+          "line": "warnJointDark"
+        }
+      ]
+    },
+    {
+      "id": "goJoint",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "goJoint"
+        }
+      ],
+      "do": [
+        {
+          "type": "spawnTeam",
+          "team": "jointKiln",
+          "at": "kilnGate"
+        },
+        {
+          "type": "spawnTeam",
+          "team": "jointFray",
+          "at": "frayGate"
+        },
+        {
+          "type": "spawnTeam",
+          "team": "jointArgent",
+          "at": "argentGate"
+        },
+        {
+          "type": "orderTeam",
+          "team": "jointKiln",
+          "order": "attackMove",
+          "to": "tarn"
+        },
+        {
+          "type": "orderTeam",
+          "team": "jointFray",
+          "order": "attackMove",
+          "to": "tarn"
+        },
+        {
+          "type": "orderTeam",
+          "team": "jointArgent",
+          "order": "attackMove",
+          "to": "tarn"
+        },
+        {
+          "type": "say",
+          "line": "answer"
+        }
+      ]
+    },
+    {
+      "id": "goJointSay",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "goJoint"
+        },
+        {
+          "type": "areaHas",
+          "area": "tarn",
+          "team": "grid",
+          "count": 1
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "jointLanded"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "setFlag",
+          "name": "jointLanded"
+        },
+        {
+          "type": "say",
+          "line": "goJoint"
+        }
+      ]
+    },
+    {
+      "id": "goJointSayDark",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "goJoint"
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "jointLanded"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "setFlag",
+          "name": "jointLanded"
+        },
+        {
+          "type": "say",
+          "line": "goJointDark"
+        }
+      ]
+    },
+    {
+      "id": "down_wren",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "wren",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "wren"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_wren"
+        },
+        {
+          "type": "say",
+          "line": "down_wren"
+        }
+      ]
+    },
+    {
+      "id": "down_tarn",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "tarn"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_tarn"
+        },
+        {
+          "type": "say",
+          "line": "down_tarn"
+        }
+      ]
+    },
+    {
+      "id": "down_sedge",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "sedge",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "sedge"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_sedge"
+        },
+        {
+          "type": "say",
+          "line": "down_sedge"
+        }
+      ]
+    },
+    {
+      "id": "down_cairn",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "cairn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "cairn"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_cairn"
+        },
+        {
+          "type": "say",
+          "line": "down_cairn"
+        }
+      ]
+    },
+    {
+      "id": "down_pike",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "pike",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "pike"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_pike"
+        },
+        {
+          "type": "say",
+          "line": "down_pike"
+        }
+      ]
+    },
+    {
+      "id": "down_hob",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "hob",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "hob"
+        },
+        {
+          "type": "setFlag",
+          "name": "down_hob"
+        },
+        {
+          "type": "say",
+          "line": "down_hob"
+        }
+      ]
+    },
+    {
+      "id": "lastThree",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 4
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "startTimer",
+          "timer": "three",
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "lastThreeSay",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "three"
+        },
+        {
+          "type": "owns",
+          "player": 1,
+          "team": "grid",
+          "count": 3
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "lastThree"
+        }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [
+        {
+          "type": "timerDone",
+          "timer": "bell"
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "hold",
+          "state": "complete"
+        },
+        {
+          "type": "say",
+          "line": "won"
+        },
+        {
+          "type": "end",
+          "result": "win"
+        }
+      ]
+    },
+    {
+      "id": "lostNodes",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "objective",
+          "id": "hold",
+          "state": "failed"
+        },
+        {
+          "type": "say",
+          "line": "lostNodes"
+        },
+        {
+          "type": "end",
+          "result": "lose"
+        }
+      ]
+    },
+    {
+      "id": "fatal_wren",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "wren",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_wren"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "wren"
+        },
+        {
+          "type": "say",
+          "line": "fatal_wren"
+        }
+      ]
+    },
+    {
+      "id": "fatal_tarn",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_tarn"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "tarn"
+        },
+        {
+          "type": "say",
+          "line": "fatal_tarn"
+        }
+      ]
+    },
+    {
+      "id": "fatal_sedge",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "sedge",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_sedge"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "sedge"
+        },
+        {
+          "type": "say",
+          "line": "fatal_sedge"
+        }
+      ]
+    },
+    {
+      "id": "fatal_cairn",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "cairn",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_cairn"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "cairn"
+        },
+        {
+          "type": "say",
+          "line": "fatal_cairn"
+        }
+      ]
+    },
+    {
+      "id": "fatal_pike",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "pike",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_pike"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "pike"
+        },
+        {
+          "type": "say",
+          "line": "fatal_pike"
+        }
+      ]
+    },
+    {
+      "id": "fatal_hob",
+      "when": [
+        {
+          "type": "time",
+          "atLeast": 2
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "areaHas",
+            "area": "hob",
+            "team": "grid",
+            "count": 1
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "flag",
+            "name": "down_hob"
+          }
+        }
+      ],
+      "do": [
+        {
+          "type": "ping",
+          "to": "hob"
+        },
+        {
+          "type": "say",
+          "line": "fatal_hob"
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [
+        {
+          "type": "playerDefeated",
+          "player": 1
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "line": "lost"
+        },
+        {
+          "type": "end",
+          "result": "lose"
+        }
+      ]
+    }
+  ]
+}

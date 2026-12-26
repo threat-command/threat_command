@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#243042"/>
+      <stop offset="1" stop-color="#0d1219"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f4f7"/>
+      <stop offset="0.55" stop-color="#c3ccd4"/>
+      <stop offset="1" stop-color="#7d8a96"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46505b"/>
+      <stop offset="1" stop-color="#1b2128"/>
+    </linearGradient>
+    <linearGradient id="team" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb066"/>
+      <stop offset="1" stop-color="#c75f05"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <style>.s path{stroke:#0d1117;stroke-width:.8;stroke-opacity:.55;stroke-linejoin:round}.o,.o1{fill:none;stroke:#0d1117;stroke-width:2;stroke-linejoin:round}.o1{stroke-width:1.5}</style>
+    <pattern id="hex" width="14" height="24.25" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L7 4 L7 12.1 L0 16.2 M7 12.1 L14 16.2 M7 4 L14 0 M0 16.2 L0 24.25 M14 16.2 L14 24.25" fill="none" stroke="#5fe1ff" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fadeG" x1="150" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.42" stop-color="#fff"/>
+      <stop offset="0.66" stop-color="#333"/>
+      <stop offset="1" stop-color="#111"/>
+    </linearGradient>
+    <linearGradient id="bandG" x1="150" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.32" stop-color="#000"/>
+      <stop offset="0.54" stop-color="#fff"/>
+      <stop offset="0.92" stop-color="#222"/>
+    </linearGradient>
+    <linearGradient id="ghostG" x1="150" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.45" stop-color="#000"/>
+      <stop offset="0.7" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="edge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="e"/><feFlood flood-color="#5fe1ff"/><feComposite in2="e" operator="in"/></filter>
+    <mask id="ghost"><rect width="512" height="512" fill="url(#ghostG)"/></mask>
+    <filter id="white"><feFlood flood-color="#fff"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <mask id="fade"><rect width="512" height="512" fill="url(#fadeG)"/></mask>
+    <mask id="band"><rect width="512" height="512" fill="url(#bandG)"/></mask>
+    <mask id="silh"><use href="#wr" filter="url(#white)"/></mask>
+    <clipPath id="sl1"><rect x="0" y="236" width="512" height="10"/><rect x="0" y="318" width="512" height="7"/><rect x="0" y="372" width="512" height="9"/></clipPath>
+    <g id="wr">
+<path d="M209 224L184 272.5L197.5 280L225 233Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M183.5 273L169 308L181 313.5L198 279.5Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M182 278.5L174 298L185 303L195 284.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="175" cy="310.5" r="8" fill="#2a3139" stroke="#0d1117" stroke-width="1.5"/>
+<path d="M240.5 296L192.5 333L205 351.5L257 320Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M234.5 303.5L203.5 328L214 343L248 323Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M187.5 341.5L185 413L202 414L210 343Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M188.5 352L187.5 391.5L202 392.5L207 353.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M175 408L206.5 405.5L212 421.5L167 424Z" fill="#1b2128" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M275 320.5L310 374.5L330.5 362.5L301.5 305.5Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M284.5 330L304 359.5L320 350L305 318.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M309.5 374L333 415L349.5 406.5L330.5 363.5Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M315 379L329.5 403.5L342.5 397L331.5 371Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M328 403L352 408L341 426.5L312 421.5Z" fill="#1b2128" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M214.5 221L293.5 213L301.5 271L291 313L246 316L227.5 271Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M222.5 226L288.5 221L293.5 268.5L233 273.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M198.5 231.5L225 221L230.5 250L206.5 258Z" fill="url(#team)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 262 226 L 264.5 265.5" fill="none" stroke="#5d6873" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M238 297.5L299 292L299 305.5L241 310.5Z" fill="#1b2128" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M246 300L260.5 298.5L260.5 318.5L246 320Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M246 306.5L260.5 305.5L260.5 310.5L246 312Z" fill="#ff8a1f"/>
+<circle cx="254" cy="314.5" r="2" fill="#ff4d4d"/>
+<path d="M264.5 300L279 298.5L279 318.5L264.5 320Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M264.5 306.5L279 305.5L279 310.5L264.5 312Z" fill="#ff8a1f"/>
+<circle cx="272.5" cy="314.5" r="2" fill="#ff4d4d"/>
+<path d="M282 300L296.5 298.5L296.5 318.5L282 320Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M282 306.5L296.5 305.5L296.5 310.5L282 312Z" fill="#ff8a1f"/>
+<circle cx="289.5" cy="314.5" r="2" fill="#ff4d4d"/>
+<path d="M 212 186.5 Q 217 147 251.5 147 Q 280.5 152 286 184 L 296.5 226 Q 262 213 233 231.5 Q 214.5 215.5 212 186.5Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 216 189 Q 220 165.5 243.5 162.5 Q 262 165.5 266 189 Q 259.5 213 237 217 Q 221 210 216 189Z" fill="#1b2128" stroke="#0d1117" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 221 186.5 Q 226.5 170.5 243.5 169.5" fill="none" stroke="#46505b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 225 202.5 L 254 197" fill="none" stroke="#5fe1ff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity=".45"/>
+<path d="M282.5 216L255 267L269 275L299.5 226Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M276 228.5L260 260L272.5 267L292 238Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M259.5 263.5L210 280.5L214 293L264.5 278.5Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2" stroke-linejoin="round"/>
+<path d="M249.5 266.5L224.5 275L229 289L254.5 281.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M215 280L200 285.5L203.5 295.5L218.5 290Z" fill="#1b2128" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M200.5 286.5L156.5 304L148 313L203.5 295.5Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M201 295.5L150.5 312" fill="none" stroke="#5fe1ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<circle cx="212" cy="287" r="8.5" fill="#2a3139" stroke="#0d1117" stroke-width="1.5"/>
+<path d="M272.5 213L307 215.5L304 231.5L275 231.5Z" fill="url(#team)" stroke="#0d1117" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g stroke="#5fe1ff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 400 L512 330 M0 450 L512 380 M0 500 L512 430 M60 512 L200 300 M200 512 L300 300 M340 512 L400 300 M480 512 L500 300"/>
+  </g>
+<g mask="url(#fade)"><ellipse cx="266" cy="430" rx="92" ry="20" fill="#000" opacity="0.6" filter="url(#soft)"/></g>
+<g mask="url(#fade)">
+<use href="#wr"/>
+<g mask="url(#silh)"><rect width="512" height="512" fill="url(#hex)" opacity=".6" mask="url(#band)"/></g>
+</g>
+<g clip-path="url(#sl1)" mask="url(#band)" opacity=".5"><use href="#wr" transform="translate(7 0)"/></g>
+<g mask="url(#ghost)" opacity=".7"><use href="#wr" filter="url(#edge)"/></g>
+</svg>

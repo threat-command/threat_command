@@ -1,0 +1,140 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "objects",
+  "draft": true,
+  "note": "Structure archetypes by role. needs = roles of the faction's own structures a structure waits for (a role the faction lacks is dropped). energy.production is negative for consumers. DRAFT numbers of ours.",
+  "entries": {
+    "structure.hq": {
+      "category": "structure", "kinds": ["structure", "commandCenter", "mpCountForVictory"], "hp": 1500, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 30, "minorRadius": 30, "height": 40 }, "vision": { "range": 250, "shroudClearRange": 250 },
+      "cost": { "money": 2000, "buildTimeSec": 60, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "hq", "maxSimultaneousOfType": 1,
+      "components": ["production", "exit.default"]
+    },
+    "structure.power": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsPower"], "hp": 700, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 22, "minorRadius": 22, "height": 30 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 800, "buildTimeSec": 10, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "power", "energy": { "production": 6, "bonus": 0 },
+      "needs": [], "components": ["powerPlant"]
+    },
+    "structure.infantry": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsFactory", "fsBarracks"], "hp": 800, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 26, "minorRadius": 26, "height": 30 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 600, "buildTimeSec": 12, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "infantry", "isPrerequisite": true, "energy": { "production": -1, "bonus": 0 }, "factoryExitWidth": 30,
+      "needs": ["power"], "components": ["production", "exit.queue"]
+    },
+    "structure.vehicles": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsFactory", "fsWarFactory"], "hp": 1100, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 32, "minorRadius": 32, "height": 30 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 2000, "buildTimeSec": 20, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "vehicles", "isPrerequisite": true, "energy": { "production": -2, "bonus": 0 }, "factoryExitWidth": 30,
+      "needs": ["supply"], "components": ["production.door", "exit.queue"]
+    },
+    "structure.air": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsFactory", "fsAirfield"], "hp": 900, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 40, "minorRadius": 40, "height": 20 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 1000, "buildTimeSec": 20, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "air", "isPrerequisite": true, "energy": { "production": -2, "bonus": 0 },
+      "needs": ["supply"], "components": ["production", "parking"]
+    },
+    "structure.supply": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsSupplyCenter"], "hp": 900, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 26, "minorRadius": 26, "height": 30 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 1500, "buildTimeSec": 20, "refund": 400 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "supply", "isPrerequisite": true, "energy": { "production": -1, "bonus": 0 }, "factoryExitWidth": 30,
+      "needs": ["power"], "components": ["production", "exit.supplyCenter", "dock.supplyCenter", "onCreate.supplyCenter", "spawn.freeHarvester"]
+    },
+    "structure.passive": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "cashGenerator"], "hp": 600, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 24, "minorRadius": 24, "height": 25 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 2500, "buildTimeSec": 25, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "passive", "energy": { "production": -1, "bonus": 0 },
+      "needs": ["supply"], "components": ["production"]
+    },
+    "structure.tech": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsTechnology"], "hp": 900, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 28, "minorRadius": 28, "height": 35 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "cost": { "money": 2500, "buildTimeSec": 30, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "tech", "isPrerequisite": true, "energy": { "production": -2, "bonus": 0 },
+      "needs": ["vehicles"], "components": ["production"]
+    },
+    "structure.datacenter": {
+      "category": "structure", "kinds": ["structure", "mpCountForVictory", "fsTechnology"], "hp": 900, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 28, "minorRadius": 28, "height": 35 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "cost": { "money": 2500, "buildTimeSec": 30, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "tech", "isPrerequisite": true, "energy": { "production": -2, "bonus": 0 },
+      "needs": ["vehicles"], "components": ["production"]
+    },
+    "structure.support": {
+      "category": "structure", "kinds": ["structure"], "hp": 500, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 14, "height": 40 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 500, "buildTimeSec": 10, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "support", "energy": { "production": -1, "bonus": 0 },
+      "needs": ["infantry"], "components": []
+    },
+    "structure.defense.gun": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 500, "armor": "defense", "weapons": { "primary": "turretGun" },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 12, "height": 20 }, "vision": { "range": 250, "shroudClearRange": 250 },
+      "cost": { "money": 1000, "buildTimeSec": 15, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["infantry"], "components": ["ai.basicTurretFast"]
+    },
+    "structure.defense.turretGun": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 500, "armor": "defense", "weapons": { "primary": "turretGun" },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 12, "height": 20 }, "vision": { "range": 250, "shroudClearRange": 250 },
+      "cost": { "money": 1000, "buildTimeSec": 15, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["infantry"], "components": ["ai.basicTurret"]
+    },
+    "structure.defense.missile": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 520, "armor": "defense", "weapons": { "primary": "turretMissile" },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 12, "height": 20 }, "vision": { "range": 280, "shroudClearRange": 280 },
+      "cost": { "money": 1000, "buildTimeSec": 15, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["infantry"], "components": ["ai.basicTurretFast"]
+    },
+    "structure.defense.aa": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 400, "armor": "defense", "weapons": { "primary": "aaMissile" },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 12, "height": 20 }, "vision": { "range": 280, "shroudClearRange": 280 },
+      "cost": { "money": 900, "buildTimeSec": 15, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["infantry"], "components": ["ai.basic"]
+    },
+    "structure.defense.artillery": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 600, "armor": "defense", "weapons": { "primary": "bunkerArtillery" },
+      "geometry": { "shape": "box", "majorRadius": 16, "minorRadius": 16, "height": 18 }, "vision": { "range": 280, "shroudClearRange": 280 },
+      "cost": { "money": 1000, "buildTimeSec": 18, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["tech"], "components": ["ai.basicTurretFast"]
+    },
+    "structure.defense.bunker": {
+      "category": "structure", "kinds": ["structure", "canAttack", "fsBaseDefense"], "hp": 700, "armor": "defense", "weapons": { "primary": "machineGun" },
+      "geometry": { "shape": "box", "majorRadius": 16, "minorRadius": 16, "height": 16 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "cost": { "money": 400, "buildTimeSec": 10, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "defense", "energy": { "production": 0, "bonus": 0 },
+      "needs": [], "components": ["ai.basic"]
+    },
+    "structure.trap": {
+      "category": "structure", "kinds": ["structure"], "hp": 120, "armor": "defense",
+      "geometry": { "shape": "box", "majorRadius": 8, "minorRadius": 8, "height": 6 }, "vision": { "range": 100, "shroudClearRange": 100 },
+      "cost": { "money": 400, "buildTimeSec": 8, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "trap", "energy": { "production": 0, "bonus": 0 },
+      "needs": [], "components": []
+    },
+    "structure.tunnel": {
+      "category": "structure", "kinds": ["structure", "canAttack"], "hp": 500, "armor": "structure", "weapons": { "primary": "machineGun" },
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 14, "height": 10 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "cost": { "money": 800, "buildTimeSec": 10, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "tunnel", "energy": { "production": 0, "bonus": 0 },
+      "needs": [], "components": ["ai.basic"]
+    },
+    "structure.superweapon": {
+      "category": "structure", "kinds": ["structure", "fsSuperweapon"], "hp": 1000, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 30, "minorRadius": 30, "height": 40 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 5000, "buildTimeSec": 60, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "superweapon", "energy": { "production": -3, "bonus": 0 },
+      "needs": ["tech"], "components": ["production"]
+    },
+    "structure.wall": {
+      "category": "structure", "kinds": ["structure", "defensiveWall"], "hp": 400, "armor": "wall", "crush": { "crusherLevel": 0, "crushableLevel": 2 },
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 4, "height": 10 }, "vision": { "range": 80, "shroudClearRange": 80 },
+      "cost": { "money": 50, "buildTimeSec": 2, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "wall", "energy": { "production": 0, "bonus": 0 },
+      "needs": [], "components": []
+    },
+    "structure.tankTrap": {
+      "category": "structure", "kinds": ["structure", "defensiveWall"], "hp": 400, "armor": "wall", "crush": { "crusherLevel": 0, "crushableLevel": 2 },
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 4, "height": 10 }, "vision": { "range": 80, "shroudClearRange": 80 },
+      "cost": { "money": 50, "buildTimeSec": 2, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "wall", "energy": { "production": 0, "bonus": 0 },
+      "needs": [], "components": []
+    },
+    "structure.relay": {
+      "category": "structure", "kinds": ["structure"], "hp": 400, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 12, "height": 30 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "cost": { "money": 300, "buildTimeSec": 10, "refund": 0 }, "buildable": "yes", "buildCompletion": "placedByPlayer", "role": "node", "energy": { "production": 0, "bonus": 0 },
+      "needs": ["hq"], "components": []
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-c-horde",
+  "description": "Four infantry in a row (20 apart: each has three others within the horde radius of 40, the minimum is two) fire with the horde bonus, two infantry elsewhere (one other member, no horde) do not. Rifle: 5 damage per 500 ms = 15 ticks; the horde bonus is rate of fire x1.5, so floor(15 / 1.5) = 10 ticks. All six are ordered to attack a 1000-health dummy 80 away at tick 1. INDEPENDENT BASIS: a horde member fires 5 damage every 10 ticks once its first horde update has run (within 9 ticks) and every 15 before: between 18 and 21 shots in 200 ticks, i.e. 90..105 damage each and 360..420 for the four, leaving 580..640. A plain pair fires every 15 ticks: 12 to 14 shots each, 60..70 damage, 120..140 for the pair, leaving 860..880. Four infantry without the bonus would do about 260, below the horde group's lower bound.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h1",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        320,
+        300
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        340,
+        300
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        360,
+        300
+      ]
+    },
+    {
+      "ref": "bagA",
+      "template": "fx.zC6.Dummy",
+      "owner": "china",
+      "pos": [
+        340,
+        380
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        800,
+        300
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "fx.zC6.Horder",
+      "owner": "usa",
+      "pos": [
+        820,
+        300
+      ]
+    },
+    {
+      "ref": "bagB",
+      "template": "fx.zC6.Dummy",
+      "owner": "china",
+      "pos": [
+        820,
+        380
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "target": "bagA"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "p1",
+        "p2"
+      ],
+      "target": "bagB"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "bagA",
+      "field": "health",
+      "min": 580,
+      "max": 640,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "bagB",
+      "field": "health",
+      "min": 860,
+      "max": 880,
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7a45f941",
+      "6a793930",
+      "be1e849a",
+      "7d374537",
+      "88ce4b65",
+      "f9574555"
+    ]
+  }
+}

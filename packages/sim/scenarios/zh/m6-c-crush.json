@@ -1,0 +1,141 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6-c-crush",
+  "description": "A China Battlemaster (CrusherLevel 2) is ordered east along y = 400 through a USA Ranger (SquishCollide) standing at (360, 400) and then on to (700, 400); a China Red Guard stands beside its path at (500, 470). INDEPENDENT BASIS (SquishCollide.cpp:97-129): an enemy crusher whose body reaches the Ranger (radius 1) and that moves toward it kills it with crush damage and the crushed death; an ally is spared.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "victim",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        360,
+        400
+      ]
+    },
+    {
+      "ref": "friend",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        500,
+        470
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        700,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "victim",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "victim",
+        "deathType": "crushed",
+        "killer": "tank"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "friend"
+    },
+    {
+      "check": "position",
+      "ref": "tank",
+      "near": [
+        700,
+        400
+      ],
+      "within": 30,
+      "byTick": 700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "608ab31c",
+      "a6bc3f5d",
+      "ee593d80",
+      "dfb6eba2",
+      "cfb0d6e3",
+      "e54262c0",
+      "6e87db62",
+      "fc565954",
+      "f7ab2094",
+      "0c3f564b",
+      "a2ef3e58",
+      "23752a9f",
+      "5adea290",
+      "36669428",
+      "396d6091",
+      "0a70521b",
+      "1ff9f6ed",
+      "f42a8e7f",
+      "6222e56e",
+      "6f43f8c4",
+      "d7b625cd",
+      "156a8480",
+      "fe3483d9"
+    ]
+  }
+}

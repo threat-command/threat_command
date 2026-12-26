@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.drop-pad-exchange",
+  "description": "FI-6a-12 proof (the Drop Pad's Exchange, docs/components/exchange.md): Argent player a has a Fusion Plant (+6) and a Drop Pad (-1): a power surplus of 5. Argent player b has a Fusion Plant (+6), a Drop Pad (-1), a Foundry (-2), an Ops Center (-2) and a Depot (-1): a surplus of 0. Every 10 seconds (300 ticks) the Drop Pad pays its owner 10 money for each point of surplus (at most 15 points, once per player): player a has 50 at tick 350 and 100 at tick 650, player b has nothing at tick 650. BASIS: `exchange` (rate 10, cap 15, period 10 s, source power) pays floor(surplus x rate) as money reason exchange and emits cashReceived. Fails when the Drop Pad has no exchange component: player a has 0 at tick 350. A checkpoint taken at tick 450, between two payments, conforms.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 81,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pa",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "da",
+      "template": "u2050.DropPad",
+      "owner": "a",
+      "pos": [
+        300,
+        200
+      ]
+    },
+    {
+      "ref": "pb",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "db",
+      "template": "u2050.DropPad",
+      "owner": "b",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "fb",
+      "template": "u2050.Foundry",
+      "owner": "b",
+      "pos": [
+        1000,
+        900
+      ]
+    },
+    {
+      "ref": "ob",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        1100,
+        800
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1000,
+        700
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 700,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 290,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 350,
+      "min": 50,
+      "max": 50
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 650,
+      "min": 100,
+      "max": 100
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "atTick": 650,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "cashReceived",
+      "where": {
+        "player": 1
+      },
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "52162456",
+      "d8718215",
+      "79708f08",
+      "df43ee42",
+      "8bc5212a",
+      "08d205b8",
+      "1e7b738b",
+      "994a7d85",
+      "0dbd2d6b",
+      "58675739",
+      "dd60fcbd",
+      "032d9b07",
+      "da899be1",
+      "59df3139",
+      "bf508d8c",
+      "8681292f",
+      "788e493d",
+      "fc9905b8",
+      "1ed91d0c",
+      "8346ecd8",
+      "2026d470",
+      "0d08e8da",
+      "e16744b7"
+    ]
+  }
+}

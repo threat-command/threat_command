@@ -1,0 +1,146 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.conductor-drones-fire",
+  "description": "solar.io's pilot report 20261025-191528 ('the conductor's drones don't appear to be firing, they are just circling things'). The Conductor's four swarm drones (ids 4 to 7, made after the three placed objects) attack what their master attacks: EA orders slaves without free will to attack the master's victim (SpawnBehavior::orderSlavesToAttackTarget, AIGroup.cpp:2181), here the slaved component's fireAtMasterTarget. A stationary enemy Camp 80 units away, the Conductor ordered to attack it at tick 40: every drone fires its DroneGun at least 10 times in ticks 60 to 400 (before the fix none fired a shot: the drones flew to the Camp and hovered). Fails when the drones' slaved component stops firing at the master's target. Argent's drones fire only inside the Mesh (docs/components/mesh.md), so a Command Hub stands 100 from the Conductor, the Mesh anchor, and the drones hover inside its 250 radius.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "co",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "ca",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        480,
+        300
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "co"
+      ],
+      "target": "ca"
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 4,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6ecb6d9f",
+      "a54cb175",
+      "88db7341",
+      "9731ff5d",
+      "62560a05",
+      "eb1e6d42",
+      "502d6919",
+      "59c867a9",
+      "4297506f",
+      "c0aedbfc",
+      "133dac3c",
+      "23e21a76",
+      "20f7625c",
+      "db954b2f"
+    ]
+  }
+}

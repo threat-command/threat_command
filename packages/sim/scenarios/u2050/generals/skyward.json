@@ -1,0 +1,342 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.skyward",
+  "description": "Skyward (S4): an Argent player with the Skyward general and one with none (Standard) each have power, an Ops Center, a Foundry and a Flight Deck and $100,000. Skyward is told to train a Talon, a Vigil, a Longbow and, as the control, a Sabre; the Foundry takes the Talon and the Sabre and refuses the Vigil and the Longbow (two notInCommandSet), so one Talon, one Sabre and no Vigil or Longbow exist. Ground vehicles cost 10 percent more: Skyward pays 650 for the Talon (an aircraft, unchanged) and 1155 for the Sabre (1050 plus 10 percent), $98,195 left; Standard pays 1050 for its Sabre, $98,950 left. A Shrike each: Skyward's has 275 plus 15 percent = 316 health, Standard's 275. Fails when the Vigil or Longbow can be built, when the Talon cannot, when ground vehicles do not cost 10 percent more or the aircraft are not 15 percent tougher.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "foC",
+      "template": "u2050.Foundry",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        800,
+        1450
+      ]
+    },
+    {
+      "ref": "shrikeA",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "shrikeC",
+      "template": "u2050.Shrike",
+      "owner": "c",
+      "pos": [
+        900,
+        1700
+      ]
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Talon",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Vigil",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Longbow",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Sabre",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "foC"
+      ],
+      "template": "u2050.Sabre",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Talon",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Sabre",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Vigil",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Longbow",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Sabre",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 98194.5,
+      "max": 98195.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 98949.5,
+      "max": 98950.5
+    },
+    {
+      "check": "health",
+      "ref": "shrikeA",
+      "min": 315.5,
+      "max": 316.5
+    },
+    {
+      "check": "health",
+      "ref": "shrikeC",
+      "min": 274.5,
+      "max": 275.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5607b5bb",
+      "51825c0f",
+      "89d2fdf9",
+      "c3a2aa5e",
+      "c9a19c82",
+      "772f1dd5",
+      "8c926d39",
+      "be64bc9f",
+      "e86906d6",
+      "581669f5",
+      "4877fa34",
+      "a8a89988",
+      "09261f21",
+      "c0f90921",
+      "f6998fde",
+      "6cf1d5a9",
+      "71f06778",
+      "c15c6e7f",
+      "cf2beeca",
+      "8efcbc66"
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.ram.ram-charge",
+  "description": "FI-6b-5 proof (the Kiln Ram's charge, docs/components/ram-charge.md): two Kiln Rams are ordered east at tick 5, each with an Argent Dart in its path. rc presses Charge at tick 10 and runs its Dart down (crush damage), while ru, uncharged, passes its Dart without crushing it. BASIS: a charging Ram has crusher level 2 against the Dart's crushable level 1, and runs at twice its speed: rc covers more than 130 units in the 60 ticks from 925 (an uncharged Ram covers 100). Fails when the Ram has no ramCharge (the Dart lives, the Ram is slower).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "rc",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        400,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dc",
+      "template": "u2050.Dart",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ru",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "du",
+      "template": "u2050.Dart",
+      "owner": "b",
+      "pos": [
+        600,
+        900
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 905,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "rc"
+      ],
+      "to": [
+        800,
+        500
+      ]
+    },
+    {
+      "tick": 905,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "ru"
+      ],
+      "to": [
+        800,
+        900
+      ]
+    },
+    {
+      "tick": 910,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "rc"
+      ],
+      "power": "u2050.Ability_RamCharge"
+    }
+  ],
+  "run": {
+    "maxTicks": 1140
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "dc",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "dc",
+        "damageType": "crush"
+      },
+      "min": 1
+    },
+    {
+      "check": "travel",
+      "ref": "rc",
+      "atLeast": 130,
+      "fromTick": 925,
+      "toTick": 985
+    },
+    {
+      "check": "alive",
+      "ref": "du",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "du",
+        "damageType": "crush"
+      },
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "dbb90327",
+      "162649f1",
+      "2e6d039d",
+      "c69b9ba1",
+      "b7993b46",
+      "93c5b90c",
+      "f3b3875d",
+      "ca04f6a4",
+      "760c9620",
+      "dfda99a2",
+      "22c9acff",
+      "0b7cc9d9",
+      "be0aca76",
+      "e485ed20",
+      "8e0407da",
+      "119aac14",
+      "14ff515f",
+      "8a81f70c",
+      "d882c715",
+      "89dfad8f",
+      "a85e95b5",
+      "7e0afe9f",
+      "d53f041d",
+      "33147907",
+      "30e3a025",
+      "3ccc7c9e",
+      "536e59dc",
+      "a7ee430a",
+      "d7e20605",
+      "1b8e2aa5",
+      "f69815e8",
+      "3043bf9e",
+      "e79cd99c",
+      "e084911c",
+      "e951d962",
+      "ae876cf2",
+      "22b50d5f",
+      "d52da71e"
+    ]
+  }
+}

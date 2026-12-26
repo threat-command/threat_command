@@ -1,0 +1,400 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.objectives.cannon",
+  "description": "O4, the Misfire Cannon on the real 2050 rules (docs/plans/2050-objectives-build.md section 2). The neutral player owns no scenario object, so the cannons start in the hands of a third player (n) whose only structure (nh) is killed at tick 5: n is defeated and its objectives revert to player 0 (tick 5, the defeat rule). Unheld, a cannon shoots every player's ground objects in range, the nearest first and the same one until it changes hands: cannon1 hits a's Foundry (ta), and cannon2, which only sees b's Assembly Plant (tb2), hits b. A Warden of a captures cannon1 (ability ready at tick 180); from then on the cannon spares a's Foundry for good and shells b's Assembly Plant (tb) with its accurate weapon (every 6 s, not every 8 s). A Kiln Levy then claims it back from a (10 s, pressed at tick 1600 so that the cannon is still a's at tick 1900), the Warden having walked off so that it does not contest: the cannon is b's, spares b's Plant and hits a's Foundry again. A Warden (ws) stands on the Foundry's footprint to take the splash that the unheld shell has to deal to neutrals. Fails when the cannon has no objective component (nothing is hit unheld), when it cannot be captured (a's Foundry keeps being hit), when the held weapon set is not swapped (the accurate shell never comes) and when the unheld shell's blast does not reach neutrals (ws is untouched). A fourth player (c), related to nobody, owns a Foundry (tc) in reach but farther than a's, so the unheld cannon never picks it; the held cannon fires on enemies only, so tc keeps its 1400 health to the end (fails when a held cannon turns on everyone but its holder).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        260,
+        260
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nh",
+      "template": "u2050.Hideout",
+      "owner": "n",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "cannon",
+      "template": "u2050.obj.MisfireCannon",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "ta",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        1100,
+        800
+      ]
+    },
+    {
+      "ref": "ws",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        1100,
+        800
+      ]
+    },
+    {
+      "ref": "tb",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        400,
+        800
+      ]
+    },
+    {
+      "ref": "cannon2",
+      "template": "u2050.obj.MisfireCannon",
+      "owner": "n",
+      "pos": [
+        800,
+        1700
+      ]
+    },
+    {
+      "ref": "tb2",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1100,
+        1700
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        800,
+        880
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        800,
+        720
+      ]
+    },
+    {
+      "ref": "tc",
+      "template": "u2050.Foundry",
+      "owner": "c",
+      "pos": [
+        800,
+        440
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "nh"
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "warden"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "cannon"
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "warden"
+      ],
+      "to": [
+        1500,
+        300
+      ]
+    },
+    {
+      "tick": 1600,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "cannon"
+    }
+  ],
+  "run": {
+    "maxTicks": 2800
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "cannon",
+      "is": "neutral",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "ta",
+      "field": "health",
+      "max": 1280,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "tb2",
+      "field": "health",
+      "max": 1380,
+      "atTick": 100
+    },
+    {
+      "check": "alive",
+      "ref": "ws",
+      "is": false
+    },
+    {
+      "check": "owner",
+      "ref": "cannon",
+      "is": "a",
+      "atTick": 650
+    },
+    {
+      "check": "object",
+      "ref": "ta",
+      "field": "health",
+      "min": 1040,
+      "max": 1040,
+      "atTick": 650
+    },
+    {
+      "check": "object",
+      "ref": "ta",
+      "field": "health",
+      "min": 1040,
+      "max": 1040,
+      "atTick": 1900
+    },
+    {
+      "check": "object",
+      "ref": "tb",
+      "field": "health",
+      "max": 700,
+      "atTick": 1900
+    },
+    {
+      "check": "owner",
+      "ref": "cannon",
+      "is": "a",
+      "atTick": 1900
+    },
+    {
+      "check": "owner",
+      "ref": "cannon",
+      "is": "b",
+      "atTick": 2100
+    },
+    {
+      "check": "object",
+      "ref": "tb",
+      "field": "health",
+      "min": 660,
+      "max": 660,
+      "atTick": 2100
+    },
+    {
+      "check": "object",
+      "ref": "tb",
+      "field": "health",
+      "min": 660,
+      "max": 660
+    },
+    {
+      "check": "object",
+      "ref": "ta",
+      "field": "health",
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "tc",
+      "field": "health",
+      "min": 1400,
+      "max": 1400,
+      "atTick": 650
+    },
+    {
+      "check": "object",
+      "ref": "tc",
+      "field": "health",
+      "min": 1400,
+      "max": 1400,
+      "atTick": 1900
+    },
+    {
+      "check": "object",
+      "ref": "tc",
+      "field": "health",
+      "min": 1400,
+      "max": 1400
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8a090b8e",
+      "3780bf20",
+      "758469e3",
+      "ff8e3f83",
+      "7b57c862",
+      "ae387825",
+      "c37cc1ee",
+      "bfad265b",
+      "dc92fca3",
+      "a6b123b1",
+      "73b2019e",
+      "e328f0e7",
+      "2f5fcc6a",
+      "62b1fc9b",
+      "de62688c",
+      "25d61e7d",
+      "e7360992",
+      "1405a678",
+      "612e060a",
+      "9bcc4044",
+      "7eff5235",
+      "b23ef429",
+      "9385d07e",
+      "3a415e5c",
+      "3feb36be",
+      "f30e5a98",
+      "3416ce38",
+      "6f9c31fd",
+      "0bfee8f2",
+      "c81d5d8b",
+      "533c50e5",
+      "f827802d",
+      "cc1341e3",
+      "daf5d739",
+      "539b8459",
+      "f7de0117",
+      "4c29d75f",
+      "3d73eac0",
+      "b4232e57",
+      "e76e0157",
+      "cd33f458",
+      "ad379f4e",
+      "115f33ed",
+      "22805546",
+      "004c4874",
+      "a52cd4ff",
+      "8d814a4e",
+      "8123e6d0",
+      "c37657e2",
+      "1a2a610f",
+      "a2d71d26",
+      "db113bf4",
+      "6b601065",
+      "d786f2e0",
+      "1f8e46e7",
+      "75290e39",
+      "b175bf22",
+      "9afbe0d9",
+      "33ff362e",
+      "4a398b7c",
+      "0fff2b8d",
+      "6d4490a9",
+      "d609e859",
+      "e43a1096",
+      "f9f1fa7a",
+      "3ba7ba7d",
+      "71113839",
+      "a315f157",
+      "8ba246a9",
+      "0275a241",
+      "178dfa53",
+      "5a4c9988",
+      "4ab5e13b",
+      "2312fca6",
+      "8d7e8344",
+      "7532a9df",
+      "20fec444",
+      "32bc495a",
+      "9e8ce068",
+      "d7184a8e",
+      "b4855bcf",
+      "10cb8712",
+      "924f5fbf",
+      "d89c80f1",
+      "1c771734",
+      "d0194de7",
+      "624bc4b9",
+      "b154bf5b",
+      "3ed45240",
+      "ba352070",
+      "03288f42",
+      "19c4c63f",
+      "3d806569"
+    ]
+  }
+}

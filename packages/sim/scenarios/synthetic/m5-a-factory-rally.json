@@ -1,0 +1,240 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-a-factory-rally",
+  "description": "WP-A factory, queue, money, door and rally. A completed war factory and a China power plant (10 power against the factory's 1: full power); 3,000 money; the rally point 200 east of the factory; train 4 tanks (800 each). BASIS (fixture values, typed by hand): three entries queue (2,400 withdrawn) and the fourth is refused cannotAfford, money 600; the first tank takes 10 s = 300 frames, then the door opens for 2000 ms = 60 ticks and the tank is created on the 61st tick after the 300th frame: productionStarted to unitProduced is 299 + 61 = 360 ticks; cancelling the third entry at tick 100 refunds its 800; the second tank follows 361 ticks after the first (300 frames, door shut again); each tank ends within 60 of the rally point.",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 3000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.ChinaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        500,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "fx.Tank",
+      "count": 4,
+      "as": "tank"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "cancel",
+      "objects": [
+        "wf"
+      ],
+      "entry": 3
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 600,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 600,
+      "atTick": 99
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 1400,
+      "atTick": 100
+    },
+    {
+      "check": "event",
+      "type": "productionCancelled",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 360,
+      "max": 360
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 0,
+      "max": 0,
+      "atTick": 360
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 1,
+      "max": 1,
+      "atTick": 361
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 1,
+      "max": 1,
+      "atTick": 721
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 2,
+      "max": 2,
+      "atTick": 722
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 2
+    },
+    {
+      "check": "position",
+      "ref": "tank",
+      "near": [
+        500,
+        300
+      ],
+      "within": 60,
+      "byTick": 600
+    },
+    {
+      "check": "position",
+      "ref": "tank2",
+      "near": [
+        500,
+        300
+      ],
+      "within": 60,
+      "byTick": 900
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3f2203a5",
+      "713cd340",
+      "35d6281e",
+      "153d424c",
+      "608dbd63",
+      "5e2a66a2",
+      "7ffa8d0b",
+      "1440851c",
+      "daecc176",
+      "ccf7e8e0",
+      "7fc92266",
+      "5554f61d",
+      "c4b8c696",
+      "6bd1414e",
+      "5f942f02",
+      "885c486f",
+      "b505babd",
+      "a581e775",
+      "dd122b6e",
+      "6f975cc4",
+      "4a18ed8f",
+      "f61d45d5",
+      "b24c4afc",
+      "f4324419",
+      "3919d2d7",
+      "4c87db95",
+      "001cdc3b",
+      "267de43a",
+      "be778bd1",
+      "45db84ac"
+    ]
+  }
+}

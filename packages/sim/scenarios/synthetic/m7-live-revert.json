@@ -1,0 +1,140 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-live-revert",
+  "description": "Apply, then revert in the same tick. The run of m7-live-damage-base with two commands at tick 100: overlay.apply [m7-damage-x2-fx] and overlay.apply [] (Vanilla). The live diff is empty again before the world's hash is taken, so every recorded hash equals the base twin's, byte for byte (decision M7-D4), and the Dummy keeps the base arithmetic: 140 at tick 306, 80 at 400. BASIS (fixture values, typed by hand): the Crusader fires fx.CrusaderGun (60 damage, 2000 ms = 60 ticks between shots) at a 500 HP Dummy 60 away, armour fx.TankArmor takes 100 percent of armorPiercing; its first shot is at tick 6 (the order at tick 1, the turn-and-aim of a body with no turret) and then every 60 ticks: 6, 66, 126, 186, 246, 306 ...",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        400
+      ]
+    },
+    {
+      "ref": "dummy",
+      "template": "fx.Dummy",
+      "owner": "china",
+      "pos": [
+        160,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "dummy"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "overlay.apply",
+      "stack": [
+        {
+          "schema": "gen.overlay/1",
+          "id": "m7-damage-x2-fx",
+          "label": "Double fx.CrusaderGun damage",
+          "targets": {
+            "pack": "fixture:mini",
+            "schema": "^3"
+          },
+          "patches": [
+            {
+              "op": "mul",
+              "kind": "weapons",
+              "entry": "fx.CrusaderGun",
+              "path": "damage.primary",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "overlay.apply",
+      "stack": []
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "aa72914b",
+      "40cf3f72",
+      "47eec90b",
+      "7490b375",
+      "d9581f23",
+      "9800e3ec",
+      "819b0bcf",
+      "00315aa7",
+      "9432a843",
+      "1a380df1",
+      "7b6e7a68",
+      "58546a72",
+      "8dfb8861"
+    ]
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "dummy",
+      "field": "health",
+      "is": 140,
+      "atTick": 306
+    },
+    {
+      "check": "object",
+      "ref": "dummy",
+      "field": "health",
+      "is": 80,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "overlayApplied",
+      "count": 2
+    }
+  ]
+}

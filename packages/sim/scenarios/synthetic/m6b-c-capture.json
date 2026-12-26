@@ -1,0 +1,139 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-capture",
+  "description": "A Ranger-like capturer (fxc.Capturer: StartAbilityRange 5, UnpackTime 3000 ms = 90 ticks, PreparationTime 20000 ms = 600 ticks, AwardXPForTriggering 15) stands touching a China building (the circles are 1.6 apart). BASIS (SpecialAbilityUpdate.cpp:192-476, triggerAbilityEffect:1426): the capture order written at tick 10 is taken in the step of tick 11, the module wakes on tick 12 and unpacks (90 ticks), the preparation starts in the update that ends the unpack and counts 600 down, and the update that reaches zero triggers: tick 11 + 1 + 90 + 600 = 702. The owner changes then and not before (an ownerChanged event, reason capture), the power is fired once (started at the preparation), and the 15 experience are 15 skill points.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cap",
+      "template": "fxc.Capturer",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "china",
+      "pos": [
+        441,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "cap"
+      ],
+      "power": "fxc.PowerCapture",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 760
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "bld",
+      "is": "china",
+      "atTick": 701
+    },
+    {
+      "check": "owner",
+      "ref": "bld",
+      "is": "usa",
+      "atTick": 702
+    },
+    {
+      "check": "event",
+      "type": "ownerChanged",
+      "where": {
+        "id": "bld",
+        "reason": "capture"
+      },
+      "count": 1
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxc.PowerCapture",
+      "fired": 1
+    },
+    {
+      "check": "rank",
+      "player": "usa",
+      "field": "skillPoints",
+      "is": 15,
+      "atTick": 750
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2c59b65c",
+      "12fe5442",
+      "1d655fa2",
+      "246df518",
+      "b7c0f9d5",
+      "934b8420",
+      "66a1fcdb",
+      "93e5ac07",
+      "9d620985",
+      "b9db5676",
+      "3b3ce678",
+      "3f7be3d2",
+      "d54c6f14",
+      "7462214e",
+      "d28cdf51",
+      "b28e372b",
+      "0b3a1a6b",
+      "21aa717a",
+      "3f4ba515",
+      "c7df46e0",
+      "2f1b62a3",
+      "e304ec26",
+      "21e27459",
+      "9b5b0167",
+      "fddf5a91"
+    ]
+  }
+}

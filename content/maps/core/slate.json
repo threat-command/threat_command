@@ -1,0 +1,21 @@
+{
+  "schema": "gen.map-slate/0",
+  "note": "The core-map slate (docs/plans/maps-2050.md 6.1, MAP-Q5): 12 slots. `npm run map -- candidates` makes 20 candidates per slot (seed = seedBase + 1..20) for solar.io to pick one from. Temperate is the only 2050 biome in v1 (decision D7), so the slots differ in size, player count and one terrain feature each. `settings` are generator settings (gen.mapgen-settings/0) without schema, generator and seed.",
+  "palette": "u2050",
+  "biome": "u2050.temperate",
+  "perSlot": 20,
+  "slots": [
+    { "id": "2pSa", "players": 2, "size": "S", "feature": "river with fords", "seedBase": 1100, "settings": { "players": 2, "size": "S", "water": "river", "waterAmount": 45 } },
+    { "id": "2pSb", "players": 2, "size": "S", "feature": "plateau and ramps", "seedBase": 1200, "settings": { "players": 2, "size": "S", "water": "none", "plateaus": 2, "relief": 60 } },
+    { "id": "2pMa", "players": 2, "size": "M", "feature": "lakes", "seedBase": 1300, "settings": { "players": 2, "size": "M", "water": "lakes", "waterAmount": 40 } },
+    { "id": "2pMb", "players": 2, "size": "M", "feature": "coast", "seedBase": 1400, "settings": { "players": 2, "size": "M", "water": "coast", "waterAmount": 35 } },
+    { "id": "4pMa", "players": 4, "size": "M", "feature": "river with fords", "seedBase": 2100, "settings": { "players": 4, "size": "M", "water": "river", "waterAmount": 45 } },
+    { "id": "4pMb", "players": 4, "size": "M", "feature": "urban ruins (many roads, dense buildings)", "seedBase": 2200, "settings": { "players": 4, "size": "M", "water": "none", "roads": "many", "density": 80 } },
+    { "id": "4pLa", "players": 4, "size": "L", "feature": "plateau and ramps", "seedBase": 2300, "settings": { "players": 4, "size": "L", "water": "none", "plateaus": 2, "relief": 60 } },
+    { "id": "4pLb", "players": 4, "size": "L", "feature": "lakes", "seedBase": 2400, "settings": { "players": 4, "size": "L", "water": "lakes", "waterAmount": 40 } },
+    { "id": "6pL", "players": 6, "size": "L", "feature": "coast", "seedBase": 3100, "settings": { "players": 6, "size": "L", "water": "coast", "waterAmount": 35 } },
+    { "id": "6pXL", "players": 6, "size": "XL", "feature": "river with fords", "seedBase": 3200, "settings": { "players": 6, "size": "XL", "water": "river", "waterAmount": 45 } },
+    { "id": "8pXLa", "players": 8, "size": "XL", "feature": "plateau and ramps", "seedBase": 4100, "settings": { "players": 8, "size": "XL", "water": "none", "plateaus": 2, "relief": 60 } },
+    { "id": "8pXLb", "players": 8, "size": "XL", "feature": "urban ruins (many roads, dense buildings)", "seedBase": 4200, "settings": { "players": 8, "size": "XL", "water": "none", "roads": "many", "density": 80 } }
+  ]
+}

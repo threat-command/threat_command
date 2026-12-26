@@ -1,0 +1,346 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.objectives.solar-tower",
+  "description": "O4, the Solar Tower on the real 2050 rules (docs/plans/2050-objectives-build.md section 2): it pays its holder 40 money every 10 seconds (300 ticks), the first payment a period after the capture, and pays nobody while it is unheld. The neutral player owns no scenario object, so the tower starts with a third player (n) whose only structure (nh) is killed at tick 5: n is defeated and the tower reverts to player 0. A Warden of a captures it (ability ready at tick 180): a is paid 40 at tick 729 and again every 300 ticks, 160 by tick 1700, and b nothing. The O4d tower is a 26 by 26 box, so the capture approach stands at 750, exactly 110 from the b Levy at 860: the range test is strict, and a human idle unit does not pursue, so the Levy never engages. It steps 10 west at tick 300 instead, inside its 110 reach of the busy Warden; it shoots the Warden dead at tick 643, after the Warden has captured at tick 429, so nothing contests the claim at tick 1000 (30 s). From tick 2190 b is paid and a is not, a staying at 160. Fails when the tower has no deposit component (nobody is ever paid), when it cannot be captured (the owner checks fail) and, for the recapture, when the payee does not follow the holder.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 47,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nh",
+      "template": "u2050.Hideout",
+      "owner": "n",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ma",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        200,
+        1400
+      ]
+    },
+    {
+      "ref": "mb",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "solar",
+      "template": "u2050.obj.SolarTower",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        740,
+        800
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        860,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "nh"
+      ]
+    },
+    {
+      "tick": 190,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "warden"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "solar"
+    },
+    {
+      "tick": 300,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "levy"
+      ],
+      "to": [
+        850,
+        800
+      ]
+    },
+    {
+      "tick": 1000,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "solar"
+    }
+  ],
+  "run": {
+    "maxTicks": 3600
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "solar",
+      "is": "neutral",
+      "atTick": 400
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 0,
+      "atTick": 450
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0,
+      "atTick": 450
+    },
+    {
+      "check": "owner",
+      "ref": "solar",
+      "is": "a",
+      "atTick": 600
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 40,
+      "atTick": 1000
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 160,
+      "atTick": 1700
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0,
+      "atTick": 1900
+    },
+    {
+      "check": "owner",
+      "ref": "solar",
+      "is": "b",
+      "atTick": 2000
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 40,
+      "atTick": 2300
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 160
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 200
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f2d6aa75",
+      "45eec738",
+      "d00f976e",
+      "5e40cd75",
+      "8764fa9b",
+      "f7fdec6d",
+      "d0711603",
+      "2a9c8628",
+      "6cf84f8f",
+      "4261b020",
+      "0b585f21",
+      "b2867130",
+      "facc8878",
+      "82729a87",
+      "1e2af222",
+      "4ccbe2e2",
+      "0889a0db",
+      "7fd61696",
+      "bf339b6b",
+      "d690485c",
+      "e215dd14",
+      "f85df7ab",
+      "4456f0c8",
+      "e0daac8b",
+      "7dfbb530",
+      "d3691f94",
+      "be1581fb",
+      "970ea4d2",
+      "b7d5125a",
+      "65fc6e24",
+      "dbcc95ea",
+      "d568f5f5",
+      "8b5a0fc3",
+      "1d2c1365",
+      "a0121cf9",
+      "9d232d35",
+      "08de5b54",
+      "8d5af68c",
+      "b02df56f",
+      "02de6ecb",
+      "643477e2",
+      "c5686fa3",
+      "9ab2c115",
+      "219f4b0d",
+      "ccd5450f",
+      "6e8fe0db",
+      "c6199938",
+      "00452290",
+      "fc090e48",
+      "35865ee9",
+      "892fd72e",
+      "25c95922",
+      "ac99c6c6",
+      "dd1b8f13",
+      "19e9d1c2",
+      "519a9ef1",
+      "9ef3fef5",
+      "c3a9ab94",
+      "076c4a0d",
+      "005fbf7b",
+      "83671733",
+      "456ba93e",
+      "01d87472",
+      "1010318c",
+      "f995fb3a",
+      "54abb118",
+      "0eb36e09",
+      "acfb65bf",
+      "d3142886",
+      "dff7922c",
+      "583f2f8a",
+      "ca497b98",
+      "e694673a",
+      "6392d9b4",
+      "d457321e",
+      "31462440",
+      "b57ce47c",
+      "15b26d3a",
+      "257c10c0",
+      "9f4f00b6",
+      "fda73200",
+      "f8a7a82d",
+      "c921615e",
+      "1b3f3124",
+      "7f5cffe2",
+      "4583f118",
+      "709d776e",
+      "3511c41c",
+      "2e2cd5ba",
+      "3d8ad5df",
+      "78098e85",
+      "e58e4cf3",
+      "fa6e8509",
+      "0724faf1",
+      "eb0e47fb",
+      "c6b5cae5",
+      "f554efc7",
+      "d975fb45",
+      "a6956338",
+      "8015ae2a",
+      "4154ac04",
+      "d8c62c4e",
+      "9068a545",
+      "4b1b1d66",
+      "6439cedc",
+      "ba9f39b2",
+      "4b9f3cc8",
+      "7af44326",
+      "3fa995d4",
+      "06134e82",
+      "790cbe39",
+      "2f9684df",
+      "67b195c8",
+      "2dcf1a2e",
+      "b8ddf7b4",
+      "b7478622",
+      "1d9a55e8",
+      "44db578e",
+      "2bdc5774",
+      "d64c9685"
+    ]
+  }
+}

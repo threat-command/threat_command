@@ -1,0 +1,143 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.orders.scatter-spreads-clump",
+  "description": "Scatter (2050, EA AIGroup::groupScatter): five Sabres stand in a clump about 8 apart; a scatter order sends each one away from the centre, the farthest first, so the clump spreads out. Without the scatter they stay within 8 of each other.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 23,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        608,
+        600
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        608
+      ]
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        608,
+        608
+      ]
+    },
+    {
+      "ref": "s5",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        604,
+        604
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "scatter",
+      "objects": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "spread",
+      "refs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "atTick": 0,
+      "min": 3
+    },
+    {
+      "check": "spread",
+      "refs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "atTick": 200,
+      "min": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6cc92b0a",
+      "6b28dc84",
+      "ecd91a09",
+      "01ea6dad",
+      "5900fd98",
+      "9f9fa905",
+      "ad754f61",
+      "355f1120",
+      "83a3de24",
+      "e22bce90"
+    ]
+  }
+}

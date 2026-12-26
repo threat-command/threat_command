@@ -1,0 +1,135 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.guard-object",
+  "description": "Guard a unit (EA MSG_DO_GUARD_OBJECT, AIGuard.cpp: the guard point is the guardee's position, which follows it). A fixture Runner (1,000,000 HP, unarmed) of usa is the guardee at (200,400); a usa Crusader at (140,400) is ordered to guard it. At tick 1 the Runner is sent east to (700,400): the guard, idle beside it, sees it leave by more than two cells and walks after it (the guardee-moved rule, guard.ts GUARDEE_MOVE_SQ), so by tick 450 it stands within 60 of the Runner's end point. At tick 500 a china Crusader (the thug), parked at (700,760) where the guard's scan (inner range 270 around the guardee) cannot see it, is ordered to attack the Runner and drives north into that range. The guard's scan finds the thug inside the guardee's inner range (vision 150 x 1.8 = 270 around the guardee) and fires: at least 3 shots by the guard itself, and the thug is dead by the end of the run. A guard that was ordered to guard the Runner's starting POINT instead would stay near (140,400): the position check fails.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "guardee",
+      "template": "fx.Runner",
+      "owner": "usa",
+      "pos": [
+        200,
+        400
+      ]
+    },
+    {
+      "ref": "guard",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        140,
+        400
+      ]
+    },
+    {
+      "ref": "thug",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        700,
+        760
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardObject",
+      "objects": [
+        "guard"
+      ],
+      "target": "guardee"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "guardee"
+      ],
+      "to": [
+        700,
+        400
+      ]
+    },
+    {
+      "tick": 500,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "thug"
+      ],
+      "target": "guardee"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "guardee",
+      "near": [
+        700,
+        400
+      ],
+      "within": 12,
+      "byTick": 450
+    },
+    {
+      "check": "position",
+      "ref": "guard",
+      "near": [
+        700,
+        400
+      ],
+      "within": 60,
+      "byTick": 450
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "guard"
+      },
+      "min": 3
+    },
+    {
+      "check": "alive",
+      "ref": "thug",
+      "is": false
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.cards.choose-one",
+  "description": "FI-7 F0 proof (the choose-one promotion cards): an Argent player (a) reaches rank 3 with 4000 skill points, which gives it one purchase point for level 1 and one for level 2. It buys the Standard ladder's Relay Drop card at tick 4 (the card grants the power's own science) and is then refused the Blind card, its rank 2 rival, with `excluded` at tick 6 (a point is still in hand, so the refusal is the rival and not the points) and again at tick 60, after a checkpoint. Rank 3 works the same way: the Hardline card at tick 8, then the Recall card refused `excluded` at tick 10 (the third card of each rank, Wide Mesh and Veteran Crews, excludes the pair too). A Kiln player (b) stays at rank 1: it has no purchase point and has not reached rank 2, so Coolant Burst is refused `prerequisites`. Fails when the science row loses its `excludes`: Blind is bought at tick 6 and the named check `card B refused` (the two `excluded` refusals) reads 0.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        400,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_RelayDrop"
+    },
+    {
+      "tick": 4,
+      "player": "b",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_CoolantBurst"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_Blind"
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Hardline"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Recall"
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_Blind"
+    }
+  ],
+  "run": {
+    "maxTicks": 90
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_RelayDrop",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_RelayDrop",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_Standard_R2_Blind",
+      "owns": false,
+      "atTick": 7
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_Standard_R2_Blind",
+      "owns": false,
+      "atTick": 80
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Hardline",
+      "owns": true,
+      "atTick": 9
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_Standard_R3_Recall",
+      "owns": false,
+      "atTick": 80
+    },
+    {
+      "check": "science",
+      "player": "b",
+      "science": "u2050.Science_CoolantBurst",
+      "owns": false,
+      "atTick": 80
+    },
+    {
+      "check": "event",
+      "type": "sciencePurchased",
+      "where": {
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "sciencePurchased",
+      "where": {
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "excluded"
+      },
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "excluded"
+      },
+      "minTick": 6,
+      "maxTick": 6,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "excluded"
+      },
+      "minTick": 60,
+      "maxTick": 60,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a9a84392",
+      "3bc10ba1",
+      "9d45ec57"
+    ]
+  }
+}

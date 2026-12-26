@@ -1,0 +1,121 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-sabotage-fake",
+  "description": "A Saboteur blows up an enemy GLA fake building (SabotageFakeBuildingCrateCollide: its full health in unresistable damage, death type detonated). BASIS: the rival GLA player's FakeGLABarracks is the Saboteur's enemy; the contact is within 300 ticks; the fake is dead by tick 400 and the Saboteur is used up.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "rival",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "zh.GLAInfantrySaboteur",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "fake",
+      "template": "zh.FakeGLABarracks",
+      "owner": "rival",
+      "pos": [
+        720,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "fake",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "fake",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "sab",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "fakeBuilding"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "88e47ea5",
+      "508ebf04",
+      "2f429d86",
+      "10bf7c78",
+      "1e82bf3a",
+      "a223d357",
+      "de85199e",
+      "dbc0e360",
+      "4e30297b",
+      "5f117095",
+      "5a91223f",
+      "41627af9",
+      "4d61c963",
+      "b121267d",
+      "838b6aa7"
+    ]
+  }
+}

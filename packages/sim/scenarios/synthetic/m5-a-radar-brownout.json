@@ -1,0 +1,222 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-a-radar-brownout",
+  "description": "WP-A radar upgrade and brown-out. A completed China command center, power plant (10) and war factory (-1); buy the radar upgrade (500 money, 20 s = 600 ticks, no power penalty on upgrades). BASIS: money 1,500 after the queue; productionStarted at tick 1 to upgradeCompleted at tick 600 is 599 ticks; radar false at tick 599, true at 600; at tick 700 the plant is killed: radar off and brown-out true the same tick (0 against 1); at tick 800 a plant that was under construction completes: brown-out ends and the radar is back the same tick.",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 2000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.ChinaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "wf",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "plant2",
+      "template": "fx.ChinaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ],
+      "complete": false,
+      "constructionPercent": 10
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "upgrade",
+      "objects": [
+        "cc"
+      ],
+      "upgrade": "fx.UpgradeRadar"
+    },
+    {
+      "tick": 700,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "plant"
+      ]
+    },
+    {
+      "tick": 800,
+      "player": "usa",
+      "type": "debug.complete",
+      "objects": [
+        "plant2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 1500,
+      "atTick": 2
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": false,
+      "atTick": 599
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": true,
+      "atTick": 600
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "upgradeCompleted"
+      },
+      "min": 599,
+      "max": 599
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 699
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": true,
+      "atTick": 699
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": false,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 800
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": true,
+      "atTick": 800
+    },
+    {
+      "check": "event",
+      "type": "radarChanged",
+      "count": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "527340ea",
+      "963c4b56",
+      "13390524",
+      "daa07256",
+      "46cdbeb9",
+      "5a70ca68",
+      "bfb05019",
+      "20483146",
+      "f049666a",
+      "c94fbbb7",
+      "e252ba9d",
+      "f3f7af26",
+      "d31441b8",
+      "76fd85af",
+      "47ffb04e",
+      "fb21a088",
+      "266cb8e3",
+      "bc53e810",
+      "a9aa2543",
+      "b7826a8e",
+      "7cf73b7c",
+      "3d5554da",
+      "4beca4c0",
+      "4e62cbd5",
+      "9e16c0d1",
+      "2f37b5a8",
+      "8c3d6104",
+      "4873a028",
+      "6be65c18",
+      "0323ab48"
+    ]
+  }
+}

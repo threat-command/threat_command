@@ -1,0 +1,311 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.ironclad-cool-defences-heat",
+  "description": "Cool defences, the heat half: an Ironclad Kiln's Rotary Turret and Blockhouse take no damage from their own heat and burn nobody beside them. Each defence shoots a Depot until it overheats, with a Ram of its owner 30 beside it (inside the heat splash radius of 60). Rotary Turret: 1.5 heat a shot at a shot every 160 ms reaches the cap (100) in about 11 s and burns 10 a second after. Blockhouse: 14 a shot reaches the cap and burns 10 a second after. Player a (Ironclad): turret 650 of 650, Blockhouse 850 of 850, both Rams 415 of 415 (Ironclad vehicles have the Standard health since the 2026-12-23 retune) at tick 600. Player c (Standard Kiln, identical layout 2000 east): the turret has burned 80 (650 to 570), its Ram 20 (415 to 395), the Blockhouse 70 (850 to 780) and its Ram 17.5 (415 to 397.5). Fails when the defences have no cool upgrade (the Ironclad turret burns) and when the Standard twin stops burning.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "d"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralIronclad"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "furnaceA",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "turretHA",
+      "template": "u2050.RotaryTurret",
+      "owner": "a",
+      "pos": [
+        600,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramTA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        570,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotTA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        750,
+        1500
+      ]
+    },
+    {
+      "ref": "houseHA",
+      "template": "u2050.Blockhouse",
+      "owner": "a",
+      "pos": [
+        600,
+        1900
+      ]
+    },
+    {
+      "ref": "ramBA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        570,
+        1900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotBA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        790,
+        1900
+      ]
+    },
+    {
+      "ref": "furnaceC",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        2300,
+        900
+      ]
+    },
+    {
+      "ref": "turretHC",
+      "template": "u2050.RotaryTurret",
+      "owner": "c",
+      "pos": [
+        2600,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramTC",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        2570,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotTC",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2750,
+        1500
+      ]
+    },
+    {
+      "ref": "houseHC",
+      "template": "u2050.Blockhouse",
+      "owner": "c",
+      "pos": [
+        2600,
+        1900
+      ]
+    },
+    {
+      "ref": "ramBC",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        2570,
+        1900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotBC",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2790,
+        1900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "turretHA"
+      ],
+      "target": "depotTA"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "houseHA"
+      ],
+      "target": "depotBA"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "turretHC"
+      ],
+      "target": "depotTC"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "houseHC"
+      ],
+      "target": "depotBC"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "turretHA",
+      "min": 649.99,
+      "max": 650.01
+    },
+    {
+      "check": "health",
+      "ref": "ramTA",
+      "min": 414.99,
+      "max": 415.01
+    },
+    {
+      "check": "health",
+      "ref": "houseHA",
+      "min": 849.99,
+      "max": 850.01
+    },
+    {
+      "check": "health",
+      "ref": "ramBA",
+      "min": 414.99,
+      "max": 415.01
+    },
+    {
+      "check": "health",
+      "ref": "turretHC",
+      "min": 569.99,
+      "max": 570.01
+    },
+    {
+      "check": "health",
+      "ref": "ramTC",
+      "min": 394.99,
+      "max": 395.01
+    },
+    {
+      "check": "health",
+      "ref": "houseHC",
+      "min": 779.99,
+      "max": 780.01
+    },
+    {
+      "check": "health",
+      "ref": "ramBC",
+      "min": 397.49,
+      "max": 397.51
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5f78d32e",
+      "6464876c",
+      "534464ad",
+      "88f1b8bf",
+      "97b419eb",
+      "10d5c2b1",
+      "ef00080e",
+      "19e9e254",
+      "65a2b00e",
+      "98572105",
+      "bb68546e",
+      "96f10d43",
+      "bd1c83fb",
+      "fd020e01",
+      "f24a956f",
+      "073289ab",
+      "affb1f48",
+      "3b29cdca",
+      "6baeeaa4",
+      "99f0c3d1"
+    ]
+  }
+}

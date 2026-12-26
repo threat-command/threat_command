@@ -1,0 +1,173 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.pyre-dies-to-tanks",
+  "description": "Report 20261024-215015 (six Argent tanks could not hurt a Kiln Pyre). Six Argent Vigils attack a Pyre from just outside its minimum range. The Pyre dies at tick 14: the Vigils carry a turret slot (2026-12-12), so they no longer turn their hulls to aim and fire one tick sooner than the tick 15 this scenario first recorded.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pyre",
+      "template": "u2050.Pyre",
+      "owner": "b",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "v0",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        440,
+        570
+      ]
+    },
+    {
+      "ref": "v1",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        440,
+        590
+      ]
+    },
+    {
+      "ref": "v2",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        440,
+        610
+      ]
+    },
+    {
+      "ref": "v3",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        440,
+        630
+      ]
+    },
+    {
+      "ref": "v4",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        420,
+        580
+      ]
+    },
+    {
+      "ref": "v5",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        420,
+        620
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "target": "pyre"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "pyre",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "pyre",
+        "tick": 15
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "41bf8f92",
+      "70f47838",
+      "86ed95a7",
+      "5591c74d",
+      "4a5994cd",
+      "49aac622",
+      "ba63254f",
+      "d08a0a7c",
+      "cb057bec",
+      "dc0ffa56",
+      "4050ced3",
+      "eacb0d4d",
+      "e5d84aa2",
+      "0d888481",
+      "2bc028a3",
+      "af2e0e1b",
+      "8fcd2427",
+      "1fd04019",
+      "5f11d270",
+      "076ee6f5",
+      "085cbe69",
+      "7b5e2cc4",
+      "660e9df9",
+      "43de1eb6",
+      "5170451a",
+      "e8bb752c",
+      "3b827880",
+      "fc906eb5",
+      "06f9b126",
+      "1d57175e"
+    ]
+  }
+}

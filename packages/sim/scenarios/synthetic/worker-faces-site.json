@@ -1,0 +1,202 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.worker-faces-site",
+  "description": "Workers face the structure they build (a deliberate addition: EA's dozer and worker never turn to the site). Four GLA workers start 150 away from four Barracks sites, one on each side of its site and looking directly away from it; each is ordered to build at tick 1. BASIS: whenever a worker is working (activelyConstructing, set only once building proper has begun) its heading must be within 5 degrees of the bearing to the site centre, for at least 100 working ticks (GLA builds take 600 ticks, G-S1). The 5 degrees is the issue's bar; the sim's own turn threshold is 2 degrees (EA AIFaceState).",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "worker-w",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        150,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "worker-e",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        1050,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "worker-s",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": -90
+    },
+    {
+      "ref": "worker-n",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        900,
+        950
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker-w"
+      ],
+      "template": "fxg.BarracksV",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker-e"
+      ],
+      "template": "fxg.BarracksV",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker-s"
+      ],
+      "template": "fxg.BarracksV",
+      "pos": [
+        300,
+        800
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker-n"
+      ],
+      "template": "fxg.BarracksV",
+      "pos": [
+        900,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "facing",
+      "ref": "worker-w",
+      "at": [
+        300,
+        300
+      ],
+      "withinDegrees": 5,
+      "minTicks": 100
+    },
+    {
+      "check": "facing",
+      "ref": "worker-e",
+      "at": [
+        900,
+        300
+      ],
+      "withinDegrees": 5,
+      "minTicks": 100
+    },
+    {
+      "check": "facing",
+      "ref": "worker-s",
+      "at": [
+        300,
+        800
+      ],
+      "withinDegrees": 5,
+      "minTicks": 100
+    },
+    {
+      "check": "facing",
+      "ref": "worker-n",
+      "at": [
+        900,
+        800
+      ],
+      "withinDegrees": 5,
+      "minTicks": 100
+    },
+    {
+      "check": "event",
+      "type": "constructionBegan",
+      "count": 4
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "69df549e",
+      "cc7042c8",
+      "dfd093c5",
+      "48b2314c",
+      "9bdd9d4a",
+      "d4c119d3",
+      "a58a2371",
+      "16bbd693",
+      "a02ccc92",
+      "1a853459",
+      "e0afcde0",
+      "e4618493",
+      "c1a3916b"
+    ]
+  }
+}

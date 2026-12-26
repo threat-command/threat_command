@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.damage-fx/0: damage FX templates of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "templates"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.damage-fx/0"
+    },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rows"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "veterancy",
+                "damageType",
+                "amountForMajor",
+                "majorFx",
+                "minorFx",
+                "throttleTicks"
+              ],
+              "properties": {
+                "veterancy": {
+                  "enum": [
+                    "all",
+                    "regular",
+                    "veteran",
+                    "elite",
+                    "heroic"
+                  ]
+                },
+                "damageType": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "amountForMajor": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "majorFx": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "minorFx": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "throttleTicks": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

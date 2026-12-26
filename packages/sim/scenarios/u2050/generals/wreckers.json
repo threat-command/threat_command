@@ -1,0 +1,452 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.wreckers",
+  "description": "Wreckers (F11): a Fray player with the Wreckers general (a) and one with none (c, Standard) each have a Hideout, a Chop Shop, a Camp, a Tinker and a Rattler and $100,000. Each is told to train a War Rig, an Ark and a Mire at the Chop Shop and a Partisan at the Camp: the Wreckers get the War Rig and the Partisan and refuse the Ark and the Mire (two notInCommandSet), Standard gets the Ark, the Mire and the Partisan and refuses the War Rig (one). Infantry cost 10 percent more: the Wreckers pay 1400 + 143 (130 plus 10 percent), $98,457, Standard 850 + 525 + 130, $98,495. A Kiln Ram (b) is destroyed beside each Tinker (ticks 5 and 6) and leaves a wreck of 157 scrap (a quarter of 630, floored); each Tinker strips it at 20 a second from tick 10. Scrap from wrecks is worth 30 percent more to the Wreckers (scrap.yield 1.3): 204 banked against Standard 157 (the 204.1 floors), and the salvage money is half the scrap, 102 against 78. At tick 700 each Rattler beside its Chop Shop is fitted with the Weld Rig (80 scrap): kits cost a third less to the Wreckers (kit.cost 0.67, 54 of 80 after rounding), so 204 - 54 = 150 against Standard 157 - 80 = 77. Fails when the bars are not swapped, when infantry cost the same, or when scrap and kits cost and yield as they always did.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 31,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralWreckers"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "hideC",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "shopC",
+      "template": "u2050.ChopShop",
+      "owner": "c",
+      "pos": [
+        600,
+        1300
+      ]
+    },
+    {
+      "ref": "campC",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        900,
+        1300
+      ]
+    },
+    {
+      "ref": "tinkerA",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "tinkerC",
+      "template": "u2050.Tinker",
+      "owner": "c",
+      "pos": [
+        300,
+        1600
+      ]
+    },
+    {
+      "ref": "rattlerA",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        650,
+        340
+      ]
+    },
+    {
+      "ref": "rattlerC",
+      "template": "u2050.Rattler",
+      "owner": "c",
+      "pos": [
+        650,
+        1340
+      ]
+    },
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        380,
+        620
+      ]
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        380,
+        1620
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.WarRig",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Ark",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Mire",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "campA"
+      ],
+      "template": "u2050.Partisan",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.WarRig",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Ark",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Mire",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "campC"
+      ],
+      "template": "u2050.Partisan",
+      "count": 1
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ramA"
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ramC"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinkerA"
+      ],
+      "target": "#13"
+    },
+    {
+      "tick": 10,
+      "player": "c",
+      "type": "gatherScrap",
+      "objects": [
+        "tinkerC"
+      ],
+      "target": "#14"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rattlerA"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    },
+    {
+      "tick": 700,
+      "player": "c",
+      "type": "fitKit",
+      "objects": [
+        "rattlerC"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    }
+  ],
+  "run": {
+    "maxTicks": 800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 3
+    },
+    {
+      "check": "exists",
+      "template": "u2050.WarRig",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.WarRig",
+      "player": "c",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ark",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ark",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Mire",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Mire",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Partisan",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Partisan",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 98457,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "is": 98495,
+      "atTick": 9
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 204,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 98559,
+      "atTick": 690
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "is": 98573,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 150
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "scrap",
+      "is": 77
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1df76b8d",
+      "1cf3c10f",
+      "d095e9cc",
+      "5b6c0b73",
+      "ad6cfb4e",
+      "fb65d62f",
+      "9d1506bf",
+      "aeba60e3",
+      "f54951d3",
+      "fc88d7f9",
+      "41ed94de",
+      "ae3beb10",
+      "877afe7d",
+      "84737eef",
+      "543d72e1",
+      "a69619b3",
+      "33d0a350",
+      "9679eb46",
+      "13a4e205",
+      "ec9ce6ad",
+      "0b6f4f4a",
+      "ad3e81a9",
+      "ffa9aabf",
+      "c2cd79fd",
+      "fc7ec5b4",
+      "27e499a8"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6-c-horde",
+  "description": "Five Red Guards in a row 16 apart (HordeUpdate: Count 5, Radius 30, KindOf INFANTRY, RubOffRadius 60; the middle one has the four others within reach, the rest are pulled in by it) fire with the horde bonus (GameData HORDE rate of fire 150 percent), three Red Guards elsewhere (at most two others, no horde) do not. RedguardMachineGun: 15 smallArms damage per 1000 ms = 30 ticks, 7.5 on a power plant (StructureArmor takes 50 percent of smallArms, 800 health); with the bonus the delay is floor(30 / 1.5) = 20 ticks. All eight are ordered to attack a USA power plant 80 away at tick 1. INDEPENDENT BASIS: the first horde update comes within 30 ticks, so a horde member fires between 14 and 16 shots in 300 ticks (the first at tick 2 or 3, then every 30 until the bonus, then every 20), 105..120 damage each and 525..600 for five, leaving 200..275. A plain Red Guard fires 9 or 10 times (every 30 ticks from tick 3), 67.5..75 each and 202.5..225 for three, leaving 575..597.5.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h1",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        316,
+        300
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        332,
+        300
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        348,
+        300
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        364,
+        300
+      ]
+    },
+    {
+      "ref": "plantA",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        340,
+        380
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        800,
+        300
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        816,
+        300
+      ]
+    },
+    {
+      "ref": "p3",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        832,
+        300
+      ]
+    },
+    {
+      "ref": "plantB",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        820,
+        380
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "plantA"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "target": "plantB"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "plantA",
+      "field": "health",
+      "min": 200,
+      "max": 275,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "plantB",
+      "field": "health",
+      "min": 575,
+      "max": 597.5,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b5f6bcdf",
+      "aff62d98",
+      "b94623ff",
+      "4edb6491",
+      "9864c639",
+      "ab85364a",
+      "395fa2bf",
+      "41e5e61d",
+      "6c55f927",
+      "2d5d2d11"
+    ]
+  }
+}

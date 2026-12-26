@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-leaflet-drop",
+  "description": "An fxa.Leaflet (leafletDrop: DisabledDuration 20000 ms = 600 ticks, AffectRadius 110; HeightDie below 5) owned by the player is placed at (1000, 1000) at height 60. INDEPENDENT BASIS (LeafletDropBehavior.cpp): when it dies (HeightDie, from 60: g n (n + 1) / 2 > 55 first at n = 39 with g = 64/900 per tick^2, the 39th tick after its first update) every ENEMY infantry or vehicle within 110 is disabled (emp) for 600 ticks: the enemy ranger (1050, 1000) and truck (1000, 1060); not the structure (1000, 940), the player's own truck (960, 1000) or the far truck (1300, 1000). The disable lasts through the 600th tick after the landing.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "leaflet",
+      "template": "fxa.Leaflet",
+      "owner": "usa",
+      "pos": [
+        1000,
+        1000,
+        60
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "fxa.Ranger",
+      "owner": "china",
+      "pos": [
+        1050,
+        1000
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "fxa.Truck",
+      "owner": "china",
+      "pos": [
+        1000,
+        1060
+      ]
+    },
+    {
+      "ref": "factory",
+      "template": "fxa.Factory",
+      "owner": "china",
+      "pos": [
+        1000,
+        940
+      ]
+    },
+    {
+      "ref": "mine",
+      "template": "fxa.Truck",
+      "owner": "usa",
+      "pos": [
+        960,
+        1000
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "fxa.Truck",
+      "owner": "china",
+      "pos": [
+        1300,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 20
+    },
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "factory",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "mine",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e52cbf1b",
+      "0f9419f3",
+      "def54c9d",
+      "e854668f",
+      "c11e3bc9",
+      "49722feb",
+      "a540578e",
+      "3bba3e54",
+      "7ca532f1",
+      "00d71e97",
+      "0f335d9d",
+      "3923c6f3",
+      "95eeb319",
+      "83af4b9f",
+      "96a3c405",
+      "8701915b",
+      "8db4f141",
+      "45ecb582",
+      "2deb0674",
+      "5e27126e",
+      "db2ba1a0",
+      "46012bc1",
+      "f1242387",
+      "c7d4eaed",
+      "95ff1953",
+      "f462d3e2"
+    ]
+  }
+}

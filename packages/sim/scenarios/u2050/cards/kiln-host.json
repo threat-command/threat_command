@@ -1,0 +1,460 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.kiln-host",
+  "description": "Kiln The Host ladder cards (generals K13). Two Kiln players, a with The Host general and c with none (Standard), each with 4000 skill points and a base with a Forge Works. A unit card, the Stoker (rank 2): a is refused a Stoker at the Drill Yard at tick 3 (`prerequisites`), buys the card at tick 4 and trains one at tick 6; c is refused at tick 3 and tick 6 (`notInCommandSet`) and the Host card at tick 5 (`notBuildable`). A power card, Coolant Burst (rank 3): the press at tick 8 is refused `noScience`, the card is bought at tick 10 and the press at tick 12 fires. A trait card, Infantry Plate (rank 4, infantry have 15 percent more health): a's Levy has its plain health at tick 12 and 15 percent more after the card, at tick 40; c's stays plain. Fails with the grant of the unit card, the power card or the trait card taken out of the rules (tools/content/tests/kilnCardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 303,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHost"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "asA",
+      "template": "u2050.Airstrip",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "fwA",
+      "template": "u2050.ForgeWorks",
+      "owner": "a",
+      "pos": [
+        1200,
+        450
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        1600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "asC",
+      "template": "u2050.Airstrip",
+      "owner": "c",
+      "pos": [
+        800,
+        1450
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        1450
+      ]
+    },
+    {
+      "ref": "fwC",
+      "template": "u2050.ForgeWorks",
+      "owner": "c",
+      "pos": [
+        1200,
+        1450
+      ]
+    },
+    {
+      "ref": "levyA",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "levyC",
+      "template": "u2050.Levy",
+      "owner": "c",
+      "pos": [
+        900,
+        1700
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "dyA"
+      ],
+      "template": "u2050.Stoker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "dyC"
+      ],
+      "template": "u2050.Stoker",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Host_R2_Stoker"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Host_R2_Stoker"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "dyA"
+      ],
+      "template": "u2050.Stoker",
+      "count": 1
+    },
+    {
+      "tick": 6,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "dyC"
+      ],
+      "template": "u2050.Stoker",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_CoolantBurst",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Host_R3_CoolantBurst"
+    },
+    {
+      "tick": 12,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_CoolantBurst",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "tick": 13,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Host_R4_InfantryPlate"
+    }
+  ],
+  "run": {
+    "maxTicks": 60,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Stoker",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Stoker",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_Unit_Stoker",
+      "owns": false,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "minTick": 3,
+      "maxTick": 6,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notBuildable",
+        "player": 2
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 8,
+      "maxTick": 8,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionStarted",
+      "where": {
+        "ref": "u2050.Stoker"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "levyA",
+      "field": "health",
+      "min": 167.99,
+      "max": 168.01,
+      "atTick": 12
+    },
+    {
+      "check": "object",
+      "ref": "levyA",
+      "field": "health",
+      "min": 188.99,
+      "max": 189.01,
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "levyC",
+      "field": "health",
+      "min": 139.99,
+      "max": 140.01,
+      "atTick": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ba74af79",
+      "eb151a3d"
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-black-lotus-vehicle",
+  "description": "A Black Lotus (fxc.Lotus, the vehicle hack: StartAbilityRange 150, UnpackTime 2000 ms = 60 ticks, PreparationTime 2000 ms = 60, EffectDuration 15000 ms = 450) is ordered at tick 10 against a USA tank 40 away. BASIS (SpecialAbilityUpdate.cpp:1376, setDisabledUntil HACKED): the order is taken in tick 11; the unpack runs in ticks 13-72, the preparation starts at 72 and the trigger is in the update of tick 11 + 1 + 60 + 60 = 132; the tank is hacked from then for 450 ticks (until tick 582, which clears it).",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lotus",
+      "template": "fxc.Lotus",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxc.Tank",
+      "owner": "usa",
+      "pos": [
+        440,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "lotus"
+      ],
+      "power": "fxc.PowerLotusVehicle",
+      "target": "tank"
+    }
+  ],
+  "run": {
+    "maxTicks": 620
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 131
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 132
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 581
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 582
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ffb74843",
+      "1890c265",
+      "7f32976d",
+      "8a83aab5",
+      "2025fc3b",
+      "698aea44",
+      "e8330c1a",
+      "97f300d0",
+      "8351429d",
+      "58d4e4e3",
+      "5d2db311",
+      "be9313e7",
+      "a8f27cb5",
+      "f4148b5b",
+      "97fa6951",
+      "b1558947",
+      "871ec995",
+      "1e631716",
+      "d2046af8",
+      "40c5cf92"
+    ]
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.music/0: music tracks and the compiled music programs of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "tracks",
+    "programs",
+    "screens"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.music/0"
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "file",
+          "volume",
+          "missing"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volume": {
+            "type": "number"
+          },
+          "missing": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "groups"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "active",
+                "scripts"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "scripts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "active",
+                      "oneShot",
+                      "conditions",
+                      "actions",
+                      "actionsIfFalse"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "oneShot": {
+                        "type": "boolean"
+                      },
+                      "conditions": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "counter",
+                                  "comparison",
+                                  "value"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "counter"
+                                  },
+                                  "counter": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "comparison": {
+                                    "enum": [
+                                      "lt",
+                                      "le",
+                                      "eq",
+                                      "ge",
+                                      "gt",
+                                      "ne"
+                                    ]
+                                  },
+                                  "value": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "timer"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "timerExpired"
+                                  },
+                                  "timer": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "track"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "trackHasCompleted"
+                                  },
+                                  "track": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "objectType"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "playerLostObjectType"
+                                  },
+                                  "objectType": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "comparison",
+                                  "count",
+                                  "objectType"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "playerHasObjectComparison"
+                                  },
+                                  "comparison": {
+                                    "enum": [
+                                      "lt",
+                                      "le",
+                                      "eq",
+                                      "ge",
+                                      "gt",
+                                      "ne"
+                                    ]
+                                  },
+                                  "count": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  },
+                                  "objectType": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "faction"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "skirmishPlayerFaction"
+                                  },
+                                  "faction": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "name"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "const": "event"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "actions": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "track",
+                                "fadeOut",
+                                "fadeIn"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setTrack"
+                                },
+                                "track": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "fadeOut": {
+                                  "type": "boolean"
+                                },
+                                "fadeIn": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "volume"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setVolume"
+                                },
+                                "volume": {
+                                  "type": "number"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "counter",
+                                "value"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setCounter"
+                                },
+                                "counter": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
+                                  "type": "integer"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "timer",
+                                "milliseconds"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setTimer"
+                                },
+                                "timer": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "milliseconds": {
+                                  "type": "number"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "actionsIfFalse": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "track",
+                                "fadeOut",
+                                "fadeIn"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setTrack"
+                                },
+                                "track": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "fadeOut": {
+                                  "type": "boolean"
+                                },
+                                "fadeIn": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "volume"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setVolume"
+                                },
+                                "volume": {
+                                  "type": "number"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "counter",
+                                "value"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setCounter"
+                                },
+                                "counter": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
+                                  "type": "integer"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "kind",
+                                "timer",
+                                "milliseconds"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "setTimer"
+                                },
+                                "timer": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "milliseconds": {
+                                  "type": "number"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "side",
+          "loadTrack",
+          "scoreTrack"
+        ],
+        "properties": {
+          "side": {
+            "type": "string",
+            "minLength": 1
+          },
+          "loadTrack": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scoreTrack": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

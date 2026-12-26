@@ -1,0 +1,23 @@
+{
+ "schema": "gen.muzzle-overrides/0",
+ "models": {
+  "u2050.AssaultBison": { "note": "the rotor blades are part of the hull meshes: the forward-most point was a blade tip 3.5 m ahead of the nose; fires from the chin", "muzzles": [{ "at": [8.3, 3.2, 0] }] },
+  "u2050.WarRig": { "note": "the scrap cannon (FI-5f) fires from the cab roof, forward of the middle; placed by hand from the model's extents because no shipped release was at hand: check it against the model on the next release refresh", "muzzles": [{ "at": [4.0, 5.2, 0] }] },
+  "u2050.CommandHub": { "note": "the Tap Cannon fires from the top of the hub", "muzzles": [{ "topForward": 0.0 }] },
+  "u2050.Blockhouse": { "note": "the machine gun on the roof (the highest thing on the bunker), not the roof's edge", "muzzles": [{ "topForward": 0.06 }] },
+  "u2050.CarpetBomber": { "note": "a bomber drops from the bay under the fuselage, not from the nose", "muzzles": [{ "at": [0.5, 2.4, 0] }] },
+  "u2050.CitadelBlockhouse": { "note": "the gun on the roof", "muzzles": [{ "topForward": 0.03 }] },
+  "u2050.Comet": { "note": "a bomber drops from the belly", "muzzles": [{ "at": [0.5, 0.8, 0] }] },
+  "u2050.Hail": { "note": "the tips of the four launch rails on the roof, not the cab", "muzzles": [{ "at": [2.1, 4.1, 0] }] },
+  "u2050.Longbow": { "note": "the top end of the raised launcher bed, not the cab roof", "muzzles": [{ "topForward": 0.08 }] },
+  "u2050.Mandate": { "note": "the tip of the rotary gun held in the left hand (the barrel cluster is skinned to the left fingers and ends at x 1.5, y 1.77, z -2.14), not the hull's chest", "muzzles": [{ "at": [1.5, 1.77, -2.14], "follow": "L_Hand" }] },
+  "u2050.Mire": { "note": "the sprayer nozzle at the front of the boom, not the tank on the roof", "muzzles": [{ "at": [2.8, 1.6, 1.2] }] },
+  "u2050.Phalanx": { "note": "the front face of the hammer head held in the left hand (the head spans x 0.0 to 0.87, y 2.1 to 2.9, z -1.9 to -1.3; the shield is on the right arm), not the hull's chest", "muzzles": [{ "at": [0.85, 2.45, -1.6], "follow": "L_Hand" }] },
+  "u2050.Pyre": { "note": "the model's MUZZLE01 sits 3 m back inside the barrel (x 3.0 of a barrel that ends at 6.8): the barrel's far end instead (read off the model: the tube is not under its BARREL node, so the geometry cannot say)", "override": true, "muzzles": [{ "at": [6.6, 4.46, 0.21], "follow": "BARREL" }] },
+  "u2050.Razor": { "note": "the rider's gun at the handlebars, not the front fender", "muzzles": [{ "at": [1.3, 2.3, 0] }] },
+  "u2050.Spindle": { "note": "the rifle's muzzle brake: the rifle is the farthest thing forward and to the side of the crouched hull (read from the LOD1 hull vertices, x 1.95, y 1.88, z 1.95), not the hull-derived chest point", "muzzles": [{ "at": [1.95, 1.88, 1.95] }] },
+  "u2050.Sling": { "note": "the nose of the raised missile, not the cab", "muzzles": [{ "topForward": 0.12 }] },
+  "u2050.Veto": { "note": "the centre of each launch pod's four-tube face (measured from the built model's PODS faces, Blender world (0.769, 1.319, 4.299) and (0.457, -1.417, 4.337), glTF (x, z, -y)); the model's MUZZLE01/02 sit on the lower outer corner of each pod face. Carried by TURRET, which yaws the pods", "override": true, "muzzles": [{ "at": [0.769, 4.299, -1.319], "follow": "TURRET" }, { "at": [0.457, 4.337, 1.417], "follow": "TURRET" }] },
+  "u2050.Warren": { "note": "the gun on the roof, not the roof's edge", "muzzles": [{ "topForward": 0.06 }] }
+ }
+}

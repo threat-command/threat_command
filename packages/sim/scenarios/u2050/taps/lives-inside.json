@@ -1,0 +1,149 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.lives-inside",
+  "description": "FI-5b, done-when T2: an Argent Cipher ordered to Tap a Kiln Fusion Furnace walks in, is placed once (tapPlaced), and from then on is inside: it stands at the furnace, is never hit although an enemy Levy stands beside the furnace and a Kiln Sentinel guards it, and is alive at the end. Fails when the contact does nothing (no tapPlaced) or the hacker stays outside where the Levy shoots it.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "furnace",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        800,
+        470
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "cipher"
+      ],
+      "target": "furnace",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "cipher",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "cipher",
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "position",
+      "ref": "cipher",
+      "near": [
+        800,
+        400
+      ],
+      "within": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8843eb95",
+      "490c72d2",
+      "3db0e8ab",
+      "ea16946e",
+      "0c4dd4b0",
+      "95a156f5",
+      "d51b7de0",
+      "a297f57a",
+      "99ddf96b",
+      "56c5e417",
+      "0a54aeb1",
+      "e1159a43",
+      "4e06aad0",
+      "a22a6a69",
+      "026d6150",
+      "d8674f85",
+      "e2e11ee4",
+      "efaeab35",
+      "e77de859",
+      "13bb6fb5",
+      "911ab072",
+      "515d6fc2",
+      "4c4b932e",
+      "1100be06",
+      "ce717e23",
+      "59a20945",
+      "b830a8d3",
+      "3c88e979",
+      "c480f78b",
+      "ab902edd"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-site-null-directive",
+  "description": "Report threat_command-21: the Core is killed, one Assembler places a new one at tick 10 and a second Assembler is refused at tick 12 (maxSimultaneous): a site under construction counts against the cap, so there are never two.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionNullDirective",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Assembler",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "u2050.Assembler",
+      "owner": "p",
+      "pos": [
+        460,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Core",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 12,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b2"
+      ],
+      "template": "u2050.Core",
+      "pos": [
+        300,
+        800
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Core",
+      "min": 1,
+      "max": 1,
+      "atTick": 399
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "16076593",
+      "bd495343",
+      "45569fd3",
+      "8daa349e",
+      "28a1541c",
+      "9a7e2896",
+      "7b31f758",
+      "57025641",
+      "c5c18754",
+      "be473b47",
+      "a01af4e5",
+      "5a2f455c",
+      "d7ac67cf"
+    ]
+  }
+}

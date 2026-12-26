@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.retaliation-on",
+  "description": "Retaliation on (the options menu, EA ActiveBody::attemptDamage's friends call). USA's Runner (unarmed) at (400,400) is shot by China's Crusader from (400,545), 145 away; USA's Crusader f idles at (400,330), 70 from the Runner (inside RetaliationFriendsRadius 120) and 215 from the attacker, outside its vision of 150 (a fixture Crusader), so on its own it would never move. With setRetaliation on, the first hit sends f at the aggressor: it must fire at it. The twin synthetic.retaliation-off sets nothing and f never fires.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "v",
+      "template": "fx.Runner",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "f",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        330
+      ]
+    },
+    {
+      "ref": "e",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        400,
+        545
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRetaliation",
+      "on": true
+    },
+    {
+      "tick": 2,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "e"
+      ],
+      "target": "v"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "f"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "e"
+      },
+      "min": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "eec8da0b",
+      "c7c0d343",
+      "e0c80db4",
+      "065c38e6",
+      "09265e78",
+      "5bab7ada",
+      "65c158ab",
+      "0cbcdeb5",
+      "916b395c",
+      "277a6524",
+      "633ac9f0",
+      "3e273744",
+      "fcb62306",
+      "7413c7ae",
+      "c9b102a2"
+    ]
+  }
+}

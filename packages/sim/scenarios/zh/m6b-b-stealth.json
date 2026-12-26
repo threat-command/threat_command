@@ -1,0 +1,221 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-stealth",
+  "description": "Stealth and detection on real objects. The America Pathfinder (stealth: StealthDelay 0, forbidden condition MOVING above MoveThresholdSpeed 3 units/s, InnateStealth) stands at (300, 100): China perceives it as stealthed within a few ticks and its owner sees it. A second Pathfinder at (300, 600) stands 40 from a China Listening Outpost (stealthDetector: DetectionRate 900 ms = 27 ticks, DetectionRange 300): detected, and it stays detected without a gap (each scan marks it for the period plus one tick). A third at (900, 900) is 600 away: stealthed. At tick 80 the first is ordered to (500, 100) at the Pathfinder's speed (well above 3): while it walks China perceives it as visible; it is stealthed again once it stands (arrives about tick 380; checked at 690). The Outpost, which is out of range of (300, 100) and (500, 100) (the nearest point is 500 away), never detects it. INDEPENDENT BASIS: EA StealthUpdate.cpp 131-940 (a delay of 0 stealths on the first update; moving above the threshold is a forbidden condition), StealthDetectorUpdate.cpp 88-426 (detector scan every DetectionRate, range 300; an object marked detected for the period plus one tick); the Pathfinder's own stealthDetector (range 0 = its vision) in turn detects the stealthed Outpost (a `detected` event from the Pathfinder). RE-RECORDED at the GLA integration (the pilot rules of a gen.rules/5 pack, not the pack format): the Outpost carries two Tank Hunters (initialPayload) and PassengersAllowedToFire Yes. On a gen.rules/4 pack a passenger never turned toward its victim, so the held riders never shot; now ContainModule turns a rider that may fire at its victim (EA TransportContain lets passengers fire), so the Tank Hunters shoot the detected Pathfinder pf2, 40 away, from about tick 59 (TankHunterMissile, 4 damage per hit on the Pathfinder, 120 health). Every stealth expectation above is unchanged and still holds; only the hashes moved. It kills pf2 at tick 515 (31 missiles, 4 damage each after armour, against 120 health); the stealth checks on pf2 are at ticks 60 and 200, before that, and pf and pf3 are never shot at (pf is stealthed or out of sight). Added: pf2 takes at least one hit and dies, and two Pathfinders are alive at tick 690.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pf",
+      "template": "zh.AmericaInfantryPathfinder",
+      "owner": "usa",
+      "pos": [
+        300,
+        100
+      ]
+    },
+    {
+      "ref": "pf2",
+      "template": "zh.AmericaInfantryPathfinder",
+      "owner": "usa",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "scan",
+      "template": "zh.ChinaVehicleListeningOutpost",
+      "owner": "china",
+      "pos": [
+        340,
+        600
+      ]
+    },
+    {
+      "ref": "pf3",
+      "template": "zh.AmericaInfantryPathfinder",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 80,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "pf"
+      ],
+      "to": [
+        500,
+        100
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf2",
+      "is": "detected",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf2",
+      "is": "detected",
+      "atTick": 200
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf3",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf",
+      "is": "visible",
+      "atTick": 90
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf",
+      "is": "stealthed",
+      "atTick": 690
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf",
+      "is": "visible",
+      "atTick": 60
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "pf2",
+        "detector": "scan"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "pf"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "pf3"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "pf2"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "pf2"
+      },
+      "min": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaInfantryPathfinder",
+      "min": 2,
+      "max": 2,
+      "atTick": 690
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "07fe23fc",
+      "609bcab2",
+      "aa86c327",
+      "9b02be5e",
+      "fab45f2d",
+      "08e6581d",
+      "ff6a326e",
+      "f09d414e",
+      "c8bf87e8",
+      "f048960b",
+      "92745300",
+      "367a8585",
+      "138c0737",
+      "9ac2bc57",
+      "fc0003b7",
+      "5f591505",
+      "60800720",
+      "8c74a626",
+      "373ad213",
+      "5cd996da",
+      "4b047086",
+      "390c9c9d",
+      "8b2e1c63"
+    ]
+  }
+}

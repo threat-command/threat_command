@@ -1,0 +1,112 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.argent.hush-guard-area",
+  "description": "The Hush carries the canAttack kind but no weapon (a jammer / a Faraday field), so it had no command set and an empty control bar: the Guard Area order is only taken by units whose bar carries the button, so it stood where it was. It now has the shared military set (Guard, Guard Area): ordered to guard a circle at (600,600) from 300 away it walks there. Fails (stays at 300,600) when its command set is null.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "u",
+      "template": "u2050.Hush",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "u"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "u",
+      "near": [
+        600,
+        600
+      ],
+      "within": 140
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f239fc32",
+      "1b2ff6d9",
+      "ed2ccb16",
+      "6ef6b7ab",
+      "46141a87",
+      "e0a0b740",
+      "3978cf91",
+      "0d02ac79",
+      "70a5dd05",
+      "9d7e7d6b",
+      "f3f788e6",
+      "4225f4f6",
+      "faa1f3a0",
+      "0216edb4",
+      "df68d386",
+      "ea25f4e6",
+      "b800eb3c",
+      "acf7a18b",
+      "00c6d218",
+      "e7d7cccc"
+    ]
+  }
+}

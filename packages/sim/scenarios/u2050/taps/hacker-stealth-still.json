@@ -1,0 +1,153 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.hacker-stealth-still",
+  "description": "FI-5a, done-when 4 (stealth): an Argent Cipher standing still 60 from a Kiln Levy is not seen and takes no damage, a Cipher that walks past a second Levy is seen while it moves and is shot, and the first Cipher stays unseen throughout. Fails when the stealth template is taken off the hackers (the still Cipher is seen and shot) or the stealth stops depending on movement (the walker is never hit).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "still",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "guard1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        660,
+        500
+      ]
+    },
+    {
+      "ref": "walker",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        600,
+        900
+      ]
+    },
+    {
+      "ref": "guard2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        660,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 120,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "walker"
+      ],
+      "to": [
+        900,
+        900
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "still",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "still",
+      "is": "stealthed",
+      "atTick": 400
+    },
+    {
+      "check": "health",
+      "ref": "still",
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "walker",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "walker",
+      "is": "visible",
+      "atTick": 150
+    },
+    {
+      "check": "health",
+      "ref": "walker",
+      "min": 0,
+      "max": 89.99
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0bf9653c",
+      "6eb43dab",
+      "795c01c7",
+      "b8b6bfe0",
+      "6968c99b",
+      "4d791f4f",
+      "3d82468b",
+      "f85f2a64",
+      "bcb411c2",
+      "c2d7ef10",
+      "98fb4e1f",
+      "462f1bc8",
+      "d4c43bdf"
+    ]
+  }
+}

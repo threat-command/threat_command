@@ -1,0 +1,45 @@
+{
+ "_comment": "How a rigged soldier holds its weapon, for glb_hold.py (the format is described there). Raw model metres, x forward, y left, z up.",
+ "stoker": {
+  "arm": {
+   "shoulder": [0.086, 0.135, 0.72],
+   "elbow": [0.075, 0.25, 0.592],
+   "wrist": [0.135, 0.322, 0.487],
+   "knuckle": [0.168, 0.366, 0.437],
+   "finger": [0.18, 0.374, 0.418],
+   "palm": [0.155, 0.35, 0.458],
+   "out": [0, -0.87, -0.5],
+   "pole": [-0.4, 0.7, -0.8],
+   "zone": {"z": 0.68, "x": 0.012, "arm": [0.17, 0.68, 0.254, 0.44], "trunk": [0.082, 0.672, 0.291, 0.44], "waist": 0.56}
+  },
+  "neck": [0.056, 0.0, 0.791],
+  "rigid": [
+   {"bone": "L_Clavicle", "with": {"bone": "L_Upperarm", "share": 0.5}, "box": {"x": [-0.01, 0.19], "y": [0.115, 0.25], "z": [0.635, 0.79]}, "soft": 0.02},
+   {"bone": "R_Clavicle", "with": {"bone": "R_Upperarm", "share": 0.5}, "box": {"x": [-0.01, 0.19], "y": [-0.25, -0.115], "z": [0.635, 0.79]}, "soft": 0.02},
+   {"bone": "Spine02", "cylinder": {"from": [-0.135, 0.0625, 0.42], "to": [-0.09, 0.0625, 0.78], "r": 0.145}},
+   {"bone": "Spine02", "cylinder": {"from": [-0.094, 0.0625, 0.75], "to": [-0.066, 0.0625, 1.0], "r": 0.17}},
+   {"bone": "Spine02", "box": {"x": [-0.4, -0.06], "y": [0.12, 0.32], "z": [0.43, 0.66]}, "limp": true},
+   {"bone": "Spine02", "box": {"x": [-0.4, -0.02], "y": [-0.18, -0.03], "z": [0.43, 0.7]}, "limp": true},
+   {"bone": "Head", "side": {"xz": [[0.27, 0.6], [0.21, 0.605], [0.155, 0.7], [0.115, 0.755], [0.09, 0.88], [0.27, 0.9]], "y": [-0.11, 0.11]}}
+  ],
+  "weapon": {
+   "len": 0.65,
+   "muzzle": [0, 1, 0],
+   "up": [0, 0, 1],
+   "grip": [0, -0.363, -0.07],
+   "grip_up": [0, 0.04, 0.12],
+   "grip_side": 0.03,
+   "support": [0, -0.1, -0.012],
+   "support_drop": 0.02,
+   "support_turn": [25, 35]
+  },
+  "curl": [60, 45],
+  "clips": {
+   "idle": {"grip": [0.075, -0.12, -0.22], "yaw": 10, "pitch": -14, "chest": -29, "level": 0.6, "head": 0.3},
+   "walk": {"grip": [0.075, -0.12, -0.22], "yaw": 10, "pitch": -12, "chest": -27, "level": 0.7, "head": 0.3, "spine": 0.8},
+   "run": {"grip": [0.075, -0.12, -0.2], "yaw": 16, "pitch": -4, "chest": -24, "level": 0.7, "head": 0.3, "spine": 0.8},
+   "shoot": {"grip": [0.075, -0.13, -0.19], "yaw": 32, "pitch": -4, "chest": 0, "level": 1, "head": 0, "stand": {"yaw": -32, "seconds": 3, "shake": 0.006, "lean": 6, "sweep": 3}},
+   "fall": {"grip": [0.075, -0.12, -0.22], "yaw": 12, "pitch": -12, "chest": 0, "level": 0.2, "head": 0.5, "follow": true, "spine": 0.55, "ground": "frame"}
+  }
+ }
+}

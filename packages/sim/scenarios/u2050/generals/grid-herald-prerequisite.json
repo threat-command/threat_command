@@ -1,0 +1,335 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.grid-herald-prerequisite",
+  "description": "A production prerequisite on a player upgrade (docs/components/production-prerequisites.md). The Null Directive's Herald (a walking reactor) is trained at the Fabricator only by a player who owns u2050.Upgrade_GeneralGrid: its object carries the prerequisite { upgrade }, and the other generals' and Standard's Fabricator bar does not list it. Three players each have a Core, a Reactor and a Fabricator: a is Grid, b is Swarm, c has no general (Standard). All three order a Herald at tick 1. a's order is accepted: the Herald exists after its 5 s (tick 150, ready by 690) and supplies 4 power (4 + 6 + 4 = 14). b's and c's orders are refused, queue nothing, charge nothing (b pays only for its Mite) and leave the supply at 10 (4 + 6). A Mite ordered by b at tick 1 is accepted (the refusal is the Herald's own button, not the Fabricator). BASIS: the object's prerequisites in objects.json (generals.json grid adds), the command set swaps, availability.canBuild. Fails when the Herald can be built without Grid (b or c gets one), when Grid cannot (a gets none), or when a refusal still charges the player.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 3000,
+      "enemies": [
+        "b",
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGrid"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 3000,
+      "enemies": [
+        "a",
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSwarm"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 3000,
+      "enemies": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "core_b",
+      "template": "u2050.Core",
+      "owner": "b",
+      "pos": [
+        1100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_b",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_b",
+      "template": "u2050.Fabricator",
+      "owner": "b",
+      "pos": [
+        1100,
+        660
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        2100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        2100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        2100,
+        660
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Herald",
+      "as": "h_a"
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "fab_b"
+      ],
+      "template": "u2050.Herald",
+      "as": "h_b"
+    },
+    {
+      "tick": 1,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Herald",
+      "as": "h_c"
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "fab_b"
+      ],
+      "template": "u2050.Mite",
+      "as": "m_b"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2,
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "minTick": 1,
+      "maxTick": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2,
+      "maxTick": 700
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "player": 2,
+        "reason": "notInCommandSet"
+      }
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "player": 3,
+        "reason": "notInCommandSet"
+      }
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "count": 1,
+      "where": {
+        "player": 1,
+        "reason": "train"
+      }
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "count": 1,
+      "where": {
+        "player": 2,
+        "reason": "train"
+      }
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "count": 0,
+      "where": {
+        "player": 3,
+        "reason": "train"
+      }
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Herald",
+      "min": 0,
+      "max": 0,
+      "atTick": 110
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Herald",
+      "min": 1,
+      "max": 1,
+      "atTick": 690
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Herald",
+      "min": 0,
+      "max": 0,
+      "atTick": 690
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Herald",
+      "min": 0,
+      "max": 0,
+      "atTick": 690
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Mite",
+      "min": 1,
+      "max": 1,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 14,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 690
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "23f46514",
+      "08033d7d",
+      "6502256b",
+      "509d65d7",
+      "bdfe090a",
+      "43972f9d",
+      "381c39ac",
+      "4f640245",
+      "cbf1bb9c",
+      "c51be1b1",
+      "ed6c9c42",
+      "cf17b792",
+      "aa269ad2",
+      "fe262c53",
+      "abe43263",
+      "d79ea6f6",
+      "c142782e",
+      "f094bb7a",
+      "905384f4",
+      "9e5b413f",
+      "016c0d62",
+      "bb189750",
+      "f71e05d3"
+    ]
+  }
+}

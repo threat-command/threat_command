@@ -1,0 +1,279 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.sim-other-factions-untouched",
+  "description": "Group test 3 check 6 (sim, tester): one Kiln and one Fray match, each owning its mode upgrade at tick 1 (Kiln Defensive, Fray Aggressive; the Null Directive takes generals now, so it is no longer an \"other\" faction). Each is given 4000 skill points and tries to buy three Argent card sciences (Skyward R2 Overwatch, Hardlight R2 Canopy, Netrunner R2 Rookery) at tick 3. Expected: each keeps its mode upgrade; none ever owns a general upgrade or those card sciences at tick 300. Positive control: an Argent player with the Skyward general (player g) buys Skyward R2 Overwatch at the same tick and owns it, so the refusals for the others are not a broken shop.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "f",
+        "g"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_ModeDefensive"
+      ]
+    },
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "k",
+        "g"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_ModeAggressive"
+      ]
+    },
+    {
+      "id": "g",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "k",
+        "f"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kHub",
+      "template": "u2050.FusionPlant",
+      "owner": "k",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "fHub",
+      "template": "u2050.FusionPlant",
+      "owner": "f",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "gHub",
+      "template": "u2050.FusionPlant",
+      "owner": "g",
+      "pos": [
+        300,
+        3300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "k",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "g",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "k",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch"
+    },
+    {
+      "tick": 3,
+      "player": "k",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy"
+    },
+    {
+      "tick": 3,
+      "player": "k",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery"
+    },
+    {
+      "tick": 3,
+      "player": "f",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch"
+    },
+    {
+      "tick": 3,
+      "player": "f",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy"
+    },
+    {
+      "tick": 3,
+      "player": "f",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery"
+    },
+    {
+      "tick": 3,
+      "player": "g",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch"
+    }
+  ],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "upgrade",
+      "player": "k",
+      "upgrade": "u2050.Upgrade_ModeDefensive",
+      "atTick": 1
+    },
+    {
+      "check": "upgrade",
+      "player": "k",
+      "upgrade": "u2050.Upgrade_GeneralSkyward",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "k",
+      "upgrade": "u2050.Upgrade_GeneralHardlight",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "k",
+      "upgrade": "u2050.Upgrade_GeneralNetrunner",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "science",
+      "player": "k",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "science",
+      "player": "k",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "science",
+      "player": "k",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "upgrade",
+      "player": "f",
+      "upgrade": "u2050.Upgrade_ModeAggressive",
+      "atTick": 1
+    },
+    {
+      "check": "upgrade",
+      "player": "f",
+      "upgrade": "u2050.Upgrade_GeneralSkyward",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "f",
+      "upgrade": "u2050.Upgrade_GeneralHardlight",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "f",
+      "upgrade": "u2050.Upgrade_GeneralNetrunner",
+      "atTick": 300,
+      "owns": false
+    },
+    {
+      "check": "science",
+      "player": "f",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "science",
+      "player": "f",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "science",
+      "player": "f",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery",
+      "owns": false,
+      "atTick": 300
+    },
+    {
+      "check": "upgrade",
+      "player": "g",
+      "upgrade": "u2050.Upgrade_GeneralSkyward",
+      "atTick": 1
+    },
+    {
+      "check": "science",
+      "player": "g",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": true,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8ee0a796",
+      "823aa3cf",
+      "33b0871d",
+      "ed40117b",
+      "0c0c8cc5",
+      "059ff44f",
+      "8d9844e1",
+      "4602a153",
+      "c6284a78",
+      "c870f1e0"
+    ]
+  }
+}

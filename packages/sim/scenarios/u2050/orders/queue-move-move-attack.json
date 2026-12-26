@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.orders.queue-move-move-attack",
+  "description": "Shift-queued orders (2050): a plain move to A, then a queued move to B, then a queued attack on the Anvil at E. The Sabre reaches A, then B, then fires on E, in that order. The queue limit is EA's MAX_WAYPOINTS (16); the dispatch is ours.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        700,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        600
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        800
+      ],
+      "queue": true
+    },
+    {
+      "tick": 7,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1"
+      ],
+      "target": "e1",
+      "queue": true
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "e1",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "e1"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7c763dc1",
+      "77c71b9a",
+      "208bbd6a",
+      "c554d69d",
+      "8b1d626f",
+      "06aaff14",
+      "02787c70",
+      "21d04874",
+      "35a3994c",
+      "c57b04f3",
+      "df08d793",
+      "033329be",
+      "287a3343",
+      "0d95be91",
+      "dbf5ea77",
+      "18bb51b9",
+      "9ad270cb",
+      "88ae93ed",
+      "cec689c5",
+      "2b69d0f6",
+      "638fd9f7",
+      "77bef7bb",
+      "45425997",
+      "8f23b55f",
+      "40be4759",
+      "b99befbf",
+      "30680477",
+      "2530d119",
+      "b3c2b32f",
+      "f8c8498b",
+      "76e74071",
+      "94b71daf",
+      "80f20e06",
+      "348480c2",
+      "3fb39592",
+      "ec37fe14",
+      "2c457ce5",
+      "0b958a3c",
+      "422b50a3",
+      "253954ac",
+      "620e274f",
+      "4647bc1a",
+      "c10b8d48",
+      "cb44b34e",
+      "eb66293b",
+      "ee40650d",
+      "541dbf43",
+      "3f673ca1",
+      "e337d31f",
+      "43c4f741"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-black-lotus-vehicle",
+  "description": "The real Black Lotus vehicle hack (SpecialAbilityBlackLotusDisableVehicleHack: StartAbilityRange 150, UnpackTime 2,000 ms = 60 ticks, PreparationTime 2,000 ms = 60, EffectDuration 15,000 ms = 450) is ordered at tick 10 against an America Dozer 40 away (unarmed, so nothing fights). INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1376, setDisabledUntil HACKED): power fired at the start of the preparation, 10 + 1 + 1 + 60 = 72; the trigger is at 72 + 60 = 132; the Dozer is hacked from then for 450 ticks (until tick 582, which clears it).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lotus",
+      "template": "zh.ChinaInfantryBlackLotus",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        440,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "lotus"
+      ],
+      "power": "zh.SpecialAbilityBlackLotusDisableVehicleHack",
+      "target": "tank"
+    }
+  ],
+  "run": {
+    "maxTicks": 620
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 72
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 131
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 132
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 581
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 582
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1aec226d",
+      "287f3375",
+      "9dd7908f",
+      "d92a1bce",
+      "2f0a6349",
+      "871d0733",
+      "f5b97599",
+      "100c1113",
+      "a81c539d",
+      "782ddf26",
+      "83dbae90",
+      "0e50a0ca",
+      "bfc704b4",
+      "6d35c866",
+      "285aa550",
+      "8e8b228a",
+      "1606dd23",
+      "e749a96d",
+      "c86777e3",
+      "f0386d93"
+    ]
+  }
+}

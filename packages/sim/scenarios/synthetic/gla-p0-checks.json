@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-p0-checks",
+  "description": "The perception and flag checks. BASIS: the fixture's stand-in disguise shows the Bomb Truck as a USA Tank 60 ticks after it is built. The USA (not an ally of the owner) perceives a Tank from tick 60; the owner perceives its own truck; before tick 60 nobody is fooled. The Rebel's weapon-set and armour-set playerUpgrade flags are off until the upgrade is given at tick 20 (EA upgrade.weaponSet / upgrade.armorSet). The stand-in rider bike holds a Rebel from creation; an empty vehicle holds none.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truck",
+      "template": "fxg.BombTruck",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "scout",
+      "template": "fx.Tank",
+      "owner": "usa",
+      "pos": [
+        160,
+        100
+      ]
+    },
+    {
+      "ref": "reb",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "bike",
+      "template": "fxg.Bike",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 20,
+      "player": "gla",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "reb"
+      ],
+      "upgrade": "fxg.UpgradeRebel",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truck",
+      "as": null,
+      "atTick": 30
+    },
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truck",
+      "as": "fx.Tank",
+      "atTick": 70
+    },
+    {
+      "check": "disguise",
+      "viewer": "gla",
+      "ref": "truck",
+      "as": null,
+      "atTick": 70
+    },
+    {
+      "check": "setFlag",
+      "ref": "reb",
+      "set": "weapon",
+      "flag": "playerUpgrade",
+      "is": false,
+      "atTick": 10
+    },
+    {
+      "check": "setFlag",
+      "ref": "reb",
+      "set": "weapon",
+      "flag": "playerUpgrade",
+      "is": true,
+      "atTick": 40
+    },
+    {
+      "check": "setFlag",
+      "ref": "reb",
+      "set": "armor",
+      "flag": "playerUpgrade",
+      "is": false,
+      "atTick": 10
+    },
+    {
+      "check": "setFlag",
+      "ref": "reb",
+      "set": "armor",
+      "flag": "playerUpgrade",
+      "is": true,
+      "atTick": 40
+    },
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "fxg.Rebel",
+      "atTick": 5
+    },
+    {
+      "check": "rider",
+      "ref": "truck",
+      "template": null
+    },
+    {
+      "check": "exists",
+      "template": "fxg.Rebel",
+      "player": "gla",
+      "count": 2,
+      "atTick": 5
+    },
+    {
+      "check": "contained",
+      "ref": "reb",
+      "in": "bike",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ced1c4b1",
+      "aa8f02b7",
+      "d3a12030"
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.fray-sky-rats-cheap-rotors",
+  "description": "Cheap Rotors (generals F12, Sky Rats rank 5: aircraft cost 20 percent less). A Fray player (a) with the Sky Rats general and $100,000 queues a Gnat ($360, Sky Rats' aircraft tilt) at tick 3 (money 99,640 at tick 4), buys the card at tick 5 and queues a second Gnat at tick 6 for $288 (99,352 at tick 7). Cancelling the first at tick 8 refunds the $360 it was bought at, not $288 (99,712 at tick 9); cancelling the second at tick 10 refunds $288: the player is back at $100,000 at tick 11. Fails when the card's price change is taken out of the rules (tools/content/tests/frayCards.scenario.test.ts), or when production refunds the current price.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyRats"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "keepB",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        2400
+      ]
+    },
+    {
+      "ref": "workshopA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Gnat",
+      "count": 1
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_SkyRats_R5_CheapRotors"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Gnat",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "cancel",
+      "objects": [
+        "shopA"
+      ],
+      "entry": 1
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "cancel",
+      "objects": [
+        "shopA"
+      ],
+      "entry": 2
+    }
+  ],
+  "run": {
+    "maxTicks": 60,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99639.5,
+      "max": 99640.5,
+      "atTick": 4
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_SkyRats_R5_CheapRotors",
+      "owns": true,
+      "atTick": 7
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99351.5,
+      "max": 99352.5,
+      "atTick": 7
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99711.5,
+      "max": 99712.5,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99999.5,
+      "max": 100000.5,
+      "atTick": 11
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fee93f3a",
+      "8008ab4e"
+    ]
+  }
+}

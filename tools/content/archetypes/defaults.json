@@ -1,0 +1,50 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "defaults",
+  "draft": true,
+  "note": "Ruleset-wide numbers that belong to no object. DRAFT numbers of ours: economy, ranks, AI pacing and the game-data globals.",
+  "entries": {
+    "upgradeCost": { "money": 1000, "buildTimeSec": 30 },
+    "supplyBoxValue": 75,
+    "startingCash": 10000,
+    "ranks": [
+      { "skillPointsNeeded": 0, "sciencePurchasePointsGranted": 0 },
+      { "skillPointsNeeded": 300, "sciencePurchasePointsGranted": 1 },
+      { "skillPointsNeeded": 900, "sciencePurchasePointsGranted": 1 }
+    ],
+    "hordeRateOfFirePercent": 150,
+    "subdual": {
+      "vehicle": { "capPercentOfHp": 100, "healRateMs": 1000, "healPercentOfHp": 2 },
+      "aircraft": { "capPercentOfHp": 100, "healRateMs": 1000, "healPercentOfHp": 2 },
+      "structure": { "capPercentOfHp": 100, "healRateMs": 1000, "healPercentOfHp": 2 }
+    },
+    "weaponBonuses": [
+      { "condition": "veteran", "field": "rateOfFire", "percent": 110 },
+      { "condition": "elite", "field": "damage", "percent": 110 },
+      { "condition": "elite", "field": "rateOfFire", "percent": 115 },
+      { "condition": "brownout", "field": "rateOfFire", "percent": 60 },
+      { "condition": "junk", "field": "damage", "percent": 80 }
+    ],
+    "gameData": {
+      "healthBonusPercent": { "regular": 100, "veteran": 115, "elite": 135, "heroic": 160 },
+      "buildSpeed": 1, "minDistFromEdgeOfMapForBuild": 30, "supplyBuildBorder": 20, "allowedHeightVariationForBuilding": 10,
+      "minLowEnergyProductionSpeed": 0.5, "maxLowEnergyProductionSpeed": 0.8, "lowEnergyPenaltyModifier": 1, "zeroPowerFullSpeed": true, "pausePowersWhenDisabled": true, "symmetricFootprints": true, "friendlyFire": false, "multipleFactory": 0.8,
+      "refundPercent": 50, "sellPercentage": 50, "baseRegenHealthPercentPerSecond": 0.3, "baseRegenDelayMs": 3000,
+      "aiData": {
+        "structureSeconds": 5, "teamSeconds": 10, "wealthy": 7000, "poor": 2000, "structuresWealthyRate": 2, "structuresPoorRate": 0.6, "teamsWealthyRate": 2, "teamsPoorRate": 0.6,
+        "teamResourcesToStart": 0.1, "maxRecruitRadius": 500, "skirmishBaseDefenseExtraDistance": 150, "rotateSkirmishBases": true, "supplyCenterSafeRadius": 300,
+        "rebuildDelaySeconds": 30, "dozerBoredRadiusModifier": 2, "crushesInfantry": true,
+        "retaskIdleSupplyTrucks": true
+      },
+      "vision": { "unlookPersistDurationMs": 5000, "fogAlpha": 127, "shroudAlpha": 0, "shroudColor": [255, 255, 255], "mode": "open", "holeScale": 2.5, "strikeHoleScale": 1.25 }
+    },
+    "ai": {
+      "gatherers": { "easy": 1, "normal": 2, "hard": 2 },
+      "escalationSeconds": { "easy": 20, "normal": 10, "hard": 10 },
+      "waveAt": { "easy": 8, "normal": 3, "hard": 1 },
+      "launchSeconds": { "easy": 21, "normal": 9, "hard": 2 },
+      "gift": 2200
+    },
+    "commandSet": { "unitSlotsMax": 12, "rallySlot": 13, "sellSlot": 14, "wide": { "unitSlotsMax": 14, "rallySlot": 15, "sellSlot": 16 } }
+  }
+}

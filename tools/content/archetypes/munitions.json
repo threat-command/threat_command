@@ -1,0 +1,31 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "munitions",
+  "note": "What a weapon's shot becomes in flight (projectile), the ground a creation list leaves (field, a helper that lives `lifetimeMs` and fires its library `weapon` at itself every shot) and the creation lists that make a field (list). A weapon archetype names them with `projectile`, `fireOcl` and `detonationOcl` (a fire list runs at the firer, a detonation list at the projectile). Only what some weapon in use names is built, so a library whose weapons name none builds the rules it always built. Docs: docs/plans/2050-projectiles.md decisions 3.1 to 3.5. Field numbers are the starting numbers of section 4.2; a field adds at most half its weapon's direct damage per second (3.5).",
+  "entries": {
+    "guidedMissile": { "role": "projectile", "label": "Guided missile", "archetype": "munition.missile", "kinds": ["smallMissile"], "components": ["projectile.missile"] },
+    "unguidedRocket": { "role": "projectile", "label": "Unguided rocket", "archetype": "munition.missile", "kinds": ["smallMissile"], "components": [{ "use": "projectile.missile", "with": { "tryToFollowTarget": false } }] },
+    "ballisticMissile": { "role": "projectile", "label": "Ballistic missile", "archetype": "munition.ballistic", "kinds": ["ballisticMissile"], "components": [{ "use": "projectile.missile", "with": { "tryToFollowTarget": false, "fuelLifetimeMs": 20000 } }] },
+    "artilleryShell": { "role": "projectile", "label": "Artillery shell", "archetype": "munition.shell", "kinds": ["artilleryShell"], "components": ["projectile.dumb.arc"] },
+    "flatShell": { "role": "projectile", "label": "Flat shell", "archetype": "munition.shell", "components": ["projectile.dumb.flat"] },
+
+    "fireField": { "role": "field", "label": "Fire field", "archetype": "helper.field", "weapon": "fieldFireBurn", "lifetimeMs": 3500 },
+    "slag": { "role": "field", "label": "Slag", "archetype": "helper.field", "weapon": "fieldSlagBurn", "lifetimeMs": 7000, "components": ["slowField"] },
+    "kilnFireField": { "role": "field", "label": "Kiln fire field", "archetype": "helper.field", "weapon": "fieldFireBurn", "lifetimeMs": 4000, "components": ["kilnFire"] },
+    "kilnBurnField": { "role": "field", "label": "Kiln burning ground", "archetype": "helper.field", "weapon": "fieldFireBurn", "lifetimeMs": 8000, "components": ["kilnFire"] },
+    "fireFieldSmall": { "role": "field", "label": "Small fire field", "archetype": "helper.field", "weapon": "fieldFireSmallBurn", "lifetimeMs": 4000 },
+    "corrosivePoolSmall": { "role": "field", "label": "Small corrosive pool", "archetype": "helper.field", "weapon": "fieldCorrodeSmall", "lifetimeMs": 4000 },
+    "corrosivePool": { "role": "field", "label": "Corrosive pool", "archetype": "helper.field", "weapon": "fieldCorrode", "lifetimeMs": 10000 },
+    "fireWallSegment": { "role": "field", "label": "Fire wall segment", "archetype": "helper.field", "weapon": "fieldWallBurn", "lifetimeMs": 8000 },
+    "trojanPulseField": { "role": "field", "label": "Pulse field", "archetype": "helper.field", "weapon": "trojanPulseHit", "lifetimeMs": 7000 },
+
+    "fireFieldList": { "role": "list", "creates": "fireField" },
+    "slagList": { "role": "list", "creates": "slag" },
+    "kilnFireFieldList": { "role": "list", "creates": "kilnFireField" },
+    "kilnBurnFieldList": { "role": "list", "creates": "kilnBurnField" },
+    "fireFieldSmallList": { "role": "list", "creates": "fireFieldSmall" },
+    "corrosivePoolSmallList": { "role": "list", "creates": "corrosivePoolSmall" },
+    "corrosivePoolList": { "role": "list", "creates": "corrosivePool" },
+    "trojanPulseList": { "role": "list", "creates": "trojanPulseField" }
+  }
+}

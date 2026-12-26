@@ -1,0 +1,234 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-tow-friendly-ends",
+  "description": "FI-6c-5 proof (the hitch is released when the disable ends): as bandit-tow-friendly, but the Rattler's subdual is topped up only to tick 160, so it heals out about tick 190. The Bandit drives on to (900, 500) with no release order. The Rattler is dragged while it is disabled and is left behind where it was freed once its disable ends: at tick 520 it is disabled 0 and nowhere near the Bandit (which stands near (900, 500)). Fails when the tow is refused, when the Rattler is still hitched after the disable ends, or when it was not dragged first.",
+  "seed": 67,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rat",
+      "template": "u2050.Rattler",
+      "owner": "f",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 240,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "bd"
+      ],
+      "target": "rat"
+    },
+    {
+      "tick": 22,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 42,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 60,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "bd"
+      ],
+      "to": [
+        900,
+        500
+      ]
+    },
+    {
+      "tick": 62,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 82,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 102,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 122,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 142,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    }
+  ],
+  "run": {
+    "maxTicks": 520
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "rat",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "rat",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "rat",
+      "atLeast": 80,
+      "fromTick": 60,
+      "toTick": 160
+    },
+    {
+      "check": "position",
+      "ref": "rat",
+      "near": [
+        480,
+        500
+      ],
+      "within": 300
+    },
+    {
+      "check": "position",
+      "ref": "bd",
+      "near": [
+        900,
+        500
+      ],
+      "within": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ebb4966e",
+      "a31ad2ed",
+      "4f134bc2",
+      "8ddfa3e8",
+      "7645fdc4",
+      "2ebaad43",
+      "5978b412",
+      "4b92ecee",
+      "72547058",
+      "363677ae",
+      "df14c9e9",
+      "c2c34c25",
+      "6d63bd29",
+      "5a3ed571",
+      "083ff1f9",
+      "4e74e9f4",
+      "c955af71"
+    ]
+  }
+}

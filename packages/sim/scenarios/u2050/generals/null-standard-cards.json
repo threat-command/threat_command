@@ -1,0 +1,288 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.null-standard-cards",
+  "description": "Null Directive Standard ladder (N9; Standard has no unit card): player a buys three cards of the ladder and c, with the same base, buys none. Each starts with a Core (4 out), a Reactor (6 out), a Fabricator (1 in) and three Stalkers (2 each): 10 out and 7 in. Deep Reactors (rank 4) raises plant output, Zero Draw (rank 5) lowers every unit draw and Lean Draw (rank 2, a power from the Core) halves the units draw again for a minute; c stays at 10 and 7 throughout. Fails when a card is not on the ladder, grants nothing, or touches the other player.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "s1_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        200,
+        900
+      ]
+    },
+    {
+      "ref": "s2_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        240,
+        900
+      ]
+    },
+    {
+      "ref": "s3_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        280,
+        900
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1500,
+        660
+      ]
+    },
+    {
+      "ref": "s1_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1600,
+        900
+      ]
+    },
+    {
+      "ref": "s2_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1640,
+        900
+      ]
+    },
+    {
+      "ref": "s3_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1680,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R4_DeepReactors"
+    },
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R5_ZeroDraw"
+    },
+    {
+      "tick": 50,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_LeanDraw"
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core_a"
+      ],
+      "power": "u2050.Power_LeanDraw"
+    }
+  ],
+  "run": {
+    "maxTicks": 200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 12,
+      "atTick": 20
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 20
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 20
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 6,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 70
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 70
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d68b7cde",
+      "12a1210e",
+      "1b191e91",
+      "460e8650",
+      "b4181a0b",
+      "90f87cc9"
+    ]
+  }
+}

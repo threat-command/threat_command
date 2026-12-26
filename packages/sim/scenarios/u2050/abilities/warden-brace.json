@@ -1,0 +1,219 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.warden-brace",
+  "description": "FI-6a-5 proof (the Warden's Brace, docs/components/brace-aegis.md): five Argent Wardens face Kiln shooters. wb is braced at tick 1 and a Levy fires at it from straight ahead: it loses nothing, while wu (not braced, same Levy) is hurt. ws is braced and the Levy stands at its side (90 degrees off its facing): it is hurt. wf is braced and a Brand flames it from the front (flame is not stopped): it is hurt. wm is braced at tick 1 and ordered to move at tick 60: it does not move at once, it stands up (15 ticks) and then walks. Fails when the Brace does not stop the frontal shot, stops the flank or flame, or lets the braced Warden walk.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wb",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fb",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        280,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "wu",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fu",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        280,
+        400
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "ws",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fs0",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        260,
+        600
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "fs",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        200,
+        690
+      ],
+      "yawDeg": 270
+    },
+    {
+      "ref": "wf",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fr",
+      "template": "u2050.Brand",
+      "owner": "b",
+      "pos": [
+        250,
+        800
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "wm",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "wb",
+        "ws",
+        "wf",
+        "wm"
+      ],
+      "power": "u2050.Ability_WardenBrace"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wm"
+      ],
+      "to": [
+        500,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 220
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "wb",
+      "min": 144.99,
+      "max": 145.01
+    },
+    {
+      "check": "object",
+      "ref": "wu",
+      "field": "health",
+      "min": 114.99,
+      "max": 115.01,
+      "atTick": 90
+    },
+    {
+      "check": "object",
+      "ref": "ws",
+      "field": "health",
+      "min": 114.99,
+      "max": 115.01,
+      "atTick": 90
+    },
+    {
+      "check": "object",
+      "ref": "wf",
+      "field": "health",
+      "min": 10.59,
+      "max": 10.61,
+      "atTick": 90
+    },
+    {
+      "check": "travel",
+      "ref": "wm",
+      "atLeast": 80,
+      "fromTick": 120
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "58ec481a",
+      "cf85a8df",
+      "2130493a",
+      "09088840",
+      "58650dd2",
+      "4ca99af8",
+      "7b86d166"
+    ]
+  }
+}

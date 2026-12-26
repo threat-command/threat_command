@@ -1,0 +1,282 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.packet-point-defence",
+  "description": "Argent pass, B2: the Packet's second job (solar.io, go-forward review 2026-12-12, 'Point defence'; the Null Directive track agreed to the Packet's one component and one weapon on 2026-12-14). Two arenas 600 apart, each a Null Directive Packet at (x,300) with a Tote of its own 100 east of it (a Reactor for power), and three Kiln Embers 220 south of the Tote, ordered to shell it nine ticks apart. West: no aircraft anywhere. East: a hovering Kiln Bison 200 south of the Packet, inside its 220. BASIS (docs/components/aa-point-defense.md): an aaPointDefense shoots down an enemy shell aimed at the Packet or a friend within 220, but only while no enemy aircraft is within 220, and each shot spends the Packet's one rocket (the clip reloads for 4 s). So the west Packet shoots down the first shell, has no rocket for the second and third, and they land (2 x 22); the east Packet shoots down none, fires its rocket at the Bison, and all three shells land (3 x 22). Fails when the Packet has no point defence (west: no shell is shot down), when its shot is free (west: it would stop all three) and when its point defence ignores aircraft (east: a shell is shot down with the Bison near).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "packet1",
+      "template": "u2050.Packet",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend1",
+      "template": "u2050.Tote",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "reactor1",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        250,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember11",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        606,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember12",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        612,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember13",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        618,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "packet2",
+      "template": "u2050.Packet",
+      "owner": "a",
+      "pos": [
+        1100,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend2",
+      "template": "u2050.Tote",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "reactor2",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        850,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember21",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1206,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember22",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1212,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember23",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1218,
+        520
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        1100,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember11"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember21"
+      ],
+      "target": "friend2"
+    },
+    {
+      "tick": 14,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember12"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 14,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember22"
+      ],
+      "target": "friend2"
+    },
+    {
+      "tick": 23,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember13"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 23,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember23"
+      ],
+      "target": "friend2"
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "packet1",
+        "weapon": "u2050.Weapon_PacketShot"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "friend1",
+      "field": "health",
+      "atTick": 100,
+      "min": 156,
+      "max": 156
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "packet2",
+        "weapon": "u2050.Weapon_PacketShot"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "packet2",
+        "weapon": "u2050.Weapon_PacketRocket"
+      },
+      "min": 1
+    },
+    {
+      "check": "object",
+      "ref": "friend2",
+      "field": "health",
+      "atTick": 100,
+      "min": 134,
+      "max": 134
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c16410ba",
+      "9236756e",
+      "83e78b35"
+    ]
+  }
+}

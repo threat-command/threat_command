@@ -1,0 +1,76 @@
+{
+  "schema": "gen.mission/0",
+  "id": "five-fingers",
+  "version": 2,
+  "number": "2.1",
+  "act": 2,
+  "words": "five-fingers",
+  "after": ["dark-harbour"],
+  "map": {"core": "marrowdyke"},
+  "difficulty": {"default": "easy"},
+  "setup": {"cash": 6000, "noRushMinutes": {"easy": 6, "normal": 10, "hard": 6}, "superweapons": "none", "overrideTheft": {"power": "u2050.Ability_JackJackOverride", "kinds": ["vehicle"]}},
+  "players": [
+    {"slot": 1, "kind": "human", "faction": "fray", "general": "standard", "start": 3, "team": 1, "deny": ["u2050.ChopShop"]},
+    {"slot": 2, "kind": "ai", "faction": "kiln", "general": "standard", "start": 1, "team": 2, "level": {"easy": "easy", "normal": "normal", "hard": "hard"}},
+    {"slot": 3, "kind": "script", "faction": "kiln", "team": 2, "colorOf": 2}
+  ],
+  "startView": "jackStart",
+  "areas": [
+    {"id": "home", "circle": [4000, 4000, 400]},
+    {"id": "jackStart", "circle": [3300, 3700, 150]},
+    {"id": "kilnGate", "circle": [1500, 1500, 200]},
+    {"id": "finger1", "circle": [2400, 3540, 150]},
+    {"id": "finger2", "circle": [3600, 1950, 150]},
+    {"id": "finger3", "circle": [1200, 2850, 150]},
+    {"id": "finger4", "circle": [2400, 1260, 150]},
+    {"id": "finger5", "circle": [1950, 920, 150]}
+  ],
+  "marks": [
+    { "while": [ "fingers" ], "at": "finger1", "name": "Truck pool" },
+    { "while": [ "fingers" ], "at": "finger2", "name": "Truck pool" },
+    { "while": [ "fingers" ], "at": "finger3", "name": "Truck pool" },
+    { "while": [ "fingers" ], "at": "finger4", "name": "Truck pool" },
+    { "while": [ "fingers" ], "at": "finger5", "name": "Truck pool" },
+    { "while": [ "break" ], "at": [ 800, 800 ], "r": 350, "name": "Kiln base" }
+  ],
+  "units": [
+    {"team": "crew", "owner": 1, "at": "home", "units": [{"template": "u2050.Partisan", "count": 6}, {"template": "u2050.Barb", "count": {"easy": 0, "normal": 12, "hard": 0}}]},
+    {"team": "jacks", "owner": 1, "at": "jackStart", "units": [{"template": "u2050.Jack", "count": {"easy": 4, "normal": 6, "hard": 4}}]}
+  ],
+  "teams": [
+    {"id": "finger1", "owner": 3, "units": [{"template": "u2050.Hauler", "count": 2}]},
+    {"id": "guard1", "owner": 3, "units": [{"template": "u2050.Levy", "count": {"easy": 1, "normal": 1, "hard": 3}}]},
+    {"id": "finger2", "owner": 3, "units": [{"template": "u2050.Hauler", "count": 1}, {"template": "u2050.Ram", "count": 1}]},
+    {"id": "guard2", "owner": 3, "units": [{"template": "u2050.Levy", "count": {"easy": 1, "normal": 1, "hard": 3}}]},
+    {"id": "finger3", "owner": 3, "units": [{"template": "u2050.Thresher", "count": 1}, {"template": "u2050.Hauler", "count": 1}]},
+    {"id": "guard3", "owner": 3, "units": [{"template": "u2050.Levy", "count": {"easy": 2, "normal": 3, "hard": 4}}]},
+    {"id": "finger4", "owner": 3, "units": [{"template": "u2050.Ram", "count": 2}]},
+    {"id": "guard4", "owner": 3, "units": [{"template": "u2050.Levy", "count": {"easy": 2, "normal": 3, "hard": 4}}]},
+    {"id": "finger5", "owner": 3, "units": [{"template": "u2050.Thresher", "count": 1}, {"template": "u2050.Ram", "count": 1}, {"template": "u2050.Hauler", "count": 1}]},
+    {"id": "guard5", "owner": 3, "units": [{"template": "u2050.Levy", "count": {"easy": 2, "normal": 3, "hard": 4}}]},
+    {"id": "recovery", "owner": 3, "units": [{"template": "u2050.Hark", "count": 1}, {"template": "u2050.Ram", "count": {"easy": 2, "normal": 2, "hard": 4}}, {"template": "u2050.Levy", "count": {"easy": 4, "normal": 4, "hard": 8}}]}
+  ],
+  "timers": [
+    {"id": "resupply", "shown": true},
+    {"id": "recovery", "shown": true}
+  ],
+  "objectives": [
+    {"id": "fingers", "kind": "primary", "start": "active"},
+    {"id": "break", "kind": "primary", "start": "hidden"}
+  ],
+  "triggers": [
+    {"id": "open", "when": [{"type": "time", "atLeast": 1}], "do": [{"type": "spawnTeam", "team": "finger1", "at": "finger1"}, {"type": "spawnTeam", "team": "guard1", "at": "finger1"}, {"type": "spawnTeam", "team": "finger2", "at": "finger2"}, {"type": "spawnTeam", "team": "guard2", "at": "finger2"}, {"type": "spawnTeam", "team": "finger3", "at": "finger3"}, {"type": "spawnTeam", "team": "guard3", "at": "finger3"}, {"type": "spawnTeam", "team": "finger4", "at": "finger4"}, {"type": "spawnTeam", "team": "guard4", "at": "finger4"}, {"type": "spawnTeam", "team": "finger5", "at": "finger5"}, {"type": "spawnTeam", "team": "guard5", "at": "finger5"}, {"type": "startTimer", "timer": "resupply", "seconds": 600}, {"type": "say", "line": "intro"}]},
+    {"id": "pull", "when": [{"type": "time", "atLeast": 15}], "do": [{"type": "say", "line": "yard"}]},
+    {"id": "firstSteal", "when": [{"type": "any", "of": [{"type": "owns", "player": 1, "team": "finger1", "count": 1}, {"type": "owns", "player": 1, "team": "finger2", "count": 1}, {"type": "owns", "player": 1, "team": "finger3", "count": 1}, {"type": "owns", "player": 1, "team": "finger4", "count": 1}, {"type": "owns", "player": 1, "team": "finger5", "count": 1}]}], "do": [{"type": "say", "line": "stolen"}]},
+    {"id": "fingersDone", "when": [{"type": "atLeast", "count": 3, "of": [{"type": "owns", "player": 1, "team": "finger1", "count": 1}, {"type": "owns", "player": 1, "team": "finger2", "count": 1}, {"type": "owns", "player": 1, "team": "finger3", "count": 1}, {"type": "owns", "player": 1, "team": "finger4", "count": 1}, {"type": "owns", "player": 1, "team": "finger5", "count": 1}]}], "do": [{"type": "objective", "id": "fingers", "state": "complete"}, {"type": "objective", "id": "break", "state": "active"}, {"type": "startTimer", "timer": "recovery", "seconds": 30}, {"type": "ping", "to": "kilnGate"}, {"type": "say", "line": "notice"}]},
+    {"id": "recoveryOut", "when": [{"type": "timerDone", "timer": "recovery"}], "do": [{"type": "spawnTeam", "team": "recovery", "at": "kilnGate"}, {"type": "orderTeam", "team": "recovery", "order": "attackMove", "to": "home"}, {"type": "say", "line": "column"}]},
+    {"id": "resupply1", "when": [{"type": "timerDone", "timer": "resupply"}, {"type": "not", "of": {"type": "owns", "player": 3, "team": "finger1", "count": 1}}], "do": [{"type": "spawnTeam", "team": "finger1", "at": "finger1"}]},
+    {"id": "resupply2", "when": [{"type": "timerDone", "timer": "resupply"}, {"type": "not", "of": {"type": "owns", "player": 3, "team": "finger2", "count": 1}}], "do": [{"type": "spawnTeam", "team": "finger2", "at": "finger2"}]},
+    {"id": "resupply3", "when": [{"type": "timerDone", "timer": "resupply"}, {"type": "not", "of": {"type": "owns", "player": 3, "team": "finger3", "count": 1}}], "do": [{"type": "spawnTeam", "team": "finger3", "at": "finger3"}]},
+    {"id": "resupply4", "when": [{"type": "timerDone", "timer": "resupply"}, {"type": "not", "of": {"type": "owns", "player": 3, "team": "finger4", "count": 1}}], "do": [{"type": "spawnTeam", "team": "finger4", "at": "finger4"}]},
+    {"id": "resupply5", "when": [{"type": "timerDone", "timer": "resupply"}, {"type": "not", "of": {"type": "owns", "player": 3, "team": "finger5", "count": 1}}], "do": [{"type": "spawnTeam", "team": "finger5", "at": "finger5"}]},
+    {"id": "resupplySay", "when": [{"type": "timerDone", "timer": "resupply"}], "do": [{"type": "say", "line": "resupply"}]},
+    {"id": "won", "when": [{"type": "playerDefeated", "player": 2}], "do": [{"type": "objective", "id": "fingers", "state": "complete"}, {"type": "objective", "id": "break", "state": "complete"}, {"type": "say", "line": "won"}, {"type": "end", "result": "win"}]},
+    {"id": "lost", "when": [{"type": "playerDefeated", "player": 1}], "do": [{"type": "say", "line": "lost"}, {"type": "end", "result": "lose"}]}
+  ]
+}

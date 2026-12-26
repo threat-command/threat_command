@@ -1,0 +1,109 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-c-crates",
+  "description": "A real 1000 dollar crate (zh.1000DollarCrate: MoneyCrateCollide, MoneyProvided 1000) lies on the map and a USA Ranger walks onto it. The drop frequency of EliteTankCrateData (CreationChance 75 percent, 75 percent 1000 dollar crates) is checked over 10,000 elite deaths by packages/sim/tests/crates/realCrates.test.ts, which needs the same pack. INDEPENDENT BASIS (EA data, not a sim run): the crate gives exactly MoneyProvided = 1000 to the player of the unit that touches it and is gone afterwards; the Ranger starts 60 units away and walks 0.67 units per tick (20 per second), so it is there well before tick 200.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "crate",
+      "template": "zh.1000DollarCrate",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        240,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "ranger"
+      ],
+      "to": [
+        300,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "crateCollected",
+      "where": {
+        "kind": "money"
+      },
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 1000
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 0
+    },
+    {
+      "check": "alive",
+      "ref": "ranger",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8479a889",
+      "6f231c8c",
+      "0892c656",
+      "f15ed247",
+      "e178b211",
+      "d5347a4b"
+    ]
+  }
+}

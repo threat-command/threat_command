@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.units/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "factions",
+    "units"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.units/0"
+    },
+    "factions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/faction"
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "units",
+  "$defs": {
+    "faction": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "faction",
+        "isBase",
+        "playable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "faction": {
+          "type": "string"
+        },
+        "isBase": {
+          "type": "boolean"
+        },
+        "playable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "faction"
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "faction",
+        "general",
+        "category",
+        "kinds",
+        "variations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "faction": {
+          "type": "string"
+        },
+        "general": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "unit"
+    }
+  }
+}

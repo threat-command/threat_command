@@ -1,0 +1,108 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.bison-refuses-infantry",
+  "description": "FI-6b-1 proof (the Bison no longer carries infantry): a Kiln Bison and a Kiln Levy; at tick 5 the Levy is ordered in. BASIS: the Bison takes vehicles only. The Levy is not inside at tick 300. Fails when the Bison admits infantry (the Levy is inside).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 66,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bs",
+      "template": "u2050.Bison",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        540,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "lv"
+      ],
+      "target": "bs"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "lv",
+      "in": "bs",
+      "is": false,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bf8e3130",
+      "2264604b",
+      "774d1008",
+      "e0b7024b",
+      "dfbf2db2",
+      "7c42193d",
+      "85ad1dc7",
+      "ae13d25c",
+      "379fe4c2",
+      "437f7cf8"
+    ]
+  }
+}

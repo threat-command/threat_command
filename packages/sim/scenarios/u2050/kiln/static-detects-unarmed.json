@@ -1,0 +1,114 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.static-detects-unarmed",
+  "description": "FI-6b-1 proof (the Static has no Jam Vehicle and no jamming line): a Kiln Static stands 100 units from a stealthed Fray Nomad and 120 from an unarmed Argent Hush (both the second player's); at tick 5 it is ordered to attack the Hush. BASIS: the Static keeps only 'Detects stealthed units'. It detects the Nomad (a detected event) and fires no weapon at all. Fails when the Static has a weapon again (a weaponFired event from it).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 63,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st",
+      "template": "u2050.Static",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "gl",
+      "template": "u2050.Nomad",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hu",
+      "template": "u2050.Hush",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "st"
+      ],
+      "target": "hu"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "gl",
+        "detector": "st"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "st"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5680e027",
+      "f4bf62ae",
+      "babc8d5a",
+      "3f53d330",
+      "8595b92c",
+      "016ee62f"
+    ]
+  }
+}

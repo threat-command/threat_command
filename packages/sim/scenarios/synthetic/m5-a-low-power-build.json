@@ -1,0 +1,254 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-a-low-power-build",
+  "description": "WP-A power penalty and brown-out. USA: a power plant (5), two war factories (-1 each), a supply center (-1), a China supply center (-1) and a Patriot (-3): 5 against 7. An enemy tank parked 180 from the Patriot (inside its range 200, outside the tank's 150). BASIS: brown-out from tick 1; the Patriot is disabled underpowered and does not shoot (the tank keeps its 400 hit points for 300 ticks); a Ranger (5 s) takes trunc(fround(150 / fround(5/7))) = 210 frames (float64 gives 209), so productionStarted to unitProduced is 209 ticks; at tick 300 a second plant (5 more power) completes: 10 against 7, no brown-out, and the Patriot kills the tank (30 damage a shot, 400 hit points).",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 1000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "wf1",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        200,
+        600
+      ]
+    },
+    {
+      "ref": "wf2",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        200,
+        700
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "fx.SupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "csc",
+      "template": "fx.ChinaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        900
+      ]
+    },
+    {
+      "ref": "pat",
+      "template": "fx.Patriot",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "fx.Barracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        200
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        780,
+        400
+      ]
+    },
+    {
+      "ref": "plant2",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        400,
+        200
+      ],
+      "complete": false,
+      "constructionPercent": 60
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "bar"
+      ],
+      "template": "fx.Ranger"
+    },
+    {
+      "tick": 300,
+      "player": "usa",
+      "type": "debug.complete",
+      "objects": [
+        "plant2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 5,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 1
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe",
+      "field": "health",
+      "is": 400,
+      "atTick": 300
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 209,
+      "max": 209
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 301
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 301
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": false,
+      "atTick": 301
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pat"
+      },
+      "min": 1
+    },
+    {
+      "check": "alive",
+      "ref": "foe",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ddc1c35b",
+      "99e850b1",
+      "dac733ae",
+      "c9d2776e",
+      "0293bf83",
+      "1135ebce",
+      "024aafa5",
+      "79b70005",
+      "79120278",
+      "f285d90c",
+      "a026f333",
+      "50e04233",
+      "561777a4",
+      "231a180f",
+      "088707a9",
+      "96af67a0",
+      "40a503f8",
+      "a77f8c4c",
+      "72bf9300",
+      "b775ae54",
+      "2f9ab732",
+      "5df3b4a4",
+      "2c8c1f4a"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.terrain-types/0: terrain texture types (skin pack)",
+  "type": "object",
+  "required": [
+    "schema",
+    "types"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.terrain-types/0"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "texture",
+          "tilesAcross",
+          "className",
+          "blendEdges",
+          "restrictConstruction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texture": {
+            "anyOf": [
+              {
+                "type": "string",
+                "x-pack-path": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tilesAcross": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "className": {
+            "type": "string"
+          },
+          "blendEdges": {
+            "type": "boolean"
+          },
+          "restrictConstruction": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

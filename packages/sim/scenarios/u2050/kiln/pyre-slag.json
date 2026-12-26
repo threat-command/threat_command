@@ -1,0 +1,215 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.pyre-slag",
+  "description": "Pyre Slag. Lane 1: a Kiln Pyre shells an Argent Workshop and the shell leaves a patch of Slag that burns the Workshop for damage over time. Lane 2: a second Pyre shells the empty road at (600, 900); a Sabre that drives through the patch crawls at half speed while a Sabre on an identical road far from any Slag does not, and an Argent Cipher (infantry) standing in the patch outside the blast takes nothing from it. The Slag is gone before tick 330.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 74,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "kiln",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "argent"
+      ]
+    },
+    {
+      "id": "argent",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "kiln"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pyre",
+      "template": "u2050.Pyre",
+      "owner": "kiln",
+      "pos": [
+        300,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shop",
+      "template": "u2050.Workshop",
+      "owner": "argent",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "pyre2",
+      "template": "u2050.Pyre",
+      "owner": "kiln",
+      "pos": [
+        230,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "slowed",
+      "template": "u2050.Sabre",
+      "owner": "argent",
+      "pos": [
+        470,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "foot",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        600,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "free",
+      "template": "u2050.Sabre",
+      "owner": "argent",
+      "pos": [
+        470,
+        1100
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "kiln",
+      "type": "attackObject",
+      "objects": [
+        "pyre"
+      ],
+      "target": "shop"
+    },
+    {
+      "tick": 1,
+      "player": "kiln",
+      "type": "attackPosition",
+      "objects": [
+        "pyre2"
+      ],
+      "to": [
+        600,
+        900
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "argent",
+      "type": "move",
+      "objects": [
+        "slowed"
+      ],
+      "to": [
+        900,
+        900
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "argent",
+      "type": "move",
+      "objects": [
+        "free"
+      ],
+      "to": [
+        900,
+        1100
+      ]
+    },
+    {
+      "tick": 140,
+      "player": "argent",
+      "type": "move",
+      "objects": [
+        "foot"
+      ],
+      "to": [
+        600,
+        905
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 330
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "shop",
+      "min": 755,
+      "max": 757
+    },
+    {
+      "check": "health",
+      "ref": "foot",
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "health",
+      "ref": "slowed",
+      "min": 240,
+      "max": 240
+    },
+    {
+      "check": "position",
+      "ref": "slowed",
+      "near": [
+        825.5,
+        900
+      ],
+      "within": 15
+    },
+    {
+      "check": "position",
+      "ref": "free",
+      "near": [
+        899.3,
+        1100
+      ],
+      "within": 5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "28ccaeba",
+      "d1aafc6d",
+      "4ec76019",
+      "2909bb19",
+      "4e06ed11",
+      "f9e6c4a0",
+      "c8c84930",
+      "f2b513cf",
+      "76a8bd0f",
+      "1d28a5bd",
+      "615afedf"
+    ]
+  }
+}

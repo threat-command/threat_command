@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.skin-bindings/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "bindings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.skin-bindings/0"
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "bindings",
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "required": [
+        "visualStates"
+      ],
+      "properties": {
+        "visualStates": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\\\:\\u0000]+$"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "binding"
+    }
+  }
+}

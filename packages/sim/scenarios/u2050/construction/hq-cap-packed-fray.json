@@ -1,0 +1,133 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-packed-fray",
+  "description": "Report threat_command-21 follow-up: a packed Hideout (a Caravan) still counts against the Hideout cap. The Hideout packs at tick 5 (a Caravan from tick 185); the Tinker's order at tick 300 to build another is refused (maxSimultaneous) and no Hideout is placed. Fails when a Caravan does not count as the Hideout it will unpack into (the second Hideout is built).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionFray",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Tinker",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    },
+    {
+      "tick": 300,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Hideout",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Hideout",
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "085e9d07",
+      "ac2b3e86",
+      "92ef25f8",
+      "9edf7786",
+      "7ef00b58",
+      "0d86cffd",
+      "06f7bc89",
+      "f151c5df",
+      "2af563fc",
+      "d85048ea",
+      "51bfb809",
+      "95afa004",
+      "088c848e",
+      "b9c74328",
+      "7d4fcf22",
+      "8320959c",
+      "a0856166",
+      "4d791ef3",
+      "b120b3a9",
+      "d1083a5f"
+    ]
+  }
+}

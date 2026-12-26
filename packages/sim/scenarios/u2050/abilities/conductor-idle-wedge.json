@@ -1,0 +1,127 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.conductor-idle-wedge",
+  "description": "The same report, the other cause: two idle Conductors 22 units apart (their bodies are 16 wide, so nobody fits between them) with a third Conductor behind them ordered to a point on the far side. Its path runs between the two (units are not obstacles), the separation push undoes every step, and before the fix it stood there for ever (Zero Hour's Rangers too). After 20 ticks without headway it asks the idle allies to step aside, after 45 it plans again around them: it must be at (400, 200) by tick 500. Fails when the wedge is not broken (see locomotion.ts unwedge).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "i1",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        389,
+        300
+      ]
+    },
+    {
+      "ref": "i2",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        411,
+        305
+      ]
+    },
+    {
+      "ref": "m0",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        400,
+        330
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "c",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m0"
+      ],
+      "to": [
+        400,
+        200
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 520
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "m0",
+      "near": [
+        400,
+        200
+      ],
+      "within": 15,
+      "byTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "94e75438",
+      "d4844b93",
+      "33de089e",
+      "aece13e1",
+      "c12fe3bf",
+      "05ee56a8",
+      "c6fe9344",
+      "a15474c5",
+      "d03cb4b3",
+      "e77a2460",
+      "3b17758c",
+      "88ddbb7a",
+      "cd714b8c",
+      "acf8e751",
+      "fb2eba93",
+      "8236a772",
+      "b006720b"
+    ]
+  }
+}

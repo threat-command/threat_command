@@ -1,0 +1,730 @@
+{
+ "faction": {
+  "name": "Argent",
+  "slug": "argent",
+  "index": 1,
+  "identity": "A wealthy high-tech coalition that fights with few, expensive, precise units. Drones go everywhere with it, its air power is the best in the game, and its defences are missile and rail batteries. Its units fight in the Mesh: around the Command Hub, Relay Pylons, Kites and the Forward Relay (wherever it stands) they shoot 25% farther, and the Conductor's drones only attack inside it. A Relay Pylon joins within 400 of the Hub; a Kite joins within 400 of the Hub or of a joined pylon, so it carries the Mesh one hop past the last pylon (and no further: not through another Kite). It wins by trading well and loses badly when it trades evenly.",
+  "next": "All three factions are drafted: Argent, Kiln and Fray.",
+  "todo": "voice and sound direction, wrecks and damaged states, and the unit asset contract for real models"
+ },
+ "units": [
+  {
+   "slug": "warden",
+   "name": "Warden",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 250,
+   "role": "Line infantry",
+   "concept": "Soldier in a light powered exoframe with a smart carbine. Cheap, fast to train, and the backbone of every Argent push and garrison.",
+   "abilities": [
+    "Garrisons buildings and rides in transports",
+    "Captures neutral buildings",
+    "Brace: kneels behind a hard-light shield that stops direct fire from the front, and cannot move while braced"
+   ],
+   "strong": "Infantry",
+   "weak": "Vehicles, area damage, flame",
+   "counter": "Any anti-infantry vehicle",
+   "look": "Lean exoframe struts along legs and spine, rounded helmet with a single cyan visor slit, compact bullpup carbine, team-colour shoulder plates."
+  },
+  {
+   "slug": "lancer",
+   "name": "Lancer",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 385,
+   "role": "Anti-vehicle and anti-air infantry",
+   "concept": "Carries a shoulder launcher of fire-and-forget smart missiles. Overwatch turns it into a sentry against aircraft and an ambusher of vehicles: left standing, its first missile at the first vehicle into range does double damage.",
+   "abilities": [
+    "Smart missiles hit ground vehicles and aircraft",
+    "Overwatch: fires only at aircraft and vehicles while on, its first shot after 3 seconds without firing does double damage, and any order turns it off"
+   ],
+   "strong": "Vehicles, helicopters",
+   "weak": "Infantry, snipers",
+   "counter": "Wardens, Needle",
+   "look": "Oversized boxy launcher on the right shoulder, targeting monocle glowing red, heavier back plate with missile magazine."
+  },
+  {
+   "slug": "wraith",
+   "name": "Wraith",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 1065,
+   "role": "Hero commando (one at a time)",
+   "concept": "Elite operative in an adaptive-camouflage suit. Slips into bases unseen, as long as it stands still.",
+   "abilities": [
+    "Invisible while standing still: visible when it moves or a detector is near",
+    "Blink: teleports to a visible, standable point within 200, over walls and cliffs",
+    "Override: an enemy defence within 180 is the Wraith's for 20 seconds and fires on its owner",
+    "Limit one per player"
+   ],
+   "strong": "Infantry",
+   "weak": "Stealth detection, vehicles, Kite drones",
+   "counter": "Detectors plus any anti-infantry fire",
+   "look": "Slim form-fitting suit with a shimmering hex-camo pattern half faded out, hooded faceless helmet, compact carbine."
+  },
+  {
+   "slug": "needle",
+   "name": "Needle",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 670,
+   "role": "Long-range sniper",
+   "concept": "Rail-rifle marksman who kills infantry in one shot from beyond their sight range.",
+   "abilities": [
+    "One-shot kill on infantry at very long range",
+    "Invisible while standing still: visible when it moves or a detector is near",
+    "Rail round pierces up to 3 infantry in a line",
+    "Each shot also kills one occupant of an enemy garrisoned building, leaving the building unharmed"
+   ],
+   "strong": "Infantry at range",
+   "weak": "Vehicles, aircraft",
+   "counter": "Fast vehicles, Kite drones",
+   "look": "Kneeling marksman with a very long, slender rail rifle trailing heat-sink fins, cape of cooling fins."
+  },
+  {
+   "slug": "conductor",
+   "name": "Conductor",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 405,
+   "card": "../../units/drone-operator.md",
+   "role": "Drone-swarm infantry",
+   "concept": "Operator whose weapon is a cluster of small attack drones. He picks targets; the drones swarm them and are rebuilt over time when shot down. Kill him and the swarm falls.",
+   "abilities": [
+    "Keeps 4 attack drones alive, rebuilding one every 10 seconds",
+    "Drones follow him, guard him and attack his target",
+    "Drones attack only inside the Mesh and fly back to him outside it",
+    "Drones drop when he dies",
+    "Swarm Expansion upgrade"
+   ],
+   "strong": "Infantry",
+   "weak": "Fast anti-infantry fire, snipers",
+   "counter": "Gattling-style vehicles, Needle",
+   "look": "Operator in a light suit with a glowing control rig on the forearms and a backpack drone cradle, four small quad-rotor drones orbiting at head height."
+  },
+  {
+   "slug": "mason",
+   "name": "Mason",
+   "kind": "Vehicle",
+   "at": "Command Hub",
+   "cost": 900,
+   "role": "Builder",
+   "concept": "Tracked fabricator that prints structures on site with a folding gantry arm. Also repairs buildings.",
+   "abilities": [
+    "Builds and repairs structures"
+   ],
+   "strong": "None (unarmed)",
+   "weak": "Everything",
+   "counter": "Any combat unit",
+   "look": "Low tracked chassis, folding gantry arm ending in a glowing print nozzle, small cab with a sensor bar, team-colour chevrons."
+  },
+  {
+   "slug": "sabre",
+   "name": "Sabre",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1050,
+   "role": "Main battle tank",
+   "concept": "Fast, well-armoured tank with a coilgun. The default answer to enemy armour.",
+   "abilities": [
+    "Aegis: a shield of 150 absorbs weapon damage before health and recharges 50 a second after 6 seconds out of fire"
+   ],
+   "strong": "Vehicles",
+   "weak": "Massed anti-vehicle infantry, aircraft",
+   "counter": "Lancer-type infantry, gunships",
+   "look": "Low wedge-shaped hull, flat turret, long slim coilgun barrel with ring coils, small sensor mast, team-colour side skirts."
+  },
+  {
+   "slug": "longbow",
+   "name": "Longbow",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1350,
+   "role": "Long-range missile artillery",
+   "concept": "Eight-wheel launcher that lobs loitering munitions far behind enemy lines. Devastating against bases, helpless up close.",
+   "abilities": [
+    "Very long range attack on ground targets",
+    "Munitions can be shot down by point-defence"
+   ],
+   "strong": "Structures, static defences, slow groups",
+   "weak": "Anything that closes the distance, point-defence lasers",
+   "counter": "Fast raiders, aircraft",
+   "look": "Long eight-wheel truck, raised box launcher with a grid of hatches, one hatch open with a winged munition, small armoured cab."
+  },
+  {
+   "slug": "dart",
+   "name": "Dart",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 385,
+   "role": "Fast scout and light transport",
+   "concept": "Autonomous six-wheeler that carries three infantry who can fire out of it. Light gun, high speed.",
+   "abilities": [
+    "Carries 3 infantry; passengers fire from inside",
+    "Sensor Stake: drops a Mesh node for 20 seconds where it stands",
+    "Tungsten Rounds (upgrade): a heavier gun, much harder on infantry and some use against tanks"
+   ],
+   "strong": "Infantry, scouting",
+   "weak": "Tanks",
+   "counter": "Sabre-class tanks",
+   "look": "Angular six-wheel buggy, open troop bay with firing ports, small remote gun turret, no driver cab (autonomous sensor nose)."
+  },
+  {
+   "slug": "mender",
+   "name": "Mender",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 525,
+   "role": "Field medic",
+   "concept": "Medical carrier that heals infantry inside and around it.",
+   "abilities": [
+    "Heals nearby friendly units and the infantry carried inside (carries 3)",
+    "Recall: puts the carried infantry out at the exit of the nearest own Muster Point"
+   ],
+   "strong": "Support",
+   "weak": "Everything; unarmed",
+   "counter": "Any combat unit",
+   "look": "Rounded white wheeled carrier, rear hatch, medical drone docked on the roof, soft cyan light bar, team-colour cross panel."
+  },
+  {
+   "slug": "vigil",
+   "name": "Vigil",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1535,
+   "role": "Heavy tank with point-defence",
+   "concept": "Heavier tank whose roof laser shoots down missiles and shells aimed at friendly units within 200 of it. It guards its neighbours, not itself.",
+   "abilities": [
+    "Projector: a hard-light wall 30 ahead for 15 seconds that blocks movement and shells"
+   ],
+   "strong": "Vehicles, missile-heavy armies",
+   "weak": "Aircraft, cost",
+   "counter": "Gunships, massed cheap units",
+   "look": "Boxy heavy hull, thick turret with a short heavy coilgun, small domed laser emitter on the turret roof, extra armour blocks."
+  },
+  {
+   "slug": "canopy",
+   "name": "Canopy",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1100,
+   "role": "Dome projector",
+   "concept": "Armoured emitter carrier that raises a hard-light dome over itself and the friends round it. The dome takes the fire aimed at them out of one shared charge, stops missiles and shells at its surface, and recharges once the shooting stops.",
+   "abilities": [
+    "Dome: a hard-light dome over the unit and the friends within 110 soaks the weapon damage enemies aim at them out of a shared pool of 600 (recharging 60 a second after 5 seconds out of fire) and stops every missile and shell that enters it, each costing the pool 60"
+   ],
+   "strong": "Armies under missile and artillery fire",
+   "weak": "Sustained fire, flamers and other area damage that outlast the charge, aircraft",
+   "counter": "Mass fire on one spot; kill the Canopy",
+   "look": "Broad medium tracked hull with no gun, a tall emitter mast on the roof crowned by a ring of cyan hard-light prisms, armour skirts, a flat pad of projector vents on the deck."
+  },
+  {
+   "slug": "kite",
+   "name": "Kite",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 550,
+   "role": "Sensor drone",
+   "concept": "Hovering sensor platform that spots stealthed units and extends vision. Stealthed while not moving.",
+   "abilities": [
+    "Stealthed while stationary",
+    "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub or of a Relay Pylon that is itself joined to the Mesh (one hop past the last pylon, never through another Kite)"
+   ],
+   "strong": "Stealth units, scouting",
+   "weak": "Anti-air fire (it flies)",
+   "counter": "Anything that can see it",
+   "look": "Quad-rotor hover drone with ducted fans, central sensor ball with a cyan lens, thin antenna mast, landing struts folded."
+  },
+  {
+   "slug": "lumen",
+   "name": "Lumen",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1360,
+   "role": "Anti-air laser tank",
+   "concept": "Shreds aircraft with twin lasers. With no aircraft near, the same lasers shoot down shells and rockets aimed at it or a friend, so it is never idle against an army without wings.",
+   "abilities": [
+    "Twin anti-air lasers",
+    "Beam chains to up to 3 aircraft within 120 of the last one hit, at 100, 75 and 50% damage",
+    "Point defence: while no enemy aircraft is within 230 it shoots down shells, rockets and missiles aimed at itself or a friend within 230; it engages drones either way"
+   ],
+   "strong": "Aircraft",
+   "weak": "Ground vehicles in direct combat",
+   "counter": "Sabre-class tanks",
+   "look": "Tracked chassis with a turret carrying two long transparent crystal prism emitters (faceted glass-like rods glowing cyan from inside, clearly not gun barrels) in an open armoured cradle, a small radar panel at the rear."
+  },
+  {
+   "slug": "hush",
+   "name": "Hush",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 700,
+   "role": "Signal jammer",
+   "concept": "Directed-energy emitter on a compact tracked hull. It carries no gun: it jams enemy defences near it, and they shoot 30% shorter.",
+   "abilities": [
+    "Jams enemy defences: structures that shoot within 200 lose 30% of their range",
+    "Pulse: silences every enemy object within 200 for 5 seconds; a silenced one starts no unit ability, and an aura or field it is the source of (a Herald's, a Kiln defence's scorch, a heal field) gives nothing; reload 60 s",
+    "Unarmed"
+   ],
+   "strong": "Defences (shortens their range)",
+   "weak": "Everything; no weapon",
+   "counter": "Anything that shoots it",
+   "look": "Compact tracked hull, turret carrying a large dish emitter with a horn feed, heat-shimmer lines, cooling vents."
+  },
+  {
+   "slug": "ferry",
+   "name": "Ferry",
+   "kind": "Aircraft",
+   "at": "Depot",
+   "cost": 1350,
+   "role": "Supply harvester",
+   "concept": "Tiltrotor that hauls supplies to the Depot, flying over anything in its way. It carries nothing else.",
+   "abilities": [
+    "Harvests supplies and flies them to the Depot"
+   ],
+   "strong": "None (unarmed)",
+   "weak": "Anti-air",
+   "counter": "Any anti-air",
+   "look": "Wide cargo fuselage, two tiltrotor nacelles on stub wings, rear ramp, supply crates slung underneath."
+  },
+  {
+   "slug": "shrike",
+   "name": "Shrike",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 1275,
+   "role": "Air superiority and strike drone",
+   "concept": "Unmanned jet that fires a missile salvo at air or ground targets. It never flies home for ammo: inside the Mesh it reloads in flight.",
+   "abilities": [
+    "Missile salvo against air and ground targets",
+    "Never flies home for ammo: inside the Mesh and in the air it regains one round every 5 seconds",
+    "Seeker Missiles upgrade"
+   ],
+   "strong": "Aircraft, vehicles",
+   "weak": "Anti-air while rearming",
+   "counter": "Anti-air defences",
+   "look": "Tailless swept-wing jet with no cockpit, sensor strip along the nose, two missiles under each wing, team-colour wingtips."
+  },
+  {
+   "slug": "mantis",
+   "name": "Mantis",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 1105,
+   "role": "Attack gunship",
+   "concept": "Hovering gunship with a chin cannon that hunts vehicles and infantry.",
+   "abilities": [
+    "Chin cannon",
+    "Can hover and hold position",
+    "Perch: lands where it is and stands as a ground target with 40 percent more weapon range, and any order that moves it lifts it again"
+   ],
+   "strong": "Vehicles, infantry",
+   "weak": "Anti-air",
+   "counter": "Lumen-type anti-air",
+   "look": "Slim insect-like body, two ducted fans on short wings, chin cannon on a turret, salvo racks under the wings."
+  },
+  {
+   "slug": "comet",
+   "name": "Comet",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 1710,
+   "role": "Hypersonic bomber",
+   "concept": "On a bombing order it cannot be targeted or damaged from take-off until its first bomb leaves (never longer than 33 seconds), drops one heavy bomb, and is an ordinary target on the way home. Protected again on its next bombing sortie.",
+   "abilities": [
+    "Cannot be targeted or damaged while it is on a bombing order (an attack, a hunt or a line run), from take-off until its first bomb leaves, and for no more than 33 seconds of a sortie; a move, guard or stop order gives no cover, and it is an ordinary target from the first bomb until it lands",
+    "One heavy bomb per sortie",
+    "Line run: draw a line up to 1600 long and it flies it at attack speed, dropping six bombs evenly along it; it takes no orders until the end of the line, then goes home to reload"
+   ],
+   "strong": "Structures, defences",
+   "weak": "Anti-air on the return flight",
+   "counter": "Anti-air near its target",
+   "look": "Flat arrowhead body, glowing scramjet intake underneath, heat-tinted leading edges, single bomb bay."
+  },
+  {
+   "slug": "shade",
+   "name": "Shade",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 1800,
+   "role": "Stealth munition carrier",
+   "concept": "Faceted flying wing that is invisible until it fires. Its strike releases four loitering munitions that hang over the target and dive on whatever moves under them.",
+   "abilities": [
+    "Stealthed unless firing",
+    "Its strike releases 4 loitering munitions. Each hovers up to 20 s, then dives on the nearest visible enemy ground unit within 150, or vanishes with no blast"
+   ],
+   "strong": "Ground units that gather or arrive near a struck spot",
+   "weak": "Stealth detection, point defence",
+   "counter": "Detectors with anti-air",
+   "look": "Dark faceted flying wing with sharp angles, matte graphite surface, faint cyan seams, no visible engines."
+  },
+  {
+   "slug": "cipher",
+   "name": "Cipher",
+   "kind": "Infantry",
+   "at": "Muster Point",
+   "cost": 300,
+   "role": "Hacker",
+   "concept": "Network operator who rides inside the Command Hub and lends it a second of hacking for each head. Unarmed.",
+   "abilities": [
+    "Hacks from inside the Command Hub",
+    "Unarmed",
+    "Invisible while standing still: visible when it moves or a detector is near",
+    "Taps an enemy structure: goes inside and stays; the Command Hub shells that structure about every 10 s while the Tap lives",
+    "Clears enemy Taps from your buildings it stands beside or inside"
+   ],
+   "strong": "Enemy structures (shelled from inside)",
+   "weak": "Everything in the open; no weapon",
+   "counter": "Any combat unit",
+   "look": "Slim operator in a white sealed jacket with a cyan visor and a glowing wrist console, a flat data tablet under one arm, team-colour collar stripe."
+  },
+  {
+   "slug": "forward-relay",
+   "name": "Forward Relay",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1200,
+   "role": "Netrunner general: field relay",
+   "concept": "Armoured relay truck that carries the drone network to the front: a tall sensor mast that sees far and finds stealthed units, a repair arm for the vehicles around it, a point-defence laser for missiles and shells and a light arc gun. It is a Mesh anchor of its own.",
+   "abilities": [
+    "Only Netrunner commanders can build it",
+    "Detects stealthed units in a wide radius",
+    "Repairs nearby vehicles and infantry",
+    "Mesh anchor: always projects the Mesh around itself, wherever it stands",
+    "Point defence: shoots down incoming missiles and shells",
+    "Arc gun against infantry and drones"
+   ],
+   "strong": "Stealthed units (finds them)",
+   "weak": "Anything armed",
+   "counter": "Kill it before the army it supports",
+   "look": "Six-wheel armoured truck in white ceramic panels, a tall telescoping sensor mast with a cyan dish at the top, a folded repair arm with a welding head, cyan light strips, team-colour panels."
+  },
+  {
+   "slug": "talon",
+   "name": "Talon",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 650,
+   "role": "Interceptor drone",
+   "concept": "Small, fast, cheap jet drone that hunts aircraft with a pair of missiles and strafes infantry and light vehicles with its nose gun. Frail, and it must fly home to reload. Only the Skyward general fields it.",
+   "abilities": [
+    "Two air-to-air missiles that hit aircraft only",
+    "Nose gun against ground targets, best against infantry and light units",
+    "Flies home to reload"
+   ],
+   "strong": "Aircraft, infantry",
+   "weak": "Anti-air, armoured vehicles",
+   "counter": "Lumen-type anti-air",
+   "look": "Small dart-shaped jet with no cockpit, a short swept wing, a nose gun muzzle, one missile hardpoint under each wing, no turret, team-colour wingtips."
+  },
+  {
+   "slug": "stratos",
+   "name": "Stratos",
+   "kind": "Aircraft",
+   "at": "Flight Deck",
+   "cost": 900,
+   "role": "Armed flying Mesh node",
+   "concept": "Hovering aircraft that carries the Mesh with it and sees hidden units. Aircraft and troops under it are linked to the Mesh wherever it flies, with or without a ground node, and lose the link when it leaves or dies; its two light guns defend it and the units under it against infantry and drones, never aircraft. Only the Skyward general fields it, from the start, and Skyward gives up the Kite.",
+   "abilities": [
+    "Mesh anchor: always projects the Mesh around itself, wherever it flies",
+    "Sees hidden units",
+    "Two light guns on a turret, against ground targets and drones"
+   ],
+   "strong": "Infantry and drones; linking units far from any ground node",
+   "weak": "Anti-air fire: its guns cannot answer aircraft",
+   "counter": "Kill it, and the units it links lose the Mesh",
+   "look": "Medium hovering aircraft with a flat disc body and four ducted fans, a glowing cyan emitter ring around the rim, a light two-gun turret on the spine with two muzzles, team-colour fan shrouds."
+  },
+  {
+   "slug": "rookery",
+   "name": "Rookery",
+   "kind": "Vehicle",
+   "at": "Foundry",
+   "cost": 1450,
+   "role": "Drone carrier",
+   "concept": "Large carrier truck with a launch bay for four attack drones. The drones launch at once, swarm whatever the Rookery is shooting at and are rebuilt in the bay after a short delay. Kill the carrier and the swarm falls. Only the Netrunner general fields it.",
+   "abilities": [
+    "Launches 4 attack drones from its bay, rebuilding one every 8 seconds",
+    "Drones follow it, guard it and attack its target",
+    "Drones attack only inside the Mesh and fly back to it outside it",
+    "Drones drop when it is destroyed"
+   ],
+   "strong": "Infantry, light vehicles, units in cover",
+   "weak": "Fast anti-infantry fire, anything that reaches the carrier",
+   "counter": "Kill the carrier, then the swarm falls",
+   "look": "Large ten-wheel carrier truck in white ceramic panels, a long flat deck with a four-cell launch bay along the top, hinged hatches over each cell, a small sensor mast on the cab, cyan light strips, team-colour panels."
+  }
+ ],
+ "structures": [
+  {
+   "slug": "command-hub",
+   "name": "Command Hub",
+   "cost": 2400,
+   "role": "Headquarters",
+   "concept": "Builds Masons and launches most special powers. Losing it hurts.",
+   "abilities": [
+    "Builds Mason",
+    "Provides radar",
+    "Hosts special powers",
+    "Holds up to 15 hackers",
+    "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub"
+   ],
+   "look": "Tall stepped tower of white panels with a ring of antennas and a landing pad, cyan light strips, team-colour banner panels."
+  },
+  {
+   "slug": "fusion-plant",
+   "name": "Fusion Plant",
+   "cost": 650,
+   "role": "Power",
+   "concept": "Compact fusion reactor. Plasma Injectors upgrade adds output.",
+   "abilities": [
+    "Provides power",
+    "Plasma Injectors (upgrade): more power"
+   ],
+   "look": "Squat cylinder with a glowing cyan torus ring, heat radiator fins around it."
+  },
+  {
+   "slug": "muster-point",
+   "name": "Muster Point",
+   "cost": 500,
+   "role": "Infantry production",
+   "concept": "Trains all Argent infantry.",
+   "abilities": [
+    "Trains infantry"
+   ],
+   "look": "Low hangar with a wide door, rooftop drone mast, team-colour stripes."
+  },
+  {
+   "slug": "foundry",
+   "name": "Foundry",
+   "cost": 1800,
+   "role": "Vehicle production",
+   "concept": "Prints and assembles vehicles.",
+   "abilities": [
+    "Builds vehicles"
+   ],
+   "look": "Large factory with an assembly gantry visible through an open bay, exhaust stacks."
+  },
+  {
+   "slug": "flight-deck",
+   "name": "Flight Deck",
+   "cost": 1200,
+   "role": "Aircraft production and rearming",
+   "concept": "Builds aircraft and rearms up to four at a time; holds ten aircraft, the rest wait their turn. Mantis do not count toward the ten and are never refused.",
+   "abilities": [
+    "Builds aircraft",
+    "Rearms Shades and Comets",
+    "Seeker Missiles upgrade"
+   ],
+   "look": "Raised platform with four marked pads, a small control tower and a launch rail."
+  },
+  {
+   "slug": "depot",
+   "name": "Depot",
+   "cost": 1700,
+   "role": "Economy",
+   "concept": "Receives supplies from Ferries; builds Ferries.",
+   "abilities": [
+    "Builds Ferry",
+    "Supply drop-off"
+   ],
+   "look": "Warehouse with a landing pad on the roof and stacked crates."
+  },
+  {
+   "slug": "drop-pad",
+   "name": "Drop Pad",
+   "cost": 2800,
+   "role": "Power exchange",
+   "concept": "Sells the power you do not use: every ten seconds it pays money for each point of spare power.",
+   "abilities": [
+    "Exchange: every 10 seconds pays 10 money for each point of the owner's spare power, counting at most 13 points, once for all of the owner's Drop Pads, and nothing while it is disabled"
+   ],
+   "look": "Open pad with a beacon pylon and a cargo drone descending with a crate."
+  },
+  {
+   "slug": "ops-center",
+   "name": "Ops Center",
+   "cost": 2000,
+   "role": "Research",
+   "concept": "Researches top-tier upgrades.",
+   "abilities": [
+    "Most global upgrades"
+   ],
+   "look": "Dome with a large holographic table glow through a slot, satellite dishes on the roof."
+  },
+  {
+   "slug": "interceptor",
+   "name": "Interceptor",
+   "cost": 1100,
+   "role": "Base defence (air and ground)",
+   "concept": "Capacitor battery: a missile box that fires a clip of four at air and ground targets, then recharges slowly. It also spends missiles from the clip on enemy shells and missiles aimed at itself or a friend nearby: one missile each, so a full clip stops four and an empty one stops nothing until the clip recharges (5 seconds).",
+   "abilities": [
+    "Missiles against air and ground",
+    "Point defence: spends one missile of its clip to shoot down a shell or missile aimed at it or at a friend within 240; a partly spent clip does not refill until it is emptied, and no missile is held back for ground targets",
+    "Capacitor Banks (upgrade): a clip of six"
+   ],
+   "look": "Turret with a four-cell missile box and a small radar plate, on an armoured base."
+  },
+  {
+   "slug": "rail-battery",
+   "name": "Rail Battery",
+   "cost": 1250,
+   "role": "Artillery bunker",
+   "concept": "Armoured bunker with a long-range railgun.",
+   "abilities": [
+    "Long-range artillery",
+    "Its round pierces up to 4 ground units in a line"
+   ],
+   "look": "Low armoured bunker with firing slits and a long rail barrel on top."
+  },
+  {
+   "slug": "orbital-lance",
+   "name": "Orbital Lance",
+   "cost": 4400,
+   "role": "Superweapon",
+   "concept": "Uplink that launches a nanite cloud, steered across the battlefield like a unit.",
+   "abilities": [
+    "Nanite cloud, steered like a unit, eats the enemy soldiers, machines and buildings within 225 of it: 75 damage a second for 20 seconds"
+   ],
+   "look": "Tall uplink spire with an open ring at the top and a vertical cyan beam to the sky."
+  }
+ ],
+ "upgrades": [
+  [
+   "Base Stealth",
+   "Command Hub",
+   "Enemies see the ground round it as a blur and cannot target what is inside until one of their units comes near. Lost with the building"
+  ],
+  [
+   "Plasma Injectors",
+   "Fusion Plant",
+   "Each Fusion Plant gives 4 more power"
+  ],
+  [
+   "Seer Lenses",
+   "Ops Center",
+   "Relay Pylons detect stealthed units, hackers standing still included"
+  ],
+  [
+   "Capacitor Banks",
+   "Ops Center",
+   "Interceptors fire a clip of six, and can stop six shells or missiles before it is empty"
+  ],
+  [
+   "Logistics AI",
+   "Ops Center",
+   "Each Ferry delivery pays 150 more"
+  ],
+  [
+   "Tungsten Rounds",
+   "Foundry",
+   "The Dart's gun fires heavier slugs: far harder on infantry, and enough against armour that several together can bring a tank down"
+  ],
+  [
+   "Seeker Missiles",
+   "Flight Deck",
+   "Aircraft missiles do 25% more damage"
+  ],
+  [
+   "Ablative Airframes",
+   "Flight Deck",
+   "Every combat aircraft carries an ablative layer worth a fifth of its health that soaks the first damage that gets past the armour, then is gone; rearming at an airfield renews it"
+  ],
+  [
+   "Mesh Uplink",
+   "Command Hub",
+   "Unlocks the Mesh Hack: hackers inside the headquarters hack one enemy. Bought once; the hack is ready as soon as it completes"
+  ],
+  [
+   "Mesh Firewall I",
+   "Command Hub",
+   "Hacks against you last 25% shorter"
+  ],
+  [
+   "Mesh Firewall II",
+   "Command Hub",
+   "Second step of the Mesh Firewall button: hacks against you last another 25% shorter"
+  ],
+  [
+   "Swarm Expansion",
+   "Muster Point",
+   "Each Conductor keeps 2 more attack drones alive (6 instead of 4)"
+  ]
+ ],
+ "powers": [
+  [
+   "Drone Cloud",
+   "A slow nanite cloud you steer like a unit. For 20 seconds it eats every enemy soldier, machine and building on the ground under it within 225 of its middle: 75 damage a second, whatever the armour. Recharge 4.5 minutes"
+  ],
+  [
+   "Mesh Hack",
+   "Hackers inside the headquarters (1 s each, up to 15 s) hack one enemy: a type of their buildings goes dark, or a share of their cash is taken. Cooldown 3 minutes"
+  ],
+  [
+   "Sensor Stake",
+   "A Dart drops a temporary Mesh node (20 seconds, radius 150) where it stands: own units near it get the Mesh range bonus. Cooldown 1 minute"
+  ],
+  [
+   "Relay Drop",
+   "A Relay Pylon and two Kites land at a legal spot for the pylon. The pylon is a Mesh node by itself for 90 seconds, wherever it lands, then stays as an ordinary pylon. Cooldown 2 minutes"
+  ],
+  [
+   "Blind",
+   "Enemies in an area of radius 200 see a quarter as far and shoot half as far for 10 seconds. Cooldown 1 minute"
+  ],
+  [
+   "Hardline",
+   "A hard-light wall along a drawn line of up to 400: segments of 600 health every 60, which block enemy units and shells and fade after 20 seconds. Cooldown 90 seconds"
+  ],
+  [
+   "Recall",
+   "Up to 6 selected units return to the Command Hub: select them and press the button (no cursor). Cooldown 90 seconds"
+  ],
+  [
+   "Strike Corridor",
+   "Skyward capstone. Draw a line from 120 to 600 long: three Comets come in from the map edge behind the line's start and bomb along it, one bomb every 40 (a strip 90 wide), then leave. Nothing can hit them until their first bomb leaves; after that they can be shot down. Cooldown 5 minutes"
+  ],
+  [
+   "Total Network",
+   "Netrunner capstone. For 30 seconds every one of your units counts as linked to the Mesh, wherever it stands: it gets the Mesh range bonus, and drones that fire only inside the Mesh fire anywhere. Cooldown 4 minutes"
+  ],
+  [
+   "Stand Fast",
+   "Hardlight capstone. For 30 seconds every one of your hard-light walls and domes has twice its health: the walls of Hardline and Projector, and the charge of the Canopy's dome. A wall made meanwhile has it for the rest of the time; when it ends, a wall or dome at half of its doubled health is at half of its normal health. Cooldown 5 minutes"
+  ]
+ ],
+ "promotions": {},
+ "support": [
+  {
+   "slug": "swarm-drone",
+   "name": "Swarm Drone",
+   "kind": "Vehicle",
+   "from": "Conductor",
+   "role": "The Conductor's attack drone",
+   "look": "Palm-sized quad-rotor attack drone with a tiny gun and a cyan light, white ceramic and graphite, shown large."
+  },
+  {
+   "slug": "relay-pylon",
+   "name": "Relay Pylon",
+   "kind": "Structure",
+   "from": "Mason",
+   "cost": 300,
+   "role": "Mesh node",
+   "concept": "Cheap relay that joins the Mesh when it stands within reach of the Command Hub. Pylons at the front and the base widen the Mesh's coverage.",
+   "abilities": [
+    "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub",
+    "Detects stealthed units within 250 once Seer Lenses is bought",
+    "Live Mesh (Hardlight general): carries a light arc gun against infantry and drones"
+   ],
+   "look": "Slim white pylon on a square footing, a cyan lens crown at the top and a team-colour band."
+  },
+  {
+   "slug": "argent-wall",
+   "name": "Argent Wall",
+   "kind": "Structure",
+   "from": "Mason",
+   "role": "Wall segment",
+   "look": "A straight segment of white ceramic composite wall with graphite pillars and a cyan light strip, on a concrete footing."
+  }
+ ]
+}

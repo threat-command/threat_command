@@ -1,0 +1,162 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-stealth-fighter",
+  "description": "A real America Stealth Fighter (stealth: StealthDelay 1,500 ms = 45 ticks, forbidden condition FIRING_PRIMARY, InnateStealth) at 100 above the ground attacks a China Barracks at (1000, 1000) from tick 5. Its StealthJetMissileWeapon has ClipSize 2 and DelayBetweenShots 200 ms = 6 ticks, so it fires twice, 6 ticks apart (the first shot S = 134 in the run, after the flight; S is the only number taken from the flight). INDEPENDENT BASIS: docs/components/stealth.md R1/R2/ST3/ST5 (EA StealthUpdate.cpp): firing drops stealth (stealthRevealed once, at S) and the fighter hides again delay + 1 = 46 ticks after the LAST shot (S + 6): China sees it before it fires (stealthed at 100), visible between the shots and until tick S + 6 + 45 = 185, and stealthed from tick S + 6 + 46 = 186 on (checked at 186 and 300).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f",
+      "template": "zh.AmericaJetStealthFighter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ],
+      "z": 100
+    },
+    {
+      "ref": "bar",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "f"
+      ],
+      "target": "bar"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "f",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "f",
+      "is": "visible",
+      "atTick": 137
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "f",
+      "is": "visible",
+      "atTick": 185
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "f",
+      "is": "stealthed",
+      "atTick": 186
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "f",
+      "is": "stealthed",
+      "atTick": 300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "f"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "stealthRevealed",
+      "where": {
+        "id": "f"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "f",
+        "tick": 134
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "f",
+        "tick": 140
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2f8b0099",
+      "364b66c7",
+      "d38603e1",
+      "f024115b",
+      "344addae",
+      "bc09da8e",
+      "95953cb3",
+      "1c65a2f0",
+      "aaf9757d",
+      "33a26820",
+      "d32f4f9f",
+      "b1eed65e",
+      "06daac9a"
+    ]
+  }
+}

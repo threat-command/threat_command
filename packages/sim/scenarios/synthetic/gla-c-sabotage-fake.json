@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-fake",
+  "description": "A Saboteur blows up a fake building (EA SabotageFakeBuildingCrateCollide.cpp: its full health in unresistable damage, death type detonated). BASIS: the fake has 400 health; the contact is within 150 ticks; it is dead by tick 250 and the Saboteur is used up.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        510,
+        600
+      ]
+    },
+    {
+      "ref": "fake",
+      "template": "fxgc.Fake",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "wall",
+      "template": "fxgc.Wall",
+      "owner": "usa",
+      "pos": [
+        600,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "fake",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 250
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "fake",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "wall",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "sab",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "fakeBuilding"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ce7aa907",
+      "7f224e7c",
+      "59674ede",
+      "a2af6b00",
+      "0c692d42",
+      "8aa53b5f",
+      "e0cc2077",
+      "325e46c1"
+    ]
+  }
+}

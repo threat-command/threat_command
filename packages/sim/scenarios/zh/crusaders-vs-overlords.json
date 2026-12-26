@@ -1,0 +1,218 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "zh.crusaders-vs-overlords",
+  "description": "5 Crusaders vs 3 Overlords, 500 apart on flat ground, both sides attack-move, real ruleset, real combat and real movement. BOUNDS FROM THE TTK ORACLE (packages/importer/tests/realdata/oracle/ttkOracle.ts, an independent INI reader): an Overlord kills a Crusader in 6 shots (480 HP / 80 damage), the shots leaving the barrel at ticks 0, 9, 69, 78, 138, 147 (the kill shot at +147); a Crusader needs 19 shots (1100 HP / 60 damage) at one per 60 ticks, the 19th leaving the barrel at +1080. Movement-independent facts: all 5 Crusaders die = 30 Overlord hits, so weaponFired >= 30 and objectDied >= 5; 3 Overlords at 2 shots per 69 ticks need at least 10 shots each = 285 ticks of fire, so endTick >= 285. MOVEMENT-DEPENDENT bounds (re-check whenever locomotion or pathfinding change): contact is around tick 150; observed end tick 584 (Crusaders die at 320, 376, 459, 575, 584) with all 3 Overlords alive, so endTick is bounded to 285..800 and China keeps 2..3 Overlords. Follow-up to Milestone 6b (projectile collision): a shell now explodes where it first touches an object its weapon collides with (the intended victim always) instead of flying on to its aim point, so every shot lands a tick or more sooner and the moving battle runs differently: the end tick moves from 531 to 650 (Crusaders die at 313, 373, 514, 580, 650), still inside every bound and with the same winner. A census of the run shows 12 Crusader and 36 Overlord shells exploded on a collision, every one on its intended victim and none on another unit (a tank's gun collides with structures only), so the whole change is the earlier contact; the stationary duels of the TTK oracle keep their exact shot counts. Milestone 5 (WP-C): the slow deaths now run their creation lists for real, so debris and hulk objects exist and their lifetime deaths count as objectDied events: 5 Crusaders plus those, which is why objectDied is bounded to 5..8 where it was 5..6; every other bound is unchanged.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        80,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c2",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        270
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c3",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c4",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        330
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c5",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        150,
+        360
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "o1",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        650,
+        270
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o2",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        650,
+        310
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o3",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        650,
+        350
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "to": [
+        650,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackMove",
+      "objects": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "to": [
+        150,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2700,
+    "until": {
+      "anyPlayerHasNoUnits": true
+    }
+  },
+  "expect": [
+    {
+      "check": "winner",
+      "is": "china"
+    },
+    {
+      "check": "count",
+      "owner": "china",
+      "alive": true,
+      "min": 2,
+      "max": 3
+    },
+    {
+      "check": "count",
+      "owner": "usa",
+      "alive": false,
+      "min": 5,
+      "max": 5
+    },
+    {
+      "check": "endTick",
+      "min": 285,
+      "max": 800
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 30
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "min": 5,
+      "max": 8
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a034e554",
+      "4cbfa161",
+      "bbfee3ca",
+      "9116df42",
+      "71e4f911",
+      "7b438955",
+      "3e849460",
+      "532a8307",
+      "b2bd71f6",
+      "0c867089",
+      "27edba43",
+      "be388593",
+      "3ce39a6e",
+      "5755bec9",
+      "44a3c11a",
+      "03134c4d",
+      "37399930",
+      "c45cf1fb",
+      "b9d9d91f",
+      "2b55ed05",
+      "5f152eaf"
+    ]
+  }
+}

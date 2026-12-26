@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.skin-unmapped/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.skin-unmapped/0"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skinUnmappedEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "skinUnmappedFile",
+  "$defs": {
+    "skinUnmappedEntry": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "entries"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "objects",
+            "weapons",
+            "armors",
+            "locomotors",
+            "upgrades",
+            "sciences",
+            "specialPowers",
+            "commandSets",
+            "commands",
+            "objectCreationLists",
+            "factions",
+            "gameData",
+            "crates",
+            "skirmishAi"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "skinUnmappedEntry"
+    },
+    "unmappedBlock": {
+      "type": "object",
+      "required": [
+        "block",
+        "entries"
+      ],
+      "properties": {
+        "block": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "unmappedBlock"
+    },
+    "unmappedEntry": {
+      "description": "One verbatim source line (\"Key value value\") or one verbatim block.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u0020=]+( [^\\u0000-\\u0020=]+)*$"
+        },
+        {
+          "$ref": "#/$defs/unmappedBlock"
+        }
+      ]
+    }
+  }
+}

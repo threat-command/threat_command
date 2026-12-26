@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-combat-chinook",
+  "description": "A Combat Chinook-like helicopter (fxc.CombatChinook: four riders that can rappel, NumRopes 2, PerRopeDelay 100..300 ms = 3..9 ticks, RappelSpeed 40, MinDropHeight 30) is given the combat drop to a point 220 away at tick 10. BASIS (ChinookAIUpdate.cpp:343-675, 1225): it flies there, is held, and lets the four riders down the two ropes; every rider ends on the ground, the helicopter is free again. Four released events from the helicopter, four riders alive, none held.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "heli",
+      "template": "fxc.CombatChinook",
+      "owner": "usa",
+      "pos": [
+        300,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "combatDrop",
+      "objects": [
+        "heli"
+      ],
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "heli"
+      },
+      "count": 4
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Rappeller",
+      "min": 4,
+      "max": 4
+    },
+    {
+      "check": "object",
+      "ref": "heli",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ad83a93a",
+      "77a0d19a",
+      "3ae32d32",
+      "75495251",
+      "9aa0b90e",
+      "7c4291fb",
+      "b9285a97",
+      "877ed39b",
+      "46b96777",
+      "06951eac",
+      "9dbfa6bf",
+      "f093797b",
+      "b7d538dd",
+      "ad74d41f",
+      "391066b5",
+      "dade8ee4",
+      "ff0efeff",
+      "5befe530",
+      "8a0d8f48",
+      "29659c87"
+    ]
+  }
+}

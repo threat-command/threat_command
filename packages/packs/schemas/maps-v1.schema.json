@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.maps/1: index of the maps in a maps pack, with previews and identities",
+  "type": "object",
+  "required": [
+    "schema",
+    "maps"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.maps/1"
+    },
+    "maps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "path",
+          "official",
+          "skirmish",
+          "players",
+          "size",
+          "preview",
+          "logicHash",
+          "author",
+          "sizeClass",
+          "biome"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "path": {
+            "type": "string",
+            "x-pack-path": true
+          },
+          "official": {
+            "type": "boolean"
+          },
+          "skirmish": {
+            "type": "boolean"
+          },
+          "players": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string",
+                "x-pack-path": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "logicHash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sizeClass": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "biome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

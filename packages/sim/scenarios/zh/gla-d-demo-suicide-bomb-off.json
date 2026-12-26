@@ -1,0 +1,125 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-demo-suicide-bomb-off",
+  "description": "The Demolitions upgrade (Demo_Upgrade_SuicideBomb) gives the Demo Rebel and the Demo Kell a suicide button (Demo_Command_TertiarySuicide: FIRE_WEAPON, tertiary slot, needs the upgrade). BASIS: the tertiary weapon TerroristSuicideNotARealWeapon has no range, no radius and RadiusDamageAffects SUICIDE, so firing it kills only the unit that fires it (the Kell here: his rifle is SNIPER and StructureArmor says SNIPER 0 percent, so he scratches nothing before; the Rebel has the same weapon in the same slot and shoots the plant on his own) (Weapon.cpp:1285-1303), death type SUICIDED. WITHOUT the upgrade (the control twin) the button is unavailable (Demo_Command_TertiarySuicide has the option NEED_UPGRADE) and the order is refused (one commandRejected): the Kell lives, the plant keeps its 800 and the Worker its 100. The order is the tertiary-slot fireWeapon command at tick 5, at the Kell's own position.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLADemolitionGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "reb",
+      "template": "zh.Demo_GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        672,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "ally",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        660,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "fireWeapon",
+      "objects": [
+        "reb"
+      ],
+      "slot": "tertiary",
+      "pos": [
+        672,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "reb",
+      "is": true
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 800
+    },
+    {
+      "check": "object",
+      "ref": "ally",
+      "field": "health",
+      "is": 100
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "reb",
+        "deathType": "suicided"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bb700776",
+      "b4dc4b14"
+    ]
+  }
+}

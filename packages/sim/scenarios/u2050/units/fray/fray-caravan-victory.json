@@ -1,0 +1,143 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-caravan-victory",
+  "description": "FI-6c-13a proof (a Caravan counts for victory, docs/components/victory.md): the Fray player's only structure packs into a Caravan at tick 2 (it stands by tick 190), and the other player's only structure is killed at tick 300. The other player is defeated and the Fray player, whose only counting object is the Caravan, is not: it wins. Breaks if the Caravan does not count (the Fray player is then defeated when its Cache packs, with the other player still standing).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 91,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ca",
+      "template": "u2050.Cache",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "ec",
+      "template": "u2050.Cache",
+      "owner": "e",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CachePack"
+    },
+    {
+      "tick": 300,
+      "player": "e",
+      "type": "debug.kill",
+      "objects": [
+        "ec"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 190
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 190
+    },
+    {
+      "check": "templateCount",
+      "owner": "e",
+      "template": "u2050.Cache",
+      "min": 1,
+      "max": 1,
+      "atTick": 299
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "victory",
+      "defeated": [
+        "e"
+      ],
+      "winners": [
+        "f"
+      ],
+      "minTick": 300,
+      "maxTick": 302
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "38b53ce8",
+      "5f6e3a67",
+      "59f80b5d",
+      "68f36f4b",
+      "f8c6a84d",
+      "a219d11a",
+      "298de9d4",
+      "44946e1e",
+      "242199bb",
+      "3a1244bc",
+      "d968b6b3",
+      "cf2f5e19",
+      "53931a4d",
+      "23410499"
+    ]
+  }
+}

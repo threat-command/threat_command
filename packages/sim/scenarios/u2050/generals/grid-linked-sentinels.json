@@ -1,0 +1,369 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.grid-linked-sentinels",
+  "description": "Lattice Protocol (docs/plans/null-directive-completion.md WP5, docs/components/lattice.md): a Grid player's Sentinels share the damage one of them takes with every online Sentinel within 200 of it. Player a is Grid with three Sentinels 60 apart (a1, a2, a3) and one 600 away (aFar); player c, with no general (Standard), has the same layout 2000 east. Player b fires four Stalkers at a1 and four at c1. At tick 200 c1 alone has been hurt (c2, c3, cFar stand at 650), while a's damage is split three ways: a1, a2 and a3 have lost the same amount, and aFar nothing. a's Sentinels also have the lattice armour (Armor_DefenseLattice, smallArms 12 against 15), so each lost a third of what c1 lost, less a fifth. Fails when the damage is not shared, when c shares it too, when the far Sentinel takes a share, and when the armour is missing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGrid"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ra",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        300,
+        1100
+      ]
+    },
+    {
+      "ref": "a1",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "a2",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ]
+    },
+    {
+      "ref": "a3",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        620,
+        500
+      ]
+    },
+    {
+      "ref": "aFar",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        500,
+        1100
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        2300,
+        1100
+      ]
+    },
+    {
+      "ref": "c1",
+      "template": "u2050.Sentinel",
+      "owner": "c",
+      "pos": [
+        2500,
+        500
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "u2050.Sentinel",
+      "owner": "c",
+      "pos": [
+        2560,
+        500
+      ]
+    },
+    {
+      "ref": "c3",
+      "template": "u2050.Sentinel",
+      "owner": "c",
+      "pos": [
+        2620,
+        500
+      ]
+    },
+    {
+      "ref": "cFar",
+      "template": "u2050.Sentinel",
+      "owner": "c",
+      "pos": [
+        2500,
+        1100
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1300,
+        1400
+      ]
+    },
+    {
+      "ref": "ba0",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        440,
+        420
+      ]
+    },
+    {
+      "ref": "bc0",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2440,
+        420
+      ]
+    },
+    {
+      "ref": "ba1",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        455,
+        420
+      ]
+    },
+    {
+      "ref": "bc1",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2455,
+        420
+      ]
+    },
+    {
+      "ref": "ba2",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        470,
+        420
+      ]
+    },
+    {
+      "ref": "bc2",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2470,
+        420
+      ]
+    },
+    {
+      "ref": "ba3",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        485,
+        420
+      ]
+    },
+    {
+      "ref": "bc3",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2485,
+        420
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba0"
+      ],
+      "target": "a1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc0"
+      ],
+      "target": "c1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba1"
+      ],
+      "target": "a1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc1"
+      ],
+      "target": "c1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba2"
+      ],
+      "target": "a1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc2"
+      ],
+      "target": "c1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba3"
+      ],
+      "target": "a1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc3"
+      ],
+      "target": "c1"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "a1",
+      "min": 641.87,
+      "max": 641.89,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "a2",
+      "min": 641.87,
+      "max": 641.89,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "a3",
+      "min": 641.87,
+      "max": 641.89,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "aFar",
+      "min": 649.99,
+      "max": 650.01,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "c1",
+      "min": 619.54,
+      "max": 619.56,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "c2",
+      "min": 649.99,
+      "max": 650.01,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "c3",
+      "min": 649.99,
+      "max": 650.01,
+      "atTick": 200
+    },
+    {
+      "check": "health",
+      "ref": "cFar",
+      "min": 649.99,
+      "max": 650.01,
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "853235e1",
+      "9f3ab834",
+      "5c650abe",
+      "4356ed6b",
+      "a568f220",
+      "d893052c"
+    ]
+  }
+}

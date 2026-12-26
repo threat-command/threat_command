@@ -1,0 +1,162 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-spawn-stinger-site",
+  "description": "The M6b drone-operator twin is the engine's own hook (`spawnCountUpgrades`, inert on every stock object; Milestone 8 uses it), so the synthetic `m6b-c-drone-operator` is its only twin. The module behind it, SpawnBehavior, does run on stock objects, and this is its real-data twin: a GLA Stinger Site (SpawnBehavior: SpawnNumber 3, SpawnReplaceDelay 30,000 ms = 900 ticks, SpawnTemplateName GLAInfantryStingerSoldier, SpawnedRequireSpawner Yes, CanReclaimOrphans No) owned by China. INDEPENDENT BASIS (SpawnBehavior.cpp 200-273, 604, 754, 142): the module keeps three soldiers alive: all three exist by tick 30 (the module updates every 15 ticks and makes them over its first updates); one is killed at tick 40, so two remain; its replacement is due `SpawnReplaceDelay` after the death, 40 + 900 = 940, and is made by the first update after that (a slave is made when the tick is greater than its due tick): tick 941, so two at 940 and three at 941; when the site is killed at tick 1,100 the soldiers it needs die with it (SpawnedRequireSpawner): none at tick 1,110.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "site",
+      "template": "zh.GLAStingerSite",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "#2"
+      ]
+    },
+    {
+      "tick": 1100,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "site"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1120
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 30
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 2,
+      "max": 2,
+      "atTick": 41
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 2,
+      "max": 2,
+      "atTick": 940
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 941
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 1099
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 0,
+      "max": 0,
+      "atTick": 1110
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "76deaa1f",
+      "7dc3d3dd",
+      "74944671",
+      "3c1b6baa",
+      "41bdb1b3",
+      "691883ae",
+      "d715ae0e",
+      "62f94b00",
+      "8f234580",
+      "d7e29ee5",
+      "f677147e",
+      "cc48fd7c",
+      "76df9afa",
+      "f17e74af",
+      "d2d4fef5",
+      "643d61c3",
+      "7f5a89cb",
+      "fc415b82",
+      "42a7172b",
+      "85b70417",
+      "791f7607",
+      "fd17d398",
+      "37bb84e6",
+      "e345cf78",
+      "f645e226",
+      "3997e8e1",
+      "8531ff17",
+      "e1ebf0d9",
+      "d0f627e7",
+      "38277161",
+      "5868339f",
+      "5b882be1",
+      "9936b384",
+      "99db2e22",
+      "738c63e0",
+      "b40af65f",
+      "75a4e725"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-demo-terrorist",
+  "description": "The Demolition General's Terrorist blows himself up harder than the stock one, and spares his friends. BASIS: Demo_GLAInfantryTerrorist is ordered at a USA Power Plant (800 health, StructureArmor EXPLOSION 100 percent, a 22 x 30 box) 100 away at tick 3. TerroristSuicideWeapon (AttackRange 1, DamageDealtAtSelfPosition) kills only the Terrorist, death type SUICIDED, and his death.fireWeapon for SUICIDED fires Demo_SuicideDynamitePack at the spot where he stands, at the plant's wall: PrimaryDamage 700 within 18 (the plant is inside, he is against its bounding sphere), so the plant is left with 800 - 700 = 100, read at tick 120: he is there by tick 97 at the latest (at most 78 to walk, from 600 to the plant's wall at 678, at the FastHumanLocomotor's 25 units a second = 94 ticks, plus the order at tick 3) and the plant's BaseRegenerateUpdate waits 150 ticks after a hit before it mends anything, so nothing has healed yet. RadiusDamageAffects has no ALLIES (the stock dynamite does): a GLA Worker (100 health, unarmed) beside the blast, about 40 away and so inside the 300 secondary radius of 50, takes nothing and keeps its 100. MUTATION: the stock GLA Terrorist leaves the plant at 800 - 500 = 300 and kills the Worker (300 on 100 health).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLADemolitionGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t",
+      "template": "zh.Demo_GLAInfantryTerrorist",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "ally",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        660,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "t"
+      ],
+      "target": "plant"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "t",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 100,
+      "atTick": 120
+    },
+    {
+      "check": "alive",
+      "ref": "ally"
+    },
+    {
+      "check": "object",
+      "ref": "ally",
+      "field": "health",
+      "is": 100
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "t",
+        "deathType": "suicided"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "plant",
+        "damageType": "explosion",
+        "amount": 700
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40ccf815",
+      "3b1d3ad8",
+      "f6eef0aa",
+      "85203c98",
+      "3d64e53b",
+      "69209253"
+    ]
+  }
+}

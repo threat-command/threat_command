@@ -1,0 +1,97 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.heli-ridge",
+  "description": "A fixture Comanche (hover, speed 4 per tick, acceleration 1/15 per tick^2, braking 0.2667, preferred height 100 above the surface) flies 2,400 units due east from (50,300) to (2450,300) over a 120-high ridge (triangular, 1,200 wide, slope 0.2) across x=1200. Basis: it ramps to speed 4 in 4 / (1/15) = 60 ticks covering 120 units, brakes over (4^2 / 0.2667) x 0.5 x 1.05 = 31.5 units (about 15 ticks), and cruises the remaining 2400 - 120 - 31.5 = 2248.5 units in 562 ticks: arrival at about 60 + 562 + 15 = 637 ticks, within 20 units of the goal by tick 700 (+10%). The altitude check (100 +- 15 above the terrain after take-off, including over the crest) is asserted by tests/move/chokepoint.test.ts: the scenario format has no altitude check.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "synthetic": {
+      "kind": "ridge",
+      "cells": [
+        250,
+        60
+      ],
+      "base": 0,
+      "height": 120,
+      "width": 1200,
+      "from": [
+        1200,
+        0
+      ],
+      "to": [
+        1200,
+        600
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h",
+      "template": "fx.Comanche",
+      "owner": "usa",
+      "pos": [
+        50,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "h"
+      ],
+      "to": [
+        2450,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "until": {
+      "allArrived": true
+    }
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "h",
+      "near": [
+        2450,
+        300
+      ],
+      "within": 20,
+      "byTick": 700
+    },
+    {
+      "check": "endTick",
+      "min": 600,
+      "max": 720
+    },
+    {
+      "check": "noIdleStuck"
+    }
+  ]
+}

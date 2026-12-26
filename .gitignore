@@ -1,0 +1,26 @@
+node_modules
+dist/
+.ref
+/packs/
+*.big
+*.big.*
+.scratch/
+coverage/
+.DS_Store
+.claude/worktrees/
+*.tsbuildinfo
+.playwright-mcp/
+# Agent Brave screenshots land in the repo root by mistake; they hold EA art
+/*.png
+.vitest/
+__pycache__/
+# the pinned gltfpack (build-time tool, tools/ship/tools.json) and the 2050 comparison/shipping scratch
+tools/ship/.bin/
+
+# deploy-common.sh (dc::log) writes deploy logs here
+logs/
+dist-types/
+dist-types-node/
+
+# the release script appends private shas here
+release/exports.log

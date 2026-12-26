@@ -1,0 +1,146 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.stealth-unless-firing",
+  "description": "(FI-6a-1: the Wraith now hides while still, see stealth-stationary; this scenario follows the Kiln Vesper, which keeps the rule.) Phase C proof ('stealth unless firing'): the Kiln Vesper's stealth line, mapped by assignments.json. A Vesper stands idle beside a Kiln Blockhouse that is out of both its sight and its reach; at tick 100 it is ordered to attack the Blockhouse from 135 units (inside its hero rifle's range of 140, outside the Blockhouse's gun range of 120), then to stop. BASIS (the stealth rules, docs/components/stealth.md): a stealth module with innateStealth hides its object once the stealth delay (1000 ms, 30 ticks) has passed without a forbidden condition; firing is forbidden, so the Vesper shows while it shoots and hides again 30 ticks after its last shot. Fails when the stealth component is removed: the Vesper is visible at every tick.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wr",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "bh",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        700,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "wr"
+      ],
+      "target": "bh"
+    },
+    {
+      "tick": 260,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "wr"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 99
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "visible",
+      "atTick": 250
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 330
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "wr"
+      },
+      "min": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "beef11a7",
+      "8eda7c26",
+      "2924f857",
+      "b29ec4d1",
+      "d1f45000",
+      "8def6118",
+      "608346b8",
+      "3f6999fe",
+      "b9d78414",
+      "52ada803",
+      "e08f54de",
+      "f71c0b98",
+      "a832fa15",
+      "befa84e1"
+    ]
+  }
+}

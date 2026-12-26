@@ -1,0 +1,49 @@
+{
+  "about": "Parking place vectors (docs/components/parking-place.md). Typed by hand from ParkingPlaceBehavior.cpp (calcPPInfo 381-423, reserveRunway 477-526, update 673-716), not recorded from the sim. The airfield is fxb.Airfield (tests/fixtures/skirmishB.ts, fx.Airfield with its wait points moved off the runway line): runways along x at y = -30 and y = 30 from x = -60 to 60, four slots, heal 10 per second, approach height 50. Local frame; the world frame rotates by the airfield's yaw and adds its position.",
+  "slots": [
+    { "slot": 0, "runway": 0, "hangar": [-20, -10], "parking": [-30, -20], "prep": [-60, -40] },
+    { "slot": 1, "runway": 0, "hangar": [20, -10], "parking": [30, -20], "prep": [-60, -48] },
+    { "slot": 2, "runway": 1, "hangar": [-20, 10], "parking": [-30, 20], "prep": [-60, 40] },
+    { "slot": 3, "runway": 1, "hangar": [20, 10], "parking": [30, 20], "prep": [-60, 48] }
+  ],
+  "info": [
+    {
+      "name": "slot 0 of an airfield at (1000, 500) facing +x",
+      "airfield": { "x": 1000, "y": 500, "yaw": 0 }, "parkingOffset": 0, "slot": 0,
+      "hangarInternal": [980, 490], "parkingSpace": [970, 480], "runwayPrep": [940, 460], "runwayStart": [940, 470], "runwayEnd": [1060, 470],
+      "runwayApproach": [1150, 470, 50], "runwayTakeoffDist": 120, "parkingOrientation": -2.356194490192345,
+      "note": "approach = end + 0.75 x (end - start) = (1060 + 90, 470), z = end.z + approachHeight; orientation = bearing of hangar -> parking = atan2(-10, -10) = -3 pi / 4"
+    },
+    {
+      "name": "the parking offset pushes the parking spot 3 along the slot's orientation (the Raptor's ParkingOffset 3)",
+      "airfield": { "x": 1000, "y": 500, "yaw": 0 }, "parkingOffset": 3, "slot": 0,
+      "parkingSpace": [967.8787, 477.8787], "runwayPrep": [940, 460]
+    },
+    {
+      "name": "slot 3 belongs to runway 1 (y = 30)",
+      "airfield": { "x": 1000, "y": 500, "yaw": 0 }, "parkingOffset": 0, "slot": 3,
+      "hangarInternal": [1020, 510], "parkingSpace": [1030, 520], "runwayPrep": [940, 548], "runwayStart": [940, 530], "runwayEnd": [1060, 530],
+      "runwayApproach": [1150, 530, 50], "runwayTakeoffDist": 120, "parkingOrientation": 0.7853981633974483
+    },
+    {
+      "name": "the airfield turned a quarter circle (yaw pi/2): local (x, y) -> (-y, x)",
+      "airfield": { "x": 1000, "y": 500, "yaw": 1.5707963267948966 }, "parkingOffset": 0, "slot": 0,
+      "hangarInternal": [1010, 480], "parkingSpace": [1020, 470], "runwayPrep": [1040, 440], "runwayStart": [1030, 440], "runwayEnd": [1030, 560],
+      "runwayApproach": [1030, 650, 50], "runwayTakeoffDist": 120, "parkingOrientation": -0.7853981633974483
+    }
+  ],
+  "runwayQueue": [
+    "jet A reserves runway 0 for take-off: granted",
+    "jet B (same runway) asks for take-off: refused, and queued next in line",
+    "jet C (same runway) asks for take-off: refused, not queued (one deep)",
+    "a landing aircraft on that runway asks: refused, never queued",
+    "A hands the runway to the next in line: B holds it, C and the lander still refused",
+    "a jet on the other runway is unaffected"
+  ],
+  "heal": {
+    "perSecond": 10, "pulseTicks": 6, "perPulse": 2,
+    "healthAfterTicks": [
+      { "ticks": 5, "gained": 0 }, { "ticks": 6, "gained": 2 }, { "ticks": 29, "gained": 8 }, { "ticks": 30, "gained": 10 }, { "ticks": 60, "gained": 20 }, { "ticks": 90, "gained": 30 }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.capture.neutral-by-infantry",
+  "description": "FI-5a, done-when T10: a Warden ordered to capture a neutral Depot (an unallied, unhostile third player) owns it after the capture time, a Cipher given the same order is refused (notInCommandSet) and the second Depot stays neutral. The command carries no upgrade. Fails when the Warden has no capture button (the Depot stays neutral) or a hacker has one.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        700,
+        800
+      ]
+    },
+    {
+      "ref": "depot2",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        800,
+        1400
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        700,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 250,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "warden"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "depot"
+    },
+    {
+      "tick": 250,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cipher"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "depot2"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "n",
+      "atTick": 240
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "a"
+    },
+    {
+      "check": "owner",
+      "ref": "depot2",
+      "is": "n"
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notInCommandSet"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cf8280b5",
+      "830da4d9",
+      "4edd7d60",
+      "0b7b73a3",
+      "ea98a525",
+      "12426368",
+      "346e307d",
+      "2466c6b5",
+      "b406b26b",
+      "ae71aca8",
+      "ebd2f833",
+      "eade44d8",
+      "0bd9ec2d",
+      "2b21139a",
+      "08e6b946",
+      "fdb475d8",
+      "9ff86453",
+      "a46dd1ee",
+      "9a4416c9",
+      "d81b5bf9",
+      "40dacd0c",
+      "74323697",
+      "4ed800c7",
+      "c727e5ad",
+      "1a359aae",
+      "bbf5f0c1",
+      "88eed764",
+      "9ba529c0",
+      "4c351e2c",
+      "6e44ebbe"
+    ]
+  }
+}

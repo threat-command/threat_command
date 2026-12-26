@@ -1,0 +1,462 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.total-network",
+  "description": "L5 proof, Total Network (docs/components/total-network.md; solar.io, 2026-12-12: for 30 seconds every Argent unit on the map counts as linked). The Argent player (a) buys the capstone at tick 3 and presses it from its Command Hub at tick 100; it lasts 900 ticks (30 s), to tick 1000. Every unit here is far outside the Mesh (the Hub is at (200, 800), the Mesh radius 250). A Longbow with a Depot at gap 461 (its range is 400, and 500 with the Mesh) is ordered on it BEFORE the power at tick 5, and drives in to range 400 at (966.7, 200) by tick 54; a second Longbow is ordered on a Kiln Mason at the same gap DURING the power at tick 150 and fires from where it stands (it ends within 2 of its start); a third, with a Depot at gap 700, is ordered AFTER the power at tick 1050 and drives in to range 400 at (1166.8, 1499.9), not to the 500 the bonus would give, and fires nothing before. The Conductor's four drones (ids 13 to 16) fire only inside the Mesh: silent in ticks 0 to 99, firing in 101 to 1000, silent again from 1010, while the Conductor's own gun fires before and after. Fails without the rule (the second Longbow drives in and the drones never fire in the window) and, with a timer that never expires, the third Longbow stops at 500 and the drones keep firing after tick 1010.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        1900,
+        1500
+      ]
+    },
+    {
+      "ref": "lb2",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        900,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1420,
+        380
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "lb1",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        900,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "d1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1420,
+        80
+      ]
+    },
+    {
+      "ref": "lb4",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        900,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "d4",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1620,
+        1380
+      ]
+    },
+    {
+      "ref": "cond",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        1500,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dd",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1500,
+        940
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R5_TotalNetwork"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lb1"
+      ],
+      "target": "d1"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "cond"
+      ],
+      "target": "dd"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub"
+      ],
+      "power": "u2050.Power_TotalNetwork"
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lb2"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 1050,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lb4"
+      ],
+      "target": "d4"
+    },
+    {
+      "tick": 1050,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "cond"
+      ],
+      "target": "dd"
+    }
+  ],
+  "run": {
+    "maxTicks": 1300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_TotalNetwork",
+      "owns": true,
+      "atTick": 4
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "minTick": 100,
+      "maxTick": 100,
+      "count": 1
+    },
+    {
+      "check": "position",
+      "ref": "lb1",
+      "near": [
+        966.7,
+        200
+      ],
+      "within": 10,
+      "byTick": 99
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lb2"
+      },
+      "minTick": 101,
+      "maxTick": 1000,
+      "min": 2
+    },
+    {
+      "check": "position",
+      "ref": "lb2",
+      "near": [
+        900,
+        500
+      ],
+      "within": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lb4"
+      },
+      "minTick": 0,
+      "maxTick": 1049,
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "lb4",
+      "near": [
+        1166.8,
+        1499.9
+      ],
+      "within": 10
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "cond"
+      },
+      "minTick": 5,
+      "maxTick": 99,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "cond"
+      },
+      "minTick": 1050,
+      "maxTick": 1300,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 13
+      },
+      "minTick": 0,
+      "maxTick": 99,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 13
+      },
+      "minTick": 101,
+      "maxTick": 1000,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 13
+      },
+      "minTick": 1010,
+      "maxTick": 1300,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 14
+      },
+      "minTick": 0,
+      "maxTick": 99,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 14
+      },
+      "minTick": 101,
+      "maxTick": 1000,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 14
+      },
+      "minTick": 1010,
+      "maxTick": 1300,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 15
+      },
+      "minTick": 0,
+      "maxTick": 99,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 15
+      },
+      "minTick": 101,
+      "maxTick": 1000,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 15
+      },
+      "minTick": 1010,
+      "maxTick": 1300,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 16
+      },
+      "minTick": 0,
+      "maxTick": 99,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 16
+      },
+      "minTick": 101,
+      "maxTick": 1000,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 16
+      },
+      "minTick": 1010,
+      "maxTick": 1300,
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ae919fbd",
+      "eef44134",
+      "bc2a8ecf",
+      "ff5d0165",
+      "7c1514b9",
+      "3f5f26ca",
+      "29d38f72",
+      "3b764dac",
+      "13ecd293",
+      "95a81772",
+      "9c4f4ff8",
+      "78671489",
+      "46df9e98",
+      "1c3e2285",
+      "88ccf233",
+      "2b1d57ce",
+      "05edc28c",
+      "2ead0c39",
+      "5d783cec",
+      "14b402e5",
+      "7f61fa4d",
+      "aa4197ab",
+      "e811ce81",
+      "8d927794",
+      "f588bea3",
+      "e45b9e3a",
+      "e0452c04",
+      "b7656e30",
+      "f35e26cf",
+      "1077ff3f",
+      "fd71091a",
+      "4c4b1481",
+      "b9e886d7",
+      "d3476bc7",
+      "ba6934be",
+      "9a288da3",
+      "3ff4341e",
+      "1465981f",
+      "7cdea574",
+      "bb496700",
+      "018513d7",
+      "8feb88aa",
+      "347524ef"
+    ]
+  }
+}

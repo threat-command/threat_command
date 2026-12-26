@@ -1,0 +1,227 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.guard-zone-chase",
+  "description": "Guard Area (solar.io, 2026-10-25): three Wardens guard a circle of radius 120 at (600, 600). An unarmed Hive drives into the circle at tick 300 and flees east at tick 340. The Wardens fire and follow, but never farther than the chase bound (the radius plus half of it, 60) from the centre, plus 25 for their stride; they end the run back inside the circle, and the Hive got away. BASIS: the outer range of a Guard Area is radius + zoneChaseMargin (ai/states/guard.ts); a target beyond it ends the chase.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        580,
+        600
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        620,
+        600
+      ]
+    },
+    {
+      "ref": "w3",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        580
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Hive",
+      "owner": "b",
+      "pos": [
+        760,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    },
+    {
+      "tick": 300,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "h1"
+      ],
+      "to": [
+        660,
+        600
+      ]
+    },
+    {
+      "tick": 520,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "h1"
+      ],
+      "to": [
+        1190,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "h1"
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w1",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    },
+    {
+      "check": "position",
+      "ref": "w1",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w2",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    },
+    {
+      "check": "position",
+      "ref": "w2",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w3",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    },
+    {
+      "check": "position",
+      "ref": "w3",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1a970978",
+      "eda517b3",
+      "3515d8aa",
+      "c33cc3de",
+      "e707219e",
+      "c2bba07e",
+      "91d29d13",
+      "f8d71db3",
+      "f18a807d",
+      "1645ec8d",
+      "f8e9c4f3",
+      "ab199517",
+      "09215dcf",
+      "7cca3cc0",
+      "73b3f3a1",
+      "4f9732ca",
+      "b68c69f2",
+      "9cd977bd",
+      "69cfc3e2",
+      "751e71a7",
+      "44410d7e",
+      "86629842",
+      "765b04fb",
+      "7ba452f6",
+      "8d7614de",
+      "321bbcd6",
+      "e4b18457",
+      "5d13d4c2",
+      "e8798e3b",
+      "4bd32f64",
+      "0e806096",
+      "9f8fde5b",
+      "d274ff8d"
+    ]
+  }
+}

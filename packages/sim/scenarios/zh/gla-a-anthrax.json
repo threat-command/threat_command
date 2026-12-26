@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-anthrax",
+  "description": "The Anthrax Bomb (SUPERWEAPON_AnthraxBomb). BASIS: a GLAJetCargoPlane delivers one AnthraxBomb at DeliveryDistance 140; the bomb dies 40 above the ground and fires AnthraxBombWeapon (200 in radius 100, explosion). RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_AnthraxBomb"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponAnthraxBomb",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "min": 1,
+      "where": {
+        "damageType": "explosion",
+        "victim": "foe"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "463753ef",
+      "df07d5f4",
+      "9982e1e5",
+      "dcde41cd",
+      "f7fdbc50",
+      "530e7831",
+      "780e4ae5",
+      "9e57e7f6",
+      "be797914",
+      "ff807046"
+    ]
+  }
+}

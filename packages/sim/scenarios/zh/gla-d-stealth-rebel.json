@@ -1,0 +1,184 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-stealth-rebel",
+  "description": "The Stealth General's Rebel is stealthy from the start. BASIS: Slth_GLAInfantryRebel has StealthUpdate StealthDelay 2,500 ms = 75 ticks and InnateStealth Yes (StealthUpdate.cpp:131-940: an innate module may stealth with no research, after the delay with nothing forbidden), so USA perceives it as visible at tick 60 (before the 75) and stealthed at tick 100 and 300; its owner sees it. Its OnCreate GrantUpgrade of Upgrade_GLACamouflage (a player upgrade, given to the whole player: GrantUpgradeCreate.cpp:132) switches on the stealth of the stock Rebel the same General owns, with the same 75-tick delay: visible at 60, stealthed at 100. The stock Rebel of a plain GLA player next to them (no Slth object, no research) is visible at tick 300. (No USA unit can see any of them: the only USA object is a Crusader 1,000 away.) It keeps its stealth walking: ordered to walk 400 at tick 120, the second Slth Rebel is still stealthed at tick 200, because MOVING is not among its forbidden conditions (only ATTACKING, USING_ABILITY, TAKING_DAMAGE are).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLAStealthGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "glav",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla",
+        "glav"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "slth",
+      "template": "zh.Slth_GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "slth2",
+      "template": "zh.Slth_GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "stock",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "plain",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "glav",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 120,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "slth2"
+      ],
+      "to": [
+        700,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 320
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth",
+      "is": "stealthed",
+      "atTick": 300
+    },
+    {
+      "check": "stealth",
+      "viewer": "gla",
+      "ref": "slth",
+      "is": "visible",
+      "atTick": 300
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "stock",
+      "is": "visible",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "stock",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "plain",
+      "is": "visible",
+      "atTick": 300
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "slth2",
+      "is": "stealthed",
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0f593ab8",
+      "0a3f5036",
+      "c9dc9a83",
+      "b32332d0",
+      "46234e9d",
+      "a99d2980",
+      "509247cd",
+      "b1cdac23",
+      "cd54e67e",
+      "8928c19a"
+    ]
+  }
+}

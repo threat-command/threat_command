@@ -1,0 +1,122 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.grid-lease-locked",
+  "description": "Track E proof (Grid Lease is a purchase): the player holds no Grid Lease, so the toggle of the Reactor pressed at tick 40 is refused. The grid keeps its 16 and nothing is paid.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "n",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        700,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r1"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    }
+  ],
+  "run": {
+    "maxTicks": 650
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 16,
+      "atTick": 50
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 16,
+      "atTick": 650
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 0,
+      "atTick": 650
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1747386a",
+      "f3088ae0",
+      "22b5db9a",
+      "775384d8",
+      "6939a76e",
+      "bde43884",
+      "4e02013a",
+      "545a79c0",
+      "30d55473",
+      "44939e51",
+      "df7d5597",
+      "facd4295",
+      "300d7afb",
+      "ecf89439",
+      "01e2fb9f",
+      "e9df385d",
+      "9682ea3b",
+      "be75e88e",
+      "469e6968",
+      "db69fd6a",
+      "737932c4"
+    ]
+  }
+}

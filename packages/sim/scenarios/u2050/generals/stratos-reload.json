@@ -1,0 +1,209 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.generals.stratos-reload",
+  "description": "Skyward U1: aircraft under a Stratos reload in flight away from any ground node, and stop when it dies. The Command Hub and its plant stand at the corner; the Shrikes are 700 and more from it. s1 flies beside a Stratos at (1500,1000) and holds a Kiln Workshop under fire; s2 flies alone 760 from the Hub, with nothing near it. A Shrike clip is four missiles and the weapon never reloads at an airfield; inside the Mesh and in the air it regains a round every 5 s (150 ticks). s2 fires its four and nothing more. s1 fires its four, then a round each 150 ticks, until the Stratos is shot down at tick 340 (debug.kill), after which it fires nothing. Fails when the Stratos gives no link (s1 fires four and stops) or the link outlives the Stratos.",
+  "seed": 64,
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        330
+      ]
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "stratos",
+      "template": "u2050.Stratos",
+      "owner": "a",
+      "pos": [
+        1500,
+        1000
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        1500,
+        1100
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.Workshop",
+      "owner": "b",
+      "pos": [
+        1650,
+        1100
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.Workshop",
+      "owner": "b",
+      "pos": [
+        1050,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 340,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "stratos"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 0,
+      "maxTick": 100,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 101,
+      "maxTick": 200,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 201,
+      "maxTick": 300,
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "stratos",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 301,
+      "maxTick": 800,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s2"
+      },
+      "count": 4
+    },
+    {
+      "check": "altitude",
+      "ref": "s1",
+      "fromTick": 100,
+      "min": 90,
+      "max": 110
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b152f4da",
+      "2b79adcc",
+      "9873c76b",
+      "bda15212",
+      "e0eaff98",
+      "e77fef12",
+      "30ea5c47",
+      "c398e732",
+      "1e2ca577",
+      "91a6be49",
+      "b488dad6",
+      "4eddd438",
+      "1fb530b9",
+      "7440bb44",
+      "95ce8bdb",
+      "1d72585d",
+      "d3707cc5",
+      "4a7a815b",
+      "98b82f21",
+      "6d8e7a79",
+      "2ac3bd11",
+      "719d996e",
+      "996d8edb",
+      "6248f033",
+      "4d5c0431",
+      "06cb8e24"
+    ]
+  }
+}

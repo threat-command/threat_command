@@ -1,0 +1,388 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.fray-ghost-cell",
+  "description": "Ghost Cell ladder cards (generals F12). A Fray player (a) with the Ghost Cell general has 4000 skill points and buys three cards. A unit card, the Mirage (rank 2): the press to train one at tick 3 is refused `prerequisites`, the card is bought at tick 4, the Mirage trains at tick 6 and is made at tick 366. A trait card, Quick Hands (rank 3, Jacks have 25 percent more health): a Jack standing from the start has 90 health at tick 7 and 113 at tick 40. A power card, Turncoat (rank 5): four Kiln Rams (b) stand within 200 of (2060, 1500), two of them (300 damage at tick 100, 415 down to 115) below a third of their health, one at 374 and one untouched; the press at tick 1510 fires and exactly the two weak Rams change owner to a, so a holds two Rams and b two at tick 1520. Fails when the grant of the unit card, the trait card or the power card is taken out of the rules (tools/content/tests/frayCards.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGhostCell"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "keepB",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        2400
+      ]
+    },
+    {
+      "ref": "jackA",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        700,
+        450
+      ]
+    },
+    {
+      "ref": "workshopA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "ram1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2000,
+        1500
+      ]
+    },
+    {
+      "ref": "ram2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2060,
+        1500
+      ]
+    },
+    {
+      "ref": "ram3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2120,
+        1500
+      ]
+    },
+    {
+      "ref": "ram4",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2060,
+        1560
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Mirage",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_GhostCell_R2_Mirage"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Mirage",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_GhostCell_R3_QuickHands"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_GhostCell_R5_Turncoat"
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "debug.damage",
+      "objects": [
+        "ram1"
+      ],
+      "amount": 300
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "debug.damage",
+      "objects": [
+        "ram2"
+      ],
+      "amount": 300
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "debug.damage",
+      "objects": [
+        "ram3"
+      ],
+      "amount": 1
+    },
+    {
+      "tick": 1510,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_Turncoat",
+      "pos": [
+        2060,
+        1500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1700,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Mirage",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Mirage",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Mirage",
+      "player": "a",
+      "count": 1,
+      "atTick": 1700
+    },
+    {
+      "check": "object",
+      "ref": "jackA",
+      "field": "health",
+      "min": 89.99,
+      "max": 90.01,
+      "atTick": 7
+    },
+    {
+      "check": "object",
+      "ref": "jackA",
+      "field": "health",
+      "min": 112.49,
+      "max": 113.01,
+      "atTick": 40
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Turncoat",
+      "owns": true,
+      "atTick": 11
+    },
+    {
+      "check": "object",
+      "ref": "ram1",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 99
+    },
+    {
+      "check": "object",
+      "ref": "ram1",
+      "field": "health",
+      "min": 114.99,
+      "max": 115.01,
+      "atTick": 101
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_Turncoat"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 2,
+      "atTick": 1520
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "b",
+      "count": 2,
+      "atTick": 1520
+    },
+    {
+      "check": "event",
+      "type": "ownerChanged",
+      "where": {
+        "from": 2,
+        "to": 1
+      },
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "de02e2fe",
+      "24fea3a6",
+      "8fb6a644",
+      "72df71ef",
+      "42fbaa0a",
+      "8ca8435d",
+      "f6971f33",
+      "fc67d479",
+      "49e88fc0",
+      "760c684a",
+      "615d31f9",
+      "8b67d801",
+      "6dbe0392",
+      "04a997a8",
+      "1e033d64",
+      "aa1203dc",
+      "622aef2c",
+      "7d50c97b",
+      "9d3847a0",
+      "be3d89bc",
+      "85a1a41c",
+      "82a78fc5",
+      "1961eb92",
+      "3ed3f243",
+      "fedaf21c",
+      "843ed236",
+      "6caaf3d5",
+      "e5e4b4ec",
+      "69e2e188",
+      "9fe718cf",
+      "3907925a",
+      "5a5b2da5",
+      "572b919c",
+      "efe0549b",
+      "086301d5",
+      "4ac792fc",
+      "ad8bf8e0",
+      "768a1ece",
+      "9986a6bb",
+      "85cec341",
+      "59d26c2e",
+      "6b1abbac",
+      "115b9fd2",
+      "b785bca4",
+      "7b241298",
+      "ccb61f79",
+      "68cdfd79",
+      "255e7a7a",
+      "9b00506a",
+      "4ff501ef",
+      "6f97a47e",
+      "4822c6cd",
+      "004c5801",
+      "3a0ac046",
+      "c12ae544",
+      "436dbab3"
+    ]
+  }
+}

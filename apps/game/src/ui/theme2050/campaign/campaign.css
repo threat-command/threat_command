@@ -1,0 +1,377 @@
+/*
+  The campaign's look (docs/plans/campaign.md section 4): the campaign screen and the briefing (side sheets, as the challenges list is), the speaker's placeholder portrait, and in
+  the game the objectives panel with its comms line, its pill and its result card. Built on the theme's pieces (theme.css, shell.css) and the challenge panel's plate
+  (challenges/challenges.css): graphite plates parted by hairlines, the signal orange for the one strong action and for what is to do now, each faction's colour only as a lamp
+  or an edge (never a fill, never text: docs/skins/2050/ui/design-notes.md). Done is the theme's green, failed its red, and each is always written beside its colour. Sizes are multiples of the screen unit --sh-u, with
+  pixel floors so a phone keeps readable type.
+*/
+
+/* ── the placeholder portrait: the speaker's initials on a graphite plate, their side's colour along its top edge ── */
+.cp-face {
+  display: inline-grid; place-items: center; flex: none; aspect-ratio: 1; color: var(--ed-ink-2);
+  background: var(--ed-panel-3); border: 1px solid var(--ed-line-2);
+  border-top: max(2px, calc(var(--sh-u) * 3)) solid var(--faction, var(--ed-line-2)); border-radius: var(--ed-radius);
+}
+.cp-face__initials { font-weight: 800; line-height: 1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.04em; }
+.cp-face--sm { width: max(28px, calc(var(--sh-u) * 32)); }
+.cp-face--sm .cp-face__initials { font-size: max(12px, calc(var(--sh-u) * 13)); }
+.cp-face--md { width: max(40px, calc(var(--sh-u) * 48)); }
+.cp-face--md .cp-face__initials { font-size: max(17px, calc(var(--sh-u) * 20)); }
+.cp-face--lg { width: max(84px, calc(var(--sh-u) * 112)); }
+.cp-face--lg .cp-face__initials { font-size: max(36px, calc(var(--sh-u) * 48)); }
+
+/* ── the panel in a game: the challenge panel's place and plate ─────────────── */
+/* the panel is drawn again when its words change: only a new view, a new line or a new flash plays an entrance */
+.cp-panel .ch-panel__plate, .cp-panel .ch-pill { animation: none; }
+.cp-panel .ch-panel__plate[data-enter], .cp-panel .ch-pill[data-enter] { animation: ch-in 200ms var(--sh-ease); }
+
+/* the comms line: who speaks, on their plate with their side's edge, and the line itself in full ink */
+.cp-comms {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--sh-u) * 12); align-items: start;
+  padding: calc(var(--sh-u) * 12) calc(var(--sh-u) * 16); border-bottom: 1px solid var(--ed-line);
+  background: var(--ed-panel-2); box-shadow: inset 3px 0 0 var(--faction, var(--ed-line-2));
+}
+.cp-comms[data-enter] { animation: cp-say 260ms var(--sh-ease); }
+@keyframes cp-say { from { opacity: 0; transform: translateX(calc(var(--sh-u) * -8)); } }
+.cp-comms__words { display: grid; gap: calc(var(--sh-u) * 3); min-width: 0; }
+.cp-comms__who { display: flex; align-items: baseline; gap: calc(var(--sh-u) * 8); min-width: 0; }
+.cp-comms__name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ed-ink-2);
+  font-weight: 750; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.cp-comms__clock { flex: none; font-size: max(11px, calc(var(--sh-u) * 12)); color: var(--ed-ink-3); font-variant-numeric: tabular-nums; }
+.cp-comms__line { margin: 0; font-size: max(14px, calc(var(--sh-u) * 16)); line-height: 1.4; color: var(--ed-ink); text-wrap: pretty; }
+
+/* a change, said once in a band over the list: what is new in the signal, what is done in green, what failed in red */
+.cp-flash {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 8); margin: 0; padding: calc(var(--sh-u) * 7) calc(var(--sh-u) * 16); border-bottom: 1px solid var(--ed-line);
+  background: color-mix(in srgb, var(--tone) 11%, transparent); color: var(--tone);
+  font-weight: 750; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.cp-flash[data-tone="new"] { --tone: var(--sh-accent-hi); }
+.cp-flash[data-tone="done"] { --tone: var(--ed-ok); }
+.cp-flash[data-tone="failed"] { --tone: var(--ed-err); }
+.cp-flash[data-enter] { animation: cp-flash 700ms var(--sh-ease); }
+@keyframes cp-flash { from { background: color-mix(in srgb, var(--tone) 34%, transparent); } }
+.cp-flash__mark { flex: none; width: max(7px, calc(var(--sh-u) * 8)); height: max(7px, calc(var(--sh-u) * 8)); background: var(--tone); }
+
+/* the objectives: tight rows on hairlines, a square mark each (hollow in the signal: to do; filled green: done; red, crossed: failed) */
+/* the panel is capped above the bar (challenges.css): the objectives are the part that scrolls, so the head, the comms line, the timers and the foot stay in view */
+.cp-body {
+  padding: calc(var(--sh-u) * 4) 0;
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ed-line-2) transparent;
+}
+.cp-objs { display: grid; margin: 0; padding: 0; list-style: none; }
+/*
+  In play, what is to do now leads the list: a primary to do first, then an optional one, then the finished ones (the result card keeps the mission's order). The hairlines
+  are the list's gaps, so they part the rows in the order they are shown.
+*/
+.cp-objs:not(.cp-objs--final) { gap: 1px; background: var(--ed-line); }
+.cp-objs:not(.cp-objs--final) > .cp-obj { border-bottom: 0; background: var(--ed-panel); }
+.cp-objs:not(.cp-objs--final) > .cp-obj[data-kind="optional"][data-state="active"] { order: 1; }
+.cp-objs:not(.cp-objs--final) > .cp-obj:is([data-state="complete"], [data-state="failed"]) { order: 2; }
+.cp-obj {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(var(--sh-u) * 10); align-items: center;
+  padding: calc(var(--sh-u) * 9) calc(var(--sh-u) * 16); border-bottom: 1px solid var(--ed-line);
+}
+.cp-obj__end { display: inline-flex; align-items: center; justify-content: flex-end; gap: calc(var(--sh-u) * 8); }
+.cp-obj__end:empty { display: none; }
+.cp-obj:last-child { border-bottom: 0; }
+.cp-obj__mark, .cp-brief__obj .cp-obj__mark {
+  position: relative; display: block; flex: none; box-sizing: border-box; width: max(12px, calc(var(--sh-u) * 14)); height: max(12px, calc(var(--sh-u) * 14));
+  border: 2px solid var(--sh-accent-hi); border-radius: 1px;
+}
+.cp-obj__mark[data-state="complete"] { background: var(--ed-ok); border-color: var(--ed-ok); }
+.cp-obj__mark[data-state="complete"]::after {
+  content: ""; position: absolute; left: 28%; top: 8%; width: 30%; height: 58%; border: solid var(--ed-panel); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.cp-obj__mark[data-state="failed"] { border-color: var(--ed-err); }
+.cp-obj__mark[data-state="failed"]::before, .cp-obj__mark[data-state="failed"]::after {
+  content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 2px; margin-left: -1px; background: var(--ed-err); transform: rotate(45deg);
+}
+.cp-obj__mark[data-state="failed"]::after { transform: rotate(-45deg); }
+.cp-obj__title { min-width: 0; font-weight: 650; font-size: max(14px, calc(var(--sh-u) * 15)); line-height: 1.3; color: var(--ed-ink); }
+.cp-obj__tag { height: max(18px, calc(var(--sh-u) * 20)); padding: 0 calc(var(--sh-u) * 6); font-size: max(10px, calc(var(--sh-u) * 11)); }
+.cp-obj__state { font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 11)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.cp-obj[data-state="complete"] .cp-obj__title { color: var(--ed-ink-2); }
+.cp-obj[data-state="complete"] .cp-obj__state { color: var(--ed-ok); }
+.cp-obj[data-state="failed"] .cp-obj__title { color: var(--ed-ink-2); text-decoration: line-through 1px; text-decoration-color: color-mix(in srgb, var(--ed-err) 70%, transparent); }
+.cp-obj[data-state="failed"] .cp-obj__state { color: var(--ed-err); }
+.cp-obj__hint { grid-column: 2 / -1; margin: calc(var(--sh-u) * 4) 0 0; font-size: max(13px, calc(var(--sh-u) * 14)); line-height: 1.45; color: var(--ed-ink-2); text-wrap: pretty; }
+.cp-obj__hint kbd { vertical-align: 0.05em; }
+
+/* the timers under the objectives: a clock mark in the objectives' column, the label, and m:ss large on the right; the last minute in the warning colour */
+.cp-timers { display: grid; padding: calc(var(--sh-u) * 2) 0 calc(var(--sh-u) * 4); border-top: 1px solid var(--ed-line); }
+.cp-timer {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(var(--sh-u) * 10); align-items: center;
+  padding: calc(var(--sh-u) * 8) calc(var(--sh-u) * 16);
+}
+.cp-timer + .cp-timer { border-top: 1px solid var(--ed-line); }
+.cp-timer__mark {
+  position: relative; display: block; flex: none; box-sizing: border-box; width: max(12px, calc(var(--sh-u) * 14)); height: max(12px, calc(var(--sh-u) * 14));
+  border: 2px solid var(--tone, var(--ed-ink-2)); border-radius: 50%;
+}
+/* the clock's one hand, at twelve */
+.cp-timer__mark::after { content: ""; position: absolute; left: 50%; top: 18%; width: 2px; height: 36%; margin-left: -1px; background: var(--tone, var(--ed-ink-2)); }
+.cp-timer__label { min-width: 0; font-weight: 650; font-size: max(13px, calc(var(--sh-u) * 14)); line-height: 1.3; color: var(--ed-ink-2); }
+.cp-timer__clock {
+  font-weight: 800; font-size: max(18px, calc(var(--sh-u) * 22)); line-height: 1; letter-spacing: 0.02em; font-stretch: var(--sh-stretch-display);
+  font-variant-numeric: tabular-nums; color: var(--tone, var(--ed-ink));
+}
+.cp-timer[data-low] { --tone: var(--ed-warn); }
+.cp-timer[data-low] .cp-timer__label { color: var(--ed-ink); }
+
+/* the earlier lines, newest first, and the foot that opens them */
+.cp-foot { border-top: 1px solid var(--ed-line); padding-top: calc(var(--sh-u) * 6); }
+/* opened, the log keeps its own height (it scrolls inside it) and the objectives give way to it; its cap leaves them room in the capped panel */
+.cp-log {
+  display: grid; flex: none; max-height: min(38vh, calc(var(--sh-u) * 260)); overflow-y: auto; border-top: 1px solid var(--ed-line);
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ed-line-2) transparent;
+}
+.cp-log__line {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--sh-u) * 10); align-items: start;
+  padding: calc(var(--sh-u) * 8) calc(var(--sh-u) * 16); border-bottom: 1px solid var(--ed-line);
+}
+.cp-log__line:last-child { border-bottom: 0; }
+.cp-log__line .cp-comms__line { font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-2); }
+
+/* the pill: the mission's number and the objective to do now, or the line just said, and Show */
+.cp-pill__lamp { flex: none; box-sizing: border-box; width: max(10px, calc(var(--sh-u) * 12)); height: max(10px, calc(var(--sh-u) * 12)); border: 2px solid var(--sh-accent-hi); }
+.cp-pill .ch-pill__state { max-width: min(52ch, calc(100vw - 180px)); font-weight: 600; }
+.cp-pill .ch-pill__name { color: var(--ed-ink-2); }
+/* a running timer keeps its clock in the pill, parted from the words by a hairline */
+.cp-pill__clock {
+  flex: none; padding-left: calc(var(--sh-u) * 10); border-left: 1px solid var(--ed-line-2);
+  font-weight: 800; font-size: max(14px, calc(var(--sh-u) * 15)); font-variant-numeric: tabular-nums; color: var(--ed-ink);
+}
+.cp-pill[data-low] .cp-pill__clock { color: var(--ed-warn); }
+
+/* ── the result card: the panel's plate with the outcome's colour along its top ── */
+/* the mission is over and the card has the floor: the control bar, the power column and the Rank button give orders nobody can take, so they go while it is up and come back under Keep
+   watching. Hidden, not taken out, so nothing over the field is laid out again; the card takes the column's place at the edge (.ch-panel.cp-panel outranks hud.css's own --sh-side-left). */
+:root[data-game-theme="u2050"]:has(.ch-panel.cp-panel[data-view="result"]:not([hidden])) { --sh-side-left: calc(var(--sh-u) * 16); }
+:root[data-game-theme="u2050"]:has(.cp-panel[data-view="result"]:not([hidden])) .hud > :is(.controlbar, .pw-shortcuts, .pw-promo-btn, .pw-promo) { visibility: hidden; }
+.cp-panel[data-view="result"] { width: min(max(360px, calc(var(--sh-u) * 480)), calc(100vw - 32px)); }
+.cp-result { border-top: max(3px, calc(var(--sh-u) * 3)) solid var(--outcome); }
+.cp-result[data-result="won"] { --outcome: var(--sh-victory); }
+.cp-result[data-result="lost"] { --outcome: var(--sh-defeat); }
+.cp-result__hero { display: grid; gap: calc(var(--sh-u) * 8); padding: calc(var(--sh-u) * 18) calc(var(--sh-u) * 18) calc(var(--sh-u) * 14); }
+.cp-result__title {
+  font-weight: 800; font-size: max(30px, calc(var(--sh-u) * 42)); line-height: 0.95; font-stretch: var(--sh-stretch-hero); letter-spacing: 0.01em; text-transform: uppercase;
+  color: var(--outcome); text-wrap: balance; animation: ch-medal 420ms var(--sh-ease) both;
+}
+.cp-result__text { margin: 0; font-size: max(14px, calc(var(--sh-u) * 15)); line-height: 1.45; color: var(--ed-ink); text-wrap: pretty; }
+.cp-result__facts { display: flex; flex-wrap: wrap; gap: calc(var(--sh-u) * 6) calc(var(--sh-u) * 22); margin: calc(var(--sh-u) * 4) 0 0; }
+.cp-result__facts > div { display: flex; align-items: baseline; gap: calc(var(--sh-u) * 8); }
+.cp-result__facts dt { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); }
+.cp-result__facts dd { margin: 0; font-weight: 700; font-size: max(14px, calc(var(--sh-u) * 16)); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+.cp-result .cp-objs { border-top: 1px solid var(--ed-line); border-bottom: 1px solid var(--ed-line); }
+/* the act's close: a band over the debrief in the victory colour, its mark a lit diamond, the act's name beside the words */
+.cp-result__act {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 12); padding: calc(var(--sh-u) * 12) calc(var(--sh-u) * 18);
+  border-bottom: 1px solid var(--ed-line); background: color-mix(in srgb, var(--sh-victory) 9%, transparent);
+}
+.cp-result__actmark { flex: none; width: max(10px, calc(var(--sh-u) * 12)); height: max(10px, calc(var(--sh-u) * 12)); background: var(--sh-victory); transform: rotate(45deg); }
+.cp-result__actwords { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--sh-u) * 4) calc(var(--sh-u) * 12); min-width: 0; }
+.cp-result__actkicker {
+  font-weight: 800; font-size: max(13px, calc(var(--sh-u) * 15)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sh-victory);
+}
+.cp-result__actname { font-weight: 650; font-size: max(13px, calc(var(--sh-u) * 15)); color: var(--ed-ink); }
+.cp-result__act + .cp-result__hero .cp-result__title { animation-delay: 120ms; }
+.cp-result__last { border-bottom: 0; }
+/* the campaign's close: the act band grown to three lines (the kicker, the title, its line), its mark beside the kicker */
+.cp-result__campaign { align-items: flex-start; padding-top: calc(var(--sh-u) * 14); padding-bottom: calc(var(--sh-u) * 14); background: color-mix(in srgb, var(--sh-victory) 11%, transparent); }
+.cp-result__campaign .cp-result__actmark { margin-top: max(4px, calc(var(--sh-u) * 5)); }
+.cp-result__campaignwords { display: grid; gap: calc(var(--sh-u) * 4); min-width: 0; }
+.cp-result__campaigntitle {
+  font-weight: 800; font-size: max(20px, calc(var(--sh-u) * 26)); line-height: 1.05; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+  text-wrap: balance;
+}
+.cp-result__campaigntext { font-size: max(13px, calc(var(--sh-u) * 15)); line-height: 1.45; color: var(--ed-ink-2); text-wrap: pretty; }
+/* under the campaign's close the mission's own debrief steps down a size: the bigger news stays the biggest */
+.cp-result__campaign + .cp-result__hero .cp-result__title { font-size: max(24px, calc(var(--sh-u) * 32)); animation-delay: 160ms; }
+
+/* ── the sheets ─────────────────────────────────────────────────────────────── */
+.cp-sheet__panel { width: min(calc(var(--sh-u) * 640), 100%); }
+.cp-brief__panel { width: min(calc(var(--sh-u) * 720), 100%); }
+.cp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: calc(var(--sh-u) * 22) calc(var(--sh-u) * 32) calc(var(--sh-u) * 26); }
+.cp-count { margin: 0; font-size: max(13px, calc(var(--sh-u) * 15)); color: var(--ed-ink-2); }
+.cp-count b { font-weight: 800; font-size: max(15px, calc(var(--sh-u) * 18)); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+
+/* an act: its number (and name, when the words give one) over a hairline, its side at the right, then its missions */
+.cp-act { display: grid; gap: calc(var(--sh-u) * 14); }
+.cp-act + .cp-act { margin-top: calc(var(--sh-u) * 30); }
+.cp-act__head { display: flex; align-items: center; gap: calc(var(--sh-u) * 12); padding-bottom: calc(var(--sh-u) * 10); border-bottom: 1px solid var(--ed-line); }
+.cp-act__title {
+  display: flex; align-items: baseline; gap: calc(var(--sh-u) * 10); margin: 0; min-width: 0;
+  font-weight: 800; font-size: max(18px, calc(var(--sh-u) * 22)); line-height: 1.1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ed-ink);
+}
+.cp-act__name { font-weight: 650; color: var(--ed-ink-2); }
+.cp-act__side {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 7); margin-left: auto; color: var(--ed-ink-2); white-space: nowrap;
+  font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.cp-act__side .sh-emblem { width: max(14px, calc(var(--sh-u) * 16)); height: max(14px, calc(var(--sh-u) * 16)); color: var(--faction); }
+.cp-act__more { margin: 0; font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-3); }
+.cp-missions { display: grid; gap: calc(var(--sh-u) * 12); margin: 0; padding: 0; list-style: none; }
+.cp-missions__item { display: flex; min-width: 0; }
+
+/* a mission's card: the challenge card's plate and band; its number as a label, its status tag over the card's hit area so its own tooltip can be read */
+.cp-card__number { font-weight: 750; font-size: max(11px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-2); }
+.cp-card__top .sh-tag { position: relative; z-index: 1; }
+.cp-tag--done { border-color: var(--ed-ok); color: var(--ed-ok); }
+.cp-card__foot { align-items: center; }
+.cp-card__best { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--sh-u) * 8); min-width: 0; margin: 0; font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+.cp-card__bestlabel { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); }
+.cp-card__none { color: var(--ed-ink-3); }
+/* the next mission is the one the eye goes to: its Briefing button is lit before it is pointed at */
+.cp-card[data-next] .cp-card__open { background: var(--ed-accent-soft); border-color: var(--ed-accent); color: var(--sh-accent-hi); }
+.cp-tag--open { color: var(--ed-ink-2); }
+
+/* a locked mission: no fill and a dimmer edge, its words a step quieter, a padlock and what to win first where the Briefing button would be. Nothing to press. */
+.cp-card[data-state="locked"], .cp-card[data-state="locked"]:hover { --band: var(--ed-line-2); background: transparent; border-color: var(--ed-line); }
+.cp-card[data-state="locked"] .cp-card__name, .cp-card[data-state="locked"]:hover .cp-card__name { color: var(--ed-ink-2); }
+.cp-card[data-state="locked"] .cp-card__teaser { color: var(--ed-ink-2); }
+.cp-tag--locked { border-color: var(--ed-line-2); color: var(--ed-ink-3); }
+.cp-card__lock { align-items: center; gap: calc(var(--sh-u) * 9); color: var(--ed-ink-2); font-weight: 600; }
+.cp-lock {
+  position: relative; flex: none; box-sizing: border-box; width: max(10px, calc(var(--sh-u) * 11)); height: max(8px, calc(var(--sh-u) * 9));
+  margin-top: max(5px, calc(var(--sh-u) * 5)); background: currentColor; border-radius: 1px;
+}
+.cp-lock::before {
+  content: ""; position: absolute; left: 50%; bottom: 100%; box-sizing: border-box; width: 70%; height: max(6px, calc(var(--sh-u) * 6)); transform: translateX(-50%);
+  border: 2px solid currentColor; border-bottom: 0; border-radius: 4px 4px 0 0;
+}
+
+/* missions played in any order: one rail down their left, a plain line and how many are done over them; the rail turns green once all of them are */
+.cp-anyorder { display: grid; gap: calc(var(--sh-u) * 10); padding-left: calc(var(--sh-u) * 14); border-left: 2px solid var(--ed-line-2); }
+.cp-anyorder:not(:has(.cp-card:not([data-state="done"]))) { border-left-color: var(--ed-ok); }
+.cp-anyorder__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: calc(var(--sh-u) * 4) calc(var(--sh-u) * 12); padding-top: calc(var(--sh-u) * 2); }
+.cp-anyorder__label { font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-2); }
+.cp-anyorder__count { margin-left: auto; font-size: max(12px, calc(var(--sh-u) * 13)); color: var(--ed-ink-3); font-variant-numeric: tabular-nums; }
+.cp-anyorder__list { display: grid; gap: calc(var(--sh-u) * 12); margin: 0; padding: 0; list-style: none; }
+.cp-missions__item.cp-anyorder { display: grid; }
+.cp-act__done { flex: none; }
+
+/*
+  The campaign's close on the board, over the acts: a plate with the victory colour along its top, the kicker in that colour with its lit diamond, the title large, the line, and
+  the side and result that won it. It is news, not a control: nothing in it is pressed.
+*/
+.cp-done {
+  position: relative; display: grid; gap: calc(var(--sh-u) * 8); margin-bottom: calc(var(--sh-u) * 30); padding: calc(var(--sh-u) * 20) calc(var(--sh-u) * 22) calc(var(--sh-u) * 18);
+  background: var(--ed-panel); border: 1px solid var(--ed-line-2); border-top: max(3px, calc(var(--sh-u) * 4)) solid var(--sh-victory); border-radius: var(--ed-radius);
+}
+.cp-done__kicker {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 10); margin: 0; color: var(--sh-victory);
+  font-weight: 800; font-size: max(12px, calc(var(--sh-u) * 14)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.cp-done__title {
+  margin: 0; font-weight: 800; font-size: max(30px, calc(var(--sh-u) * 44)); line-height: 0.95; font-stretch: var(--sh-stretch-hero); letter-spacing: 0.01em; text-transform: uppercase;
+  color: var(--ed-ink); text-wrap: balance;
+}
+.cp-done__text { margin: 0; max-width: 56ch; font-size: max(15px, calc(var(--sh-u) * 17)); line-height: 1.5; color: var(--ed-ink); text-wrap: pretty; }
+.cp-done__result {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 8); margin: calc(var(--sh-u) * 4) 0 0; padding-top: calc(var(--sh-u) * 12); border-top: 1px solid var(--ed-line);
+  font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-2); font-variant-numeric: tabular-nums;
+}
+.cp-done__result .sh-emblem { flex: none; width: max(14px, calc(var(--sh-u) * 16)); height: max(14px, calc(var(--sh-u) * 16)); color: var(--faction); }
+.cp-done .cp-done__title { animation: ch-medal 420ms var(--sh-ease) both; }
+
+/*
+  The Side picker (the finale): one card per side in a row, each the challenge card's plate with its faction's band along the top, its emblem in the faction's colour, its name
+  and its one line. The one picked lifts to the third plate with the faction's edge all round, and its mark fills: the pick reads by shape as well as colour.
+*/
+.cp-brief__section--first { padding-top: 0; border-top: 0; }
+.cp-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(150px, calc(var(--sh-u) * 180)), 1fr)); gap: calc(var(--sh-u) * 10); }
+.cp-sidecard {
+  position: relative; display: grid; align-content: start; gap: calc(var(--sh-u) * 8); min-width: 0; margin: 0; cursor: pointer; text-align: left;
+  padding: calc(var(--sh-u) * 16) calc(var(--sh-u) * 14) calc(var(--sh-u) * 14); font: inherit; color: var(--ed-ink-2);
+  background: var(--ed-panel); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius);
+  transition: background var(--sh-fast) var(--sh-ease), border-color var(--sh-fast) var(--sh-ease), box-shadow var(--sh-fast) var(--sh-ease);
+}
+.cp-sidecard::before {
+  content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: max(3px, calc(var(--sh-u) * 4)); background: var(--band, var(--ed-line-2)); opacity: 0.9;
+  border-radius: var(--ed-radius) var(--ed-radius) 0 0;
+}
+.cp-sidecard:hover { background: var(--ed-panel-2); border-color: var(--sh-rule-3); }
+.cp-sidecard[aria-checked="true"] { background: var(--ed-panel-3); border-color: var(--faction, var(--ed-line-2)); box-shadow: inset 0 0 0 1px var(--faction, var(--ed-line-2)); color: var(--ed-ink); }
+.cp-sidecard:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+.cp-sidecard__head { display: flex; align-items: center; gap: calc(var(--sh-u) * 8); min-width: 0; }
+.cp-sidecard__head .sh-emblem { flex: none; width: max(18px, calc(var(--sh-u) * 20)); height: max(18px, calc(var(--sh-u) * 20)); color: var(--faction); }
+.cp-sidecard__name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ed-ink);
+  font-weight: 800; font-size: max(17px, calc(var(--sh-u) * 20)); line-height: 1.1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.03em; text-transform: uppercase;
+}
+.cp-sidecard__won { flex: none; height: max(18px, calc(var(--sh-u) * 20)); padding: 0 calc(var(--sh-u) * 6); font-size: max(10px, calc(var(--sh-u) * 11)); }
+/* the radio's mark: a hollow square, filled in the side's colour with a check when picked */
+.cp-sidecard__mark {
+  position: relative; flex: none; box-sizing: border-box; margin-left: auto; width: max(14px, calc(var(--sh-u) * 16)); height: max(14px, calc(var(--sh-u) * 16));
+  border: 2px solid var(--ed-line-2); border-radius: 1px;
+}
+.cp-sidecard:hover .cp-sidecard__mark { border-color: var(--ed-ink-3); }
+.cp-sidecard[aria-checked="true"] .cp-sidecard__mark { background: var(--faction, var(--ed-ink)); border-color: var(--faction, var(--ed-ink)); }
+.cp-sidecard[aria-checked="true"] .cp-sidecard__mark::after {
+  content: ""; position: absolute; left: 28%; top: 6%; width: 30%; height: 58%; border: solid var(--ed-panel); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.cp-sidecard__line { font-size: max(13px, calc(var(--sh-u) * 14)); line-height: 1.4; text-wrap: pretty; }
+
+/* a mission with no base: a note on the side's edge, right under the brief */
+.cp-brief__bare {
+  margin: 0; max-width: 64ch; padding: calc(var(--sh-u) * 10) calc(var(--sh-u) * 14); background: var(--ed-panel-2); border-left: 3px solid var(--faction, var(--ed-line-2));
+  font-size: max(14px, calc(var(--sh-u) * 15)); line-height: 1.45; color: var(--ed-ink);
+}
+.cp-brief__barelabel { font-weight: 750; }
+
+/* the briefing: the side's band along the head, a large title, who gives it, the brief, the objectives, the difficulty */
+.cp-brief .cp-brief__head { border-top: max(3px, calc(var(--sh-u) * 4)) solid var(--faction, var(--ed-line-2)); }
+.cp-brief .sh-sheet__head .cp-brief__title { font-size: max(40px, calc(var(--sh-u) * 64)); line-height: 0.92; font-stretch: var(--sh-stretch-hero); }
+.cp-brief__sub { margin: 0; font-size: max(13px, calc(var(--sh-u) * 15)); color: var(--ed-ink-2); }
+.cp-brief__body { display: grid; gap: calc(var(--sh-u) * 22); align-content: start; }
+.cp-brief__from { display: flex; align-items: center; gap: calc(var(--sh-u) * 16); }
+.cp-brief__fromwords { display: grid; gap: calc(var(--sh-u) * 4); min-width: 0; }
+.cp-brief__label { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-3); }
+.cp-brief__name { font-weight: 750; font-size: max(16px, calc(var(--sh-u) * 19)); line-height: 1.2; color: var(--ed-ink); }
+.cp-brief__about { font-size: max(13px, calc(var(--sh-u) * 14)); line-height: 1.4; color: var(--ed-ink-2); }
+.cp-brief__text { margin: 0; max-width: 64ch; font-size: max(15px, calc(var(--sh-u) * 17)); line-height: 1.55; color: var(--ed-ink); text-wrap: pretty; }
+.cp-brief__section { display: grid; gap: calc(var(--sh-u) * 12); padding-top: calc(var(--sh-u) * 18); border-top: 1px solid var(--ed-line); }
+.cp-brief__objs { display: grid; gap: calc(var(--sh-u) * 14); margin: 0; padding: 0; list-style: none; }
+.cp-brief__obj { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(var(--sh-u) * 10); align-items: center; }
+.cp-brief__objtitle { font-weight: 700; font-size: max(14px, calc(var(--sh-u) * 16)); color: var(--ed-ink); }
+.cp-brief__objhint { grid-column: 2 / -1; margin: calc(var(--sh-u) * 4) 0 0; max-width: 64ch; font-size: max(13px, calc(var(--sh-u) * 15)); line-height: 1.5; color: var(--ed-ink-2); text-wrap: pretty; }
+.cp-brief__more { margin: 0; font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-3); }
+.cp-diff__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--sh-u) * 8) calc(var(--sh-u) * 12); }
+.cp-diff .ed-seg { justify-self: start; }
+.cp-diff .ed-seg__item { min-width: max(84px, calc(var(--sh-u) * 104)); min-height: max(36px, calc(var(--sh-u) * 40)); justify-content: center; }
+.cp-diff__line { margin: 0; font-size: max(13px, calc(var(--sh-u) * 15)); line-height: 1.45; color: var(--ed-ink-2); }
+
+/* ── narrow screens ────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* the card's foot is short (the best result and Briefing), so it stays one row where the challenge card's stacks */
+  .ch-card__foot.cp-card__foot { flex-direction: row; align-items: center; }
+  .cp-card__foot .ch-card__play { align-self: center; }
+}
+@media (max-width: 720px) {
+  .cp-sheet__panel, .cp-brief__panel { width: 100%; }
+  .cp-scroll { padding: 18px 16px 22px; }
+  .cp-brief .sh-sheet__head .cp-brief__title { font-size: 40px; }
+  .cp-diff .ed-seg { justify-self: stretch; }
+  .cp-diff .ed-seg__item { flex: 1 1 0; min-width: 0; }
+  /* the sides stack, one row each: the name and its mark on one line, the side's line under them */
+  .cp-sides { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cp-sidecard { padding: 14px 14px 12px; }
+  .cp-done { margin-bottom: 22px; padding: 18px 16px 16px; }
+  .cp-done__title { font-size: 30px; }
+}
+@media (max-width: 480px) {
+  .cp-brief__from { align-items: flex-start; }
+  .cp-pill .ch-pill__state { max-width: calc(100vw - 150px); }
+}
+/* a finger: every control at least 44 pixels tall */
+@media (pointer: coarse) {
+  .cp-diff .ed-seg__item, .cp-pill, .cp-panel .ed-btn, .cp-card__open { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-panel .ch-panel__plate[data-enter], .cp-panel .ch-pill[data-enter], .cp-comms[data-enter], .cp-flash[data-enter], .cp-result__title, .cp-done .cp-done__title { animation: none; }
+  .cp-sidecard { transition: none; }
+}

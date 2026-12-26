@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.rookery-replace",
+  "description": "Generals U3: a destroyed Rookery drone is replaced after the bay's delay (8 seconds, 240 ticks; the Conductor takes 10), and the drones die with the carrier. The four drones (ids 3 to 6) exist at tick 20; the one with id 3 is killed at tick 30, leaving three through tick 240, and the bay has made the fourth again by tick 290 (the module updates every 15 ticks), which the Conductor's 10-second delay would not have by then. The Rookery is killed at tick 600 and no Swarm Drone is left at tick 660. Fails when the delay is longer than 8 seconds, when the replacement is not made, or when the drones outlive their carrier.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ro",
+      "template": "u2050.Rookery",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "c",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "#3"
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ro"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 3,
+      "max": 3,
+      "atTick": 31
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 3,
+      "max": 3,
+      "atTick": 240
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 290
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 590
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 0,
+      "max": 0,
+      "atTick": 660
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6e9a9555",
+      "9b3d0f70",
+      "86799198",
+      "a3a1c471",
+      "b373aebc",
+      "6e2cc24d",
+      "25a09758",
+      "8644f30a",
+      "c5631661",
+      "a17c5ede",
+      "98d29ecd",
+      "8573ab6f",
+      "18235a8a",
+      "6bec651f",
+      "d9bbc7e5",
+      "816f5103",
+      "bc464972",
+      "84407847",
+      "7e65e406",
+      "bdb33fed",
+      "9988d525",
+      "67c17c29",
+      "64005e64"
+    ]
+  }
+}

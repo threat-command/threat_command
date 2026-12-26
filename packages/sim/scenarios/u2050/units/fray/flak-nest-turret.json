@@ -1,0 +1,98 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.flak-nest-turret",
+  "description": "FI-6c-1 proof (the Flak Nest is an automated turret): a Fray Flak Nest with nobody inside stands 150 from an idle Kiln Ram. The nest holds no occupants at tick 20 and fires its own rockets at the Ram (at least 3 shots from the nest itself by tick 150, and the Ram is damaged). Fails when the old soldiers are put back: the nest has no gun of its own and three Barbs inside, so it holds 3 at tick 20 and fires nothing itself.",
+  "seed": 84,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fn",
+      "template": "u2050.FlakNest",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rm",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        450,
+        300
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "fn",
+      "count": 0,
+      "atTick": 20
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "fn"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rm"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7940375d",
+      "4a1a7fdd",
+      "52d1ec2d",
+      "ac8e7ee4",
+      "7d6cd5e0"
+    ]
+  }
+}

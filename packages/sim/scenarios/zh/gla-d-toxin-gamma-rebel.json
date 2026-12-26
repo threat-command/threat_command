@@ -1,0 +1,277 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-toxin-gamma-rebel",
+  "description": "The Toxin General's Rebel shoots toxin, and Gamma makes it stronger. BASIS: Chem_GLAInfantryRebel has weapon set {GC_Chem_GLARebelGunBeta} and, with the player upgrade, {GC_Chem_GLARebelGunGamma} (UpgradeWeaponSet triggered by Chem_Upgrade_GLAAnthraxGamma). Beta: PrimaryDamage 8, POISON, death type POISONED_BETA; Gamma: 10, POISONED_GAMMA; both AttackRange 100, a toxin bolt per 40 ms. One bolt each at a Ranger 50 away (see above for the poison rule; the Ranger's HumanArmor POISON is 100 percent). GAMMA (player gla owns Chem_Upgrade_GLAAnthraxGamma): hit 10, then doses of 10 every 3 ticks: 10 + 17 x 10 = 180, so the 17th dose kills, 51 ticks after the hit, death type poisonedGamma, 18 damage events (1 poison of 10, 17 unresistable of 10). BETA (player gla2, no upgrade): hit 8, then doses of 8: 8 + 22 x 8 = 184 >= 180 and 8 + 21 x 8 = 176 < 180, so the 22nd dose kills, 22 x 3 = 66 ticks after the hit, death type poisonedBeta, 23 damage events. The killing dose is clipped to the 4 health left (180 - 176; the damage event reports the health actually removed, EA m_actualDamageClipped): 1 poison of 8, 21 unresistable of 8, 1 unresistable of 4.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLAToxinGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ],
+      "upgrades": [
+        "zh.Chem_Upgrade_GLAAnthraxGamma"
+      ]
+    },
+    {
+      "id": "gla2",
+      "faction": "zh.FactionGLAToxinGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "rg",
+      "template": "zh.Chem_GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "rangerG",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "zh.Chem_GLAInfantryRebel",
+      "owner": "gla2",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "rangerB",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "rg"
+      ],
+      "target": "rangerG"
+    },
+    {
+      "tick": 1,
+      "player": "gla2",
+      "type": "attackObject",
+      "objects": [
+        "rb"
+      ],
+      "target": "rangerB"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "rg"
+      ]
+    },
+    {
+      "tick": 2,
+      "player": "gla2",
+      "type": "debug.kill",
+      "objects": [
+        "rb"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rg",
+        "weapon": "zh.GC_Chem_GLARebelGunGamma"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rb",
+        "weapon": "zh.GC_Chem_GLARebelGunBeta"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG",
+        "damageType": "poison",
+        "amount": 10
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG",
+        "damageType": "unresistable",
+        "amount": 10
+      },
+      "count": 17
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG"
+      },
+      "count": 18
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "rangerG",
+          "damageType": "poison"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "rangerG"
+        }
+      },
+      "min": 51,
+      "max": 51
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "rangerG",
+        "deathType": "poisonedGamma"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "poison",
+        "amount": 8
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "unresistable",
+        "amount": 8
+      },
+      "count": 21
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "unresistable",
+        "amount": 4
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB"
+      },
+      "count": 23
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "rangerB",
+          "damageType": "poison"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "rangerB"
+        }
+      },
+      "min": 66,
+      "max": 66
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "rangerB",
+        "deathType": "poisonedBeta"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1634749c",
+      "75fe2d04",
+      "d3dbf0c7",
+      "e8e45ef9",
+      "2c4d800d",
+      "b43146e5"
+    ]
+  }
+}

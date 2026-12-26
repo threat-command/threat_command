@@ -1,0 +1,496 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.skyward",
+  "description": "Skyward ladder cards (generals L3b), adapted for the armed Stratos (2026-12-13). Two Argent players, a with the Skyward general and c with none (Standard), each have 4000 skill points and a base with a Flight Deck. The Stratos is Skyward's from the start: a trains one at tick 3, which is made at tick 425; c is refused the Stratos at tick 3 and again at tick 6 (`notInCommandSet`: the Stratos is Skyward's alone), and refused the Skyward card itself at tick 5 (`notBuildable`). A trait card, Overwatch (rank 2, the Stratos's Mesh reaches 25% further and its guns with it): a buys it at tick 4 and owns its upgrade at tick 5. A power card, Relay Drop (rank 3): the press at tick 7 is refused `noScience`, the card is bought at tick 8 and the press at tick 20 fires, dropping the pylon and two Talons (Skyward's variant; no Kites). A trait card, Air Superiority (rank 4, Talons and Shrikes have 20 percent more health): a's Talon has 173 health (150 plus the general's own 15 percent) before the card, at tick 23, and 203 after it, at tick 40; c's Talon stays at 150. Fails with the Stratos's start, the Overwatch trait, the power card's Talon variant or the Air Superiority trait taken out of the rules (tools/content/tests/cardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hubA",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "hubC",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        200,
+        2000
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1500
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1500
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1500
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1650
+      ]
+    },
+    {
+      "ref": "foC",
+      "template": "u2050.Foundry",
+      "owner": "c",
+      "pos": [
+        600,
+        1700
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        800,
+        1650
+      ]
+    },
+    {
+      "ref": "talonA",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        1500,
+        700
+      ]
+    },
+    {
+      "ref": "talonC",
+      "template": "u2050.Talon",
+      "owner": "c",
+      "pos": [
+        1500,
+        1900
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Stratos",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fdC"
+      ],
+      "template": "u2050.Stratos",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch"
+    },
+    {
+      "tick": 6,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fdC"
+      ],
+      "template": "u2050.Stratos",
+      "count": 1
+    },
+    {
+      "tick": 7,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        1220,
+        860
+      ]
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R3_RelayDrop"
+    },
+    {
+      "tick": 20,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        1220,
+        860
+      ]
+    },
+    {
+      "tick": 24,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R4_AirSuperiority"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_Card_Skyward_R2_Overwatch",
+      "owns": false,
+      "atTick": 40
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_TraitOverwatch",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "minTick": 3,
+      "maxTick": 6,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notBuildable",
+        "player": 2
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "where": {
+        "template": "u2050.Stratos"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Stratos",
+      "player": "a",
+      "count": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Stratos",
+      "player": "c",
+      "count": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 7,
+      "maxTick": 7,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_RelayDrop"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayPylon",
+      "player": "a",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Talon",
+      "player": "a",
+      "count": 3,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Kite",
+      "player": "a",
+      "count": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "talonA",
+      "field": "health",
+      "min": 172,
+      "max": 173.5,
+      "atTick": 23
+    },
+    {
+      "check": "object",
+      "ref": "talonA",
+      "field": "health",
+      "min": 202,
+      "max": 203.5,
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "talonC",
+      "field": "health",
+      "min": 149.99,
+      "max": 150.01,
+      "atTick": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e0102abd",
+      "a266e428",
+      "6db24e49",
+      "c39caca7",
+      "c5235cd8",
+      "6a505c13",
+      "49ab3de2",
+      "51a134b7",
+      "9266f6b3",
+      "4deaa71d",
+      "5aa34f1b",
+      "90528068",
+      "a95ac3c5",
+      "92a5f155",
+      "fc1cd3c6",
+      "36d84eb2",
+      "3667c58c",
+      "791ba4b3",
+      "ab0338df",
+      "27c8b907",
+      "e887f103",
+      "78c7d661",
+      "b92bf85a",
+      "ffba0f10",
+      "17ea6341",
+      "9cf8bed7",
+      "5e641c8c",
+      "ef1d6d7a",
+      "9193e1dc",
+      "605061a3",
+      "64316eb7",
+      "202046fc",
+      "d3591b98",
+      "8b2044b4",
+      "f5fb8fdc",
+      "334b2797",
+      "871b5497",
+      "7b1d08d3",
+      "116aa1d3",
+      "056665c6",
+      "b68664e1",
+      "b6b1127a",
+      "db2b394d",
+      "9f0674b4",
+      "e809035f",
+      "46f544fd",
+      "6bbf22b4",
+      "f8c5dcdc",
+      "f89fd86d",
+      "d4d945a9"
+    ]
+  }
+}

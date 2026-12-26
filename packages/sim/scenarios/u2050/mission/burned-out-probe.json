@@ -1,0 +1,830 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.burned-out-probe",
+  "description": "Campaign mission 2.3 Burned Out (docs/plans/campaign-act2.md section 2): the committed mission (content/campaign/act2/burned-out.json, Easy) on Hollow Pines with the 2050 rules: the Fray (a, slot 1) with a Hideout at start 1 and the units and Camp the mission places, against a Kiln skirmish AI at Easy (b, slot 2, start 2) and the Argent script player c (slot 3). The scripted player packs the Hideout at tick 60 (it stands as a Caravan by about tick 240); the packed trigger completes `leave`, starts the 30 s sweep timer and says its two lines; the mission starts the noose at tick 30, sends the Kites over at 45 s and pans to both pockets; the sweep spawns at the ridge gate and heads for the nearer pocket once its timer runs out (tick 1141). Run to tick 1620, so the hashes cover the first pack, the sweep spawn and the Kite pass with the camera moving to both pockets. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.hollow-pines",
+    "logicHash": "8d17ed1b2941ab011f1e5e2f72f200fb46578bb6613169ccfb8fa7d7b22d4813"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 1500,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "allies": [
+        "c"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        720,
+        720
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "at",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        770,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        2480,
+        2480
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "br",
+      "template": "u2050.Rigger",
+      "owner": "b",
+      "pos": [
+        2420,
+        2440
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "ahq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    }
+  ],
+  "run": {
+    "maxTicks": 1620
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 241,
+      "maxTick": 241
+    },
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 1,
+      "minTick": 1141,
+      "maxTick": 1141
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 23400,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "burned-out",
+    "version": 1,
+    "number": "2.3",
+    "act": 2,
+    "words": "burned-out",
+    "map": {
+      "core": "hollow-pines"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 1500,
+      "noRushMinutes": 13,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fray",
+        "general": "sky-rats",
+        "start": 1,
+        "team": 1,
+        "deny": [
+          "u2050.Hideout"
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 2,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "argent",
+        "team": 2,
+        "color": 4
+      }
+    ],
+    "areas": [
+      {
+        "id": "clearing",
+        "x": 720,
+        "y": 720,
+        "r": 320
+      },
+      {
+        "id": "marlPit",
+        "x": 720,
+        "y": 2050,
+        "r": 200
+      },
+      {
+        "id": "millrace",
+        "x": 1250,
+        "y": 2480,
+        "r": 200
+      },
+      {
+        "id": "ridgeGate",
+        "x": 2550,
+        "y": 1700,
+        "r": 150
+      },
+      {
+        "id": "roadEnd",
+        "x": 1700,
+        "y": 2550,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "rear",
+        "owner": 1,
+        "at": "clearing",
+        "units": [
+          {
+            "template": "u2050.Partisan",
+            "count": 8
+          },
+          {
+            "template": "u2050.Razor",
+            "count": 3
+          },
+          {
+            "template": "u2050.Gnat",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "kites",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Kite",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "squad1",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "squad2",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "sweep",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Mantis",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "closeKites",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Kite",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "closeWardens",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 6
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "leave",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "settle",
+        "kind": "primary",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "noose",
+            "seconds": {
+              "easy": 960,
+              "normal": 900,
+              "hard": 840
+            }
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "kiteOver",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 45
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "kites",
+            "at": "ridgeGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "kites",
+            "order": "move",
+            "to": "clearing"
+          },
+          {
+            "type": "camera",
+            "to": "marlPit"
+          },
+          {
+            "type": "say",
+            "line": "smoke"
+          }
+        ]
+      },
+      {
+        "id": "panEast",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 52
+          }
+        ],
+        "do": [
+          {
+            "type": "camera",
+            "to": "millrace"
+          },
+          {
+            "type": "say",
+            "line": "pockets"
+          }
+        ]
+      },
+      {
+        "id": "packed",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Caravan",
+            "count": 1
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "template": "u2050.Hideout",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "leave",
+            "state": "complete"
+          },
+          {
+            "type": "startTimer",
+            "timer": "sweepIn",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "packed"
+          },
+          {
+            "type": "say",
+            "line": "intercept"
+          }
+        ]
+      },
+      {
+        "id": "sweep",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "sweepIn"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "sweep",
+            "at": "ridgeGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "sweep",
+            "order": "move",
+            "to": "marlPit"
+          },
+          {
+            "type": "say",
+            "line": "sweep"
+          }
+        ]
+      },
+      {
+        "id": "sweepStrikes",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "marlPit",
+            "team": "sweep",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "sweep",
+            "order": "attackMove",
+            "to": "marlPit"
+          }
+        ]
+      },
+      {
+        "id": "hunt1",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 450
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "squad1",
+            "at": "roadEnd"
+          },
+          {
+            "type": "orderTeam",
+            "team": "squad1",
+            "order": "attackMove",
+            "to": "clearing"
+          },
+          {
+            "type": "say",
+            "line": "squad"
+          }
+        ]
+      },
+      {
+        "id": "hunt2",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 570
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "squad2",
+            "at": "roadEnd"
+          },
+          {
+            "type": "orderTeam",
+            "team": "squad2",
+            "order": "attackMove",
+            "to": "clearing"
+          }
+        ]
+      },
+      {
+        "id": "closing",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "noose"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "closeKites",
+            "at": "ridgeGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "closeKites",
+            "order": "move",
+            "to": "clearing"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "closeWardens",
+            "at": "roadEnd"
+          },
+          {
+            "type": "orderTeam",
+            "team": "closeWardens",
+            "order": "attackMove",
+            "to": "clearing"
+          },
+          {
+            "type": "camera",
+            "to": "clearing"
+          },
+          {
+            "type": "say",
+            "line": "closing"
+          }
+        ]
+      },
+      {
+        "id": "settledMarl",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "marlPit",
+            "player": 1,
+            "template": "u2050.Hideout",
+            "count": 1,
+            "forSeconds": 60,
+            "timer": "settleMarl"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "leave",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "settle",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "settledMill",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "millrace",
+            "player": 1,
+            "template": "u2050.Hideout",
+            "count": 1,
+            "forSeconds": 60,
+            "timer": "settleMill"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "leave",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "settle",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "burned",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "noose"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "any",
+              "of": [
+                {
+                  "type": "areaHas",
+                  "area": "marlPit",
+                  "player": 1,
+                  "template": "u2050.Hideout",
+                  "count": 1
+                },
+                {
+                  "type": "areaHas",
+                  "area": "millrace",
+                  "player": 1,
+                  "template": "u2050.Hideout",
+                  "count": 1
+                }
+              ]
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "settle",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "burned"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "noose",
+        "shown": true
+      },
+      {
+        "id": "sweepIn",
+        "shown": true
+      },
+      {
+        "id": "settleMarl",
+        "shown": true
+      },
+      {
+        "id": "settleMill",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "yard",
+        "owner": 1,
+        "template": "u2050.Camp",
+        "at": [
+          900,
+          560
+        ]
+      }
+    ],
+    "hash": 2466558632
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9b361684",
+      "62abfd7b",
+      "81bc9d6e",
+      "a7d5457f",
+      "9ae91075",
+      "68bd6c0b",
+      "4fc168db",
+      "b8c4ecc2",
+      "6e0249f6",
+      "48ac003b",
+      "6bdcc010",
+      "832faf75",
+      "a78f4d56",
+      "0ed0332c",
+      "2a1eb060",
+      "30e51ffd",
+      "626cbc00",
+      "2b203126",
+      "b4b3a297",
+      "f1f9676c",
+      "5be35878",
+      "241d4b31",
+      "293eca59",
+      "e99b41fc",
+      "5f5a39a4",
+      "1a647b75",
+      "c9d5d161",
+      "d0025baa",
+      "3a573932",
+      "0fa1de96",
+      "a6a74325",
+      "a142f053",
+      "d4863b4a",
+      "0a177503",
+      "d7d64f06",
+      "39ec6354",
+      "b28dccd6",
+      "dfd8b4a0",
+      "e08e533c",
+      "8415e2f4",
+      "f9fbe444",
+      "78a356a6",
+      "09f27f48",
+      "c4df5e90",
+      "0d399f9f",
+      "04794dab",
+      "9a3fd680",
+      "c34c1a43",
+      "d1e09291",
+      "c5e2cc75",
+      "c70ca53a",
+      "a4a12376",
+      "0c95aa6f",
+      "96b2b179"
+    ],
+    "controllers": [
+      "be45fdde",
+      "1e8c0a53",
+      "ca2585f1",
+      "36a37cd8",
+      "d73000b1",
+      "7619c6b1",
+      "8140bccc",
+      "d4a59503",
+      "080735f3",
+      "943020df",
+      "ce8a5986",
+      "62daa959",
+      "fc00d402",
+      "fd3af145",
+      "c58a745d",
+      "a1475e4f",
+      "dcb82c43",
+      "e06a92b5",
+      "49a48641",
+      "2318b17d",
+      "35dc6073",
+      "9a44554c",
+      "a7f752ad",
+      "b0d22627",
+      "4dce0c8c",
+      "9a67d1ab",
+      "5416fcff",
+      "42ba82e6",
+      "e28d1dfd",
+      "b8203bd2",
+      "4eacd271",
+      "b0678e9f",
+      "a65fe802",
+      "6aa8853e",
+      "0287db9c",
+      "024deee0",
+      "b63c4cf5",
+      "ed55f000",
+      "75726d75",
+      "939aed64",
+      "1ada486c",
+      "78ef0953",
+      "7cebdbc6",
+      "23181dd5",
+      "4481519a",
+      "04ca3e10",
+      "3c035307",
+      "5815915c",
+      "a30e34d8",
+      "5b650c08",
+      "38c9b982",
+      "d227a2d6",
+      "050673f7",
+      "de0f46ae"
+    ]
+  }
+}

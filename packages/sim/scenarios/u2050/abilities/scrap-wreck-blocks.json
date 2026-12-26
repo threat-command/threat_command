@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.scrap-wreck-blocks",
+  "description": "Fray Scrap: the Kiln Ram (b) is destroyed at (700, 500) at tick 5 and leaves a wreck there. A Rattler (a) at (500, 500) is ordered to the wreck's own place at tick 10. The wreck is an obstacle: the Rattler cannot stand on it, so it comes to rest beside it at about (730, 530), 42.4 from the order's point, where without a wreck it would arrive at (700, 500) and fail this check. Fails when the wreck does not block.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rattler",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "rattler"
+      ],
+      "to": [
+        700,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "rattler",
+      "near": [
+        730,
+        530
+      ],
+      "within": 4
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a12104e7",
+      "68cdeacf",
+      "cc1020d0",
+      "a6503979",
+      "0cbef461",
+      "4cf7c082",
+      "b9b91859",
+      "af5dfd45",
+      "88abbc09",
+      "2d18c02b",
+      "f498991d",
+      "03b7b713",
+      "88ad85c1",
+      "c6c99597"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.anvil-crush-wall",
+  "description": "FI-6b-1 proof (the Anvil's dozer blade): a Kiln Anvil at (500, 500) is ordered at tick 5 to the place of an Argent wall at (700, 500). BASIS: crusher level 3 against a wall of crushable level 2: the blade flattens it as the Anvil comes up to it. The wall is dead by tick 400. Fails when the blade is gone, or the Anvil's crusher level is only 2 (the wall stands). The order is a move to (900, 500), 200 beyond the wl at (700, 500), so the path runs through it (until the turret slot of 2026-12-12 an order to the wl own place passed only because the hull swung over it while aiming at it). The kill must be the blade: a crush damage event on it, and not one shot fired by the Anvil.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 69,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wl",
+      "template": "u2050.ArgentWall",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "an"
+      ],
+      "to": [
+        900,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "wl",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "wl",
+        "damageType": "crush"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "an"
+      },
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "64027a8e",
+      "e2013dea",
+      "504becd5",
+      "5db417e9",
+      "72b20327",
+      "8a474006",
+      "8649937c",
+      "7170b726",
+      "855818c2",
+      "5927c3ad",
+      "dfd7e257",
+      "9f80ed63",
+      "02106952"
+    ]
+  }
+}

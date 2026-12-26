@@ -1,0 +1,122 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-civilian-collapse",
+  "description": "A civilian bank (fx.B.Bank, height 100, StructureCollapse: delay 500..1000 ms = 15..30 ticks, damping 0) is killed at tick 10. It stays in the world as a ruin and sinks by its own height. INDEPENDENT BASIS (StructureCollapseUpdate.cpp:170-272): update k lowers it by (k-1) a with a = gravity (1 - damping) = 64 / 900 = 0.0711; it has sunk its own height at k = 54 (a * 53 * 54 / 2 = 101.7 >= 100, 52 * 53 gives 98.1), so the FINAL list runs 53 updates after the sink starts, which is 15..30 ticks after the death: 68..83 ticks after it (the unit test CV1 pins the altitude). The INITIAL list goes off at death. A ranger garrisoned inside walks out alive (DamagePercentToUnits default 0).",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bank",
+      "template": "fx.B.Bank",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "fx.Ranger",
+      "owner": "china",
+      "pos": [
+        550,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "bank"
+    },
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "bank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "ocl": "fx.B.OclInitial"
+      },
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "bank"
+        }
+      },
+      "to": {
+        "event": "oclRequested",
+        "where": {
+          "ocl": "fx.B.OclFinal"
+        }
+      },
+      "min": 68,
+      "max": 83
+    },
+    {
+      "check": "alive",
+      "ref": "ranger"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e75eaed9",
+      "9bc49b1c",
+      "82faf1a7",
+      "bd27cbb1",
+      "996952ff",
+      "fb210682"
+    ]
+  }
+}

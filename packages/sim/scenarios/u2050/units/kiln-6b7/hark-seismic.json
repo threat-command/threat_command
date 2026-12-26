@@ -1,0 +1,343 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.kiln.hark-seismic",
+  "description": "FI-6b-7 proof (the Hark's seismic detector, docs/components/stealth-detector.md). A Kiln Hark stands at (100, 500). An Argent Shade (stealthed in flight) flies back and forth 200 to 300 away, an Argent Kite hovers still 250 away (stealthed while still), and a second Shade flies 1,000 away. (The map is 1,200 wide and the whole setup sits 400 west of where it stood: the far Shade's orders, at x 1,700, were off the map, and since aircraft take separate holding spots (2026-12-12) an off-map order is pulled to the nearest spot on the map, which put it in the Hark's range.) BASIS: the Hark finds only MOVING stealthed units within 500. The flying Shade is detected at tick 200, the still Kite stays stealthed, and the far Shade stays stealthed. Fails when the Hark's detector loses movingOnly (Kite still stealthed fails: it is detected) or its range falls under 300 (the Shade stays stealthed).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hk",
+      "template": "u2050.Hark",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sh",
+      "template": "u2050.Shade",
+      "owner": "b",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "kt",
+      "template": "u2050.Kite",
+      "owner": "b",
+      "pos": [
+        100,
+        750
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shFar",
+      "template": "u2050.Shade",
+      "owner": "b",
+      "pos": [
+        1300,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        300
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        300
+      ]
+    },
+    {
+      "tick": 65,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "tick": 65,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        700
+      ]
+    },
+    {
+      "tick": 125,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        300
+      ]
+    },
+    {
+      "tick": 125,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        300
+      ]
+    },
+    {
+      "tick": 185,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "tick": 185,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        700
+      ]
+    },
+    {
+      "tick": 245,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        300
+      ]
+    },
+    {
+      "tick": 245,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        300
+      ]
+    },
+    {
+      "tick": 305,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "tick": 305,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        700
+      ]
+    },
+    {
+      "tick": 365,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        300
+      ]
+    },
+    {
+      "tick": 365,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        300
+      ]
+    },
+    {
+      "tick": 425,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sh"
+      ],
+      "to": [
+        300,
+        700
+      ]
+    },
+    {
+      "tick": 425,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "shFar"
+      ],
+      "to": [
+        1300,
+        700
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "sh",
+      "is": "detected",
+      "atTick": 200
+    },
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "kt",
+      "is": "stealthed",
+      "atTick": 200
+    },
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "shFar",
+      "is": "stealthed",
+      "atTick": 200
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "sh",
+        "detector": "hk"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "kt"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "shFar"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ef253d4d",
+      "d6e97f91",
+      "9f57cd4b",
+      "eb21b086",
+      "1939e617",
+      "5e4625af",
+      "84a3bf54",
+      "72a65a29",
+      "e3f6015e",
+      "788c0f47",
+      "6a6925db",
+      "1235fa4b",
+      "b984b1b3"
+    ]
+  }
+}

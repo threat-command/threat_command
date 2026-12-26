@@ -1,0 +1,154 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-hacker-disable",
+  "description": "The real Hacker (SpecialAbilityHackerDisableBuilding: StartAbilityRange 150, UnpackTime 7,300 ms = 219 ticks, PreparationTime 3,000 ms = 90, PersistentPrepTime 333 ms = 10, EffectDuration 2,000 ms = 60; ReloadTime 500 ms = 15) is ordered at tick 20 against an America Barracks 100 away. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp, a persistent ability): the order is taken in the step of tick 21; the unpack ends at 20 + 1 + 1 + 219 = 241 (power fired once), the preparation counts 90 more and the Barracks is disabled (hacked) in the update of tick 331 and again every 10 ticks (the last renewal before the Hacker dies is 591); he is killed in the step of tick 601: the renewal of tick 591 set the disable to run to tick 651, so the Barracks is still disabled at tick 650 and free at tick 651.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hk",
+      "template": "zh.ChinaInfantryHacker",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 20,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "hk"
+      ],
+      "power": "zh.SpecialAbilityHackerDisableBuilding",
+      "target": "bld"
+    },
+    {
+      "tick": 600,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "hk"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 241
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": false,
+      "atTick": 330
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": true,
+      "atTick": 331
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": true,
+      "atTick": 500
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": true,
+      "atTick": 650
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": false,
+      "atTick": 651
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3792280f",
+      "573058e6",
+      "7ef34532",
+      "c049a02e",
+      "2bcb0ad6",
+      "d038ea5e",
+      "1713755e",
+      "2d9a8a0e",
+      "3dd94601",
+      "8fadfd73",
+      "fb93f19d",
+      "c0ce86e7",
+      "9850821b",
+      "4a4b231f",
+      "7e930e1b",
+      "2c643960",
+      "d02ea48e",
+      "3792c00b",
+      "3751258d",
+      "a19cb729",
+      "5ce866a0",
+      "8dbc1c3d",
+      "577b65e4"
+    ]
+  }
+}

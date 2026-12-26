@@ -1,0 +1,244 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.jack-override",
+  "description": "FI-6c-3 proof (the Jack's Override, docs/components/blink-override.md): a Fray Jack (j) turns a Null Directive Stalker (st) 100 away at tick 1400, after its 45 second reload. For 30 seconds the Stalker is Fray's (owner a at tick 1850, the middle of the turn); at tick 2300 it goes back to the Null Directive (owner b at tick 2400). A second Jack (j2) orders the Null Directive Sabre (sb), which has no `machine` kind, and the verdict refuses it (one commandRejected, the Sabre stays Null Directive's). Fails when the Stalker carries no `machine` kind (its owner never changes), when the Jack's verdict takes any kind (the Sabre is turned), and when the Stalker does not go back.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 81,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "j",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "j2",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "st"
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j2"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "sb"
+    }
+  ],
+  "run": {
+    "maxTicks": 2500
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "b",
+      "atTick": 1390
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "a",
+      "atTick": 1850
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "b",
+      "atTick": 2400
+    },
+    {
+      "check": "owner",
+      "ref": "sb",
+      "is": "b",
+      "atTick": 1450
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_JackJackOverride"
+      },
+      "minTick": 1400,
+      "maxTick": 1402
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "st",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "sb",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4625721f",
+      "82f1d54c",
+      "7a4263a6",
+      "b2336250",
+      "60944b26",
+      "eaed567c",
+      "56f2fe07",
+      "f39f826b",
+      "289891b6",
+      "2d378072",
+      "7a4b0eee",
+      "d7a3d8b9",
+      "60d84fe9",
+      "982e13c1",
+      "9d94aa84",
+      "ab0fdc58",
+      "52b5a5e1",
+      "50937521",
+      "f9e958f0",
+      "ad0cc2d7",
+      "b821af7a",
+      "027072ad",
+      "349eda2c",
+      "8f89d13b",
+      "c8df25ae",
+      "e66e57b4",
+      "7f4c178d",
+      "db86332b",
+      "e3c95a20",
+      "afe59d15",
+      "fa08d577",
+      "d195914c",
+      "13ce7f94",
+      "8a4c798d",
+      "237a400f",
+      "4ab36c0b",
+      "0c64d504",
+      "6297cd18",
+      "51841fe1",
+      "12597b89",
+      "7d76bb96",
+      "fd9bfd76",
+      "742f7bba",
+      "6f31bbff",
+      "d7400de5",
+      "ead71f26",
+      "c9a00eec",
+      "8b32a528",
+      "9f8aab20",
+      "839276c3",
+      "3dd20dcf",
+      "34504008",
+      "23255b3c",
+      "30bbacaf",
+      "aa43a6fb",
+      "4e4f150a",
+      "f05f4e3a",
+      "83a4f979",
+      "ca31b751",
+      "d91a58b1",
+      "579d9ea8",
+      "4e908242",
+      "2125ee51",
+      "20e561c7",
+      "f9b74a51",
+      "caf6c84d",
+      "dc04e81a",
+      "6df0fcb2",
+      "84b8c3ca",
+      "9cc0c9fc",
+      "8d6282ee",
+      "10dc5f66",
+      "1f088f25",
+      "bd49f64f",
+      "53a1bb99",
+      "788a2566",
+      "b15f78f7",
+      "5c9cb5e0",
+      "8b50c10a",
+      "071f9b54",
+      "e5a7af8c",
+      "76e40f62",
+      "88a82eb8"
+    ]
+  }
+}

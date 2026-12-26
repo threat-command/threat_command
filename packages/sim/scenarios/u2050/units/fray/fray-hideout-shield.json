@@ -1,0 +1,194 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-hideout-shield",
+  "description": "FI-6c-13b proof (the Hideout's Base Stealth shield, docs/components/pack-unpack.md). A Fray Hideout buys Base Stealth ($1,000, 20 s): Argent sees it at tick 100 and obscured from tick 700. Told to pack at tick 700 it is a Caravan at tick 880, which Argent sees (the shield is lost with the structure: the Caravan has no shield). Told to unpack at tick 1000 it is a Hideout again at tick 1180 and Argent sees it obscured again (the object upgrade is given back and is not bought again: one upgradeCompleted). Fails when the Hideout's pack does not carry: the Hideout is never obscured again.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 132,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 3000,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "upgrade",
+      "objects": [
+        "hq"
+      ],
+      "upgrade": "u2050.Upgrade_BaseStealth"
+    },
+    {
+      "tick": 700,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    },
+    {
+      "tick": 1000,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_CaravanUnpack"
+    }
+  ],
+  "run": {
+    "maxTicks": 1400
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "visible",
+      "atTick": 100
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "obscured",
+      "atTick": 690
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "visible",
+      "atTick": 900
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "visible",
+      "atTick": 1100
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "obscured",
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Hideout",
+      "min": 1,
+      "max": 1,
+      "atTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "upgradeCompleted",
+      "where": {
+        "upgrade": "u2050.Upgrade_BaseStealth"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3849b04e",
+      "3ad98ac4",
+      "836990a6",
+      "feb7acad",
+      "a6cbaa94",
+      "510a2a7b",
+      "42cf79dd",
+      "ed1254cb",
+      "dc8d2250",
+      "93f68ac8",
+      "cd5ddab7",
+      "9c317ab7",
+      "686c4a78",
+      "3c24021d",
+      "cd442e3a",
+      "f5639b6b",
+      "e2da7770",
+      "24b0467c",
+      "7acc8c3a",
+      "461ab3a8",
+      "4b9ddce5",
+      "47bfd8dc",
+      "931eb703",
+      "6afd327a",
+      "21b5c492",
+      "c78e52c3",
+      "da2d071b",
+      "daa4ae17",
+      "b92c9bd3",
+      "ab79d0ec",
+      "082ebcf3",
+      "cf2a5cde",
+      "f17b165c",
+      "1ea53e77",
+      "d29e13f6",
+      "7d1a9550",
+      "f5586e52",
+      "1b96a3f0",
+      "f958b456",
+      "44192741",
+      "097bc212",
+      "364328fc",
+      "df1e345c",
+      "c5b1600e",
+      "75a15b1f",
+      "beb5e6dd"
+    ]
+  }
+}

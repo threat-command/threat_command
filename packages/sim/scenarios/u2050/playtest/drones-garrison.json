@@ -1,0 +1,149 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.drones-garrison",
+  "description": "Reports 20261023-221521 and 221708 (the Conductor's drones are on the ground and stick by buildings). A Conductor garrisons a Blockhouse (FI-6a-1: the Rail Battery lost its garrison; the Blockhouse is the garrisonable building, owned by the Argent player for this proof) while a spare Swarm Drone stands in the open. BASIS: a drone is an aircraft: it holds 22 units of altitude (two at the guard-point rules of slaved.md R3 are in tests/u2050/playtest-2026-10-23.test.ts), and a flying drone goes to its master's guard point over the building and settles there (docs/components/slaved.md R3), where a ground drone kept trying to walk into the building's footprint; and the Conductor, no longer jostled by its drones, gets in. Fails when the drones are ground units again: the Conductor is not inside and they are still on the move.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "rb",
+      "template": "u2050.Blockhouse",
+      "owner": "a",
+      "pos": [
+        700,
+        500
+      ]
+    },
+    {
+      "ref": "cd",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "dr",
+      "template": "u2050.SwarmDrone",
+      "owner": "a",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "dr2",
+      "template": "u2050.SwarmDrone",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "cd"
+      ],
+      "target": "rb"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "cd",
+      "near": [
+        700,
+        500
+      ],
+      "within": 5
+    },
+    {
+      "check": "altitude",
+      "ref": "dr",
+      "fromTick": 100,
+      "min": 15,
+      "max": 30
+    },
+    {
+      "check": "altitude",
+      "ref": "dr2",
+      "fromTick": 100,
+      "min": 15,
+      "max": 30
+    },
+    {
+      "check": "position",
+      "ref": "dr2",
+      "near": [
+        200,
+        200
+      ],
+      "within": 5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "637827db",
+      "78f6d804",
+      "f22be4d5",
+      "b1a038dd",
+      "171b059d",
+      "c3756f1d",
+      "415b651c",
+      "6e4c8635",
+      "8be0b64a",
+      "79735f0e",
+      "7c261a8a",
+      "1399cebc",
+      "fb6743b5",
+      "959a875f",
+      "2ee075ed",
+      "07b71d88",
+      "f1c033ef",
+      "c6e3c6a8",
+      "9dd178b2",
+      "b851fae0"
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.null-directive.nd-core-survives-reactors-lost",
+  "description": "D5 (FI-8 C4a) proof, other side: the Null Directive keeps its Core and loses both Reactors at tick 100; it is not defeated and no game ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 205,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "n"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "n",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        900,
+        600
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "r1",
+        "r2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "n",
+      "template": "u2050.Core",
+      "min": 1,
+      "max": 1,
+      "atTick": 250
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1985e2ef",
+      "1ae9e97a",
+      "ecb0e810",
+      "a5cbf10d",
+      "8d515733",
+      "88d3454b",
+      "21752c09",
+      "64adea0f",
+      "5244bf49",
+      "5da54fd9"
+    ]
+  }
+}

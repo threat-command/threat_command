@@ -1,0 +1,257 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.fray-wreck-cover",
+  "description": "Wreck cover (docs/plans/2050-faction-identity.md section 6, FI-5f; FI-4's open wreck cover, for every faction): infantry within 40 of a wreck's edge take 60 percent of the small-arms damage they take in the open. A Fray Ram (dead, b) is destroyed at tick 2 and leaves a wreck at (600, 700) (bounding radius 17.2). Five unarmed infantry each have a Fray Partisan (b, a small-arms rifle) 60 away ordered to shoot them at tick 30, so every pair is hit the same way: a Fray Tinker 30 from the wreck's middle (13 from its edge) and a Null Directive Audit (a machine: its own armour) beside it each lose 60 percent of what the same infantry lose in the open far from it (Tinker at (1000, 700), Audit at (1600, 700)), and a Tinker at (665, 700), 47.8 from the edge and so outside 40, loses what the open one loses. Fails when no wreck gives cover, when cover reaches past 40, when it is Fray-only, or when the machine armour has no cover.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 31,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        600,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tCover",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        630,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sCover",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        630,
+        760
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tOpen",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        1000,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sOpen",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        1000,
+        760
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tEdge",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        665,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sEdge",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        665,
+        760
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "mCover",
+      "template": "u2050.Audit",
+      "owner": "d",
+      "pos": [
+        600,
+        655
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "smCover",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        600,
+        595
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "mOpen",
+      "template": "u2050.Audit",
+      "owner": "d",
+      "pos": [
+        1600,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "smOpen",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        1600,
+        760
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 30,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "sCover"
+      ],
+      "target": "tCover"
+    },
+    {
+      "tick": 30,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "sOpen"
+      ],
+      "target": "tOpen"
+    },
+    {
+      "tick": 30,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "sEdge"
+      ],
+      "target": "tEdge"
+    },
+    {
+      "tick": 30,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "smCover"
+      ],
+      "target": "mCover"
+    },
+    {
+      "tick": 30,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "smOpen"
+      ],
+      "target": "mOpen"
+    }
+  ],
+  "run": {
+    "maxTicks": 90
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "tCover",
+      "min": 62.67,
+      "max": 62.77
+    },
+    {
+      "check": "health",
+      "ref": "tOpen",
+      "min": 51.15,
+      "max": 51.25
+    },
+    {
+      "check": "health",
+      "ref": "tEdge",
+      "min": 51.15,
+      "max": 51.25
+    },
+    {
+      "check": "health",
+      "ref": "mCover",
+      "min": 72.67,
+      "max": 72.77
+    },
+    {
+      "check": "health",
+      "ref": "mOpen",
+      "min": 61.15,
+      "max": 61.25
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a9e3db39",
+      "cd8d1ea5",
+      "97905073"
+    ]
+  }
+}

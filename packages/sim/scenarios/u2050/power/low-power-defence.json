@@ -1,0 +1,285 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.low-power-defence",
+  "description": "Low power proof (report 20261025-190334 'I'm over power limits, but nothing happened'): an Argent Interceptor is a powered structure (assignments.json `powered`: the kind `powered`, as Zero Hour's Patriot has it, and it draws 1 power itself). A Fusion Plant makes 6; the base draws 5, so the Interceptor fires at a Kiln Command Bunker 200 away: a clip of four, one every 45 ticks, then a 5 s refill (12 s until 2026-12-12), so eight shots in 600 ticks: four from tick 31, four from tick 316 (FI-6a-1: the capacitor clip). At tick 600 an unfinished Flight Deck is completed (debug.complete): the base draws 7 against 6, the player is browned out (radar off, the Interceptor disabled 'underpowered') and the Interceptor fires nothing from tick 600 to 1199; at tick 1200 the Flight Deck is destroyed, power is back, the radar returns and the Interceptor resumes at once: nine shots from 1200 to 1800 (four from tick 1200, four from 1485, one at 1770). BASIS: Player::onPowerBrownOutChange (Player.cpp:3256) sets DISABLED_UNDERPOWERED on every KINDOF_POWERED object, docs/components/power.md. Fails when the Interceptor is not powered (it fires through the brown-out), and when the brown-out does not disable powered objects.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "ic",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        100,
+        300
+      ]
+    },
+    {
+      "ref": "op",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "x1",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        100,
+        700
+      ],
+      "complete": false
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "x1"
+      ]
+    },
+    {
+      "tick": 1200,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "x1"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 590
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": true,
+      "atTick": 590
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": false,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": true,
+      "atTick": 1300
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 590
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ic"
+      },
+      "minTick": 1,
+      "maxTick": 599,
+      "count": 8
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ic"
+      },
+      "minTick": 600,
+      "maxTick": 1199,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ic"
+      },
+      "minTick": 1200,
+      "maxTick": 1800,
+      "count": 9
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "251067bd",
+      "527ebc23",
+      "13a498da",
+      "92a05ebb",
+      "e09fecbd",
+      "068a5d85",
+      "b97882e4",
+      "1d3fe179",
+      "f524a959",
+      "6b10e14a",
+      "1f5f5d36",
+      "c86f32cd",
+      "5ac7e355",
+      "b77fda11",
+      "620b0c76",
+      "c83599e2",
+      "a91bf71d",
+      "e109c662",
+      "d01ab70e",
+      "c627e35b",
+      "ab1b66f1",
+      "6b252a73",
+      "5b4856a9",
+      "7ec7fc93",
+      "2fd54231",
+      "026d94db",
+      "7627b2b9",
+      "79280e53",
+      "032b6cf1",
+      "68b9d22b",
+      "24de42a9",
+      "42e5f80b",
+      "e024e4c1",
+      "532f74ef",
+      "942a4724",
+      "afff6ea6",
+      "c2599108",
+      "e036bfd2",
+      "7bf11660",
+      "4871068b",
+      "abe5dd81",
+      "4c35d803",
+      "aa6a842a",
+      "b2c98f38",
+      "23d83bf5",
+      "da839765",
+      "302d2170",
+      "ec49ee9f",
+      "f94ccf65",
+      "ddb720aa",
+      "ac6b7c09",
+      "2927591e",
+      "e3acbb80",
+      "6f89de30",
+      "7c5a9885",
+      "771b76be",
+      "31d9f824",
+      "7e8f0f30",
+      "c979622c",
+      "042c5491"
+    ]
+  }
+}

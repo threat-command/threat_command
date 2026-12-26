@@ -1,0 +1,100 @@
+/*
+  The promotion pick (generals P1, promotionCards.ts): at a rank-up the cards the person can buy slide in at the right edge, over the field and above the bar, while the match
+  keeps running. A column, not a dialog: the deck takes no clicks outside its plates, never reaches the middle of the field, the minimap or the command plate, and sits
+  above the Rank button. Read top down: whose promotion and which rank, then each card as its power's picture, its name, what it does in a line, the key that takes it and
+  its cooldown; the sentence is whole, never cut, as its numbers are what a player chooses on. The plates are the bar's own (graphite, hairline edge, lit top edge, the theme's one radius); the faction's band runs along the head and its lamp marks the
+  kicker; signal orange marks only what can be taken now (the pointer, keyboard focus, the waiting tag). Sizes are screen units with pixel floors, so a 1366 x 768 laptop
+  keeps the words readable in a fight.
+*/
+:root[data-game-theme="u2050"] .pc-deck {
+  --u: var(--sh-u);
+  --pc-art: max(52px, calc(var(--u) * 68));
+  position: absolute; z-index: 6; right: calc(var(--u) * 12);
+  bottom: calc(var(--hud-h) + max(48px, calc(var(--u) * 60)));
+  /* wide enough that the longest card sentence (a unit card's, about 115 characters) takes three lines at 1366 x 768 and at 1920 x 1080 */
+  width: max(340px, calc(var(--u) * 400));
+  max-height: calc(100% - var(--hud-h) - max(48px, calc(var(--u) * 60)) - max(64px, calc(var(--u) * 96)));
+  display: flex; flex-direction: column; gap: max(6px, calc(var(--u) * 8));
+  box-sizing: border-box; pointer-events: none;
+  font: 400 max(12px, calc(var(--u) * 14)) / 1.4 var(--ed-font); color: var(--ed-ink-2); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+:root[data-game-theme="u2050"] .pc-deck[hidden] { display: none; }
+:root[data-game-theme="u2050"] .pc-deck *, :root[data-game-theme="u2050"] .pc-deck *::before, :root[data-game-theme="u2050"] .pc-deck *::after { box-sizing: border-box; }
+:root[data-game-theme="u2050"] .pc-deck > * { pointer-events: auto; }
+
+/* the head: lamp and "Promotion", the waiting tag, the rank, one line of what to do */
+:root[data-game-theme="u2050"] .pc-head {
+  position: relative; padding: max(10px, calc(var(--u) * 14)) max(12px, calc(var(--u) * 16)) max(10px, calc(var(--u) * 12));
+  background: rgba(26, 27, 30, 0.96); border: 1px solid var(--hud-edge); border-top-color: var(--hud-edge-top); border-radius: var(--ed-radius); box-shadow: var(--ed-shadow);
+}
+:root[data-game-theme="u2050"] .pc-deck[data-faction] .pc-head::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: max(3px, calc(var(--u) * 4)); background: var(--band); opacity: 0.9; border-radius: var(--ed-radius) var(--ed-radius) 0 0; }
+:root[data-game-theme="u2050"] .pc-head__row { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 10); }
+:root[data-game-theme="u2050"] .pc-kicker {
+  display: inline-flex; align-items: center; gap: calc(var(--u) * 8);
+  font-weight: 700; font-size: max(11px, calc(var(--u) * 12)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-2);
+}
+:root[data-game-theme="u2050"] .pc-deck[data-faction] .pc-kicker::before { content: ""; flex: none; width: max(7px, calc(var(--u) * 8)); height: max(7px, calc(var(--u) * 8)); background: var(--faction); }
+:root[data-game-theme="u2050"] .pc-waiting {
+  flex: none; display: inline-flex; align-items: center; height: max(18px, calc(var(--u) * 22)); padding: 0 calc(var(--u) * 7);
+  border: 1px solid currentColor; border-radius: var(--ed-radius); color: var(--ed-accent);
+  font-weight: 700; font-size: max(10px, calc(var(--u) * 11)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+}
+:root[data-game-theme="u2050"] .pc-title {
+  margin: calc(var(--u) * 6) 0 0; font-weight: 800; font-size: max(20px, calc(var(--u) * 28)); line-height: 1; font-stretch: var(--sh-stretch-display);
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--ed-ink);
+}
+:root[data-game-theme="u2050"] .pc-sub { margin: calc(var(--u) * 6) 0 0; font-size: max(12px, calc(var(--u) * 13)); color: var(--ed-ink-2); }
+
+/* a card: picture, then the name, what it does, and the key and the cooldown */
+:root[data-game-theme="u2050"] .pc-card {
+  position: relative; flex: none; display: grid; grid-template-columns: var(--pc-art) minmax(0, 1fr); align-items: start; gap: max(10px, calc(var(--u) * 14));
+  width: 100%; margin: 0; padding: max(10px, calc(var(--u) * 12)); text-align: left;
+  background: var(--ed-panel); border: 1px solid var(--hud-edge); border-top-color: var(--hud-edge-top); border-radius: var(--ed-radius); box-shadow: var(--ed-shadow);
+  color: var(--ed-ink-2); font: inherit; cursor: pointer;
+  transition: border-color var(--sh-fast) var(--sh-ease), background var(--sh-fast) var(--sh-ease), transform var(--sh-fast) var(--sh-ease);
+}
+:root[data-game-theme="u2050"] .pc-card:hover { border-color: var(--ed-accent); background: var(--ed-panel-2); transform: translateX(calc(var(--u) * -4)); }
+:root[data-game-theme="u2050"] .pc-card:focus-visible { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+:root[data-game-theme="u2050"] .pc-card:active { transform: translateX(calc(var(--u) * -2)); }
+:root[data-game-theme="u2050"] .pc-card--taken { border-color: var(--ed-accent); background: var(--ed-accent-soft); }
+
+:root[data-game-theme="u2050"] .pc-art { display: grid; place-items: center; width: var(--pc-art); height: var(--pc-art); overflow: hidden; background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); }
+:root[data-game-theme="u2050"] .pc-art > canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+:root[data-game-theme="u2050"] .pc-art__ph { font-weight: 800; font-size: max(20px, calc(var(--u) * 26)); font-stretch: var(--sh-stretch-display); color: var(--ed-ink-3); }
+
+:root[data-game-theme="u2050"] .pc-body { display: flex; flex-direction: column; gap: calc(var(--u) * 4); min-width: 0; }
+:root[data-game-theme="u2050"] .pc-name {
+  font-weight: 700; font-size: max(15px, calc(var(--u) * 19)); line-height: 1.15; font-stretch: var(--sh-stretch-label); color: var(--ed-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:root[data-game-theme="u2050"] .pc-line {
+  /* the whole sentence, never cut: the numbers a player chooses on are at its end ("(600 shield) ... ($1,100)") */
+  font-size: max(12px, calc(var(--u) * 14)); line-height: 1.35; color: var(--ed-ink-2); text-wrap: pretty;
+}
+:root[data-game-theme="u2050"] .pc-foot { display: flex; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 4); }
+:root[data-game-theme="u2050"] .pc-key {
+  display: inline-flex; align-items: center; height: max(17px, calc(var(--u) * 20)); padding: 0 calc(var(--u) * 6); border: 1px solid var(--sh-rule-3); border-radius: var(--ed-radius);
+  font: 600 max(10px, calc(var(--u) * 11)) / 1 var(--ed-font); letter-spacing: 0.02em; color: var(--ed-ink-2); background: var(--ed-panel-2);
+}
+:root[data-game-theme="u2050"] .pc-card:hover .pc-key, :root[data-game-theme="u2050"] .pc-card:focus-visible .pc-key { border-color: var(--ed-accent-line); color: var(--ed-ink); }
+:root[data-game-theme="u2050"] .pc-cool { font-size: max(11px, calc(var(--u) * 12)); color: var(--ed-ink-3); }
+
+/* the slide: in from the right edge, the head first and each card a beat later; out quicker than in */
+:root[data-game-theme="u2050"] .pc-deck--in > * { animation: pc-in 260ms var(--sh-ease) both; }
+:root[data-game-theme="u2050"] .pc-deck--in > .pc-card { animation-delay: calc(60ms + var(--pc-i, 0) * 55ms); }
+:root[data-game-theme="u2050"] .pc-deck--out > * { animation: pc-out 160ms ease-in both; pointer-events: none; }
+@keyframes pc-in { from { opacity: 0; transform: translateX(calc(100% + 24px)); } }
+@keyframes pc-out { to { opacity: 0; transform: translateX(32px); } }
+
+/* a short window: the deck keeps its words and drops the line under the rank */
+@media (max-height: 820px) {
+  :root[data-game-theme="u2050"] .pc-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-game-theme="u2050"] .pc-deck--in > * { animation-name: pc-fade-in; animation-duration: 120ms; animation-delay: 0ms; }
+  :root[data-game-theme="u2050"] .pc-deck--out > * { animation-name: pc-fade-out; animation-duration: 120ms; }
+  :root[data-game-theme="u2050"] .pc-card, :root[data-game-theme="u2050"] .pc-card:hover { transition: none; transform: none; }
+  @keyframes pc-fade-in { from { opacity: 0; } }
+  @keyframes pc-fade-out { to { opacity: 0; } }
+}

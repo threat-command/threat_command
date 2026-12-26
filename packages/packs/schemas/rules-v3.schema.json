@@ -1,0 +1,3656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.rules/3",
+  "type": "object",
+  "required": [
+    "schema",
+    "kind",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.rules/3"
+    },
+    "kind": {
+      "enum": [
+        "objects",
+        "weapons",
+        "armors",
+        "locomotors",
+        "upgrades",
+        "sciences",
+        "specialPowers",
+        "commandSets",
+        "commands",
+        "objectCreationLists",
+        "factions",
+        "gameData",
+        "crates",
+        "skirmishAi"
+      ]
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/objectEntryV3"
+          },
+          {
+            "$ref": "#/$defs/weaponEntry"
+          },
+          {
+            "$ref": "#/$defs/armorEntry"
+          },
+          {
+            "$ref": "#/$defs/locomotorEntry"
+          },
+          {
+            "$ref": "#/$defs/upgradeEntry"
+          },
+          {
+            "$ref": "#/$defs/scienceEntry"
+          },
+          {
+            "$ref": "#/$defs/specialPowerEntry"
+          },
+          {
+            "$ref": "#/$defs/commandSetEntry"
+          },
+          {
+            "$ref": "#/$defs/commandEntry"
+          },
+          {
+            "$ref": "#/$defs/objectCreationListEntryV2"
+          },
+          {
+            "$ref": "#/$defs/factionEntry"
+          },
+          {
+            "$ref": "#/$defs/gameDataEntryV3"
+          },
+          {
+            "$ref": "#/$defs/crateEntry"
+          },
+          {
+            "$ref": "#/$defs/skirmishAiEntry"
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "rulesFileV3",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "objects"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/objectEntryV3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "weapons"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/weaponEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "armors"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/armorEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "locomotors"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/locomotorEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "upgrades"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/upgradeEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "sciences"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/scienceEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "specialPowers"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/specialPowerEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "commandSets"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/commandSetEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "commands"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/commandEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "objectCreationLists"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/objectCreationListEntryV2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "factions"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/factionEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "gameData"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/gameDataEntryV3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "crates"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/crateEntry"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "skirmishAi"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/skirmishAiEntry"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "unmappedBlock": {
+      "type": "object",
+      "required": [
+        "block",
+        "entries"
+      ],
+      "properties": {
+        "block": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "unmappedBlock"
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "money",
+        "buildTimeSec"
+      ],
+      "properties": {
+        "money": {
+          "type": "integer"
+        },
+        "buildTimeSec": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "cost"
+    },
+    "objectCost": {
+      "type": "object",
+      "required": [
+        "money",
+        "buildTimeSec",
+        "refund"
+      ],
+      "properties": {
+        "money": {
+          "type": "integer"
+        },
+        "buildTimeSec": {
+          "type": "number"
+        },
+        "refund": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "objectCost"
+    },
+    "prereqObjects": {
+      "type": "object",
+      "required": [
+        "anyOfObjects"
+      ],
+      "properties": {
+        "anyOfObjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "prereqObjects"
+    },
+    "prereqScience": {
+      "type": "object",
+      "required": [
+        "science"
+      ],
+      "properties": {
+        "science": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "prereqScience"
+    },
+    "armorSet": {
+      "type": "object",
+      "required": [
+        "key",
+        "conditions",
+        "armor"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "armor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "armorSet"
+    },
+    "weaponSetWeapon": {
+      "type": "object",
+      "required": [
+        "slot",
+        "ref"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "primary",
+            "secondary",
+            "tertiary"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponSetWeapon"
+    },
+    "weaponSet": {
+      "type": "object",
+      "required": [
+        "key",
+        "conditions",
+        "weapons",
+        "shareReloadTime",
+        "lockSharedAcrossSets",
+        "unmapped"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weapons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weaponSetWeapon"
+          }
+        },
+        "shareReloadTime": {
+          "type": "boolean"
+        },
+        "lockSharedAcrossSets": {
+          "type": "boolean"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponSet"
+    },
+    "locomotorSet": {
+      "type": "object",
+      "required": [
+        "set",
+        "refs"
+      ],
+      "properties": {
+        "set": {
+          "enum": [
+            "normal",
+            "normalUpgraded",
+            "freefall",
+            "wander",
+            "panic",
+            "taxiing",
+            "supersonic",
+            "sluggish"
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "locomotorSet"
+    },
+    "componentV3": {
+      "type": "object",
+      "required": [
+        "key",
+        "type",
+        "config",
+        "unmapped"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "componentV3"
+    },
+    "vision": {
+      "type": "object",
+      "required": [
+        "range",
+        "shroudClearRange",
+        "revealToAllRange"
+      ],
+      "properties": {
+        "range": {
+          "type": "number"
+        },
+        "shroudClearRange": {
+          "type": "number"
+        },
+        "revealToAllRange": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "vision"
+    },
+    "energy": {
+      "type": "object",
+      "required": [
+        "production",
+        "bonus"
+      ],
+      "properties": {
+        "production": {
+          "type": "integer"
+        },
+        "bonus": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "energy"
+    },
+    "crush": {
+      "type": "object",
+      "required": [
+        "crusherLevel",
+        "crushableLevel"
+      ],
+      "properties": {
+        "crusherLevel": {
+          "type": "integer"
+        },
+        "crushableLevel": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "crush"
+    },
+    "experience": {
+      "type": "object",
+      "required": [
+        "value",
+        "required",
+        "trainable"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "trainable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "experience"
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "shape",
+        "majorRadius",
+        "minorRadius",
+        "height",
+        "small"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "sphere",
+            "cylinder",
+            "box"
+          ]
+        },
+        "majorRadius": {
+          "type": "number"
+        },
+        "minorRadius": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "small": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "geometry"
+    },
+    "fence": {
+      "type": "object",
+      "required": [
+        "width",
+        "xOffset"
+      ],
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "xOffset": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "fence"
+    },
+    "objectEntryV3": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "faction",
+        "general",
+        "category",
+        "kinds",
+        "cost",
+        "buildable",
+        "prerequisites",
+        "buildVariations",
+        "commandSet",
+        "vision",
+        "energy",
+        "transportSlots",
+        "crush",
+        "experience",
+        "geometry",
+        "armorSets",
+        "weaponSets",
+        "locomotorSets",
+        "buildCompletion",
+        "isForbidden",
+        "isPrerequisite",
+        "isBridge",
+        "factoryExitWidth",
+        "factoryExtraBibWidth",
+        "maxSimultaneousOfType",
+        "maxSimultaneousBySuperweaponRule",
+        "maxSimultaneousLinkKey",
+        "fence",
+        "skillPointValue",
+        "enterGuard",
+        "hijackGuard",
+        "components",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "faction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "general": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cost": {
+          "$ref": "#/$defs/objectCost"
+        },
+        "buildable": {
+          "enum": [
+            "yes",
+            "ignorePrerequisites",
+            "no",
+            "aiOnly"
+          ]
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/prereqObjects"
+              },
+              {
+                "$ref": "#/$defs/prereqScience"
+              }
+            ]
+          }
+        },
+        "buildVariations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commandSet": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vision": {
+          "$ref": "#/$defs/vision"
+        },
+        "energy": {
+          "$ref": "#/$defs/energy"
+        },
+        "transportSlots": {
+          "type": "integer"
+        },
+        "crush": {
+          "$ref": "#/$defs/crush"
+        },
+        "experience": {
+          "$ref": "#/$defs/experience"
+        },
+        "geometry": {
+          "$ref": "#/$defs/geometry"
+        },
+        "armorSets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/armorSet"
+          }
+        },
+        "weaponSets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weaponSet"
+          }
+        },
+        "locomotorSets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locomotorSet"
+          }
+        },
+        "buildCompletion": {
+          "enum": [
+            "appearsAtRallyPoint",
+            "placedByPlayer"
+          ]
+        },
+        "isForbidden": {
+          "type": "boolean"
+        },
+        "isPrerequisite": {
+          "type": "boolean"
+        },
+        "isBridge": {
+          "type": "boolean"
+        },
+        "factoryExitWidth": {
+          "type": "number"
+        },
+        "factoryExtraBibWidth": {
+          "type": "number"
+        },
+        "maxSimultaneousOfType": {
+          "type": "integer"
+        },
+        "maxSimultaneousBySuperweaponRule": {
+          "type": "boolean"
+        },
+        "maxSimultaneousLinkKey": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skillPointValue": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enterGuard": {
+          "type": "boolean"
+        },
+        "hijackGuard": {
+          "type": "boolean"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentV3"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "objectEntryV3"
+    },
+    "weaponDamage": {
+      "type": "object",
+      "required": [
+        "primary",
+        "primaryRadius",
+        "secondary",
+        "secondaryRadius",
+        "type",
+        "deathType"
+      ],
+      "properties": {
+        "primary": {
+          "type": "number"
+        },
+        "primaryRadius": {
+          "type": "number"
+        },
+        "secondary": {
+          "type": "number"
+        },
+        "secondaryRadius": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deathType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponDamage"
+    },
+    "delayRange": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "delayRange"
+    },
+    "weaponBonus": {
+      "type": "object",
+      "required": [
+        "condition",
+        "field",
+        "percent"
+      ],
+      "properties": {
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "percent": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponBonus"
+    },
+    "weaponScatter": {
+      "type": "object",
+      "required": [
+        "radius",
+        "vsInfantry",
+        "targetScalar",
+        "targets"
+      ],
+      "properties": {
+        "radius": {
+          "type": "number"
+        },
+        "vsInfantry": {
+          "type": "number"
+        },
+        "targetScalar": {
+          "type": "number"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point2"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponScatter"
+    },
+    "point2": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "point2"
+    },
+    "point3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "point3"
+    },
+    "targetPitch": {
+      "type": "object",
+      "required": [
+        "minDeg",
+        "maxDeg"
+      ],
+      "properties": {
+        "minDeg": {
+          "type": "number"
+        },
+        "maxDeg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "targetPitch"
+    },
+    "continuousFire": {
+      "type": "object",
+      "required": [
+        "oneShots",
+        "twoShots",
+        "coastMs"
+      ],
+      "properties": {
+        "oneShots": {
+          "type": "integer"
+        },
+        "twoShots": {
+          "type": "integer"
+        },
+        "coastMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "continuousFire"
+    },
+    "shockWave": {
+      "type": "object",
+      "required": [
+        "amount",
+        "radius",
+        "taperOff"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "taperOff": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "shockWave"
+    },
+    "historicBonus": {
+      "type": "object",
+      "required": [
+        "timeMs",
+        "radius",
+        "count",
+        "weapon"
+      ],
+      "properties": {
+        "timeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "radius": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weapon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "historicBonus"
+    },
+    "weaponEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "damage",
+        "range",
+        "minRange",
+        "projectile",
+        "projectileSpeed",
+        "delayBetweenShotsMs",
+        "clipSize",
+        "clipReloadMs",
+        "autoReload",
+        "preAttackDelayMs",
+        "preAttackType",
+        "radiusDamageAffects",
+        "targets",
+        "bonuses",
+        "scatter",
+        "targetPitch",
+        "projectileCollidesWith",
+        "shotsPerBarrel",
+        "autoReloadWhenIdleMs",
+        "acceptableAimDeltaDeg",
+        "damageDealtAtSelfPosition",
+        "radiusDamageAngleDeg",
+        "leechRange",
+        "continuousFire",
+        "minProjectileSpeed",
+        "scaleProjectileSpeed",
+        "shockWave",
+        "requestAssistRange",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "damage": {
+          "$ref": "#/$defs/weaponDamage"
+        },
+        "range": {
+          "type": "number"
+        },
+        "minRange": {
+          "type": "number"
+        },
+        "projectile": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectileSpeed": {
+          "type": "number"
+        },
+        "delayBetweenShotsMs": {
+          "$ref": "#/$defs/delayRange"
+        },
+        "clipSize": {
+          "type": "integer"
+        },
+        "clipReloadMs": {
+          "type": "integer"
+        },
+        "autoReload": {
+          "enum": [
+            "yes",
+            "no",
+            "returnToBase"
+          ]
+        },
+        "preAttackDelayMs": {
+          "type": "integer"
+        },
+        "preAttackType": {
+          "enum": [
+            "perShot",
+            "perAttack",
+            "perClip"
+          ]
+        },
+        "radiusDamageAffects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bonuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weaponBonus"
+          }
+        },
+        "scatter": {
+          "$ref": "#/$defs/weaponScatter"
+        },
+        "targetPitch": {
+          "$ref": "#/$defs/targetPitch"
+        },
+        "projectileCollidesWith": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shotsPerBarrel": {
+          "type": "integer"
+        },
+        "autoReloadWhenIdleMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acceptableAimDeltaDeg": {
+          "type": "number"
+        },
+        "damageDealtAtSelfPosition": {
+          "type": "boolean"
+        },
+        "radiusDamageAngleDeg": {
+          "type": "number"
+        },
+        "leechRange": {
+          "type": "boolean"
+        },
+        "continuousFire": {
+          "$ref": "#/$defs/continuousFire"
+        },
+        "minProjectileSpeed": {
+          "type": "number"
+        },
+        "scaleProjectileSpeed": {
+          "type": "boolean"
+        },
+        "shockWave": {
+          "$ref": "#/$defs/shockWave"
+        },
+        "requestAssistRange": {
+          "type": "number"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        },
+        "projectileStreamName": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damageStatusType": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "historicBonus": {
+          "$ref": "#/$defs/historicBonus"
+        },
+        "continueAttackRange": {
+          "type": "number"
+        },
+        "missileCallsOnDie": {
+          "type": "boolean"
+        },
+        "capableOfFollowingWaypoints": {
+          "type": "boolean"
+        },
+        "fireOcl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectileDetonationOcl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allowAttackGarrisonedBldgs": {
+          "type": "boolean"
+        },
+        "scrapPerShot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bunkerBuster": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fireOclEveryShots": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "fireOclAtVictim": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "weaponEntry"
+    },
+    "armorEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "damagePercent"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "damagePercent": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "armorEntry"
+    },
+    "locomotorPresentation": {
+      "type": "object",
+      "required": [
+        "accelerationPitchLimitDeg",
+        "decelerationPitchLimitDeg",
+        "bounceAmountDegPerSec",
+        "pitchStiffness",
+        "rollStiffness",
+        "pitchDamping",
+        "rollDamping",
+        "thrustRoll",
+        "thrustWobbleRate",
+        "thrustMinWobble",
+        "thrustMaxWobble",
+        "pitchInDirectionOfZVelFactor",
+        "forwardVelocityPitchFactor",
+        "lateralVelocityRollFactor",
+        "forwardAccelerationPitchFactor",
+        "lateralAccelerationRollFactor",
+        "uniformAxialDamping",
+        "hasSuspension",
+        "frontWheelTurnAngleDeg",
+        "maximumWheelExtension",
+        "maximumWheelCompression"
+      ],
+      "properties": {
+        "accelerationPitchLimitDeg": {
+          "type": "number"
+        },
+        "decelerationPitchLimitDeg": {
+          "type": "number"
+        },
+        "bounceAmountDegPerSec": {
+          "type": "number"
+        },
+        "pitchStiffness": {
+          "type": "number"
+        },
+        "rollStiffness": {
+          "type": "number"
+        },
+        "pitchDamping": {
+          "type": "number"
+        },
+        "rollDamping": {
+          "type": "number"
+        },
+        "thrustRoll": {
+          "type": "number"
+        },
+        "thrustWobbleRate": {
+          "type": "number"
+        },
+        "thrustMinWobble": {
+          "type": "number"
+        },
+        "thrustMaxWobble": {
+          "type": "number"
+        },
+        "pitchInDirectionOfZVelFactor": {
+          "type": "number"
+        },
+        "forwardVelocityPitchFactor": {
+          "type": "number"
+        },
+        "lateralVelocityRollFactor": {
+          "type": "number"
+        },
+        "forwardAccelerationPitchFactor": {
+          "type": "number"
+        },
+        "lateralAccelerationRollFactor": {
+          "type": "number"
+        },
+        "uniformAxialDamping": {
+          "type": "number"
+        },
+        "hasSuspension": {
+          "type": "boolean"
+        },
+        "frontWheelTurnAngleDeg": {
+          "type": "number"
+        },
+        "maximumWheelExtension": {
+          "type": "number"
+        },
+        "maximumWheelCompression": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "locomotorPresentation"
+    },
+    "locomotorEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "surfaces",
+        "speed",
+        "speedDamaged",
+        "minSpeed",
+        "minTurnSpeed",
+        "acceleration",
+        "accelerationDamaged",
+        "braking",
+        "lift",
+        "liftDamaged",
+        "turnRateDegPerSec",
+        "turnRateDamagedDegPerSec",
+        "preferredHeight",
+        "appearance",
+        "zAxis",
+        "preferredHeightDamping",
+        "circlingRadius",
+        "extra2DFrictionPerSec",
+        "speedLimitZ",
+        "maxThrustAngleDeg",
+        "groupMovementPriority",
+        "allowAirborneMotiveForce",
+        "apply2DFrictionWhenAirborne",
+        "airborneTargetingHeight",
+        "worksWhenDead",
+        "stickToGround",
+        "canMoveBackwards",
+        "downhillOnly",
+        "turnPivotOffset",
+        "closeEnoughDist",
+        "closeEnoughDist3D",
+        "slideIntoPlaceTimeMs",
+        "wanderWidthFactor",
+        "wanderLengthFactor",
+        "wanderAboutPointRadius",
+        "rudderCorrectionDeg",
+        "rudderCorrectionRate",
+        "elevatorCorrectionDeg",
+        "elevatorCorrectionRate",
+        "presentation",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speed": {
+          "type": "number"
+        },
+        "speedDamaged": {
+          "type": "number"
+        },
+        "minSpeed": {
+          "type": "number"
+        },
+        "minTurnSpeed": {
+          "type": "number"
+        },
+        "acceleration": {
+          "type": "number"
+        },
+        "accelerationDamaged": {
+          "type": "number"
+        },
+        "braking": {
+          "type": "number"
+        },
+        "lift": {
+          "type": "number"
+        },
+        "liftDamaged": {
+          "type": "number"
+        },
+        "turnRateDegPerSec": {
+          "type": "number"
+        },
+        "turnRateDamagedDegPerSec": {
+          "type": "number"
+        },
+        "preferredHeight": {
+          "type": "number"
+        },
+        "appearance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zAxis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preferredHeightDamping": {
+          "type": "number"
+        },
+        "circlingRadius": {
+          "type": "number"
+        },
+        "extra2DFrictionPerSec": {
+          "type": "number"
+        },
+        "speedLimitZ": {
+          "type": "number"
+        },
+        "maxThrustAngleDeg": {
+          "type": "number"
+        },
+        "groupMovementPriority": {
+          "enum": [
+            "back",
+            "middle",
+            "front"
+          ]
+        },
+        "allowAirborneMotiveForce": {
+          "type": "boolean"
+        },
+        "apply2DFrictionWhenAirborne": {
+          "type": "boolean"
+        },
+        "airborneTargetingHeight": {
+          "type": "number"
+        },
+        "worksWhenDead": {
+          "type": "boolean"
+        },
+        "stickToGround": {
+          "type": "boolean"
+        },
+        "canMoveBackwards": {
+          "type": "boolean"
+        },
+        "downhillOnly": {
+          "type": "boolean"
+        },
+        "turnPivotOffset": {
+          "type": "number"
+        },
+        "closeEnoughDist": {
+          "type": "number"
+        },
+        "closeEnoughDist3D": {
+          "type": "boolean"
+        },
+        "slideIntoPlaceTimeMs": {
+          "type": "number"
+        },
+        "wanderWidthFactor": {
+          "type": "number"
+        },
+        "wanderLengthFactor": {
+          "type": "number"
+        },
+        "wanderAboutPointRadius": {
+          "type": "number"
+        },
+        "rudderCorrectionDeg": {
+          "type": "number"
+        },
+        "rudderCorrectionRate": {
+          "type": "number"
+        },
+        "elevatorCorrectionDeg": {
+          "type": "number"
+        },
+        "elevatorCorrectionRate": {
+          "type": "number"
+        },
+        "presentation": {
+          "$ref": "#/$defs/locomotorPresentation"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "locomotorEntry"
+    },
+    "upgradeEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "type",
+        "cost",
+        "builtin",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "enum": [
+            "player",
+            "object"
+          ]
+        },
+        "cost": {
+          "$ref": "#/$defs/cost"
+        },
+        "builtin": {
+          "type": "boolean"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        },
+        "playerEffects": {
+          "$ref": "#/$defs/playerEffects"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "upgradeEntry"
+    },
+    "playerEffects": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "cost": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/playerEffectChange"
+          }
+        },
+        "buildTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/playerEffectChange"
+          }
+        },
+        "quantity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/playerEffectQuantity"
+          }
+        },
+        "factors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "playerEffects"
+    },
+    "playerEffectChange": {
+      "type": "object",
+      "required": [
+        "percent"
+      ],
+      "properties": {
+        "percent": {
+          "type": "number"
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "playerEffectChange"
+    },
+    "playerEffectQuantity": {
+      "type": "object",
+      "required": [
+        "object",
+        "quantity"
+      ],
+      "properties": {
+        "object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "playerEffectQuantity"
+    },
+    "scienceEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "prerequisites",
+        "purchaseCost",
+        "grantable",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "purchaseCost": {
+          "type": "integer"
+        },
+        "grantable": {
+          "type": "boolean"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        },
+        "excludes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "grantsUpgrades": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "grantsSciences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "scienceEntry"
+    },
+    "specialPowerEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "power",
+        "reloadMs",
+        "requiredScience",
+        "publicTimer",
+        "sharedSyncedTimer",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "power": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reloadMs": {
+          "type": "integer"
+        },
+        "requiredScience": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publicTimer": {
+          "type": "boolean"
+        },
+        "sharedSyncedTimer": {
+          "type": "boolean"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "specialPowerEntry"
+    },
+    "commandSetSlot": {
+      "type": "object",
+      "required": [
+        "slot",
+        "command"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "commandSetSlot"
+    },
+    "commandSetEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "slots",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/commandSetSlot"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "commandSetEntry"
+    },
+    "commandEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "action",
+        "object",
+        "upgrade",
+        "specialPower",
+        "sciences",
+        "weaponSlot",
+        "options",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upgrade": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "specialPower": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sciences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "weaponSlot": {
+          "anyOf": [
+            {
+              "enum": [
+                "primary",
+                "secondary",
+                "tertiary"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "commandEntry"
+    },
+    "oclForce": {
+      "type": "object",
+      "required": [
+        "minMagnitude",
+        "maxMagnitude",
+        "minPitchDeg",
+        "maxPitchDeg"
+      ],
+      "properties": {
+        "minMagnitude": {
+          "type": "number"
+        },
+        "maxMagnitude": {
+          "type": "number"
+        },
+        "minPitchDeg": {
+          "type": "number"
+        },
+        "maxPitchDeg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclForce"
+    },
+    "oclFormation": {
+      "type": "object",
+      "required": [
+        "minDistanceA",
+        "minDistanceB",
+        "maxDistance"
+      ],
+      "properties": {
+        "minDistanceA": {
+          "type": "number"
+        },
+        "minDistanceB": {
+          "type": "number"
+        },
+        "maxDistance": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclFormation"
+    },
+    "oclCreateObjectStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "objects",
+        "count",
+        "disposition",
+        "dispositionIntensity",
+        "offset",
+        "minHealthPercent",
+        "maxHealthPercent",
+        "minLifetimeMs",
+        "maxLifetimeMs",
+        "containInsideSourceObject",
+        "inheritsVeterancy",
+        "skipIfSignificantlyAirborne",
+        "requiresLivePlayer",
+        "preserveLayer",
+        "invulnerableTimeMs",
+        "spreadFormation",
+        "force",
+        "spinRateDegPerSec",
+        "yawRateDegPerSec",
+        "rollRateDegPerSec",
+        "pitchRateDegPerSec",
+        "orientInForceDirection",
+        "formation",
+        "putInContainer",
+        "ignorePrimaryObstacle",
+        "diesOnBadLand"
+      ],
+      "properties": {
+        "kind": {
+          "const": "createObject"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disposition": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dispositionIntensity": {
+          "type": "number"
+        },
+        "offset": {
+          "$ref": "#/$defs/point3"
+        },
+        "minHealthPercent": {
+          "type": "number"
+        },
+        "maxHealthPercent": {
+          "type": "number"
+        },
+        "minLifetimeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxLifetimeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "containInsideSourceObject": {
+          "type": "boolean"
+        },
+        "inheritsVeterancy": {
+          "type": "boolean"
+        },
+        "skipIfSignificantlyAirborne": {
+          "type": "boolean"
+        },
+        "requiresLivePlayer": {
+          "type": "boolean"
+        },
+        "preserveLayer": {
+          "type": "boolean"
+        },
+        "invulnerableTimeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spreadFormation": {
+          "type": "boolean"
+        },
+        "force": {
+          "$ref": "#/$defs/oclForce"
+        },
+        "spinRateDegPerSec": {
+          "type": "number"
+        },
+        "yawRateDegPerSec": {
+          "type": "number"
+        },
+        "rollRateDegPerSec": {
+          "type": "number"
+        },
+        "pitchRateDegPerSec": {
+          "type": "number"
+        },
+        "orientInForceDirection": {
+          "type": "boolean"
+        },
+        "formation": {
+          "$ref": "#/$defs/oclFormation"
+        },
+        "putInContainer": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ignorePrimaryObstacle": {
+          "type": "boolean"
+        },
+        "diesOnBadLand": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclCreateObjectStep"
+    },
+    "oclFireWeaponStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "weapon"
+      ],
+      "properties": {
+        "kind": {
+          "const": "fireWeapon"
+        },
+        "weapon": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclFireWeaponStep"
+    },
+    "oclApplyRandomForceStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "spinRate",
+        "minForce",
+        "maxForce",
+        "minPitchDeg",
+        "maxPitchDeg"
+      ],
+      "properties": {
+        "kind": {
+          "const": "applyRandomForce"
+        },
+        "spinRate": {
+          "type": "number"
+        },
+        "minForce": {
+          "type": "number"
+        },
+        "maxForce": {
+          "type": "number"
+        },
+        "minPitchDeg": {
+          "type": "number"
+        },
+        "maxPitchDeg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclApplyRandomForceStep"
+    },
+    "oclAttackStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "numberOfShots",
+        "weaponSlot",
+        "deliveryDecalRadius"
+      ],
+      "properties": {
+        "kind": {
+          "const": "attack"
+        },
+        "numberOfShots": {
+          "type": "integer"
+        },
+        "weaponSlot": {
+          "enum": [
+            "primary",
+            "secondary",
+            "tertiary"
+          ]
+        },
+        "deliveryDecalRadius": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "oclAttackStep"
+    },
+    "objectCreationListEntryV2": {
+      "type": "object",
+      "required": [
+        "id",
+        "steps",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/oclCreateObjectStep"
+              },
+              {
+                "$ref": "#/$defs/oclFireWeaponStep"
+              },
+              {
+                "$ref": "#/$defs/oclApplyRandomForceStep"
+              },
+              {
+                "$ref": "#/$defs/oclAttackStep"
+              }
+            ]
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "objectCreationListEntryV2"
+    },
+    "factionEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "side",
+        "baseSide",
+        "playable",
+        "startMoney",
+        "startingBuilding",
+        "startingUnits",
+        "intrinsicSciences",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side": {
+          "type": "string"
+        },
+        "baseSide": {
+          "type": "string"
+        },
+        "playable": {
+          "type": "boolean"
+        },
+        "startMoney": {
+          "type": "integer"
+        },
+        "startingBuilding": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startingUnits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "intrinsicSciences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "factionEntry"
+    },
+    "healthBonusPercent": {
+      "type": "object",
+      "required": [
+        "regular",
+        "veteran",
+        "elite",
+        "heroic"
+      ],
+      "properties": {
+        "regular": {
+          "type": "number"
+        },
+        "veteran": {
+          "type": "number"
+        },
+        "elite": {
+          "type": "number"
+        },
+        "heroic": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "healthBonusPercent"
+    },
+    "gameDataAi": {
+      "type": "object",
+      "required": [
+        "guardInnerModifierAi",
+        "guardOuterModifierAi",
+        "guardInnerModifierHuman",
+        "guardOuterModifierHuman",
+        "guardChaseUnitsDurationMs",
+        "guardEnemyScanRateMs",
+        "guardEnemyReturnScanRateMs",
+        "alertRangeModifier",
+        "aggressiveRangeModifier",
+        "attackPriorityDistanceModifier",
+        "forceIdleMs",
+        "attackUsesLineOfSight",
+        "attackIgnoreInsignificantBuildings",
+        "enableRepulsors",
+        "repulsedDistance",
+        "wallHeight",
+        "maxRetaliationDistance",
+        "retaliationFriendsRadius",
+        "infantryPathfindDiameter",
+        "vehiclePathfindDiameter",
+        "minInfantryForGroup",
+        "minVehiclesForGroup",
+        "minDistanceForGroup",
+        "distanceRequiresGroup"
+      ],
+      "properties": {
+        "guardInnerModifierAi": {
+          "type": "number"
+        },
+        "guardOuterModifierAi": {
+          "type": "number"
+        },
+        "guardInnerModifierHuman": {
+          "type": "number"
+        },
+        "guardOuterModifierHuman": {
+          "type": "number"
+        },
+        "guardChaseUnitsDurationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guardEnemyScanRateMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "guardEnemyReturnScanRateMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "alertRangeModifier": {
+          "type": "number"
+        },
+        "aggressiveRangeModifier": {
+          "type": "number"
+        },
+        "attackPriorityDistanceModifier": {
+          "type": "number"
+        },
+        "forceIdleMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attackUsesLineOfSight": {
+          "type": "boolean"
+        },
+        "attackIgnoreInsignificantBuildings": {
+          "type": "boolean"
+        },
+        "enableRepulsors": {
+          "type": "boolean"
+        },
+        "repulsedDistance": {
+          "type": "number"
+        },
+        "wallHeight": {
+          "type": "number"
+        },
+        "maxRetaliationDistance": {
+          "type": "number"
+        },
+        "retaliationFriendsRadius": {
+          "type": "number"
+        },
+        "infantryPathfindDiameter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vehiclePathfindDiameter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minInfantryForGroup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minVehiclesForGroup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minDistanceForGroup": {
+          "type": "number"
+        },
+        "distanceRequiresGroup": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "gameDataAi"
+    },
+    "rank": {
+      "type": "object",
+      "required": [
+        "level",
+        "skillPointsNeeded",
+        "sciencesGranted",
+        "sciencePurchasePointsGranted"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "skillPointsNeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sciencesGranted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sciencePurchasePointsGranted": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "rank"
+    },
+    "gameDataAiData": {
+      "type": "object",
+      "required": [
+        "structureSeconds",
+        "teamSeconds",
+        "wealthy",
+        "poor",
+        "structuresWealthyRate",
+        "structuresPoorRate",
+        "teamsWealthyRate",
+        "teamsPoorRate",
+        "teamResourcesToStart",
+        "maxRecruitRadius",
+        "skirmishBaseDefenseExtraDistance",
+        "rotateSkirmishBases",
+        "supplyCenterSafeRadius",
+        "rebuildDelaySeconds",
+        "dozerBoredRadiusModifier",
+        "crushesInfantry"
+      ],
+      "properties": {
+        "structureSeconds": {
+          "type": "number"
+        },
+        "teamSeconds": {
+          "type": "number"
+        },
+        "wealthy": {
+          "type": "number"
+        },
+        "poor": {
+          "type": "number"
+        },
+        "structuresWealthyRate": {
+          "type": "number"
+        },
+        "structuresPoorRate": {
+          "type": "number"
+        },
+        "teamsWealthyRate": {
+          "type": "number"
+        },
+        "teamsPoorRate": {
+          "type": "number"
+        },
+        "teamResourcesToStart": {
+          "type": "number"
+        },
+        "maxRecruitRadius": {
+          "type": "number"
+        },
+        "skirmishBaseDefenseExtraDistance": {
+          "type": "number"
+        },
+        "rotateSkirmishBases": {
+          "type": "boolean"
+        },
+        "supplyCenterSafeRadius": {
+          "type": "number"
+        },
+        "rebuildDelaySeconds": {
+          "type": "number"
+        },
+        "dozerBoredRadiusModifier": {
+          "type": "number"
+        },
+        "crushesInfantry": {
+          "type": "boolean"
+        },
+        "retaskIdleSupplyTrucks": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "gameDataAiData"
+    },
+    "gameDataVision": {
+      "type": "object",
+      "required": [
+        "unlookPersistDurationMs",
+        "fogAlpha",
+        "shroudAlpha",
+        "shroudColor"
+      ],
+      "properties": {
+        "unlookPersistDurationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fogAlpha": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shroudAlpha": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shroudColor": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "mode": {
+          "enum": [
+            "shroud",
+            "open"
+          ]
+        },
+        "holeScale": {
+          "type": "number"
+        },
+        "strikeHoleScale": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "gameDataVision"
+    },
+    "gameDataEntryV3": {
+      "type": "object",
+      "required": [
+        "id",
+        "gravity",
+        "unitDamagedThreshold",
+        "unitReallyDamagedThreshold",
+        "partitionCellSize",
+        "movementPenaltyDamageState",
+        "baseRegenHealthPercentPerSecond",
+        "baseRegenDelayMs",
+        "defaultStartingCash",
+        "defaultStructureRubbleHeight",
+        "healthBonusPercent",
+        "weaponBonuses",
+        "ai",
+        "valuePerSupplyBox",
+        "buildSpeed",
+        "minDistFromEdgeOfMapForBuild",
+        "supplyBuildBorder",
+        "allowedHeightVariationForBuilding",
+        "minLowEnergyProductionSpeed",
+        "maxLowEnergyProductionSpeed",
+        "lowEnergyPenaltyModifier",
+        "multipleFactory",
+        "refundPercent",
+        "sellPercentage",
+        "ranks",
+        "aiData",
+        "vision",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gravity": {
+          "type": "number"
+        },
+        "unitDamagedThreshold": {
+          "type": "number"
+        },
+        "unitReallyDamagedThreshold": {
+          "type": "number"
+        },
+        "partitionCellSize": {
+          "type": "number"
+        },
+        "movementPenaltyDamageState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseRegenHealthPercentPerSecond": {
+          "type": "number"
+        },
+        "baseRegenDelayMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defaultStartingCash": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "defaultStructureRubbleHeight": {
+          "type": "number"
+        },
+        "healthBonusPercent": {
+          "$ref": "#/$defs/healthBonusPercent"
+        },
+        "weaponBonuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/weaponBonus"
+          }
+        },
+        "ai": {
+          "$ref": "#/$defs/gameDataAi"
+        },
+        "valuePerSupplyBox": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "buildSpeed": {
+          "type": "number"
+        },
+        "minDistFromEdgeOfMapForBuild": {
+          "type": "number"
+        },
+        "supplyBuildBorder": {
+          "type": "number"
+        },
+        "allowedHeightVariationForBuilding": {
+          "type": "number"
+        },
+        "minLowEnergyProductionSpeed": {
+          "type": "number"
+        },
+        "maxLowEnergyProductionSpeed": {
+          "type": "number"
+        },
+        "lowEnergyPenaltyModifier": {
+          "type": "number"
+        },
+        "multipleFactory": {
+          "type": "number"
+        },
+        "refundPercent": {
+          "type": "number"
+        },
+        "sellPercentage": {
+          "type": "number"
+        },
+        "ranks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rank"
+          }
+        },
+        "aiData": {
+          "$ref": "#/$defs/gameDataAiData"
+        },
+        "vision": {
+          "$ref": "#/$defs/gameDataVision"
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "gameDataEntryV3"
+    },
+    "crateObject": {
+      "type": "object",
+      "required": [
+        "object",
+        "weight"
+      ],
+      "properties": {
+        "object": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weight": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "crateObject"
+    },
+    "crateEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "creationChance",
+        "veterancyLevel",
+        "killedByType",
+        "killerScience",
+        "ownedByMaker",
+        "crates",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creationChance": {
+          "type": "number"
+        },
+        "veterancyLevel": {
+          "anyOf": [
+            {
+              "enum": [
+                "regular",
+                "veteran",
+                "elite",
+                "heroic"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "killedByType": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "killerScience": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownedByMaker": {
+          "type": "boolean"
+        },
+        "crates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/crateObject"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "crateEntry"
+    },
+    "aiSideInfo": {
+      "type": "object",
+      "required": [
+        "gatherers",
+        "baseDefense",
+        "skillSets"
+      ],
+      "properties": {
+        "gatherers": {
+          "$ref": "#/$defs/aiGatherers"
+        },
+        "baseDefense": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "skillSets": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiSideInfo"
+    },
+    "aiGatherers": {
+      "type": "object",
+      "required": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "properties": {
+        "easy": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "normal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hard": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiGatherers"
+    },
+    "aiBuildEntry": {
+      "type": "object",
+      "required": [
+        "template",
+        "pos",
+        "angleDeg",
+        "rebuilds",
+        "initiallyBuilt",
+        "automatic"
+      ],
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pos": {
+          "$ref": "#/$defs/point2"
+        },
+        "angleDeg": {
+          "type": "number"
+        },
+        "rebuilds": {
+          "type": "integer"
+        },
+        "initiallyBuilt": {
+          "type": "boolean"
+        },
+        "automatic": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiBuildEntry"
+    },
+    "aiTeam": {
+      "type": "object",
+      "required": [
+        "name",
+        "units",
+        "priority",
+        "successIncrease",
+        "failureDecrease",
+        "maxInstances",
+        "productionCondition",
+        "onCreate",
+        "genericHooks",
+        "initialIdleFrames",
+        "autoReinforce",
+        "recruitable",
+        "executeActionsOnCreate",
+        "aggressiveness",
+        "onDestroyed",
+        "onIdle",
+        "enemySighted",
+        "allClear",
+        "onUnitDestroyed",
+        "attackCommonTarget",
+        "destroyedThreshold",
+        "singleton"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiTeamUnit"
+          }
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "successIncrease": {
+          "type": "integer"
+        },
+        "failureDecrease": {
+          "type": "integer"
+        },
+        "maxInstances": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "productionCondition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onCreate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "genericHooks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "initialIdleFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "autoReinforce": {
+          "type": "boolean"
+        },
+        "recruitable": {
+          "type": "boolean"
+        },
+        "executeActionsOnCreate": {
+          "type": "boolean"
+        },
+        "aggressiveness": {
+          "type": "integer"
+        },
+        "onDestroyed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onIdle": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enemySighted": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "allClear": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "onUnitDestroyed": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attackCommonTarget": {
+          "type": "boolean"
+        },
+        "destroyedThreshold": {
+          "type": "number"
+        },
+        "singleton": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiTeam"
+    },
+    "aiTeamUnit": {
+      "type": "object",
+      "required": [
+        "template",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiTeamUnit"
+    },
+    "aiScript": {
+      "type": "object",
+      "required": [
+        "name",
+        "active",
+        "oneShot",
+        "difficulties",
+        "subroutine",
+        "delaySeconds",
+        "when",
+        "then",
+        "otherwise"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "oneShot": {
+          "type": "boolean"
+        },
+        "difficulties": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "easy",
+              "normal",
+              "hard"
+            ]
+          }
+        },
+        "subroutine": {
+          "type": "boolean"
+        },
+        "delaySeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/aiStep"
+            }
+          }
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiStep"
+          }
+        },
+        "otherwise": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiStep"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiScript"
+    },
+    "aiStep": {
+      "type": "object",
+      "required": [
+        "kind",
+        "args"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiStep"
+    },
+    "aiObjectList": {
+      "type": "object",
+      "required": [
+        "name",
+        "templates"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiObjectList"
+    },
+    "aiPrioritySet": {
+      "type": "object",
+      "required": [
+        "name",
+        "defaultPriority",
+        "entries"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultPriority": {
+          "type": "integer"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiPriorityEntry"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiPrioritySet"
+    },
+    "aiPriorityEntry": {
+      "type": "object",
+      "required": [
+        "template",
+        "priority"
+      ],
+      "properties": {
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiPriorityEntry"
+    },
+    "aiUnsupported": {
+      "type": "object",
+      "required": [
+        "kind",
+        "scripts"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scripts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiUnsupported"
+    },
+    "aiDoctrine": {
+      "type": "object",
+      "required": [
+        "features"
+      ],
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ledger",
+              "composition",
+              "abilities",
+              "powers",
+              "purchases",
+              "support"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "aiDoctrine"
+    },
+    "skirmishAiEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "sideInfo",
+        "buildList",
+        "teams",
+        "scripts",
+        "objectLists",
+        "attackPrioritySets",
+        "unsupported",
+        "unmapped"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sideInfo": {
+          "$ref": "#/$defs/aiSideInfo"
+        },
+        "buildList": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiBuildEntry"
+          }
+        },
+        "teams": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiTeam"
+          }
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiScript"
+          }
+        },
+        "objectLists": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiObjectList"
+          }
+        },
+        "attackPrioritySets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiPrioritySet"
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aiUnsupported"
+          }
+        },
+        "unmapped": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unmappedEntry"
+          }
+        },
+        "doctrine": {
+          "$ref": "#/$defs/aiDoctrine"
+        },
+        "general": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scriptOffsets": {
+          "enum": [
+            "derived"
+          ]
+        },
+        "center": {
+          "$ref": "#/$defs/point2"
+        },
+        "radius": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "skirmishAiEntry"
+    },
+    "jsonValue": {
+      "description": "Any JSON value.",
+      "type": [
+        "null",
+        "boolean",
+        "number",
+        "string",
+        "array",
+        "object"
+      ]
+    },
+    "unmappedEntry": {
+      "description": "One verbatim source line (\"Key value value\") or one verbatim block.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\u0000-\\u0020=]+( [^\\u0000-\\u0020=]+)*$"
+        },
+        {
+          "$ref": "#/$defs/unmappedBlock"
+        }
+      ]
+    }
+  }
+}

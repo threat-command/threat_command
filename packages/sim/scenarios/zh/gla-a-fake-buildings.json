@@ -1,0 +1,121 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-fake-buildings",
+  "description": "ReplaceObjectUpgrade on the stock FakeGLABarracks (125 credits): Upgrade_BecomeRealGLABarracks replaces it with a GLABarracks (a new finished object, no hole, the fake destroyed not killed). BASIS: command Command_BecomeRealGLABarracks.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "fake",
+      "template": "zh.FakeGLABarracks",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "upgrade",
+      "objects": [
+        "fake"
+      ],
+      "upgrade": "zh.Upgrade_BecomeRealGLABarracks"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "zh.FakeGLABarracks",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLABarracks",
+      "player": "gla",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "holeCreated",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8d400e5c",
+      "ada59cba",
+      "82c32248",
+      "2ecc3d60",
+      "cfaf66e1",
+      "a31783be",
+      "f64034bc",
+      "31183f9a",
+      "fd4938f9",
+      "49b3d313",
+      "5ffff45c",
+      "61e8e26e",
+      "529c5e50",
+      "ab5e2902",
+      "70d8cce4",
+      "60b3640b",
+      "a9a0df19",
+      "39fa272c",
+      "ae23b0ee",
+      "daf206ac"
+    ]
+  }
+}

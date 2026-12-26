@@ -1,0 +1,152 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-demo-trap",
+  "description": "DemoTrapUpdate on the stock GLADemoTrap (DefaultProximityMode Yes, TriggerDetonationRange 40, AutoDetonationWithFriendsInvolved Yes, DetonateWhenKilled Yes, ScanRate 0). BASIS: an unarmed American Dozer 30 away sets a proximity trap off at once; with the manual button (switchWeapon tertiary) a dozer on top does nothing until the Detonate button (switchWeapon primary) at tick 200.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "trapP",
+      "template": "zh.GLADemoTrap",
+      "owner": "gla",
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "ref": "baitP",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        430,
+        100
+      ]
+    },
+    {
+      "ref": "trapM",
+      "template": "zh.GLADemoTrap",
+      "owner": "gla",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "baitM",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        402,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "switchWeapon",
+      "objects": [
+        "trapM"
+      ],
+      "slot": "tertiary"
+    },
+    {
+      "tick": 200,
+      "player": "gla",
+      "type": "switchWeapon",
+      "objects": [
+        "trapM"
+      ],
+      "slot": "primary"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 1,
+      "where": {
+        "victim": "trapP"
+      }
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLADemoTrap",
+      "player": "gla",
+      "count": 1,
+      "atTick": 190
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLADemoTrap",
+      "player": "gla",
+      "count": 0,
+      "atTick": 260
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "35a47436",
+      "747ae9dd",
+      "5f8307e7",
+      "05029c32",
+      "6debead8",
+      "a4b276bf",
+      "2dd632cb",
+      "937d4f18",
+      "82a579f6",
+      "b09b59c0"
+    ]
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-d-shroud",
+  "description": "Fog of war on fixture:skirmish (plan 8, m6-d-shroud). fx.Scout (player a, ShroudClearingRange 200 = 5 cells of 40; speed 300/s = 10 per tick) stands at (500, 500), cell (12, 12). Player b has a Hq at (500, 560), a Blind unit at (620, 500) inside the circle (3 cells east, EA scan line -5..5 on row 0), one at (900, 500) outside it (10 cells), and a Pillbox at (1100, 1100) that looks 100 = 3 cells. At tick 3 the Scout's circle is clear (97 cells), the Hq and the near unit are visible, the far unit is hidden, and b's view of (300, 500) is shrouded (cell (7, 12): the Scout's row 0 reaches it, 5 cells west, but b's Hq at cell (12, 14) looks 160 = 4 cells, which row 2 of its circle reaches only to cell 8). The Scout is ordered to (1100, 500) at tick 5: 600 units at 10 per tick is at least 60 ticks. The last look that covers cell (12, 12) is the one centred on cell (17, 12), dropped when the Scout crosses x = 720: no earlier than tick 5 + 22, and (ESTIMATED slack for acceleration and the path) no later than tick 5 + 22 + 60 = 87. UnlookPersistDuration 5000 ms = 150 ticks, so the cell is clear through tick 177 at the least and fogged from tick 238 at the latest: clear at tick 170, fogged at tick 240. The Hq (a box 60 wide, cells 11-13 by 13-14) is seen as long as any of its cells is clear; the last of them, (13, 13), is covered by looks centred up to cell 18 (row 1 reaches 5), dropped when the Scout crosses x = 760, no later than tick 5 + 26 + 60 = 91, so it is a fogged ghost from tick 242 at the latest: checked at tick 250. Then the Hq, last seen, is a fogged ghost and the near unit, a mobile object in the fog, is hidden. Nothing about b's side changes: its view of (300, 500) stays shrouded.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "scout",
+      "template": "fx.Scout",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "hq",
+      "template": "fx.Hq",
+      "owner": "b",
+      "pos": [
+        500,
+        560
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        900,
+        500
+      ]
+    },
+    {
+      "ref": "pill",
+      "template": "fx.Pillbox",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "scout"
+      ],
+      "to": [
+        1100,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 260,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "is": "clear",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        700,
+        500
+      ],
+      "is": "clear",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        740,
+        500
+      ],
+      "is": "shrouded",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "b",
+      "pos": [
+        300,
+        500
+      ],
+      "is": "shrouded",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "visible",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "near",
+      "is": "visible",
+      "atTick": 3
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "far",
+      "is": "hidden",
+      "atTick": 3
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "is": "clear",
+      "atTick": 170
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "is": "fogged",
+      "atTick": 250
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        1100,
+        500
+      ],
+      "is": "clear",
+      "atTick": 250
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "hq",
+      "is": "fogged",
+      "atTick": 250
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "near",
+      "is": "hidden",
+      "atTick": 250
+    },
+    {
+      "check": "sight",
+      "viewer": "b",
+      "ref": "hq",
+      "is": "visible",
+      "atTick": 250
+    },
+    {
+      "check": "cell",
+      "viewer": "b",
+      "pos": [
+        300,
+        500
+      ],
+      "is": "shrouded",
+      "atTick": 250
+    },
+    {
+      "check": "victory",
+      "defeated": []
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4bdb58a6",
+      "6dadb58b",
+      "28964d7a",
+      "bb982fa4",
+      "59d6864e",
+      "dd163268",
+      "5f1e0aa0",
+      "c7ba94ee"
+    ]
+  }
+}

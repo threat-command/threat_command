@@ -1,0 +1,175 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-b-repair",
+  "description": "A USA barracks (700 hit points) is shot by an enemy tank until the tank is killed at tick 220: it fires 7 times, 280 damage in all, leaving 420. The tank (40 damage a shot, one every 30 ticks, no projectile) shoots from tick 33; seven shots land at ticks 33, 63, ... 213 and the eighth would be at 243. A dozer 220 units away (outside its BoredRange 150, so it does not repair on its own) is ordered to repair at tick 221. RepairHealthPercentPerSecond 2: 700 x 2% / 30 = 0.46667 per tick, so the 280 missing hit points take 280 / 0.46667 = 600 ticks of repair. The dozer starts healing as soon as it is within 70 units (MIN_ACTION_TOLERANCE) of its work position, without stopping first: the work position is the barracks center less half its major radius (12.5), pushed out to the first clear ring: 267.5, so 187.5 units from the dozer; it starts healing once its bounding circle (radius 18) is within 70 of that point, i.e. with 88 units left, after 99.5 units. From rest it needs 30 ticks to reach its speed of 1 per tick (acceleration 30/s^2), covering 15 units, so 30 + (99.5 - 15) = 114.5 ticks plus about 4 for the path request and the turn; measured 119. Checks: still 420 until the earliest possible arrival (328); between 560 and 566 at tick 646 (travel 112 to 125, then 0.46667 a tick); full at the end. FACING (added): the dozer now heals only once it points at the barracks, and it does not point at it while it is rolling up (the work position is not on the line of travel), so healing starts when it has stopped and turned: the whole 187.5 units from rest take 30 + 18 + (187.5 - 24) = 211.5 ticks, less the arrival tolerance, then up to 62 ticks of turning, so healing starts between tick 416 (order + 195) and 499 (order + 216 + 62). At tick 646 the health is therefore 420 + 0.46667 x (646 - start) = 488.6 to 527.3, checked as 488 to 528 (ESTIMATED; measured 523.13); the 600 ticks of repair end by 1099, so the run lasts to 1110 and ends at 700.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        60,
+        50
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "fx.Barracks",
+      "owner": "usa",
+      "pos": [
+        300,
+        250
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "fx.BDozer",
+      "owner": "usa",
+      "pos": [
+        80,
+        250
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        380,
+        330
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "barracks"
+    },
+    {
+      "tick": 220,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    },
+    {
+      "tick": 221,
+      "player": "usa",
+      "type": "repair",
+      "objects": [
+        "dozer"
+      ],
+      "target": "barracks"
+    }
+  ],
+  "run": {
+    "maxTicks": 1110
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 7
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 420,
+      "atTick": 221
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 420,
+      "atTick": 328
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "min": 488,
+      "max": 528,
+      "atTick": 646
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "396dc28f",
+      "917646fb",
+      "1b4b03df",
+      "8e00796a",
+      "0f404e43",
+      "c39e15c1",
+      "40e5be77",
+      "1e198250",
+      "20acefb4",
+      "706c824e",
+      "1ccb57e3",
+      "cb6a4f07",
+      "d3f66130",
+      "b5552dac",
+      "cea2ee60",
+      "086da3bd",
+      "05350320",
+      "2a04f203",
+      "def1ded3",
+      "e6006bbf",
+      "385a5a95",
+      "d2e0ea0c",
+      "578a435f",
+      "d0bb3539",
+      "baf5712e",
+      "c96fbc08",
+      "4674f703",
+      "c3e2b541",
+      "57bd2236",
+      "3775a7ca",
+      "48ae2e9a",
+      "afb75185",
+      "d30b5b8b",
+      "899e4904",
+      "bddc2056",
+      "64f5d06d",
+      "09708077"
+    ]
+  }
+}

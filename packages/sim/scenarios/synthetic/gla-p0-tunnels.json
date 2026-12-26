@@ -1,0 +1,386 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-p0-tunnels",
+  "description": "The player-wide tunnel network (EA TunnelTracker.cpp). BASIS: gameData.maxTunnelCapacity 10 is shared by BOTH tunnels. Eleven Rebels are ordered in one at a time, 70 ticks apart (six at tunnel A, five at B) so none crowds another at a door and each is inside before the next is ordered: the first ten are inside by tick 800 (tunnel count 10, capacity 10) and the eleventh, ordered when the network is full, stays out. Destroying tunnel A at tick 850 keeps everyone (B stands, the passengers are re-pointed at it); destroying B at tick 950 kills everyone inside (cave-in: one caveIn event, count 0, only the eleventh Rebel lives).",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tunA",
+      "template": "fxg.TunnelA",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "tunB",
+      "template": "fxg.TunnelB",
+      "owner": "gla",
+      "pos": [
+        300,
+        100
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        60,
+        150
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        70,
+        150
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        80,
+        150
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        90,
+        150
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        100,
+        150
+      ]
+    },
+    {
+      "ref": "r6",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        110,
+        150
+      ]
+    },
+    {
+      "ref": "r7",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        260,
+        150
+      ]
+    },
+    {
+      "ref": "r8",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        270,
+        150
+      ]
+    },
+    {
+      "ref": "r9",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        280,
+        150
+      ]
+    },
+    {
+      "ref": "r10",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        290,
+        150
+      ]
+    },
+    {
+      "ref": "r11",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 72,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 142,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 212,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 282,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r5"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 352,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r6"
+      ],
+      "target": "tunA"
+    },
+    {
+      "tick": 422,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r7"
+      ],
+      "target": "tunB"
+    },
+    {
+      "tick": 492,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r8"
+      ],
+      "target": "tunB"
+    },
+    {
+      "tick": 562,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r9"
+      ],
+      "target": "tunB"
+    },
+    {
+      "tick": 632,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r10"
+      ],
+      "target": "tunB"
+    },
+    {
+      "tick": 702,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r11"
+      ],
+      "target": "tunB"
+    },
+    {
+      "tick": 850,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "tunA"
+      ]
+    },
+    {
+      "tick": 950,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "tunB"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "max": 10,
+      "atTick": 10
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 10,
+      "atTick": 800
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "atTick": 800
+    },
+    {
+      "check": "contained",
+      "ref": "r10",
+      "in": "tunnels",
+      "atTick": 800
+    },
+    {
+      "check": "contained",
+      "ref": "r11",
+      "in": "tunnels",
+      "is": false,
+      "atTick": 800
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 10,
+      "atTick": 900
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "atTick": 900
+    },
+    {
+      "check": "alive",
+      "ref": "r1",
+      "is": false
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "caveIn",
+      "count": 1
+    },
+    {
+      "check": "count",
+      "owner": "gla",
+      "alive": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "821760f2",
+      "911b2ef8",
+      "15a0fd43",
+      "de90b0f6",
+      "4cd8f56b",
+      "461ffdba",
+      "e1fd253c",
+      "c4948fcf",
+      "0cf1206c",
+      "127fe979",
+      "8b9a0d12",
+      "a980e179",
+      "1a6b56ec",
+      "29e39107",
+      "5779fc3e",
+      "d763e8b1",
+      "0730e516",
+      "547b08d2",
+      "b6f6e3bd",
+      "0036e3f8",
+      "7df5caac",
+      "65c4825f",
+      "208e6fe6",
+      "e4f5c1bb",
+      "4f490a98",
+      "85c83663",
+      "210efe16",
+      "7e174059",
+      "8da4ec6a",
+      "967df6e9",
+      "48f0c5f6",
+      "a9c580cb",
+      "3054ce3c",
+      "eba805ea",
+      "b13344a5",
+      "345005a2"
+    ]
+  }
+}

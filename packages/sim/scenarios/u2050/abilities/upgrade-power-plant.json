@@ -1,0 +1,106 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.upgrade-power-plant",
+  "description": "Phase F proof (upgrade effect powerPlant): Plasma Injectors is an object upgrade bought on each Fusion Plant (upgrade.powerPlant behind the upgrade, energy.bonus 4). A plant gives the player 6 power; debug.setUpgrade of the upgrade on the plant at tick 5 raises it to 10 once the rods are out. A second plant of another player is not touched. Fails when the effect is removed: the plant stays at 6.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fq",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        400,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "fp"
+      ],
+      "upgrade": "u2050.Upgrade_PlasmaInjectors",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "atTick": 3,
+      "is": 6
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "atTick": 140,
+      "is": 10
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "atTick": 140,
+      "is": 6
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "14b1a082",
+      "fce4110a",
+      "f713ad33",
+      "5171eef5",
+      "bfa969bf"
+    ]
+  }
+}

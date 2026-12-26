@@ -1,0 +1,131 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "objects",
+  "draft": true,
+  "note": "vehicle.forwardRelay, vehicle.forgeCrawler and vehicle.warRig are the Aggressive-mode assets (docs/plans/2050-originality.md): vehicle.support with a footprint fitted to their models (graphics, release 2026.10.27-1: model length / 1.54, rounded to even radii) and their own hit points and running gear. Ground vehicle archetypes. cost.money is the default a faction doc overrides; hp, speed, weapon and build time are DRAFT numbers of ours.",
+  "entries": {
+    "vehicle.dozer": {
+      "category": "vehicle", "kinds": ["vehicle", "dozer"], "hp": 220, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 10, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "treads", "weapons": {}, "cost": { "money": 1000, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.dozer"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.harvester": {
+      "category": "vehicle", "kinds": ["vehicle", "harvester"], "hp": 180, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 10, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "wheelsSlow", "weapons": {}, "cost": { "money": 600, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.supplyTruck"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.forwardRelay": {"category": "vehicle", "kinds": ["vehicle"], "hp": 250, "armor": "vehicle", "crush": {"crusherLevel": 0, "crushableLevel": 1}, "geometry": {"shape": "box", "majorRadius": 16, "minorRadius": 10, "height": 12}, "vision": {"range": 200, "shroudClearRange": 200}, "locomotor": "wheels", "transportSlots": 4, "weapons": {}, "cost": {"money": 600, "buildTimeSec": 8, "refund": 0}, "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": {"value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false}},
+    "vehicle.forgeCrawler": {"category": "vehicle", "kinds": ["vehicle"], "hp": 500, "armor": "vehicle", "crush": {"crusherLevel": 0, "crushableLevel": 1}, "geometry": {"shape": "box", "majorRadius": 22, "minorRadius": 12, "height": 16}, "vision": {"range": 200, "shroudClearRange": 200}, "locomotor": "treadsSlow", "transportSlots": 4, "weapons": {}, "cost": {"money": 600, "buildTimeSec": 8, "refund": 0}, "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": {"value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false}},
+    "vehicle.warRig": {"category": "vehicle", "kinds": ["vehicle"], "hp": 300, "armor": "vehicle", "crush": {"crusherLevel": 0, "crushableLevel": 1}, "geometry": {"shape": "box", "majorRadius": 20, "minorRadius": 8, "height": 12}, "vision": {"range": 200, "shroudClearRange": 200}, "locomotor": "wheels", "transportSlots": 4, "weapons": {}, "cost": {"money": 600, "buildTimeSec": 8, "refund": 0}, "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": {"value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false}},
+    "vehicle.light": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 160, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 8, "height": 8 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "wheels", "transportSlots": 4, "weapons": { "primary": "machineGun" }, "cost": { "money": 600, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.support": {
+      "category": "vehicle", "kinds": ["vehicle"], "hp": 150, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 8, "height": 8 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "wheels", "transportSlots": 4, "weapons": {}, "cost": { "money": 600, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.ghost": {
+      "category": "vehicle", "kinds": ["vehicle", "ghost"], "hp": 150, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 8, "height": 8 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": "wheels", "transportSlots": 0, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "tier": 1, "components": ["ai.basic", "ghost"], "experience": { "value": [0, 0, 0, 0], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.recon": {
+      "category": "vehicle", "kinds": ["vehicle"], "hp": 150, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 8, "height": 12 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "recon", "weapons": {}, "cost": { "money": 600, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.heli"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.mbt": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 420, "armor": "vehicle", "crush": { "crusherLevel": 2, "crushableLevel": 2 },
+      "geometry": { "shape": "box", "majorRadius": 15, "minorRadius": 10, "height": 10 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "treads", "weapons": { "primary": "mainGun" }, "cost": { "money": 900, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.heavy": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 760, "armor": "heavy", "crush": { "crusherLevel": 3, "crushableLevel": 3 },
+      "geometry": { "shape": "box", "majorRadius": 18, "minorRadius": 12, "height": 12 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "treadsSlow", "weapons": { "primary": "heavyGun" }, "cost": { "money": 1400, "buildTimeSec": 15, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.siege": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 640, "armor": "heavy", "crush": { "crusherLevel": 3, "crushableLevel": 3 },
+      "geometry": { "shape": "box", "majorRadius": 18, "minorRadius": 12, "height": 12 }, "vision": { "range": 240, "shroudClearRange": 240 },
+      "locomotor": "treadsSlow", "weapons": { "primary": "siegeGun" }, "cost": { "money": 1400, "buildTimeSec": 16, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.machineHeavy": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 450, "armor": "heavy", "crush": { "crusherLevel": 3, "crushableLevel": 3 },
+      "geometry": { "shape": "box", "majorRadius": 18, "minorRadius": 14, "height": 18 }, "vision": { "range": 190, "shroudClearRange": 190 },
+      "locomotor": "treadsSlow", "weapons": { "primary": "mandateGun", "secondary": "mandateRockets" }, "cost": { "money": 1500, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.machineWalker": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 300, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 2 },
+      "geometry": { "shape": "box", "majorRadius": 16, "minorRadius": 12, "height": 16 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "locomotor": "legsSlow", "weapons": { "primary": "siegeShell" }, "cost": { "money": 1350, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic"], "experience": { "value": [40, 40, 80, 160], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.machineBatch": {
+      "category": "vehicle", "kinds": ["vehicle"], "hp": 900, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 3 },
+      "geometry": { "shape": "box", "majorRadius": 24, "minorRadius": 14, "height": 18 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "legsHeavy", "weapons": {}, "cost": { "money": 1400, "buildTimeSec": 14, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.machineLien": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 450, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 3 },
+      "geometry": { "shape": "box", "majorRadius": 20, "minorRadius": 12, "height": 20 }, "vision": { "range": 280, "shroudClearRange": 280 },
+      "locomotor": "legsHeavy", "weapons": { "primary": "lienDrain" }, "cost": { "money": 900, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 3, "components": ["ai.basic"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "vehicle.machineColossus": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 750, "armor": "vehicle", "crush": { "crusherLevel": 2, "crushableLevel": 3 }, "maxSimultaneousOfType": 2,
+      "geometry": { "shape": "box", "majorRadius": 19, "minorRadius": 14, "height": 22 }, "vision": { "range": 260, "shroudClearRange": 260 },
+      "locomotor": "legsSiege", "weapons": { "primary": "decreeGun" }, "cost": { "money": 3200, "buildTimeSec": 24, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 3, "components": ["ai.basic", "finalNotice"], "experience": { "value": [60, 60, 120, 240], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.artillery": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 200, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 15, "minorRadius": 10, "height": 10 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "treadsSlow", "weapons": { "primary": "artillery" }, "cost": { "money": 1200, "buildTimeSec": 14, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic"], "experience": { "value": [25, 25, 50, 100], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.carrier": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 520, "armor": "vehicle", "crush": { "crusherLevel": 1, "crushableLevel": 2 },
+      "geometry": { "shape": "box", "majorRadius": 22, "minorRadius": 13, "height": 12 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "wheelsSlow", "weapons": { "primary": "carrierGun" }, "cost": { "money": 1450, "buildTimeSec": 18, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic"], "experience": { "value": [25, 25, 50, 100], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.aa": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 260, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 10, "height": 10 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "treads", "weapons": { "primary": "aaGun" }, "cost": { "money": 800, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.flame": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 300, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 10, "height": 10 }, "vision": { "range": 160, "shroudClearRange": 160 },
+      "locomotor": "treads", "weapons": { "primary": "flamer" }, "cost": { "money": 800, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.laser": {
+      "category": "vehicle", "kinds": ["vehicle", "canAttack"], "hp": 380, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 15, "minorRadius": 10, "height": 10 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "treads", "weapons": { "primary": "laser" }, "cost": { "money": 900, "buildTimeSec": 10, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "vehicle.transport": {
+      "category": "vehicle", "kinds": ["vehicle", "transport"], "hp": 360, "armor": "vehicle", "crush": { "crusherLevel": 0, "crushableLevel": 1 },
+      "geometry": { "shape": "box", "majorRadius": 16, "minorRadius": 10, "height": 10 }, "vision": { "range": 160, "shroudClearRange": 160 },
+      "locomotor": "wheelsSlow", "weapons": {}, "cost": { "money": 1000, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    }
+  }
+}

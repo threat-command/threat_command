@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.tick-latch-timeout",
+  "description": "FI-6c-8 proof (the Tick holds 15 s): a Fray Tick (tk) at (300, 300) is ordered onto an enemy Kiln Rigger (v, 330 health) at (380, 300) at tick 5 and is never told to detonate. It clamps on by tick 30 and holds for 15 seconds (450 ticks). v is disabled at tick 400, the Tick is still alive at tick 440, and by tick 500 the Tick has blown by itself: it is dead, v is damaged and v is no longer disabled. Fails when the hold is raised to 60 seconds: v is still disabled at tick 500.",
+  "seed": 62,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tk",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Rigger",
+      "owner": "k",
+      "pos": [
+        380,
+        300
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enterAndCollide",
+      "objects": [
+        "tk"
+      ],
+      "target": "v",
+      "kind": "latch"
+    }
+  ],
+  "run": {
+    "maxTicks": 520
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "tk",
+      "field": "health",
+      "min": 1,
+      "atTick": 440
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 500
+    },
+    {
+      "check": "alive",
+      "ref": "tk",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "v",
+      "min": 1,
+      "max": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b08d21ea",
+      "43a7bbbf",
+      "36fc9bfd",
+      "43c582cb",
+      "2ec2d985",
+      "b6ee6969",
+      "744d9b53",
+      "5d51411d",
+      "6ac754e0",
+      "fb3074b0",
+      "1a33c2c8",
+      "768496f0",
+      "a7341d58",
+      "668b3108",
+      "552d37d0",
+      "35591a13",
+      "5912beb4"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+// preflight: run the five release gates over one tree.
+//
+//   scripts/release/preflight <dir> [--install <dir>] [--require-fingerprint]
+//
+// Runs check-no-ea-data, check-private, check-secrets, check-licences and check-provenance, prints each result, and
+// exits non-zero if any check finds a violation or cannot run. The byte fingerprint needs GEN_ZH_DATA
+// (or --install); unset, it is skipped with a loud notice. --require-fingerprint turns that skip into
+// a failure, and the release checklist uses it on hoth.
+//
+// Exit: 0 every check passed, 1 at least one violation, 2 at least one check could not run.
+
+import { checkNoEaData } from './lib/no-ea-data.mjs';
+import { checkPrivate } from './lib/private.mjs';
+import { checkSecretsDir } from './lib/secrets.mjs';
+import { checkLicences } from './lib/licences.mjs';
+import { checkProvenance } from './lib/provenance-gate.mjs';
+import { treeEntries } from './lib/source.mjs';
+import { parseArgs, resolveInstall } from './lib/args.mjs';
+import { errorResult, exitCodeFor, guard, printResult } from './lib/report.mjs';
+
+const USAGE = 'usage: preflight <dir> [--install <dir>] [--require-fingerprint]';
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help || opts.positional.length !== 1) {
+    process.stdout.write(`${USAGE}\n`);
+    return opts.help ? 0 : 2;
+  }
+  const dir = opts.positional[0];
+  const installDir = await resolveInstall(opts);
+  const results = [];
+  results.push(await guard('no-ea-data', () => checkNoEaData(treeEntries(dir), { installDir, requireFingerprint: opts.requireFingerprint })));
+  results.push(await guard('private', () => checkPrivate(dir)));
+  results.push(await guard('secrets', () => checkSecretsDir(dir)));
+  results.push(await guard('licences', () => checkLicences(dir)));
+  results.push(await guard('provenance', () => checkProvenance(dir)));
+  for (const r of results) printResult(r);
+  const code = exitCodeFor(results);
+  const summary = results.map((r) => `${r.name}=${r.status}`).join(' ');
+  process.stdout.write(`\npreflight ${dir}: ${summary} -> exit ${code}\n`);
+  if (!installDir) {
+    process.stdout.write('preflight: the byte fingerprint did not run (GEN_ZH_DATA unset). This is not a release-clean result on hoth.\n');
+  }
+  return code;
+}
+
+main().then(
+  (code) => { process.exitCode = code; },
+  (err) => {
+    printResult(errorResult('preflight', err));
+    process.exitCode = 2;
+  },
+);

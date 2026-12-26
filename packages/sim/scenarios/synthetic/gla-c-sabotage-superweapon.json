@@ -1,0 +1,135 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-superweapon",
+  "description": "A Saboteur resets a superweapon (EA SabotageSuperweaponCrateCollide.cpp). BASIS: the power reloads in 4,500 ms = 135 ticks: ready at tick 135 (#1); the Saboteur starts 400 away and arrives after 135 (T = 400), the reload runs again and the power is ready at T + 135 = 535 (#2), before the run ends at 700.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "silo",
+      "template": "fxgc.Silo",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        290,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "silo",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerReady",
+      "where": {
+        "power": "fxgc.PowerSilo"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "superweapon"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "158c26cc",
+      "c09bd319",
+      "6c567e04",
+      "494e1027",
+      "9ae9f447",
+      "dbf6c132",
+      "6412d7bd",
+      "912e9191",
+      "bb8380a1",
+      "e019b06c",
+      "4560ce8d",
+      "131de782",
+      "ed07fe8f",
+      "79ff8785",
+      "a9eec224",
+      "32bb6e4a",
+      "5f75b7b7",
+      "3e55c736",
+      "b398aa34",
+      "da932d3a",
+      "5d4f8878",
+      "81e34e1e",
+      "1014d49c"
+    ]
+  }
+}

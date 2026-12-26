@@ -1,0 +1,165 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-stealth",
+  "description": "Stealth and detection. fx.B.Pathfinder (stealth delay 0, forbidden condition moving above 3) stands at (300, 300): usa perceives it as stealthed within a few ticks. A second one at (300, 600) stands 40 from a usa fx.B.Scanner (detector, 500 ms = 15-tick scan, range 100): detected. A third at (480, 600) is 140 from the scanner (range 100): still stealthed. At tick 80 the first is ordered to (500, 300); while it walks usa perceives it as visible (moving above the threshold drops stealth, mutation 12); long after it stops it is stealthed again. INDEPENDENT BASIS (StealthUpdate.cpp:131-940, StealthDetectorUpdate.cpp:88-426): a delay of 0 stealths on the first update; a detector marks objects of its enemies in range each scan for the period plus one tick, so a scanned object stays detected without a gap; moving above MoveThresholdSpeed is a forbidden condition.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pf",
+      "template": "fx.B.Pathfinder",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pf2",
+      "template": "fx.B.Pathfinder",
+      "owner": "china",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "pf3",
+      "template": "fx.B.Pathfinder",
+      "owner": "china",
+      "pos": [
+        480,
+        600
+      ]
+    },
+    {
+      "ref": "scan",
+      "template": "fx.B.Scanner",
+      "owner": "usa",
+      "pos": [
+        340,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 80,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "pf"
+      ],
+      "to": [
+        500,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf2",
+      "is": "detected",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf3",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf",
+      "is": "visible",
+      "atTick": 90
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "pf",
+      "is": "stealthed",
+      "atTick": 690
+    },
+    {
+      "check": "stealth",
+      "viewer": "china",
+      "ref": "pf",
+      "is": "visible",
+      "atTick": 60
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fe7b1f57",
+      "5e753199",
+      "f571aa14",
+      "643bf08b",
+      "bc6ea359",
+      "5e713c5b",
+      "3044abb7",
+      "2d4b09b8",
+      "201080be",
+      "c587302e",
+      "be473ef9",
+      "fbbb97fa",
+      "836b2ddf",
+      "33a4b0e6",
+      "7a02922a",
+      "0a8e1243",
+      "4e9b7090",
+      "84325e84",
+      "b98fdbb6",
+      "a20d39c3",
+      "5a8aea68",
+      "6247fd26",
+      "e0b1cac3"
+    ]
+  }
+}

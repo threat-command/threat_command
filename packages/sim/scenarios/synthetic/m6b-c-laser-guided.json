@@ -1,0 +1,99 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-laser-guided",
+  "description": "A Missile Defender-like unit (fxc.Missileer: StartAbilityRange 200, AbilityAbortRange 250, PreparationTime 1000 ms = 30, PersistentPrepTime 500 ms = 15, laser missile 80 damage, 1 s between shots, range 220) is ordered at tick 10 against a China tank 120 away. BASIS (SpecialAbilityUpdate.cpp:1300-1318, persistent abilities): after the preparation it fires the secondary weapon at the target and again every persistent period when the weapon is ready (every 30 ticks): at least three shots in 140 ticks, each 80 after the base armour, so the tank (400) has 240 or less.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "md",
+      "template": "fxc.Missileer",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxc.Tank",
+      "owner": "china",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "md"
+      ],
+      "power": "fxc.PowerLaser",
+      "target": "tank"
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "fxc.LaserMissile"
+      },
+      "min": 3
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "max": 240
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "523a19b2",
+      "81a3ad21",
+      "5280122f",
+      "197a030e",
+      "523006f9"
+    ]
+  }
+}

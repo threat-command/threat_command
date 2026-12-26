@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.hackers-all-stealth",
+  "description": "FI-5a: the Kiln Splicer, the Fray Wire and the Null Directive Mite, each standing still 60 from an enemy rifleman, are unseen and unhurt (the Cipher has its own scenario). Fails when any of the three loses its stealth template.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "splicer",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "wire",
+      "template": "u2050.Wire",
+      "owner": "c",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "d",
+      "pos": [
+        400,
+        1200
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        460,
+        400
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1260,
+        400
+      ]
+    },
+    {
+      "ref": "w3",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        460,
+        1200
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "splicer",
+      "is": "stealthed",
+      "atTick": 300
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wire",
+      "is": "stealthed",
+      "atTick": 300
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "mite",
+      "is": "stealthed",
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "splicer",
+      "min": 100,
+      "max": 100
+    },
+    {
+      "check": "health",
+      "ref": "wire",
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "health",
+      "ref": "mite",
+      "min": 60,
+      "max": 60
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1af718d2",
+      "441baaa6",
+      "d8be3de3",
+      "a2399294",
+      "004cffaa",
+      "07af6652",
+      "406687a3",
+      "a06d4869",
+      "f842c5bf",
+      "0ecfc21e"
+    ]
+  }
+}

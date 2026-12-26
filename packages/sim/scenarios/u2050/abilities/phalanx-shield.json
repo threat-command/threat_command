@@ -1,0 +1,284 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.phalanx-shield",
+  "description": "Phalanx shield (docs/plans/null-directive-completion.md WP3, docs/components/cover-shield.md): four Stalkers of player b fire at a Stalker of player a (sa) standing 30 behind a Phalanx (pa, facing west toward them) and, 2000 east, at a Stalker of player c (sc) with no Phalanx. After 90 ticks sc has lost 70 (ten rifle shots of 7) and sa nothing: the Phalanx took the ten shots aimed at sa through its own armour (smallArms 15 percent, 10.5 in all, 295 down to 284.5). Fails when the shield is missing or ignores its arc, and when the Phalanx does not take the hits.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ra",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        300,
+        1100
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        2300,
+        1100
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1300,
+        1400
+      ]
+    },
+    {
+      "ref": "pa",
+      "template": "u2050.Phalanx",
+      "owner": "a",
+      "pos": [
+        900,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "sa",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        930,
+        500
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        2930,
+        500
+      ]
+    },
+    {
+      "ref": "ba0",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        800,
+        485
+      ]
+    },
+    {
+      "ref": "bc0",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2800,
+        485
+      ]
+    },
+    {
+      "ref": "ba1",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        800,
+        495
+      ]
+    },
+    {
+      "ref": "bc1",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2800,
+        495
+      ]
+    },
+    {
+      "ref": "ba2",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        800,
+        505
+      ]
+    },
+    {
+      "ref": "bc2",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2800,
+        505
+      ]
+    },
+    {
+      "ref": "ba3",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        800,
+        515
+      ]
+    },
+    {
+      "ref": "bc3",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        2800,
+        515
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba0"
+      ],
+      "target": "sa"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc0"
+      ],
+      "target": "sc"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba1"
+      ],
+      "target": "sa"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc1"
+      ],
+      "target": "sc"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba2"
+      ],
+      "target": "sa"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc2"
+      ],
+      "target": "sc"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ba3"
+      ],
+      "target": "sa"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bc3"
+      ],
+      "target": "sc"
+    }
+  ],
+  "run": {
+    "maxTicks": 90
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "sa",
+      "min": 144.99,
+      "max": 145.01,
+      "atTick": 90
+    },
+    {
+      "check": "health",
+      "ref": "pa",
+      "min": 284.49,
+      "max": 284.51,
+      "atTick": 90
+    },
+    {
+      "check": "health",
+      "ref": "sc",
+      "min": 74.99,
+      "max": 75.01,
+      "atTick": 90
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "61080161",
+      "8160c539",
+      "f4f940d5"
+    ]
+  }
+}

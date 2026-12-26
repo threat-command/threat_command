@@ -1,0 +1,188 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.overdrive",
+  "description": "Kiln Overdrive (docs/components/exchange.md, docs/plans/2050-long-term-income.md section 3.2): a Fusion Furnace (f, 900 health) with the Overdrive upgrade is toggled on at tick 100 and a Blockhouse (b, 850 health, a Kiln structure with heat, 45 away) stands next to it. Each second from tick 130 the furnace pays 16 and gains 5 heat: 32 money and 10 heat at tick 160, and the 20th payment at tick 700 makes it 320 money and the cap of 100. Before that (tick 699) the heat is 95 and nothing has burned. The furnace is left on: it overheats at tick 700, burns 20 a second from tick 730 (six burns by tick 880: 900 down to 780) and hands the Blockhouse a quarter of each, 5 (six shares: 30, 850 down to 820). It goes on paying 16 a second through the burn: 416 at tick 900. Fails when the toggle pays no money (the money checks), when the heat is not fed (the heat checks), or when the overheat has no burn or no splash (the health checks).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_Overdrive"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Blockhouse",
+      "owner": "k",
+      "pos": [
+        545,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "k",
+      "is": 0,
+      "atTick": 129
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 16,
+      "atTick": 130
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 32,
+      "atTick": 160
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 9.99,
+      "max": 10.01,
+      "atTick": 160
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 94.99,
+      "max": 95.01,
+      "atTick": 699
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 304,
+      "atTick": 699
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 700
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 320,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 899.99,
+      "max": 900.01,
+      "atTick": 729
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 779.99,
+      "max": 780.01,
+      "atTick": 880
+    },
+    {
+      "check": "object",
+      "ref": "b",
+      "field": "health",
+      "min": 819.99,
+      "max": 820.01,
+      "atTick": 880
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 416,
+      "atTick": 900
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "706af96d",
+      "fbc36a28",
+      "01d8dd66",
+      "3660287e",
+      "756e0886",
+      "da745fab",
+      "a99f5414",
+      "d6d6ff7e",
+      "18bd17d3",
+      "915f93fa",
+      "d983960f",
+      "ec2b9b68",
+      "eb385c9e",
+      "39424e22",
+      "e23e61af",
+      "8e597a22",
+      "cc54700e",
+      "0c77327e",
+      "1224125a",
+      "b24795d5",
+      "d9ea4aaa",
+      "7aa6d238",
+      "142195aa",
+      "5b69a755",
+      "34d3e335",
+      "1013eab5",
+      "e1e8e7dc",
+      "db248c5b",
+      "06218af2",
+      "e6b97ada"
+    ]
+  }
+}

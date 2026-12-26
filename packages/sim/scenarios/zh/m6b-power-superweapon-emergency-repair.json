@@ -1,0 +1,446 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-superweapon-emergency-repair",
+  "description": "The real America starting building AmericaCommandCenter (OCLSpecialPower SuperweaponEmergencyRepair: ReloadTime 240,000 ms = 7,200 ticks, RequiredScience SCIENCE_EmergencyRepair1, SharedSyncedTimer Yes; OCL SUPERWEAPON_RepairVehicles1) is placed finished. The player starts at rank 3 (ranks grant purchase points 1, 1, 1, 1, 3) and buys SCIENCE_EmergencyRepair1 (PrerequisiteSciences SCIENCE_Rank3, cost 1) at tick 100; until then the order to fire is refused noScience (tick 50: the command is accepted exactly when its button is active, and the button needs the science), after it the power can be used (science owned at tick 100). A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 7200 = 7400: not ready at 7399, ready at 7400. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SuperweaponEmergencyRepair",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "purchaseScience",
+      "science": "zh.SCIENCE_EmergencyRepair1"
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SuperweaponEmergencyRepair",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SuperweaponEmergencyRepair",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 7430
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "tick": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.SCIENCE_EmergencyRepair1",
+      "owns": false,
+      "atTick": 99
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.SCIENCE_EmergencyRepair1",
+      "owns": true,
+      "atTick": 100
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponEmergencyRepair",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponEmergencyRepair",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponEmergencyRepair",
+      "ready": false,
+      "atTick": 7399
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponEmergencyRepair",
+      "ready": true,
+      "atTick": 7400
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponEmergencyRepair",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8b892264",
+      "45c84e8c",
+      "3fda4ca6",
+      "bb4fbb1e",
+      "e1811f20",
+      "6bf4574e",
+      "2554837a",
+      "bb056628",
+      "f532d41b",
+      "199be435",
+      "5c21cc2f",
+      "57b6ff59",
+      "4e024023",
+      "8c95821d",
+      "f4d6a8d7",
+      "bf990b61",
+      "b887fbbd",
+      "51c5cf46",
+      "8020ed3e",
+      "df3f36aa",
+      "ece7b2c6",
+      "aa34cb86",
+      "21507b4e",
+      "2f96d63a",
+      "b889a0de",
+      "50f26bc3",
+      "90f62c8f",
+      "9a8a275b",
+      "f6501d73",
+      "c4103293",
+      "b06dc55f",
+      "c87e7453",
+      "b2f6df05",
+      "27776995",
+      "1bd0ff56",
+      "ca87b864",
+      "da26c2d0",
+      "916a5076",
+      "c5a22126",
+      "cd691a04",
+      "6e58d35c",
+      "8515b67a",
+      "4d2082eb",
+      "ea1f6249",
+      "3c8ab729",
+      "d38c5767",
+      "ff5e5cd7",
+      "8da3bc5d",
+      "305de89b",
+      "ae0518b7",
+      "06d4d51d",
+      "621b69de",
+      "258ec780",
+      "07cbee58",
+      "11870b52",
+      "6aa7e3de",
+      "8b5df550",
+      "4c435084",
+      "9dc05c46",
+      "1aeee363",
+      "c85ee2a5",
+      "cf0af2b1",
+      "71084073",
+      "6696145f",
+      "bc8a5d79",
+      "840d6be3",
+      "2d0d0973",
+      "b3db4bb5",
+      "e371d6a2",
+      "c329a3a8",
+      "7ff1bb4e",
+      "5fc97244",
+      "b6fe5228",
+      "652fc4ee",
+      "9ccee334",
+      "e141e97a",
+      "c8cd3a87",
+      "4c704845",
+      "8d1c8f43",
+      "f0f23101",
+      "0cc6d2af",
+      "472afd93",
+      "28645619",
+      "98e199ef",
+      "ce40ef45",
+      "6da0646a",
+      "75930f24",
+      "e3070826",
+      "a5e979c0",
+      "d09a6a80",
+      "0688b3e2",
+      "3a4b8f9c",
+      "8c31e6fe",
+      "2bc0719f",
+      "999904d1",
+      "a08d268b",
+      "8e666a5d",
+      "d044ee67",
+      "2b485687",
+      "1b266a71",
+      "1f6ac743",
+      "2423db4d",
+      "e584091a",
+      "c65850a0",
+      "e7f9a61e",
+      "6c8329c4",
+      "2e1d0650",
+      "a5738cd6",
+      "01f55114",
+      "8863bf5a",
+      "bd0168cf",
+      "20ba942d",
+      "02e19543",
+      "73199611",
+      "41a19e77",
+      "7a00f45b",
+      "2bc8d789",
+      "368691cf",
+      "e519cc3d",
+      "f3b0b1a2",
+      "a6cf8c14",
+      "cf75a636",
+      "8c21aea8",
+      "09f97628",
+      "d95ac722",
+      "4e37509c",
+      "29196ee6",
+      "78fd3c67",
+      "1fc8c331",
+      "5efa324b",
+      "278c2575",
+      "13a195af",
+      "c59f3947",
+      "25137041",
+      "dfd59b8b",
+      "f573cf45",
+      "67caa5c0",
+      "cd408c56",
+      "458aacec",
+      "e0ab7392",
+      "76c05628",
+      "6fe2925e",
+      "d332f374",
+      "5e0223ba",
+      "cacfa010",
+      "b512b031",
+      "947f4123",
+      "1df551dd",
+      "743c953f",
+      "9c523d29",
+      "b976d01b",
+      "b8a71115",
+      "b07c01b7",
+      "af70a978",
+      "be99b56a",
+      "9dc7e164",
+      "bf24e126",
+      "c7bbdff0",
+      "459f05e2",
+      "2a39a59c",
+      "91d5769e",
+      "7c2b4928",
+      "d4a833e1",
+      "e6d6b8c7",
+      "9f0a2a05",
+      "5649f97b",
+      "959966c9",
+      "016e398f",
+      "e22a25ed",
+      "0a713543",
+      "53fd0db8",
+      "0148044e",
+      "ef542b7c",
+      "1c23b922",
+      "ce594cf0",
+      "80904b86",
+      "12047534",
+      "a946289a",
+      "ab0fa868",
+      "bca76ec9",
+      "9444c843",
+      "fccbebfd",
+      "a738a3c7",
+      "4f9a8ff1",
+      "6ffc174b",
+      "91c00045",
+      "290e844f",
+      "4d725090",
+      "05a3fb4a",
+      "0a221ea4",
+      "ff3808ce",
+      "2be1ee78",
+      "7e040952",
+      "075eca2c",
+      "1b0ba596",
+      "787b0dc0",
+      "7a5e7279",
+      "9c2813df",
+      "b5c50a35",
+      "e883982b",
+      "84348f41",
+      "7ec38c87",
+      "aadfc2fd",
+      "1a684bd3",
+      "d4326390",
+      "bdf7c906",
+      "2037ec9c",
+      "a71123e2",
+      "bdaee5a8",
+      "e0e06b9e",
+      "d8831734",
+      "5152bc7a",
+      "4685dbc0",
+      "2985af51",
+      "4b56d863",
+      "2bc913bd",
+      "d757fb4f",
+      "778e6679",
+      "791bcb8b",
+      "bc144225",
+      "0c6be2b7",
+      "0a0db638",
+      "b1538e2a",
+      "267ea544",
+      "ba663136",
+      "5aaf74e0",
+      "b01c1692",
+      "9cc040ac",
+      "e37e5e7e",
+      "48bfebe8",
+      "d9091bf1",
+      "22af8957",
+      "48c2ec45",
+      "a5566c1b",
+      "fdc2fa49",
+      "e21344cf",
+      "a94074fd",
+      "d4a65c73",
+      "37f7deb8",
+      "4caaf2ee",
+      "e91a804c",
+      "820e9912",
+      "3bce82a0",
+      "53c3eed6",
+      "5f1d8f54",
+      "ccfeda9a",
+      "43c9e668"
+    ]
+  }
+}

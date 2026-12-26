@@ -1,0 +1,26 @@
+{
+ "key": "decree",
+ "kind": "walker",
+ "note": "Hand-built (option B of the 2026-12-21 comparison, picked by solar.io). GUN_MOUNT stays as the pivot the barrel slides back along when it fires.",
+ "sha256": "daf5ee6c8c876bebda0d862b30867c8a82347d35dc239ab157722b9d64b2cda2",
+ "parent": { "LEG_1": "HULL", "LEG_2": "HULL" },
+ "merge": { "HULL": ["COWL_L", "COWL_R", "GUN_MOUNT"] },
+ "axis": { "GUN_MOUNT": "BARREL" },
+ "rename": { "LEG_1_FOOT": "L_FOOT", "LEG_2_FOOT": "R_FOOT" },
+ "points": { "FIRE01": { "at": [-2.6, -2.6, 9.3] }, "SMOKE01": { "at": [-2.2, -2.5, 9.6] } },
+ "damage": { "seed": 12, "lights": 0.55, "embers": 0.45, "trail": [0, 0, 1], "spots": [[2.4, 1.7, 6.2, 1.8], [-2.6, -2.4, 7.8, 2.3], [-0.6, 3.4, 7.6, 1.6], [4.8, 0, 6.6, 1.1], [0.6, -2.9, 2.9, 1.2], [0.3, 2.8, 4.4, 1.2]] },
+ "walk": {
+  "legs": [{ "chain": ["LEG_1_THIGH", "LEG_1_KNEE", "LEG_1_SHIN", "L_FOOT"], "phase": 0 }, { "chain": ["LEG_2_THIGH", "LEG_2_KNEE", "LEG_2_SHIN", "R_FOOT"], "phase": 0.5 }],
+  "seconds": 1.7, "frames": 34, "duty": 0.62, "stride": 2.8, "lift": 0.7,
+  "sink": 0.14, "bob": 0.09, "sway": 0.2, "roll": 2.2, "yaw": 3, "nod": 0.8, "toeOff": 16, "toeUp": 9
+ },
+ "wreck": {
+  "turn": {
+   "HULL": [15, 8, 0], "BARREL": [0, 4, -5],
+   "LEG_1_THIGH": [20, -55, 0], "LEG_1_KNEE": [0, 78, 0], "LEG_1_SHIN": [0, 82, 0], "L_FOOT": [0, 55, 0],
+   "LEG_2_THIGH": [-102, 0, -74], "LEG_2_KNEE": [0, 0, 12]
+  },
+  "place": { "LEG_2_THIGH": [2.8, -5, 2] },
+  "burn": 8.5
+ }
+}

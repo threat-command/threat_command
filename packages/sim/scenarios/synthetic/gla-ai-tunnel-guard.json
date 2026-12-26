@@ -1,0 +1,869 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-ai-tunnel-guard",
+  "description": "A GLA team guards its tunnel network from inside (`teamGuardInTunnelNetwork`, EA AITNGuard.cpp; docs/components/skirmish-ai.md \"GLA\"). BASIS: as gla-ai-kinds the AI forms teamTunnel (two Stalkers) and the player's power at tick 1500 completes at ~1590, which orders the guard. Two tunnels of the player stand at (400,300) and (450,300): the Stalkers (AITNGuardReturnState) walk into the nearest and are both inside the network (contained x2). At tick 2400 a USA Ranger is sent to (460,330), 30 from a tunnel and well inside the guard range (vision 150 x 1.1): within a scan period (guardEnemyScanTicks) the members inside come out (released >= 2) and attack it; Stalkers have the Ranger gun, a Ranger has 120 health, so it is dead before tick 3600; then the team goes back in (contained x4 in all).",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 51,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxgc.AiGla",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "gcc",
+      "template": "fx.CommandCenter",
+      "owner": "gla",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "gd1",
+      "template": "fx.Dozer",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "gd2",
+      "template": "fx.Dozer",
+      "owner": "gla",
+      "pos": [
+        212,
+        200
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fxgc.Stalker",
+      "owner": "gla",
+      "pos": [
+        230,
+        230
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fxgc.Stalker",
+      "owner": "gla",
+      "pos": [
+        240,
+        230
+      ]
+    },
+    {
+      "ref": "hq",
+      "template": "fxgc.Hq",
+      "owner": "gla",
+      "pos": [
+        300,
+        150
+      ]
+    },
+    {
+      "ref": "ucc",
+      "template": "fx.CommandCenter",
+      "owner": "usa",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "tA",
+      "template": "fxg.TunnelA",
+      "owner": "gla",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "tB",
+      "template": "fxg.TunnelB",
+      "owner": "gla",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "enemy",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        900,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1500,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "hq"
+      ],
+      "power": "fxgc.PowerHq",
+      "pos": [
+        350,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 2400,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "enemy"
+      ],
+      "to": [
+        460,
+        330
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 4200
+  },
+  "expect": [
+    {
+      "check": "aiEvent",
+      "player": "gla",
+      "type": "aiFlag",
+      "where": {
+        "name": "_GUARDING",
+        "value": true
+      },
+      "nth": 1,
+      "minTick": 1590,
+      "maxTick": 1645
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "atTick": 2300
+    },
+    {
+      "check": "contained",
+      "ref": "r2",
+      "in": "tunnels",
+      "atTick": 2300
+    },
+    {
+      "check": "alive",
+      "ref": "enemy",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "min": 2
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "atTick": 4200
+    },
+    {
+      "check": "contained",
+      "ref": "r2",
+      "in": "tunnels",
+      "atTick": 4200
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ce7a7b8b",
+      "b1a53a14",
+      "8ef327cd",
+      "f0917eb2",
+      "963b3e07",
+      "30d4433f",
+      "8f584f0c",
+      "1869898d",
+      "e3815a00",
+      "7bebad2e",
+      "2d862cb5",
+      "62563bdc",
+      "d5c93313",
+      "6dff2e63",
+      "08896c62",
+      "a19de15c",
+      "ed3d7399",
+      "88b5a5ee",
+      "d2e87509",
+      "18f9341d",
+      "0f6cce37",
+      "f308004d",
+      "64e75cc3",
+      "9e613dbc",
+      "9bf1d43b",
+      "d6bee8d4",
+      "d9f7d9cd",
+      "336011ac",
+      "2cce126f",
+      "5406b466",
+      "3226106f",
+      "9ab43d77",
+      "bda6c624",
+      "470f5a49",
+      "14d249d3",
+      "5f40b43f",
+      "5e5220f7",
+      "6b718b60",
+      "84955112",
+      "1b00aa18",
+      "2a806278",
+      "49893a16",
+      "60476f8d",
+      "fddc3693",
+      "79b1a80a",
+      "70db4580",
+      "af45d9bb",
+      "48acc7f1",
+      "79f025d1",
+      "0a3c442e",
+      "3bf6c2a0",
+      "e912a428",
+      "25f70715",
+      "e455554d",
+      "d61cc552",
+      "de68a7e8",
+      "c6dc01c1",
+      "8c21418f",
+      "dc5fa256",
+      "6d380db2",
+      "bd94666c",
+      "8e75d790",
+      "1460f53c",
+      "5bb367df",
+      "91bf73af",
+      "4874bf2f",
+      "f117341d",
+      "4251b55d",
+      "6e5ee902",
+      "c8796475",
+      "320307db",
+      "b9efd1a0",
+      "2cbc87d3",
+      "7a828d37",
+      "7fae5ef5",
+      "8196d8fb",
+      "26d1dd40",
+      "2c7d03b1",
+      "6c94078b",
+      "87878190",
+      "a80cc0c0",
+      "a6a0204e",
+      "c16c7ae0",
+      "88e2a8dd",
+      "4b1d196c",
+      "c2d0ec71",
+      "9aa6b671",
+      "ff3324d8",
+      "be2cc639",
+      "72ef55ea",
+      "6c4ff99e",
+      "70ca0e32",
+      "dfa50c5a",
+      "34d437c0",
+      "3ec165c9",
+      "269aebdb",
+      "30a39411",
+      "3cbe7f10",
+      "3fdcb3eb",
+      "a88737c7",
+      "a421e266",
+      "70df19fa",
+      "2e7c41bc",
+      "6939329f",
+      "851afcc9",
+      "b838b1bc",
+      "b0235baf",
+      "e9f4cba1",
+      "4043eb3b",
+      "b6f9d085",
+      "d5a76721",
+      "6e60a17f",
+      "854d11ad",
+      "0f793538",
+      "a6b195cc",
+      "016a6898",
+      "2f69ba96",
+      "227991cc",
+      "3ed735b4",
+      "f159a9c0",
+      "9ed2eb19",
+      "b7bf52b3",
+      "e6a82abd",
+      "f83660aa",
+      "35e675d1",
+      "ee3e4fef",
+      "daf10265",
+      "b6556cf5",
+      "71e19147",
+      "b46f5862",
+      "e44b68ac",
+      "90f37768",
+      "77d7ccd0",
+      "45bf3cea",
+      "ded3fd14",
+      "035658a8",
+      "347a515b",
+      "00648117",
+      "9ada2f93",
+      "6ec362f7"
+    ],
+    "controllers": [
+      "19573269",
+      "e74e4e83",
+      "d98b4ff6",
+      "a6b4fd8f",
+      "3700446a",
+      "18594f98",
+      "8910ba99",
+      "0147d414",
+      "20bb4de4",
+      "bc230cbc",
+      "171e4d4a",
+      "b34a2dba",
+      "7c775f79",
+      "c66008f8",
+      "ed1b0a88",
+      "a9639181",
+      "d6c165f3",
+      "318fbda9",
+      "a51049c7",
+      "19fd5031",
+      "13dca372",
+      "590d0308",
+      "7a02dc20",
+      "7030caf2",
+      "8be549d4",
+      "952166dd",
+      "9da3e59d",
+      "4ebf1adc",
+      "1f61dec2",
+      "8458936e",
+      "e6dd45b1",
+      "20ef733e",
+      "7a5ee72b",
+      "3b231513",
+      "02bc315e",
+      "1f19cbf7",
+      "f8d3b974",
+      "9dccb72d",
+      "715552d4",
+      "5e5cdaff",
+      "f8647537",
+      "ff0f87ba",
+      "b47064d7",
+      "6d01736c",
+      "1a8dc1ac",
+      "8436f733",
+      "fe67aac4",
+      "6f30bf3b",
+      "56012606",
+      "97c718cf",
+      "8324d60a",
+      "2b062165",
+      "9a8e0f28",
+      "0bc88faf",
+      "4648986a",
+      "fff19a0a",
+      "85b49e4e",
+      "310d0a06",
+      "526ce6b2",
+      "57892478",
+      "93db3317",
+      "7d9e15e4",
+      "d1e05c71",
+      "f7a9c166",
+      "51f706b7",
+      "e634718a",
+      "82c867ad",
+      "5b8f2b96",
+      "3176d6ec",
+      "d6320ef8",
+      "43ec2911",
+      "2896543a",
+      "6917e1e8",
+      "32f81656",
+      "912ef9f7",
+      "93d393f3",
+      "fdae0296",
+      "061bac94",
+      "4af160d2",
+      "ce1bee0b",
+      "39038ee1",
+      "e922e2c3",
+      "13153935",
+      "8b8054fa",
+      "b245e15e",
+      "a569444a",
+      "c2d37ca0",
+      "b04ce631",
+      "dd224bbe",
+      "3800bd00",
+      "49f10b68",
+      "c86a36ca",
+      "c7508f2f",
+      "b3a01135",
+      "66ec85ab",
+      "39258968",
+      "274ea9df",
+      "2c748346",
+      "7383d0ce",
+      "8fac8ace",
+      "4b25d965",
+      "489c4076",
+      "3ecf5f95",
+      "ccba8d73",
+      "e5ba7ff0",
+      "b27a9e0c",
+      "c03f28d6",
+      "b9400be8",
+      "139187e2",
+      "f0d606dd",
+      "4e7c2f34",
+      "964b0b2e",
+      "515c6ec0",
+      "d99b6d1d",
+      "66e2865e",
+      "9c796ad2",
+      "11b81e24",
+      "6d0ddcbf",
+      "1953eb32",
+      "ac3dd211",
+      "2c6624ce",
+      "40aa877b",
+      "d5a62488",
+      "11c986e6",
+      "152dfa54",
+      "e486b325",
+      "91fabbf4",
+      "2dadd8e0",
+      "784896fe",
+      "e000c19c",
+      "e6f73afe",
+      "6a6a4d1b",
+      "ad33435d",
+      "40fda18f",
+      "60e56223",
+      "c0123c71",
+      "bb482c9a",
+      "6fa91320",
+      "73177846",
+      "8d8d63bc"
+    ]
+  }
+}

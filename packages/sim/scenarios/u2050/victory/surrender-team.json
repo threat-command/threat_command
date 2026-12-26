@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.victory.surrender-team",
+  "description": "Ways to win, Surrender: a and b are allies against c. a surrenders at tick 30 and falls with cause surrender, and the game goes on: b plays, with no gameOver while it stands. Fails when a surrender ends the game for the team.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 211,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "allies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        400,
+        1200
+      ]
+    },
+    {
+      "ref": "chq",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        1200,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "surrender"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "victory",
+      "defeated": [
+        "a"
+      ]
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.CommandHub",
+      "min": 1,
+      "max": 1,
+      "atTick": 120
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "101b3ad2",
+      "0832cc15",
+      "04ae1737",
+      "ee8459ad"
+    ]
+  }
+}

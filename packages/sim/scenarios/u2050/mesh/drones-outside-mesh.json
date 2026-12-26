@@ -1,0 +1,148 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mesh.drones-outside-mesh",
+  "description": "Argent Mesh, done-when 2 (docs/components/mesh.md): the Conductor's drones attack only inside the Mesh. The Command Hub (600,500) is the anchor; the Conductor stands 400 from it at (600,900), beyond the 250 radius, with an enemy Depot at (600,1040). The Conductor's own gun fires at the Depot, but the four drones (ids 4 to 7, made after the three placed objects) fire no shot in ticks 0 to 400: they hover with their master and stand down because of the Mesh, not because of an order. Fails when the drones' attackWithinAura gate is removed (the drones then fire at the master's target from wherever they hover).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "conductor",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        600,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        600,
+        1040
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "conductor"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 2
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 4
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7
+      },
+      "count": 0
+    },
+    {
+      "check": "health",
+      "ref": "depot",
+      "min": 0,
+      "max": 1099.99
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7ada0407",
+      "c632c1ab",
+      "131d841a",
+      "82e89563",
+      "3c307c4d",
+      "facb9688",
+      "7206c503",
+      "cce5fdb6",
+      "056bf236",
+      "be5dd235",
+      "a8a045af",
+      "08f9a97b",
+      "13788be5"
+    ]
+  }
+}

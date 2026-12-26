@@ -1,0 +1,211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.rebuild-hq-argent",
+  "description": "Report threat_command-21 (feature): once a faction's headquarters is destroyed its constructor can raise a new one. FactionArgent: the CommandHub is killed at tick 5, the Mason is told to build a CommandHub at tick 10 (the build menu offers it as Cmd_BuildCommandHub), and a complete CommandHub stands by the end. Fails on rules where the headquarters is not buildable (the command is rejected).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionArgent",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Mason",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.CommandHub",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 2900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.CommandHub",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.CommandHub",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "180f45d3",
+      "2f2650ec",
+      "7bc9fc6e",
+      "d0420928",
+      "581520d3",
+      "e04357b1",
+      "38007f0f",
+      "2201b61f",
+      "59db9a66",
+      "c988c1b3",
+      "88ed9e4e",
+      "68c1052f",
+      "8a82747f",
+      "c6520bb8",
+      "d8d2de7a",
+      "daeb02b1",
+      "121471a2",
+      "e76cd3c1",
+      "55f4be8f",
+      "bed71630",
+      "7f5347fb",
+      "bf2959b9",
+      "c30fd7cf",
+      "d037c462",
+      "e3ce1db7",
+      "fb4b8c8f",
+      "34279ada",
+      "42793ca1",
+      "3660f5d4",
+      "e1c88f0e",
+      "36b99cf3",
+      "04ebbdc7",
+      "724daedd",
+      "fa7bfd8f",
+      "7b7c0cc3",
+      "e002d242",
+      "7784af18",
+      "330b4cc3",
+      "ad3cd63b",
+      "b5be0292",
+      "b5d068b6",
+      "8c19286d",
+      "172c2394",
+      "872eb086",
+      "a024a0cd",
+      "c63140fc",
+      "c181616b",
+      "66dd97ec",
+      "4e1584a8",
+      "c4f475b7",
+      "5377e1a8",
+      "cd211fc9",
+      "3e3f285a",
+      "a7c9b479",
+      "a1010b5a",
+      "9398df99",
+      "e44c625b",
+      "d87c0a8e",
+      "3c0d41df",
+      "7851e365",
+      "ffe6e8e7",
+      "499edcde",
+      "f57de680",
+      "a40b4ad4",
+      "7a016fa2",
+      "f7328a5b",
+      "2d0a5101",
+      "185efa62",
+      "1b402a39",
+      "71ccfe5a",
+      "f653714c",
+      "ddc2fa4d",
+      "c2132c8f",
+      "f9288aa1",
+      "423da34b",
+      "83643a05",
+      "5e0955cb",
+      "c647e421",
+      "641866b7",
+      "e0b0ea3a",
+      "fb55f333",
+      "0a3bc565",
+      "d2de70bb",
+      "7ab2eac9",
+      "59129706",
+      "8b39cf13",
+      "dbd33181",
+      "9a8771cf",
+      "1f8c9a45",
+      "3d17ac5c",
+      "ed2a765b",
+      "56dac5bd",
+      "3f819baf",
+      "239eb60d",
+      "0cc668e3",
+      "d8776ece"
+    ]
+  }
+}

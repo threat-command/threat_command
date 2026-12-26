@@ -1,0 +1,312 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-c-chinook-transport",
+  "description": "Five Rangers are ordered into a real Chinook (zh.AmericaVehicleChinook: TransportContain ContainMax 8, ExitDelay 100 ms, with ChinookAIUpdate) that hovers at its cruise height of 100 over the spot, and later told to leave. INDEPENDENT BASIS (EA data and rules, not a sim run): an aircraft transport must be on the ground before anybody boards or leaves (ChinookAIUpdate lands for the riders waiting to enter or exit, OpenContain asks it to land before an exit), so the Chinook is down before the first Ranger reaches it (the Rangers start 60 to 100 units away and walk at 0.67 per tick, so boarding starts after tick 80), takes off by itself once everybody is in and nobody waits, flies at its cruise height until the evacuation order at tick 700, lands again (the land behaviour that WP-B registers and the container polls) before the first Ranger is let out, lets them out in ascending id order 100 ms = 3 ticks apart, and takes off again after the last. The altitude windows are the checked facts; their tick bounds are read off the run (landing complete at tick 53, first release at tick 753, last at 765): the Chinook is on the ground [56, 90] while boarding and [753, 765] while releasing, at 100 from 300 to 700 and from 900 to the end.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 6,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "chinook",
+      "template": "zh.AmericaVehicleChinook",
+      "owner": "usa",
+      "pos": [
+        400,
+        400,
+        100
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        380
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        390
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        400
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        410
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        420
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "target": "chinook"
+    },
+    {
+      "tick": 700,
+      "player": "usa",
+      "type": "evacuate",
+      "objects": [
+        "chinook"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "container": "chinook"
+      },
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "chinook"
+      },
+      "count": 5
+    },
+    {
+      "check": "altitude",
+      "ref": "chinook",
+      "min": 0,
+      "max": 1,
+      "fromTick": 56,
+      "toTick": 90
+    },
+    {
+      "check": "altitude",
+      "ref": "chinook",
+      "min": 99,
+      "max": 101,
+      "fromTick": 300,
+      "toTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 1,
+      "atTick": 699
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 1,
+      "atTick": 699
+    },
+    {
+      "check": "altitude",
+      "ref": "chinook",
+      "min": 0,
+      "max": 1,
+      "fromTick": 753,
+      "toTick": 765
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r1"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r5"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "altitude",
+      "ref": "chinook",
+      "min": 99,
+      "max": 101,
+      "fromTick": 900
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "alive",
+      "ref": "r5",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e722231a",
+      "07cc5f9c",
+      "0cb4483c",
+      "c8179363",
+      "42f24cf9",
+      "bf123800",
+      "f3775abc",
+      "f93944aa",
+      "01e39bdb",
+      "358f9c40",
+      "9de4fd8c",
+      "684ba129",
+      "215cd23a",
+      "6bab7176",
+      "3cb286f8",
+      "6051f9e7",
+      "502ade6b",
+      "dc483ce5",
+      "ab866f66",
+      "5cf418e3",
+      "d2f926a5",
+      "22925e46",
+      "9d9470b1",
+      "f4a58852",
+      "1cc0c488",
+      "d0cfd685",
+      "a5d63000",
+      "dcfc9055",
+      "ae02459d",
+      "c0dda397",
+      "17d47fda",
+      "8b15d2bd",
+      "3c565fec",
+      "322cf819",
+      "800a0ca9",
+      "fe068f5c",
+      "3fe847cf",
+      "31c5da78",
+      "ab707ee9",
+      "69bab2e8"
+    ]
+  }
+}

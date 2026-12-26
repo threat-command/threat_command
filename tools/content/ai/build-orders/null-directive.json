@@ -1,0 +1,169 @@
+{
+  "schema": "gen.build-order/0",
+  "faction": "null-directive",
+  "draft": true,
+  "doctrine": ["abilities", "powers"],
+  "rearmAfterEscalation": 120,
+  "recruitIdle": [{"team": "Wave Infantry", "afterEscalation": 72}],
+  "center": [18.5, -5.8],
+  "radius": 202.4,
+  "notBuilt": [],
+  "notBought": [],
+  "notBoughtUpgrades": [
+    { "upgrade": "Firewall II", "reason": "no other plan buys an uplink or fires a hack, so nothing hacks the Null Directive and Firewall I is already a bank guard for the Blackout; $1,200 for another 25% off a hack that never comes" }
+  ],
+  "note": "Null Directive's skirmish build order, the same ladder as Kiln's: Reactor, Intake, Fabricator, then more Reactors (every unit draws power). Grid Lease (the long-term income, docs/plans/2050-long-term-income.md) is bought at escalation 54 (9:00 on Normal) or once the supply stock in reach is under 20,000; doctrine/lease.ts then leases a Reactor only while the spare power is 18 or more, and Build Power Ahead (spare under 20, up to the 14 Reactor slots the pad holds beside its two Fabricators, the Intake and the Blackout (repacked 2026-12-12: footprintFit.test.ts holds the layout)) puts Reactors back for the power a lease takes. Slugs are those of docs/skins/2050/null-directive.json. DRAFT: the order and the army mix are ours, not the faction's design; the Design session owns the real order.",
+  "mass": { "value": 5000, "enemyPercent": 120, "fallbackAfter": 72 },
+  "buildList": [
+    { "slug": "core", "pos": [0, 0], "angleDeg": 0, "rebuilds": -1, "automatic": true },
+    { "slug": "reactor", "pos": [-43.2, -82.7], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [31.3, -92.9], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [95.7, -25.6], "angleDeg": 0 },
+    { "slug": "fabricator", "pos": [-87.2, -2.9], "angleDeg": 180 },
+    { "slug": "intake", "pos": [4.9, 87.4], "angleDeg": 270 },
+    { "slug": "fabricator", "pos": [-171.2, 0], "angleDeg": 180 },
+    { "slug": "reactor", "pos": [84.9, 50.3], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [-73.5, 87.4], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [121.4, -108.3], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [-41.6, -163.2], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [160.2, 49.9], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [-148.6, 78.7], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [-39.5, 167.1], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [35.1, -168.8], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [35.8, 168.6], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [170.8, -28.3], "angleDeg": 0 },
+    { "slug": "reactor", "pos": [112.1, 125.7], "angleDeg": 0 },
+    { "slug": "blackout", "pos": [-126.1, -94.2], "angleDeg": 0 }
+  ],
+  "steps": [
+    { "name": "Build Power", "slug": "reactor", "below": 1 },
+    { "name": "Build Supply Center", "slug": "intake", "requires": "reactor", "below": 1, "supplyCenter": true },
+    { "name": "Build Second Supply Center", "slug": "intake", "requires": "reactor", "alsoRequires": ["intake"], "below": 2, "supplyCenter": true, "afterEscalation": 108, "creditsAtLeast": 1500 },
+    { "name": "Build Infantry Production", "slug": "fabricator", "below": 2, "requires": "reactor" },
+    { "name": "Build More Power", "slug": "reactor", "below": 3, "requires": "fabricator", "lowPower": true },
+    { "name": "Build Power Ahead", "slug": "reactor", "below": 14, "requires": "reactor", "excessPowerBelow": 28, "delaySeconds": 4 },
+    { "name": "Build Blackout", "slug": "blackout", "below": 1, "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "afterEscalation": 14, "creditsAtLeast": 3600, "delaySeconds": 4, "saveUp": true }
+  ],
+  "defense": [
+    { "requires": "fabricator", "minExcessPower": 30, "slug": "sentinel", "afterEscalation": 4, "creditsAtMost": 1200 },
+    { "requires": "fabricator", "minExcessPower": 30, "slug": "veto", "afterEscalation": 8, "creditsAtMost": 1500, "requiresEnemyAir": true },
+    { "requires": "fabricator", "minExcessPower": 30, "slug": "veto", "afterEscalation": 16, "creditsAtMost": 3800 }
+  ],
+  "teams": [
+    { "name": "Wave Infantry", "units": [{ "slug": "stalker", "min": 5, "max": 6 }, { "slug": "ripper", "min": 3, "max": 4 }], "priority": 5, "maxInstances": 2, "wave": "any", "minExcessPower": 18 },
+    { "name": "Audit", "units": [{ "slug": "audit", "min": 1, "max": 1 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "fabricator", "minExcessPower": 6 },
+    { "name": "Wave Anti-Air", "units": [{ "slug": "packet", "min": 3, "max": 5 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresEnemyAir": true, "minExcessPower": 10 },
+    { "name": "Hackers", "units": [{ "slug": "mite", "min": 8, "max": 8 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Hack Uplink", "enterOwn": "core", "recruitable": false, "minExcessPower": 10 },
+    { "name": "Wave Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 2 }, { "slug": "spindle", "min": 6, "max": 8 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"] },
+    { "name": "Wave Heavy", "units": [{ "slug": "mandate", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"] },
+    { "name": "Wave Siege", "units": [{ "slug": "writ", "min": 1, "max": 2 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 12, "afterEscalation": 42, "savesFor": ["Build Blackout", "Grid Lease"] },
+    { "name": "Wave Breakers", "units": [{ "slug": "auger", "min": 2, "max": 2 }], "unlessEnemy": { "slug": "command-bunker", "atLeast": 1 }, "priority": 6, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 12, "savesFor": ["Build Blackout", "Grid Lease"] },
+    { "name": "Tappers", "units": [{ "slug": "mite", "min": 2, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "fabricator", "stayHome": true, "afterEscalation": 6, "minExcessPower": 6, "recruitable": false, "lossBudget": 3 }
+  ],
+  "upgrades": [
+    { "name": "Base Stealth", "structure": "core", "object": true, "creditsAtLeast": 1500, "afterEscalation": 4 },
+    { "name": "Hack Uplink", "structure": "core", "creditsAtLeast": 2500, "afterEscalation": 6 },
+    { "name": "Escalation Protocol", "structure": "core", "creditsAtLeast": 2500, "afterEscalation": 18 },
+    { "name": "Firewall I", "structure": "core", "creditsAtLeast": 3800, "afterEscalation": 14 },
+    { "name": "Grid Lease", "structure": "core", "creditsAtLeast": 3000, "afterEscalation": 54, "stockBelow": 20000 }
+  ],
+  "sciences": [
+        ["Card_Standard_R2_StalkerFirmware", "Card_Standard_R3_ReactorOverclock", "Card_Standard_R4_NullLongOptics", "Card_Standard_R5_NullFieldCommand"],
+        ["Card_Standard_R2_LeanDraw", "Card_Standard_R3_HardenedChassis", "Card_Standard_R4_DeepReactors", "Card_Standard_R5_OverclockedWeapons"],
+        ["Card_Standard_R2_EfficientCores", "Card_Standard_R3_RapidPrint", "Card_Standard_R4_TapMastery", "Card_Standard_R5_ZeroDraw"]
+      ],
+  "powers": [],
+  "hack": { "power": "Hack", "category": "production", "minHackers": 6, "afterEscalation": 12 },
+  "blackout": { "power": "Blackout", "minEngaged": 3, "reach": 450, "afterEscalation": 16 },
+  "generals": {
+    "swarm": {
+      "note": "Swarm = the Swarm style (docs/plans/2050-generals-null-build.md 1.7). No Mandate or Auger team. Stalkers and Rippers come two to an order, so the waves are bigger (units, not orders); the Batch team (bought first at rank 2 in every set) joins the waves so units are printed at the front; a short mass value and an early fallback so waves leave often. Rapid Print Surge is the doctrine's pass (doctrine/rapidPrintSurge.ts). Against Fray (the enemy owns a Hideout) the shield wave is one small team (1 Phalanx, 2 to 3 Spindles): the full Spindle screen did most of the damage to Fray and won four games in five.",
+      "removeTeams": ["Wave Heavy", "Wave Breakers"],
+      "teams": [
+        { "name": "Wave Infantry", "units": [{ "slug": "stalker", "min": 8, "max": 10 }, { "slug": "ripper", "min": 4, "max": 6 }], "priority": 5, "maxInstances": 3, "wave": "any", "minExcessPower": 14, "requiresEnemy": { "slug": "command-hub", "atLeast": 1 } },
+        { "name": "Wave Batch", "units": [{ "slug": "batch", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "requiresScience": "Unit_Batch", "minExcessPower": 10, "lossBudget": 3, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Wave Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 2 }, { "slug": "spindle", "min": 6, "max": 8 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"], "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Fray Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 1 }, { "slug": "spindle", "min": 2, "max": 3 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Kiln Infantry", "units": [{ "slug": "stalker", "min": 6, "max": 8 }, { "slug": "ripper", "min": 3, "max": 4 }], "priority": 5, "maxInstances": 2, "wave": "any", "requiresEnemy": { "slug": "command-bunker", "atLeast": 1 }, "minExcessPower": 14 },
+        { "name": "Fray Infantry", "units": [{ "slug": "stalker", "min": 5, "max": 6 }, { "slug": "ripper", "min": 3, "max": 4 }], "priority": 5, "maxInstances": 2, "wave": "any", "requiresEnemy": { "slug": "hideout", "atLeast": 1 }, "minExcessPower": 14 },
+        { "name": "Null Infantry", "units": [{ "slug": "stalker", "min": 8, "max": 10 }, { "slug": "ripper", "min": 4, "max": 6 }], "priority": 5, "maxInstances": 3, "wave": "any", "requiresEnemy": { "slug": "core", "atLeast": 1 }, "minExcessPower": 14 }
+      ],
+      "mass": { "value": 3200, "enemyPercent": 100, "fallbackAfter": 48 },
+      "notBuilt": [],
+      "notBought": [
+        { "science": "Card_Swarm_R2_LeanDraw", "reason": "rank 2 is one card and the Batch is bought there in every set: the Batch is the general's army (it prints the waves at the front)" },
+        { "science": "Card_Swarm_R2_SwarmStalkerFirmware", "reason": "rank 2 is one card and the Batch is bought there in every set" }
+      ],
+      "sciences": [
+        ["Card_Swarm_R2_Batch", "Card_Swarm_R3_ReactorOverclock", "Card_Swarm_R4_BatchLines", "Card_Swarm_R5_RapidPrintSurge"],
+        ["Card_Swarm_R2_Batch", "Card_Swarm_R3_MassPrint", "Card_Swarm_R4_NullLongOptics", "Card_Swarm_R5_SwarmFieldCommand"],
+        ["Card_Swarm_R2_Batch", "Card_Swarm_R3_HardenedFrames", "Card_Swarm_R4_PacketVolley", "Card_Swarm_R5_ZeroDraw"]
+      ]
+    },
+    "colossus": {
+      "note": "Colossus = the Turtle style. No Ripper or Spindle team (Stalkers and Phalanxes take their places). More Reactors and Sentinels before the first push; the Decree (bought first at rank 2 in every set) and Writ teams; Mandates (two to three a team, ahead of the Decree) and a standing Packet and Veto screen answer Argent's air, and the push goes on value like Standard's: waiting for two giants lost almost every game against Argent. Against Fray (the enemy owns a Hideout) there is no Decree or Writ team and one Mandate a team: with them it won over four games in five.",
+      "steps": [
+        { "name": "Build More Power", "slug": "reactor", "below": 4, "requires": "fabricator", "lowPower": true },
+        { "name": "Build Power Ahead", "slug": "reactor", "below": 14, "requires": "reactor", "excessPowerBelow": 40, "delaySeconds": 4 }
+      ],
+      "defense": [
+        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 4, "creditsAtMost": 1500, "count": 2 },
+        { "requires": "fabricator", "slug": "veto", "afterEscalation": 8, "creditsAtMost": 99999, "requiresEnemyAir": true, "count": 3 },
+        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 12, "creditsAtMost": 3000, "count": 2, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "requires": "fabricator", "slug": "veto", "afterEscalation": 16, "creditsAtMost": 99999, "count": 3 }
+      ],
+      "teams": [
+        { "name": "Wave Infantry", "units": [{ "slug": "stalker", "min": 5, "max": 6 }], "priority": 5, "maxInstances": 2, "wave": "any", "minExcessPower": 18 },
+        { "name": "Wave Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"] },
+        { "name": "Wave Heavy", "units": [{ "slug": "mandate", "min": 2, "max": 3 }], "priority": 11, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"], "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Fray Heavy", "units": [{ "slug": "mandate", "min": 1, "max": 1 }], "priority": 11, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Wave Siege", "units": [{ "slug": "writ", "min": 2, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 20, "afterEscalation": 24, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Wave Decree", "units": [{ "slug": "decree", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "requiresScience": "Unit_Decree", "minExcessPower": 16, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "name": "Wave Anti-Air", "units": [{ "slug": "packet", "min": 6, "max": 10 }], "priority": 11, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresEnemyAir": true, "minExcessPower": 6, "unlessEnemy": { "slug": "command-bunker", "atLeast": 1 } },
+        { "name": "Kiln Anti-Air", "units": [{ "slug": "packet", "min": 3, "max": 5 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresEnemyAir": true, "requiresEnemy": { "slug": "command-bunker", "atLeast": 1 }, "minExcessPower": 6 },
+        { "name": "Kiln Siege", "units": [{ "slug": "writ", "min": 1, "max": 2 }], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 20, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "command-bunker", "atLeast": 1 } }
+      ],
+      "mass": { "value": 5000, "enemyPercent": 120, "fallbackAfter": 72 },
+      "notBuilt": [],
+      "notBought": [
+        { "science": "Card_Colossus_R2_LeanDraw", "reason": "rank 2 is one card and the Decree is bought there in every set: the giants are the general's army" },
+        { "science": "Card_Colossus_R2_ReactorOverclock", "reason": "rank 2 is one card and the Decree is bought there in every set" }
+      ],
+      "sciences": [
+        ["Card_Colossus_R2_Decree", "Card_Colossus_R3_HeavyFrames", "Card_Colossus_R4_DeepReactors", "Card_Colossus_R5_FinalNotice"],
+        ["Card_Colossus_R2_Decree", "Card_Colossus_R3_SiegeOptics", "Card_Colossus_R4_NullLongOptics", "Card_Colossus_R5_TitanCores"],
+        ["Card_Colossus_R2_Decree", "Card_Colossus_R3_ColossusStalkerFirmware", "Card_Colossus_R4_EscortProtocol", "Card_Colossus_R5_HeavyRounds"]
+      ]
+    },
+    "grid": {
+      "note": "Grid = the Economist style. The Herald team (the general starts with it), extra Reactors early, Hack Uplink and Grid Lease sooner (and so the Hackers' Mite Taps), the Blackout sooner; Liens (bought first at rank 2 in every set) go with the waves; Mandates come two to three a team, ahead of the rest (the general has no Phalanx to hold the line); no Auger or Phalanx team. Foreclosure is the doctrine's pass (doctrine/foreclosure.ts), which follows the side's own Blackout.",
+      "removeTeams": ["Wave Breakers"],
+      "steps": [
+        { "name": "Build More Power", "slug": "reactor", "below": 4, "requires": "fabricator", "lowPower": true },
+        { "name": "Build Power Ahead", "slug": "reactor", "below": 14, "requires": "reactor", "excessPowerBelow": 36, "delaySeconds": 4 },
+        { "name": "Build Blackout", "slug": "blackout", "below": 1, "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "afterEscalation": 10, "creditsAtLeast": 3200, "delaySeconds": 4, "saveUp": true }
+      ],
+      "upgrades": [
+        { "name": "Hack Uplink", "structure": "core", "creditsAtLeast": 2000, "afterEscalation": 3 },
+        { "name": "Grid Lease", "structure": "core", "creditsAtLeast": 3000, "afterEscalation": 36, "stockBelow": 30000 }
+      ],
+      "teams": [
+        { "name": "Heralds", "units": [{ "slug": "herald", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "stayHome": true, "autoReinforce": true },
+        { "name": "Wave Shield", "units": [{ "slug": "spindle", "min": 6, "max": 8 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"] },
+        { "name": "Wave Heavy", "units": [{ "slug": "mandate", "min": 2, "max": 3 }], "priority": 11, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"] },
+        { "name": "Wave Liens", "units": [{ "slug": "lien", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "requiresScience": "Unit_Lien", "minExcessPower": 14, "unlessEnemy": { "slug": "command-bunker", "atLeast": 1 } },
+        { "name": "Kiln Siege", "units": [{ "slug": "writ", "min": 1, "max": 2 }], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 20, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "command-bunker", "atLeast": 1 } }
+      ],
+      "notBuilt": [],
+      "notBought": [
+        { "science": "Card_Grid_R2_LeanDraw", "reason": "rank 2 is one card and the Lien is bought there in every set: the Lien is the general's weapon" },
+        { "science": "Card_Grid_R2_ReactorOverclock", "reason": "rank 2 is one card and the Lien is bought there in every set" }
+      ],
+      "sciences": [
+        ["Card_Grid_R2_Lien", "Card_Grid_R3_TapMastery", "Card_Grid_R4_DeepReactors", "Card_Grid_R5_Foreclosure"],
+        ["Card_Grid_R2_Lien", "Card_Grid_R3_HeraldPlating", "Card_Grid_R4_SentinelReach", "Card_Grid_R5_ZeroDraw"],
+        ["Card_Grid_R2_Lien", "Card_Grid_R3_GridStalkerFirmware", "Card_Grid_R4_LongLien", "Card_Grid_R5_GridFieldCommand"]
+      ]
+    }
+  }
+}

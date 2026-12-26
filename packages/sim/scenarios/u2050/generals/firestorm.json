@@ -1,0 +1,422 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.firestorm",
+  "description": "Firestorm (K12): a Kiln player with the Firestorm general and one with none (Standard) each have power, a Command Bunker, a Drill Yard, an Assembly Plant, an Airstrip, a Rigger, a Ram and $100,000, and are told to train a Flint and a Hive and to build a Blockhouse. Firestorm refuses the Hive and the Blockhouse (two notInCommandSet) and Standard takes both; the Firestorm Flint costs 20 percent less (805 less a fifth: 644) and Standard pays 805; a Firestorm vehicle has 10 percent less health (the Ram 374 of 415: 373.5 kept as 374). Fails when the Hive or the Blockhouse can be built, when the Flint is not a fifth cheaper, or when vehicles keep their health.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralFirestorm"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "asA",
+      "template": "u2050.Airstrip",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "rigA",
+      "template": "u2050.Rigger",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        1600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "asC",
+      "template": "u2050.Airstrip",
+      "owner": "c",
+      "pos": [
+        800,
+        1450
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        1450
+      ]
+    },
+    {
+      "ref": "rigC",
+      "template": "u2050.Rigger",
+      "owner": "c",
+      "pos": [
+        700,
+        1700
+      ]
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        900,
+        1700
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "asA"
+      ],
+      "template": "u2050.Flint",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "apA"
+      ],
+      "template": "u2050.Hive",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "rigA"
+      ],
+      "template": "u2050.Blockhouse",
+      "pos": [
+        1200,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "asC"
+      ],
+      "template": "u2050.Flint",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.Hive",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "build",
+      "objects": [
+        "rigC"
+      ],
+      "template": "u2050.Blockhouse",
+      "pos": [
+        1200,
+        2000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Hive",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Hive",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Blockhouse",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Blockhouse",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Flint",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Flint",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99355.5,
+      "max": 99356.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 97184.5,
+      "max": 97185.5
+    },
+    {
+      "check": "health",
+      "ref": "ramA",
+      "min": 373.99,
+      "max": 374.01
+    },
+    {
+      "check": "health",
+      "ref": "ramC",
+      "min": 414.99,
+      "max": 415.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b5fc3ba6",
+      "c37a8680",
+      "75dea0fc",
+      "6084884e",
+      "14e6dd04",
+      "f48089ee",
+      "9a4cbe98",
+      "6bfbee96",
+      "5a777e74",
+      "64481198",
+      "4393635f",
+      "c6db2210",
+      "996bf0ba",
+      "55cc9a1b",
+      "e722d194",
+      "38961bdd",
+      "46fd78c9",
+      "937f88a4",
+      "617e74f6",
+      "bca72c2c"
+    ]
+  }
+}

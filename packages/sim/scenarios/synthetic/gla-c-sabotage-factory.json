@@ -1,0 +1,193 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-factory",
+  "description": "A Saboteur stops an enemy barracks (EA SabotageMilitaryFactoryCrateCollide.cpp). BASIS: USA queues a Ranger (5 s = 150 ticks) at tick 3; the Saboteur is on it at T (T >= 50, 90 units at 30 a second); the barracks is disabled for SabotageDuration 30,000 ms = 900 ticks, so its queue does not move until T + 900 >= 950: no Ranger exists at tick 950 (at most 150 - 50 ticks are left to build, none can be spent before 950 - T... the pause holds them all), the disabled flag is on at tick 500 and off at tick 1300, and exactly one Ranger has been produced by the end (T + 900 + at most 100 <= 1250).",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        510,
+        600
+      ]
+    },
+    {
+      "ref": "rax",
+      "template": "fxgc.Barracks",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "rax"
+      ],
+      "template": "fx.Ranger"
+    },
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "rax",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "rax",
+      "field": "disabled",
+      "is": true,
+      "atTick": 500
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Ranger",
+      "min": 0,
+      "max": 0,
+      "atTick": 950
+    },
+    {
+      "check": "object",
+      "ref": "rax",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Ranger",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "militaryFactory"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8fc7a3ce",
+      "4edd79d7",
+      "90698fd5",
+      "f06efbe3",
+      "0e286391",
+      "356ec928",
+      "72681859",
+      "1699e49b",
+      "bc785202",
+      "025bc5e4",
+      "f6a1305e",
+      "09b12280",
+      "59d70bfa",
+      "97318c7c",
+      "6ae0d436",
+      "898ad038",
+      "bf556212",
+      "7aa3c9cd",
+      "c6ecee9b",
+      "af769649",
+      "63b57287",
+      "46b0c565",
+      "af68b6d3",
+      "a5463361",
+      "ef8d139f",
+      "e97a47aa",
+      "39ddda38",
+      "f5467766",
+      "8f95a8b4",
+      "59d469c2",
+      "dd5f6e10",
+      "3dc025c2",
+      "1a83cb14",
+      "db5f9c21",
+      "effc65e8",
+      "e92faba7",
+      "9659c19e",
+      "09dd7008",
+      "b8f906e7",
+      "735205e1",
+      "1f1dbcee",
+      "47b7cc81",
+      "06392aef",
+      "27fc198d",
+      "2583ceb7",
+      "cb44611a",
+      "617926ec",
+      "1010bb26",
+      "aa51dfc5",
+      "868f635e"
+    ]
+  }
+}

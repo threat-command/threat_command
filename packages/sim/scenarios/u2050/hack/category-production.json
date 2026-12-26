@@ -1,0 +1,273 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.category-production",
+  "description": "P4: five hackers hack the production building category: only the enemy objects of that category (found by kind or component) go dark for 150 ticks. The hack uplink is owned from the start (the purchase has its own scenarios: unlock-*). hackEnded follows exactly once, on the tick the outage ends. hackEnded follows exactly once, on the tick the outage ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "production"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": true,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "sy",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "cb",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": false,
+      "atTick": 450
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "production",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 450,
+      "maxTick": 450
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "86676b3c",
+      "0778df53",
+      "70057b95",
+      "c0e0964a",
+      "ef13c74f",
+      "5ea9291b",
+      "017b6a57",
+      "eda24695",
+      "391a081f",
+      "b671c493",
+      "0f33e4d4",
+      "fcae447c",
+      "ab1b26f4",
+      "528973ac",
+      "56e6a49c",
+      "234d5a6f",
+      "d0dc18f8",
+      "037a0655",
+      "77cf2cc5",
+      "64112211"
+    ]
+  }
+}

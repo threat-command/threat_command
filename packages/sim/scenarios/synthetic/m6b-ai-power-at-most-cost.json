@@ -1,0 +1,176 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-ai-power-at-most-cost",
+  "description": "The AI fires a ready superweapon at the enemy (mutations 21 and 22; the spot itself is checked by tests/aiplayer/m6b.test.ts against an independent float32 reference, because a scenario cannot read a power's target). A usa computer player at rank 3 owns a Strike Center; china has four bunkers (an overlay sets their cost to 1000). The AI buys SciStrike at tick 3, which makes the shared-synced power ready at once; its \"fire the strike\" script is evaluated every 150 ticks (5 s) from a random offset in the first 60 ticks, so it fires within the first 210 ticks and exactly once by tick 400 (the reload is 7,200 ticks). After firing the power is not ready. INDEPENDENT BASIS (ScriptActions.cpp:4166 doSkirmishFireSpecialPowerAtMostCost: one shot per team instance, the first ready module; SpecialPowerModule: a shot recharges the shared timer).",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "rank": 3,
+      "enemies": [
+        "china"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "fx.StrikeCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "b1",
+      "template": "fx.Bunker",
+      "owner": "china",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "fx.Bunker",
+      "owner": "china",
+      "pos": [
+        460,
+        330
+      ]
+    },
+    {
+      "ref": "b3",
+      "template": "fx.Bunker",
+      "owner": "china",
+      "pos": [
+        700,
+        340
+      ]
+    },
+    {
+      "ref": "b4",
+      "template": "fx.Bunker",
+      "owner": "china",
+      "pos": [
+        430,
+        500
+      ]
+    }
+  ],
+  "commands": [],
+  "overlays": [
+    {
+      "schema": "gen.overlay/1",
+      "id": "m6b-ai-costs",
+      "label": "Bunkers worth 1000",
+      "targets": {
+        "pack": "fixture:m6b",
+        "schema": "^4"
+      },
+      "patches": [
+        {
+          "op": "set",
+          "kind": "objects",
+          "entry": "fx.Bunker",
+          "path": "cost.money",
+          "value": 1000
+        }
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "fx.SciStrike",
+      "owns": true,
+      "atTick": 10
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fx.PowerStrike",
+      "fired": 0,
+      "atTick": 2
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fx.PowerStrike",
+      "fired": 1,
+      "atTick": 400
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fx.PowerStrike",
+      "ready": false,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cd635c85",
+      "d41c3f33",
+      "a4748291",
+      "e40069ef",
+      "fcc5c95d",
+      "0a79f22b",
+      "7ccc34e9",
+      "48857447",
+      "9ab17086",
+      "1950ac0c",
+      "83ca4d62",
+      "f2086208",
+      "0b61885e"
+    ],
+    "controllers": [
+      "f779cd29",
+      "cb0c58c5",
+      "f779cd29",
+      "cb0c58c5",
+      "f779cd29",
+      "ac609445",
+      "eec12ca9",
+      "ac609445",
+      "eec12ca9",
+      "ac609445",
+      "da5a272a",
+      "0fbe4446",
+      "da5a272a"
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-a10",
+  "description": "The strike (fxa.OclStrike: one fxa.Bomber, three fxa.Bomb, DeliveryDistance 450, DropDelay 200 ms = 6 ticks) fired at tick 100 at (1000, 1000) from a centre at (200, 200), science owned from the start. INDEPENDENT BASIS (arithmetic): the four edge distances to (1000, 1000) tie at 1,000 and EA takes the first (y = 0): the bomber is made at (1000, -675) (1.5 x 450 behind the edge), heading +y at 300 per s = 10 per tick, and has moved once by the end of tick 100: y = -665 + 10 (t - 100). It is within 450 of the target (y > 550) first at t - 100 = 122 (y = 555), which ends the approach; DeliveringState drops on its first update, the next tick (123), then every 7 ticks (the delay counts 6 down, the 7th drops): 123, 130, 137. At 144 the payload is empty (the delay ran out), the delivery ends (payloadDelivered once) and the bomber heads off the map. The first bomb is tagged by the power (the death.powerCompletion of EA's DeliverPayloadNugget::create: formation 0 item 0): specialPowerCompleted once, when it lands (a bomb falls from 100 to below 5: 52 ticks at 64/900 per tick^2). The bomber flies out of the map (+y, past 2,000) and is deleted: gone by tick 500.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "sciences": [
+        "fxa.SciStrike"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "a",
+      "template": "fxa.StrikeCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "a"
+      ],
+      "power": "fxa.PowerStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "count": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "specialPowerFired"
+      },
+      "to": {
+        "event": "released"
+      },
+      "min": 123,
+      "max": 123
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "specialPowerFired"
+      },
+      "to": {
+        "event": "payloadDelivered"
+      },
+      "min": 144,
+      "max": 144
+    },
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerCompleted",
+      "count": 1
+    },
+    {
+      "check": "order",
+      "events": [
+        {
+          "event": "specialPowerFired"
+        },
+        {
+          "event": "released"
+        },
+        {
+          "event": "payloadDelivered"
+        },
+        {
+          "event": "specialPowerCompleted"
+        }
+      ]
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Bomber",
+      "min": 0,
+      "max": 0,
+      "atTick": 500
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Bomb",
+      "min": 0,
+      "max": 0,
+      "atTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2e2fc909",
+      "f7d35557",
+      "92fccee5",
+      "b54a78f0",
+      "49740e8b",
+      "34a0fd55",
+      "e865bbb6",
+      "b395d777",
+      "3f287087",
+      "c19ebe22",
+      "de86aa70",
+      "6921032b",
+      "584353b5",
+      "a7d6b409",
+      "dec1b103",
+      "da8bb30e"
+    ]
+  }
+}

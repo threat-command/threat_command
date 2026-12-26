@@ -1,0 +1,374 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.sky-rats",
+  "description": "Sky Rats (F11): a Fray player with the Sky Rats general (a) and one with none (c, Standard) each have a Hideout, a Chop Shop, a Camp, a Workshop and $100,000, and are told at tick 3 to train a Rattler, a Trojan, a Magpie and a Bandit at the Chop Shop and a Partisan at the Camp. The Sky Rats refuse the Rattler and the Trojan they give up (two notInCommandSet) and take the rest; Standard takes all five. Aircraft cost 10 percent less and ground vehicles and infantry the same: the Sky Rats pay 880 (the Bandit) + 405 + 130 + 360 (a Gnat, 400 less 10 percent) and have $98,225 left at tick 9; Standard pays 475 + 855 + 880 + 405 + 130 and has $97,255 (Standard is not told to train a Gnat, which is the Sky Rats' own). Fails when the bars are not swapped or aircraft cost what they always did.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 34,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyRats"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "hideC",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "shopC",
+      "template": "u2050.ChopShop",
+      "owner": "c",
+      "pos": [
+        600,
+        1300
+      ]
+    },
+    {
+      "ref": "campC",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        900,
+        1300
+      ]
+    },
+    {
+      "ref": "compoundA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "compoundC",
+      "template": "u2050.Workshop",
+      "owner": "c",
+      "pos": [
+        1200,
+        1300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Rattler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Trojan",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Magpie",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Bandit",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Gnat",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "campA"
+      ],
+      "template": "u2050.Partisan",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Rattler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Trojan",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Magpie",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Bandit",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "campC"
+      ],
+      "template": "u2050.Partisan",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rattler",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Trojan",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rattler",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Trojan",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Magpie",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Bandit",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Magpie",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Bandit",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 98225,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "is": 97255,
+      "atTick": 9
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4fd0382a",
+      "d7691fd3",
+      "43fd7a4d",
+      "746d9957",
+      "1264a4b2",
+      "6e9a6ed2",
+      "13232e59",
+      "500fe036",
+      "1c8ea792",
+      "900c657a",
+      "dd1cd306",
+      "e0c687c3",
+      "cebe051e",
+      "bf0c7284",
+      "e9b5602c",
+      "e35d01d8",
+      "d7e58a26",
+      "557a9cc2",
+      "c77ff06e",
+      "4c656e90",
+      "d9f79c38",
+      "105b1f1f",
+      "8c001b16",
+      "453e553f",
+      "ff96a999",
+      "e7e224ae",
+      "75c55372",
+      "940490da",
+      "03761f96",
+      "8d7de419",
+      "a809b433",
+      "a3a3d02d",
+      "96e3df60",
+      "3ff52d9e",
+      "73b853af",
+      "09cdf176",
+      "0fd9e217",
+      "09932336",
+      "c69a56cb",
+      "bc020363",
+      "f3a83f48",
+      "357c1053",
+      "33a7084f",
+      "7e62928d",
+      "3230a03b",
+      "f50e1989",
+      "eeff1b01",
+      "543fded1",
+      "2b950abc",
+      "bef6ddca"
+    ]
+  }
+}

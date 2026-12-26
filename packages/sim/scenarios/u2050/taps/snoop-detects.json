@@ -1,0 +1,100 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.snoop-detects",
+  "description": "FI-5a, detectors: a Fray Snoop reveals a still Argent Cipher 150 away (range 200) and not one 400 away. Fails when the Snoop has no detector or its range is under 150.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "snoop",
+      "template": "u2050.Snoop",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "u2050.Cipher",
+      "owner": "b",
+      "pos": [
+        950,
+        800
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Cipher",
+      "owner": "b",
+      "pos": [
+        800,
+        1200
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 240
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "near",
+      "is": "detected",
+      "atTick": 200
+    },
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "far",
+      "is": "stealthed",
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "abc7d3a9",
+      "a26a192a",
+      "a030fcad",
+      "cbcb4edc",
+      "d0113491",
+      "3968d408",
+      "54543bdd",
+      "c7fdf9fb"
+    ]
+  }
+}

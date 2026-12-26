@@ -1,0 +1,215 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-kell-snipe",
+  "description": "killPilot damage and the infantry re-crew (EA ActiveBody.cpp:389-443, PhysicsUpdate.cpp:1206-1227). BASIS: the sniper (SnipeGun, range 200, one shot a second) is ordered at a vehicle 150 away: the shot makes it unmanned and neutral without touching its 400 HP (one vehicleSniped, owner neutral, disabled); the player stops the sniper at tick 40 (it would keep firing at a vehicle that is no longer an enemy). At tick 70 a Rebel is ordered into it: it walks about 50 units at 1 a tick and takes the vehicle (owner gla, one recrewed event), and the Rebel is gone. A second sniper shoots a Combat Bike that is moving (ordered 500 units away at tick 5): a moving bike is killed.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sniper",
+      "template": "fxg.Sniper",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxgb.Victim",
+      "owner": "usa",
+      "pos": [
+        250,
+        100
+      ]
+    },
+    {
+      "ref": "rebel",
+      "template": "fxgb.Rebel",
+      "owner": "gla",
+      "pos": [
+        200,
+        160
+      ]
+    },
+    {
+      "ref": "sniper2",
+      "template": "fxg.Sniper",
+      "owner": "gla",
+      "pos": [
+        150,
+        330
+      ]
+    },
+    {
+      "ref": "bike",
+      "template": "fxgb.Bike",
+      "owner": "usa",
+      "pos": [
+        100,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "sniper"
+      ],
+      "target": "tank"
+    },
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "bike"
+      ],
+      "to": [
+        600,
+        300
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "sniper2"
+      ],
+      "target": "bike"
+    },
+    {
+      "tick": 40,
+      "player": "gla",
+      "type": "stop",
+      "objects": [
+        "sniper"
+      ]
+    },
+    {
+      "tick": 70,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "rebel"
+      ],
+      "target": "tank"
+    }
+  ],
+  "run": {
+    "maxTicks": 260
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "tank",
+      "is": "usa",
+      "atTick": 1
+    },
+    {
+      "check": "owner",
+      "ref": "tank",
+      "is": "neutral",
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 400,
+      "atTick": 60
+    },
+    {
+      "check": "event",
+      "type": "vehicleSniped",
+      "count": 1,
+      "where": {
+        "vehicle": "tank"
+      }
+    },
+    {
+      "check": "owner",
+      "ref": "tank",
+      "is": "gla"
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "recrewed",
+      "count": 1,
+      "where": {
+        "vehicle": "tank"
+      }
+    },
+    {
+      "check": "alive",
+      "ref": "rebel",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "bike",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4edae8d5",
+      "4d558db8",
+      "d0e2304a",
+      "e9580c3f",
+      "21e09a4c",
+      "88c29e89",
+      "17c0f2ba",
+      "6ee6a0b6"
+    ]
+  }
+}

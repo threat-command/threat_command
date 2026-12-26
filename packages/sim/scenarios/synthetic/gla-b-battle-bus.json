@@ -1,0 +1,264 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-battle-bus",
+  "description": "body.undead and slowDeath.battleBus (EA UndeadBody / BattleBusSlowDeathBehavior). BASIS: fxgb.Bus has 400 HP and a 650 HP second life with 50 % armour (SECOND_LIFE), three Rebels (100 HP) aboard, and takes 500-damage shots every 30 ticks from a Smasher 120 away (auto-acquire off: only the order at tick 100 moves it; the Rebels, 14 to 42 units from the bus at 1 a tick, are aboard by tick 95). The first shot (raw 500 against 400 HP) is cut to 399, leaves 1 HP and starts the second life: 650 HP, the secondLife armour flag on, and each passenger takes 50 % of its 100 max HP from the throw (a damaged event of 50 apiece; the real death of the bus later takes the remaining 50 with DamagePercentToUnits 100, a second event of 50, so two each). The next two shots do 500 x 50 % = 250 each (650 to 400 to 150); the fourth takes the last 150 and is an ordinary death. So the bus takes damage events of exactly 399, 250, 250 and 150, and dies 90 ticks after the first shot (three shot intervals of 30; the delayed damage lands a tick or two after the shot: 90 to 95). The hulk is destroyed DestructionDelay (1,000 ms = 30 ticks) after it died. (The shot ticks themselves depend on how fast the Smasher turns, so they are not pinned.)",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bus",
+      "template": "fxgb.Bus",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "fxgb.Rebel",
+      "owner": "gla",
+      "pos": [
+        286,
+        300
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "fxgb.Rebel",
+      "owner": "gla",
+      "pos": [
+        272,
+        300
+      ]
+    },
+    {
+      "ref": "p3",
+      "template": "fxgb.Rebel",
+      "owner": "gla",
+      "pos": [
+        258,
+        300
+      ]
+    },
+    {
+      "ref": "smasher",
+      "template": "fxgb.Smasher",
+      "owner": "usa",
+      "pos": [
+        420,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "p1"
+      ],
+      "target": "bus"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "p2"
+      ],
+      "target": "bus"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "p3"
+      ],
+      "target": "bus"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "smasher"
+      ],
+      "target": "bus"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "bus",
+      "field": "health",
+      "is": 400,
+      "atTick": 99
+    },
+    {
+      "check": "contained",
+      "ref": "p1",
+      "in": "bus",
+      "atTick": 95
+    },
+    {
+      "check": "contained",
+      "ref": "p3",
+      "in": "bus",
+      "atTick": 95
+    },
+    {
+      "check": "object",
+      "ref": "p3",
+      "field": "health",
+      "is": 100,
+      "atTick": 99
+    },
+    {
+      "check": "setFlag",
+      "ref": "bus",
+      "set": "armor",
+      "flag": "secondLife",
+      "is": false,
+      "atTick": 99
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 1,
+      "where": {
+        "victim": "bus",
+        "amount": 399
+      }
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 2,
+      "where": {
+        "victim": "bus",
+        "amount": 250
+      }
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 1,
+      "where": {
+        "victim": "bus",
+        "amount": 150
+      }
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 2,
+      "where": {
+        "victim": "p1",
+        "amount": 50
+      }
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 2,
+      "where": {
+        "victim": "p3",
+        "amount": 50
+      }
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "weaponFired",
+        "where": {
+          "source": "smasher"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "bus"
+        }
+      },
+      "min": 90,
+      "max": 95
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "bus"
+        }
+      },
+      "to": {
+        "event": "objectDestroyed",
+        "where": {
+          "id": "bus"
+        }
+      },
+      "min": 30,
+      "max": 30
+    },
+    {
+      "check": "alive",
+      "ref": "bus",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d8649ef9",
+      "80e9821c",
+      "5482a0f6",
+      "4e8b2e2d",
+      "f26a0346",
+      "b6ed93fe",
+      "24263bd1",
+      "11f86e07",
+      "e4839b5c",
+      "1e78814e",
+      "02a36028",
+      "700e3762",
+      "7887f8c2"
+    ]
+  }
+}

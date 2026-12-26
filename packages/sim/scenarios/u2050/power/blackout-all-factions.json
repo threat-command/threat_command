@@ -1,0 +1,910 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.blackout-all-factions",
+  "description": "WP7 Blackout: Null Directive (a) launches at tick 4600 (ready 150 s = 4500 ticks after it stands) against an Argent (b), a Kiln (c) and a Fray (d) player. For exactly 300 ticks (10 s: 4600 .. 4899, back on tick 4900): Argent is browned out with its radar dark and its powered Interceptor off; the Command Hub (radar and production) and Muster Point are off; Kiln's Rotary Turret (powered by Kiln's grid, so the Blackout browns it out too) and Assembly Plant and Fray's Flak Nest and Camp (Fray has no grid) are off too; all of it back on the same tick, one blackoutEnded per victim on tick 4900. The launcher's own power, reactor and structure are untouched, and its recharge is 150 s (ready again at 9100). Fails when a category object is left on or off a tick too long, when the launcher is cut, or when the recharge is not 150 s.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bo",
+      "template": "u2050.Blackout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "rx",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fp",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "ic",
+      "template": "u2050.Interceptor",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "mp",
+      "template": "u2050.MusterPoint",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "ff",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1200
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1500
+      ]
+    },
+    {
+      "ref": "fn",
+      "template": "u2050.FlakNest",
+      "owner": "d",
+      "pos": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "ref": "cp",
+      "template": "u2050.Camp",
+      "owner": "d",
+      "pos": [
+        1200,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 4600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "bo"
+      ],
+      "power": "u2050.Power_Blackout"
+    }
+  ],
+  "run": {
+    "maxTicks": 9150
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": false,
+      "atTick": 4899
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "mp",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "mp",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "mp",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "mp",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "fn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "fn",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "fn",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "fn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "object",
+      "ref": "bo",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4601
+    },
+    {
+      "check": "object",
+      "ref": "rx",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4601
+    },
+    {
+      "check": "event",
+      "type": "blackoutStarted",
+      "count": 1,
+      "where": {
+        "by": 1,
+        "durationTicks": 300
+      },
+      "minTick": 4600,
+      "maxTick": 4600
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1,
+      "where": {
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 4900,
+      "maxTick": 4900
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1,
+      "where": {
+        "target": 3,
+        "by": 1
+      },
+      "minTick": 4900,
+      "maxTick": 4900
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1,
+      "where": {
+        "target": 4,
+        "by": 1
+      },
+      "minTick": 4900,
+      "maxTick": 4900
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_Blackout",
+      "ready": false,
+      "atTick": 4499
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_Blackout",
+      "ready": true,
+      "atTick": 4599
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_Blackout",
+      "ready": false,
+      "atTick": 4601
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_Blackout",
+      "ready": false,
+      "atTick": 9099
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_Blackout",
+      "ready": true,
+      "atTick": 9100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "20a60ab6",
+      "a53da14c",
+      "2963e034",
+      "48f2fa0f",
+      "ba7177c2",
+      "4ebf85cb",
+      "6d006e41",
+      "953b84c8",
+      "590cca5c",
+      "b8b9182a",
+      "12f79f44",
+      "7ade2f0d",
+      "df94179f",
+      "ba730c8f",
+      "4ba71b0e",
+      "297cb1f0",
+      "d420fbf1",
+      "17337842",
+      "05cf01e6",
+      "548f3532",
+      "efc201ed",
+      "b84d2b57",
+      "ef186f85",
+      "168ec7f7",
+      "6f8b1a8d",
+      "b7fa43a2",
+      "c7cfcb48",
+      "df1d2fbd",
+      "14517c10",
+      "12826b5a",
+      "a15e6510",
+      "1eadf372",
+      "a3547102",
+      "923a0a98",
+      "81fb3fc0",
+      "91a15e44",
+      "58139fa3",
+      "198664c9",
+      "de5dff1b",
+      "68ff6cd1",
+      "0cbcbcfb",
+      "8e8946b2",
+      "087dc26e",
+      "86a90f84",
+      "4b596786",
+      "30cdda88",
+      "65c6f4ce",
+      "d35c058c",
+      "7be21844",
+      "a6ad8ab0",
+      "6fab3141",
+      "9fc9f0a3",
+      "b2de1c2c",
+      "a920d807",
+      "c9b2fea1",
+      "449d9e14",
+      "d68a2f79",
+      "7ebe29df",
+      "ca43d101",
+      "5dc71c1a",
+      "75ea4bcc",
+      "4363efc2",
+      "2b441b33",
+      "80c5e9da",
+      "c67d7d5c",
+      "fef59564",
+      "bfa7aa68",
+      "7097a707",
+      "b131e993",
+      "289207d8",
+      "f1a51181",
+      "2f3d7cc7",
+      "25808865",
+      "ac9226dd",
+      "ae265fef",
+      "a1a495c1",
+      "6acca9db",
+      "17eff896",
+      "9a08ede4",
+      "b6ca3662",
+      "fadbddc8",
+      "4dc998c8",
+      "896c70ba",
+      "1b15fa81",
+      "94cb5edb",
+      "a135bde1",
+      "c5b7d62b",
+      "384af647",
+      "68fd294d",
+      "e0410147",
+      "44397e54",
+      "cdae14a9",
+      "9090fd83",
+      "eb355d8c",
+      "f221c8ec",
+      "6ef079fa",
+      "b88be470",
+      "825b6a39",
+      "2ef50f72",
+      "1794c9e4",
+      "bcc897ce",
+      "6e36c656",
+      "896fd99f",
+      "cf6c46f1",
+      "717f2812",
+      "92623fdb",
+      "c7261859",
+      "870a251f",
+      "bea798f3",
+      "79740705",
+      "e75b7a02",
+      "4cd56415",
+      "b107f3d0",
+      "a86b62b6",
+      "4648aa19",
+      "939c0b5c",
+      "4c561cfe",
+      "b2ec0418",
+      "7f7a5693",
+      "224defe5",
+      "1669c1e7",
+      "5bd264a9",
+      "c49369e9",
+      "f79e5e03",
+      "c0707241",
+      "3a981de2",
+      "7cda1e7f",
+      "075315d0",
+      "c171ed42",
+      "984e84ce",
+      "e4302acc",
+      "9d405fe7",
+      "91442549",
+      "aa2041f0",
+      "9d4dc5aa",
+      "a4cddaf4",
+      "ef4ed8bd",
+      "6f849d2d",
+      "e8a85fad",
+      "0ff7b7e7",
+      "a7ccfe9a",
+      "c82f36fa",
+      "a2e2513a",
+      "2069a9ab",
+      "22061ea1",
+      "44555542",
+      "2a9b97e0",
+      "30af3599",
+      "66b18e1d",
+      "182b8e59",
+      "6a771e50",
+      "993b9334",
+      "6b0893d0",
+      "b08e3f46",
+      "db8f69d0",
+      "1b4a55ba",
+      "f80b0434",
+      "aae061fe",
+      "bb8d9708",
+      "8fbb62f2",
+      "cfafb26c",
+      "0ee43ff6",
+      "a22c82b9",
+      "c9264ec4",
+      "332fd6e1",
+      "36db2fd9",
+      "d036eca9",
+      "da218337",
+      "7e0644ae",
+      "df0cda3e",
+      "524e2e41",
+      "89ae44f0",
+      "e58d7a34",
+      "c6627448",
+      "b310463e",
+      "87feed87",
+      "0aef0663",
+      "29199f5f",
+      "62c9314f",
+      "27f3fd8b",
+      "bfedd7e3",
+      "6fa390ed",
+      "38e61c00",
+      "97bc4fa8",
+      "b32cadc0",
+      "14ca8d59",
+      "d0991881",
+      "cc486a3e",
+      "bfa79180",
+      "3ab3d395",
+      "e982faf9",
+      "a076193d",
+      "9ed29a50",
+      "655af74c",
+      "3a30d2d8",
+      "cc574cc0",
+      "1f5ec75a",
+      "387cd7b2",
+      "fc0908e2",
+      "5161f1cf",
+      "13f5d0ef",
+      "9fc158df",
+      "b57d722d",
+      "a8cd964c",
+      "4c5a267f",
+      "698e7da3",
+      "664ead02",
+      "1661e3fe",
+      "dda19482",
+      "6ac75b40",
+      "81a85919",
+      "8d7e6f65",
+      "33757b07",
+      "11a6884d",
+      "97149ee5",
+      "ee2c6cfd",
+      "45acff87",
+      "06518cb2",
+      "eb6adb52",
+      "ec84be0a",
+      "da36110b",
+      "ff42a758",
+      "0aec9844",
+      "cc59350e",
+      "11623a7b",
+      "1176e78f",
+      "bbb4983b",
+      "ff264a96",
+      "1aa9928a",
+      "3f4666f6",
+      "c3029cd1",
+      "c0d91cd8",
+      "2f06c1b0",
+      "ea90fa08",
+      "48e44a95",
+      "2ccc239d",
+      "826898ed",
+      "eadf98db",
+      "719d67c5",
+      "33cee5e9",
+      "f39b57f5",
+      "deb51b34",
+      "f3ad0a20",
+      "b4cd51bc",
+      "f0b160f2",
+      "284111db",
+      "f9db64ff",
+      "3883e40e",
+      "526c8eef",
+      "add102ff",
+      "9139bdc7",
+      "43acf701",
+      "b174123c",
+      "baf840b4",
+      "45d1712c",
+      "57ea19ea",
+      "7911c38e",
+      "91d8b27a",
+      "39fcfb9c",
+      "1d4dcf99",
+      "a9c6f015",
+      "4738c691",
+      "4337c23c",
+      "30985220",
+      "3c40b9a9",
+      "2fbd47f7",
+      "19ceb2c6",
+      "2a74392e",
+      "a75e6ffe",
+      "86775b9b",
+      "633a84cb",
+      "a098a62b",
+      "35c11201",
+      "70b3bfc7",
+      "40a783e8",
+      "971a74a1",
+      "144d8d26",
+      "cd86a287",
+      "fc98cab0",
+      "c4985ade",
+      "1dddd889",
+      "e2c5f6d5",
+      "fa7fb6ee",
+      "26f9f697",
+      "91a32e48",
+      "d5dd441d",
+      "31608d69",
+      "d5c81192",
+      "9deb8f61",
+      "8288678e",
+      "f8446eac",
+      "c1470e15",
+      "a0d501ba",
+      "18390788",
+      "91529007",
+      "13741c36",
+      "3688cef9",
+      "c97bb45c",
+      "e1a77956",
+      "47e0b59b",
+      "55244933",
+      "c5730cb8",
+      "cec031e3",
+      "906aee7a",
+      "e82cf1e9"
+    ]
+  }
+}

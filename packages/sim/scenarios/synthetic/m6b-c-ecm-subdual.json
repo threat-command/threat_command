@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-ecm-subdual",
+  "description": "An ECM-like tank (fxc.Ecm: subdualVehicle 100 a shot, one shot a second) attacks a USA tank with a subdual cap of 400, 200 health and a heal of 50 every 1000 ms = 30 ticks. BASIS (ActiveBody.cpp:495-520, 1256-1320, SubdualDamageHelper.cpp:48-70): the pool reaches the max health (200) with the second hit and the tank is disabled (subdued); its health never changes. The ECM dies at tick 130; the pool then heals 50 every 30 ticks from the last hit and the tank is free when the pool is under 200, at the latest by tick 400.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ecm",
+      "template": "fxc.Ecm",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxc.SubdualTank",
+      "owner": "usa",
+      "pos": [
+        480,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "ecm"
+      ],
+      "target": "tank"
+    },
+    {
+      "tick": 130,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "ecm"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 20
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 200,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 200,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "24a296df",
+      "742b3cef",
+      "9e343a7e",
+      "a5595088",
+      "9c626595",
+      "68a67c86",
+      "b8ebe37e",
+      "b9b01f0b",
+      "d13bcdcb",
+      "f794b6c5",
+      "1c23d07c",
+      "448f9b26",
+      "0740b000",
+      "c3f7d152"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "about": "The 2050 skin's music (solar.io's picks from the Audio Library). tools/audio/pack.py reads this and writes the pack's audio/music.json (gen.music/1, docs/formats/music.md) and the MusicMenu, MusicSetup, MusicGame (and MusicScore, MusicVictory, MusicDefeat when `defaults.score`, `victory`, `defeat` are not empty) events. `tracks`: `id` is the player's name for the track, `catalog` the sound library catalogue id (content/audio-library/catalog.json; its file is the catalogue item's path under the library root), `contexts` where it may play (menu, setup, game, score), `defaultOn` whether the in-match player has it on until the player turns it off (it must equal membership of `defaults.game`). `defaults`: per context the tracks it plays out of the box, in order; one track loops, several play shuffled. The in-match player (the `game` context) can turn tracks on and off and reorder them; menu, setup and score play their defaults unchanged. A track with a `cut` is a bar-aligned excerpt of its library track (tools/audio/music_cut.py: kind score|victory|defeat, startBar, bars, `seconds` = the cut's length), rendered by pack.py and written to its own file named after the track `id`; a victory or defeat sting is an event only, not a track of the in-match player. To add a track: add it to `tracks` (and the library's source to `credits` if new), set defaultOn/defaults, run pack.py.",
+  "encode": { "kbps": 64, "channels": 2, "targetLufs": -16, "truePeakCeilingDb": -1.5 },
+  "tracks": [
+    { "id": "electric_stream", "catalog": "music-tt-cyberpunk2/electric_stream_180bpm", "title": "Electric Stream", "contexts": ["menu", "game"], "defaultOn": false },
+    { "id": "strange_experiments", "catalog": "music-tt-cyberpunk2/strange_experiments_80bpm", "title": "Strange Experiments", "contexts": ["setup", "game"], "defaultOn": false },
+    { "id": "jumping_cyborg", "catalog": "music-tt-cyberpunk2/jumping_cyborg_110bpm", "title": "Jumping Cyborg", "contexts": ["game"], "defaultOn": true },
+    { "id": "through_the_sewers", "catalog": "music-tt-cyberpunk2/through_the_sewers_1766bpm", "title": "Through the Sewers", "contexts": ["game"], "defaultOn": true },
+    { "id": "welcome_mix", "catalog": "music-tt-cyberpunk2/welcome_mix_110bpm", "title": "Welcome Mix", "contexts": ["game"], "defaultOn": true },
+    { "id": "system_overload", "catalog": "music-tt-cyberpunk2/system_overload_154bpm", "title": "System Overload", "contexts": ["game"], "defaultOn": true },
+    { "id": "new_factory", "catalog": "music-tt-cyberpunk2/new_factory_129bpm_0", "title": "New Factory", "contexts": ["game"], "defaultOn": true },
+    { "id": "the_casino", "catalog": "music-tt-cyberpunk2/the_casino_120bpm", "title": "The Casino", "contexts": ["game"], "defaultOn": true },
+    { "id": "night_club_chill", "catalog": "music-tt-cyberpunk2/night_club_chill_100bpm", "title": "Night Club Chill", "contexts": ["game", "setup"], "defaultOn": false },
+    { "id": "ai_fight", "catalog": "music-tt-cyberpunk2/ai_fight_120bpm", "title": "AI Fight", "contexts": ["game"], "defaultOn": false },
+    { "id": "victory_jumping_cyborg", "catalog": "music-tt-cyberpunk2/jumping_cyborg_110bpm", "title": "Jumping Cyborg (victory sting)", "contexts": ["victory"], "defaultOn": false,
+      "cut": { "kind": "victory", "startBar": 52, "bars": 4, "seconds": 11.03 } },
+    { "id": "defeat_system_overload", "catalog": "music-tt-cyberpunk2/system_overload_154bpm", "title": "System Overload (defeat sting)", "contexts": ["defeat"], "defaultOn": false,
+      "cut": { "kind": "defeat", "startBar": 108, "bars": 4, "seconds": 8.53 } },
+    { "id": "score_test_subject_0", "catalog": "music-tt-cyberpunk1/Test_Subject_0", "title": "Test Subject 0 (score screen)", "contexts": ["score"], "defaultOn": false,
+      "cut": { "kind": "score", "startBar": 24, "bars": 16, "bpm": 87, "seconds": 44.14 } }
+  ],
+  "defaults": {
+    "menu": ["electric_stream"],
+    "setup": ["strange_experiments"],
+    "game": ["jumping_cyborg", "through_the_sewers", "welcome_mix", "system_overload", "new_factory", "the_casino"],
+    "score": ["score_test_subject_0"],
+    "victory": ["victory_jumping_cyborg"],
+    "defeat": ["defeat_system_overload"]
+  },
+  "credits": {
+    "music-tt-cyberpunk1": {
+      "album": "T&T Free Cyberpunk Pack",
+      "artist": "Alexander Ehlers",
+      "byline": "Alexander Ehlers (tricksntraps)",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://opengameart.org/content/t-t-free-cyberpunk-pack",
+      "credit": null
+    },
+    "music-tt-cyberpunk2": {
+      "album": "T&T Free Cyberpunk Pack 2",
+      "artist": "Alexander Ehlers",
+      "byline": "Alexander Ehlers (tricksntraps)",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://opengameart.org/content/t-t-free-cyberpunk-pack-2",
+      "credit": null
+    }
+  }
+}

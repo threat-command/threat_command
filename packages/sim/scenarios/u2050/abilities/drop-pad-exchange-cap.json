@@ -1,0 +1,175 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.drop-pad-exchange-cap",
+  "description": "Income track B proof (docs/components/exchange.md): Argent player a has four Fusion Plants (+24) and two Drop Pads (-2): a surplus of 22. The Exchange counts at most 13 points at 10 money and pays once per player, not once per pad: player a has 130 at tick 350 and 260 at tick 650 (the old rule paid 1,000 a period). Fails when the cap is lifted (a has 220 at tick 350) or when each pad pays (a has 300 at tick 350). Player b has one Fusion Plant and one Drop Pad: a surplus of 5 pays 50 at tick 350.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 81,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pa0",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "pa1",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        200
+      ]
+    },
+    {
+      "ref": "pa2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    },
+    {
+      "ref": "pa3",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        200
+      ]
+    },
+    {
+      "ref": "da0",
+      "template": "u2050.DropPad",
+      "owner": "a",
+      "pos": [
+        200,
+        400
+      ]
+    },
+    {
+      "ref": "da1",
+      "template": "u2050.DropPad",
+      "owner": "a",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "pb",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "db",
+      "template": "u2050.DropPad",
+      "owner": "b",
+      "pos": [
+        900,
+        800
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 700,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 290,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 350,
+      "min": 130,
+      "max": 130
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "atTick": 650,
+      "min": 260,
+      "max": 260
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "atTick": 350,
+      "min": 50,
+      "max": 50
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "950e6adb",
+      "28eef4c3",
+      "f0ba10c9",
+      "e6c48867",
+      "42c61ef5",
+      "39b275ab",
+      "8e6c2e99",
+      "74a368af",
+      "384021c4",
+      "6e600d90",
+      "910bd29a",
+      "8a7c205c",
+      "e39cb6c6",
+      "bd7c0428",
+      "feeccec2",
+      "1b4a0cf4",
+      "5e3b9b48",
+      "4b1d32ef",
+      "5a57988f",
+      "19e7d420",
+      "dd1664b0",
+      "802bdde0",
+      "e252bedc"
+    ]
+  }
+}

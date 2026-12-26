@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.conductor-drones",
+  "description": "Phase E proof ('drones (operator)', docs/plans/2050-abilities.md 3.1 and 6.2): the Conductor's three drone lines ('Keeps 4 attack drones alive, rebuilding one every 10 seconds', 'Drones follow him, guard him and attack his target', 'Drones drop when he dies'), mapped by assignments.json to the template drones (spawn, spawnReplaceDelayMs 10,000, spawnedRequireSpawner) and to the slaved component of the support.drone archetypes, on the real u2050 rules. BASIS (docs/components/spawn.md, docs/components/slaved.md): the module makes its four drones from its first update (ids 3 to 6, after the two placed objects), a drone killed at tick 30 is replaced 300 ticks later (the module updates every 15 ticks), and they all die with him (SpawnedRequireSpawner; the slaves also follow and guard him, which the support.drone archetypes' slaved component and tools/content/tests/abilities.test.ts pin). Fails when the Conductor's drones component is removed: no drone exists at all.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "co",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "c",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "#3"
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "co"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 3,
+      "max": 3,
+      "atTick": 31
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 3,
+      "max": 3,
+      "atTick": 320
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 350
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 590
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 0,
+      "max": 0,
+      "atTick": 660
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2bcd6d0a",
+      "d8f7cfd7",
+      "de10ed0a",
+      "343669b6",
+      "1965098b",
+      "9393c0fb",
+      "0611689b",
+      "cd4fbc7c",
+      "6c3524e5",
+      "49ce87fc",
+      "c11085b3",
+      "0d82ca4b",
+      "5b08bb32",
+      "fda4bbba",
+      "6ca418e0",
+      "9839e826",
+      "df7ec17b",
+      "0cbd89fa",
+      "55598144",
+      "ad8b8c71",
+      "6334f43a",
+      "9d674fae",
+      "ef63c3b7"
+    ]
+  }
+}

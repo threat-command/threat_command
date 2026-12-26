@@ -1,0 +1,642 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.unlock-gate",
+  "description": "Gate by purchase: the Mesh Hack cannot be launched until the Mesh Uplink (1500, researched at the Command Hub) is owned. A launch at 300 (nothing bought) and at 600 (the uplink is in the queue) is refused 'prerequisites' and nothing is disabled; the upgrade completes 900 ticks after it is bought, the Hack is ready that tick (readyOnUnlock) and launches at 1500; its 180 s cooldown then holds (a second launch at 1600 is refused notReady).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 1500,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 310,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "hq"
+      ],
+      "upgrade": "u2050.Upgrade_MeshUplink"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 1500,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 1600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    }
+  ],
+  "run": {
+    "maxTicks": 7200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2,
+      "where": {
+        "reason": "prerequisites"
+      }
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "prerequisites"
+      },
+      "minTick": 300,
+      "maxTick": 300
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "prerequisites"
+      },
+      "minTick": 600,
+      "maxTick": 600
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notReady"
+      },
+      "minTick": 1600,
+      "maxTick": 1600
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 305
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 305
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 605
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 605
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 1500,
+      "atTick": 309
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 0,
+      "atTick": 311
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_MeshUplink",
+      "owns": false,
+      "atTick": 1208
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_MeshUplink",
+      "owns": true,
+      "atTick": 1209
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 1208
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "readyAtTick": 1209
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": true,
+      "atTick": 1499
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 1501
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 6899
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "readyAtTick": 6900,
+      "after": 1500
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "durationTicks": 150,
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 1500,
+      "maxTick": 1500
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1501
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1501
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1649
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1650
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1650
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 1650,
+      "maxTick": 1650
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "777d0d0d",
+      "3d64e5ce",
+      "5997b50c",
+      "1ffaeb76",
+      "4cb96280",
+      "1dc251bf",
+      "ed6142ff",
+      "6fd82d35",
+      "f9554cda",
+      "5d7e21d4",
+      "9da81e9d",
+      "362daa31",
+      "0eab08ed",
+      "56f484ff",
+      "5ec2dc42",
+      "32e07bb4",
+      "2668c607",
+      "a2fb5d61",
+      "bff960f2",
+      "b3a723d3",
+      "4c9654e8",
+      "06f6ff04",
+      "576aaf9e",
+      "1900e263",
+      "ad2a002f",
+      "109f99f4",
+      "e67c3fd7",
+      "34b46fd0",
+      "f2e7a594",
+      "0b2b86db",
+      "ad721c92",
+      "9a96c9af",
+      "38dba55d",
+      "85cf3524",
+      "cfae12d2",
+      "bad0138a",
+      "330659f1",
+      "cf141d66",
+      "c7c5f9d4",
+      "0e8a0b6f",
+      "6cb8d9bf",
+      "c9674489",
+      "fbbd1c17",
+      "44f528ed",
+      "ceaa9f32",
+      "da684dd8",
+      "2e785b71",
+      "4bafa423",
+      "f900e371",
+      "6ca24713",
+      "b0ad8775",
+      "8cac6bd1",
+      "3e11d9d3",
+      "4115afb8",
+      "35757e8f",
+      "34c419d6",
+      "bbf531c8",
+      "029c40cb",
+      "c142ab21",
+      "fcc35d93",
+      "bd372c15",
+      "0ca4777e",
+      "1c0475d0",
+      "006a3aad",
+      "3b8f6f6b",
+      "1d479269",
+      "e86205ee",
+      "c4b04d54",
+      "a2269d52",
+      "28e17b78",
+      "2d4372e6",
+      "0bb05bcc",
+      "a5229acb",
+      "61138109",
+      "2aea229f",
+      "de0b4bb5",
+      "f9c606f7",
+      "d6e0ad29",
+      "35ff7ffb",
+      "f2952de5",
+      "81387c2b",
+      "5e856398",
+      "3a9635fa",
+      "cc342b14",
+      "1c66d626",
+      "16bac6b2",
+      "ac46a80c",
+      "c21abb26",
+      "40ae02d0",
+      "15bcb4d3",
+      "513a852d",
+      "b18d6287",
+      "9155b799",
+      "78203dcf",
+      "2c57036d",
+      "225bbb63",
+      "d8428949",
+      "6a2962f3",
+      "ae238b44",
+      "f2814042",
+      "3e447c90",
+      "190a04d6",
+      "1e5ed27a",
+      "52359610",
+      "b74e9656",
+      "3ee9c24c",
+      "866353f3",
+      "c6642f31",
+      "5bec7a7f",
+      "88687b15",
+      "f2b5a0af",
+      "4345a341",
+      "b16e4d2b",
+      "412b8a95",
+      "9f2c21d7",
+      "904e4a30",
+      "394add1a",
+      "63d47454",
+      "34da7ce2",
+      "06a5334a",
+      "d32a8c7c",
+      "1f2c3a26",
+      "a0919f90",
+      "07854b5b",
+      "e5fdefed",
+      "9c362907",
+      "37d2a3a1",
+      "40239087",
+      "badef8dd",
+      "1d625f13",
+      "84ff5281",
+      "3a99cfbf",
+      "c2784694",
+      "886daea2",
+      "0a0c0798",
+      "aab0ed6a",
+      "9687a609",
+      "46da5b7d",
+      "9ce72181",
+      "f019866d",
+      "efae95d9",
+      "1c1c9bad",
+      "4fe7dac1",
+      "e65e991d",
+      "74cdd9bd",
+      "a6d2e8b3",
+      "5e73fecb",
+      "1c867cc3",
+      "86aaa14b",
+      "d8632fb3",
+      "f96130db",
+      "16a68423",
+      "93e37abf",
+      "4e965669",
+      "c1fd1a35",
+      "a9e538e1",
+      "09e34e55",
+      "9644c769",
+      "6a56e765",
+      "0d164b11",
+      "31496505",
+      "20b9068d",
+      "0f7e11b3",
+      "bb58a51b",
+      "89d51f23",
+      "061b8fbb",
+      "c388d3d3",
+      "901ae31b",
+      "0eb3faa3",
+      "2b8d9ee3",
+      "19d019b9",
+      "2ad4af1d",
+      "7e6a9ea1",
+      "0fe995cd",
+      "06ccaf29",
+      "a743d76d",
+      "1edceaa1",
+      "768907dd",
+      "bb874289",
+      "b5253d03",
+      "a451bdeb",
+      "1a1b2593",
+      "227684db",
+      "af527a63",
+      "1f6adebb",
+      "724a1bf3",
+      "14388f8b",
+      "77911939",
+      "a7346475",
+      "b32ed121",
+      "030d0b35",
+      "0d67be79",
+      "87786a05",
+      "2adf83f1",
+      "a51baca5",
+      "5bdb6c79",
+      "d4661193",
+      "7399a01b",
+      "483da713",
+      "84c7c8eb",
+      "43088413",
+      "3b40c89b",
+      "3ae48793",
+      "854fe0cb",
+      "55b1dfe9",
+      "fdb8365d",
+      "dee73401",
+      "4b85b5cd",
+      "bbe50d59",
+      "e19fc3cd",
+      "9cc9efe1",
+      "f85f9b5d",
+      "6aafb299",
+      "607432e3",
+      "370c85bb",
+      "8068a513",
+      "02cb035b",
+      "24f0e8e3",
+      "50e28d2b",
+      "079b2ef3",
+      "1145db6b",
+      "52db12f9",
+      "cea3c895",
+      "f2cbdb71",
+      "f6b8a8b5",
+      "bcc9ba99",
+      "e67ac7c5",
+      "ef27eda1",
+      "87bd5185",
+      "417728f9",
+      "9046e933",
+      "2f10271b",
+      "0c57b163",
+      "4e833efb",
+      "0e2925f3",
+      "a238a67b",
+      "f149cfc3",
+      "164dbc5b",
+      "d9c9bdb9",
+      "1d578a9d"
+    ]
+  }
+}

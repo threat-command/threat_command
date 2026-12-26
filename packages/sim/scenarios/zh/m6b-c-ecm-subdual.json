@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-ecm-subdual",
+  "description": "A real China ECM Tank (ECMTankVehicleDisabler: 24 subdualVehicle damage per shot, one shot per 100 ms = 3 ticks, range 200) attacks an America Crusader (480 health, SubdualDamageCap 960, SubdualHealRate 50 per 500 ms = 15 ticks) from tick 5; it is killed at tick 130. INDEPENDENT BASIS (ActiveBody.cpp 495-520, 1256-1320, SubdualDamageHelper.cpp 48-70): subdual damage fills a pool that never changes the health; the vehicle is disabled (subdued) when the pool reaches its maximum health (480 = 20 shots, tick 63 at the earliest), the cap is 960, and after the ECM dies the pool heals 50 every 15 ticks until it is under 480: from a full 960 that is 10 steps = 150 ticks, so the Crusader is free by tick 400 at the latest. At no time does its health change. The ECM fires at 6, 9, 12 ...",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ecm",
+      "template": "zh.ChinaTankECM",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "ecm"
+      ],
+      "target": "tank"
+    },
+    {
+      "tick": 130,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "ecm"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 20
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 480,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ecm",
+        "weapon": "zh.ECMTankVehicleDisabler",
+        "tick": 6
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ecm",
+        "weapon": "zh.ECMTankVehicleDisabler",
+        "tick": 9
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cd613773",
+      "77d4f74f",
+      "67db34aa",
+      "7991fcdf",
+      "f2b2d95f",
+      "ae790f5c",
+      "c8b77be4",
+      "7ba82329",
+      "a24fb26f",
+      "24a44e86",
+      "4ad2ff9e",
+      "61e7798f",
+      "de95cf88",
+      "04d44821",
+      "94957ca1",
+      "bb2433d9",
+      "993e7add",
+      "b3685964",
+      "7ec01198",
+      "008eb734"
+    ]
+  }
+}

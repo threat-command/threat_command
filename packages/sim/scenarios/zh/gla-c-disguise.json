@@ -1,0 +1,124 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-disguise",
+  "description": "The Bomb Truck copies a Crusader (EA StealthUpdate.cpp:939-1121). BASIS: the disguise ability (Command_DisguiseAsVehicle) at tick 3; DisguiseTransitionTime 2,000 ms = 60 ticks, the model changes at its halfway point, so USA perceives the truck as zh.AmericaTankCrusader (player usa) from about tick 34 and not at tick 20; the owner always sees the truck. A USA Crusader beside it takes it for a friend and fires no shot.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truck",
+      "template": "zh.GLAVehicleBombTruck",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "guard",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        690,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "truck"
+      ],
+      "power": "zh.SpecialAbilityDisguiseAsVehicle",
+      "target": "far"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truck",
+      "as": null,
+      "atTick": 20
+    },
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truck",
+      "as": "zh.AmericaTankCrusader",
+      "atTick": 60
+    },
+    {
+      "check": "disguise",
+      "viewer": "gla",
+      "ref": "truck",
+      "as": null,
+      "atTick": 60
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "guard"
+      },
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3ffbf805",
+      "4ef9387a",
+      "dd3d3c43",
+      "040feb11",
+      "582723fa",
+      "2ae6dbd2"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-p0-named-refs",
+  "description": "Named map objects and the owner and rank checks. BASIS (EA ScriptEngine::addObjectToCache keeps the first object with a name; values typed by hand): the scenario names one tech building (owned by china here: a scenario object needs a player) 'Derrick One' and one bunker 'Bunker One'; a command or check may refer to them as '@Derrick One'. Both belong to china. The checks resolve the names against the world at the start of the run and prove the refs land on the right objects: the derrick and the bunker are china's at tick 10 and at the end, and usa is rank 1 with one purchase point.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 13,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 100,
+      "rank": 1
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "d",
+      "name": "Derrick One",
+      "template": "fx.Derrick",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "b",
+      "name": "Bunker One",
+      "template": "fx.Bunker",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "@Derrick One",
+      "is": "china",
+      "atTick": 10
+    },
+    {
+      "check": "owner",
+      "ref": "@Bunker One",
+      "is": "china",
+      "atTick": 10
+    },
+    {
+      "check": "owner",
+      "ref": "d",
+      "is": "china"
+    },
+    {
+      "check": "owner",
+      "ref": "b",
+      "is": "china"
+    },
+    {
+      "check": "garrison",
+      "ref": "@Bunker One",
+      "count": 0
+    },
+    {
+      "check": "rank",
+      "player": "usa",
+      "field": "purchasePoints",
+      "is": 1
+    },
+    {
+      "check": "rank",
+      "player": "usa",
+      "field": "level",
+      "is": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "95aa0c64",
+      "2389f473"
+    ]
+  }
+}

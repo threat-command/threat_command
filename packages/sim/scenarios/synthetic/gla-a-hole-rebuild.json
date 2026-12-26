@@ -1,0 +1,231 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-hole-rebuild",
+  "description": "RebuildHoleExposeDie + RebuildHoleBehavior (EA). BASIS (the stock GLAHoleBarracks block): HoleMaxHealth 500, WorkerRespawnDelay 20000 ms = 600 ticks, the worker rebuilds the Barracks free (isRebuild) at 10 s x 30 x 2 (G-S1) = 600 ticks. The Barracks is killed at tick 10: the hole stands at once; the worker comes 600 of the hole updates later (599 after the tick it was made in when the death ran before the updates, as a command does) and walks to the work spot (under 150 ticks); the site is built in 600; the hole and worker go; nothing is charged; the hole counts for victory, so GLA is never defeated while it stands.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bar",
+      "template": "fxg.BarracksV",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foeBase",
+      "template": "fxg.RealBarracksA",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "bar"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxg.HoleBarracksV",
+      "player": "gla",
+      "count": 1,
+      "atTick": 11
+    },
+    {
+      "check": "exists",
+      "template": "fxg.BarracksV",
+      "player": "gla",
+      "count": 0,
+      "atTick": 11
+    },
+    {
+      "check": "exists",
+      "template": "fxg.HoleBarracksV",
+      "player": "gla",
+      "count": 1,
+      "atTick": 700
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "holeCreated"
+      },
+      "to": {
+        "event": "rebuildStarted"
+      },
+      "min": 599,
+      "max": 600
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "rebuildStarted"
+      },
+      "to": {
+        "event": "constructionBegan"
+      },
+      "min": 1,
+      "max": 150
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionBegan"
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "event",
+      "type": "holeCreated",
+      "count": 1,
+      "where": {
+        "structure": "fxg.BarracksV"
+      }
+    },
+    {
+      "check": "event",
+      "type": "rebuilt",
+      "count": 1,
+      "where": {
+        "template": "fxg.BarracksV"
+      }
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "fxg.HoleBarracksV",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "fxg.WorkerA",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "fxg.BarracksV",
+      "player": "gla",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 5000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e24a9be1",
+      "71826e0a",
+      "c9cdd686",
+      "c2e2962d",
+      "6a7603d5",
+      "376745c6",
+      "c0304ff6",
+      "d1d2ac86",
+      "b69bcd41",
+      "07be6d4b",
+      "6b9c6655",
+      "09a8d3fa",
+      "7460edac",
+      "c1c16fae",
+      "fbf302c0",
+      "3a8df5b2",
+      "d586cd39",
+      "9b00f147",
+      "fe99db94",
+      "123efd11",
+      "62c3d288",
+      "cac6c99f",
+      "86292b09",
+      "0e913411",
+      "36245067",
+      "b748068d",
+      "1862befd",
+      "a5654eb9",
+      "9e9ad1f3",
+      "81dbdf57",
+      "79250169",
+      "225ff2b5",
+      "64e95f91",
+      "5b2a7ff2",
+      "ee52c283",
+      "75f6f41c",
+      "c2967487",
+      "aa752525",
+      "c6bfadf5",
+      "7037ade6",
+      "de9f8936",
+      "c4cb06ba",
+      "505b4b41",
+      "934f4d7b",
+      "393bc835",
+      "d279b6cf",
+      "e3f012fa",
+      "5f619620",
+      "216c9036",
+      "cfd4c2cc"
+    ]
+  }
+}

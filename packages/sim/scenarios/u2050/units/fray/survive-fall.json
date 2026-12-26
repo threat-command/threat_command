@@ -1,0 +1,206 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.survive-fall",
+  "description": "FI-6c-2 proof (the Fray in-building rule, docs/components/garrison-survive.md): a Fray Blockhouse (bf) holds two Partisans (p1, p2) and a Kiln Blockhouse (bk) holds a Kiln Levy (l1); both Blockhouses have DamagePercentToUnits 100. Each squad is ordered in at tick 5 and is inside by tick 250 (a garrison check). Both Blockhouses are destroyed at tick 300. The Partisans come out alive at the edge of the ruin (within 70 of the Blockhouse), and the Levy dies with its building. Fails when the Partisans have no garrisonSurvive: they die in the fall.",
+  "seed": 91,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bf",
+      "template": "u2050.Blockhouse",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        260,
+        300
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        260,
+        320
+      ]
+    },
+    {
+      "ref": "bk",
+      "template": "u2050.Blockhouse",
+      "owner": "k",
+      "pos": [
+        800,
+        300
+      ]
+    },
+    {
+      "ref": "l1",
+      "template": "u2050.Levy",
+      "owner": "k",
+      "pos": [
+        760,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "p1",
+        "p2"
+      ],
+      "target": "bf"
+    },
+    {
+      "tick": 5,
+      "player": "k",
+      "type": "enter",
+      "objects": [
+        "l1"
+      ],
+      "target": "bk"
+    },
+    {
+      "tick": 300,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "bf"
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "k",
+      "type": "debug.kill",
+      "objects": [
+        "bk"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "garrison",
+      "ref": "bf",
+      "count": 2,
+      "atTick": 250
+    },
+    {
+      "check": "garrison",
+      "ref": "bk",
+      "count": 1,
+      "atTick": 250
+    },
+    {
+      "check": "alive",
+      "ref": "bf",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "bk",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "p1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "p2",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "l1",
+      "is": false
+    },
+    {
+      "check": "position",
+      "ref": "p1",
+      "near": [
+        300,
+        300
+      ],
+      "within": 70
+    },
+    {
+      "check": "position",
+      "ref": "p2",
+      "near": [
+        300,
+        300
+      ],
+      "within": 70
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "116488fd",
+      "f6e68003",
+      "d80b0617",
+      "82141ea1",
+      "c2b410b9",
+      "18ac1e80",
+      "ee0ddaee",
+      "7e490200",
+      "dcde5d05",
+      "9bb4a1aa",
+      "7c0f5aa8",
+      "b14beeb6",
+      "f04a9974",
+      "6fc07bd2"
+    ]
+  }
+}

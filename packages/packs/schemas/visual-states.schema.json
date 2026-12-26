@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.visual-states/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "parts",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.visual-states/0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "visualStates",
+  "$defs": {
+    "part": {
+      "type": "object",
+      "required": [
+        "key",
+        "renderer",
+        "attachTo",
+        "teamColor",
+        "ignoreConditions",
+        "defaultState",
+        "states",
+        "transitions"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "renderer": {
+          "enum": [
+            "model",
+            "tree",
+            "none",
+            "unsupported"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "attachTo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/attachTo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teamColor": {
+          "type": "boolean"
+        },
+        "ignoreConditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultState": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state"
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "part"
+    },
+    "attachTo": {
+      "type": "object",
+      "required": [
+        "part",
+        "bone"
+      ],
+      "properties": {
+        "part": {
+          "type": "string"
+        },
+        "bone": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "attachTo"
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "conditions",
+        "model",
+        "animations",
+        "animationMode",
+        "animationFlags",
+        "speedRange",
+        "hiddenNodes",
+        "transitionKey",
+        "finishKey",
+        "turrets"
+      ],
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minItems": 1
+        },
+        "model": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\\\:\\u0000]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/animRef"
+          }
+        },
+        "animationMode": {
+          "enum": [
+            "manual",
+            "loop",
+            "once",
+            "pingPong",
+            "loopBackwards",
+            "onceBackwards"
+          ]
+        },
+        "animationFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speedRange": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "hiddenNodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "sorted ascending, UTF-16 order (checked by the validator)"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/turret"
+          }
+        },
+        "transitionKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finishKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "state"
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "fromKey",
+        "toKey",
+        "model",
+        "animations",
+        "animationMode",
+        "animationFlags",
+        "speedRange",
+        "hiddenNodes",
+        "turrets"
+      ],
+      "properties": {
+        "fromKey": {
+          "type": "string"
+        },
+        "toKey": {
+          "type": "string"
+        },
+        "model": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\\\:\\u0000]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/animRef"
+          }
+        },
+        "animationMode": {
+          "enum": [
+            "manual",
+            "loop",
+            "once",
+            "pingPong",
+            "loopBackwards",
+            "onceBackwards"
+          ]
+        },
+        "animationFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speedRange": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "hiddenNodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "description": "sorted ascending, UTF-16 order (checked by the validator)"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/turret"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "transition"
+    },
+    "animRef": {
+      "type": "object",
+      "required": [
+        "asset",
+        "clip",
+        "idle",
+        "distanceCovered"
+      ],
+      "properties": {
+        "asset": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))(?!.*//)[^\\\\:\\u0000]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clip": {
+          "type": "string"
+        },
+        "idle": {
+          "type": "boolean"
+        },
+        "distanceCovered": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "animRef"
+    },
+    "turret": {
+      "type": "object",
+      "required": [
+        "slot",
+        "yawNode",
+        "pitchNode",
+        "artYawDeg",
+        "artPitchDeg"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "main",
+            "alt"
+          ]
+        },
+        "yawNode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pitchNode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artYawDeg": {
+          "type": "number"
+        },
+        "artPitchDeg": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "turret"
+    }
+  }
+}

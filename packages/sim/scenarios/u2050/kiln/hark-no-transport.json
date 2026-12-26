@@ -1,0 +1,108 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.hark-no-transport",
+  "description": "FI-6b-1 proof (the Hark has no transport): a Kiln Hark and a Kiln Levy stand together; at tick 5 the Levy is ordered into the Hark. BASIS: the Hark's line 'Carries 2 infantry' is gone. The Levy is not inside at tick 300. Fails when the Hark has a transport container again (the Levy is inside).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hk",
+      "template": "u2050.Hark",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        540,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "lv"
+      ],
+      "target": "hk"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "lv",
+      "in": "hk",
+      "is": false,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a158952a",
+      "ec789488",
+      "ef6dd9e9",
+      "4fb61f68",
+      "c01f5a09",
+      "60fdbaa4",
+      "c1bc49f9",
+      "d6a44db9",
+      "99947a2b",
+      "c3b91700"
+    ]
+  }
+}

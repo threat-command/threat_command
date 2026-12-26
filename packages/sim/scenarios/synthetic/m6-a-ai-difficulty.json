@@ -1,0 +1,839 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-a-ai-difficulty",
+  "description": "Three AIs of the fixture plan at once, Easy, Normal and Hard, on bases in three corners with nobody in range of anybody (they are not enemies of each other; the human a is inert). Each runs only the scripts flagged for its difficulty: the \"Escalation\", \"Wave Set\" and \"Wave Execute\" scripts exist once per difficulty, so the other two difficulties' scripts never fire for it (aiScript events, per player index: e = 2, n = 3, h = 4). Escalation also differs in pace: Easy every 600 ticks, Normal and Hard every 300, so at tick 1800 the counters are Easy 3..4 (floor((1800 - 60) / 600) + 1 .. floor(1800 / 600) + 1), Normal and Hard 6..7.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 31,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.AiUsa",
+      "money": 5000
+    },
+    {
+      "id": "e",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "n",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "h",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "hard"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "ad1",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ecc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "e",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "ed",
+      "template": "fx.Dozer",
+      "owner": "e",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "ncc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "n",
+      "pos": [
+        1050,
+        150
+      ]
+    },
+    {
+      "ref": "nd",
+      "template": "fx.Dozer",
+      "owner": "n",
+      "pos": [
+        1000,
+        200
+      ]
+    },
+    {
+      "ref": "hcc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "h",
+      "pos": [
+        150,
+        1050
+      ]
+    },
+    {
+      "ref": "hd",
+      "template": "fx.Dozer",
+      "owner": "h",
+      "pos": [
+        200,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Escalation Easy"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Escalation Normal"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Escalation Hard"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Escalation Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Wave Set Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Wave Execute Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Escalation Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Wave Set Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 2,
+        "script": "Wave Execute Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Escalation Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Wave Set Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Wave Execute Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Escalation Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Wave Set Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 3,
+        "script": "Wave Execute Hard"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Escalation Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Wave Set Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Wave Execute Easy"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Escalation Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Wave Set Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiScript",
+      "where": {
+        "player": 4,
+        "script": "Wave Execute Normal"
+      },
+      "count": 0
+    },
+    {
+      "check": "aiState",
+      "player": "e",
+      "counter": "_ESCALATION",
+      "min": 3,
+      "max": 4,
+      "atTick": 1800
+    },
+    {
+      "check": "aiState",
+      "player": "n",
+      "counter": "_ESCALATION",
+      "min": 6,
+      "max": 7,
+      "atTick": 1800
+    },
+    {
+      "check": "aiState",
+      "player": "h",
+      "counter": "_ESCALATION",
+      "min": 6,
+      "max": 7,
+      "atTick": 1800
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3fe78e00",
+      "59e9007a",
+      "36b13717",
+      "25b33512",
+      "74e7e7d2",
+      "bc7d42cd",
+      "61216b21",
+      "4e5ee1d0",
+      "10f44723",
+      "1731c3bc",
+      "7803d037",
+      "b6a103cb",
+      "e3d780e8",
+      "15225ca6",
+      "edadfb62",
+      "f8867416",
+      "d3d9c70a",
+      "a337b393",
+      "7f4e0411",
+      "9ae2c16d",
+      "928a638c",
+      "f2ff4118",
+      "6573abeb",
+      "f9629b59",
+      "1438e576",
+      "3e289c15",
+      "209ba94c",
+      "e83c0c2f",
+      "235fb69d",
+      "cd5eb990",
+      "87087032",
+      "3a3b0ad6",
+      "d2315381",
+      "bd1c1083",
+      "c18ba5ec",
+      "5b17fabf",
+      "30248f7c",
+      "1b317afe",
+      "4ba0afa5",
+      "54996ed5",
+      "8aa8897a",
+      "ea42ac91",
+      "41e4d2f7",
+      "e191e64f",
+      "8bdf2706",
+      "6eb7817e",
+      "0cfff7af",
+      "58d01988",
+      "cee09fbb",
+      "fa2ec3ab",
+      "7a43c980",
+      "0a04bf14",
+      "e2b4b4bb",
+      "5dc010be",
+      "e6126058",
+      "19a88013",
+      "1cb29891",
+      "a973561f",
+      "cc6daf52",
+      "273ee769"
+    ],
+    "controllers": [
+      "96a4c8a6",
+      "01965202",
+      "12f4c058",
+      "79d0b883",
+      "77e69175",
+      "f00cfe34",
+      "9cbf34d0",
+      "133180cc",
+      "afd54c97",
+      "4391d0b4",
+      "ea51c5f7",
+      "13be854f",
+      "ebb1f05d",
+      "0007d9db",
+      "159e6d70",
+      "c1d78082",
+      "91d94926",
+      "5c4cbadc",
+      "31bec8b5",
+      "5624a6fa",
+      "e3a7e04f",
+      "d7eab5a1",
+      "ab5e409c",
+      "9e24a04c",
+      "67c8be75",
+      "f9b0c169",
+      "cf8d94a8",
+      "d11bde13",
+      "306d7ed2",
+      "e43c2f97",
+      "14730cf0",
+      "d5123a69",
+      "b02ad5b0",
+      "e2c74f68",
+      "4b01ea2a",
+      "9ec62966",
+      "1213a7da",
+      "7611d1e0",
+      "c44f1edf",
+      "f1967ffe",
+      "893b8c44",
+      "e53bd579",
+      "d26dfd2e",
+      "5bc24572",
+      "c66044aa",
+      "07228341",
+      "0da36d32",
+      "a52ed483",
+      "f104e51f",
+      "c4afe4b1",
+      "493ba137",
+      "f96df1e7",
+      "25826aa6",
+      "1d6b9376",
+      "0c8296fa",
+      "575e1236",
+      "6b026b48",
+      "0a2fdce8",
+      "923366cd",
+      "0dd1121c"
+    ]
+  }
+}

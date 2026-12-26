@@ -1,0 +1,84 @@
+{
+  "schema": "gen.visual-states/0",
+  "id": "u2050.Sabre",
+  "parts": [
+    {
+      "key": "body",
+      "renderer": "model",
+      "attachTo": null,
+      "teamColor": true,
+      "ignoreConditions": [],
+      "defaultState": 0,
+      "states": [
+        {
+          "conditions": [
+            []
+          ],
+          "model": "models/sabre.glb",
+          "animations": [
+            {
+              "asset": "anims/sabre.glb",
+              "clip": "sabre.idle",
+              "idle": false,
+              "distanceCovered": 0
+            }
+          ],
+          "animationMode": "loop",
+          "animationFlags": [],
+          "speedRange": [
+            1,
+            1
+          ],
+          "hiddenNodes": [],
+          "transitionKey": null,
+          "finishKey": null,
+          "turrets": [
+            {
+              "slot": "main",
+              "yawNode": "TURRET",
+              "pitchNode": "BARREL",
+              "artYawDeg": 0,
+              "artPitchDeg": 0
+            }
+          ]
+        },
+        {
+          "conditions": [
+            [
+              "reallyDamaged"
+            ]
+          ],
+          "model": "models/sabre_damaged.glb",
+          "animations": [
+            {
+              "asset": "anims/sabre.glb",
+              "clip": "sabre.idle",
+              "idle": false,
+              "distanceCovered": 0
+            }
+          ],
+          "animationMode": "loop",
+          "animationFlags": [],
+          "speedRange": [
+            1,
+            1
+          ],
+          "hiddenNodes": [],
+          "transitionKey": null,
+          "finishKey": null,
+          "turrets": [
+            {
+              "slot": "main",
+              "yawNode": "TURRET",
+              "pitchNode": "BARREL",
+              "artYawDeg": 0,
+              "artPitchDeg": 0
+            }
+          ]
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "warnings": []
+}

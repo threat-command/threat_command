@@ -1,0 +1,1143 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.stand-fast",
+  "description": "L5 proof, Stand Fast (docs/components/stand-fast.md; solar.io, 2026-12-12: every hard-light wall and dome on the map doubles its health for 30 seconds). Player a owns the science from the start (a player's own list: the power is on a shared timer, so it is ready at once) and presses it from its Command Hub at tick 2; it runs 900 ticks, to tick 902. Players b (an enemy) and c (a's ally, without the science) are Argent too. a, b and c each have a Hardline wall (600 health) and b and a have a Projector wall (the Vigil's, 600), and a Canopy with an Anvil under its dome (pool 600) and four enemy Sabres on it. BASIS: wall health 600, dome pool 600 (the Canopy's configuration), and the Sabre fire of canopy-dome-runs-out.json, whose numbers b's and c's domes repeat exactly (pool 60 at tick 150, broken at 163, the Anvil at 890 at 190, restored at 317, 408 at 520). START (tick 3): a's walls read 1200 and a's dome pool 1200; b's and c's walls and domes stay at 600, and a's Canopy keeps its own 420 health. During: 900 damage at tick 150 destroys b's and c's walls and b's Projector wall and leaves a's at 300 of 1200; the same fire that breaks b's and c's domes at tick 163 leaves a's with 660 at tick 150 and 480 at tick 190 (1200 minus the same 720 points) and never breaks it. A second volley (b's Sabres t1 to t4, ordered in at tick 700 and called off at 895) takes a's dome to 1065 by tick 901. END (tick 902): the maximum returns and the pool is cut by the same ratio, so 1065 of 1200 is 532.5 of 600, the same share; it stays there. The press by c is refused noScience at tick 1 and a second press by a notReady at tick 40. The walls built during the effect, the end for a wall and the change of owner are pinned one tick at a time in packages/sim/tests/combat/standFast.test.ts (a wall made by a power has no name a scenario can read). Fails without the power or its marker components, and with a timer that never ends. Timing re-measured on the generals track after main 9ab0d8733 (turreted vehicles fire while they move): the Sabres open fire 5 ticks earlier than before, so every event of the exchange and the refill move earlier by the same amount; the amounts, the pools and the healths are unchanged.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 23,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "allies": [
+        "c"
+      ],
+      "sciences": [
+        "u2050.Science_StandFast"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "allies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub_a",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hub_c",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        100,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "canopy_a",
+      "template": "u2050.Canopy",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "anvil_a",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        460,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        440,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        452,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        464,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        476,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "canopy_c",
+      "template": "u2050.Canopy",
+      "owner": "c",
+      "pos": [
+        400,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "anvil_c",
+      "template": "u2050.Anvil",
+      "owner": "c",
+      "pos": [
+        460,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s5",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        440,
+        820
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s6",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        452,
+        820
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s7",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        464,
+        820
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s8",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        476,
+        820
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "canopy_b",
+      "template": "u2050.Canopy",
+      "owner": "b",
+      "pos": [
+        400,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "anvil_b",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        460,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s9",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        440,
+        1420
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s10",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        452,
+        1420
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s11",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        464,
+        1420
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s12",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        476,
+        1420
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        900,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        912,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        924,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t4",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        936,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wall_a",
+      "template": "u2050.HardlineWall",
+      "owner": "a",
+      "pos": [
+        1000,
+        100
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "wall_b",
+      "template": "u2050.HardlineWall",
+      "owner": "b",
+      "pos": [
+        1000,
+        160
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "wall_c",
+      "template": "u2050.HardlineWall",
+      "owner": "c",
+      "pos": [
+        1000,
+        220
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "pw_a",
+      "template": "u2050.VigilWall",
+      "owner": "a",
+      "pos": [
+        1100,
+        100
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "pw_b",
+      "template": "u2050.VigilWall",
+      "owner": "b",
+      "pos": [
+        1100,
+        160
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "hub_c"
+      ],
+      "power": "u2050.Power_StandFast"
+    },
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub_a"
+      ],
+      "power": "u2050.Power_StandFast"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s1"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s5"
+      ],
+      "target": "anvil_c"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s9"
+      ],
+      "target": "anvil_b"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s2"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s6"
+      ],
+      "target": "anvil_c"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s10"
+      ],
+      "target": "anvil_b"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s3"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s7"
+      ],
+      "target": "anvil_c"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s11"
+      ],
+      "target": "anvil_b"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s4"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s8"
+      ],
+      "target": "anvil_c"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s12"
+      ],
+      "target": "anvil_b"
+    },
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub_a"
+      ],
+      "power": "u2050.Power_StandFast"
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "wall_a",
+        "wall_b",
+        "wall_c",
+        "pw_a",
+        "pw_b"
+      ],
+      "amount": 900,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 190,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "tick": 700,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "t1"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 700,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "t2"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 700,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "t3"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 700,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "t4"
+      ],
+      "target": "anvil_a"
+    },
+    {
+      "tick": 895,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_StandFast",
+      "owns": true,
+      "atTick": 1
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_StandFast",
+      "owns": false,
+      "atTick": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience"
+      },
+      "count": 1,
+      "minTick": 1,
+      "maxTick": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady"
+      },
+      "count": 1,
+      "minTick": 40,
+      "maxTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "minTick": 2,
+      "maxTick": 2
+    },
+    {
+      "check": "object",
+      "ref": "wall_a",
+      "field": "health",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "wall_b",
+      "field": "health",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "wall_c",
+      "field": "health",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "pw_a",
+      "field": "health",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "pw_b",
+      "field": "health",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 1,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "wall_a",
+      "field": "health",
+      "atTick": 3,
+      "min": 1200,
+      "max": 1200
+    },
+    {
+      "check": "object",
+      "ref": "pw_a",
+      "field": "health",
+      "atTick": 3,
+      "min": 1200,
+      "max": 1200
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 3,
+      "min": 1200,
+      "max": 1200
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "health",
+      "atTick": 3,
+      "min": 420,
+      "max": 420
+    },
+    {
+      "check": "object",
+      "ref": "wall_b",
+      "field": "health",
+      "atTick": 3,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "wall_c",
+      "field": "health",
+      "atTick": 3,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "pw_b",
+      "field": "health",
+      "atTick": 3,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 3,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 3,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.HardlineWall",
+      "atTick": 149,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.HardlineWall",
+      "atTick": 149,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.HardlineWall",
+      "atTick": 149,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 149,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.VigilWall",
+      "atTick": 149,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "wall_a",
+      "field": "health",
+      "atTick": 151,
+      "min": 300,
+      "max": 300
+    },
+    {
+      "check": "object",
+      "ref": "pw_a",
+      "field": "health",
+      "atTick": 151,
+      "min": 300,
+      "max": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.HardlineWall",
+      "atTick": 151,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.HardlineWall",
+      "atTick": 151,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.HardlineWall",
+      "atTick": 151,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 151,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.VigilWall",
+      "atTick": 151,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 150,
+      "min": 660,
+      "max": 660
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 150,
+      "min": 60,
+      "max": 60
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 150,
+      "min": 60,
+      "max": 60
+    },
+    {
+      "check": "object",
+      "ref": "anvil_a",
+      "field": "health",
+      "atTick": 150,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "anvil_b",
+      "field": "health",
+      "atTick": 150,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "anvil_c",
+      "field": "health",
+      "atTick": 150,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 190,
+      "min": 480,
+      "max": 480
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 190,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 190,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "anvil_a",
+      "field": "health",
+      "atTick": 190,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "anvil_b",
+      "field": "health",
+      "atTick": 190,
+      "min": 890,
+      "max": 890
+    },
+    {
+      "check": "object",
+      "ref": "anvil_c",
+      "field": "health",
+      "atTick": 190,
+      "min": 890,
+      "max": 890
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "where": {
+        "dome": "canopy_b"
+      },
+      "count": 1,
+      "minTick": 163,
+      "maxTick": 163
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "where": {
+        "dome": "canopy_c"
+      },
+      "count": 1,
+      "minTick": 163,
+      "maxTick": 163
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "where": {
+        "dome": "canopy_a"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "domeRestored",
+      "where": {
+        "dome": "canopy_b"
+      },
+      "count": 1,
+      "minTick": 317,
+      "maxTick": 317
+    },
+    {
+      "check": "event",
+      "type": "domeRestored",
+      "where": {
+        "dome": "canopy_c"
+      },
+      "count": 1,
+      "minTick": 317,
+      "maxTick": 317
+    },
+    {
+      "check": "event",
+      "type": "domeRestored",
+      "where": {
+        "dome": "canopy_a"
+      },
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 520,
+      "min": 888,
+      "max": 888
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 520,
+      "min": 408,
+      "max": 408
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 520,
+      "min": 408,
+      "max": 408
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 700,
+      "min": 1200,
+      "max": 1200
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 700,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 700,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 901,
+      "min": 1065,
+      "max": 1065
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 902,
+      "min": 532.5,
+      "max": 532.5
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "shield",
+      "atTick": 1000,
+      "min": 532.5,
+      "max": 532.5
+    },
+    {
+      "check": "object",
+      "ref": "canopy_a",
+      "field": "health",
+      "atTick": 902,
+      "min": 420,
+      "max": 420
+    },
+    {
+      "check": "object",
+      "ref": "anvil_a",
+      "field": "health",
+      "atTick": 1000,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "canopy_b",
+      "field": "shield",
+      "atTick": 1000,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "object",
+      "ref": "canopy_c",
+      "field": "shield",
+      "atTick": 1000,
+      "min": 600,
+      "max": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0257561c",
+      "46eb320b",
+      "280e33bf",
+      "a1aba38e",
+      "d327c383",
+      "7c1893b9",
+      "c574ab55",
+      "29a772fe",
+      "fbf869f3",
+      "4b610e5b",
+      "62d04c43",
+      "d993993c",
+      "8b45286b",
+      "08a9b875",
+      "d8a53265",
+      "269a264a",
+      "1ff7988a",
+      "c66072cf",
+      "7a5b3365",
+      "1728cdf2",
+      "8a8724b0",
+      "2568d78b",
+      "66c5eac6",
+      "22d383d9",
+      "d4ae49f7",
+      "e43d890b",
+      "2c3f5c14",
+      "8f106c98",
+      "b90fa9e7",
+      "3699bd16",
+      "fe543af1",
+      "b9d06b14",
+      "c0135982"
+    ]
+  }
+}

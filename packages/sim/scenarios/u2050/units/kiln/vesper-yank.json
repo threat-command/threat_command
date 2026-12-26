@@ -1,0 +1,180 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.vesper-yank",
+  "description": "FI-6b-4 proof (the Vesper's Yank, docs/components/tether.md `pull`): the Vesper v stands at (200, 300) and an unarmed Fray Tinker s1 at (400, 300), 200 away, inside the 250 reach; a second Vesper v2 at (200, 600) has a second Tinker s2 at (500, 600), 300 away, beyond the reach. The Yank is pressed at tick 610 (a new Vesper's first press is ready 20 s after it appears). s1 is pulled at 300 units a second until it stands against her and ends within 30 of her; s2's press is refused (`invalidTarget`, one commandRejected) and s2 does not move. Fails when the Yank has no pull component (s1 does not move) and when the range limit is ignored (s2 is pulled).",
+  "seed": 74,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "v",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "v2",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        200,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        500,
+        600
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v"
+      ],
+      "power": "u2050.Ability_VesperYank",
+      "target": "s1"
+    },
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v2"
+      ],
+      "power": "u2050.Ability_VesperYank",
+      "target": "s2"
+    }
+  ],
+  "run": {
+    "maxTicks": 720
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_VesperYank"
+      },
+      "minTick": 610,
+      "maxTick": 612
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        200,
+        300
+      ],
+      "within": 30
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s2",
+      "from": [
+        500,
+        600
+      ],
+      "atMost": 3,
+      "fromTick": 0
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        200,
+        300
+      ],
+      "within": 30,
+      "byTick": 645
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "67ecfe70",
+      "568d2daa",
+      "d2846037",
+      "86703226",
+      "f82f2081",
+      "6898f132",
+      "20102e80",
+      "a7af404e",
+      "916b45d5",
+      "49048dbb",
+      "7ce9d015",
+      "4512808f",
+      "aca53ebe",
+      "500d2063",
+      "e9132c21",
+      "459624e7",
+      "75ab4e11",
+      "94246580",
+      "065f4016",
+      "186ba440",
+      "091377d1",
+      "ed68fcb5",
+      "2299787b",
+      "76f53f23"
+    ]
+  }
+}

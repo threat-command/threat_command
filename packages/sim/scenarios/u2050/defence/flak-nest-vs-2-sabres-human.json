@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.flak-nest-vs-2-sabres-human",
+  "description": "Rules pass task B: the same fight with the defence owned by a human player (no computer controller); it must fire on its own and kill main battle tanks. The Zero Hour strip (FI-1) removed the nest's AP Rockets row (+25% rockets), so the nest kills one Sabre in this window where it killed two before; the count is 1 until solar.io decides the nest's damage.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.FlakNest",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "740e6a2d",
+      "3da8d35b",
+      "d772d343",
+      "70e80d75",
+      "ef146df2",
+      "c30c1245",
+      "fdc23c99",
+      "1ad5f349",
+      "c3346b4f",
+      "2fc4f63d",
+      "67b46e7c",
+      "c2af906c",
+      "d31e218e",
+      "21d18ec0",
+      "ca4116e7",
+      "d8cc0ddd",
+      "c263933e",
+      "1a1c5552",
+      "4d5a9f12",
+      "27862ae6",
+      "3845695c",
+      "940ca1ac",
+      "9b7bd041",
+      "df846593",
+      "d5be525f",
+      "0e0c81ff",
+      "731aa2bc",
+      "b59902dc",
+      "edc34b9b",
+      "4a67231e",
+      "ccbbcf59",
+      "930fa4c0",
+      "ee6ec23a",
+      "061eccb1",
+      "b7ceda35",
+      "0d98791f",
+      "f0eb761c",
+      "5560a2f5",
+      "59c1c9ff",
+      "f24a1295",
+      "6eceab46",
+      "e5a3f79c",
+      "6c45aa0a",
+      "3282b95c",
+      "a7a25783",
+      "d4acea25",
+      "c467fd10",
+      "42c87d96",
+      "21a24cdc",
+      "caa4246f",
+      "2c2a3845",
+      "0fd3ba9d",
+      "54983693",
+      "65040b94",
+      "f7081bf9",
+      "e0ba6c67",
+      "121dd379",
+      "320f333e",
+      "51c6c9d0",
+      "70401eb2"
+    ]
+  }
+}

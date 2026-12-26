@@ -1,0 +1,120 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-tech-buildings",
+  "description": "Tech buildings. A derrick (fx.B.OilDerrick: autoDeposit every 12000 ms = 360 ticks, 200, capture bonus 1000) placed for usa pays usa 200 at ticks 360, 720 and 1080: money 100 + 600 = 700 at tick 1100. A scenario-placed derrick gets no capture bonus (the bonus is armed by the first period, \"during load the team is set\"; mutation 16 pays it at load and breaks every money check). A scenario cannot place a neutral object, so the pay-nobody-before-capture rule is pinned by the unit test TB1. INDEPENDENT BASIS (AutoDepositUpdate.cpp:105-216): deposit tick = creation + DepositTiming, then every DepositTiming; the owner must be a player.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "derrick",
+      "template": "fx.B.OilDerrick",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 100,
+      "atTick": 359
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 300,
+      "atTick": 361
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 700,
+      "atTick": 1100
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 0,
+      "atTick": 1100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6681d55c",
+      "9f10b9a3",
+      "58d50f1d",
+      "4da699bf",
+      "510da8f5",
+      "0ad9caa3",
+      "4fd092e1",
+      "e48c1067",
+      "3e6cee0c",
+      "5b8ff9f8",
+      "fe249754",
+      "22225c88",
+      "0f05f704",
+      "02bddd98",
+      "6461519c",
+      "7b259208",
+      "807457e7",
+      "95fdc1e7",
+      "c55f0fcc",
+      "002100ad",
+      "fbd4ae6e",
+      "e35caa93",
+      "45cd94e0",
+      "ad9f9512",
+      "d612bfa9",
+      "47b8d2cf",
+      "9bd43e40",
+      "311f0ba5",
+      "706536c2",
+      "b5a17c7b",
+      "fec671dc",
+      "8aed2a29",
+      "7057d157",
+      "18f92c14",
+      "abd78d78",
+      "c11a91e9"
+    ]
+  }
+}

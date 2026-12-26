@@ -1,0 +1,19 @@
+{
+  "comment": "Hand-derived vectors for physics and the treads locomotor (docs/components/physics.md, locomotor.md). Per-tick units, gravity -64/900, treads: max speed 3, acceleration 0.5, braking 1.5, turn rate 0.2. Derivations in tests/move/kinematics.test.ts.",
+  "gravity": -0.07111111111111111,
+  "fall": { "startZ": 10, "z": { "1": 9.928888888888889, "3": 9.573333333333334 }, "landsOnTick": 17 },
+  "friction": {
+    "comment": "no driving force, speed 3 east, forward friction 0.15 per tick",
+    "afterTicks": { "1": 2.55, "2": 4.7175, "10": 13.653135 }
+  },
+  "treadsFromRest": {
+    "speeds": [0.5, 1, 1.5, 2, 2.5, 3, 3, 3],
+    "distances": { "4": 5, "6": 10.5, "8": 16.5 }
+  },
+  "treadsTurnInPlace": {
+    "comment": "goal due north of a tank facing east: the speed target is 0 while the heading error is over pi/4; yaw 0.8 after 4 ticks; speed on call 5 = (1 - (pi/2 - 0.8) / (pi/4)) * 3",
+    "yawAfter4": 0.8,
+    "speedOnCall5": 0.055776
+  },
+  "faceTowards": { "turnRate": 0.2, "target": 1.5707963267948966, "yawAfter7": 1.4 }
+}

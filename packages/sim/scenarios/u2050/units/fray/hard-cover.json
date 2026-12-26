@@ -1,0 +1,259 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.hard-cover",
+  "description": "FI-6c-2 proof (Hard Cover, docs/components/garrison-survive.md): two Fray players each hold a Blockhouse with two Partisans inside, and an Argent Needle fires its garrison shot at each Blockhouse from tick 300. Player f has no upgrade: the shots kill both its Partisans (p1, p2) while the Blockhouse stands. Player g holds Hard Cover (u2050.Upgrade_HardCover): its Partisans (p3, p4) are not killed and stay inside. Fails when the Partisans read no upgrade: p3 and p4 die too.",
+  "seed": 92,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f",
+        "g"
+      ]
+    },
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "g",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_HardCover"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "b1",
+      "template": "u2050.Blockhouse",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        260,
+        300
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        260,
+        320
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "u2050.Blockhouse",
+      "owner": "g",
+      "pos": [
+        300,
+        800
+      ]
+    },
+    {
+      "ref": "p3",
+      "template": "u2050.Partisan",
+      "owner": "g",
+      "pos": [
+        260,
+        800
+      ]
+    },
+    {
+      "ref": "p4",
+      "template": "u2050.Partisan",
+      "owner": "g",
+      "pos": [
+        260,
+        820
+      ]
+    },
+    {
+      "ref": "n1",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        1000,
+        300
+      ]
+    },
+    {
+      "ref": "n2",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        1000,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "p1",
+        "p2"
+      ],
+      "target": "b1"
+    },
+    {
+      "tick": 5,
+      "player": "g",
+      "type": "enter",
+      "objects": [
+        "p3",
+        "p4"
+      ],
+      "target": "b2"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "n1"
+      ],
+      "target": "b1"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "n2"
+      ],
+      "target": "b2"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "garrison",
+      "ref": "b1",
+      "count": 2,
+      "atTick": 250
+    },
+    {
+      "check": "garrison",
+      "ref": "b2",
+      "count": 2,
+      "atTick": 250
+    },
+    {
+      "check": "alive",
+      "ref": "b1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "b2",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "p1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "p2",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "p3",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "p4",
+      "is": true
+    },
+    {
+      "check": "garrison",
+      "ref": "b2",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "446c66d1",
+      "bff19628",
+      "56c850b8",
+      "ec66b3b3",
+      "ec034255",
+      "0b6d3b55",
+      "451b96e6",
+      "11969856",
+      "c4668b15",
+      "39fcf455",
+      "3461e01a",
+      "819fd8f3",
+      "a318432b",
+      "fcb903d0",
+      "dfbf12c0",
+      "0f96ef67",
+      "be8152da",
+      "380dcae1",
+      "0c2a104c",
+      "9ae8c473",
+      "4cf95d2a",
+      "e5dd843a",
+      "13d762f7",
+      "9bd90f9a",
+      "28ffb00f",
+      "79f0aee4",
+      "a40bb4ba",
+      "a11434e3",
+      "1e7f2f6d",
+      "03c3cc29",
+      "bd695ec3",
+      "de103470",
+      "96435a53"
+    ]
+  }
+}

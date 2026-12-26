@@ -1,0 +1,317 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.fray.scrap-rain",
+  "description": "FI-7 R1 proof (Scrap Rain, the Fray's level 1 power): the Fray player (a) buys the card and, once the 90 s reload has run (tick 2700), presses Scrap Rain at (700, 400). Five ScrapRainPile objects (60 scrap each, 300 in all) land within 90 of the point at once, and a Tinker takes them one after another with five `gatherScrap` orders: scrap 0 before the rain, 300 after the last pile, no pile left. A Kiln player (b) has no scrap and no way to take a pile. Fails when the piles hold no scrap (the named check `scrap gathered` reads 0 where it must read 300) and when the power makes no piles.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        640,
+        400
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        400,
+        1500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_ScrapRain"
+    },
+    {
+      "tick": 2700,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_ScrapRain",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "tick": 2710,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 2900,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#5"
+    },
+    {
+      "tick": 3100,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#6"
+    },
+    {
+      "tick": 3300,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#7"
+    },
+    {
+      "tick": 3500,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#8"
+    }
+  ],
+  "run": {
+    "maxTicks": 3800
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "u2050.ScrapRainPile",
+      "player": "a",
+      "count": 0,
+      "atTick": 2699
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ScrapRainPile",
+      "player": "a",
+      "count": 5,
+      "atTick": 2705
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 2705
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 300,
+      "atTick": 3799
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ScrapRainPile",
+      "player": "a",
+      "count": 0,
+      "atTick": 3799
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 3799
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6da6cbbe",
+      "82db2a1a",
+      "125e6f2c",
+      "218231e6",
+      "86d81bc0",
+      "b3508913",
+      "600a9781",
+      "74120677",
+      "d644d630",
+      "279033fe",
+      "9f3e0895",
+      "69a9a68b",
+      "a2459e91",
+      "60770ea7",
+      "52b0d2ed",
+      "fbc7b653",
+      "95742803",
+      "a2f70028",
+      "7e1f0bd4",
+      "3c511f68",
+      "15721930",
+      "c9c3b38b",
+      "dbd01c1f",
+      "670ea3f3",
+      "fcf0336b",
+      "2ca1b112",
+      "9953235b",
+      "dbdd018f",
+      "3c2cb48b",
+      "c484c0c3",
+      "228f2cb3",
+      "5e9bf89f",
+      "77f165cd",
+      "8c821fd9",
+      "133895da",
+      "55476d64",
+      "136d2b34",
+      "0318a839",
+      "91dcd2a9",
+      "6541e54f",
+      "c20b96e3",
+      "aaa935b1",
+      "d42dee9c",
+      "ca3aefda",
+      "481d1c3e",
+      "b927bd24",
+      "11c50744",
+      "fc2f4aeb",
+      "c5f415a9",
+      "49844759",
+      "e7839357",
+      "76886194",
+      "bbc3665e",
+      "34a54ba9",
+      "0aadd26f",
+      "36d8d85b",
+      "49d26d51",
+      "e21cc4d1",
+      "f3478aa7",
+      "c45c47c6",
+      "bb8629f4",
+      "ad2ce424",
+      "9a5e1c02",
+      "ae1c1117",
+      "35d7d1ad",
+      "f10bef3b",
+      "8130011f",
+      "f0eb9415",
+      "d4a037ea",
+      "9ee320fb",
+      "4d606c39",
+      "164ff7af",
+      "f1e925db",
+      "db462121",
+      "5184a98f",
+      "b2583605",
+      "8a31a030",
+      "9d0c5df6",
+      "f6e24af4",
+      "940bfccb",
+      "b0278659",
+      "e15c2ce5",
+      "9c3d1e2b",
+      "2c078419",
+      "bc7a246f",
+      "8442d504",
+      "1182146e",
+      "b8699e18",
+      "f6699422",
+      "b3ae26b2",
+      "e1fd3759",
+      "af8162df",
+      "f311c6e1",
+      "eaf60b89",
+      "9a6cd38b",
+      "69bbb047",
+      "29791fa5",
+      "8b3f278d",
+      "39e2240c",
+      "bcc40627",
+      "e138e40e",
+      "10cd3e97",
+      "9f47bd13",
+      "5518dac1",
+      "aabd24be",
+      "a5302532",
+      "e612bdba",
+      "a49858cc",
+      "20db13a1",
+      "0f1ca82f",
+      "713c487a",
+      "985ddf83",
+      "b4dc3be5",
+      "1659f60b",
+      "c6c04cad",
+      "25cf9e93",
+      "c33f08c9",
+      "6978aaee",
+      "db0a30c1",
+      "c452c046",
+      "9aaafbd8",
+      "62734b3a",
+      "e8eb3292",
+      "053f5d9e",
+      "4735e1b0",
+      "6e55c9a2"
+    ]
+  }
+}

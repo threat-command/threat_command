@@ -1,0 +1,154 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-emergency-repair",
+  "description": "Emergency Repair 1 (EA SUPERWEAPON_RepairVehicles1: the marker heals vehicles within 100 once, 100 hit points at level 1). BASIS: an enemy Hunter (40 per shot, one shot every 30 ticks) shoots the GLA tank until it is killed at tick 80, so the tank has taken exactly three shots of 40 (400 -> 280); the power at tick 200 heals the vehicle within 100 of the target by 100 (-> 380) and leaves the one 150 away alone.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_EmergencyRepair1"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.RepairCC",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "fx.Tank",
+      "owner": "gla",
+      "pos": [
+        330,
+        300
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "fx.Tank",
+      "owner": "gla",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "shooter",
+      "template": "fxg.Hunter",
+      "owner": "usa",
+      "pos": [
+        330,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "shooter"
+      ],
+      "target": "near"
+    },
+    {
+      "tick": 80,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "shooter"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerRepairA",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 260
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 3,
+      "where": {
+        "victim": "near"
+      }
+    },
+    {
+      "check": "health",
+      "ref": "near",
+      "min": 380,
+      "max": 380
+    },
+    {
+      "check": "health",
+      "ref": "far",
+      "min": 400,
+      "max": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d6ec45d5",
+      "c6fed85e",
+      "adc93499",
+      "0936b301",
+      "eb059aeb",
+      "f0a5b8d5",
+      "3b002261",
+      "aa901de9"
+    ]
+  }
+}

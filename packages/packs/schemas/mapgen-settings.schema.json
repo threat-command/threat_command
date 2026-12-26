@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.mapgen-settings/0: the settings of the map generator",
+  "type": "object",
+  "required": [
+    "schema",
+    "generator",
+    "seed"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.mapgen-settings/0"
+    },
+    "generator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "players": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8
+    },
+    "teams": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "size": {
+      "anyOf": [
+        {
+          "enum": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "cells"
+          ],
+          "properties": {
+            "cells": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 8
+                },
+                {
+                  "type": "integer",
+                  "minimum": 8
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "biome": {
+      "type": "string"
+    },
+    "symmetry": {
+      "enum": [
+        "auto",
+        "rotate",
+        "mirror-x",
+        "mirror-y",
+        "mirror-diag",
+        "mirror-xy",
+        "none"
+      ]
+    },
+    "relief": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "plateaus": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "cliffs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "water": {
+      "enum": [
+        "none",
+        "lakes",
+        "river",
+        "mixed",
+        "coast"
+      ]
+    },
+    "waterAmount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "roads": {
+      "enum": [
+        "none",
+        "some",
+        "many"
+      ]
+    },
+    "resources": {
+      "enum": [
+        "low",
+        "standard",
+        "high"
+      ]
+    },
+    "expansions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "tech": {
+      "enum": [
+        "none",
+        "some",
+        "many"
+      ]
+    },
+    "density": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "lanes": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 3
+    },
+    "baseExits": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "layout": {
+      "enum": [
+        "auto",
+        "star",
+        "ring",
+        "fronts",
+        "valley",
+        "corridors",
+        "scatter"
+      ]
+    },
+    "objectives": {
+      "enum": [
+        "none",
+        "standard"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

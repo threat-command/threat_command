@@ -1,0 +1,166 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.vigil-point-defence",
+  "description": "C2 (solar.io, 2026-12-12: build it): the Argent Vigil's roof laser guards its neighbours, not itself. Player a's Vigil stands at (400,300) with an Anvil of its own 80 east of it. Player b has two Longbows: one 380 south of the Anvil fires missile salvos at the Anvil, one 260 north of the Vigil fires salvos at the Vigil. BASIS (docs/components/escort-laser.md): an escortLaser shoots a projectile only when the shot is aimed at ANOTHER friendly unit within its scan radius (200); a shot aimed at the Vigil itself lands. Fails when the Vigil has no laser (the Anvil is hit and the beam never fires) and when the laser also shoots what is aimed at the Vigil (the Vigil stays untouched).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "vigil",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        480,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "longbowAtFriend",
+      "template": "u2050.Longbow",
+      "owner": "b",
+      "pos": [
+        480,
+        680
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "longbowAtVigil",
+      "template": "u2050.Longbow",
+      "owner": "b",
+      "pos": [
+        400,
+        40
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "longbowAtFriend"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "longbowAtVigil"
+      ],
+      "target": "vigil"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbowAtFriend"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbowAtVigil"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "vigil",
+        "weapon": "u2050.Weapon_VigilBeam"
+      },
+      "min": 3
+    },
+    {
+      "check": "object",
+      "ref": "friend",
+      "field": "health",
+      "atTick": 450,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "vigil",
+      "field": "health",
+      "atTick": 450,
+      "min": 604,
+      "max": 604
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4fa4cfe8",
+      "d0a739ba",
+      "b4c50302",
+      "47b3be4e",
+      "242d4fb4",
+      "553a3961",
+      "731ece73",
+      "e22051a1",
+      "7c337c21",
+      "05071f5c",
+      "106ef620",
+      "04147f29",
+      "ea743b7f",
+      "54b79b53",
+      "7e85c3f5"
+    ]
+  }
+}

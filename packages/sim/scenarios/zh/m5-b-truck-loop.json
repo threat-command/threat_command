@@ -1,0 +1,288 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-b-truck-loop",
+  "description": "A China supply center and a supply dock (400 boxes) 400 units apart, centre to centre; one supply truck (4 boxes, center delay 400 ms = 12 ticks, warehouse delay 1000 ms = 30 ticks) is sent to the dock once at tick 1 and then harvests on its own. Exact (config and data): every delivery is 4 x 75 = 300; boxes come 30 ticks apart; the center unloads 12 ticks after the truck is admitted; a visit to the dock ends five actions (150 ticks) after admission. Travel is a bound: a leg is the turn-around of up to 180 degrees at 90 deg/s (60 ticks) + acceleration to 40/30 per tick over 5 ticks + braking over 24 ticks + the cruise over about 280 +-40 units: 195 to 315 ticks; a trip is two legs + 150 + 12 + about 10 of machine hand-over: 551 to 801 ticks, so 3 to 5 deliveries in 3,000 ticks; measured 4 (at ticks 673, 1400, 2128, 2856: a trip every 728 ticks). REAL DATA, MERGED ENGINE: the China Supply Center brings its own free supply truck (WP-C one-shot spawn through the exit slot, which starts it gathering), so two trucks work the same dock and a 3,000 tick run measures 6 deliveries. The bounds are one truck's 3 to 5 for each truck minus the time the second spends waiting for the dock: 5 to 10; money 10,000 + 300 a delivery. The two interval checks and the dock timings are unchanged (they hold for either truck).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "zh.ChinaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "zh.SupplyDock",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "zh.ChinaVehicleSupplyTruck",
+      "owner": "usa",
+      "pos": [
+        260,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "dock",
+      "objects": [
+        "truck"
+      ],
+      "target": "dock"
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.ChinaVehicleSupplyTruck"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 5,
+      "max": 10
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 300
+      },
+      "min": 5,
+      "max": 10
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 1
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 2
+        }
+      },
+      "min": 30,
+      "max": 30
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 3
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 4
+        }
+      },
+      "min": 30,
+      "max": 30
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "center"
+        }
+      },
+      "to": {
+        "event": "supplyDelivered"
+      },
+      "min": 12,
+      "max": 12
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "dock"
+        }
+      },
+      "to": {
+        "event": "undocked",
+        "where": {
+          "dock": "dock"
+        }
+      },
+      "min": 150,
+      "max": 150
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "min": 11500,
+      "max": 13000,
+      "atTick": 3000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e162b43e",
+      "4f5afd43",
+      "c754fbd2",
+      "f4ff587f",
+      "06744121",
+      "913e9811",
+      "eec5010a",
+      "a2b08813",
+      "9945da2a",
+      "cdd58642",
+      "5f097ec7",
+      "cd94bf81",
+      "21b0e060",
+      "e0a7197a",
+      "092269b9",
+      "f30de640",
+      "f7ce013d",
+      "b340ff03",
+      "29858e59",
+      "b66bbf9b",
+      "d6c5d39a",
+      "d518eb70",
+      "cf848c78",
+      "1afd4ab5",
+      "7afe4957",
+      "67e57be5",
+      "fd1bac42",
+      "02b4e7fe",
+      "5d18eacd",
+      "d9fd7a22",
+      "4028c120",
+      "fbc57bbc",
+      "fee50407",
+      "6a07071d",
+      "23776e7b",
+      "083a184d",
+      "971da9c1",
+      "607f9bf6",
+      "cc19e258",
+      "a708461a",
+      "09020ea3",
+      "893e306e",
+      "9c35fe75",
+      "b9502ec8",
+      "fbd008d8",
+      "24707a22",
+      "e2ecce4c",
+      "91c8b66b",
+      "6da7aa65",
+      "5eab5268",
+      "f1f81d12",
+      "86c8f985",
+      "75828adc",
+      "b2bd9836",
+      "56bec712",
+      "4f6c7a51",
+      "8bac1b7c",
+      "7274f2ce",
+      "75fa90e7",
+      "f323728b",
+      "04bba14f",
+      "181c3936",
+      "df076930",
+      "c686c5bb",
+      "e841675c",
+      "5e9dad24",
+      "cc792557",
+      "01dd8edc",
+      "df2fc5b9",
+      "e2784908",
+      "b99e497e",
+      "7fa0d535",
+      "5f2ec975",
+      "a6a5da84",
+      "c1e7f3fa",
+      "84be1128",
+      "d7362c7e",
+      "d1380ad8",
+      "8fcc9aa1",
+      "f7d504de",
+      "a78df8ad",
+      "8fad8270",
+      "f0cdf9af",
+      "a65d7fd0",
+      "b1b8df46",
+      "cc143020",
+      "af99d578",
+      "1dbdac26",
+      "30fc4792",
+      "7cc1f62f",
+      "56543420",
+      "3e3dc7fb",
+      "2cd7e613",
+      "3866ac99",
+      "86901070",
+      "d35fe12c",
+      "84254e63",
+      "e926bec6",
+      "cd173347",
+      "ecfc4a0e"
+    ]
+  }
+}

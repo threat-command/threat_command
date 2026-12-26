@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.import-report/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "generator",
+    "profile",
+    "archives",
+    "excluded",
+    "totals",
+    "files",
+    "objects"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.import-report/0"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "profile": {
+      "type": "string"
+    },
+    "archives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reportArchive"
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reportExcluded"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reportFile"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reportObject"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "importReport",
+  "$defs": {
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "generator"
+    },
+    "reportArchive": {
+      "type": "object",
+      "required": [
+        "file",
+        "dir",
+        "entries"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "dir": {
+          "type": "string"
+        },
+        "entries": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "reportArchive"
+    },
+    "reportExcluded": {
+      "type": "object",
+      "required": [
+        "file",
+        "reason"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "reportExcluded"
+    },
+    "reportFile": {
+      "type": "object",
+      "required": [
+        "path",
+        "archive",
+        "kind",
+        "status",
+        "outputs",
+        "diagnostics"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "archive": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "model",
+            "animation",
+            "hierarchy",
+            "texture",
+            "emitter",
+            "box",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed",
+            "skipped"
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reportDiagnostic"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "reportFile"
+    },
+    "reportObject": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "diagnostics"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "partial",
+            "failed"
+          ]
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reportDiagnostic"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "reportObject"
+    },
+    "reportDiagnostic": {
+      "type": "object",
+      "required": [
+        "severity",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "severity": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "reportDiagnostic"
+    }
+  }
+}

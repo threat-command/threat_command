@@ -1,0 +1,1780 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.landfall-probe",
+  "description": "Campaign mission 1.1 Landfall (docs/plans/campaign-rework.md section 2.1): the committed mission (content/campaign/act1/landfall.json, Easy) on Redcut Quarry with the 2050 rules: Argent (a, slot 1, idle) in the south-west pit against a Kiln skirmish AI at Easy (b, slot 2, start 4, south-east pit), and the script player c (slot 3). The mission places its start group (4 Wardens and a Lancer at `landing`); `yard` opens the haul-yard objectives and moves the camera at tick 900; the intro starts the probe timer at tick 60 and the probe comes by that clock: at tick 12660 (420 s later) the director spawns the 3 Levies at `kilnGate` (3350,800), 2,550 from the start, orders them down the haul road through `haulYard` to the landing, opens `hold` and says the probe line. Run to tick 12960, so the hashes cover the director's first commands, the yard opening, the spawn and the walk. Basis: the frozen gate guards mission determinism on the real rules (synthetic/mission-win.json is the same shape on the fixture ruleset). Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.redcut",
+    "logicHash": "0327b48eb6ba78ab48eb3d24455c9007056df2d418b2e2e11cf0758ceb9e6cf6"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 10000,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "allies": [
+        "c"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "am",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        847.76,
+        740.42
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        4000,
+        800
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "br",
+      "template": "u2050.Rigger",
+      "owner": "b",
+      "pos": [
+        4065.35,
+        838.05
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 12960
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 12660,
+      "maxTick": 12660
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 14400,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "landfall",
+    "version": 1,
+    "number": "1.1",
+    "act": 1,
+    "words": "landfall",
+    "map": {
+      "core": "redcut"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "noRushMinutes": 8,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "argent",
+        "general": "standard",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "landing",
+        "x": 980,
+        "y": 900,
+        "r": 250
+      },
+      {
+        "id": "haulYard",
+        "x": 2400,
+        "y": 1000,
+        "r": 300
+      },
+      {
+        "id": "kilnGate",
+        "x": 3350,
+        "y": 800,
+        "r": 120
+      }
+    ],
+    "units": [
+      {
+        "team": "landingParty",
+        "owner": 1,
+        "at": "landing",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "probe",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "establish",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "mesh",
+        "kind": "optional",
+        "start": "hidden"
+      },
+      {
+        "id": "cannon",
+        "kind": "optional",
+        "start": "hidden"
+      },
+      {
+        "id": "factory",
+        "kind": "optional",
+        "start": "hidden"
+      },
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "hidden"
+      },
+      {
+        "id": "break",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "intro",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "probe",
+            "seconds": {
+              "easy": 420,
+              "normal": 360,
+              "hard": 300
+            }
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "yard",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cannon",
+            "state": "active"
+          },
+          {
+            "type": "objective",
+            "id": "factory",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "yard"
+          }
+        ]
+      },
+      {
+        "id": "established",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.FusionPlant",
+            "count": 1
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Depot",
+            "count": 1
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.MusterPoint",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "establish",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "mesh",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "mesh"
+          }
+        ]
+      },
+      {
+        "id": "meshUp",
+        "when": [
+          {
+            "type": "objective",
+            "id": "mesh",
+            "is": "active"
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.RelayPylon",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "mesh",
+            "state": "complete"
+          }
+        ]
+      },
+      {
+        "id": "cannonTaken",
+        "when": [
+          {
+            "type": "objective",
+            "id": "cannon",
+            "is": "active"
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.obj.MisfireCannon",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cannon",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "cannon"
+          }
+        ]
+      },
+      {
+        "id": "factoryTaken",
+        "when": [
+          {
+            "type": "objective",
+            "id": "factory",
+            "is": "active"
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.obj.WarFactory",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "factory",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "factory"
+          }
+        ]
+      },
+      {
+        "id": "probe",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "probe"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "probe",
+            "at": "kilnGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "probe",
+            "order": "attackMove",
+            "to": "landing",
+            "via": [
+              "haulYard"
+            ]
+          },
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "probe"
+          }
+        ]
+      },
+      {
+        "id": "held",
+        "when": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "probe"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "active"
+          },
+          {
+            "type": "startTimer",
+            "timer": "surgeWait",
+            "seconds": 90
+          },
+          {
+            "type": "say",
+            "line": "break"
+          }
+        ]
+      },
+      {
+        "id": "surgeWarning",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "surgeWait"
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "surge",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "surge"
+          }
+        ]
+      },
+      {
+        "id": "surgeHits",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "surge"
+          }
+        ],
+        "do": [
+          {
+            "type": "powerCut",
+            "player": 1,
+            "seconds": {
+              "easy": 30,
+              "normal": 25,
+              "hard": 20
+            }
+          },
+          {
+            "type": "powerCut",
+            "player": 2,
+            "seconds": {
+              "easy": 30,
+              "normal": 25,
+              "hard": 20
+            }
+          },
+          {
+            "type": "say",
+            "line": "dark"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lastStanding",
+        "when": [
+          {
+            "type": "objective",
+            "id": "break",
+            "is": "active"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          },
+          {
+            "type": "noKills",
+            "player": 1,
+            "forSeconds": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          },
+          {
+            "type": "say",
+            "line": "last"
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark1",
+            "seconds": 12
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark2",
+            "seconds": 24
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark3",
+            "seconds": 36
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark4",
+            "seconds": 48
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark5",
+            "seconds": 60
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark6",
+            "seconds": 72
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark7",
+            "seconds": 84
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark8",
+            "seconds": 96
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark9",
+            "seconds": 108
+          },
+          {
+            "type": "startTimer",
+            "timer": "lastMark10",
+            "seconds": 120
+          }
+        ]
+      },
+      {
+        "id": "lastMark1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark1"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark2"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark3"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark4"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark5",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark5"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark6",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark6"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark7",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark7"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark8",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark8"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark9",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark9"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      },
+      {
+        "id": "lastMark10",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lastMark10"
+          },
+          {
+            "type": "standing",
+            "player": 2,
+            "atMost": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "player": 2
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "lastMark1",
+        "shown": false
+      },
+      {
+        "id": "lastMark2",
+        "shown": false
+      },
+      {
+        "id": "lastMark3",
+        "shown": false
+      },
+      {
+        "id": "lastMark4",
+        "shown": false
+      },
+      {
+        "id": "lastMark5",
+        "shown": false
+      },
+      {
+        "id": "lastMark6",
+        "shown": false
+      },
+      {
+        "id": "lastMark7",
+        "shown": false
+      },
+      {
+        "id": "lastMark8",
+        "shown": false
+      },
+      {
+        "id": "lastMark9",
+        "shown": false
+      },
+      {
+        "id": "lastMark10",
+        "shown": false
+      },
+      {
+        "id": "probe",
+        "shown": false
+      },
+      {
+        "id": "surgeWait",
+        "shown": false
+      },
+      {
+        "id": "surge",
+        "shown": true
+      }
+    ],
+    "hash": 2721552711
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3fce20e3",
+      "4ba54fcf",
+      "f1c98868",
+      "4eda6cb0",
+      "2557af7e",
+      "8282dd29",
+      "12fd5cd6",
+      "586d8e2e",
+      "916679e5",
+      "e9a8e5f2",
+      "9248ab42",
+      "12f1f9d0",
+      "a95c567e",
+      "b73e4a86",
+      "8d92e45e",
+      "52c540b4",
+      "c07a6e55",
+      "22b583a4",
+      "9d657c5b",
+      "164eb616",
+      "6348c1bf",
+      "dfff7ce9",
+      "d67a77da",
+      "2143b272",
+      "a06a7909",
+      "34df23ac",
+      "942ad88e",
+      "aa0d0f61",
+      "21f905ce",
+      "2d313d74",
+      "56ba2bf2",
+      "a2a717a5",
+      "beb33a30",
+      "9d561cc0",
+      "9fb92dda",
+      "9e4287f2",
+      "8b25acbb",
+      "d9bf1df1",
+      "c9d0b43f",
+      "78d08222",
+      "b9beb334",
+      "cc5679b7",
+      "6cab36d8",
+      "4b8aa14d",
+      "1c452c5b",
+      "7ad3aaf9",
+      "fee4abff",
+      "0bca945a",
+      "a29eb943",
+      "6fc758a9",
+      "0ed9ce36",
+      "71da4640",
+      "d0349b45",
+      "b04c38b6",
+      "6ccd9a21",
+      "d182e4d7",
+      "12cdbece",
+      "e774f548",
+      "f8daa197",
+      "24d72cd4",
+      "ff1503ad",
+      "a8d99687",
+      "c88029f6",
+      "03f7cd6c",
+      "dc309303",
+      "0dc65ab1",
+      "9506bd68",
+      "4d91ba3c",
+      "4de70d5e",
+      "e5450b54",
+      "7b8bedfe",
+      "a33029e3",
+      "c66b1132",
+      "3d85ae5e",
+      "bbd76e03",
+      "2e02bcf5",
+      "aaa50eb6",
+      "649eeb65",
+      "e2965b0f",
+      "d0728c12",
+      "a92ba6ec",
+      "63369c62",
+      "99beb2f7",
+      "b54f4f24",
+      "7d5d7eec",
+      "ebdad020",
+      "56e3ddea",
+      "5bed6428",
+      "c827f994",
+      "3ba8b1d3",
+      "d6e2408e",
+      "584b5a58",
+      "0c074639",
+      "584a8e1a",
+      "5401b980",
+      "4b7d2c6b",
+      "61264251",
+      "f530e0eb",
+      "fca82111",
+      "a69f1e27",
+      "8330858d",
+      "2386c3d1",
+      "07898a75",
+      "3fca8b92",
+      "d3b88d74",
+      "da4688a4",
+      "3c4ed31c",
+      "5c23828a",
+      "3ac9aa38",
+      "5286fced",
+      "dc330e42",
+      "7d86548d",
+      "090ca6b7",
+      "99594ce1",
+      "d84f0113",
+      "156665bd",
+      "778cb2cf",
+      "65b77061",
+      "a28b9c69",
+      "421b20c4",
+      "a4be61ca",
+      "4f795b40",
+      "6b1b706b",
+      "f9ea3064",
+      "0be51966",
+      "730b9580",
+      "cccf4c0a",
+      "99eebada",
+      "215ba9b8",
+      "3cb22ae6",
+      "d766c50b",
+      "0e03de9e",
+      "eaae52cc",
+      "61f9ec1f",
+      "c17f585d",
+      "3687784a",
+      "d86de96d",
+      "c5581b19",
+      "c3a5145e",
+      "8e06e026",
+      "a54f490e",
+      "d11e5573",
+      "41c4be64",
+      "c91631e0",
+      "e810d8ee",
+      "4fb341de",
+      "a1ce3129",
+      "cf312214",
+      "fdb584b3",
+      "5e031a07",
+      "8cded23e",
+      "7cc018ae",
+      "3d4c6d0f",
+      "f947cd2a",
+      "2a036355",
+      "aaffbf87",
+      "f508a5d3",
+      "c1d53920",
+      "41cca9cc",
+      "a909749e",
+      "355b9eb5",
+      "9480fef4",
+      "cb348c16",
+      "98260fbe",
+      "2e76245a",
+      "ccc395c3",
+      "8f9e1980",
+      "bfce19e6",
+      "db3ecb2b",
+      "f0bf6227",
+      "93bd7e2f",
+      "27558926",
+      "6fcd1cfc",
+      "fb1d44d6",
+      "887982f8",
+      "dc1b3391",
+      "a0e521fe",
+      "3ac251c0",
+      "1951c036",
+      "c5ff3f9b",
+      "e884d5bc",
+      "c6ffa73b",
+      "9ebea87b",
+      "e2419a7a",
+      "ee453a0b",
+      "b14de219",
+      "0ba69173",
+      "91c41301",
+      "5fe18129",
+      "f4fd8f51",
+      "41bf2c49",
+      "362b23a3",
+      "6e8c9c9b",
+      "0edc95bb",
+      "d09e5c23",
+      "e833a7e6",
+      "960de5e4",
+      "ed3dcf51",
+      "2cf97799",
+      "99b6f2b9",
+      "1db6fc01",
+      "4ef5da71",
+      "5b4152e9",
+      "7b3a1b46",
+      "feb6b399",
+      "d2c1ffd9",
+      "e143d2c9",
+      "721ac2d7",
+      "42efb407",
+      "5454305f",
+      "0eb211ff",
+      "d59b1ad7",
+      "f6aa1982",
+      "0a927f5b",
+      "4f7f28f3",
+      "4b8e0d4b",
+      "11bfe183",
+      "4a95e938",
+      "0e4a44e1",
+      "3893fe89",
+      "07eb08d2",
+      "3b8b92e9",
+      "ba0730ec",
+      "3c580d66",
+      "b0871256",
+      "8f8eab26",
+      "a7fcc3c3",
+      "1abdc84f",
+      "9c52bd34",
+      "89d89ff4",
+      "be3cbbb8",
+      "a6a94b91",
+      "c8909b2b",
+      "88c94036",
+      "641a45d8",
+      "2aeec57b",
+      "9fbe2688",
+      "d0d5782a",
+      "531efd00",
+      "723466a7",
+      "22191387",
+      "4a4dc125",
+      "38db7eb7",
+      "ecca1a69",
+      "dc97a96b",
+      "1cdb428d",
+      "26b6e568",
+      "dd29e302",
+      "1eabc870",
+      "a5da5601",
+      "9af6ea56",
+      "50359280",
+      "9ddeb23a",
+      "ae47b634",
+      "31d0da4e",
+      "4ebf30b9",
+      "9ee87c2b",
+      "21c24825",
+      "34dfc5f7",
+      "13479821",
+      "71cf2466",
+      "e06297c3",
+      "a3338289",
+      "258dc54f",
+      "78aeb8da",
+      "1b8e16d3",
+      "bf232140",
+      "b62643e6",
+      "bc89d9a4",
+      "05b2454a",
+      "d1252e98",
+      "bd08b56e",
+      "0c04180b",
+      "45389e30",
+      "762baf08",
+      "1c578918",
+      "96cf2c1d",
+      "a243390a",
+      "e247abea",
+      "f2469376",
+      "10b0388a",
+      "4fb2c97e",
+      "f5a098e3",
+      "6e0242db",
+      "b09bba3f",
+      "a88173bb",
+      "bd4a23fb",
+      "a3115b53",
+      "536bda57",
+      "978e60de",
+      "0f9473d6",
+      "f0870af6",
+      "885837c7",
+      "9ea21d00",
+      "5e9e7c6c",
+      "3ea7f3b0",
+      "14867fd0",
+      "abd5b3f0",
+      "a71ac58b",
+      "0b371d53",
+      "9104725f",
+      "ff17c853",
+      "30f1c02b",
+      "05985239",
+      "2ec01db1",
+      "7bb2d075",
+      "cd907aee",
+      "d9ce300c",
+      "31838f11",
+      "cc6b2222",
+      "cd735ef6",
+      "3767bb7e",
+      "8956134e",
+      "37fb38e2",
+      "86e64406",
+      "8c579f25",
+      "a8a47b11",
+      "7e4fbba1",
+      "59b662e9",
+      "c7f18817",
+      "203aa8df",
+      "5f7ccc0f",
+      "de068da3",
+      "6667f4c2",
+      "cded6e6b",
+      "440063f8",
+      "bac93c00",
+      "f12274a0",
+      "ca2633ac",
+      "7d641a90",
+      "1da14870",
+      "fae82720",
+      "23fe7c03",
+      "5bdf16d3",
+      "1eed2a5f",
+      "6d28aecd",
+      "6c3ad679",
+      "b531c5e9",
+      "37739531",
+      "db2f796d",
+      "f34d30a2",
+      "8b65c0e8",
+      "075ba588",
+      "8adb7a70",
+      "6b36c554",
+      "b2f6fffd",
+      "02aaec9a",
+      "514e0306",
+      "3425e58a",
+      "bb4b4bd9",
+      "a6d2a945",
+      "7b9976b3",
+      "8318f52f",
+      "10381f5b",
+      "4f656353",
+      "1a93ec2b",
+      "e25516f7",
+      "9ce42920",
+      "4a7ae89e",
+      "0cbdbbfe",
+      "61ee18e6",
+      "db155c4f",
+      "7a9f8af4",
+      "5a53ccc0",
+      "0f69b7e8",
+      "ab32b150",
+      "e05b96eb",
+      "d649dbd9",
+      "78688d99",
+      "fdd16ead",
+      "5e83dc11",
+      "a01b6be1",
+      "043a8c69",
+      "16e26035",
+      "520a1f1c",
+      "e959675c",
+      "6197e524",
+      "dbe7ee75",
+      "ceb1316e",
+      "a241e406",
+      "8955ad86",
+      "7ee850ba",
+      "35b5796e",
+      "8461c8f5",
+      "a8608cf1",
+      "ba1b4289",
+      "4bcc8701",
+      "ab8b3ee5",
+      "f02487b6",
+      "d7e84c7a",
+      "55653c4e",
+      "b08cc0b3",
+      "d1a76064",
+      "6ac329ec",
+      "bd713688",
+      "5bc28569",
+      "028c25fa",
+      "19191bdf",
+      "c19f2a4c",
+      "8f34f4b5",
+      "96c77f36",
+      "7b4827a0",
+      "17011d07",
+      "96e10cae",
+      "5f1fc44e",
+      "a6005856",
+      "047da189",
+      "60fce0a4",
+      "1f55784f",
+      "dba38c45",
+      "7bd8bb6d",
+      "e1cf897c",
+      "a0301c0b",
+      "365811f6",
+      "a2493d91",
+      "ffa3bdd8",
+      "290fcf07",
+      "58851a5a",
+      "0dcb3de2",
+      "f23a8563",
+      "a0a702f3",
+      "fb9b08c2",
+      "31069d1d",
+      "1dd9f17d",
+      "95ea50c5",
+      "20a21ed6",
+      "3789f27b",
+      "4e1820cb",
+      "658184f1",
+      "ba76b71f",
+      "b6a869e0",
+      "3cbaacde"
+    ],
+    "controllers": [
+      "6fe2ea5e",
+      "11add9dd",
+      "ada03407",
+      "12f753d2",
+      "e020c5d7",
+      "6a7895bb",
+      "5d6f02ba",
+      "9d1ab569",
+      "7ef0f34a",
+      "ac791d82",
+      "e58cbedb",
+      "cafe64a8",
+      "a8b48a77",
+      "302fb534",
+      "a9dd4880",
+      "3eada9b7",
+      "a400fe21",
+      "bcd6343b",
+      "5219110d",
+      "4660ade2",
+      "e771c200",
+      "c919727f",
+      "6b7acbba",
+      "1ff2fa88",
+      "5d680513",
+      "1f2c5288",
+      "8be1b13c",
+      "17e6edb9",
+      "9f02b5c8",
+      "ca73efdc",
+      "53e7b32b",
+      "2a9f1c51",
+      "19e48300",
+      "fffd8370",
+      "a2a20b0e",
+      "949ef08e",
+      "1543bb4f",
+      "a2ee1336",
+      "c445c97f",
+      "818a7502",
+      "ef61e376",
+      "46fcd815",
+      "2876051c",
+      "3b3b8433",
+      "667d0616",
+      "1914ad40",
+      "a8a783b7",
+      "3817615c",
+      "5505fafc",
+      "c95826a8",
+      "98b5065e",
+      "247c01c0",
+      "71c5e07d",
+      "be3b9ee0",
+      "b096b90a",
+      "d780a93b",
+      "69fa8473",
+      "aa0adb86",
+      "6f6aa328",
+      "380efaed",
+      "71e4e7a4",
+      "5abfc395",
+      "74504cf0",
+      "87e67ad2",
+      "b26c2d48",
+      "bb1058a8",
+      "d9e1b466",
+      "84281c2c",
+      "56190c91",
+      "2cccaa4f",
+      "67f8881d",
+      "750b8928",
+      "dc3b82cc",
+      "92ef1fde",
+      "b1ee6ad5",
+      "33c376d1",
+      "50e1026f",
+      "27bb8214",
+      "f0cb05f6",
+      "9c07388e",
+      "cdc507eb",
+      "8292919a",
+      "aae505a4",
+      "ddfd1625",
+      "804aea6a",
+      "11895d3e",
+      "b427e48d",
+      "9bfe8c39",
+      "485639d2",
+      "ceb943d2",
+      "5d5b78b1",
+      "859fcf4b",
+      "d9f2385d",
+      "4c4da019",
+      "ae1343c6",
+      "8492bdbf",
+      "d3d1f6ef",
+      "f4cc79d7",
+      "b6f0ba39",
+      "5e1e6053",
+      "5ac8eb79",
+      "80b73086",
+      "551cf1cf",
+      "3f6a8a31",
+      "cdaa9673",
+      "3ed489df",
+      "574cf5a1",
+      "084cfbbf",
+      "b955041d",
+      "9bebfa20",
+      "55d1f3fd",
+      "1fe61745",
+      "b61e4fdb",
+      "2de2ab27",
+      "57f0db22",
+      "de890b24",
+      "60f506a1",
+      "7de106b8",
+      "a2efa2f2",
+      "862c594f",
+      "7d705bd2",
+      "67a5ce9f",
+      "74c85b51",
+      "c53d99a0",
+      "b69117e6",
+      "ca20d425",
+      "c88d4ec1",
+      "63bc2008",
+      "362c698b",
+      "5db1dfb9",
+      "ad782c83",
+      "138b695f",
+      "b309deb5",
+      "b251009f",
+      "d90f46a3",
+      "892c1099",
+      "3aa94bdd",
+      "c98ea2d3",
+      "622f156d",
+      "c290d8fb",
+      "724c7721",
+      "245d7bfa",
+      "8ee0c5a6",
+      "eb75de55",
+      "8c382107",
+      "17483361",
+      "b7cdfd10",
+      "ba6ab07c",
+      "62b023ec",
+      "3777f220",
+      "d918dd32",
+      "bb56e787",
+      "39027434",
+      "418df0f7",
+      "0536c4a2",
+      "c164b93f",
+      "ff3c58d6",
+      "6a07d16c",
+      "d172278a",
+      "368c4280",
+      "09c32ffb",
+      "561a37e9",
+      "c99d0ed8",
+      "f39b9046",
+      "cc53f106",
+      "eff9a9a5",
+      "f3621ad8",
+      "af40acb7",
+      "08a1b3b1",
+      "e0c4ff92",
+      "c567aeae",
+      "91660fca",
+      "d2c81641",
+      "d12a7108",
+      "7223d8ee",
+      "f0773d06",
+      "b4d2bf3f",
+      "74fd9c02",
+      "1d986cc1",
+      "a749267e",
+      "38865b8e",
+      "0a4602e6",
+      "c22798a8",
+      "8d7591aa",
+      "33505edc",
+      "b6b4c821",
+      "927f57d0",
+      "9d8d47cd",
+      "5a1d8aac",
+      "3077fb7e",
+      "e2c23fe4",
+      "2fe45866",
+      "ced68500",
+      "5acdef02",
+      "07948645",
+      "022a3f7e",
+      "fdbe9bd7",
+      "0e165ee1",
+      "494ca7ab",
+      "5a5bedd5",
+      "0580ec8f",
+      "f1e6d0ec",
+      "954323b1",
+      "99765793",
+      "ec32c3ee",
+      "1a38534f",
+      "a725266b",
+      "4f00f0ed",
+      "865772f7",
+      "810361e9",
+      "04253507",
+      "02b56380",
+      "31e3f883",
+      "a46b6909",
+      "4538f5eb",
+      "1c0018dd",
+      "7b9eede8",
+      "6f2055da",
+      "ed2270d4",
+      "3f864e3d",
+      "193a0187",
+      "08898f70",
+      "b95edda3",
+      "875e1c5b",
+      "7c131b4b",
+      "75681bde",
+      "603d88ad",
+      "800e0a4f",
+      "ef058638",
+      "8086cfa7",
+      "d63a7a6a",
+      "1d0b5e7b",
+      "4932000b",
+      "d59b042b",
+      "75838d46",
+      "6afa37d0",
+      "84a75d21",
+      "5867f243",
+      "0186a374",
+      "f0029fc8",
+      "dbb17508",
+      "4d660bb8",
+      "7e185a86",
+      "eb25faa4",
+      "8d4ccf22",
+      "1fae848c",
+      "39aa22cd",
+      "af66075a",
+      "a27aee1c",
+      "bce69f4e",
+      "bd4b7a84",
+      "b75c92e6",
+      "8d061f60",
+      "cef43f4b",
+      "2d39f89c",
+      "a13761ef",
+      "577f626c",
+      "d64653ee",
+      "c43d9250",
+      "9226d3a2",
+      "7839f770",
+      "6cb06cb6",
+      "3ecfdbe3",
+      "89e92524",
+      "b7264b15",
+      "e0d2f9b3",
+      "a424930f",
+      "d6cbb4c9",
+      "fecdaafb",
+      "27cfe7f5",
+      "367dd25d",
+      "72dade2b",
+      "0497c991",
+      "1a980c5f",
+      "98445947",
+      "86a183c1",
+      "158d2378",
+      "6566b936",
+      "83adad10",
+      "4ed26d76",
+      "39853284",
+      "c8e8b4a2",
+      "cef3f739",
+      "338147df",
+      "12392aa9",
+      "72a54430",
+      "96901c74",
+      "09ef5646",
+      "612bbd9f",
+      "586f3b42",
+      "db0872c0",
+      "ca9523ad",
+      "df874b1f",
+      "961748e5",
+      "93b01997",
+      "34f4bdd3",
+      "884cc166",
+      "d5b138e0",
+      "c5dd4f6e",
+      "e6867f4d",
+      "3c9bd00b",
+      "792b5453",
+      "d9f2c115",
+      "9da964c3",
+      "f64fe11d",
+      "d3e1fe0a",
+      "20f703d9",
+      "7366b950",
+      "0cd5d042",
+      "aaa50338",
+      "f41ca442",
+      "3748a9eb",
+      "46c62905",
+      "9240695b",
+      "04982d25",
+      "60e936db",
+      "0001db2d",
+      "0afbacf7",
+      "7f201cbd",
+      "9f964eb7",
+      "3e21869d",
+      "9d05c992",
+      "cf4fb777",
+      "ec038a1a",
+      "03849267",
+      "8f653b41",
+      "4a7b9028",
+      "aedc4daa",
+      "153a9bc8",
+      "a4262f12",
+      "81ab4920",
+      "fa59d5ac",
+      "5f6b2626",
+      "caae6e41",
+      "e2ac3093",
+      "048e8afd",
+      "03bda307",
+      "5ac1245f",
+      "9efcedbd",
+      "bcd88a6b",
+      "22a75944",
+      "0a67bd0e",
+      "94e3a398",
+      "1fa3b02e",
+      "bac2a278",
+      "1f8e7832",
+      "dca26593",
+      "a4806be5",
+      "7cf07a4b",
+      "0b12ff35",
+      "7fa4e29a",
+      "e0ac5620",
+      "d83fab3e",
+      "ebee9cf0",
+      "bd347efe",
+      "bbc1ba64",
+      "be0c7293",
+      "da0a93d2",
+      "480399ec",
+      "83979db2",
+      "38128bf4",
+      "9c3852b3",
+      "2f70d2b9",
+      "8820042b",
+      "80268f59",
+      "e8f4f873",
+      "9f5a34e6",
+      "a1e0ace1",
+      "4b8a347b",
+      "d5516fa1",
+      "ee9b0bb3",
+      "b733e970",
+      "ab46ba0e",
+      "70994040",
+      "d728160a",
+      "a578ca0b",
+      "687fcb3a",
+      "3ab03cc4",
+      "54e83722",
+      "6199440c",
+      "eff19616",
+      "b8b9f819",
+      "3a721e1f",
+      "d9e224c9",
+      "3f9b8c3a",
+      "39aea9a0",
+      "e418f461",
+      "e205ff67",
+      "f9cec439",
+      "779a096e",
+      "1ba4046e",
+      "d2e36898",
+      "c8c6a5eb",
+      "166d9a5d",
+      "990e115b",
+      "f8040139",
+      "bde911ea",
+      "8a1d47a4",
+      "b79e2dc2",
+      "ec2ed0a4",
+      "c1c6099e",
+      "1d3fa5d1",
+      "67450b2f",
+      "c444e401",
+      "0dcb1d0f",
+      "d62f1ed1",
+      "b2df62c7",
+      "50971f98",
+      "9bb88499",
+      "437c63c9",
+      "186845f8",
+      "5bfce421",
+      "4b075eef",
+      "c0dc04e9",
+      "09d352c7",
+      "42d3ea15",
+      "9cc76c48",
+      "3f542d86",
+      "ef2a7271",
+      "bb1861df",
+      "1f4bbe95",
+      "d2b79176",
+      "ed876ce0",
+      "fd21215e",
+      "e4f1a5f4",
+      "45184d9e",
+      "32b326bf",
+      "de70b54a",
+      "7f2e5038",
+      "e763892a",
+      "bb0d334c",
+      "92cb5945"
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-black-lotus-capture",
+  "description": "The real Black Lotus capture (SpecialAbilityBlackLotusCaptureBuilding: StartAbilityRange 150, UnpackTime 6,730 ms = 202 ticks, PreparationTime 6,000 ms = 180) is ordered at tick 10 against an America Barracks 100 away. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 192-476): power fired at the start of the preparation, 10 + 1 + 1 + 202 = 214; the owner changes at the trigger, 214 + 180 = 394 (ownerChanged once, reason capture), and not before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lotus",
+      "template": "zh.ChinaInfantryBlackLotus",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "lotus"
+      ],
+      "power": "zh.SpecialAbilityBlackLotusCaptureBuilding",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 440
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 214
+      },
+      "count": 1
+    },
+    {
+      "check": "owner",
+      "ref": "bld",
+      "is": "usa",
+      "atTick": 393
+    },
+    {
+      "check": "owner",
+      "ref": "bld",
+      "is": "china",
+      "atTick": 394
+    },
+    {
+      "check": "event",
+      "type": "ownerChanged",
+      "where": {
+        "id": "bld",
+        "reason": "capture"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f4c862ac",
+      "2cf0496d",
+      "31f113d9",
+      "fe00ad36",
+      "86e48735",
+      "e641f7ee",
+      "8eda1466",
+      "af9d1171",
+      "33773867",
+      "afecd4f2",
+      "2a0f85ce",
+      "3797aa32",
+      "f46b20a6",
+      "ffb43bc0"
+    ]
+  }
+}

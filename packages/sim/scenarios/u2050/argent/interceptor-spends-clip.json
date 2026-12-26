@@ -1,0 +1,274 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.interceptor-spends-clip",
+  "description": "Argent pass, the Interceptor's point defence (solar.io, 2026-12-12: starred card, build it). Player a's Interceptor stands at (400,300) with a Fusion Plant for power and an unarmed Mason of its own 100 east of it. Player b has five Embers 230 south of the Mason, ordered to shell it nine ticks apart, then sent away; later an unarmed raider Mason walks into the Interceptor's missile range. BASIS (docs/components/interceptor-defense.md): an interceptorDefense shoots down an enemy shell or missile aimed at the Interceptor or at a friend within 240, and each interception spends one missile of the clip (four; the clip reloads in 5 s once it is empty). So the first four shells are shot down, the fifth lands on the Mason, and while the clip reloads the Interceptor fires no missile at the raider; once it is back the raider is shot. Fails when the Interceptor has no point defence (all five shells land and the raider is shot at once) and when its interceptions are free (the clip is still full, so the raider is shot at once).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "icpt",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember1",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        506,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember2",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        512,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember3",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        518,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember4",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        524,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember5",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        530,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "raider",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        400,
+        560
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember1"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 14,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember2"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 23,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember3"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 32,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember4"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 41,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember5"
+      ],
+      "target": "friend"
+    },
+    {
+      "tick": 70,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ember1",
+        "ember2",
+        "ember3",
+        "ember4",
+        "ember5"
+      ],
+      "to": [
+        600,
+        760
+      ]
+    },
+    {
+      "tick": 80,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "raider"
+      ],
+      "to": [
+        400,
+        470
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "icpt",
+        "weapon": "u2050.Weapon_InterceptorShot"
+      },
+      "count": 4
+    },
+    {
+      "check": "object",
+      "ref": "friend",
+      "field": "health",
+      "atTick": 120,
+      "min": 238,
+      "max": 238
+    },
+    {
+      "check": "object",
+      "ref": "icpt",
+      "field": "health",
+      "atTick": 120,
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "icpt",
+        "weapon": "u2050.Weapon_CapacitorMissile"
+      },
+      "minTick": 0,
+      "maxTick": 205,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "icpt",
+        "weapon": "u2050.Weapon_CapacitorMissile"
+      },
+      "minTick": 206,
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "60f8a109",
+      "a2c03ba7",
+      "4cd56176",
+      "7a45dfc2",
+      "d9c19949",
+      "fedf1735",
+      "74687c93",
+      "72248bdf",
+      "58ea1664",
+      "70bd751e",
+      "4094712e",
+      "d7e2b04e",
+      "a5574c91"
+    ]
+  }
+}

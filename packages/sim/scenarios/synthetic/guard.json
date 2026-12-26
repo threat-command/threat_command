@@ -1,0 +1,113 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.guard-flee",
+  "description": "A fixture Crusader (vision 150) guards (400,400). A fast unarmed Runner (3 per tick, 1,000,000 HP) starts 200 away, inside the inner guard range (150 x 1.8 = 270), and flees east. EA guard: inner range 270, outer range 150 x 2.2 = 330, chase give-up 10 s. The guard must never be farther than the outer range from its post (the Runner outpaces it, so it can never catch it) and must be back within 20 of the post by the end.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 2,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "g",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "r",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardPosition",
+      "objects": [
+        "g"
+      ],
+      "at": [
+        400,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "r"
+      ],
+      "to": [
+        1100,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "g"
+    },
+    {
+      "check": "alive",
+      "ref": "r"
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "g",
+      "from": [
+        400,
+        400
+      ],
+      "atMost": 330
+    },
+    {
+      "check": "position",
+      "ref": "g",
+      "near": [
+        400,
+        400
+      ],
+      "within": 20
+    }
+  ]
+}

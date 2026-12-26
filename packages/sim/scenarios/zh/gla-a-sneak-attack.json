@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-sneak-attack",
+  "description": "The Sneak Attack (GUI_COMMAND_SPECIAL_POWER_CONSTRUCT, OCL_CreateSneakAttackTunnelStart). BASIS: the stock GLASneakAttackTunnelNetworkStart lives 5000 ms = 150 ticks, then its death makes the GLASneakAttackTunnelNetwork; SuperweaponSneakAttack is shared-synced (Reload 150000 ms) and ready the first time. RE-RECORDED at the GLA integration: the network the start object turns into now carries the real tunnel contain module (WP-B), whose state joins the hash from the tick the network exists (tick 155); the expectations are unchanged.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_SneakAttack"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponSneakAttack",
+      "pos": [
+        320,
+        100
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "zh.GLASneakAttackTunnelNetworkStart",
+      "player": "gla",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLASneakAttackTunnelNetwork",
+      "player": "gla",
+      "count": 1,
+      "atTick": 200
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectCreated",
+        "where": {
+          "template": "zh.GLASneakAttackTunnelNetworkStart"
+        }
+      },
+      "to": {
+        "event": "objectCreated",
+        "where": {
+          "template": "zh.GLASneakAttackTunnelNetwork"
+        }
+      },
+      "min": 149,
+      "max": 152
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "807e64e4",
+      "461aeaed",
+      "882eae5c",
+      "cc279856",
+      "31c9f390",
+      "34aadebf",
+      "57b87ba1",
+      "9bfbdaf3",
+      "5c33d42c",
+      "67a72d02"
+    ]
+  }
+}

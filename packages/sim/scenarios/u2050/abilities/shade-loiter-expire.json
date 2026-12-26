@@ -1,0 +1,170 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.shade-loiter-expire",
+  "description": "FI-6a-11 proof (the loitering munitions run out, docs/components/loiter.md): an Argent Shade strikes a Kiln Camp at (1000,500) (its clip holds two strikes: the missiles detonate at ticks 130 and 139 and make four munitions each). A Kiln Flint (an aircraft) hovers at (1000,560) and a second Camp stands at (1100,500); neither is an enemy ground unit, so no munition fires. Eight munitions are alive at tick 600; after their 20 seconds (600 ticks from tick 130..133) none is, no dive weapon has fired, and the Flint is unharmed (280). BASIS: a munition with nothing to dive on is killed through its body at the end of its life, with no blast (it has no death weapon). Fails when the munition has no loiter component: all eight are still alive at tick 800. A checkpoint taken at tick 500, mid-loiter, conforms.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s",
+      "template": "u2050.Shade",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        1000,
+        500
+      ]
+    },
+    {
+      "ref": "keep2",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        1100,
+        500
+      ]
+    },
+    {
+      "ref": "f",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        1000,
+        560
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s"
+      ],
+      "target": "keep"
+    }
+  ],
+  "run": {
+    "maxTicks": 800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.ShadeMunition",
+      "atTick": 600,
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.ShadeMunition",
+      "atTick": 800,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "u2050.Weapon_ShadeDive"
+      },
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 279.99,
+      "max": 280.01,
+      "atTick": 800
+    },
+    {
+      "check": "object",
+      "ref": "keep2",
+      "field": "health",
+      "min": 649.99,
+      "max": 650.01,
+      "atTick": 800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e02c080a",
+      "ada737b1",
+      "8f56e20d",
+      "ba6a09b8",
+      "500a52b8",
+      "5913d057",
+      "84361da4",
+      "15dfa09d",
+      "2b410507",
+      "a13c0172",
+      "91e0763d",
+      "5eda08fe",
+      "cfeea819",
+      "56c2db41",
+      "48b16297",
+      "7f6c7000",
+      "3ae0dfb3",
+      "550b8bed",
+      "f4fe0425",
+      "619e2187",
+      "cfb1286c",
+      "2b2133ff",
+      "98eb4b9e",
+      "62d8069e",
+      "842ea609",
+      "2c5783d3"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.dock-scrap-stocked",
+  "description": "2050 long-term income, track D: a supply dock that still holds stock gives no scrap. A Tinker (a) is sent to it and stands at it for 30 seconds; its scrap and money stay 0.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dock",
+      "template": "u2050.SupplyDock",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "boxes": 5
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        760,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "t1"
+      ],
+      "target": "dock"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 0
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ce0f7175",
+      "9518117c",
+      "e340745a",
+      "0a8c1990",
+      "f1a70f92",
+      "3d81654b",
+      "7edcc261",
+      "c15ea4ff",
+      "0503bebe",
+      "a2548972",
+      "89ef2b3d",
+      "41d2d499",
+      "bc8c9c3d",
+      "06413521",
+      "29e6e1fd",
+      "8b661fa9",
+      "2b0ac40c",
+      "5494f968",
+      "3c7c09d1",
+      "ea9173d2",
+      "1e842e7f",
+      "dc6f9731",
+      "83b74498",
+      "167b9ca7",
+      "29dd15da",
+      "6f812ca8",
+      "6c3b6cce",
+      "37208631",
+      "f06ee76c",
+      "f4e7a033",
+      "fbce7b8a",
+      "190a20e5",
+      "f27f7367",
+      "a39c981a",
+      "1f0fdc22",
+      "16cbea9c",
+      "d4831af5",
+      "9d885732",
+      "e4f92055",
+      "bec8b7cf"
+    ]
+  }
+}

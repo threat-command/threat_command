@@ -1,0 +1,288 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.null-grid-cards",
+  "description": "Grid ladder (N9): player a, with the Grid general, orders a Lien before it holds the card (refused) and after buying it at rank 2 (built). Deep Reactors (rank 4) raises its Reactor output; Tap Mastery (rank 3) takes the Grid Tap from three quarters of an Argent Fusion Plant (4 of 6, as grid-tap.json) to all of it: 1.5 x 1.34 is 2.01, so b loses 6. Foreclosure (rank 5, a power from the Core) makes the Rail Battery of d, which has no plant and is switched off, lose 1 percent of its health every second for 30 seconds. Fails when a card grants nothing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "b",
+        "d"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGrid",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "ref": "bat",
+      "template": "u2050.RailBattery",
+      "owner": "d",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Lien",
+      "count": 1
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Grid_R2_Lien"
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Lien",
+      "count": 1
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Grid_R3_TapMastery"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Grid_R4_DeepReactors"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Grid_R5_Foreclosure"
+    },
+    {
+      "tick": 20,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "mite"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core_a"
+      ],
+      "power": "u2050.Power_Foreclosure"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 1
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Lien",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 12,
+      "atTick": 15
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 6,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 6,
+      "atTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "health",
+      "ref": "bat",
+      "min": 489.5,
+      "max": 490.5,
+      "atTick": 1500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "260f9625",
+      "5c5d2616",
+      "0ab7c4c9",
+      "4d4019a3",
+      "f5212ead",
+      "22b196ca",
+      "f503568e",
+      "15aad7e0",
+      "5a4ca328",
+      "3db0dab8",
+      "bd83ab2a",
+      "c94e2032",
+      "1ee076a6",
+      "b4c8c5d9",
+      "60686773",
+      "8b95fba5",
+      "7035bb82",
+      "f51b3085",
+      "b3f6c963",
+      "38a92ced",
+      "25567ef8",
+      "4d3c6d43",
+      "52ef7fc7",
+      "03426263",
+      "7ab18753",
+      "e9a70c61",
+      "9864c3ed",
+      "3e2114f5",
+      "ae1873a5",
+      "4d923c3e",
+      "91a97df2",
+      "8c6c428a",
+      "930c88c1",
+      "0878dd0f",
+      "1758bbab",
+      "c867c8e8",
+      "919dbcf5",
+      "8de4a4a7",
+      "719cac77",
+      "478a7c69",
+      "7da183fd",
+      "48f0202f",
+      "3ffb6ab2",
+      "153924d0",
+      "c5be4368",
+      "2a00e7fe",
+      "72554fca",
+      "c1fa7fe8",
+      "4a51669b",
+      "342033ca"
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-gps-scrambler",
+  "description": "GrantStealthBehavior on the stock GPSScrambler_InvisibleMarker (StartRadius 20, FinalRadius 100, RadiusGrowRate 10 per update, KindOf VEHICLE INFANTRY). BASIS: the radius is 30 on the tick the marker is made (100), 10 more each tick: a unit 55 away is covered at tick 103 (60 > 55), 85 away at 106 (90 > 85), 105 away never. The Worker carries the stock stealth module a special power grants.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_GPSScrambler"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "a",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        525,
+        500
+      ]
+    },
+    {
+      "ref": "b",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        555,
+        500
+      ]
+    },
+    {
+      "ref": "c",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        585,
+        500
+      ]
+    },
+    {
+      "ref": "d",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        605,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponGPSScrambler",
+      "pos": [
+        500,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "a",
+      "is": "visible",
+      "atTick": 99
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "a",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "b",
+      "is": "visible",
+      "atTick": 102
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "b",
+      "is": "stealthed",
+      "atTick": 103
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "c",
+      "is": "visible",
+      "atTick": 105
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "c",
+      "is": "stealthed",
+      "atTick": 106
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "d",
+      "is": "visible",
+      "atTick": 150
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "897139a1",
+      "96d7da28",
+      "af6a0593",
+      "6a4e01e5",
+      "5c91d93a",
+      "c34c67b5"
+    ]
+  }
+}

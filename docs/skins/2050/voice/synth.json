@@ -1,0 +1,14 @@
+{
+  "about": "The 2050 skin's unmanned units, which acknowledge with synth sounds instead of spoken lines (docs/skins/2050/audio.md, Voice direction). tools/audio/unmanned.py renders each take with tools/audio/synth.py from `recipe`, `pitch` and a seed of seed + 100 * kind index + take, and tools/audio/pack.py packs them like the spoken units, checking the take counts here. Names match the voice scripts and the 2050 ruleset.",
+  "takes": { "select": 4, "move": 4, "attack": 4, "create": 1 },
+  "units": [
+    { "name": "Mason", "faction": "argent", "recipe": "drone_chirp", "pitch": 0.6, "seed": 1000 },
+    { "name": "Dart", "faction": "argent", "recipe": "drone_chirp", "pitch": 1.0, "seed": 2000 },
+    { "name": "Kite", "faction": "argent", "recipe": "drone_chirp", "pitch": 1.4, "seed": 3000 },
+    { "name": "Shrike", "faction": "argent", "recipe": "drone_chirp", "pitch": 1.15, "seed": 4000 },
+    { "name": "Shade", "faction": "argent", "recipe": "drone_chirp", "pitch": 0.8, "seed": 5000 },
+    { "name": "Kestrel", "faction": "argent", "recipe": "drone_chirp", "pitch": 1.25, "seed": 6000 },
+    { "name": "Hauler", "faction": "kiln", "recipe": "horn_blip", "pitch": 1.0, "seed": 7000 },
+    { "name": "Tick", "faction": "fray", "recipe": "robot_chitter", "pitch": 1.0, "seed": 8000 }
+  ]
+}

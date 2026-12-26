@@ -1,0 +1,153 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.null-directive-power",
+  "description": "FI-5c, done-when T11: a Null Directive Mite inside an Argent Fusion Plant moves half the plant's output from Argent to the Null Directive. Before the Tap: Argent supplies 6 and the Null Directive nothing of the plant. While it lives: Argent's supply is 3 less than the plant's output would make (consumption +3), the Null Directive's supply 3 more. Fails when no power moves, the wrong amount moves, or it is not given back.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "mite"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 3,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 6,
+      "atTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2f105a05",
+      "4ff764dc",
+      "1b63f79d",
+      "3b794fa4",
+      "a89a944a",
+      "d232caa6",
+      "0b9ce83c",
+      "c05c2971",
+      "da37375c",
+      "894323ea",
+      "1c0d3550",
+      "ca347a46",
+      "6466226c",
+      "4ce7b59a",
+      "b6227980",
+      "88a700be",
+      "caed376c",
+      "1fdf8ab9",
+      "130e3da7",
+      "ab8d34ed",
+      "c41e28cb",
+      "0d88fc01",
+      "e7fd59ff",
+      "462672c5",
+      "89d724a3",
+      "173a5950",
+      "c4ed123a",
+      "7385781c",
+      "14c07e16",
+      "d7fe9220",
+      "07a99dba",
+      "86375574",
+      "2d44ff96",
+      "066f56b4",
+      "cf1ef241",
+      "dc1fbfe3",
+      "681b0955",
+      "555188d7",
+      "d2e35f99",
+      "10a6891b"
+    ]
+  }
+}

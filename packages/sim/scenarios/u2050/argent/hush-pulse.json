@@ -1,0 +1,333 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "id": "u2050.argent.hush-pulse",
+  "description": "Argent Hush pulse (docs/components/silence.md): the Hush (player a) presses its pulse at tick 1810, the first tick its 60 s reload is over. Within 200 of it, player b's Static (its Faraday field) and Vesper (a Flashover ability) are silenced for 5 s, that is 150 ticks: 1810 to 1959 silenced, free again from tick 1960. The Ram beside the Static (70 from it, 220 from the Hush) loses the field while the Static is silenced and has it back at once when the silence ends. A second Static and Ram far off (1000, 1000) are untouched. The Vesper's Flashover on the Hush, pressed inside the silence (tick 1900), is refused with sourceDisabled; pressed after it ends (tick 1970) it fires (the Vesper fires its own press, not the pulse). The pulse is one use event. Fails when the Hush has no pulse (nothing silenced), when the silence runs 149 or 151 ticks, when the Static's field keeps covering the Ram while the Static is silenced, or when the far Static is silenced too.",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hush",
+      "template": "u2050.Hush",
+      "owner": "a",
+      "pos": [
+        800,
+        500
+      ]
+    },
+    {
+      "ref": "static",
+      "template": "u2050.Static",
+      "owner": "b",
+      "pos": [
+        800,
+        650
+      ]
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        800,
+        720
+      ]
+    },
+    {
+      "ref": "vesper",
+      "template": "u2050.Vesper",
+      "owner": "b",
+      "pos": [
+        900,
+        640
+      ]
+    },
+    {
+      "ref": "farStatic",
+      "template": "u2050.Static",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "farRam",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1000,
+        1080
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1810,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hush"
+      ],
+      "power": "u2050.Ability_HushPulse"
+    },
+    {
+      "tick": 1900,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "vesper"
+      ],
+      "power": "u2050.Ability_VesperFlashover",
+      "target": "hush"
+    },
+    {
+      "tick": 1970,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "vesper"
+      ],
+      "power": "u2050.Ability_VesperFlashover",
+      "target": "hush"
+    }
+  ],
+  "run": {
+    "maxTicks": 2000
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "static",
+      "field": "silenced",
+      "atTick": 1805,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "static",
+      "field": "silenced",
+      "atTick": 1812,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "vesper",
+      "field": "silenced",
+      "atTick": 1812,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "static",
+      "field": "silenced",
+      "atTick": 1959,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "static",
+      "field": "silenced",
+      "atTick": 1960,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "vesper",
+      "field": "silenced",
+      "atTick": 1960,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "faraday",
+      "atTick": 1805,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "faraday",
+      "atTick": 1815,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "faraday",
+      "atTick": 1959,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "faraday",
+      "atTick": 1960,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "silenced",
+      "atTick": 1812,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "farStatic",
+      "field": "silenced",
+      "atTick": 1812,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "farRam",
+      "field": "faraday",
+      "atTick": 1812,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "hush"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "sourceDisabled"
+      },
+      "minTick": 1895,
+      "maxTick": 1905,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "vesper"
+      },
+      "minTick": 1965,
+      "maxTick": 2000,
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b819dcf5",
+      "2f057408",
+      "f8427d78",
+      "703a4976",
+      "bcea27a7",
+      "d4f8b2d2",
+      "4b2a9640",
+      "6f96a2fb",
+      "bd88d3f4",
+      "61f5ee5d",
+      "c243b8ca",
+      "149baf92",
+      "9c09f878",
+      "22e8bb56",
+      "dfa540b1",
+      "3f05e9e3",
+      "9802468d",
+      "65600dfb",
+      "97f59104",
+      "ee9e4894",
+      "9f1e79b6",
+      "f1b014e8",
+      "56ffe5ba",
+      "0f2dbf8c",
+      "b739998e",
+      "2f414865",
+      "126e3ec7",
+      "e01d539d",
+      "3c86c267",
+      "9a6495e5",
+      "4ba7dcce",
+      "449f5cb2",
+      "c6d44943",
+      "1a36b8a0",
+      "24dd27c7",
+      "87de86d6",
+      "b1ca6f1d",
+      "40bbbf32",
+      "60753d9b",
+      "5fb7bb3e",
+      "a57d942d",
+      "3fd8881a",
+      "990b4846",
+      "3beac06b",
+      "323b08b0",
+      "a9122587",
+      "7e76f0f6",
+      "0dfc178c",
+      "284fddd1",
+      "3e3aadc2",
+      "b4e5374b",
+      "d1ff3e4f",
+      "d9c3367a",
+      "8b64cad5",
+      "36e71e96",
+      "69fc9703",
+      "5727a4b2",
+      "09e58185",
+      "6096b516",
+      "27062c2e",
+      "7c5bbda5",
+      "cea06be2",
+      "12b7d38c",
+      "64a95250",
+      "ba753dc2",
+      "2a8af48e"
+    ]
+  }
+}

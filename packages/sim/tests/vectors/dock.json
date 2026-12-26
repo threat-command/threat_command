@@ -1,0 +1,26 @@
+{
+  "comment": "Dock vectors (docs/components/dock.md; EA DockUpdate.cpp:234-312, 446-487). The dock is fx.BUsaCenter (tests/fixtures/baseB.ts): nine waiting bones on a ring of radius 90 (local (90, 0), (69, 58), (16, 89) for the first three), a dock line whose start and end are local (60, 0) and whose action point is the center. A bone moves into the world by turning it by the dock's yaw and adding the dock's position; an approach point is that spot when it is free and reachable. Typed by hand from those numbers; nothing recorded from a run.",
+  "dock": { "x": 500, "y": 500 },
+  "yaw0": {
+    "slots": [
+      { "index": 0, "local": [90, 0], "world": [590, 500] },
+      { "index": 1, "local": [69, 58], "world": [569, 558] },
+      { "index": 2, "local": [16, 89], "world": [516, 589] }
+    ],
+    "enter": [560, 500, 0],
+    "action": [500, 500, 0],
+    "exit": [560, 500, 0]
+  },
+  "yaw90": {
+    "comment": "turned a quarter circle counter-clockwise: local (x, y) becomes world (-y, x) from the dock",
+    "slots": [
+      { "index": 0, "local": [90, 0], "world": [500, 590] },
+      { "index": 1, "local": [69, 58], "world": [442, 569] }
+    ],
+    "enter": [500, 560, 0]
+  },
+  "queue": {
+    "comment": "nine slots; a tenth docker is refused; a freed slot is the next one handed out",
+    "slots": 9
+  }
+}

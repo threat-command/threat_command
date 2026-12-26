@@ -1,0 +1,161 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-cash-bounty",
+  "description": "CashBountyPower on the stock GLACommandCenter (Bounty 5 % / 10 % / 20 % for SCIENCE_CashBounty1..3). BASIS: the victim, an unarmed American Dozer, costs 1000; the payment is ceil(1000 x share) in float32. All three owned: the highest applies (200, not 350; mutation 10).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_CashBounty1",
+        "zh.SCIENCE_CashBounty2",
+        "zh.SCIENCE_CashBounty3"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "a",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "b",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        310
+      ]
+    },
+    {
+      "ref": "c",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        300,
+        320
+      ]
+    },
+    {
+      "ref": "victim",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        350,
+        310
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "a",
+        "b",
+        "c"
+      ],
+      "target": "victim"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "victim",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "cashBounty",
+      "count": 1,
+      "where": {
+        "amount": 200
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "86507fb6",
+      "c6192e74",
+      "41c98db3",
+      "fb478fd4",
+      "71295453",
+      "360db094",
+      "a7d73247",
+      "86522aed",
+      "3f6fd9b0",
+      "dbe1cd0d",
+      "18304a15",
+      "a8bd8745",
+      "e5322c64",
+      "86a285f5",
+      "d1658ebe",
+      "7e9307b1",
+      "3e685cbf",
+      "7e68afa5",
+      "c6691396",
+      "90d071e4",
+      "56571a92",
+      "5fbf7fd7",
+      "93077172",
+      "b2026648",
+      "290c4a7a",
+      "14217785",
+      "e6cfd803",
+      "32c9d78b",
+      "e425c874",
+      "ce4234b4"
+    ]
+  }
+}

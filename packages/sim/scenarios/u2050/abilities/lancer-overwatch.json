@@ -1,0 +1,159 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.lancer-overwatch",
+  "description": "FI-6a-6 proof (the Lancer's Overwatch, docs/components/overwatch.md): an Argent Lancer (l) turns Overwatch on at tick 31 with an enemy Tinker (h, an unarmed infantryman) 100 away and a Kiln Flint (f) with an Airstrip of its own (fd, 500 east of the Lancer's old spot) that will strafe a Command Hub next to it from tick 130. Pad flight (2026-12-14): a 2050 jet no longer taxis or lands on a runway; after its strafing run the Flint flies straight along a shallow line (from about (490, 565) to (1090, 660)) to the column over its pad on the Airstrip and comes down there. The Lancer is placed at (635, 600), just south of that line, so the Flint is in range for the first missile when its run ends (tick 223) and still in range for the second, 66 ticks later (tick 289); anywhere from x 620 to 645 does the same, further west the second shot finds the Flint out of range, further east the first shot comes late. The Tinker is 100 north of the Lancer. (Until card B2 this was a Hauler, a vehicle the stance refused; the stance now fires at vehicles, so the refused ground target is infantry and the vehicle case is the scenario lancer-ambush.) FI-6b-7's rough field does not trigger. The Lancer never fires at the Tinker (it keeps its 80 health) and fires at the Flint when it comes in range. It has gone 3 s without firing, so its first missile is primed and does double damage (88 against the Flint's armour, leaving 192 at tick 240); the second, 66 ticks later, is plain (44, hitting at tick 322 and leaving 148 at tick 360; the Flint parks at 373 and its pad then heals it, so the check sits before that, where it read tick 400 while the Flint was still on its way home). Fails when the Lancer fires at ground targets, when the first missile is not doubled, or when the second one is.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 44,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "l",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        635,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "h",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        635,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "f",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        100,
+        540
+      ]
+    },
+    {
+      "ref": "tgt",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        540
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.Airstrip",
+      "owner": "b",
+      "pos": [
+        1100,
+        642
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "l"
+      ],
+      "power": "u2050.Ability_LancerOverwatch"
+    },
+    {
+      "tick": 130,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "f"
+      ],
+      "target": "tgt"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 191.99,
+      "max": 192.01,
+      "atTick": 240
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 147.99,
+      "max": 148.01,
+      "atTick": 360
+    },
+    {
+      "check": "object",
+      "ref": "h",
+      "field": "health",
+      "min": 79.99,
+      "max": 80.01,
+      "atTick": 400
+    },
+    {
+      "check": "alive",
+      "ref": "l",
+      "alive": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bc88e41b",
+      "c89abddf",
+      "aa843b11",
+      "e56dae63",
+      "c85627e1",
+      "1867c2e8",
+      "e975b73b",
+      "0011fd01",
+      "9535fb39",
+      "7bcf877d",
+      "4725d5ba",
+      "ff0d2997",
+      "4ddcf23d"
+    ]
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map/0: the logic of one map",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "label",
+    "grid",
+    "heights",
+    "cliffs",
+    "boundaries",
+    "weather",
+    "players",
+    "teams",
+    "startPositions",
+    "waypoints",
+    "objects",
+    "waterAreas",
+    "deferred",
+    "unmapped"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map/0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "samplesX",
+        "samplesY",
+        "cellSize",
+        "heightStep",
+        "border"
+      ],
+      "properties": {
+        "samplesX": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "samplesY": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "cellSize": {
+          "const": 10
+        },
+        "heightStep": {
+          "const": 0.625
+        },
+        "border": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "heights": {
+      "type": "string",
+      "x-pack-path": true
+    },
+    "cliffs": {
+      "type": "string",
+      "x-pack-path": true
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "weather": {
+      "enum": [
+        "normal",
+        "snowy"
+      ]
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "faction",
+          "human",
+          "color"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "faction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "human": {
+            "type": "boolean"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "player"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "player": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "startPositions": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "items": false,
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "waypoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "position",
+          "labels",
+          "biDirectional",
+          "links"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "biDirectional": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object",
+          "position",
+          "angle",
+          "team",
+          "name",
+          "health",
+          "snowModels",
+          "nightModels",
+          "mirror",
+          "unmapped"
+        ],
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "position": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "angle": {
+            "type": "number"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "health": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snowModels": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nightModels": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mirror": {
+            "type": "boolean"
+          },
+          "unmapped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "value"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {}
+              },
+              "additionalProperties": false
+            }
+          },
+          "scale": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "waterAreas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "height",
+          "riverStart",
+          "points"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "standing",
+              "river"
+            ]
+          },
+          "height": {
+            "type": "number"
+          },
+          "riverStart": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "deferred": {
+      "type": "object",
+      "required": [
+        "roads",
+        "bridges",
+        "scorches",
+        "lights",
+        "unresolved",
+        "scriptsBytes"
+      ],
+      "properties": {
+        "roads": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bridges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scorches": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lights": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "count"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "scriptsBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "unmapped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "value"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

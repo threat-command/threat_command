@@ -1,0 +1,523 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-p0-services",
+  "description": "The vision and victory services read through the new checks: sight, cell, victory. Each side has two structures 1,300 apart from the other side's (the fixture structures look 200 = 5 cells), so neither sees the other: the enemy command center is hidden and its cell shrouded, one's own is visible and clear. Nobody owns a structure that counts for victory (the fixture's command centers have no mpCountForVictory), so the game has no participants and nobody is defeated. WP-D replaced the phase 0 stand-ins (everything visible) with fog; the m6-d-* scenarios exercise it in motion.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionTest",
+      "money": 0,
+      "ai": {
+        "difficulty": "normal"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "awf",
+      "template": "fx.WarFactory",
+      "owner": "a",
+      "pos": [
+        250,
+        150
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.CommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bbar",
+      "template": "fx.Barracks",
+      "owner": "b",
+      "pos": [
+        950,
+        1050
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 60,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "bcc",
+      "is": "hidden",
+      "atTick": 1
+    },
+    {
+      "check": "sight",
+      "viewer": "b",
+      "ref": "acc",
+      "is": "hidden",
+      "atTick": 30
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "acc",
+      "is": "visible",
+      "atTick": 1
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        1050,
+        1050
+      ],
+      "is": "shrouded",
+      "atTick": 1
+    },
+    {
+      "check": "cell",
+      "viewer": "b",
+      "pos": [
+        10,
+        10
+      ],
+      "is": "shrouded",
+      "atTick": 60
+    },
+    {
+      "check": "cell",
+      "viewer": "a",
+      "pos": [
+        150,
+        150
+      ],
+      "is": "clear",
+      "atTick": 1
+    },
+    {
+      "check": "cell",
+      "viewer": "b",
+      "pos": [
+        1050,
+        1050
+      ],
+      "is": "clear",
+      "atTick": 60
+    },
+    {
+      "check": "victory",
+      "defeated": []
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e993804a",
+      "1cd054fe"
+    ]
+  }
+}

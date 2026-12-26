@@ -1,0 +1,10 @@
+{
+  "schema": "gen.props/0",
+  "note": "Render-only props: the cliff and scree rocks (Poly Haven CC0 scans, tools/skin-art/props-rocks.json) a map's decor list places on its bluff faces, at their feet and on its crests; the dry desert shrub BushDry (tools/skin-art/props-desert.json) a desert map's decor scatters. Same entry shape as props.json, but these are never ruleset objects (build-rules.ts reads props.json only), so adding one cannot move a ruleset hash or a saved game. The prop layer reads both files (apps/game/src/render/propStandIns.ts).",
+  "entries": {
+    "CliffRock": { "label": "Cliff Rock", "class": "boulder", "family": "cliffs", "variants": 4, "blocking": false, "hp": 0, "geometry": { "shape": "cylinder", "majorRadius": 15, "minorRadius": 13, "height": 24 } },
+    "CliffSlab": { "label": "Cliff Slab", "class": "boulder", "family": "cliffs", "variants": 2, "blocking": false, "hp": 0, "geometry": { "shape": "cylinder", "majorRadius": 18, "minorRadius": 14, "height": 24 } },
+    "Scree": { "label": "Scree", "class": "rock", "family": "cliffs", "variants": 3, "blocking": false, "hp": 0, "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 6, "height": 7 } },
+    "BushDry": { "label": "Dry Bush", "class": "bush", "family": "desert", "variants": 2, "blocking": false, "hp": 0, "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 8, "height": 9 } }
+  }
+}

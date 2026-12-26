@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-tnt-timed-charge",
+  "description": "Colonel Burton's timed charge (SpecialAbilityColonelBurtonTimedCharges: StartAbilityRange 0 = touch, UnpackTime 5,500 ms = 165 ticks, SpecialObject TimedC4Charge, FleeRangeAfterCompletion 100) is planted on a China Barracks he touches, ordered at tick 10. The TimedC4Charge has Lifetime 20,000 ms = 600 ticks and its slowDeath fires BurtonC4ChargeWeapon (2,000 primary within 25, 150 within 75) in the final phase. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1325, StickyBombUpdate.cpp 97-216, SlowDeathBehavior.cpp 347-378): the charge is made in the update that ends the unpack, 10 + 1 + 1 + 165 = 177 (power fired once); it rides the Barracks; the lifetime ends it at 177 + 600 = 777 and its death weapon hits the Barracks in the next tick (destruction delay 1 ms): its 1,000 health is gone (Burton's two idle rifle shots at tick 4 and 7 took 20 each, the weapon deals the 960 left): destroyed at 778. Burton flees 100, past the 75 reach of the secondary blast, and lives. (This scenario fails on a build whose slow-death phases read `weapon` instead of the importer's `weapons`: stock slow-death weapons never fired before this integration.)",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "burton",
+      "template": "zh.AmericaInfantryColonelBurton",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        468.5,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "burton"
+      ],
+      "power": "zh.SpecialAbilityColonelBurtonTimedCharges",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 177
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.TimedC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 176
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.TimedC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 177
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.TimedC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 776
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.TimedC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 778
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "damageType": "explosion",
+        "tick": 778
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "bld",
+        "tick": 778
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "bld",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "burton"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f3f09fed",
+      "c862cf6c",
+      "24e880ec",
+      "441d7d20",
+      "022b8100",
+      "af5c42ab",
+      "d3819c51",
+      "0a3a84ac",
+      "8a579a0d",
+      "2675f935",
+      "e3387948",
+      "777cd9c8",
+      "c96c8bd2",
+      "88da8ef2",
+      "63524ef9",
+      "af497639",
+      "1cb2d46d",
+      "874a25f1",
+      "9c556f5a",
+      "e29cb8c1",
+      "d475e136",
+      "ff0f2cf9",
+      "efe2eaf5",
+      "8e0ee1b6",
+      "3dc090a9",
+      "eb6bef15"
+    ]
+  }
+}

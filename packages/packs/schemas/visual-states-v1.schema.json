@@ -1,0 +1,1199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.visual-states/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "parts",
+    "shadow",
+    "warnings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.visual-states/1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "renderer",
+          "attachTo",
+          "teamColor",
+          "ignoreConditions",
+          "defaultState",
+          "states",
+          "transitions",
+          "procedural",
+          "recoil",
+          "trackMarks"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "renderer": {
+            "enum": [
+              "model",
+              "tree",
+              "none",
+              "laser",
+              "stream",
+              "tracer",
+              "rope",
+              "debris",
+              "unsupported"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "attachTo": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "part",
+                  "bone"
+                ],
+                "properties": {
+                  "part": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "bone": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "teamColor": {
+            "type": "boolean"
+          },
+          "ignoreConditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultState": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "conditions",
+                "model",
+                "animations",
+                "animationMode",
+                "animationFlags",
+                "speedRange",
+                "hiddenNodes",
+                "turrets",
+                "particles",
+                "fireBones",
+                "transitionKey",
+                "finishKey",
+                "waitForFinish"
+              ],
+              "properties": {
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "model": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-pack-path": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "animations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "asset",
+                      "clip",
+                      "idle",
+                      "distanceCovered"
+                    ],
+                    "properties": {
+                      "asset": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "x-pack-path": true
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "clip": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "idle": {
+                        "type": "boolean"
+                      },
+                      "distanceCovered": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "animationMode": {
+                  "enum": [
+                    "manual",
+                    "loop",
+                    "once",
+                    "pingPong",
+                    "loopBackwards",
+                    "onceBackwards"
+                  ]
+                },
+                "animationFlags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "speedRange": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hiddenNodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "turrets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "slot",
+                      "yawNode",
+                      "pitchNode",
+                      "artYawDeg",
+                      "artPitchDeg"
+                    ],
+                    "properties": {
+                      "slot": {
+                        "enum": [
+                          "main",
+                          "alt"
+                        ]
+                      },
+                      "yawNode": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "pitchNode": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "artYawDeg": {
+                        "type": "number"
+                      },
+                      "artPitchDeg": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "particles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "bone",
+                      "system"
+                    ],
+                    "properties": {
+                      "bone": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "system": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "fireBones": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "slot",
+                      "fxBone",
+                      "launchBone",
+                      "muzzleFlash",
+                      "recoilBone",
+                      "hideShowBone"
+                    ],
+                    "properties": {
+                      "slot": {
+                        "enum": [
+                          "primary",
+                          "secondary",
+                          "tertiary"
+                        ]
+                      },
+                      "fxBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "launchBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "muzzleFlash": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "recoilBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "hideShowBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "transitionKey": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finishKey": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "waitForFinish": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fromKey",
+                "toKey",
+                "model",
+                "animations",
+                "animationMode",
+                "animationFlags",
+                "speedRange",
+                "hiddenNodes",
+                "turrets",
+                "particles",
+                "fireBones"
+              ],
+              "properties": {
+                "fromKey": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "toKey": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "model": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "x-pack-path": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "animations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "asset",
+                      "clip",
+                      "idle",
+                      "distanceCovered"
+                    ],
+                    "properties": {
+                      "asset": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "x-pack-path": true
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "clip": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "idle": {
+                        "type": "boolean"
+                      },
+                      "distanceCovered": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "animationMode": {
+                  "enum": [
+                    "manual",
+                    "loop",
+                    "once",
+                    "pingPong",
+                    "loopBackwards",
+                    "onceBackwards"
+                  ]
+                },
+                "animationFlags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "speedRange": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "hiddenNodes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "turrets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "slot",
+                      "yawNode",
+                      "pitchNode",
+                      "artYawDeg",
+                      "artPitchDeg"
+                    ],
+                    "properties": {
+                      "slot": {
+                        "enum": [
+                          "main",
+                          "alt"
+                        ]
+                      },
+                      "yawNode": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "pitchNode": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "artYawDeg": {
+                        "type": "number"
+                      },
+                      "artPitchDeg": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "particles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "bone",
+                      "system"
+                    ],
+                    "properties": {
+                      "bone": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "system": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "fireBones": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "slot",
+                      "fxBone",
+                      "launchBone",
+                      "muzzleFlash",
+                      "recoilBone",
+                      "hideShowBone"
+                    ],
+                    "properties": {
+                      "slot": {
+                        "enum": [
+                          "primary",
+                          "secondary",
+                          "tertiary"
+                        ]
+                      },
+                      "fxBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "launchBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "muzzleFlash": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "recoilBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "hideShowBone": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "procedural": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "overlord",
+                      "treadRate",
+                      "treadDriveFraction",
+                      "treadPivotFraction",
+                      "treadDebrisLeft",
+                      "treadDebrisRight"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "tank"
+                      },
+                      "overlord": {
+                        "type": "boolean"
+                      },
+                      "treadRate": {
+                        "type": "number"
+                      },
+                      "treadDriveFraction": {
+                        "type": "number"
+                      },
+                      "treadPivotFraction": {
+                        "type": "number"
+                      },
+                      "treadDebrisLeft": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "treadDebrisRight": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "overlord",
+                      "tires",
+                      "rotationMultiplier",
+                      "powerslideRotationAddition",
+                      "rotationDamping",
+                      "dust",
+                      "dirtSpray",
+                      "powerslide",
+                      "cab",
+                      "trailer"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "truck"
+                      },
+                      "overlord": {
+                        "type": "boolean"
+                      },
+                      "tires": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "bone",
+                            "role"
+                          ],
+                          "properties": {
+                            "bone": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "role": {
+                              "enum": [
+                                "frontLeft",
+                                "frontRight",
+                                "rearLeft",
+                                "rearRight",
+                                "midFrontLeft",
+                                "midFrontRight",
+                                "midRearLeft",
+                                "midRearRight",
+                                "midMidLeft",
+                                "midMidRight"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "rotationMultiplier": {
+                        "type": "number"
+                      },
+                      "powerslideRotationAddition": {
+                        "type": "number"
+                      },
+                      "rotationDamping": {
+                        "type": "number"
+                      },
+                      "dust": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "dirtSpray": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "powerslide": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "cab": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "bone",
+                              "factor"
+                            ],
+                            "properties": {
+                              "bone": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "factor": {
+                                "type": "number"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "trailer": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "bone",
+                              "factor"
+                            ],
+                            "properties": {
+                              "bone": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "factor": {
+                                "type": "number"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "overlord",
+                      "tank",
+                      "truck"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "tankTruck"
+                      },
+                      "overlord": {
+                        "type": "boolean"
+                      },
+                      "tank": {
+                        "type": "object",
+                        "required": [
+                          "treadRate",
+                          "treadDriveFraction",
+                          "treadPivotFraction",
+                          "treadDebrisLeft",
+                          "treadDebrisRight"
+                        ],
+                        "properties": {
+                          "treadRate": {
+                            "type": "number"
+                          },
+                          "treadDriveFraction": {
+                            "type": "number"
+                          },
+                          "treadPivotFraction": {
+                            "type": "number"
+                          },
+                          "treadDebrisLeft": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "treadDebrisRight": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "truck": {
+                        "type": "object",
+                        "required": [
+                          "tires",
+                          "rotationMultiplier",
+                          "powerslideRotationAddition",
+                          "rotationDamping",
+                          "dust",
+                          "dirtSpray",
+                          "powerslide",
+                          "cab",
+                          "trailer"
+                        ],
+                        "properties": {
+                          "tires": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "bone",
+                                "role"
+                              ],
+                              "properties": {
+                                "bone": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "role": {
+                                  "enum": [
+                                    "frontLeft",
+                                    "frontRight",
+                                    "rearLeft",
+                                    "rearRight",
+                                    "midFrontLeft",
+                                    "midFrontRight",
+                                    "midRearLeft",
+                                    "midRearRight",
+                                    "midMidLeft",
+                                    "midMidRight"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "rotationMultiplier": {
+                            "type": "number"
+                          },
+                          "powerslideRotationAddition": {
+                            "type": "number"
+                          },
+                          "rotationDamping": {
+                            "type": "number"
+                          },
+                          "dust": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "dirtSpray": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "powerslide": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cab": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "bone",
+                                  "factor"
+                                ],
+                                "properties": {
+                                  "bone": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "factor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "trailer": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "bone",
+                                  "factor"
+                                ],
+                                "properties": {
+                                  "bone": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "factor": {
+                                    "type": "number"
+                                  }
+                                },
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "bonePrefix"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "supply"
+                      },
+                      "bonePrefix": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "policeCar"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recoil": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "initialSpeed",
+                  "maxDistance",
+                  "damping",
+                  "settleSpeed"
+                ],
+                "properties": {
+                  "initialSpeed": {
+                    "type": "number"
+                  },
+                  "maxDistance": {
+                    "type": "number"
+                  },
+                  "damping": {
+                    "type": "number"
+                  },
+                  "settleSpeed": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trackMarks": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "texture",
+                  "asset"
+                ],
+                "properties": {
+                  "texture": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "asset": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "x-pack-path": true
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shadow": {
+      "type": "object",
+      "required": [
+        "type",
+        "size",
+        "offset",
+        "texture"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "volume",
+            "decal",
+            "alphaDecal",
+            "additiveDecal",
+            "dynamicDecal",
+            "projection"
+          ]
+        },
+        "size": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "offset": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

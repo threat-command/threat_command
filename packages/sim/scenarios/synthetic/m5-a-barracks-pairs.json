@@ -1,0 +1,144 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-a-barracks-pairs",
+  "description": "WP-A quantity modifier and queue-exit delay. A completed China barracks and a China power plant (full power); train one Red Guard (300 money, 5 s = 150 frames). BASIS: one queue entry, 300 withdrawn (money 700); the quantity modifier makes the entry produce two Red Guards; the first leaves on the 150th frame (productionStarted at tick 1 to unitProduced at tick 150 is 149 ticks) and the exit delay of 300 ms = 9 ticks puts the second at tick 159.",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 1000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bar",
+      "template": "fx.ChinaBarracks",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.ChinaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "bar"
+      ],
+      "template": "fx.RedGuard",
+      "as": "rg"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 700,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 149,
+      "max": 149
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.RedGuard",
+      "min": 0,
+      "max": 0,
+      "atTick": 149
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.RedGuard",
+      "min": 1,
+      "max": 1,
+      "atTick": 150
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.RedGuard",
+      "min": 1,
+      "max": 1,
+      "atTick": 158
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.RedGuard",
+      "min": 2,
+      "max": 2,
+      "atTick": 159
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ca956110",
+      "7d580ab9",
+      "e7ae4dcf",
+      "e1e764f9",
+      "adb21c5b",
+      "24077c5d"
+    ]
+  }
+}

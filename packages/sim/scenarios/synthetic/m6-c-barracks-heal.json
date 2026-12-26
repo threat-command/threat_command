@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-c-barracks-heal",
+  "description": "A damaged USA ranger walks into a barracks that heals over 2000 ms = 60 ticks, and leaves it at full health. The ranger (120 health) is shot once by a China tank (40 damage; the tank is killed at tick 25, before its second shot 30 ticks after the first) and so has 80. At tick 30 it is ordered into the barracks (fx.zC6.Barracks, capacity 4). INDEPENDENT BASIS (HealContain.cpp:62-100): while inside it regains max / 60 = 2 health per tick, so it is back at 120 within 20 ticks of going in, and it comes out through the door 60 ticks after it went in, at 120. It walks 60 units at about 1 per tick, so it is in at tick 150 at the latest and out again by tick 300: one contained and one released event, health 120, not contained at tick 400.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "fx.zC6.Barracks",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "fx.zC6.Squishy",
+      "owner": "usa",
+      "pos": [
+        470,
+        400
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        470,
+        330
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "foe"
+      ],
+      "target": "ranger"
+    },
+    {
+      "tick": 25,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "foe"
+      ]
+    },
+    {
+      "tick": 30,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "barracks"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "health",
+      "is": 80,
+      "atTick": 28
+    },
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "passenger": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "passenger": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "contained",
+      "is": 0,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "health",
+      "is": 120,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ccac48b0",
+      "c667199b",
+      "57c48f13",
+      "e7107882",
+      "3cab903d",
+      "092618fe",
+      "30225d10",
+      "e7e17dca",
+      "87b4cedf",
+      "ee7be42a",
+      "5792269c",
+      "dd4d0466",
+      "0fc014f1"
+    ]
+  }
+}

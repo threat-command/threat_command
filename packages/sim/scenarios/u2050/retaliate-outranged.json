@@ -1,0 +1,161 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.retaliate-outranged",
+  "description": "solar.io, 2026-11-23 (2050 game, live build): idle units facing the base were shot by an enemy that came up and never fired back until he selected them. Three Argent Sabres (range 180, vision 180) stand idle facing west with Retaliation on (the game's default, sent at the start); a Kiln Pyre (artillery, range 380) attack-moves in from the east and opens fire from far outside their weapon range. BASIS: EA's retaliation (ActiveBody::attemptDamage's friends call) walks units to the aggressor, but only one within MaxRetaliationDistance (200) of the victim, so the Pyre's first shells hit and nobody was sent: the squad stood under fire. In the 2050 game the reach is 320 (MAX_RETALIATION_DISTANCE_2050), a friend whose weapon already reaches the aggressor answers from where it stands, and the guard-retaliate chase may run out to the aggressor. Fails on the old code: the Sabres fire 0 times and the Pyre is still alive at tick 700; with the fix the Pyre fires and is killed.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w0",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        450,
+        560
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        450,
+        585
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        450,
+        610
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "e",
+      "template": "u2050.Pyre",
+      "owner": "b",
+      "pos": [
+        800,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "setRetaliation",
+      "on": true
+    },
+    {
+      "tick": 3,
+      "player": "b",
+      "type": "attackMove",
+      "objects": [
+        "e"
+      ],
+      "to": [
+        300,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "e"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "w0"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "w2"
+      },
+      "min": 1
+    },
+    {
+      "check": "alive",
+      "ref": "e",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "17be3054",
+      "8cbb5073",
+      "86316dca",
+      "dce406a4",
+      "0eb8b17c",
+      "c57e1da1",
+      "88a9050c",
+      "d4e7400a",
+      "44d4aadd",
+      "0378301b",
+      "a0621783",
+      "1e112372",
+      "d27a3a3b",
+      "7a63bea9",
+      "c856ca45",
+      "e7c01b44",
+      "a39f0f31",
+      "4c34984f",
+      "c158c59e",
+      "7f31040f",
+      "d67a08a5",
+      "1505f9eb",
+      "345d6523"
+    ]
+  }
+}

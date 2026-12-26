@@ -1,0 +1,83 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-ai-skillset",
+  "description": "The AI buys its skill set once, in order, spending points as it goes (mutation 24: a set picked again each time). A usa computer player at rank 3 has 3 purchase points (1 + 1 + 1 from ranks 1 to 3, the base fixture's Rank.ini). The side's only skill set is {SciStrike, SciPlans}, 1 point each: after the third tick (EA: nothing before frame 2) both are bought and one point is left; SciBeam, which is not in the set, never is. INDEPENDENT BASIS (AIPlayer.cpp:2932-3004 doUpgradesAndSkills): the set is walked in order, each science bought if capable and the points spent in the same pass.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "rank": 3,
+      "enemies": [
+        "china"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [],
+  "commands": [],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "fx.SciStrike",
+      "owns": false,
+      "atTick": 1
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "fx.SciStrike",
+      "owns": true,
+      "atTick": 10
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "fx.SciPlans",
+      "owns": true,
+      "atTick": 10
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "fx.SciBeam",
+      "owns": false
+    },
+    {
+      "check": "rank",
+      "player": "usa",
+      "field": "purchasePoints",
+      "is": 1,
+      "atTick": 110
+    }
+  ]
+}

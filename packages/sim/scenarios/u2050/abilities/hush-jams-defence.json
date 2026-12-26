@@ -1,0 +1,138 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.hush-jams-defence",
+  "description": "FI-6a-3 proof (the Hush jams defences): a Sentinel (turret gun, range 200) has an enemy Sabre 190 away, and an enemy Hush 190 away on its other side. While the Hush stands within 200 of it the Sentinel is jammed (range 70 percent, 140) and does not fire: the Sabre is at full health at tick 120. The Hush drives away at tick 130; the jam clears once it is past 200 and the Sentinel hits the Sabre. Fails when the Hush has no aura: the Sentinel fires from the first second, at the Hush or the Sabre. (The fixture was a Blockhouse until its casemate range passed 300: the jammed range then exceeded the Hush aura radius of 200, so the jammed gun could still hit the Hush.)",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 23,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.Sentinel",
+      "owner": "b",
+      "pos": [
+        800,
+        500
+      ]
+    },
+    {
+      "ref": "sabre",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        990,
+        500
+      ]
+    },
+    {
+      "ref": "hush",
+      "template": "u2050.Hush",
+      "owner": "a",
+      "pos": [
+        800,
+        310
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 130,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "hush"
+      ],
+      "to": [
+        800,
+        0
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "sabre",
+      "field": "health",
+      "min": 239.99,
+      "max": 240.01,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "sabre",
+      "field": "health",
+      "min": 0,
+      "max": 239,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "def"
+      },
+      "minTick": 0,
+      "maxTick": 120,
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "hush",
+      "field": "health",
+      "min": 199.99,
+      "max": 200.01,
+      "atTick": 120
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a46babde",
+      "ca1a2da4",
+      "754716ca",
+      "5313b08a",
+      "2ee6bb41",
+      "b209ee23",
+      "40b4601c",
+      "c93bf943",
+      "c1714ae8",
+      "93f51563",
+      "237a3985",
+      "38bd12b5",
+      "602f01f5"
+    ]
+  }
+}

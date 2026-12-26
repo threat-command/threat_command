@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.flak-nest-vs-3-sabres",
+  "description": "Review step 2, task D-A: the Fray Flak Nest (650 health, 38-damage rockets every 900 ms) against 3 Argent Sabres (the main battle tank) ordered to attack it from 600 units away. Target: a defence beats two main battle tanks and loses to three.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "type": "computer",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.FlakNest",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "def",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "def"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "13a35525",
+      "7294b84c",
+      "4b8381ac",
+      "f478df72",
+      "cb6d01fe",
+      "f329f7cc",
+      "ef8cd89a",
+      "ff5f50e1",
+      "c1fc6fc6",
+      "43a68a2f",
+      "0bc6e4ff",
+      "af217c5d",
+      "d0637e57",
+      "dd4bf5a7",
+      "f090f704",
+      "a8b616a4",
+      "100d9d7a",
+      "61876c68",
+      "2e3b23fe",
+      "812999fb",
+      "70f2b4ed",
+      "b8acaa8f",
+      "e6b67cfd",
+      "7d3f0bdd",
+      "fdccc607",
+      "693e002c",
+      "8902dace",
+      "703be75c",
+      "d2982596",
+      "a0babf5b",
+      "f46cadc7",
+      "101662af",
+      "72fdfa37",
+      "e399f320",
+      "30dfe4f6",
+      "d24e5ec4",
+      "308b5fbc",
+      "72ab9787",
+      "bad1abfa",
+      "1df697b7",
+      "495e0c4c",
+      "387ce6b7",
+      "05db627f",
+      "c8b9213a",
+      "543331a1",
+      "8c3fee63",
+      "f91b7cff",
+      "7ce09849",
+      "154e6af5",
+      "c6544b5f",
+      "c988e3f4",
+      "1f5471be",
+      "143c97e3",
+      "978950b4",
+      "12cff383",
+      "5feca702",
+      "987140d3",
+      "3efa7194",
+      "049bd70b",
+      "25804417"
+    ]
+  }
+}

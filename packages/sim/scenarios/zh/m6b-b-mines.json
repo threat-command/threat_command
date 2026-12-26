@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-mines",
+  "description": "Mines on real objects. A China Barracks (geometry box 36 x 44: bounding circle radius sqrt(36^2 + 44^2) = 56.85) is given Upgrade_ChinaMines at tick 5: generateMinefield (smart border, always circular) lays one ring of ChinaStandardMine (cylinder radius 30) at the footprint plus the mine radius: 56.85 + 30 = 86.85 (EA GenerateMinefieldBehavior.cpp 400-433: the do-while repeats only while the ring radius is below DistanceAroundObject 40, and 86.85 is not), ceil(2 PI x 86.85 / 60) = 10 mines. An America Dozer (a stealthDetector with ExtraRequiredKindOf mine, range = its vision; its DozerMineDisarmingWeapon in the mineClearingDetail weapon set) stands 80 east of the ring's east mine (686.85, 600) and fires its mine-clearing weapon at it at tick 60: it finds the stealthed mine, disarms it without setting it off and takes no damage (its 250 health, AmericaVehicleDozer). An America Crusader then drives across the ring toward the south from tick 200 and sets off at least one virtual mine (StructureMineWeapon: 100 damage, landMine, mineDetonated). INDEPENDENT BASIS: EA GenerateMinefieldBehavior.cpp 378-457 (ring count from the circumference over the mine diameter), MinefieldBehavior.cpp 275-335 (things clearing mines are immune while they collide; an enemy crossing the ring sets off one virtual mine per overlap).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        767,
+        600
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "barracks"
+      ],
+      "upgrade": "zh.Upgrade_ChinaMines",
+      "on": true
+    },
+    {
+      "tick": 60,
+      "player": "usa",
+      "type": "fireWeapon",
+      "objects": [
+        "dozer"
+      ],
+      "slot": "primary",
+      "pos": [
+        686.85,
+        600
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        600,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaStandardMine",
+      "min": 10,
+      "max": 10,
+      "atTick": 30
+    },
+    {
+      "check": "position",
+      "ref": "dozer",
+      "near": [
+        686.85,
+        600
+      ],
+      "within": 60,
+      "byTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "dozer",
+      "field": "health",
+      "is": 250
+    },
+    {
+      "check": "event",
+      "type": "mineDetonated",
+      "where": {
+        "victim": "dozer"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "mineDetonated",
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7b7119d0",
+      "93612e25",
+      "76842949",
+      "3f6c5cde",
+      "7e2b8eec",
+      "d407e147",
+      "3c5b34ba",
+      "b95cc676",
+      "1aef1ed0",
+      "4761eb33",
+      "09ea8581",
+      "43ce02bf",
+      "d44a9e1f",
+      "41aa0a0e",
+      "94be494d",
+      "9ee47ab4",
+      "fd64bd2c",
+      "5b11c3d5",
+      "2c8a3b01",
+      "b04ae5e1",
+      "ec434328",
+      "40bb97ba",
+      "e34a31f3"
+    ]
+  }
+}

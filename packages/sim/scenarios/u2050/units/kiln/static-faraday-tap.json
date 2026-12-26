@@ -1,0 +1,175 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.static-faraday-tap",
+  "description": "FI-6b-6 proof (solar.io, 2026-11-14: buildings inside the field are safe from new Taps): two Argent Ciphers are sent at two Kiln Fusion Furnaces at tick 5. The furnace beside the Kiln Static (f1, 60 from it) is inside its 150 field: the order is refused invalidTarget and no Tap is placed there. The furnace 700 away (f2) is outside it and takes its Tap. Fails when the Static has no Faraday aura: two Taps are placed.",
+  "seed": 63,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        1000
+      ]
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Static",
+      "owner": "b",
+      "pos": [
+        940,
+        340
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h1"
+      ],
+      "target": "f1",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h2"
+      ],
+      "target": "f2",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      }
+    },
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "h1",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "97fa0c06",
+      "886edcb9",
+      "d5f1f29d",
+      "c746f002",
+      "96508440",
+      "8ee57cc1",
+      "253dc2f2",
+      "a4cc6903",
+      "f4339c59",
+      "0cddd899",
+      "13f7b493",
+      "2b2d1295",
+      "31facd5e",
+      "2da291f2",
+      "208dc212",
+      "0918fd47",
+      "68fc2a02",
+      "fce8b3a8",
+      "9de4087b",
+      "6c32d0e6",
+      "4c9d0120",
+      "5fa68370",
+      "ffea7e6c",
+      "510bee4f",
+      "95327e7d",
+      "5462ee0c",
+      "77266172",
+      "ea86bfd0",
+      "c8364b32",
+      "f8279d24",
+      "5ee17282",
+      "9b9a83b0",
+      "b1a557a6",
+      "115ddb1b",
+      "890b0c30",
+      "6cde1542",
+      "21303b03",
+      "1906b0c6",
+      "6cacd7f9",
+      "a7e41731"
+    ]
+  }
+}

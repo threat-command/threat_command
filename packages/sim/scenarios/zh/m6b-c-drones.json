@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-drones",
+  "description": "A real America Crusader gets Upgrade_AmericaBattleDrone at tick 5 (upgrade.spawn: OCL_AmericanBattleDrone, one AmericaVehicleBattleDrone with `slaved`: GuardMaxRange 35, AttackRange 75) and attacks a China Battlemaster 200 away; the Crusader is killed at tick 400. INDEPENDENT BASIS (SlavedUpdate.cpp, UpgradeModule): the upgrade makes exactly one drone in the same tick (created at tick 5, owned by America; the Scout and Hellfire upgrades conflict with it so there is no other), which follows the master and is gone within a few ticks of the master's death (the run: 4). The Crusader's shells (a shot per 60 ticks) destroy the Battlemaster by the time it dies itself.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "e",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "tank"
+      ],
+      "upgrade": "zh.Upgrade_AmericaBattleDrone",
+      "on": true
+    },
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "e"
+    },
+    {
+      "tick": 400,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaVehicleBattleDrone"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaVehicleBattleDrone",
+        "tick": 5
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaVehicleBattleDrone",
+      "min": 1,
+      "max": 1,
+      "atTick": 399
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaVehicleBattleDrone",
+      "min": 0,
+      "max": 0,
+      "atTick": 412
+    },
+    {
+      "check": "alive",
+      "ref": "e",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "521af958",
+      "1e2cf2da",
+      "12ff5ed7",
+      "d0e7f7fd",
+      "f7c5c123",
+      "0a088c6c",
+      "099ae8d3",
+      "58cd7a1e",
+      "379fecd7",
+      "b978abc3",
+      "51ca465c",
+      "ff7cd043",
+      "4229d840",
+      "a3cc2558",
+      "f02f52da",
+      "c8e22053"
+    ]
+  }
+}

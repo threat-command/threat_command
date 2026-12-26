@@ -1,0 +1,446 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-air-f-superweapon-a10-thunderbolt-missile-strike",
+  "description": "The real AmericaAirForceGeneral starting building AirF_AmericaCommandCenter (OCLSpecialPower AirF_SuperweaponA10ThunderboltMissileStrike: ReloadTime 240,000 ms = 7,200 ticks, RequiredScience AirF_SCIENCE_A10ThunderboltMissileStrike1, SharedSyncedTimer Yes; OCL SUPERWEAPON_A10ThunderboltMissileStrike1) is placed finished. The player starts at rank 3 (ranks grant purchase points 1, 1, 1, 1, 3) and buys AirF_SCIENCE_A10ThunderboltMissileStrike1 (PrerequisiteSciences SCIENCE_AMERICA SCIENCE_Rank1 SCIENCE_Rank3, cost 1) at tick 100; until then the order to fire is refused noScience (tick 50: the command is accepted exactly when its button is active, and the button needs the science), after it the power can be used (science owned at tick 100). A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 7200 = 7400: not ready at 7399, ready at 7400. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmericaAirForceGeneral",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.AirF_AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "purchaseScience",
+      "science": "zh.AirF_SCIENCE_A10ThunderboltMissileStrike1"
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 7430
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "tick": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.AirF_SCIENCE_A10ThunderboltMissileStrike1",
+      "owns": false,
+      "atTick": 99
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.AirF_SCIENCE_A10ThunderboltMissileStrike1",
+      "owns": true,
+      "atTick": 100
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "ready": false,
+      "atTick": 7399
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "ready": true,
+      "atTick": 7400
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.AirF_SuperweaponA10ThunderboltMissileStrike",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fb2ceea1",
+      "8e0178b5",
+      "6e8e5aaf",
+      "d6b680a6",
+      "3274f52c",
+      "f863e226",
+      "a3dbea56",
+      "5ac7c4d1",
+      "90cb57cb",
+      "85236a2f",
+      "7674777a",
+      "5ecf54c5",
+      "417d9a13",
+      "91d78768",
+      "f65ff7c3",
+      "413c78c5",
+      "0001f345",
+      "846a9235",
+      "39c3a8bf",
+      "7c6f7371",
+      "2dc70680",
+      "8853ba9e",
+      "af2e3987",
+      "74005336",
+      "64d624dc",
+      "1439cc46",
+      "5c727f69",
+      "816baa48",
+      "8bfbf744",
+      "a084c9fe",
+      "d978d2e7",
+      "902c3624",
+      "c30d69da",
+      "81b4062a",
+      "7583ea41",
+      "baffc373",
+      "aafd49af",
+      "ce570d11",
+      "cc22e86d",
+      "d805a417",
+      "0bd31c6f",
+      "4972a4f1",
+      "14cdf300",
+      "b80b365a",
+      "31cf24f2",
+      "962c9844",
+      "e7506790",
+      "a976324a",
+      "bc7eb9bc",
+      "53c3c608",
+      "a56e2f3a",
+      "63902569",
+      "0f217dd7",
+      "eedebd27",
+      "99a1c895",
+      "db8675d5",
+      "5b79bcbb",
+      "61d3cf07",
+      "236b8d95",
+      "5c162428",
+      "f85304de",
+      "57848a4a",
+      "940767c8",
+      "847d0698",
+      "c55cbb4e",
+      "3522d934",
+      "5bb060fc",
+      "9684d572",
+      "1b93eeb9",
+      "b0e623cb",
+      "43dddadd",
+      "5343b3af",
+      "c4e8efb7",
+      "6792db29",
+      "1d1b8b5b",
+      "4e29572d",
+      "39dd042c",
+      "713176ee",
+      "84765090",
+      "d3d9b652",
+      "337379f4",
+      "8ebf3e6c",
+      "0bc2886e",
+      "ffe19760",
+      "c53e2d52",
+      "3d452b31",
+      "8cfaac1f",
+      "72edc6f5",
+      "55290dc3",
+      "c75b29c7",
+      "32fa2eb5",
+      "108322cb",
+      "1aaedf99",
+      "ed3693c4",
+      "f24af6f2",
+      "b5985f28",
+      "61a76676",
+      "289e184c",
+      "4950f460",
+      "e7ef7cf6",
+      "af165e74",
+      "efe0639a",
+      "340fdf71",
+      "83924813",
+      "f75191ad",
+      "f461bb7f",
+      "604ee49f",
+      "a6b22d81",
+      "f0bf676b",
+      "0206a61d",
+      "5f2901e4",
+      "c9c546b6",
+      "35f19ae0",
+      "39eb3a22",
+      "f19c20ec",
+      "179882c4",
+      "5b5a31ae",
+      "24f0aac0",
+      "84a0d55a",
+      "ddb582e9",
+      "2f6e27bf",
+      "b7430725",
+      "054d02fb",
+      "f6b511ff",
+      "76e2d385",
+      "093d0d4b",
+      "f3cb1331",
+      "dc3a8b3c",
+      "44332bd2",
+      "bfcef038",
+      "479f606e",
+      "65600cc4",
+      "bcb3b130",
+      "4540ef96",
+      "a48012bc",
+      "db57dd62",
+      "ae3a753b",
+      "c04178d1",
+      "061ed1c7",
+      "f9417dfd",
+      "20668053",
+      "4b56a939",
+      "0c43019f",
+      "43db5565",
+      "55e7686b",
+      "9b50b02e",
+      "dd142cb4",
+      "bce93602",
+      "93bd1558",
+      "dd5ab586",
+      "1219455c",
+      "18aa017a",
+      "5121e3a0",
+      "a0f239af",
+      "a1fd12d9",
+      "75f75ad3",
+      "2087ad3d",
+      "8379a567",
+      "11199611",
+      "ea97556b",
+      "67054ab5",
+      "f02d6e3f",
+      "5ed38aee",
+      "30ef4f00",
+      "25aabcfa",
+      "cdd2026c",
+      "1a4caa46",
+      "e918d0a8",
+      "06061d12",
+      "e414c534",
+      "02179a53",
+      "0ebb9939",
+      "688d7c87",
+      "9040e83d",
+      "b5006f2b",
+      "71bde9e1",
+      "2cac375f",
+      "5ace9005",
+      "a5948b03",
+      "fa9159ee",
+      "379c642c",
+      "89e8769a",
+      "e59ed398",
+      "a6dc8896",
+      "8a488764",
+      "a91cc7a2",
+      "75100230",
+      "f02e78bf",
+      "4261c3f1",
+      "73bf61fb",
+      "f17f51ad",
+      "91cc0b47",
+      "4e6a3599",
+      "28a8f963",
+      "65c9f395",
+      "86689baf",
+      "0324656e",
+      "37abfb70",
+      "08dbb832",
+      "84218284",
+      "a7a62446",
+      "ee190058",
+      "a86df2aa",
+      "5e2668cc",
+      "ff210b8b",
+      "ad5c17d1",
+      "d9564727",
+      "50eb182d",
+      "d3b1c0f3",
+      "cd063769",
+      "588fc86f",
+      "723762a5",
+      "abf42e1b",
+      "d032c76e",
+      "941e9c74",
+      "cb765472",
+      "fa323bd8",
+      "f7813b96",
+      "7830916c",
+      "9a18efda",
+      "d763f290",
+      "89436b8f",
+      "d05d3d59",
+      "b1ce3423",
+      "52fbf43d",
+      "d8103e57",
+      "dc6b6b01",
+      "2157d10b",
+      "cf5b68c5",
+      "268641ff",
+      "5897f9be",
+      "ba957f50",
+      "22aaf4aa",
+      "99c1f77c",
+      "a10311c6",
+      "ef54e828",
+      "fb30da32",
+      "09fb35f4",
+      "9d4c33f3",
+      "55f4f029",
+      "aaf353a7",
+      "eeff30ed",
+      "2776e4bb",
+      "10bf7861",
+      "e289404f",
+      "79fe8325",
+      "68721703"
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-sabotage-command-center",
+  "description": "A Saboteur resets a command centre's powers (SabotageCommandCenterCrateCollide: every special power module startPowerRecharge). BASIS: the USA Command Center owns SpecialPowerSpySatellite (ReloadTime 60,000 ms = 1,800 ticks, no science); a shared power with no science is ready from the start (no ready event). The Saboteur arrives at T <= 300; the reload starts again from T and the power is ready at T + 1,800 (the one specialPowerReady, 1,800 ticks +-5 after the sabotaged event).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        720,
+        600
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "zh.GLAInfantrySaboteur",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "hq",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 2300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerReady",
+      "where": {
+        "power": "zh.SpecialPowerSpySatellite"
+      },
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "sabotaged",
+        "where": {
+          "building": "commandCenter"
+        }
+      },
+      "to": {
+        "event": "specialPowerReady",
+        "where": {
+          "power": "zh.SpecialPowerSpySatellite"
+        }
+      },
+      "min": 1795,
+      "max": 1805
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "commandCenter"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9e8ee9f8",
+      "c4739bf4",
+      "0ba0209a",
+      "5da523e8",
+      "8e9edcee",
+      "2c56a98e",
+      "8d388d60",
+      "ee440e32",
+      "4b2fc601",
+      "226000ef",
+      "5a065d8d",
+      "be85c9ab",
+      "8a140809",
+      "51927c27",
+      "7a54a255",
+      "faf83243",
+      "cbc983b3",
+      "7a3d6514",
+      "fa646128",
+      "69e10ae0",
+      "9ebece68",
+      "41801814",
+      "71ebf948",
+      "167f4c70",
+      "37776b80",
+      "50bac669",
+      "97d42761",
+      "b52851e9",
+      "8e0db60d",
+      "0fb08d49",
+      "c34f75d1",
+      "9a827561",
+      "fa1ba18f",
+      "159d3e6b",
+      "6b7c1b84",
+      "8e924a16",
+      "31b7da56",
+      "cb5d7080",
+      "53f72504",
+      "836b8f26",
+      "081870a2",
+      "793ebe14",
+      "6f53a181",
+      "a29cbf43",
+      "eefd0f57",
+      "2fb08d19",
+      "59c4414d",
+      "21909837",
+      "33b43b09",
+      "6e400159",
+      "be7eb2c3",
+      "d5bd349c",
+      "e1a3163a",
+      "9830c64e",
+      "9aca6034",
+      "7d335d0c",
+      "9b396b3a",
+      "d93c8d2a",
+      "f6fde1e8",
+      "676c0699",
+      "b6354c87",
+      "06b3db3f",
+      "4fe2cdbd",
+      "2eb938f5",
+      "142ae5bb",
+      "95cb0d71",
+      "08d1718d",
+      "ef30cc5b",
+      "f1fd5cd0",
+      "195d62ba",
+      "131ea214",
+      "d3d6ecce",
+      "79dbf856",
+      "d9a32c50",
+      "475499fa",
+      "7104eed4"
+    ]
+  }
+}

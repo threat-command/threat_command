@@ -1,0 +1,169 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.flak-nest-vs-2-sabres",
+  "description": "Review step 2, task D-A: the Fray Flak Nest (650 health, 38-damage rockets every 900 ms) against 2 Argent Sabres (the main battle tank) ordered to attack it from 600 units away. Target: a defence beats two main battle tanks and loses to three.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "type": "computer",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.FlakNest",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "def",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "def"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9ffe8368",
+      "5734cafe",
+      "b878ace6",
+      "1b9ec720",
+      "23f29a9f",
+      "00431018",
+      "ab6dbf55",
+      "54915eb0",
+      "efdb6555",
+      "ed59a663",
+      "eeeeb257",
+      "9b22fce6",
+      "db68e1c0",
+      "14ad7c28",
+      "b33f809d",
+      "56ebeb2f",
+      "fdffbe53",
+      "a9e152e6",
+      "d7827e40",
+      "b7706142",
+      "39601399",
+      "b2b5702c",
+      "bda978fd",
+      "3dc991e7",
+      "f014a4d6",
+      "08b8c568",
+      "44683496",
+      "444ff4bc",
+      "e1685448",
+      "deddc02a",
+      "24b32324",
+      "d6012ae6",
+      "50a7a6b6",
+      "9ecb6dd5",
+      "14d04e58",
+      "2e8dcdd2",
+      "1e70cd90",
+      "d3d12e67",
+      "23a22040",
+      "09d4e2bd",
+      "c55be6c0",
+      "eb750c42",
+      "d8891975",
+      "b43b47a7",
+      "2f189ccd",
+      "e4376117",
+      "f560c8d5",
+      "00da8777",
+      "683f5e48",
+      "0e350d47",
+      "8dbdd281",
+      "d013f540",
+      "8a697ce9",
+      "ae3551e8",
+      "a48e8a23",
+      "17cfc648",
+      "2f06d559",
+      "5dd6ce48",
+      "14567c6e",
+      "d8ead2fd"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-point-defense",
+  "description": "A Paladin-like tank (fxc.Paladin: PointDefenseLaser, PrimaryTargetTypes smallMissile / ballisticMissile, SecondaryTargetTypes infantry, ScanRange 120, laser range 100, 100 damage, a weapon that hits the ground too) has a China infantryman 60 away and a China bomb (a projectile of kind bomb, not a target type) 50 away. BASIS (PointDefenseLaserUpdate.cpp:241-369): the first scan in the update of tick 1 finds no primary target, so the closest secondary one (the infantryman, in range) is shot at once; the bomb is of no listed type and is never shot.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pal",
+      "template": "fxc.Paladin",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "man",
+      "template": "fxc.Missileer",
+      "owner": "china",
+      "pos": [
+        460,
+        400
+      ]
+    },
+    {
+      "ref": "bomb",
+      "template": "fxc.FallingBomb",
+      "owner": "china",
+      "pos": [
+        450,
+        410
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "man",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "bomb",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "fxc.PdAll"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "981cd946",
+      "48b644e4",
+      "6d98c422",
+      "41b1e440",
+      "ea10bfd2",
+      "2e5f58ea"
+    ]
+  }
+}

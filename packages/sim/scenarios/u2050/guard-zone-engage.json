@@ -1,0 +1,258 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.guard-zone-engage",
+  "description": "Guard Area (solar.io, 2026-10-25): two Sabres and two Wardens, 300 units west of it, are told to guard a circle of radius 120 at (600, 600); two Kiln infantry walk into it from the east at tick 500 and are killed, and the guards end the run back inside the circle. BASIS: GuardState with a radius scans the circle every GuardEnemyScanRate and engages the nearest enemy in it (ai/states/guard.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        640
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        280,
+        560
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        280,
+        640
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "e2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1000,
+        640
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "s1",
+        "s2",
+        "w1",
+        "w2"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    },
+    {
+      "tick": 500,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "e1",
+        "e2"
+      ],
+      "to": [
+        600,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "e1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "e2",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "e1"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "e2"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "s1"
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    },
+    {
+      "check": "alive",
+      "ref": "s2"
+    },
+    {
+      "check": "position",
+      "ref": "s2",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    },
+    {
+      "check": "alive",
+      "ref": "w1"
+    },
+    {
+      "check": "position",
+      "ref": "w1",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    },
+    {
+      "check": "alive",
+      "ref": "w2"
+    },
+    {
+      "check": "position",
+      "ref": "w2",
+      "near": [
+        600,
+        600
+      ],
+      "within": 135
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "af19c30b",
+      "81594d8d",
+      "5dae7d99",
+      "17f5b6fd",
+      "c5f7b49d",
+      "4b286870",
+      "f0f4553a",
+      "7a8c789e",
+      "e9f03173",
+      "3494cd50",
+      "75e88b3c",
+      "9f15ffc0",
+      "f1706a6d",
+      "ff0445c4",
+      "ac8629aa",
+      "2e17ea6f",
+      "69a124f8",
+      "c127a3e1",
+      "dd6acc07",
+      "39c9d371",
+      "c57033e0",
+      "a39b349d",
+      "7cad8e3e",
+      "871c64ea",
+      "8768750f",
+      "55ce4a1e",
+      "dae3d813",
+      "26407102",
+      "97142ea6",
+      "4d759497",
+      "c9107727",
+      "8a2fffcd",
+      "32244d95",
+      "7e6af7b1",
+      "e358201b",
+      "02a97136"
+    ]
+  }
+}

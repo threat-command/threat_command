@@ -1,0 +1,378 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.fray-sky-rats",
+  "description": "Sky Rats ladder cards (generals F12). A Fray player (a) with the Sky Rats general has 4000 skill points and buys three cards. A unit card, the Buzzard (rank 2): the press to train one at tick 3 is refused `prerequisites`, the card is bought at tick 4, the Buzzard trains at tick 6 and is made at tick 486 carrying three Ticks. A trait card, Rotor Plating (rank 3, aircraft have 20 percent more health): a Gnat standing from the start has 110 health at tick 7 and 132 at tick 40. A power card, Locust Run (rank 5): a 700-long line at tick 1500 is refused `invalidTarget` (the line is 600 at most), the 600-long line at tick 1510 fires, ten Locust Gnats stand at tick 1700 and all are gone by tick 2200. Fails when the grant of the unit card, the trait card or the power card is taken out of the rules (tools/content/tests/frayCards.scenario.test.ts). The press at tick 1500 draws a line of 700.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyRats"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "keepB",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        2400
+      ]
+    },
+    {
+      "ref": "gnatA",
+      "template": "u2050.Gnat",
+      "owner": "a",
+      "pos": [
+        700,
+        450
+      ]
+    },
+    {
+      "ref": "workshopA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "ram1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1300,
+        2000
+      ]
+    },
+    {
+      "ref": "ram2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1500,
+        2000
+      ]
+    },
+    {
+      "ref": "ram3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1700,
+        2000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Buzzard",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_SkyRats_R2_Buzzard"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Buzzard",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_SkyRats_R3_RotorPlating"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_SkyRats_R5_LocustRun"
+    },
+    {
+      "tick": 1500,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_LocustRun",
+      "pos": [
+        1200,
+        2000
+      ],
+      "to": [
+        1900,
+        2000
+      ]
+    },
+    {
+      "tick": 1510,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_LocustRun",
+      "pos": [
+        1200,
+        2000
+      ],
+      "to": [
+        1800,
+        2000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Buzzard",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Buzzard",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Buzzard",
+      "player": "a",
+      "count": 1,
+      "atTick": 1400
+    },
+    {
+      "check": "object",
+      "ref": "gnatA",
+      "field": "health",
+      "min": 109.99,
+      "max": 110.01,
+      "atTick": 7
+    },
+    {
+      "check": "object",
+      "ref": "gnatA",
+      "field": "health",
+      "min": 131.99,
+      "max": 132.01,
+      "atTick": 40
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_LocustRun",
+      "owns": true,
+      "atTick": 11
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget",
+        "player": 1
+      },
+      "minTick": 1500,
+      "maxTick": 1500,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_LocustRun"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.LocustGnat",
+      "atTick": 1700,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.LocustGnat",
+      "atTick": 2200,
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b390d653",
+      "7a385c7c",
+      "ac585d0a",
+      "c5ba1c66",
+      "9f5566db",
+      "7d6ef824",
+      "672101a0",
+      "bb37c2ae",
+      "476dfb94",
+      "0e19af0e",
+      "928aa788",
+      "5b3525e0",
+      "43e377c8",
+      "d3c352dc",
+      "8b8c5994",
+      "9d1de758",
+      "ce80002c",
+      "1fe648fe",
+      "8ced213e",
+      "624c6ea5",
+      "dd1adeeb",
+      "4dd09fc2",
+      "dd09c997",
+      "ac1bdeb9",
+      "07563693",
+      "c4490d6f",
+      "2075d99c",
+      "4c107a73",
+      "a56dd002",
+      "ca1c2945",
+      "159e0780",
+      "b6a15f77",
+      "7174e62c",
+      "590f8621",
+      "7c69e3fc",
+      "1a19b2c2",
+      "c5278c8f",
+      "6624b079",
+      "350a6656",
+      "61121b40",
+      "288fee39",
+      "8c18d473",
+      "b25286dd",
+      "d2a1089b",
+      "e60854e2",
+      "22234d68",
+      "aada5a2b",
+      "3cc5b34d",
+      "d89d69f6",
+      "c45edf1a",
+      "601ba342",
+      "f4eec8f7",
+      "448d56c1",
+      "2e3acb5d",
+      "487207ab",
+      "ad30eac9",
+      "70ac6dab",
+      "b1bf1e1c",
+      "f47b803e",
+      "d1650ade",
+      "25641c06",
+      "692e97d4",
+      "24b05ad9",
+      "591c45e2",
+      "a03c1583",
+      "8d390055",
+      "f8f300c4",
+      "9f8ee9dc",
+      "fdbefcd5",
+      "1fb5c111",
+      "e2b435bd",
+      "6346c89b",
+      "2bbc1d8a"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6b-c-inferno-building",
+  "description": "Three real China Inferno Cannons are ordered to attack a Power Plant (box, height 46) from 400 away. The shell (InfernoTankShell) has HeightDieUpdate with TargetHeightIncludesStructures, so on the step that takes it below the roof inside the building's footprint it is killed by the height-die update. EA still detonates it: a destroyed object stays in the partition until the end of the frame and PartitionContactList::processContactList (PartitionManager.cpp 2482) checks only OBJECT_STATUS_NO_COLLISIONS before DumbProjectileBehavior::onCollide, so the blast (30 explosion, radius 15) lands on the building and counts toward the historic bonus; the third blast inside the window makes a FirestormSmall (FirestormSmallCreationWeapon, FireOCL OCL_FirestormSmall) at the building. Before the collide pass took destroyed objects, no explosion damage was dealt and no firestorm started.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^1"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        100
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c2",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        430
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c3",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "damageType": "explosion"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "ocl": "zh.OCL_FirestormSmall"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.FirestormSmall"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7f067b59",
+      "97cc2b12",
+      "ccf436d8",
+      "2fe76eda",
+      "58c53ae2",
+      "a449d39d",
+      "0467093e",
+      "393c8a45",
+      "1eb77cab",
+      "1e3a1cd4",
+      "f41fdb86",
+      "4a1c9be7",
+      "33e0c25f",
+      "7c9cf29d",
+      "a016c37f",
+      "75e9eaf9",
+      "72a78747",
+      "94e1c902",
+      "cbc49f74",
+      "9280a4ba",
+      "5e7744bc",
+      "6d256f72",
+      "6caeaa24",
+      "c0c0faa2",
+      "734476e0",
+      "bfacbb03",
+      "c0bfe045",
+      "8e91d243",
+      "3e2a6eed",
+      "43fb96fb"
+    ]
+  }
+}

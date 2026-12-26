@@ -1,0 +1,122 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.nomad-carbine-air",
+  "description": "Nomad carbine hits air (docs/plans/NOMAD_JETPACK_2026-11-08.md): the Fray Nomad (n) at (300, 300) and an unarmed Argent Ferry (d) hovering 120 units away. With no order the Nomad shoots the drone down: the carbine (30 armour piercing every 800 ms, range 220) targets ground, airborne vehicles and airborne infantry. Fails when the carbine cannot target aircraft: the drone lives.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        100
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "n",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "d",
+      "template": "u2050.Ferry",
+      "owner": "b",
+      "pos": [
+        420,
+        300,
+        100
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "d",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 1,
+      "where": {
+        "source": "n",
+        "weapon": "u2050.Weapon_NomadCarbine"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d8f5e67c",
+      "3be80c56",
+      "c59e6a8b",
+      "e6881dd1",
+      "ca0e702d",
+      "cfe4e22b",
+      "4a5f09ca",
+      "ae7509f0",
+      "79e05c37",
+      "bb95799b",
+      "9c14cc03",
+      "7299a1eb",
+      "3197ee70",
+      "1457ab69",
+      "7638aeb9",
+      "f9764335",
+      "076dec1e",
+      "17ab09f6",
+      "e455a46b",
+      "100fa486"
+    ]
+  }
+}

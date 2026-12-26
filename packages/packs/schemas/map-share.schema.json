@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map-share/0: the manifest of a .tcmap file",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "author",
+    "logicHash",
+    "sourceHash",
+    "engineMin",
+    "requires"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map-share/0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "logicHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engineMin": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "object",
+      "required": [
+        "palette",
+        "world"
+      ],
+      "properties": {
+        "palette": {
+          "type": "string"
+        },
+        "world": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

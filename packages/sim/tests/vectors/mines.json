@@ -1,0 +1,18 @@
+{
+  "comment": "Hand-computed from GenerateMinefieldBehavior.cpp:378-457 and MinefieldBehavior.cpp:275-335 with the stock ChinaStandardMine / Barracks blocks (docs/components/mines.md). No number comes from a sim run.",
+  "ring": {
+    "radius": 86.84900000000002,
+    "count": 10,
+    "basis": "Barracks box 36 x 44: bounding circle sqrt(36^2 + 44^2) = 56.8507; AlwaysCircular makes it a cylinder of that radius; the mine's bounding circle is 30 (cylinder major radius 30): expandFootprint(30) -> 86.8507; one ring (the next expansion of 60 is past DistanceAroundObject 40); circumference 2 PI 86.8507 = 545.67; mine diameter 60: ceil(9.09) = 10 mines at angle steps of 2 PI / 10."
+  },
+  "mine": {
+    "damage": 100,
+    "healthAfterOne": 87.5,
+    "basis": "StructureMineWeapon primary 100 landMine, armour 100 percent; NumVirtualMines 8 on 100 hp: 7 / 8 * 100 = 87.5"
+  },
+  "drain": {
+    "minTicks": 901,
+    "maxTicks": 932,
+    "basis": "Degen 3.33 percent of 100 hp a second = 3.33 hp / 30 ticks = 0.111 hp a tick: 100 / 0.111 = 900.9, so 901 drain updates; the creator check runs every 30 ticks, so the first drain update is 0..30 ticks after the death"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "schema": "gen.mission/0",
+  "id": "deep-bore",
+  "version": 1,
+  "number": "3.5",
+  "act": 3,
+  "words": "deep-bore",
+  "after": ["iron-tide", "the-line", "firebreak"],
+  "map": { "core": "brightmesa" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 10000, "noRushMinutes": 6, "powerHackHold": { "from": 285, "to": 345 } },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "kiln", "general": "pick", "start": 2, "team": 1 },
+    { "slot": 2, "kind": "ai", "faction": "null-directive", "general": "standard", "start": 5, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } },
+    { "slot": 3, "kind": "script", "faction": "null-directive", "team": 2, "colorOf": 2 }
+  ],
+  "areas": [
+    { "id": "home", "circle": [1094.7, 1900, 450] },
+    { "id": "silo", "circle": [1000, 2150, 300] },
+    { "id": "canyonSW", "circle": [1094.7, 4100, 220] },
+    { "id": "canyonNE", "circle": [4905.3, 1900, 220] },
+    { "id": "hubLook", "circle": [4800, 3600, 250], "shown": true, "name": "Lookout" },
+    { "id": "hubGuard", "circle": [5300, 3750, 300] }
+  ],
+  "units": [
+    {
+      "team": "scouts", "owner": 1, "at": "home",
+      "units": [ { "template": "u2050.Hark", "count": 2 }, { "template": "u2050.Levy", "count": 8 } ]
+    },
+    {
+      "team": "guards", "owner": 3, "at": "hubGuard",
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 3, "normal": 4, "hard": 5 } },
+        { "template": "u2050.Spindle", "count": { "easy": 2, "normal": 3, "hard": 4 } }
+      ]
+    }
+  ],
+  "objects": [
+    { "team": "silo", "owner": 1, "template": "u2050.FusionSilo", "at": [1000, 2150] },
+    { "team": "power", "owner": 1, "template": "u2050.FusionFurnace", "at": [1250, 1650] },
+    { "team": "power", "owner": 1, "template": "u2050.FusionFurnace", "at": [1000, 1650] },
+    { "team": "power", "owner": 1, "template": "u2050.FusionFurnace", "at": [750, 1650] },
+    { "team": "power", "owner": 1, "template": "u2050.FusionFurnace", "at": [1000, 1450] },
+    { "team": "hub", "owner": 3, "template": "u2050.Core", "at": [5300, 3250] },
+    { "team": "hub", "owner": 3, "template": "u2050.Core", "at": [5550, 3300] },
+    { "team": "hub", "owner": 3, "template": "u2050.Core", "at": [5350, 4250] }
+  ],
+  "teams": [
+    {
+      "id": "strikeA", "owner": 3,
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 4, "normal": 5, "hard": 6 } },
+        { "template": "u2050.Spindle", "count": { "easy": 2, "normal": 3, "hard": 3 } }
+      ]
+    },
+    {
+      "id": "strikeB", "owner": 3,
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 4, "normal": 6, "hard": 8 } },
+        { "template": "u2050.Phalanx", "count": { "easy": 1, "normal": 2, "hard": 2 } }
+      ]
+    }
+  ],
+  "timers": [ { "id": "strike", "shown": true }, { "id": "second", "shown": false } ],
+  "objectives": [
+    { "id": "hub", "kind": "primary", "start": "active" },
+    { "id": "find", "kind": "optional", "start": "hidden" }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [ { "type": "time", "atLeast": 1 } ],
+      "do": [ { "type": "say", "line": "intro" } ]
+    },
+    {
+      "id": "pull",
+      "when": [ { "type": "time", "atLeast": 20 } ],
+      "do": [
+        { "type": "objective", "id": "find", "state": "active" },
+        { "type": "say", "line": "pull" }
+      ]
+    },
+    {
+      "id": "findDone",
+      "when": [
+        { "type": "objective", "id": "find", "is": "active" },
+        { "type": "areaHas", "area": "hubLook", "player": 1, "count": 1 }
+      ],
+      "do": [
+        { "type": "objective", "id": "find", "state": "complete" },
+        { "type": "say", "line": "look" }
+      ]
+    },
+    {
+      "id": "ask",
+      "when": [ { "type": "time", "atLeast": 150 } ],
+      "do": [ { "type": "say", "line": "ask" } ]
+    },
+    {
+      "id": "ping",
+      "when": [ { "type": "time", "atLeast": 270 } ],
+      "do": [ { "type": "pingStanding", "team": "hub" } ]
+    },
+    {
+      "id": "pieceLisk",
+      "when": [ { "type": "not", "of": { "type": "owns", "player": 3, "team": "hub", "count": 3 } } ],
+      "do": [ { "type": "say", "line": "piece" } ]
+    },
+    {
+      "id": "twist",
+      "when": [ { "type": "not", "of": { "type": "owns", "player": 3, "team": "hub", "count": 3 } }, { "type": "not", "of": { "type": "flag", "name": "twist" } } ],
+      "do": [
+        { "type": "setFlag", "name": "twist" },
+        { "type": "startTimer", "timer": "strike", "seconds": 30 },
+        { "type": "say", "line": "warn" }
+      ]
+    },
+    {
+      "id": "twistLate",
+      "difficulty": ["easy", "normal"],
+      "when": [ { "type": "time", "atLeast": 540 }, { "type": "not", "of": { "type": "flag", "name": "twist" } } ],
+      "do": [
+        { "type": "setFlag", "name": "twist" },
+        { "type": "startTimer", "timer": "strike", "seconds": 30 },
+        { "type": "say", "line": "warnLate" }
+      ]
+    },
+    {
+      "id": "twistLateHard",
+      "difficulty": ["hard"],
+      "when": [ { "type": "time", "atLeast": 240 }, { "type": "not", "of": { "type": "flag", "name": "twist" } } ],
+      "do": [
+        { "type": "setFlag", "name": "twist" },
+        { "type": "startTimer", "timer": "strike", "seconds": 30 },
+        { "type": "say", "line": "warnLate" }
+      ]
+    },
+    {
+      "id": "strikeAGoes",
+      "when": [ { "type": "timerDone", "timer": "strike" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "strikeA", "at": "canyonSW" },
+        { "type": "orderTeam", "team": "strikeA", "order": "attackMove", "to": "silo" },
+        { "type": "startTimer", "timer": "second", "seconds": 60 },
+        { "type": "say", "line": "go" }
+      ]
+    },
+    {
+      "id": "strikeBGoes",
+      "when": [ { "type": "timerDone", "timer": "second" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "strikeB", "at": "canyonNE" },
+        { "type": "orderTeam", "team": "strikeB", "order": "attackMove", "to": "silo" },
+        { "type": "say", "line": "go" }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [ { "type": "teamDestroyed", "team": "hub" } ],
+      "do": [
+        { "type": "objective", "id": "hub", "state": "complete" },
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "siloLost",
+      "when": [ { "type": "teamDestroyed", "team": "silo" }, { "type": "not", "of": { "type": "teamDestroyed", "team": "hub" } } ],
+      "do": [
+        { "type": "say", "line": "siloLost" },
+        { "type": "end", "result": "lose" }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    }
+  ]
+}

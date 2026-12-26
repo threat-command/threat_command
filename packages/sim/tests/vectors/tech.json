@@ -1,0 +1,6 @@
+{
+  "comment": "Hand-computed from AutoDepositUpdate.cpp:105-216, CostModifierUpgrade.cpp, Player.cpp:3824-3891 and OCLUpdate.cpp:124-250 with the stock TechOilDerrick, TechOilRefinery and TechReinforcementPad blocks (docs/components/tech-buildings.md). No number comes from a sim run.",
+  "derrick": { "periodTicks": 360, "amount": 200, "bonus": 1000, "boost": 20, "basis": "DepositTiming 12000 ms = 360 ticks, DepositAmount 200, InitialCaptureBonus 1000, UpgradedBoost Supply Lines +20" },
+  "refinery": { "tankCost": 720, "basis": "fx.Tank costs 800; EffectKindOf VEHICLE Percentage -10%: 800 * (1 - 0.1) = 720; two refineries share one table entry (ref 2), so a player pays 720, not 648" },
+  "pad": { "periodTicks": 3600, "basis": "MinDelay = MaxDelay 120000 ms = 3600 ticks" }
+}

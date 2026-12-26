@@ -1,0 +1,24 @@
+{
+  "schema": "gen.overlay/1",
+  "id": "m7-damage-x2-fx",
+  "label": "Double fx.CrusaderGun damage",
+  "description": "fixture:mini. Every user of the gun hits for 120 instead of 60.",
+  "targets": {
+    "pack": "fixture:mini",
+    "schema": "^3"
+  },
+  "source": {
+    "tool": "hand",
+    "ref": null,
+    "exportedAt": "2026-10-19T00:00:00Z"
+  },
+  "patches": [
+    {
+      "op": "mul",
+      "kind": "weapons",
+      "entry": "fx.CrusaderGun",
+      "path": "damage.primary",
+      "value": 2
+    }
+  ]
+}

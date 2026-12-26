@@ -1,0 +1,493 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.cooldown",
+  "description": "P4: a hack goes on a 180 s (5400 tick) cooldown like a superweapon. A second launch at tick 600 is refused (notReady); the power is ready again at tick 5700; a launch at 5800 is accepted. The hack uplink is owned from the start (the purchase has its own scenarios: unlock-*). hackEnded follows exactly once, on the tick the outage ends. hackEnded follows exactly once, on the tick the outage ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 5800,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    }
+  ],
+  "run": {
+    "maxTicks": 6200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "maxTick": 5000
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notReady"
+      },
+      "minTick": 600,
+      "maxTick": 600
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": true,
+      "atTick": 299
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 301
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 5699
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": true,
+      "atTick": 5700
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 450,
+      "maxTick": 450
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 5950,
+      "maxTick": 5950
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "86676b3c",
+      "0778df53",
+      "70057b95",
+      "c0e0964a",
+      "ef13c74f",
+      "5ea9291b",
+      "017b6a57",
+      "eda24695",
+      "391a081f",
+      "9df20b0e",
+      "6b5a7e67",
+      "e103b5e9",
+      "e5ab51f3",
+      "212f0355",
+      "c7052f03",
+      "95596f20",
+      "8fffd3a1",
+      "ea82aefa",
+      "dfc77f44",
+      "3cbb3fba",
+      "4cb17e24",
+      "eb1d686a",
+      "7b1c3f4c",
+      "61267575",
+      "e487b615",
+      "32107452",
+      "ed6a37a2",
+      "ce06249a",
+      "88d9f272",
+      "8b367cde",
+      "502b7172",
+      "b104cc9a",
+      "c6165ee3",
+      "49940971",
+      "9e4795fd",
+      "88f2ed20",
+      "d1f91fdb",
+      "8c90a9e8",
+      "4503b799",
+      "2c604607",
+      "7ba9a7b3",
+      "feef6b75",
+      "e3bcbf6a",
+      "6271dd3c",
+      "7561aa3c",
+      "e178a15e",
+      "02b5b7f2",
+      "290d4f24",
+      "887b10a9",
+      "68dfb312",
+      "7a78d185",
+      "e6fe16c5",
+      "f5b6aa4c",
+      "5b69fb63",
+      "6234a32c",
+      "626acff1",
+      "3588d733",
+      "3c2f423b",
+      "385f27d1",
+      "967be272",
+      "a0ca6248",
+      "d2e44d14",
+      "f3eae07a",
+      "4f49ceaa",
+      "1c46a0b0",
+      "9e170a45",
+      "c2eefe3e",
+      "fbf11149",
+      "0d973257",
+      "3e09222d",
+      "9f1e1633",
+      "85f26911",
+      "6caab721",
+      "faed35e7",
+      "d6b3c90d",
+      "2720bca3",
+      "c48ba784",
+      "9162928a",
+      "8d4107a0",
+      "158e4346",
+      "06320d8f",
+      "c4585fe4",
+      "217e0cea",
+      "287930a0",
+      "b65fa1f3",
+      "7e6dfa2f",
+      "02dd84d1",
+      "4cc3252b",
+      "4017d5d5",
+      "6d9dd7a1",
+      "12233c73",
+      "e2cb940d",
+      "1bf8815f",
+      "8968b5d4",
+      "8ba01cf6",
+      "8a2bbcd0",
+      "900a0382",
+      "b35ae2bf",
+      "e74bf8e0",
+      "2da1f5da",
+      "cc06800c",
+      "8e490ba3",
+      "af48595f",
+      "9e1030b5",
+      "203990c3",
+      "ba9b2601",
+      "3f1ebed9",
+      "b37b595f",
+      "62064c9d",
+      "c3453e63",
+      "ef0491ec",
+      "e0b544d2",
+      "d52f4d60",
+      "54457216",
+      "cb82ba3b",
+      "191857ec",
+      "478489ca",
+      "b7fc17d0",
+      "748dde4f",
+      "40132747",
+      "dfe8a6d1",
+      "120ab17b",
+      "768bc6e5",
+      "cb85c059",
+      "a40de743",
+      "6410d7ad",
+      "56f66eb7",
+      "5c7ab0fc",
+      "16d75ff6",
+      "4971d560",
+      "e16c1d8a",
+      "5b9b34ab",
+      "b682c260",
+      "860e1d2a",
+      "157f1f54",
+      "15a04c2a",
+      "cd8130cc",
+      "554664fe",
+      "f67ad330",
+      "6190cf72",
+      "e0078aa4",
+      "b63c8b96",
+      "a3f1c488",
+      "c7ae86ca",
+      "ca59dd0f",
+      "dab90983",
+      "5f064aad",
+      "3904d767",
+      "45fb1091",
+      "12700b0b",
+      "483b8bf5",
+      "c12bd64f",
+      "5735a36d",
+      "a3926e38",
+      "6a297ff6",
+      "f39ae27c",
+      "3c55055a",
+      "b4488ac0",
+      "d7a9239e",
+      "7a3f7424",
+      "5d53e6a2",
+      "46c20bb3",
+      "bec18e3b",
+      "d629ee19",
+      "fc02b03f",
+      "5b23f79d",
+      "d39aaa73",
+      "0110e261",
+      "704821b7",
+      "59783fbd",
+      "20ee3824",
+      "b8a493be",
+      "7d5a83c0",
+      "1976652a",
+      "7a330fbc",
+      "ccef8dd6",
+      "aa5f6878",
+      "11d902e2",
+      "1c93c98b",
+      "114d45f3",
+      "92940f2d",
+      "ac71473f",
+      "1a5491a9",
+      "c3b7a21b",
+      "0777d975",
+      "0cf112e7",
+      "6f869d91",
+      "7e1c40a8",
+      "d340a7e6",
+      "c80fad04",
+      "2c880e92",
+      "15b15a70",
+      "75ea782e",
+      "983fb6de",
+      "abae1788",
+      "a1067a85",
+      "25321aff",
+      "b3a31e11",
+      "70d2f8a6",
+      "c3a26e30",
+      "a0228d62",
+      "6ff4305c",
+      "19d8977e",
+      "98a7b8e8",
+      "75e3c7a9",
+      "72fb105f"
+    ]
+  }
+}

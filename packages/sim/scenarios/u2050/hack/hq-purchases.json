@@ -1,0 +1,475 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.hq-purchases",
+  "description": "All four factions buy their hack uplink and both steps of the one Firewall button at their own headquarters (Command Hub, Command Bunker, Hideout, Core): the uplink at tick 2, step I at tick 3 (queued behind it) and, once step I completes (tick 1802) and the same button offers step II, step II at tick 1810: three 30 s researches in a row, 3400 spent (the uplink 1500, the firewall steps 700 and 1200), all three owned at tick 2800.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 3400,
+      "enemies": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 3400,
+      "enemies": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 3400,
+      "enemies": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 3400,
+      "enemies": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hqa",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "hqb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "hqc",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        400,
+        1400
+      ]
+    },
+    {
+      "ref": "hqd",
+      "template": "u2050.Core",
+      "owner": "d",
+      "pos": [
+        400,
+        1900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "hqa"
+      ],
+      "upgrade": "u2050.Upgrade_MeshUplink"
+    },
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "hqb"
+      ],
+      "upgrade": "u2050.Upgrade_WireUplink"
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "upgrade",
+      "objects": [
+        "hqc"
+      ],
+      "upgrade": "u2050.Upgrade_StreetUplink"
+    },
+    {
+      "tick": 2,
+      "player": "d",
+      "type": "upgrade",
+      "objects": [
+        "hqd"
+      ],
+      "upgrade": "u2050.Upgrade_HackUplink"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "hqa"
+      ],
+      "upgrade": "u2050.Upgrade_MeshFirewallI"
+    },
+    {
+      "tick": 3,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "hqb"
+      ],
+      "upgrade": "u2050.Upgrade_AirGapI"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "upgrade",
+      "objects": [
+        "hqc"
+      ],
+      "upgrade": "u2050.Upgrade_ScramblerI"
+    },
+    {
+      "tick": 3,
+      "player": "d",
+      "type": "upgrade",
+      "objects": [
+        "hqd"
+      ],
+      "upgrade": "u2050.Upgrade_FirewallI"
+    },
+    {
+      "tick": 1810,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "hqa"
+      ],
+      "upgrade": "u2050.Upgrade_MeshFirewallII"
+    },
+    {
+      "tick": 1810,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "hqb"
+      ],
+      "upgrade": "u2050.Upgrade_AirGapII"
+    },
+    {
+      "tick": 1810,
+      "player": "c",
+      "type": "upgrade",
+      "objects": [
+        "hqc"
+      ],
+      "upgrade": "u2050.Upgrade_ScramblerII"
+    },
+    {
+      "tick": 1810,
+      "player": "d",
+      "type": "upgrade",
+      "objects": [
+        "hqd"
+      ],
+      "upgrade": "u2050.Upgrade_FirewallII"
+    }
+  ],
+  "run": {
+    "maxTicks": 2850
+  },
+  "expect": [
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_MeshUplink",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_MeshFirewallI",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_MeshFirewallII",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 0,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_WireUplink",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapI",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapII",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "c",
+      "upgrade": "u2050.Upgrade_StreetUplink",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "c",
+      "upgrade": "u2050.Upgrade_ScramblerI",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "c",
+      "upgrade": "u2050.Upgrade_ScramblerII",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "is": 0,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "d",
+      "upgrade": "u2050.Upgrade_HackUplink",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "d",
+      "upgrade": "u2050.Upgrade_FirewallI",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "upgrade",
+      "player": "d",
+      "upgrade": "u2050.Upgrade_FirewallII",
+      "owns": true,
+      "atTick": 2800
+    },
+    {
+      "check": "money",
+      "player": "d",
+      "is": 0,
+      "atTick": 2800
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "ready": false,
+      "atTick": 900
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_MeshHack",
+      "readyAtTick": 901
+    },
+    {
+      "check": "power",
+      "player": "b",
+      "power": "u2050.Power_WireHack",
+      "ready": false,
+      "atTick": 900
+    },
+    {
+      "check": "power",
+      "player": "b",
+      "power": "u2050.Power_WireHack",
+      "readyAtTick": 901
+    },
+    {
+      "check": "power",
+      "player": "c",
+      "power": "u2050.Power_StreetHack",
+      "ready": false,
+      "atTick": 900
+    },
+    {
+      "check": "power",
+      "player": "c",
+      "power": "u2050.Power_StreetHack",
+      "readyAtTick": 901
+    },
+    {
+      "check": "power",
+      "player": "d",
+      "power": "u2050.Power_Hack",
+      "ready": false,
+      "atTick": 900
+    },
+    {
+      "check": "power",
+      "player": "d",
+      "power": "u2050.Power_Hack",
+      "readyAtTick": 901
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "41a9eb1d",
+      "f6129534",
+      "dc493d2c",
+      "9dc42d0e",
+      "eff8764c",
+      "13c477e6",
+      "30df53bc",
+      "2be0a5aa",
+      "128c184b",
+      "a26929c9",
+      "01d9c65d",
+      "f7dc6a9d",
+      "c99f8dab",
+      "67ce557b",
+      "3e1b1e97",
+      "162d97a1",
+      "8c6c8016",
+      "423e7924",
+      "faed07ed",
+      "466e2606",
+      "7a230003",
+      "306b1fae",
+      "8f7002d9",
+      "54f9fd88",
+      "870872db",
+      "8471a26b",
+      "b12b1a72",
+      "687fed8f",
+      "395fa414",
+      "b5717ed1",
+      "9a93f59c",
+      "5fd3070b",
+      "9a3c1727",
+      "89403b70",
+      "02210dc8",
+      "040acc12",
+      "99bd0b7d",
+      "eadfc0c3",
+      "5a1d5df0",
+      "5dafb67c",
+      "5a35085f",
+      "5ad387d1",
+      "4285e581",
+      "ae1a7947",
+      "12620fc4",
+      "2c571620",
+      "c91986b5",
+      "971e014d",
+      "45e8cbb1",
+      "07936464",
+      "67cdbdc8",
+      "26840da0",
+      "1c51f472",
+      "d53dde55",
+      "ab3d5e1b",
+      "ef00a60c",
+      "8e1da07c",
+      "57659b33",
+      "ceb436a5",
+      "3be97a53",
+      "d19f74e5",
+      "e942227e",
+      "2c48e5f0",
+      "e5415891",
+      "90f772b1",
+      "d7937f5f",
+      "f375445a",
+      "c6146412",
+      "1e70446a",
+      "599f672a",
+      "6457cac2",
+      "ce964d0c",
+      "fff8a803",
+      "ee5e5df7",
+      "358a19c5",
+      "bea9d4f3",
+      "23f18677",
+      "88bfa75f",
+      "eda87ee1",
+      "336395f5",
+      "37a6c4ed",
+      "ae030210",
+      "dbffd8e6",
+      "c0431d3a",
+      "d04fc476",
+      "03d31382",
+      "e3464896",
+      "ede6435a",
+      "10de3578",
+      "a8e2a459",
+      "abefef82",
+      "a921cbc0",
+      "db8f9fa6",
+      "f4eb7ab8",
+      "b17e72fa"
+    ]
+  }
+}

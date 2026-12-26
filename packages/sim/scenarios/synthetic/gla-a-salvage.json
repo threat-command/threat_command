@@ -1,0 +1,243 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-salvage",
+  "description": "SalvageCrateCollide (EA SalvageCrateCollide.cpp:75): a unit that is both an armour and a weapon salvager takes ARMOUR first (no chance), then WEAPON (the stock WeaponChance is 100 %), never money before them. BASIS: four crates 100 apart on a line; the tank (60 a second = 2 a tick) reaches each 50 ticks after its order: crates 1 and 2 give armour ONE then TWO, crates 3 and 4 give weapon ONE then TWO; no money is paid (mutation 7 would pay it for crate 3).",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fxg.SalvagerFull",
+      "owner": "gla",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "c1",
+      "template": "fxg.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        200,
+        500
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "fxg.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "c3",
+      "template": "fxg.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        400,
+        500
+      ]
+    },
+    {
+      "ref": "c4",
+      "template": "fxg.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        500,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        200,
+        500
+      ]
+    },
+    {
+      "tick": 62,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        300,
+        500
+      ]
+    },
+    {
+      "tick": 122,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        400,
+        500
+      ]
+    },
+    {
+      "tick": 182,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        500,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 260
+  },
+  "expect": [
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "armor",
+      "flag": "crateUpgradeOne",
+      "is": false,
+      "atTick": 20
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "armor",
+      "flag": "crateUpgradeOne",
+      "is": true,
+      "atTick": 58
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "armor",
+      "flag": "crateUpgradeTwo",
+      "is": true,
+      "atTick": 118
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "armor",
+      "flag": "crateUpgradeOne",
+      "is": false,
+      "atTick": 118
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "weapon",
+      "flag": "crateUpgradeOne",
+      "is": false,
+      "atTick": 118
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "weapon",
+      "flag": "crateUpgradeOne",
+      "is": true,
+      "atTick": 178
+    },
+    {
+      "check": "setFlag",
+      "ref": "tank",
+      "set": "weapon",
+      "flag": "crateUpgradeTwo",
+      "is": true,
+      "atTick": 256
+    },
+    {
+      "check": "event",
+      "type": "salvaged",
+      "count": 2,
+      "where": {
+        "kind": "armor"
+      }
+    },
+    {
+      "check": "event",
+      "type": "salvaged",
+      "count": 2,
+      "where": {
+        "kind": "weapon"
+      }
+    },
+    {
+      "check": "event",
+      "type": "salvaged",
+      "count": 0,
+      "where": {
+        "kind": "money"
+      }
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 5000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7024a887",
+      "4d624e81",
+      "cb976cf6",
+      "a3448b56",
+      "d5caaf1e",
+      "c4684c27",
+      "8bfcdcfa",
+      "3354f928"
+    ]
+  }
+}

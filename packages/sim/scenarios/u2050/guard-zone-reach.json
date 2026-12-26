@@ -1,0 +1,202 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.guard-zone-reach",
+  "description": "Guard Area (solar.io, 2026-10-25): three Sabres guard a circle of radius 120 at (600, 600); a Kiln Anvil (heavy cannon) stands at (750, 600), 30 outside the circle's edge but within 150 of a Sabre that roams to its side. The Sabres engage it and it dies; none goes farther than the chase bound (180) plus 25 from the centre. BASIS: an enemy within a unit's own weapon range counts as inside the area while it is within the chase bound of the centre (ai/states/guard.ts lookForInnerTarget).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        570,
+        600
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        570
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        630,
+        630
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        750,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "t1",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "t1"
+      },
+      "count": 1
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s1",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s2",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s3",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 205
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5fe18daf",
+      "efd99f12",
+      "15d3017d",
+      "3e5ef263",
+      "f91c06de",
+      "46995ecd",
+      "98617d73",
+      "736b4ca2",
+      "24d5f1cd",
+      "a48e5e54",
+      "c0ca37b7",
+      "96f4e7e3",
+      "b3adc4e9",
+      "61ad5b79",
+      "2885b3f8",
+      "ab219bba",
+      "62c294a3",
+      "7e529b7f",
+      "cb67bbff",
+      "2aec0781",
+      "a567616b",
+      "43d57963",
+      "fc455b54",
+      "cdc80c85",
+      "8406c3e9",
+      "57a678df",
+      "dcb30816",
+      "c1c8cf85",
+      "6265fa18",
+      "40f516ca",
+      "85aed778",
+      "800bb948",
+      "ddbc79d5",
+      "879ac0a0",
+      "6bbd573a",
+      "663a4556",
+      "fc76a3b9",
+      "9cf82b9c",
+      "34064949",
+      "827c3226",
+      "7073d0ee",
+      "4123eaeb",
+      "fe015d7e",
+      "8d0fdf1f",
+      "f7fbcdb3",
+      "694f1d51",
+      "518d268b",
+      "9ad77ed1",
+      "575ca101",
+      "bf65a896"
+    ]
+  }
+}

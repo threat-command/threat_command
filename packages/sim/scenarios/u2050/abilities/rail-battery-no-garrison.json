@@ -1,0 +1,107 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.rail-battery-no-garrison",
+  "description": "FI-6a-1 proof: the Argent Rail Battery holds nobody (the 'Garrison 4 infantry' line is gone). A Warden is ordered to enter it at tick 1. BASIS: a structure with no garrison component refuses the enter order, so nobody is inside at tick 140. Fails when the garrison component is put back: the Warden goes in and the battery holds 1.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "rb",
+      "template": "u2050.RailBattery",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "w",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        360,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        480,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "w"
+      ],
+      "target": "rb"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "rb",
+      "count": 0,
+      "atTick": 140
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "026d515b",
+      "09072970",
+      "00f33bc0",
+      "a93a0f78",
+      "c934eb92",
+      "203f5ad1",
+      "3912e8f4",
+      "e6820936",
+      "56dc71ad",
+      "1cf86525",
+      "8061b506",
+      "015988d9",
+      "d9645d7d"
+    ]
+  }
+}

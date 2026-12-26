@@ -1,0 +1,173 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.ferry-gathers-from-dock",
+  "description": "Report 20261024-215347 (a selected Ferry could not be sent to a supply dock). The right-click the client makes on a dock is the `dock` command, built for units of kind harvester (packages/client/tests/input/context2050.test.ts proves the Ferry now gets it); this proves the sim half: a Ferry given `dock` on a neutral supply dock gathers there and keeps gathering, delivering to its Depot at least twice.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": []
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "da",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "sa",
+      "template": "u2050.SupplyDock",
+      "owner": "d",
+      "pos": [
+        700,
+        300
+      ]
+    },
+    {
+      "ref": "fa",
+      "template": "u2050.Ferry",
+      "owner": "a",
+      "pos": [
+        260,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "fa"
+      ],
+      "target": "sa"
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fa",
+        "amount": 600
+      },
+      "min": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "378b2897",
+      "b18c9ef5",
+      "7064522d",
+      "724f8ee0",
+      "c770e494",
+      "54fa7790",
+      "1898a558",
+      "cf94bcc7",
+      "45f9f903",
+      "ee76eb00",
+      "0b0bee5f",
+      "f691c69e",
+      "158f1326",
+      "e97652cd",
+      "be26203f",
+      "b385403f",
+      "b9354c7f",
+      "fbccf2fa",
+      "9ba5c33e",
+      "bee1bdb0",
+      "2a04fdce",
+      "e92ae6fe",
+      "6b2eb055",
+      "50a06450",
+      "414bd4f3",
+      "30936c0e",
+      "221eaea4",
+      "4cad891e",
+      "dd01ca0b",
+      "f7887c6b",
+      "9e3e1fa7",
+      "41213e7b",
+      "d1e40a69",
+      "0c10d0d0",
+      "2f212232",
+      "aa32131e",
+      "7be5872a",
+      "17c66939",
+      "23a76a6c",
+      "2241134a",
+      "7370a792",
+      "b92fab39",
+      "fe329945",
+      "26f98e27",
+      "770072fc",
+      "b3504068",
+      "7601560e",
+      "2d18253a",
+      "140e5e90",
+      "b77c7853",
+      "a964ff57",
+      "1aa5f8fe",
+      "1d77d1d0",
+      "20ad9c98",
+      "14c71cbf",
+      "a8585ac8",
+      "4b1a4ccf",
+      "6fd697bd",
+      "a3787b7a",
+      "fbd14c54",
+      "1b801e04",
+      "f5754941",
+      "10dc7d6d",
+      "77d2c856",
+      "f7158576",
+      "9a017011",
+      "6f1a2fd6",
+      "bfab0f78",
+      "482ea1cc",
+      "7e84cec1",
+      "99e84004",
+      "05e5cf9c",
+      "2dd52dee",
+      "2b01dfd2",
+      "009ad1a9",
+      "87b9e1a6",
+      "c1d6c29a",
+      "6c762c52",
+      "71ac2855",
+      "ccb84b54"
+    ]
+  }
+}

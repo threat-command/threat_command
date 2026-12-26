@@ -1,0 +1,287 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-toxin-gamma-tractor",
+  "description": "The Toxin General's Toxin Tractor with Gamma. BASIS: Chem_GLAVehicleToxinTruck has weapon set {ToxinTruckGunUpgraded, ToxinTruckSprayerUpgraded} (the General starts at Beta strength) and, with the player upgrade, {Chem_ToxinTruckGunGamma, Chem_ToxinTruckSprayerGamma}. Beta gun: PrimaryDamage 12.5 POISON, POISONED_BETA; Gamma gun: 20.5, POISONED_GAMMA; AttackRange 100, a bolt per 40 ms; the sprayers reach 15 and do not fire at a Ranger 50 away. One bolt each (the tractor is killed at tick 2, see above) at a Ranger (180 health, no POISON armour line). GAMMA (player gla): hit 20.5, then doses of 20.5: 9 x 20.5 = 184.5 >= 180 and 8 x 20.5 = 164 < 180, so the 8th dose kills, 8 x 3 = 24 ticks after the hit, 9 damage events: 1 poison of 20.5, 7 unresistable of 20.5 and the killing one clipped to the 16 health left (180 - 164). BETA (player gla2): hit 12.5, doses of 12.5: 15 x 12.5 = 187.5 >= 180 and 14 x 12.5 = 175 < 180, so the 14th dose kills, 14 x 3 = 42 ticks after the hit, 15 damage events: 1 poison of 12.5, 13 unresistable of 12.5 and the killing one clipped to the 5 health left (180 - 175).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLAToxinGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ],
+      "upgrades": [
+        "zh.Chem_Upgrade_GLAAnthraxGamma"
+      ]
+    },
+    {
+      "id": "gla2",
+      "faction": "zh.FactionGLAToxinGeneral",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tg",
+      "template": "zh.Chem_GLAVehicleToxinTruck",
+      "owner": "gla",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "rangerG",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "tb",
+      "template": "zh.Chem_GLAVehicleToxinTruck",
+      "owner": "gla2",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "rangerB",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "tg"
+      ],
+      "target": "rangerG"
+    },
+    {
+      "tick": 1,
+      "player": "gla2",
+      "type": "attackObject",
+      "objects": [
+        "tb"
+      ],
+      "target": "rangerB"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "tg"
+      ]
+    },
+    {
+      "tick": 2,
+      "player": "gla2",
+      "type": "debug.kill",
+      "objects": [
+        "tb"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "tg",
+        "weapon": "zh.Chem_ToxinTruckGunGamma"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "tb",
+        "weapon": "zh.ToxinTruckGunUpgraded"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG",
+        "damageType": "poison",
+        "amount": 20.5
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG",
+        "damageType": "unresistable",
+        "amount": 20.5
+      },
+      "count": 7
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG",
+        "damageType": "unresistable",
+        "amount": 16
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerG"
+      },
+      "count": 9
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "rangerG",
+          "damageType": "poison"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "rangerG"
+        }
+      },
+      "min": 24,
+      "max": 24
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "rangerG",
+        "deathType": "poisonedGamma"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "poison",
+        "amount": 12.5
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "unresistable",
+        "amount": 12.5
+      },
+      "count": 13
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB",
+        "damageType": "unresistable",
+        "amount": 5
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rangerB"
+      },
+      "count": 15
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "rangerB",
+          "damageType": "poison"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "rangerB"
+        }
+      },
+      "min": 42,
+      "max": 42
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "rangerB",
+        "deathType": "poisonedBeta"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "447fa02b",
+      "2ca1048d",
+      "bcdd7fd3",
+      "f9ff9334",
+      "f220103b",
+      "a5f1df05"
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-demo-kell-timed",
+  "description": "The Demolition General's Colonel Kell plants a timed charge (Demo_SpecialAbilityDemoKellTimedCharges: StartAbilityRange 0 = touch, UnpackTime 5,500 ms = 165 ticks, SpecialObject TimedC4Charge, MaxSpecialObjects 10, FleeRangeAfterCompletion 100) on a China Barracks he touches, ordered at tick 10. The TimedC4Charge has Lifetime 20,000 ms = 600 ticks and its slowDeath fires the charge weapon (2,000 primary within 25, 150 within 75, explosion) in the final phase (DestructionDelay 1 ms). INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1325, StickyBombUpdate.cpp 97-216, SlowDeathBehavior.cpp 347-378; the Kell and Burton specialAbility blocks are equal but for the power id, and the Kell stands as close as Burton does: 68.5 from a 36-wide box): the charge is made in the update that ends the unpack, 10 + 1 + 1 + 165 = 177 (power fired once); it rides the Barracks; the lifetime ends it at 177 + 600 = 777 and its death weapon hits the Barracks in the next tick: destroyed at 778. The Barracks keeps its full 1,000 health to tick 776: the Kell's rifle is damage type SNIPER and StructureArmor says SNIPER 0 percent (Burton's rifle is small arms at 50 percent and took 2 x 20 in the Burton twin). The Kell flees 100 and lives (200 health, outside the 75 secondary blast). MUTATION: the plain GLA Kell has no such ability, so the order is refused and no charge is made.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLADemolitionGeneral",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kell",
+      "template": "zh.Demo_GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        468.5,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "kell"
+      ],
+      "power": "zh.Demo_SpecialAbilityDemoKellTimedCharges",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 177
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.TimedC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 176
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.TimedC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 177
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.TimedC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 776
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.TimedC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 778
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "health",
+      "is": 1000,
+      "atTick": 776
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "damageType": "explosion",
+        "tick": 778
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "bld",
+        "tick": 778
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "bld",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "kell"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "358e26d9",
+      "dc8d5c7b",
+      "392d2433",
+      "cafa30af",
+      "72853663",
+      "2587121a",
+      "268f6144",
+      "81fc1013",
+      "1c2580be",
+      "c95ce318",
+      "94f53602",
+      "2294fff0",
+      "8df8556b",
+      "6a5ec586",
+      "fd32b07d",
+      "881f01cb",
+      "e8203302",
+      "5d7639b9",
+      "0a057465",
+      "5b3cc2d3",
+      "75e4ca63",
+      "848514ad",
+      "61f5cde4",
+      "009665ba",
+      "65adffca",
+      "71799f48"
+    ]
+  }
+}

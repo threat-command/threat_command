@@ -1,0 +1,37 @@
+{
+  "schema": "gen.overlay/1",
+  "id": "m7-clone-fx",
+  "label": "Only fx.Crusader hits harder",
+  "description": "fixture:mini. The clone rule: fx.Comanche shares the gun and keeps its 60.",
+  "targets": {
+    "pack": "fixture:mini",
+    "schema": "^3"
+  },
+  "source": {
+    "tool": "hand",
+    "ref": null,
+    "exportedAt": "2026-10-19T00:00:00Z"
+  },
+  "patches": [
+    {
+      "op": "clone",
+      "kind": "weapons",
+      "entry": "ov.CrusaderGun_MOD_Crusader",
+      "from": "fx.CrusaderGun"
+    },
+    {
+      "op": "set",
+      "kind": "weapons",
+      "entry": "ov.CrusaderGun_MOD_Crusader",
+      "path": "damage.primary",
+      "value": 120
+    },
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "fx.Crusader",
+      "path": "weaponSets[key=].weapons[slot=primary].ref",
+      "value": "ov.CrusaderGun_MOD_Crusader"
+    }
+  ]
+}

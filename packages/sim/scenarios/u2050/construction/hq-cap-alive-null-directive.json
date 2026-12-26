@@ -1,0 +1,110 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-alive-null-directive",
+  "description": "Report threat_command-21: the Core is capped at one per player (maxSimultaneousOfType 1). With the original standing, the Assembler's order to build another at tick 10 is refused (maxSimultaneous) and only the original ever exists.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionNullDirective",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Assembler",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Core",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Core",
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ec8c060f",
+      "a18cbd89",
+      "5427f31f",
+      "273d7a39",
+      "01ad31bb",
+      "99aacd46",
+      "bc4d321c",
+      "a0e76d82",
+      "b3172c7f",
+      "87be678d",
+      "139d32dc",
+      "db3cd82a",
+      "a6bcb210"
+    ]
+  }
+}

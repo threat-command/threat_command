@@ -1,0 +1,60 @@
+{
+  "name": "threat-command",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node scripts/test-full.mjs --set fast",
+    "test:gate": "node scripts/test-full.mjs --set gate",
+    "test:full": "node scripts/test-full.mjs --set all",
+    "test:slowlist": "node scripts/slow-list.mjs",
+    "test:real": "node scripts/with-env.mjs GEN_REAL_REQUIRED=1 -- node node_modules/vitest/vitest.mjs run packages/importer/tests/realdata",
+    "qa:viewer": "node -e \"console.error('qa:viewer: not implemented yet (WP-C)'); process.exit(1)\"",
+    "typecheck": "tsc -b",
+    "dev:viewer": "npm run dev --workspace @threat-command/viewer",
+    "dev:game": "npm run dev --workspace @threat-command/game",
+    "build:game": "npm run build --workspace @threat-command/game",
+    "scenario": "tsx packages/sim/cli/scenario.ts",
+    "overlay": "tsx packages/sim/cli/overlay.ts",
+    "build:forge-bridge": "node scripts/build-forge-bridge.mjs",
+    "build:viewer": "npm run build --workspace @threat-command/viewer",
+    "threat-command": "tsx packages/importer/src/cli.ts",
+    "map": "tsx packages/mapkit/cli/map.ts",
+    "maps:build": "tsx packages/mapkit/cli/mapsBuild.ts",
+    "maps:hero": "tsx tools/maps/hero/build.ts",
+    "maps:ai": "tsx packages/mapkit/cli/mapAi.ts",
+    "balance": "tsx packages/mapkit/cli/balance.ts",
+    "inventory": "node scripts/inventory.mjs",
+    "make:test-native": "tsx scripts/make-test-native.ts",
+    "ship": "tsx tools/ship/ship.ts",
+    "assets:publish": "tsx tools/assets/cli.ts publish",
+    "assets:pack": "tsx tools/assets/cli.ts pack",
+    "assets:fetch": "tsx tools/assets/cli.ts fetch",
+    "assets:upload": "tsx tools/assets/cli.ts upload",
+    "reports": "node -e \"console.error('reports: the in-game reports now go to the drop box and are read with the hoth reports CLI (AGENTS.md, Issue reports). Reports saved before that: npm run reports:legacy -- list|show|save'); process.exit(1)\"",
+    "reports:legacy": "tsx tools/reports/reports.ts",
+    "unit-guide": "tsx tools/unit-guide/unit-guide.ts",
+    "content": "tsx tools/content/content.ts",
+    "mission": "tsx tools/mission/mission.ts",
+    "test-saves": "tsx scripts/make-test-saves.ts",
+    "bench:make-save": "tsx scripts/bench/make-bench-save.ts",
+    "bench:tick": "tsx scripts/bench/bench-tick.ts",
+    "bench:profile-report": "tsx scripts/bench/profile-report.ts",
+    "release:preflight": "node scripts/release/preflight"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.7",
+    "vitest": "5.0.3"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6-c-fences",
+  "description": "A stock brick wall (zh.BrickWall01: FenceWidth 30, FenceXOffset 0, 2 thick) at (400, 400) makes the cells x 40..42 of row y = 40 obstacles (points 400, 405 ... 425 on y = 401). A China Battlemaster at (405, 340) is ordered to (405, 470), straight through it. INDEPENDENT BASIS (AIPathfind.cpp:4007 classifyFence): the straight line crosses the row at x = 405, inside the fence, so the tank has to pass west of cell 40, i.e. through cell (39, 40), the first free cell of the row there, and arrives within 30 of (405, 470).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wall",
+      "template": "zh.BrickWall01",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        405,
+        340
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        405,
+        470
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "pathVia",
+      "ref": "tank",
+      "cells": [
+        [
+          39,
+          40
+        ]
+      ]
+    },
+    {
+      "check": "position",
+      "ref": "tank",
+      "near": [
+        405,
+        470
+      ],
+      "within": 30,
+      "byTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a98b55c4",
+      "03147b53",
+      "a79e8051",
+      "0492a5ac",
+      "dc1b4cc1",
+      "e2d1db99",
+      "e63a1519",
+      "55aec8d9",
+      "a4509eaa",
+      "09530cf7",
+      "bca126f9",
+      "b1d6d53f",
+      "5a376ed1",
+      "50351f2e",
+      "5fc896f8",
+      "481f6076"
+    ]
+  }
+}

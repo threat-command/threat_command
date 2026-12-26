@@ -1,0 +1,159 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.ember-blast-radius",
+  "description": "Report 20261023-222020. A Kiln Ember fires one shell at an Argent Warden; Wardens stand 15, 30, 45 and 80 units from it. BASIS (flame at 160% against infantry since FI-8 C3: primary 88, health 57; secondary 40): primary 55 inside 12 units, secondary 25 out to 26, nothing beyond (a flat 70 inside 35 hit the one at 45). Fails when the old flat radius is back. (FI-6b-1: the Ember starts at (400, 600), 200 from the target: its mortar reaches 240.)",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ember",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "t",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "w15",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        615
+      ]
+    },
+    {
+      "ref": "w30",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        630
+      ]
+    },
+    {
+      "ref": "w45",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        645
+      ]
+    },
+    {
+      "ref": "w80",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        680
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember"
+      ],
+      "target": "t"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "t",
+      "field": "health",
+      "atTick": 120,
+      "min": 52,
+      "max": 62
+    },
+    {
+      "check": "object",
+      "ref": "w15",
+      "field": "health",
+      "atTick": 120,
+      "min": 52,
+      "max": 62
+    },
+    {
+      "check": "object",
+      "ref": "w30",
+      "field": "health",
+      "atTick": 120,
+      "min": 105,
+      "max": 120
+    },
+    {
+      "check": "object",
+      "ref": "w45",
+      "field": "health",
+      "atTick": 120,
+      "min": 145,
+      "max": 145
+    },
+    {
+      "check": "object",
+      "ref": "w80",
+      "field": "health",
+      "atTick": 120,
+      "min": 145,
+      "max": 145
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3d53cff2",
+      "c1d93533",
+      "eb1c5835",
+      "469983d4"
+    ]
+  }
+}

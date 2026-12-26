@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.lod/0: the Low, Medium and High detail presets of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "presets",
+    "gameDataMaxParticleCount"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.lod/0"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "maxParticleCount",
+          "useShadowVolumes",
+          "useShadowDecals",
+          "useCloudMap",
+          "useLightMap",
+          "showSoftWaterEdge",
+          "maxTankTrackEdges",
+          "maxTankTrackOpaqueEdges",
+          "maxTankTrackFadeTicks",
+          "useBuildupScaffolds",
+          "useTreeSway",
+          "useEmissiveNightMaterials",
+          "textureReductionFactor",
+          "sampleCount2d",
+          "sampleCount3d",
+          "streamCount",
+          "minParticlePriority",
+          "minParticleSkipPriority",
+          "particleSkipMask",
+          "debrisSkipMask"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "maxParticleCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "useShadowVolumes": {
+            "type": "boolean"
+          },
+          "useShadowDecals": {
+            "type": "boolean"
+          },
+          "useCloudMap": {
+            "type": "boolean"
+          },
+          "useLightMap": {
+            "type": "boolean"
+          },
+          "showSoftWaterEdge": {
+            "type": "boolean"
+          },
+          "maxTankTrackEdges": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxTankTrackOpaqueEdges": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxTankTrackFadeTicks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "useBuildupScaffolds": {
+            "type": "boolean"
+          },
+          "useTreeSway": {
+            "type": "boolean"
+          },
+          "useEmissiveNightMaterials": {
+            "type": "boolean"
+          },
+          "textureReductionFactor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sampleCount2d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sampleCount3d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "streamCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minParticlePriority": {
+            "enum": [
+              "none",
+              "weaponExplosion",
+              "scorchmark",
+              "dustTrail",
+              "buildup",
+              "debrisTrail",
+              "unitDamageFx",
+              "deathExplosion",
+              "semiConstant",
+              "constant",
+              "weaponTrail",
+              "areaEffect",
+              "critical",
+              "alwaysRender"
+            ]
+          },
+          "minParticleSkipPriority": {
+            "enum": [
+              "none",
+              "weaponExplosion",
+              "scorchmark",
+              "dustTrail",
+              "buildup",
+              "debrisTrail",
+              "unitDamageFx",
+              "deathExplosion",
+              "semiConstant",
+              "constant",
+              "weaponTrail",
+              "areaEffect",
+              "critical",
+              "alwaysRender"
+            ]
+          },
+          "particleSkipMask": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "debrisSkipMask": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "gameDataMaxParticleCount": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

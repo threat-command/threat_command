@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.overdrive-coolant",
+  "description": "Kiln Overdrive with Coolant (docs/plans/2050-long-term-income.md section 3.2): the same furnace on at tick 100 for a Kiln player that holds Coolant as well as Overdrive. The heat gain is halved, 2.5 a second, so the cap comes at the 40th payment, tick 1300 (without Coolant, tick 700): 97.5 at tick 1299, 100 at tick 1300, and the money is 16 a second all the same (640 at tick 1300). Overheated, the furnace burns half as much (Coolant halves the burn): 10 a second from tick 1330, 3 burns by tick 1390: 900 down to 870. Fails when Coolant does not scale the gain (the heat checks: the cap would be reached at tick 700) or when the pay changes with it (the money check).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_Overdrive",
+        "u2050.Upgrade_Coolant"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    }
+  ],
+  "run": {
+    "maxTicks": 1400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 49.99,
+      "max": 50.01,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 97.49,
+      "max": 97.51,
+      "atTick": 1299
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 1300
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 640,
+      "atTick": 1300
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 899.99,
+      "max": 900.01,
+      "atTick": 1329
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 869.99,
+      "max": 870.01,
+      "atTick": 1390
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "affd0389",
+      "1a6cce67",
+      "ca7cf89d",
+      "cee0d741",
+      "788298d5",
+      "08981b88",
+      "1b120377",
+      "889c26f1",
+      "b2191f10",
+      "e9c6e179",
+      "5d479e6c",
+      "8ef4fcb3",
+      "4e373a2d",
+      "abab5a09",
+      "4d711b04",
+      "dc94fec9",
+      "3f61959f",
+      "542998f1",
+      "27ee775b",
+      "fd34dd6a",
+      "87ade26b",
+      "5a0c63af",
+      "e5fed41b",
+      "c6b992b9",
+      "618e65c2",
+      "7ca6e77b",
+      "1a7b0c40",
+      "a06fabb2",
+      "637d96db",
+      "13e08e6c",
+      "58107ab4",
+      "f3e678a5",
+      "5b982497",
+      "f36c427a",
+      "622076fd",
+      "fbd06110",
+      "93147cba",
+      "9a2ee238",
+      "e226a5d2",
+      "6bc29925",
+      "94542ffe",
+      "c72959e2",
+      "79441f2f",
+      "693fb1eb",
+      "a0447a0f",
+      "0ec5c9bf"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.witness.jack-theft-marrowdyke",
+  "description": "Five Fingers P1 witness (campaign 2.1) on the real Marrowdyke map, with the Null Directive and Kiln AIs running. The mission's theft switch is set by the probe at tick 1 (tools/content/tests/jackTheftProbe.ts): the Jack's Override also takes Kiln vehicles, and what it takes stays turned. Fray (a) is scripted. At 1400 four Jacks take a Kiln Hauler (kh1), a Ram (kr1), a Thresher (kt1) and a Ram (kr3). kr1 is ordered onto a Kiln wall (kr, health falls) and kh1 is moved (commandable); kt1 is killed at 1800 and j3 takes a Hauler (kh2) after its reload at 2800; j1 takes another Hauler (kh3) at 2800. Every taken vehicle is still Fray's 5 game minutes after its take (at 10400), and Kiln's own AI orders are not refused (no commandRejected). Fails when a vehicle is refused, reverts, ignores a move or attack, or a Jack refuses its reload or its next press.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 92,
+  "map": {
+    "ref": "u2050.marrowdyke",
+    "logicHash": "d2605455fa46c4a5052f53e66565c049c9727d60147b0e41103f67374919b733"
+  },
+  "players": [
+    { "id": "a", "faction": "u2050.FactionFray", "money": 0, "enemies": ["b", "c"] },
+    { "id": "b", "faction": "u2050.FactionNullDirective", "money": 10000, "enemies": ["a", "c"], "ai": { "difficulty": "normal" } },
+    { "id": "c", "faction": "u2050.FactionKiln", "money": 10000, "enemies": ["a", "b"], "ai": { "difficulty": "normal" } },
+    { "id": "g", "faction": "u2050.FactionArgent", "money": 0 }
+  ],
+  "objects": [
+    { "ref": "fh", "template": "u2050.Hideout", "owner": "a", "pos": [800, 800], "yawDeg": 0 },
+    { "ref": "j1", "template": "u2050.Jack", "owner": "a", "pos": [1080, 880], "yawDeg": 0 },
+    { "ref": "j2", "template": "u2050.Jack", "owner": "a", "pos": [1080, 1500], "yawDeg": 0 },
+    { "ref": "j3", "template": "u2050.Jack", "owner": "a", "pos": [1080, 2100], "yawDeg": 0 },
+    { "ref": "j4", "template": "u2050.Jack", "owner": "a", "pos": [1080, 2400], "yawDeg": 0 },
+    { "ref": "bcore", "template": "u2050.Core", "owner": "b", "pos": [4000, 800], "yawDeg": 0 },
+    { "ref": "kcb", "template": "u2050.CommandBunker", "owner": "c", "pos": [800, 4000], "yawDeg": 0 },
+    { "ref": "kh1", "template": "u2050.Hauler", "owner": "c", "pos": [1200, 900], "yawDeg": 180 },
+    { "ref": "kr1", "template": "u2050.Ram", "owner": "c", "pos": [1200, 1500], "yawDeg": 180 },
+    { "ref": "kt1", "template": "u2050.Thresher", "owner": "c", "pos": [1200, 2100], "yawDeg": 180 },
+    { "ref": "kr3", "template": "u2050.Ram", "owner": "c", "pos": [1200, 2400], "yawDeg": 180 },
+    { "ref": "kh2", "template": "u2050.Hauler", "owner": "c", "pos": [1160, 2230], "yawDeg": 180 },
+    { "ref": "kh3", "template": "u2050.Hauler", "owner": "c", "pos": [1160, 1040], "yawDeg": 180 },
+    { "ref": "kw", "template": "u2050.KilnWall", "owner": "c", "pos": [1420, 1500], "yawDeg": 180 }
+  ],
+  "commands": [
+    { "tick": 1400, "player": "a", "type": "specialPower", "objects": ["j1"], "power": "u2050.Ability_JackJackOverride", "target": "kh1" },
+    { "tick": 1400, "player": "a", "type": "specialPower", "objects": ["j2"], "power": "u2050.Ability_JackJackOverride", "target": "kr1" },
+    { "tick": 1400, "player": "a", "type": "specialPower", "objects": ["j3"], "power": "u2050.Ability_JackJackOverride", "target": "kt1" },
+    { "tick": 1400, "player": "a", "type": "specialPower", "objects": ["j4"], "power": "u2050.Ability_JackJackOverride", "target": "kr3" },
+    { "tick": 1500, "player": "a", "type": "move", "objects": ["kh1"], "to": [1150, 960] },
+    { "tick": 1600, "player": "a", "type": "attackObject", "objects": ["kr1"], "target": "kw" },
+    { "tick": 1800, "player": "a", "type": "debug.kill", "objects": ["kt1"] },
+    { "tick": 2800, "player": "a", "type": "specialPower", "objects": ["j3"], "power": "u2050.Ability_JackJackOverride", "target": "kh2" },
+    { "tick": 2800, "player": "a", "type": "specialPower", "objects": ["j1"], "power": "u2050.Ability_JackJackOverride", "target": "kh3" }
+  ],
+  "run": {
+    "maxTicks": 10500
+  },
+  "expect": [
+    { "check": "owner", "ref": "kh1", "is": "c", "atTick": 1390 },
+    { "check": "owner", "ref": "kh1", "is": "a", "atTick": 1450 },
+    { "check": "position", "ref": "kh1", "near": [1150, 960], "within": 40, "byTick": 1850 },
+    { "check": "owner", "ref": "kr1", "is": "a", "atTick": 1450 },
+    { "check": "object", "ref": "kw", "field": "health", "max": 549, "atTick": 2300 },
+    { "check": "owner", "ref": "kt1", "is": "a", "atTick": 1450 },
+    { "check": "alive", "ref": "kt1", "is": false, "atTick": 1900 },
+    { "check": "owner", "ref": "kr3", "is": "a", "atTick": 1450 },
+    { "check": "owner", "ref": "kh2", "is": "a", "atTick": 2850 },
+    { "check": "owner", "ref": "kh3", "is": "a", "atTick": 2850 },
+    { "check": "owner", "ref": "kh1", "is": "a", "atTick": 10400 },
+    { "check": "owner", "ref": "kr1", "is": "a", "atTick": 10400 },
+    { "check": "owner", "ref": "kr3", "is": "a", "atTick": 10400 },
+    { "check": "owner", "ref": "kh2", "is": "a", "atTick": 10400 },
+    { "check": "owner", "ref": "kh3", "is": "a", "atTick": 10400 },
+    { "check": "alive", "ref": "j1" },
+    { "check": "alive", "ref": "j2" },
+    { "check": "alive", "ref": "j3" },
+    { "check": "alive", "ref": "j4" },
+    { "check": "event", "type": "specialPowerFired", "count": 6, "where": { "power": "u2050.Ability_JackJackOverride" } },
+    { "check": "event", "type": "commandRejected", "count": 0 }
+  ]
+}

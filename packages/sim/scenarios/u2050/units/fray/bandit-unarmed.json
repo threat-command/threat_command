@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-unarmed",
+  "description": "FI-6c-1 proof (the Bandit has no gun and carries 2): a Fray Bandit stands 60 from an unarmed Kiln Hark, well inside the 130 reach of its old bed gun. (1) Over 300 ticks the Bandit fires nothing and the Hark keeps all its health. (2) Two Partisans are ordered inside at tick 1 and both are inside at tick 140; a third ordered in at tick 160 is not inside at tick 290. Fails when the gun is put back: the Bandit fires at the Hark. Fails when it carries 5 again: the third Partisan is inside.",
+  "seed": 83,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hk",
+      "template": "u2050.Hark",
+      "owner": "k",
+      "pos": [
+        360,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "p1",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        270,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "p2",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        270,
+        315
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "p3",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        270,
+        285
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "p1",
+        "p2"
+      ],
+      "target": "bd"
+    },
+    {
+      "tick": 160,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "p3"
+      ],
+      "target": "bd"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "bd"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "hk"
+      },
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "p1",
+      "field": "contained",
+      "is": true,
+      "atTick": 140
+    },
+    {
+      "check": "object",
+      "ref": "p2",
+      "field": "contained",
+      "is": true,
+      "atTick": 140
+    },
+    {
+      "check": "object",
+      "ref": "p3",
+      "field": "contained",
+      "is": false,
+      "atTick": 290
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "badc84b9",
+      "5bb6be72",
+      "0f51b24b",
+      "0163509f",
+      "8f9ebf3a",
+      "26c24fc6",
+      "f52c002d",
+      "489af51f",
+      "40c905cd",
+      "26494c87"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-helix-bomb",
+  "description": "A real China Helix (power.ability on SpecialAbilityHelixNapalmBomb with StartsPaused, ReloadTime 10,000 ms = 300 ticks; specialAbility: StartAbilityRange 3, UnpackTime 500 ms = 15, SpecialObject NapalmBomb) gets Upgrade_HelixNapalmBomb at tick 5 (which unpauses the power) and is ordered at tick 320 to bomb an America Barracks at (600, 400). INDEPENDENT BASIS (SpecialPowerModule.cpp, SpecialAbilityUpdate.cpp): the power is ready 300 ticks after the unpause, tick 305; the Helix flies to the spot and drops the NapalmBomb (made once), which deals NapalmBombWeapon (75 primary within 5, 40 within 30; explosion) to the Barracks: 75 on it.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "type": "computer"
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hx",
+      "template": "zh.ChinaVehicleHelix",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ],
+      "z": 60
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "hx"
+      ],
+      "upgrade": "zh.Upgrade_HelixNapalmBomb",
+      "on": true
+    },
+    {
+      "tick": 320,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "hx"
+      ],
+      "power": "zh.SpecialAbilityHelixNapalmBomb",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.SpecialAbilityHelixNapalmBomb",
+      "ready": false,
+      "atTick": 304
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.SpecialAbilityHelixNapalmBomb",
+      "ready": true,
+      "atTick": 305
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.NapalmBomb"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "amount": 75,
+        "damageType": "explosion"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "30cbb58a",
+      "15bb201f",
+      "ba177b81",
+      "09ffa92a",
+      "5c942607",
+      "e644e2b0",
+      "b8e40948",
+      "53967327",
+      "6d2f922a",
+      "514d983c",
+      "35d69170",
+      "35414ff4",
+      "e062c553",
+      "4d3ae5a0",
+      "ba75325d",
+      "7055be66",
+      "a9f987cd",
+      "5d8e0b21",
+      "3f203921",
+      "cdbd3e10"
+    ]
+  }
+}

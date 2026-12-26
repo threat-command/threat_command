@@ -1,0 +1,120 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-cash-bounty-2",
+  "description": "CashBountyPower + Player::doBountyForKill (EA). BASIS: the victim vehicle costs 800; Bounty is 5 % / 10 % / 20 % for SCIENCE_CashBounty1..3 (fxg.SCIENCE_Bounty1..3), paid as ceil(800 x share) in float32 for an enemy kill; only the highest level applies. Level 2 only: 10 % = 80.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_Bounty2"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.BountyCC",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "hunter",
+      "template": "fxg.Hunter",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "victim",
+      "template": "fxg.DropTank",
+      "owner": "usa",
+      "pos": [
+        350,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "hunter"
+      ],
+      "target": "victim"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "victim",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "cashBounty",
+      "count": 1,
+      "where": {
+        "amount": 80
+      }
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 5080
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d0f3170c",
+      "efbd3c36",
+      "3e6e53b0",
+      "1164dfa8",
+      "a74b9692",
+      "f659eb85"
+    ]
+  }
+}

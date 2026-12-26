@@ -1,0 +1,104 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-range-base",
+  "description": "The base twin of m7-range-overlay. BASIS (fixture values, typed by hand, EA's idle mood check): the Patriot (a structure) is powered by the plant and cannot move; an idle unit picks a target by the distance between centres within its weapon's reach, which is range less the 2.5 undersize (AIUpdate WITHIN_ATTACK_RANGE; Weapon.cpp:461): fx.PatriotGun has range 200, so 197.5. The target tank stands 215 away: beyond 197.5, inside 230 - 2.5 = 227.5 (range x 1.15), and the shot itself is in range once chosen (the gap between the bounding circles is 215 - 35.355 - 18.028 = 161.6). The map is revealed so that sight (200) is not what is tested. With the stock range the target is out of reach: the Patriot never fires and the tank keeps its 400 health.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pat",
+      "template": "fx.Patriot",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        615,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "debug.reveal",
+      "toPlayer": "usa"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9af1bdd0",
+      "659db00a",
+      "a7c6df6c",
+      "e65f6afe",
+      "6dd4ee04",
+      "3187eb01",
+      "ae39423b",
+      "d5563542",
+      "fb3a57e0",
+      "53f8595a"
+    ]
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "foe",
+      "field": "health",
+      "is": 400
+    }
+  ]
+}

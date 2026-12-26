@@ -1,0 +1,33 @@
+{
+  "about": "Continuous fire vectors (docs/components/continuous-fire.md). Typed by hand from FiringTracker.cpp (shotFired 84-140, update 143-171, speedUp 232-284, coolDown 287-346), not recorded from the sim. The weapon: OneShots 2, TwoShots 6, coast time 30 ticks, 12 ticks between shots at the slow rate. `stage` is 0 (slow or off), 1 (mean), 2 (fast) AFTER the shot at `tick` was recorded; `shots` is the tracker's count; `coastEnds` the tick the cool-down starts (the next possible shot plus the coast time).",
+  "weapon": { "oneShots": 2, "twoShots": 6, "coastTicks": 30, "slowDelay": 12, "meanRate": 1.5, "fastRate": 2 },
+  "steps": [
+    { "name": "the first two shots at one target stay slow", "shots": [
+      { "tick": 0, "victim": 5, "next": 12, "stage": 0, "count": 1 },
+      { "tick": 12, "victim": 5, "next": 24, "stage": 0, "count": 2 }
+    ] },
+    { "name": "the third shot (count > OneShots) spins up to mean", "shots": [
+      { "tick": 24, "victim": 5, "next": 36, "stage": 1, "count": 3 }
+    ] },
+    { "name": "mean holds up to TwoShots", "shots": [
+      { "tick": 36, "victim": 5, "next": 44, "stage": 1, "count": 4 },
+      { "tick": 44, "victim": 5, "next": 52, "stage": 1, "count": 5 },
+      { "tick": 52, "victim": 5, "next": 60, "stage": 1, "count": 6 }
+    ] },
+    { "name": "the shot after that (count > TwoShots) goes fast, and fast holds", "shots": [
+      { "tick": 60, "victim": 5, "next": 68, "stage": 2, "count": 7 },
+      { "tick": 68, "victim": 5, "next": 74, "stage": 2, "count": 8 }
+    ] },
+    { "name": "a new target inside the coast time keeps the count and the stage", "shots": [
+      { "tick": 74, "victim": 9, "next": 80, "stage": 2, "count": 9 }
+    ] },
+    { "name": "a new target after the coast time ran out starts again at 1 and, being below TwoShots at the fast stage, drops all the way to slow", "shots": [
+      { "tick": 200, "victim": 4, "next": 206, "stage": 0, "count": 0 }
+    ] }
+  ],
+  "coast": [
+    { "name": "going quiet: cool-down starts the tick after nextShot + coast, drops straight to slow (stage 0, the spin-down flag set) and the count to 0",
+      "after": { "tick": 68, "victim": 5, "next": 74 }, "coastEnds": 104, "updateAt": 105, "stage": 0, "spinDown": true, "count": 0, "updateAgainIn": 30 },
+    { "name": "the update one second (+1 tick, `now > startCooldown`) later clears the spin-down flag; the one after that has nothing pending", "updateAt": 136, "spinDown": false, "updateAgainIn": 30, "thenAt": 166, "thenUpdateAgainIn": null }
+  ]
+}

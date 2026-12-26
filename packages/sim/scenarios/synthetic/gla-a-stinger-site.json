@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-stinger-site",
+  "description": "SpawnPointProductionExitUpdate + SpawnBehavior (EA): the Stinger Site keeps three soldiers at its spawn points; a dead one is replaced SpawnReplaceDelay after it is noticed. BASIS: SpawnNumber 3, SpawnReplaceDelay 30000 ms = 900 ticks, noticed within one spawn tick (15). The first soldier (object 2) is killed at tick 100: two stand until the replacement, which cannot come before tick 1000 and comes by 1040.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "site",
+      "template": "fxg.StingerSite",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "#2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.StingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 60
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.StingerSoldier",
+      "min": 2,
+      "max": 2,
+      "atTick": 990
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.StingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 1040
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 4,
+      "where": {
+        "template": "fxg.StingerSoldier"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5d3b030e",
+      "edf4934d",
+      "97cf8942",
+      "b99389e6",
+      "7055240b",
+      "5ff8ad26",
+      "65b55407",
+      "7612d1d1",
+      "58c319ef",
+      "9bf4819f",
+      "b00ed408",
+      "4156e5f8",
+      "f5f4229d",
+      "cfb43271",
+      "640e53e5",
+      "89b31a61",
+      "24b81afa",
+      "ab141ea2",
+      "e25aa4aa",
+      "a8387a03",
+      "efec8817",
+      "26cb8530",
+      "58f93c99",
+      "7777a1e6",
+      "3c43482b",
+      "79e4a965",
+      "15abd2d8",
+      "83f0df8f",
+      "4b843996",
+      "40154c71",
+      "473e7a94",
+      "e933ddd3",
+      "12564183",
+      "1b3590fa",
+      "ea8799e6",
+      "e014bb68"
+    ]
+  }
+}

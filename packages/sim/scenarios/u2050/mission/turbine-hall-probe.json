@@ -1,0 +1,786 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.turbine-hall-probe",
+  "description": "Campaign mission 2.4 Turbine Hall (docs/plans/campaign-act2.md, M2.4): the committed mission (content/campaign/act2/turbine-hall.json, Easy, Wreckers) on Coldwater Basin with the 2050 rules: Fray (a, slot 1, idle) at start 1 with its Hideout and a Tinker, four Partisans placed on the causeway, an Argent skirmish AI at Easy (b, slot 2) at start 3 and a Kiln skirmish AI at Easy (c, slot 3) at start 5, behind their no-rush time, and the script player d (slot 4, Null Directive). `open` says the intro at 30 ticks and `pull` says Haskett's line and pans to the first hall at 450 ticks. Run to tick 3000, so the hashes cover the placed Partisans, the guards, the halls and their shown areas, the map's own neutral guns, and the first steps of the armies. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.coldwater",
+    "logicHash": "bbfc772554b02e5c3122af7bad9201d85210b8e27437506527bcfee239ee7840"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 10000,
+      "enemies": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        3000,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "at",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        3079,
+        792
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        1094.7,
+        4100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bm",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1142.5,
+        4040.4
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "chq",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        4905.3,
+        4100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "cr",
+      "template": "u2050.Rigger",
+      "owner": "c",
+      "pos": [
+        4861,
+        4157
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 10800,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "turbine-hall",
+    "version": 1,
+    "number": "2.4",
+    "act": 2,
+    "words": "turbine-hall",
+    "map": {
+      "core": "coldwater"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "noRushMinutes": 6,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fray",
+        "general": "wreckers",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "argent",
+        "general": "standard",
+        "start": 3,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 5,
+        "team": 3,
+        "level": "easy"
+      },
+      {
+        "slot": 4,
+        "kind": "script",
+        "faction": "null-directive",
+        "team": 4,
+        "color": 5
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 3000,
+        "y": 800,
+        "r": 450
+      },
+      {
+        "id": "causeway",
+        "x": 3000,
+        "y": 1500,
+        "r": 150
+      },
+      {
+        "id": "hall1",
+        "x": 3000,
+        "y": 1930,
+        "r": 120
+      },
+      {
+        "id": "hall2",
+        "x": 3000,
+        "y": 2100,
+        "r": 120
+      },
+      {
+        "id": "hall3",
+        "x": 3000,
+        "y": 4000,
+        "r": 120
+      },
+      {
+        "id": "hall4",
+        "x": 3000,
+        "y": 4100,
+        "r": 120
+      },
+      {
+        "id": "hall5",
+        "x": 3000,
+        "y": 5220,
+        "r": 120
+      },
+      {
+        "id": "hall6",
+        "x": 3000,
+        "y": 5270,
+        "r": 120
+      },
+      {
+        "id": "valleyW",
+        "x": 1095,
+        "y": 1900,
+        "r": 250
+      },
+      {
+        "id": "valleyE",
+        "x": 4905,
+        "y": 1900,
+        "r": 250
+      }
+    ],
+    "units": [
+      {
+        "team": "strike",
+        "owner": 1,
+        "at": "causeway",
+        "units": [
+          {
+            "template": "u2050.Partisan",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "team": "guardArgentW",
+        "owner": 2,
+        "at": "hall3",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "team": "guardKilnW",
+        "owner": 3,
+        "at": "hall4",
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "team": "guardArgentE",
+        "owner": 2,
+        "at": "hall5",
+        "units": [
+          {
+            "template": "u2050.Lancer",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "team": "guardKilnE",
+        "owner": 3,
+        "at": "hall6",
+        "units": [
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          },
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "crewW",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "crewE",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 15
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "firstHall",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "halls",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "firstHall"
+          }
+        ]
+      },
+      {
+        "id": "intercept",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 420
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intercept"
+          }
+        ]
+      },
+      {
+        "id": "holdStarts",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "halls",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "crews",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "meridian"
+          }
+        ]
+      },
+      {
+        "id": "crews",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "crews"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "crewW",
+            "at": "valleyW"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "crewE",
+            "at": "valleyE"
+          },
+          {
+            "type": "orderTeam",
+            "team": "crewW",
+            "order": "attackMove",
+            "to": "hall1"
+          },
+          {
+            "type": "orderTeam",
+            "team": "crewE",
+            "order": "attackMove",
+            "to": "hall2"
+          },
+          {
+            "type": "camera",
+            "to": "valleyW"
+          },
+          {
+            "type": "say",
+            "line": "crews"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "halls",
+            "count": 3,
+            "forSeconds": 180,
+            "timer": "hold"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "hold",
+        "shown": true
+      },
+      {
+        "id": "crews",
+        "shown": false
+      }
+    ],
+    "objects": [
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          1930
+        ]
+      },
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          2100
+        ]
+      },
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          4000
+        ]
+      },
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          4100
+        ]
+      },
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          5220
+        ]
+      },
+      {
+        "team": "halls",
+        "owner": 0,
+        "template": "u2050.obj.SolarTower",
+        "at": [
+          3000,
+          5270
+        ]
+      }
+    ],
+    "hash": 268462337
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f9a46c58",
+      "218e490a",
+      "b86364bf",
+      "ad206cf3",
+      "4db57bfd",
+      "83d2cbaa",
+      "277a0395",
+      "37067142",
+      "c2e68466",
+      "65558bc4",
+      "cd133072",
+      "e0da1595",
+      "227ba612",
+      "f4308a75",
+      "bc5d1c3e",
+      "e675efa0",
+      "dbf26a4a",
+      "ceee6383",
+      "b9dc60a3",
+      "130e49a8",
+      "a288f301",
+      "1ec635a3",
+      "df7fc009",
+      "116de2c2",
+      "00c41c89",
+      "56ea1da7",
+      "cd70c7af",
+      "9e5d4c3e",
+      "7dffacc1",
+      "233a6f3d",
+      "20fe1d00",
+      "9fc7e65c",
+      "4cc7aff2",
+      "204c7b3c",
+      "fbf3854f",
+      "1fd294c0",
+      "03d9dffc",
+      "2b8c4469",
+      "bb91cc5c",
+      "1f642b4c",
+      "ebbd6200",
+      "fa7291c7",
+      "31a4fddc",
+      "9bfcd255",
+      "da3bd45c",
+      "ba3e86fc",
+      "907aa3f5",
+      "cfe41346",
+      "4894d82a",
+      "e7c86395",
+      "941b8a42",
+      "b0135304",
+      "47babb7c",
+      "eceb0779",
+      "65b22477",
+      "6b43457b",
+      "cb1714bf",
+      "328857bb",
+      "6e914549",
+      "eb76da31",
+      "7b64cea9",
+      "8abee99f",
+      "b6f4ddfd",
+      "cb6107f3",
+      "ab234f7e",
+      "38989ec8",
+      "064c6296",
+      "dfffaedf",
+      "1132d2dc",
+      "45714ba1",
+      "8dcc0838",
+      "13207803",
+      "cc3d8bc4",
+      "90f767e2",
+      "c9154d92",
+      "8bd79beb",
+      "16e9ecea",
+      "ab828267",
+      "ea66d450",
+      "0e5c3d85",
+      "7afba198",
+      "904d1fad",
+      "04f151bc",
+      "ba18f6d3",
+      "a3d627b9",
+      "b8c4815b",
+      "686a5eda",
+      "3f587a69",
+      "cb02155e",
+      "cc13de79",
+      "dfd16f91",
+      "e159e751",
+      "7400d999",
+      "8529b921",
+      "7dd6efc9",
+      "82290124",
+      "228e7566",
+      "29f7c769",
+      "cac1414c",
+      "5b09a72a"
+    ],
+    "controllers": [
+      "043e797f",
+      "05dda2e4",
+      "437aa00c",
+      "560b5f9f",
+      "1c4eed83",
+      "3517c3b6",
+      "e5c75b59",
+      "4b477e95",
+      "c5e45c35",
+      "90baa637",
+      "a74a6baf",
+      "76544261",
+      "34a7ce3b",
+      "e0983c8e",
+      "873a509c",
+      "e10ff7b5",
+      "49207194",
+      "0e5b79f3",
+      "898b169f",
+      "45942ba5",
+      "2ab3c5ce",
+      "cb2fa09f",
+      "050e2c45",
+      "a4eca613",
+      "0bd3a740",
+      "fbee0369",
+      "5549d766",
+      "2452d0e4",
+      "a6485e7f",
+      "0afc5420",
+      "3b125927",
+      "0987b01e",
+      "7304f91a",
+      "4503da49",
+      "fecb1af1",
+      "2338c028",
+      "97641ff2",
+      "403ec211",
+      "01bedcdc",
+      "639ec8ca",
+      "cc018192",
+      "48fe7290",
+      "09f637c0",
+      "ef073cbe",
+      "756e7a8f",
+      "ec5a8432",
+      "d3d2ca49",
+      "3d9bea5a",
+      "aa7f8b40",
+      "ce872100",
+      "fc744451",
+      "7af5c981",
+      "7dfca75e",
+      "771ef048",
+      "c3f22856",
+      "d86acf68",
+      "dcd40a11",
+      "4367e047",
+      "f171edf3",
+      "672e3af4",
+      "56e6968c",
+      "0acdcb2e",
+      "ded1d906",
+      "94d2aaab",
+      "f9db55e4",
+      "d33f08c0",
+      "bee19489",
+      "14e72a24",
+      "7a870130",
+      "5f44603b",
+      "b727655b",
+      "dcc12d9c",
+      "121d222b",
+      "e9f5a880",
+      "1da071fb",
+      "1742c084",
+      "8bdb8609",
+      "784163ca",
+      "cd5e515a",
+      "bf084842",
+      "aeba32d1",
+      "6497fe35",
+      "0c08af39",
+      "117b6b00",
+      "eee4c9a3",
+      "9d6a91ce",
+      "179157c2",
+      "39df6d2c",
+      "01b9b45d",
+      "5d44f687",
+      "53507997",
+      "bd22ef00",
+      "8782f995",
+      "1dd712d5",
+      "32c6c65b",
+      "830692a3",
+      "4b2020d9",
+      "11b4b17e",
+      "9b50139c",
+      "0a0a68dc"
+    ]
+  }
+}

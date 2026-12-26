@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-radar-van-scan",
+  "description": "The Radar Van Scan (SpecialPowerRadarVanScan Reload 30000 ms = 900 ticks, RadarVanPing: vision 150, deletion 10000 ms = 300 ticks). BASIS: Upgrade_GLARadarVanScan is owned from the start, so the van's paused timer runs; ready at tick 900; fired at tick 920 on an enemy building at (800, 800) that nobody else can see: seen while the ping lives (it is deleted 300 ticks later).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "upgrades": [
+        "zh.Upgrade_GLARadarVanScan"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "van",
+      "template": "zh.GLAVehicleRadarVan",
+      "owner": "gla",
+      "pos": [
+        150,
+        100
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 920,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "van"
+      ],
+      "power": "zh.SpecialPowerRadarVanScan",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "hidden",
+      "atTick": 910
+    },
+    {
+      "check": "sight",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "visible",
+      "atTick": 930
+    },
+    {
+      "check": "exists",
+      "template": "zh.RadarVanPing",
+      "player": "gla",
+      "count": 1,
+      "atTick": 930
+    },
+    {
+      "check": "exists",
+      "template": "zh.RadarVanPing",
+      "player": "gla",
+      "count": 0,
+      "atTick": 1240
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5d8bc42c",
+      "3aa5aa05",
+      "92ba8a4c",
+      "89429516",
+      "e43f73fc",
+      "ba5f8eba",
+      "6a0008c1",
+      "84edae8f",
+      "b2248015",
+      "74e06815",
+      "c54d4f84",
+      "9baba414",
+      "cb49425c",
+      "d797f99c",
+      "f16913f4",
+      "14cf92a4",
+      "0982e75a",
+      "1ff7a03e",
+      "614e0932",
+      "812a9409",
+      "e6334408",
+      "a64ab573",
+      "55eb5a96",
+      "8a4e48a5",
+      "ad2fc974",
+      "ed11b57c",
+      "d5096485",
+      "9d0a525e",
+      "73ab02b3",
+      "bf1434b0",
+      "f823946a",
+      "d100c14d",
+      "41292e36",
+      "ed3868a7",
+      "800e44b7",
+      "e584f84c",
+      "afcf1d2e",
+      "07bd0ab6",
+      "13f6a98a",
+      "81d317fa",
+      "80b108bb",
+      "334ce255",
+      "ed762875",
+      "59b1a9c6",
+      "2463caa2",
+      "f09592aa",
+      "c6c83ab9",
+      "8b32d117",
+      "31155930",
+      "a020cd0c"
+    ]
+  }
+}

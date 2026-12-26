@@ -1,0 +1,506 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.nomad-jet-pack-shot-down",
+  "description": "Nomad jet pack, anti-air (docs/plans/NOMAD_JETPACK_2026-11-08.md): the Fray Nomad (n) at (300, 500) is ordered at tick 2,705 to (1700, 500). Thirty Argent Hails (AA guns, h0..h29) stand under the path around x 900..1100 and a Ram (r, a tank with a ground-only gun) beside them. In the air he is a target for the Hails and not for the Ram: Hail shots (AaGun) are fired while he is up, the Ram fires none, and he is dead before he lands, his body on the ground west of (1700, 500). Fails when the anti-air cannot reach flying infantry (no shot, he lands), or when the Ram can.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "n",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1000,
+        560
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        1800,
+        900
+      ]
+    },
+    {
+      "ref": "h0",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        520
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        520
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        520
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        532
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        532
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        532
+      ]
+    },
+    {
+      "ref": "h6",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        544
+      ]
+    },
+    {
+      "ref": "h7",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        544
+      ]
+    },
+    {
+      "ref": "h8",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        544
+      ]
+    },
+    {
+      "ref": "h9",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        556
+      ]
+    },
+    {
+      "ref": "h10",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        556
+      ]
+    },
+    {
+      "ref": "h11",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        556
+      ]
+    },
+    {
+      "ref": "h12",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        568
+      ]
+    },
+    {
+      "ref": "h13",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        568
+      ]
+    },
+    {
+      "ref": "h14",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        568
+      ]
+    },
+    {
+      "ref": "h15",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        580
+      ]
+    },
+    {
+      "ref": "h16",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        580
+      ]
+    },
+    {
+      "ref": "h17",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        580
+      ]
+    },
+    {
+      "ref": "h18",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        592
+      ]
+    },
+    {
+      "ref": "h19",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        592
+      ]
+    },
+    {
+      "ref": "h20",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        592
+      ]
+    },
+    {
+      "ref": "h21",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        604
+      ]
+    },
+    {
+      "ref": "h22",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        604
+      ]
+    },
+    {
+      "ref": "h23",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        604
+      ]
+    },
+    {
+      "ref": "h24",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        616
+      ]
+    },
+    {
+      "ref": "h25",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        616
+      ]
+    },
+    {
+      "ref": "h26",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        616
+      ]
+    },
+    {
+      "ref": "h27",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        900,
+        628
+      ]
+    },
+    {
+      "ref": "h28",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1000,
+        628
+      ]
+    },
+    {
+      "ref": "h29",
+      "template": "u2050.Hail",
+      "owner": "b",
+      "pos": [
+        1100,
+        628
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2705,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadJetPack",
+      "pos": [
+        1700,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "n",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 10,
+      "where": {
+        "weapon": "u2050.Weapon_AaGun"
+      },
+      "minTick": 2705,
+      "maxTick": 2900
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "count": 0,
+      "where": {
+        "source": "r"
+      },
+      "minTick": 2705,
+      "maxTick": 2900
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 1,
+      "where": {
+        "victim": "n"
+      },
+      "minTick": 2745,
+      "maxTick": 2895
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "80171575",
+      "64ea5189",
+      "e55ee127",
+      "6d852ca2",
+      "f93bf6fe",
+      "233329af",
+      "b5dcf0af",
+      "f13f9b1d",
+      "b9a089fd",
+      "e060aed9",
+      "7a33c8a8",
+      "ea8f59a2",
+      "cd948fab",
+      "abc360a4",
+      "196aa655",
+      "fab09c7b",
+      "cfbd5ecf",
+      "6cb5d4d1",
+      "1d2b4b3d",
+      "f78968d3",
+      "18650538",
+      "0ace2d91",
+      "c3c9171d",
+      "52099b0c",
+      "89d5077c",
+      "cf14016c",
+      "000eef27",
+      "d6c50067",
+      "a5c6d5ef",
+      "14df7c9f",
+      "99e61b7a",
+      "7aa12d85",
+      "173a9694",
+      "d7d2af43",
+      "e0194832",
+      "d13ffa83",
+      "d0e733ad",
+      "9b9bb91e",
+      "b4f7aad4",
+      "824c72da",
+      "7d9fb7f7",
+      "5db519a0",
+      "d509cc2f",
+      "1e3ea84f",
+      "b231857c",
+      "d9fe9cba",
+      "6b60885d",
+      "6f98882f",
+      "df33fcfa",
+      "66316f1c",
+      "77f52380",
+      "05a8002a",
+      "c9cd939f",
+      "61adc415",
+      "a0934361",
+      "be41d37c",
+      "dd17cf29",
+      "e612251f",
+      "94f88c9c",
+      "751a93f7",
+      "41f32d4c",
+      "b4149864",
+      "66cf783a",
+      "5fac1005",
+      "156ad373",
+      "15520ce2",
+      "9fb1f730",
+      "436ae737",
+      "38409bb8",
+      "b5594ebe",
+      "0270d7b4",
+      "8c2e267e",
+      "71c36ccf",
+      "acd8a59d",
+      "f57fa58b",
+      "4aec8d9f",
+      "8cbe097b",
+      "f8db631d",
+      "f31f1437",
+      "324193f1",
+      "57986838",
+      "c74addee",
+      "7c87fdb8",
+      "c51b3dd2",
+      "94ecd975",
+      "f95f5258",
+      "6afc2ee2",
+      "3ae127a4",
+      "bcd15a95",
+      "00a877b7",
+      "8039649f",
+      "da96b450",
+      "cece7165",
+      "a4db8bc6",
+      "ee978b76",
+      "64bef7a2",
+      "139a3d0f",
+      "9084536f",
+      "092e566f",
+      "9835cd51"
+    ]
+  }
+}

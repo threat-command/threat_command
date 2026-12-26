@@ -1,0 +1,206 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.null-directive-power-flush",
+  "description": "FI-5c, done-when T11: the take is given back when the Tap ends. The Mite takes 3 of the plant's 6 until tick 600, when Argent's Cipher (no upgrade bought) walks up to the plant and kills the Tap: consumption 3 at tick 590 and 0 at the end, the Null Directive's supply 3 and 0. Fails when a flushed Tap keeps taking the power.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "b",
+      "pos": [
+        1300,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "mite"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    },
+    {
+      "tick": 600,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "cipher"
+      ],
+      "to": [
+        900,
+        480
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 590
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 3,
+      "atTick": 590
+    },
+    {
+      "check": "alive",
+      "ref": "mite",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "flushed"
+      }
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 0
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 6
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "daba2812",
+      "dfff30ad",
+      "305e92e0",
+      "02faa737",
+      "93b4b3e5",
+      "51afc3d1",
+      "6caef35b",
+      "b740c1cb",
+      "2d922640",
+      "31170a18",
+      "1cc32658",
+      "a39530c8",
+      "08c8d1c8",
+      "66599a20",
+      "a5537a90",
+      "dfb58e63",
+      "540b1ab5",
+      "5b7526e9",
+      "f50bd890",
+      "2218a71a",
+      "ac8a72be",
+      "6e0a5e8e",
+      "1235c11f",
+      "381323cf",
+      "9b421809",
+      "03e71d2b",
+      "76315321",
+      "95e803e4",
+      "302e527a",
+      "8e73d31b",
+      "47afdc45",
+      "df7861dd",
+      "1b6171db",
+      "c85487fa",
+      "fa1a023e",
+      "f677a274",
+      "812b7898",
+      "d3892aaf",
+      "80fdfc52",
+      "edc24af0",
+      "2039ece8",
+      "56bf692e",
+      "dea57eb1",
+      "e1029d37",
+      "ee7d5ea7",
+      "c7ba4245",
+      "e4bbdaa1",
+      "6b429757",
+      "d731865a",
+      "7204e3c9",
+      "55826b36",
+      "278a1f06",
+      "3da61633",
+      "aa1e7f30",
+      "17fd168b",
+      "58e18f6a",
+      "5470d53c",
+      "c11f28d0",
+      "83fc39da",
+      "7db8c589"
+    ]
+  }
+}

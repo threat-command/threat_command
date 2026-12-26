@@ -1,0 +1,185 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "zh.m7-crusader-cost-base",
+  "description": "The base twin of m7-crusader-cost: no overlay, the Crusader costs 900. BASIS (stock INI values, plan fact F11): zh.AmericaTankCrusader costs 900 and builds in 10 s = 300 frames; the gate overlay (content/overlays/m7-gate.json) sets its cost to 675. The USA has $2,700, a completed war factory (needs 1 power) and a power plant (produces 5): full power. Four Crusaders are ordered at tick 1 and each is paid when queued: floor(2700 / 900) = 3 queue at 900 (the 4th order is refused cannotAfford, money 0), and all 4 queue at 675 (4 x 675 = 2,700, money 0). The war factory door opens for 3250 ms = 98 ticks and a unit takes 300 + 98 + 1 = 399 ticks from one to the next (the cycle of the synthetic m5-a-factory-rally: 300 frames then the door), so the Crusaders exist on ticks 399, 798, 1197 and 1596. At 900: 3 Crusaders queue (money 0 from tick 2) and exist on ticks 399, 798 and 1197; there are 3 at the end of the run (tick 1650).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ],
+      "money": 2700
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        600,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.AmericaTankCrusader",
+      "count": 4
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "03fd111f",
+      "4fbb9a30",
+      "1c4c6502",
+      "6a06eab0",
+      "e2761bf1",
+      "941d7cd2",
+      "d08c5e71",
+      "6bd3e010",
+      "6996333a",
+      "460787c8",
+      "4b0ed034",
+      "14fd3d8e",
+      "d4bbd0a6",
+      "09bf4b39",
+      "26af039f",
+      "caa2dd6d",
+      "7d38449d",
+      "f65e8879",
+      "990b5623",
+      "acd4bf85",
+      "da4160bb",
+      "3eaefe00",
+      "62728d6e",
+      "317743de",
+      "e92cc469",
+      "bb9c2984",
+      "7acac7b7",
+      "f2ab9781",
+      "6c278c69",
+      "2e7c8dbf",
+      "236ba930",
+      "3c53591d",
+      "af88b5ca",
+      "78512d1a",
+      "e8ad18b6",
+      "3735d111",
+      "11356ad7",
+      "559e9969",
+      "aa94f9d5",
+      "0a1ef2bc",
+      "89c57785",
+      "df3e1d79",
+      "3d63eaef",
+      "9f144f74",
+      "57c6f86e",
+      "35e69199",
+      "576ead42",
+      "c1082d05",
+      "c9efb955",
+      "51d67e80",
+      "8486c6e5",
+      "0195af18",
+      "30481886",
+      "fe28077d",
+      "ec2fde83"
+    ]
+  },
+  "run": {
+    "maxTicks": 1650
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 0,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 2,
+      "max": 2,
+      "atTick": 798
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 3
+    }
+  ]
+}

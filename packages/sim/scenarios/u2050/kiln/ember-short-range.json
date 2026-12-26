@@ -1,0 +1,112 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.ember-short-range",
+  "description": "FI-6b-1 proof (the Ember is a short-range mortar): a Kiln Ember stands 330 units from an unarmed Argent Hush and is ordered to attack it at tick 1. BASIS: the mortar reaches 240, not the 360 of the old artillery; it must drive closer before its first shot. It fires no shot in ticks 0..30 and fires in ticks 31..400. Fails when the range is the old 360 (it fires at once).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 67,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "em",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hu",
+      "template": "u2050.Hush",
+      "owner": "b",
+      "pos": [
+        830,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em"
+      ],
+      "target": "hu"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "em"
+      },
+      "maxTick": 30,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "em"
+      },
+      "minTick": 31,
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "453f0fa1",
+      "87719dbd",
+      "b0cb352d",
+      "8ef8996f",
+      "efa671de",
+      "3459b7bf",
+      "face3b6a",
+      "0863748f",
+      "5bef0807",
+      "b578102f",
+      "c0d31b0f",
+      "0213c9d6",
+      "e7cb6107"
+    ]
+  }
+}

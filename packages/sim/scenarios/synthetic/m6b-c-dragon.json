@@ -1,0 +1,113 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-dragon",
+  "description": "A Dragon-like flame tank (fxc.Dragon: weapon with ProjectileStreamName fxc.FlameStream, a dumb flame bolt every 100 ms = 3 ticks) is ordered at tick 5 to attack a China building 100 away. BASIS (ProjectileStreamUpdate.cpp:73-153): one stream object exists for the firer while its bolts fly; the tank is killed at tick 100 and the stream dies once its last bolt is gone and its owner is: one stream at tick 60, none at tick 300. Follow-up to Milestone 6b (projectile collision): each bolt now explodes on the building (a weapon with no ProjectileCollidesWith hits structures) from tick 26, so the building burns where it used to be passed through; the stream's life, which this scenario pins, is unchanged. The real-data twin is zh/m6b-c-dragon.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dragon",
+      "template": "fxc.Dragon",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "dragon"
+      ],
+      "target": "bld"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "dragon"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 320
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.FlameStream",
+      "min": 1,
+      "max": 1,
+      "atTick": 60
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.FlameStream",
+      "min": 0,
+      "max": 0,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "524358a3",
+      "c884618a",
+      "a526a4ed",
+      "f2723262",
+      "2c8d63c0",
+      "afa6b4be",
+      "ee7dd8ac",
+      "66c25e8a",
+      "6d31d73c",
+      "af06948e"
+    ]
+  }
+}

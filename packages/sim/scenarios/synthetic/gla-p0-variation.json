@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-p0-variation",
+  "description": "Build variations (EA ThingFactory::newObject draws one variation, ThingFactory.cpp:310-317). BASIS: six fxg.Technical are placed; each is created as one of its three chassis, so no object of the parent template exists (exists count 0) and six objects were created (event count 6). Which chassis each took is pinned by the recorded hashes (the logic stream decides), not by an expectation.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t1",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        140,
+        100
+      ]
+    },
+    {
+      "ref": "t3",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        180,
+        100
+      ]
+    },
+    {
+      "ref": "t4",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        220,
+        100
+      ]
+    },
+    {
+      "ref": "t5",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        260,
+        100
+      ]
+    },
+    {
+      "ref": "t6",
+      "template": "fxg.Technical",
+      "owner": "gla",
+      "pos": [
+        300,
+        100
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 30
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxg.Technical",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 6
+    },
+    {
+      "check": "count",
+      "owner": "gla",
+      "min": 6,
+      "max": 6
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5afe3e3d"
+    ]
+  }
+}

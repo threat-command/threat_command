@@ -1,0 +1,186 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-refit-flak-pod",
+  "description": "Fray scrap refit, card C3 (the Flak Pod): a Kiln Ram is destroyed at tick 5 and leaves a wreck of 157 scrap (object 5). The Tinker (a) gathers it (the Tinker is the only scrap source here; there is no Chop Shop). At tick 700 the Rattler (a), 60 from the Tinker, is fitted with the Flak Pod (100 scrap) where it stands: scrap 157 - 100 = 57. A Kiln Ferry (an aircraft, 100 north of the Rattler) is in the air from the start. Until the Flak Pod is fitted the Rattler's cannon does not reach it: nothing damages the Ferry before tick 700. From tick 700 the Rattler shoots it with the flak gun beside its cannon. Fails when the Flak Pod is not fitted by a Tinker (no 57 scrap left), when the Rattler never fires at the Ferry, or when the Rattler's cannon hits the aircraft before the refit.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 131,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rattler",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ferry",
+      "template": "u2050.Ferry",
+      "owner": "b",
+      "pos": [
+        500,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#5"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rattler"
+      ],
+      "kit": "u2050.Upgrade_FlakPod"
+    }
+  ],
+  "run": {
+    "maxTicks": 820
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 57,
+      "atTick": 710
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ferry"
+      },
+      "maxTick": 699,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rattler"
+      },
+      "minTick": 700,
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ferry"
+      },
+      "minTick": 700,
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "62ae3a4b",
+      "c82f6e2e",
+      "e2310795",
+      "38cae6ad",
+      "2b03e2b0",
+      "b0819b73",
+      "dd68d8ad",
+      "2d4aaee9",
+      "2c0bcda2",
+      "68e8621e",
+      "35438a13",
+      "9360968d",
+      "43453705",
+      "427d2ff6",
+      "bb159b96",
+      "30c3d223",
+      "d0379762",
+      "5b903762",
+      "5e2aea71",
+      "86995907",
+      "22863e62",
+      "a9b96b30",
+      "2f6083f9",
+      "60b40e66",
+      "4c7f1a82",
+      "294d0cb8",
+      "293421ac"
+    ]
+  }
+}

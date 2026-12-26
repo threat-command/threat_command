@@ -1,0 +1,242 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-cache-relocate",
+  "description": "FI-6c-13a proof (Caravans, docs/components/pack-unpack.md): a Fray Cache is told to pack at tick 2 and stands as a Caravan 6 s later (no Caravan at tick 170, there at tick 190; 30 ticks a second). The Caravan drives 800 at the slow wheels speed of 48 units a second (about 17 s, so it has arrived by tick 800) and is told to unpack at tick 900: it is a Cache 6 s later, at the far place, and a Tinker's dock order to it at tick 1100 is accepted (no command refused; the sim has no Fray supply truck, so a delivery itself is not shown). The Cache made its free Tinker when it was built, and the unpack makes no second one (two Tinkers at tick 1090: the first and the free one). Fails when the Caravan has no unpack component: no Cache at tick 1090.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 91,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 2000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ca",
+      "template": "u2050.Cache",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "tk",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        700,
+        640
+      ],
+      "boxes": 4
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CachePack"
+    },
+    {
+      "tick": 210,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "ca"
+      ],
+      "to": [
+        1400,
+        600
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CaravanUnpack"
+    },
+    {
+      "tick": 1100,
+      "player": "f",
+      "type": "dock",
+      "objects": [
+        "tk"
+      ],
+      "target": "ca"
+    }
+  ],
+  "run": {
+    "maxTicks": 1400
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 1,
+      "max": 1,
+      "atTick": 150
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 170
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 190
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 190
+    },
+    {
+      "check": "position",
+      "ref": "ca",
+      "near": [
+        1400,
+        600
+      ],
+      "within": 40,
+      "byTick": 900
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 1070
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 1070
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 1,
+      "max": 1,
+      "atTick": 1090
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 1090
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Tinker",
+      "min": 2,
+      "max": 2,
+      "atTick": 1090
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "max": 0
+    },
+    {
+      "check": "position",
+      "ref": "ca",
+      "near": [
+        1400,
+        600
+      ],
+      "within": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4cb93db6",
+      "1978c57f",
+      "81137919",
+      "3057019f",
+      "147b5cd1",
+      "8c5bcaff",
+      "466aaab6",
+      "145aa643",
+      "ab04123d",
+      "8a3b232b",
+      "c264e0d6",
+      "0b7f0e96",
+      "d7bd783d",
+      "0e9e48f4",
+      "1898f0a8",
+      "215dc9a8",
+      "d9f7920f",
+      "3692b47d",
+      "a891551d",
+      "92ee13af",
+      "64f540f0",
+      "91907084",
+      "bb4b6b74",
+      "497f491c",
+      "7ecddb25",
+      "a1088b01",
+      "ec0f0b2c",
+      "1b675e9b",
+      "cec87075",
+      "0a05987d",
+      "a910eac0",
+      "f63cb89d",
+      "d88507c7",
+      "8db3b6c0",
+      "798247ae",
+      "487ad4cc",
+      "96ddc23c",
+      "059893a5",
+      "7c5ee155",
+      "65907b9d",
+      "59fcfa1f",
+      "7586696a",
+      "b077c37b",
+      "bd76bf43",
+      "935bc3e7",
+      "a42fe98f"
+    ]
+  }
+}

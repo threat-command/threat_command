@@ -1,0 +1,305 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.fray-disable-cycle",
+  "description": "FI-5b, done-when T8: a Fray Wire in an Argent Fusion Plant disables it for 60 s, lets it work for 90 s, disables it again, while the Wire stays: the plant is disabled at tick 600, working at 3000 and 4000, disabled again at 5000 (the second phase opens at 4500). Fails when the cycle does not repeat or the pauses are the wrong length.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w",
+      "template": "u2050.Wire",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "w"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 5200
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 5
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 1700
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 2000
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 4300
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 5000
+    },
+    {
+      "check": "alive",
+      "ref": "w",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fefdadbe",
+      "48c539af",
+      "60cb6733",
+      "390df553",
+      "850fc047",
+      "4eb02e9b",
+      "ee8809f7",
+      "efc6e803",
+      "3076c8e9",
+      "333fb47f",
+      "b9ce78ad",
+      "9bcada93",
+      "cfd4bc41",
+      "070d0a47",
+      "99cec4c5",
+      "963e20c3",
+      "756e6fc7",
+      "9dd50381",
+      "caeba8b6",
+      "de8757bb",
+      "dbc5cee8",
+      "78ca2c85",
+      "41f4ff5a",
+      "2e4b50c7",
+      "8f367d64",
+      "c3350151",
+      "78affd32",
+      "1185b2d3",
+      "7d826554",
+      "27141ff5",
+      "0aafef2e",
+      "158f91b7",
+      "253c4a53",
+      "0053e78b",
+      "d60b2841",
+      "3f01b8a1",
+      "3dfe9c5e",
+      "3fb302ae",
+      "4938d803",
+      "0bc49333",
+      "9a1236d8",
+      "967fcce8",
+      "60d0b1e9",
+      "94e2bd5d",
+      "a1fe390e",
+      "d8bfd97a",
+      "16919bcb",
+      "c26458af",
+      "571981d3",
+      "e5c23da4",
+      "a3b45eeb",
+      "279b9255",
+      "aa90ea85",
+      "68c2a9aa",
+      "dfffa0ca",
+      "678b2d97",
+      "82b78657",
+      "3328f1b4",
+      "e1467d44",
+      "46f00cb9",
+      "985a4b35",
+      "80decec6",
+      "c6deb542",
+      "e994a850",
+      "fd7f6b04",
+      "c9f6d5d0",
+      "028e836e",
+      "0d61479b",
+      "b0560e30",
+      "dea133a0",
+      "78aac900",
+      "310d1940",
+      "8b7c981e",
+      "298751ee",
+      "0a011fde",
+      "d7a5756e",
+      "dd13036c",
+      "0657ee58",
+      "af86ee74",
+      "2f0d0838",
+      "af9e1a48",
+      "522d0e9a",
+      "43c9bc26",
+      "a74d947a",
+      "6ad2f69b",
+      "71abff14",
+      "9d06dc54",
+      "a8ea01dc",
+      "9787144c",
+      "6a54638a",
+      "8026447a",
+      "db3875e2",
+      "31254702",
+      "24628b04",
+      "94313098",
+      "e5b235d4",
+      "95e19890",
+      "20c141c8",
+      "90faaa9a",
+      "a44fa016",
+      "9fe80c62",
+      "383824a7",
+      "600730b0",
+      "00d77778",
+      "887fc840",
+      "543c8c98",
+      "fe81f84e",
+      "afb39346",
+      "a7509c9e",
+      "e4753536",
+      "ccc7b8ac",
+      "b2e59290",
+      "fa3b1b34",
+      "2921b3b0",
+      "b74a6368",
+      "45c347e2",
+      "ae097046",
+      "bb993b92",
+      "0328783b",
+      "ac6ccacc",
+      "6ec13054",
+      "5acf7a54",
+      "228325dc",
+      "6cf3ae22",
+      "40cd633a",
+      "fa2af37a",
+      "15f726f2",
+      "aad45d84",
+      "8ec4ff40",
+      "c796d294",
+      "9236a7b8",
+      "e35d4d38",
+      "4c4aa162",
+      "d49b7f66",
+      "184e49aa",
+      "5619ede6",
+      "85ec6b9e",
+      "4faf6fee",
+      "89846236",
+      "60098b76",
+      "c786dd3e",
+      "883d75ae",
+      "ef19e3c6",
+      "e8209566",
+      "08e4ccfd",
+      "dabaa098",
+      "53a11c14",
+      "24edf808",
+      "61a6b13c",
+      "988677e8",
+      "a67a4244",
+      "d2272279",
+      "a764fa8b",
+      "911e2dec",
+      "beb4f74e",
+      "b94cb738",
+      "c76407ba",
+      "59752544",
+      "6379d316",
+      "551c8510",
+      "a4346f62",
+      "9179b351",
+      "af9ff4d9",
+      "b59d814f",
+      "25fb1c55",
+      "63a7b15b",
+      "a78fa211",
+      "0f6cce47",
+      "d66c7fed",
+      "b2d45193",
+      "32dc63d0",
+      "5cc404c6",
+      "33615b74"
+    ]
+  }
+}

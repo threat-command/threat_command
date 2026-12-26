@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.talon-air",
+  "description": "Skyward U1: Talons shoot down an aircraft. Three Argent Talons (each two air-to-air missiles of 48) are ordered at a Kiln Flint (280 health) 400 away. Six missiles of 48 are 288, so the Flint falls and no Talon takes damage (the Flint's thermite pods hit ground only). Fails when the Talon's missile cannot target aircraft (nothing fires, the Flint lives) or the nose gun is used against an aircraft.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 61,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t1",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        600,
+        640
+      ]
+    },
+    {
+      "ref": "t3",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        600,
+        680
+      ]
+    },
+    {
+      "ref": "flint",
+      "template": "u2050.Flint",
+      "owner": "b",
+      "pos": [
+        1000,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "target": "flint"
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "u2050.Weapon_TalonMissile",
+        "slot": "primary"
+      },
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "u2050.Weapon_TalonGun"
+      },
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "flint",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "t1",
+      "min": 150,
+      "max": 150
+    },
+    {
+      "check": "health",
+      "ref": "t2",
+      "min": 150,
+      "max": 150
+    },
+    {
+      "check": "health",
+      "ref": "t3",
+      "min": 150,
+      "max": 150
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b661b3ef",
+      "29bc7492",
+      "246cfb0b",
+      "30b5e252",
+      "80537134",
+      "edf6e7e3",
+      "c8209b26",
+      "b100eecd",
+      "1aec15d8",
+      "3113e4fb",
+      "65f18db5",
+      "274a3ffb",
+      "5d115f27",
+      "c8ddd648",
+      "e74eab69",
+      "2605ad07",
+      "bb6701cb",
+      "a1356a70",
+      "f865cd99",
+      "c4f332a0"
+    ]
+  }
+}

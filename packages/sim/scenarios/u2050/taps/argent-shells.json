@@ -1,0 +1,211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.argent-shells",
+  "description": "FI-5c, done-when T9: an Argent Cipher inside a Kiln Depot makes the Argent Command Hub shell it, one shell every 300 ticks (10 s) from 300 ticks after the Cipher is in (it walks in by about tick 115, so the first shell leaves at 415 and lands at 474), the shell flying from the Hub (600 away): none has landed by tick 450, 6 by tick 2000, 7 by 2400. The impact points (within 80 of the Depot, at least two distinct) are checked by packages/sim/tests/tap/shell.test.ts, which the scenario language cannot say. Fails when the Hub shells nothing, shells at the wrong rate, or the Tap does nothing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "cipher"
+      ],
+      "target": "depot",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_TapCannon"
+      },
+      "count": 0,
+      "maxTick": 450
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_TapCannon"
+      },
+      "count": 6,
+      "maxTick": 2000
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_TapCannon"
+      },
+      "count": 7,
+      "maxTick": 2400
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "cipher",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "hub",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fef28c94",
+      "3fe12aca",
+      "f9a5e111",
+      "3ed0691b",
+      "025d2a77",
+      "2ae44abd",
+      "54c6a4f3",
+      "ca702b2c",
+      "02e11762",
+      "2b4e5707",
+      "570fdd44",
+      "1503dbe4",
+      "bd49cc4c",
+      "78d19a3d",
+      "0599058b",
+      "1fafb5cc",
+      "892ade40",
+      "c8f81609",
+      "0ec30cce",
+      "c6faafc0",
+      "50e71c56",
+      "c6018182",
+      "0b69aad0",
+      "85647fc2",
+      "047b8ae8",
+      "21579eec",
+      "f98c0001",
+      "00b2d9fb",
+      "ae202711",
+      "49e3c42b",
+      "f1fea08d",
+      "9bb31aa7",
+      "9c3dea39",
+      "88d0ae50",
+      "011d3fa3",
+      "89a0128d",
+      "d57921aa",
+      "3eb168f6",
+      "2e860c02",
+      "485bb2ae",
+      "a63135b6",
+      "5d9f924a",
+      "d2f76354",
+      "684a53ad",
+      "092bb393",
+      "9441cecd",
+      "8e17938c",
+      "6f522ba9",
+      "d4830e3c",
+      "1b59e001",
+      "a1c0c0cc",
+      "27108aab",
+      "49c365db",
+      "b2dc82be",
+      "ff454d38",
+      "5dd9ec18",
+      "67bdb834",
+      "009a6b41",
+      "5ec265b5",
+      "a2db28af",
+      "25888a73",
+      "c31a2b5f",
+      "53e6a973",
+      "9927c0ae",
+      "6e3c0f5f",
+      "ca775423",
+      "c59e548d",
+      "39a90bd7",
+      "24128bec",
+      "101f9218",
+      "d23250e1",
+      "a46c7e15",
+      "b0e6bb2e",
+      "2479fafa",
+      "023252ec",
+      "a34924dc",
+      "88b1f2c2",
+      "ea589e15",
+      "37672584",
+      "b3d93df8"
+    ]
+  }
+}

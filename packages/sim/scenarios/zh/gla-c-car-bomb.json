@@ -1,0 +1,161 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-car-bomb",
+  "description": "A Terrorist turns a civilian car into a car bomb (ConvertToCarBombCrateCollide, requiredKindOf vehicle; the Taxi has the weapon set \"carBomb\" with SuicideCarBomb). BASIS: the Terrorist (gla) walks 100 to the neutral CarTaxiCab01 and on contact (within 250 ticks) the car is gla's with the weapon-set flag carBomb on and the Terrorist is gone (one carBombMade event). The second Taxi belongs to USA, an enemy: the button takes neutral and allied targets only, so a second Terrorist ordered at it is refused (one commandRejected) and the car stays USA's.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "zh.FactionCivilian",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t",
+      "template": "zh.GLAInfantryTerrorist",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "car",
+      "template": "zh.CarTaxiCab01",
+      "owner": "civ",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "zh.GLAInfantryTerrorist",
+      "owner": "gla",
+      "pos": [
+        600,
+        1000
+      ]
+    },
+    {
+      "ref": "enemycar",
+      "template": "zh.CarTaxiCab01",
+      "owner": "usa",
+      "pos": [
+        700,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "t"
+      ],
+      "target": "car",
+      "kind": "carBomb"
+    },
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "t2"
+      ],
+      "target": "enemycar",
+      "kind": "carBomb"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "car",
+      "is": "gla",
+      "atTick": 250
+    },
+    {
+      "check": "setFlag",
+      "ref": "car",
+      "set": "weapon",
+      "flag": "carBomb",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "carBombMade",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "t",
+      "is": false
+    },
+    {
+      "check": "owner",
+      "ref": "enemycar",
+      "is": "usa"
+    },
+    {
+      "check": "alive",
+      "ref": "t2",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d7a25f39",
+      "457a5e52",
+      "8796a939",
+      "e1300593",
+      "a128164a",
+      "e96c9f12",
+      "a4070273",
+      "768466d9",
+      "423af436",
+      "94d4a928"
+    ]
+  }
+}

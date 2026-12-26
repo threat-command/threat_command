@@ -1,0 +1,279 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.low-power-rotary-turret",
+  "description": "Kiln Rotary Turret on the power grid (review 2050 section 3.3: \"draws 0 power and lacks powered (never affected by power cuts)\"; the claim is true on the shipped rules). The turret draws 1 power and is a powered structure, like the Argent Interceptor. A Fusion Furnace makes 6; the turret alone draws 1. At tick 600 three Kiln structures finish (Assembly Plant, Airstrip, Forge Works, 2 each), so the base draws 7: a brown-out. Kiln has no brown-out tiers, so every powered object goes offline: the turret is disabled and does not fire at the Argent Depot 100 away. At tick 1200 the three are destroyed and the grid is back in balance: the turret is enabled and fires again.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "k",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "ff",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "k",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "k",
+      "pos": [
+        100,
+        300
+      ],
+      "complete": false
+    },
+    {
+      "ref": "as",
+      "template": "u2050.Airstrip",
+      "owner": "k",
+      "pos": [
+        100,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "fw",
+      "template": "u2050.ForgeWorks",
+      "owner": "k",
+      "pos": [
+        100,
+        700
+      ],
+      "complete": false
+    },
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "e",
+      "pos": [
+        600,
+        900
+      ]
+    },
+    {
+      "ref": "dp",
+      "template": "u2050.Depot",
+      "owner": "e",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 600,
+      "player": "k",
+      "type": "debug.complete",
+      "objects": [
+        "ap",
+        "as",
+        "fw"
+      ]
+    },
+    {
+      "tick": 1200,
+      "player": "k",
+      "type": "debug.kill",
+      "objects": [
+        "ap",
+        "as",
+        "fw"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "k",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 590
+    },
+    {
+      "check": "player",
+      "player": "k",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "k",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 590
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rt"
+      },
+      "minTick": 1,
+      "maxTick": 599,
+      "count": 114
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rt"
+      },
+      "minTick": 600,
+      "maxTick": 1199,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "rt"
+      },
+      "minTick": 1200,
+      "maxTick": 1800,
+      "count": 121
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2ffc6302",
+      "ca3a665f",
+      "5de667f9",
+      "8fde316e",
+      "62cac64f",
+      "b5eb20cf",
+      "3e19def7",
+      "68edb340",
+      "bad93609",
+      "7cbdec58",
+      "5ceb1cd2",
+      "b1a4c06c",
+      "67ebb1d8",
+      "7cb379be",
+      "d98cc2e4",
+      "7c3d54ee",
+      "5353ee49",
+      "ba9a51c5",
+      "63e48fc4",
+      "fa24abf8",
+      "ab9f7b0f",
+      "d5db2d1e",
+      "94654bdb",
+      "5e5e6978",
+      "e4b19c61",
+      "917f0b7d",
+      "5177219c",
+      "5e06cc2f",
+      "04ae54ba",
+      "06872189",
+      "a093a275",
+      "0368fcc4",
+      "64bf24a4",
+      "a693cf8b",
+      "624f088a",
+      "c424f50b",
+      "b85ba02d",
+      "17ff899a",
+      "740d2210",
+      "3bf015a1",
+      "383e56cf",
+      "e0e14157",
+      "65229d00",
+      "9e9b90bf",
+      "9ea4f493",
+      "52d3e0ee",
+      "b9834518",
+      "3cf3b26c",
+      "84cab25e",
+      "149c20eb",
+      "3ce3a3af",
+      "e6341631",
+      "9b69d03e",
+      "fa34ee4d",
+      "8d219491",
+      "52a450e3",
+      "a9b74782",
+      "bfcab2e2",
+      "67865fea",
+      "07495209"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-d-skirmish-start",
+  "description": "Skirmish start on Tournament Desert (plan 3.9 and 6.13, EA GameLogic::startNewGame). USA at start position 1 and China at start position 2, each with the faction's starting building at its start waypoint and its starting dozer in the ring 0.7 to 1.3 times the building's bounding-sphere radius around the point half a radius south of the start; 10,000 money each (GameData DefaultStartingCash); the map's structures, supply sources and units become objects and its trees stay scenery. ALL NUMBERS ARE TYPED BY HAND from the map and the stock data: start waypoints Player_1_Start (1004.83, 583.63) and Player_2_Start (1010.81, 2102.69) from the map file; command center geometry USA box 60 x 70 x 49 (radius sqrt(60^2 + 70^2 + 24.5^2) = 95.4, ring 66.8 to 124.0 around (1004.83, 535.9)) and China box 60 x 63 x 36 (radius 88.8, ring 62.2 to 115.4 around (1010.81, 2058.3)); the map holds 4 SupplyDock, 12 SupplyPileSmall, 4 CivilianBunker01, 2 TechOilDerrick and 74 TreeDogwood3 placements. 36 of the 580 placements are spawned (structures, supply sources, vehicles); the other 544 stay with the client. The start dozers come out of findPositionAround, so only the ring bound is checked here.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 1,
+  "map": {
+    "stockMap": "zh.tournament-desert"
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [],
+  "skirmish": {
+    "map": "zh.tournament-desert",
+    "spawnMapObjects": true,
+    "players": [
+      {
+        "id": "usa",
+        "faction": "zh.FactionAmerica",
+        "start": 1
+      },
+      {
+        "id": "china",
+        "faction": "zh.FactionChina",
+        "start": 2
+      }
+    ]
+  },
+  "commands": [],
+  "run": {
+    "maxTicks": 30
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaCommandCenter",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaVehicleDozer",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaCommandCenter",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaVehicleDozer",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 10000,
+      "atTick": 1
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 10000,
+      "atTick": 1
+    },
+    {
+      "check": "position",
+      "ref": "usa.start",
+      "near": [
+        1004.83,
+        583.63
+      ],
+      "within": 1,
+      "byTick": 1
+    },
+    {
+      "check": "position",
+      "ref": "china.start",
+      "near": [
+        1010.81,
+        2102.69
+      ],
+      "within": 1,
+      "byTick": 1
+    },
+    {
+      "check": "position",
+      "ref": "usa.unit1",
+      "near": [
+        1004.83,
+        535.9
+      ],
+      "within": 126,
+      "byTick": 1
+    },
+    {
+      "check": "position",
+      "ref": "china.unit1",
+      "near": [
+        1010.81,
+        2058.3
+      ],
+      "within": 116,
+      "byTick": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.SupplyDock"
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.SupplyPileSmall"
+      },
+      "count": 12
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.CivilianBunker01"
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.TechOilDerrick"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.TreeDogwood3"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "be52fdc2"
+    ]
+  }
+}

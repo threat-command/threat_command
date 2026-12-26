@@ -1,0 +1,426 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.hackers-immune",
+  "description": "P4: hackers inside the Command Hub cannot be killed. Three enemy Rams shoot the Hub (its health falls, no hacker is hurt); a debug kill of a hacker inside is refused; when the Hub itself is killed the hackers come out alive (damagePercentToUnits 0); a hacker in the open is an ordinary unit and a debug kill of it works. The hack uplink is owned from the start (the purchase has its own scenarios: unlock-*).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    },
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        200,
+        400
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        560,
+        400
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        560,
+        440
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        560,
+        480
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 100,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 220,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "to": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "h1"
+      ]
+    },
+    {
+      "tick": 400,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 500,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "h2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "hq",
+      "field": "health",
+      "min": 1,
+      "max": 2199,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h1",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h2",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h3",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h4",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h5",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 215
+    },
+    {
+      "check": "contained",
+      "ref": "h1",
+      "in": "hq",
+      "is": true,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "h1",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 310
+    },
+    {
+      "check": "contained",
+      "ref": "h1",
+      "in": "hq",
+      "is": true,
+      "atTick": 310
+    },
+    {
+      "check": "contained",
+      "ref": "h1",
+      "in": "hq",
+      "is": false,
+      "atTick": 460
+    },
+    {
+      "check": "object",
+      "ref": "h1",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 460
+    },
+    {
+      "check": "object",
+      "ref": "h2",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 460
+    },
+    {
+      "check": "object",
+      "ref": "h3",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 460
+    },
+    {
+      "check": "object",
+      "ref": "h4",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 460
+    },
+    {
+      "check": "object",
+      "ref": "h5",
+      "field": "health",
+      "min": 90,
+      "max": 90,
+      "atTick": 460
+    },
+    {
+      "check": "alive",
+      "ref": "hq",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "h1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "h2",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "h3",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fda65d57",
+      "aa6e9e5e",
+      "1cdbc87d",
+      "32255ce5",
+      "9cff2536",
+      "7d03aec3",
+      "58819d24",
+      "7c9df1b9",
+      "6f518961",
+      "13462709",
+      "5ba29cd7",
+      "649d3f4d",
+      "15e3a45a",
+      "21f3a7ff",
+      "0012b65a",
+      "ae763ac1",
+      "0566d5e2",
+      "b9a25b53",
+      "805c3610",
+      "d12fe91a",
+      "36ae248b",
+      "a5cbc02e",
+      "2cc973aa"
+    ]
+  }
+}

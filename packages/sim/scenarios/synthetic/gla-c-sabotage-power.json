@@ -1,0 +1,203 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-power",
+  "description": "A Saboteur takes the enemy's power away (docs/components/sabotage.md, docs/components/power-sabotage.md; EA SabotagePowerPlantCrateCollide.cpp, Energy.cpp:87). BASIS: the Saboteur walks 90 to the USA power plant and is used up on contact (T, within 150 ticks of the order at tick 3); USA is browned out for SabotagePowerDuration 30,000 ms = 900 ticks from T, so it is out of power at tick 300 and tick 900 and has it again at tick 1250 (T + 900 <= 1100). The radio (consumes 2) is disabled for the same span.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        510,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fxgc.Plant",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "radio",
+      "template": "fxg.Radio",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "plant",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 1300
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 2
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 300
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 900
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1250
+    },
+    {
+      "check": "object",
+      "ref": "radio",
+      "field": "disabled",
+      "is": true,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "radio",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1250
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "powerPlant"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "sab",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "03df509c",
+      "ab9d1f2e",
+      "83cf66c8",
+      "0fcb2cba",
+      "84e99144",
+      "08c4facd",
+      "2ea42020",
+      "9e5732a6",
+      "24c77f43",
+      "34ad01e9",
+      "03a8e23f",
+      "155d6cd5",
+      "a659b98b",
+      "a3204ab1",
+      "14b2fcc7",
+      "ab43ef9d",
+      "0cef3bd3",
+      "a33e4284",
+      "d3547ca6",
+      "fd4f1a90",
+      "387fa0e2",
+      "21af5a2c",
+      "f41e382e",
+      "93d6bf58",
+      "34517f4a",
+      "a711853b",
+      "e041399d",
+      "8e9646f7",
+      "c5994e79",
+      "de294703",
+      "331cc465",
+      "9f055db9",
+      "12e5a5b3",
+      "ea8a0cb5",
+      "83efbe2c",
+      "b8918b9a",
+      "b5d6a360",
+      "c4820ade",
+      "ced32824",
+      "95f16d52",
+      "aefebd78",
+      "f44966f6",
+      "08f4e895"
+    ]
+  }
+}

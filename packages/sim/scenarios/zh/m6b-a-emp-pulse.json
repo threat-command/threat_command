@@ -1,0 +1,246 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-a-emp-pulse",
+  "description": "The real China Command Center fires SuperweaponEMPPulse (science SCIENCE_EMPPulse owned, ReloadTime 360,000 ms = 10,800 ticks) at tick 100 at an America Crusader, an America Barracks and an America Power Plant at (1000, 1000), (1100, 1000) and (1050, 1100). INI: OCL SUPERWEAPON_EMPPulse = one ChinaJetCargoPlane with one EMPPulseBomb; the bomb spawns an EMPPulseEffectSpheroid (emp: DisabledDuration 30,000 ms = 900 ticks, Lifetime 3,000 ms = 90 ticks, EffectRadius 200). INDEPENDENT BASIS: EA EMPUpdate.cpp disables every object within 200 (3-D bounding spheres) that is not EMP-hardened, for DisabledDuration; the spheroid lives 90 ticks. The bomb lands at tick 420 (the run: released at 354); the enemy Crusader and Power Plant are disabled at tick 430 and are free again after 420 + 900 = 1,320: disabled at 1,300, enabled at 1,400. The Barracks (a faction structure, KINDOF_FS_FACTORY) is disabled the same way, but the Power Plant is NOT: EA EMPUpdate.cpp 276-279 skips a structure that is not a faction structure, and KINDOFMASK_FS (KindOf.cpp 169-182) has no FS_POWER, so a Power Plant is never disabled by an EMP pulse (the plan's \"all structures\" reading is wrong). The sphere object is gone 90 ticks after it is made. Not ready at 150 (the recharge is 10,800 ticks). RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_EMPPulse"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        1100,
+        1000
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        1050,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponEMPPulse",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.SuperweaponEMPPulse",
+      "ready": false,
+      "atTick": 150
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.EMPPulseBomb"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.EMPPulseEffectSpheroid"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 430
+    },
+    {
+      "check": "object",
+      "ref": "bar",
+      "field": "disabled",
+      "is": true,
+      "atTick": 430
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": false,
+      "atTick": 430
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1300
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1400
+    },
+    {
+      "check": "object",
+      "ref": "bar",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1300
+    },
+    {
+      "check": "object",
+      "ref": "bar",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1400
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.EMPPulseEffectSpheroid",
+      "min": 0,
+      "max": 0,
+      "atTick": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4985a9b0",
+      "c66c26a5",
+      "a70a3dd4",
+      "177b3b1e",
+      "26d694ff",
+      "baf6f731",
+      "81de9a87",
+      "dcabc8b2",
+      "863fea55",
+      "3de609ea",
+      "157050b9",
+      "72eaec14",
+      "89052eb8",
+      "ad38c49a",
+      "e052cb72",
+      "1f6353e9",
+      "7d4f2c7d",
+      "c0ee39b3",
+      "42eb05cb",
+      "c70be1c2",
+      "7993afb1",
+      "de33443c",
+      "9e2f2cff",
+      "15176aa6",
+      "a264b42d",
+      "bea89857",
+      "24032380",
+      "2ba12e9d",
+      "082bead2",
+      "8f2cdb23",
+      "d1c9ae3c",
+      "7927afa1",
+      "c3eca387",
+      "2f65898c",
+      "d8b6c46c",
+      "1867815a",
+      "b6e8e0a1",
+      "864f4fd7",
+      "c50c7a62",
+      "bb30d0f4",
+      "dd43120f",
+      "80838da9",
+      "13a788cf",
+      "4a8bfb45",
+      "600be866",
+      "c46edbe4",
+      "1d963116",
+      "369d3b2c",
+      "50bd2889",
+      "787d33f8"
+    ]
+  }
+}

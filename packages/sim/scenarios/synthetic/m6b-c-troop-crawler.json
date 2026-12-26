@@ -1,0 +1,104 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-troop-crawler",
+  "description": "A Troop Crawler-like transport (fxc.Crawler, three troopers inside, MembersGetHealedAtLifeRatio 0.5) is ordered at tick 10 to attack a China building 120 away. BASIS (AssaultTransportAIUpdate.cpp:127-333, Weapon.cpp:2519): the dummy deploy weapon fires, the transport learns its designated target, and its three healthy members (not new members: they were inside when it was made) are told to exit and attack it: three released events, and the building is hurt by the troopers' rifles.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "crawler",
+      "template": "fxc.Crawler",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "china",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "crawler"
+      ],
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 330
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "crawler"
+      },
+      "count": 3
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "health",
+      "max": 590
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "53e4d9fc",
+      "34c89ed8",
+      "f86b8de4",
+      "5d3cfdb2",
+      "73c375f8",
+      "c171ce1c",
+      "9b8b834f",
+      "8446cdb6",
+      "4d452ada",
+      "860803ee",
+      "c8aa2a60"
+    ]
+  }
+}

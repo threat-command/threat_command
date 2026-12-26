@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.kiln.bison-carries-and-moves",
+  "description": "Playtest 2026-11-28: a Bison that is carrying units stalls. A Kiln Bison takes a Static in (a light vehicle takes all four slots, so four units never fit), then is ordered 500 away at tick 150: it must end within 30 of the target with the Static still inside. A guard (it passes on the code before any change).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 65,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bs",
+      "template": "u2050.Bison",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Static",
+      "owner": "a",
+      "pos": [
+        540,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "s1"
+      ],
+      "target": "bs"
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "bs"
+      ],
+      "to": [
+        1000,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "s1",
+      "in": "bs",
+      "atTick": 140
+    },
+    {
+      "check": "contained",
+      "ref": "s1",
+      "in": "bs",
+      "atTick": 700
+    },
+    {
+      "check": "position",
+      "ref": "bs",
+      "near": [
+        1000,
+        500
+      ],
+      "within": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a8526e96",
+      "fee8395a",
+      "d3606707",
+      "a250445d",
+      "d0934c86",
+      "1c4b72a1",
+      "21accd75",
+      "ab5b7f6f",
+      "8335e0a5",
+      "936e1a4e",
+      "ca27b911",
+      "fd8df683",
+      "fa82d891",
+      "47211a9e",
+      "eecd74f4",
+      "9e99e565",
+      "8cdf797f",
+      "2d3ffc0e",
+      "9c88f3aa",
+      "936ddcc2",
+      "285237ee",
+      "0a80f820",
+      "bc2967cc"
+    ]
+  }
+}

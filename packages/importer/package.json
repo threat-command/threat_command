@@ -1,0 +1,11 @@
+{
+  "name": "@threat-command/importer",
+  "version": "0.2.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Converts Zero Hour data into engine packs (glTF, PNG, JSON). The only code that maps Zero Hour concepts to engine ones.",
+  "exports": { ".": "./src/index.ts", "./node": "./src/node/index.ts", "./forge": "./src/forge/index.ts", "./layout": "./src/packLayout.ts" },
+  "bin": { "threat-command": "./src/cli.ts" },
+  "dependencies": { "@threat-command/formats": "0.1.0", "@threat-command/packs": "0.1.0" }
+}

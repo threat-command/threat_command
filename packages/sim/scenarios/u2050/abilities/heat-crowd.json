@@ -1,0 +1,137 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.heat-crowd",
+  "description": "Kiln Heat, the crowd rule (docs/components/heat.md): two Rams (ramA, ramB, 30 apart) both fire at the Depot from tick 6, so both reach the cap at the ninth shot (tick 246) and both overheat. Each burns 12 a second from tick 276 and hands the other a share of 0.25 + 0.15 x 1 other overheated Ram nearby = 0.4, 4.8 a second: 16.8 a second to each, 11 burns = 184.8, 415 down to 230.2. A lone overheated Ram (heat-overheat) hands its neighbour only 0.25. The Depot takes 40 shots of the heat-overheat's 24.5 / 20 average: 2 x 441 = 882, 1100 down to 218. Fails when the share does not grow with the overheated neighbours (each Ram would end at 415 - 11 x 15 = 250).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramB",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramA"
+      ],
+      "target": "depot"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramB"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "ramA",
+      "min": 230.19,
+      "max": 230.21
+    },
+    {
+      "check": "health",
+      "ref": "ramB",
+      "min": 230.19,
+      "max": 230.21
+    },
+    {
+      "check": "health",
+      "ref": "depot",
+      "min": 217.99,
+      "max": 218.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b6fb38c3",
+      "71893178",
+      "073ec442",
+      "6afd359a",
+      "f3e5acdc",
+      "b3e66b8e",
+      "470d5270",
+      "8f22ebd1",
+      "134b125a",
+      "9a47b3ea",
+      "75d89e38",
+      "8fee7e09",
+      "3b8afcbb",
+      "9001876d",
+      "39391c4e",
+      "32806fcd",
+      "f19693a0",
+      "ded98eb7",
+      "648da988",
+      "e82b940b"
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.rebuild-hq-fray",
+  "description": "Report threat_command-21 (feature): once a faction's headquarters is destroyed its constructor can raise a new one. FactionFray: the Hideout is killed at tick 5, the Tinker is told to build a Hideout at tick 10 (the build menu offers it as Cmd_BuildHideout), and a complete Hideout stands by the end. Fails on rules where the headquarters is not buildable (the command is rejected).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionFray",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Tinker",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Hideout",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 2900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Hideout",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Hideout",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f1bbfd44",
+      "b4a11458",
+      "34be8a90",
+      "b72dbfaf",
+      "799f2553",
+      "0597a254",
+      "43f7c94d",
+      "5fe83cdb",
+      "f1cb88af",
+      "e3cb56af",
+      "b76a07ee",
+      "1d4dc4ef",
+      "297b4abf",
+      "30c6dd02",
+      "dc2e737e",
+      "a46660f8",
+      "1375f1c6",
+      "d0d89dda",
+      "1070f01e",
+      "5e37ca48",
+      "a5dc2241",
+      "977aa0aa",
+      "92fcc571",
+      "61e687b4",
+      "80360b8b",
+      "251f3d51",
+      "251b11c8",
+      "489906f1",
+      "03a5593c",
+      "9a2fe80f",
+      "815300ad",
+      "6afa0bd6",
+      "63eba837",
+      "47638e88",
+      "36ebd3b0",
+      "2f24b0f8",
+      "374aca5a",
+      "1cbb6ede",
+      "859efbbe",
+      "4de9227d",
+      "c7f36456",
+      "1b343815",
+      "632a9eec",
+      "c93b60b7",
+      "27d3fcaf",
+      "4806ad5a",
+      "5c209cd0",
+      "fb82e533",
+      "4e75e074",
+      "477e1d0e",
+      "70b36910",
+      "b4d17004",
+      "be10297a",
+      "0b6e836f",
+      "bf767518",
+      "132914ef",
+      "20f281e1",
+      "4a648f54",
+      "4b124fb6",
+      "8e45bb60",
+      "f50e348e",
+      "a83e04fb",
+      "e05e4db9",
+      "6b11138e",
+      "82fb1861",
+      "743f22de",
+      "cbefd42e",
+      "68d78008",
+      "9777b346",
+      "bbd30b10",
+      "ed6ae7f5",
+      "ba58147b",
+      "29443a3e",
+      "30908604",
+      "bdeb06d2",
+      "623cfe80",
+      "314c3996",
+      "d886c1d8",
+      "84fbd8ba",
+      "45da6974",
+      "fb29c046",
+      "16db14ce",
+      "30c14ec8",
+      "6449bc2a",
+      "f072617c",
+      "22ae3214",
+      "e5f67df5",
+      "859306a3",
+      "9c71d661",
+      "e05918bc",
+      "0bc089a2",
+      "5e4625e0",
+      "cec4902e",
+      "a0375a58",
+      "db805242",
+      "bb42208c"
+    ]
+  }
+}

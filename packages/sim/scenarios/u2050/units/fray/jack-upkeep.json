@@ -1,0 +1,229 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.jack-upkeep",
+  "description": "FI-6c-3 proof (upkeep follows the faction, docs/components/power-upkeep.md \"Who pays\"): a Fray Jack (j) turns a Null Directive Stalker (st) at tick 1400. Each Stalker draws 2 power (powerUpkeep). While Null Directive owns it, Null Directive draws 4 (st and st2); from the turn to the end of it, Null Directive draws 2 (st2 only) and Fray draws 0, because Fray's faction does not run upkeep. At tick 2400 it is back with Null Directive and both draw again. Fails when a machine that Fray holds draws from Fray (Fray's demand is not 0 during the turn), or when the Null Directive keeps paying for a machine it no longer owns.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 82,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "j",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "st2",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "st"
+    }
+  ],
+  "run": {
+    "maxTicks": 2500
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 1390
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 1390
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "a",
+      "atTick": 1850
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 1850
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 2,
+      "atTick": 1850
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "b",
+      "atTick": 2400
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 2400
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 2400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d1b58d3e",
+      "a8289f88",
+      "0fb90102",
+      "f2f794ff",
+      "519f93a2",
+      "28afd573",
+      "ce0cbdf5",
+      "3ce13019",
+      "1cc3c039",
+      "b579ec48",
+      "37ac4642",
+      "55108524",
+      "767f98ae",
+      "9d9e9f40",
+      "9ef3dc0a",
+      "bd6b2ff7",
+      "93d0c094",
+      "a8efa434",
+      "53c01646",
+      "78855250",
+      "0036e8ca",
+      "2caf54ec",
+      "c201d646",
+      "7fe74bc8",
+      "5e22fafa",
+      "dc084315",
+      "da01573b",
+      "8f831b6d",
+      "8e877ee3",
+      "60e8c885",
+      "ad6bc72b",
+      "c67cce64",
+      "190d02f0",
+      "70d0301d",
+      "887afc09",
+      "0e95e686",
+      "1e902cc3",
+      "42e1bb36",
+      "db48abcd",
+      "3c390b7e",
+      "03aea5b3",
+      "9935d0de",
+      "9c76efb0",
+      "fb03c167",
+      "f6d6cb86",
+      "c51264a3",
+      "a0e9b944",
+      "8d6c5a60",
+      "34bfaaa8",
+      "5ba280e2",
+      "95c87b9e",
+      "64e92914",
+      "e61c7d98",
+      "1a410d46",
+      "7f2c88c2",
+      "a60a40d8",
+      "55f5b783",
+      "900904fe",
+      "85bfc8ab",
+      "eb37a459",
+      "097ff636",
+      "31cde99f",
+      "bbf42ea2",
+      "dcf95b21",
+      "04dd3def",
+      "cfa2c99b",
+      "7d360439",
+      "8ed301ff",
+      "b8534642",
+      "279fc698",
+      "9afd24c6",
+      "a4d8bc5a",
+      "900dede8",
+      "ee202976",
+      "df9b64dc",
+      "9dc1e62d",
+      "63588043",
+      "54abbdc7",
+      "2d7e9819",
+      "317a041b",
+      "594e5d43",
+      "f1d36e1a",
+      "f5b5ca6c"
+    ]
+  }
+}

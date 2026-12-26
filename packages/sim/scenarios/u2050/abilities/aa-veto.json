@@ -1,0 +1,111 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.aa-veto",
+  "description": "Null Directive basics: the Veto, an anti-air structure (archetype structure.defense.aa, $800). A Null Directive Veto stands beside a Reactor; an Argent Shrike flies 150 units away and a second Shrike flies far out of range. The Veto fires its missile at the near Shrike and at nothing else. Fails when the Veto has no weapon (no weaponFired event) or cannot hit aircraft.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "vt",
+      "template": "u2050.Veto",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "sk",
+      "template": "u2050.Shrike",
+      "owner": "b",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "sk2",
+      "template": "u2050.Shrike",
+      "owner": "b",
+      "pos": [
+        300,
+        1200
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "vt",
+        "weapon": "u2050.Weapon_AaMissile"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "vt",
+        "target": "sk2"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2777a1fd",
+      "ee3253fe",
+      "5e1a6f96",
+      "031cede6",
+      "bd52da76",
+      "b82c628f"
+    ]
+  }
+}

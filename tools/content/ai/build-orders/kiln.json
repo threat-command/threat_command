@@ -1,0 +1,151 @@
+{
+  "schema": "gen.build-order/0",
+  "faction": "kiln",
+  "draft": true,
+  "doctrine": ["abilities", "powers", "support"],
+  "rearmAfterEscalation": 72,
+  "recruitIdle": [{"team": "Wave Infantry", "afterEscalation": 72}],
+  "center": [2.1, -22.1],
+  "radius": 194.5,
+  "walls": [
+    { "slug": "kiln-wall", "count": 4, "afterEscalation": 10, "creditsAtLeast": 1000, "requires": "data-center" }
+  ],
+  "notBuilt": [],
+  "notBought": [],
+  "notBoughtUpgrades": [
+    { "upgrade": "Air Gap II", "reason": "a hack lasts at most 15 s and only the Null Directive hacks (Air Gap I is bought against it); another 25% is under 4 s a hack for $1,200" },
+    { "upgrade": "Wire Uplink", "reason": "the plan has no `hack` entry and no hacker team inside the Command Bunker (FI-8 D7), so nothing ever fires the Wire Hack the uplink unlocks; bought with the hackers if they return (D2 item 5)" }
+  ],
+  "note": "Kiln's skirmish build order, same ladder as Argent's. Slugs are those of docs/skins/2050/kiln.json. DRAFT: the order and the army mix are ours, not Kiln's design.",
+  "mass": { "value": 5000, "enemyPercent": 120, "fallbackAfter": 72 },
+  "buildList": [
+    { "slug": "command-bunker", "pos": [0, 0], "angleDeg": 0, "rebuilds": -1, "automatic": true },
+    { "slug": "fusion-furnace", "pos": [100, 0], "angleDeg": 90 },
+    { "slug": "drill-yard", "pos": [-105, 0], "angleDeg": 180 },
+    { "slug": "assembly-plant", "pos": [0, 135], "angleDeg": 270 },
+    { "slug": "fusion-silo", "pos": [0, -114], "angleDeg": 0 },
+    { "slug": "data-center", "pos": [112, -92], "angleDeg": 0 },
+    { "slug": "fusion-furnace", "pos": [-92, -84], "angleDeg": 0 }
+  ],
+  "steps": [
+    { "name": "Build Power", "slug": "fusion-furnace", "below": 1 },
+    { "name": "Build Supply Center", "slug": "supply-yard", "requires": "fusion-furnace", "below": 1, "supplyCenter": true },
+    { "name": "Build Infantry Production", "slug": "drill-yard", "below": 1, "requires": "fusion-furnace" },
+    { "name": "Build Vehicle Production", "slug": "assembly-plant", "below": 1, "requires": "supply-yard" },
+    { "name": "Build More Power", "slug": "fusion-furnace", "below": 2, "requires": "assembly-plant", "lowPower": true },
+    { "name": "Build Forge Works", "slug": "data-center", "below": 1, "requires": "assembly-plant", "afterEscalation": 8, "creditsAtLeast": 1850, "saveUp": true, "unlessEnemy": { "slug": "tinker", "atLeast": 1 } },
+    { "name": "Build Forge Works Fray", "slug": "data-center", "below": 1, "requires": "assembly-plant", "afterEscalation": 14, "creditsAtLeast": 1850, "requiresEnemy": { "slug": "tinker", "atLeast": 1 } },
+    { "name": "Build Spare Power", "slug": "fusion-furnace", "below": 4, "requires": "assembly-plant", "excessPowerBelow": 10, "afterEscalation": 6, "creditsAtLeast": 1300, "delaySeconds": 5, "unlessEnemy": { "slug": "tinker", "atLeast": 1 } },
+    { "name": "Build Spare Power Fray", "slug": "fusion-furnace", "below": 3, "requires": "assembly-plant", "excessPowerBelow": 10, "afterEscalation": 6, "creditsAtLeast": 1300, "delaySeconds": 5, "requiresEnemy": { "slug": "tinker", "atLeast": 1 } },
+    { "name": "Build Airstrip", "slug": "airstrip", "below": 1, "requires": "supply-yard", "alsoRequires": ["assembly-plant"], "afterEscalation": 8, "creditsAtLeast": 1500, "unlessEnemy": { "slug": "tinker", "atLeast": 1 } },
+    { "name": "Build Fusion Silo", "slug": "fusion-silo", "below": 1, "requires": "data-center", "afterEscalation": 30, "creditsAtLeast": 3000 },
+    { "name": "Build Overdrive Furnace", "slug": "fusion-furnace", "below": 3, "requires": "data-center", "afterEscalation": 54, "stockBelow": 20000, "creditsAtLeast": 950, "requiresUpgrade": "Overdrive" }
+  ],
+  "defense": [
+    { "requires": "drill-yard", "slug": "rotary-turret", "afterEscalation": 4, "creditsAtMost": 1200, "minExcessPower": 1 },
+    { "requires": "drill-yard", "slug": "blockhouse", "afterEscalation": 8, "creditsAtMost": 1500 }
+  ],
+  "teams": [
+    { "name": "Wave Infantry", "units": [{ "slug": "levy", "min": 2, "max": 3 }, { "slug": "breaker", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Armor", "units": [{ "slug": "ram", "min": 2, "max": 2 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "autoReinforce": true, "recruitable": false, "initialIdleFrames": 30, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Flame", "units": [{ "slug": "brand", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Guns", "units": [{ "slug": "thresher", "min": 1, "max": 1 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Anti-Air", "units": [{ "slug": "thresher", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemyAir": true, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "AA Guard", "units": [{ "slug": "thresher", "min": 4, "max": 4 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "stayHome": true, "recruitable": false, "requiresEnemyAir": true },
+    { "name": "Wave Guns Fray", "units": [{ "slug": "thresher", "min": 2, "max": 3 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "tinker", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Fire Fray", "units": [{ "slug": "pyre", "min": 2, "max": 3 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "tinker", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Fire ND", "units": [{ "slug": "pyre", "min": 2, "max": 3 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "reactor", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Fire Kiln", "units": [{ "slug": "pyre", "min": 2, "max": 3 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "rigger", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Fire", "units": [{ "slug": "pyre", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Embers", "units": [{ "slug": "ember", "min": 1, "max": 2 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Heavy", "units": [{ "slug": "anvil", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Hero", "units": [{ "slug": "vesper", "min": 1, "max": 1 }], "priority": 3, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Jam", "units": [{ "slug": "static", "min": 1, "max": 1 }], "priority": 3, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Flint", "units": [{ "slug": "flint", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "airstrip", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Flint ND", "units": [{ "slug": "flint", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "airstrip", "requiresEnemy": {"slug": "reactor", "atLeast": 1}, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Bison", "units": [{ "slug": "bison", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "airstrip", "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Hive", "units": [{ "slug": "hive", "min": 1, "max": 1 }, { "slug": "levy", "min": 4, "max": 6 }, { "slug": "breaker", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "afterEscalation": 12, "needsCredits": 1700, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Hark Jacks", "units": [{ "slug": "hark", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "jack", "atLeast": 2 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Hark Needles", "units": [{ "slug": "hark", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "needle", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Wave Hark Mites", "units": [{ "slug": "hark", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "mite", "atLeast": 2 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+    { "name": "Splicers", "units": [{ "slug": "splicer", "min": 2, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "drill-yard", "stayHome": true, "afterEscalation": 12, "recruitable": false, "lossBudget": 2 }
+  ],
+  "upgrades": [
+    { "name": "Base Stealth", "structure": "command-bunker", "object": true, "creditsAtLeast": 1500, "afterEscalation": 4 },
+    { "name": "Heat Sinks", "structure": "data-center", "creditsAtLeast": 1500, "afterEscalation": 18 },
+    { "name": "Coolant", "structure": "data-center", "creditsAtLeast": 2400, "afterEscalation": 24, "after": "Heat Sinks" },
+    { "name": "Aircraft Plating", "structure": "airstrip", "creditsAtLeast": 1800, "afterEscalation": 24 },
+    { "name": "Rail Rotors", "structure": "assembly-plant", "creditsAtLeast": 1000, "afterEscalation": 8 },
+    { "name": "Overdrive", "structure": "data-center", "creditsAtLeast": 3000, "afterEscalation": 54, "stockBelow": 20000 },
+    { "name": "Claim Crews", "structure": "drill-yard", "creditsAtLeast": 3000, "afterEscalation": 24, "after": "Heat Sinks", "requiresUnit": "levy" },
+    { "name": "Air Gap I", "structure": "command-bunker", "creditsAtLeast": 3300, "afterEscalation": 24, "after": "Heat Sinks", "requiresEnemyAny": [{ "slug": "core", "atLeast": 1 }] }
+  ],
+  "sciences": [
+        ["Card_Standard_R2_CoolantBurst", "Card_Standard_R3_Stoke", "Card_Standard_R4_ForgedPlating", "Card_Standard_R5_WhiteHeat"],
+        ["Card_Standard_R2_SmokeLine", "Card_Standard_R3_Conscription", "Card_Standard_R4_StandardLongBarrels", "Card_Standard_R5_BloodedCrews"],
+        ["Card_Standard_R2_HotStart", "Card_Standard_R3_DeepSinks", "Card_Standard_R4_LineSpeed", "Card_Standard_R5_Firewalkers"]
+      ],
+  "generals": {
+    "ironclad": {
+      "note": "The Turtle: no air force. The Airstrip, its Aircraft Plating and the Flint and Bison waves are gone. Two Crucibles (a rank 2 card, bought first in every set) stay home as the base's long guns: deployStyle digs them in where they guard and they stay dug in, so the base has its siege line before the first push. The army leaves as one armoured mass, or at the fallback time, so the Turtle still attacks.",
+      "notBought": [
+        {"science": "Card_Ironclad_R2_CoolantBurst", "reason": "every set takes the Crucible at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"},
+        {"science": "Card_Ironclad_R2_ThickHulls", "reason": "every set takes the Crucible at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"}
+      ],
+      "removeSteps": ["Build Airstrip"],
+      "removeTeams": ["Wave Flint", "Wave Flint ND", "Wave Bison"],
+      "removeUpgrades": ["Aircraft Plating"],
+      "notBoughtUpgrades": [
+        {"upgrade": "Air Gap II", "reason": "a hack lasts at most 15 s and only the Null Directive hacks (Air Gap I is bought against it); another 25% is under 4 s a hack for $1,200"},
+        {"upgrade": "Wire Uplink", "reason": "the plan has no `hack` entry and no hacker team inside the Command Bunker (FI-8 D7), so nothing ever fires the Wire Hack the uplink unlocks; bought with the hackers if they return (D2 item 5)"},
+        {"upgrade": "Aircraft Plating", "reason": "its only buyer is the Airstrip, which Ironclad gives up"}
+      ],
+      "sciences": [
+        ["Card_Ironclad_R2_Crucible", "Card_Ironclad_R3_SmokeLine", "Card_Ironclad_R4_Stoke", "Card_Ironclad_R5_Unbroken"],
+        ["Card_Ironclad_R2_Crucible", "Card_Ironclad_R3_SlagArmour", "Card_Ironclad_R4_IroncladLongBarrels", "Card_Ironclad_R5_IronColumn"],
+        ["Card_Ironclad_R2_Crucible", "Card_Ironclad_R3_IroncladVeteranCrews", "Card_Ironclad_R4_CoolRunning", "Card_Ironclad_R5_SiegeShells"]
+      ],
+      "teams": [
+        {"name": "Crucible Line", "units": [{"slug": "crucible", "min": 1, "max": 1}], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "assembly-plant", "requiresScience": "Unit_Crucible", "stayHome": true, "recruitable": false, "needsCredits": 1400, "lossBudget": 4}
+      ],
+      "mass": {"value": 16000, "fallbackAfter": 72}
+    },
+    "host": {
+      "note": "The Swarm: the Forge Crawler it starts with is asked for first (priority 10) and goes out with the early waves, so the front forge is up by the third minute; Stokers (a rank 2 card, bought first in every set) go with the waves to cool the line. Without the Anvil and Pyre waves. A short mass value and fallback so waves leave often.",
+      "notBought": [
+        {"science": "Card_Host_R2_Conscription", "reason": "every set takes the Stoker at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"},
+        {"science": "Card_Host_R2_SmokeLine", "reason": "every set takes the Stoker at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"}
+      ],
+      "removeTeams": ["Wave Heavy", "Wave Fire", "Wave Fire Fray", "Wave Fire ND", "Wave Fire Kiln"],
+      "teams": [
+        { "name": "Wave Guns Fray", "units": [{ "slug": "thresher", "min": 1, "max": 2 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "assembly-plant", "requiresEnemy": { "slug": "tinker", "atLeast": 1 }, "savesFor": ["Build Forge Works", "Overdrive"] },
+        {"name": "Forge Crawler", "units": [{"slug": "forge-crawler", "min": 1, "max": 1}], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "assembly-plant"},
+        {"name": "Wave Stoker", "units": [{"slug": "stoker", "min": 2, "max": 3}], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "drill-yard", "requiresScience": "Unit_Stoker", "needsCredits": 900}
+      ],
+      "sciences": [
+        ["Card_Host_R2_Stoker", "Card_Host_R3_CoolantBurst", "Card_Host_R4_Stoke", "Card_Host_R5_TotalMobilisation"],
+        ["Card_Host_R2_Stoker", "Card_Host_R3_ForwardForges", "Card_Host_R4_FlameReach", "Card_Host_R5_CrawlerConvoy"],
+        ["Card_Host_R2_Stoker", "Card_Host_R3_BloodedLevies", "Card_Host_R4_InfantryPlate", "Card_Host_R5_WhiteHeat"]
+      ],
+      "mass": {"value": 3500, "enemyPercent": 100, "fallbackAfter": 60}
+    },
+    "firestorm": {
+      "note": "The Raider: Flints and Cinders burn the ground before the army goes. Without the Hive wave and the Blockhouse. The Cinder (a rank 2 card, bought first in every set) is flown from the Airstrip as a raid team of its own.",
+      "notBought": [
+        {"science": "Card_Firestorm_R2_Stoke", "reason": "every set takes the Cinder at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"},
+        {"science": "Card_Firestorm_R2_SmokeLine", "reason": "every set takes the Cinder at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card"}
+      ],
+      "attackFirst": ["harvester", "supply"],
+      "removeTeams": ["Wave Hive"],
+      "defense": [{"requires": "drill-yard", "slug": "rotary-turret", "afterEscalation": 4, "creditsAtMost": 1200, "minExcessPower": 1}],
+      "sciences": [
+        ["Card_Firestorm_R2_Cinder", "Card_Firestorm_R3_CoolantBurst", "Card_Firestorm_R4_Wildfire", "Card_Firestorm_R5_Firebreak"],
+        ["Card_Firestorm_R2_Cinder", "Card_Firestorm_R3_Afterburners", "Card_Firestorm_R4_HotWings", "Card_Firestorm_R5_WhiteHeat"],
+        ["Card_Firestorm_R2_Cinder", "Card_Firestorm_R3_NapalmTanks", "Card_Firestorm_R4_DeepSinks", "Card_Firestorm_R5_ScorchedEarth"]
+      ],
+      "teams": [
+        {"name": "Cinder Raid", "units": [{"slug": "cinder", "min": 1, "max": 1}], "priority": 12, "maxInstances": 2, "wave": "any", "requires": "airstrip", "requiresScience": "Unit_Cinder", "lossBudget": 6}
+      ]
+    }
+  }
+}

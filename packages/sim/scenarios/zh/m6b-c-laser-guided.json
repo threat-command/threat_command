@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-laser-guided",
+  "description": "A real America Missile Defender (SpecialAbilityMissileDefenderLaserGuidedMissiles: StartAbilityRange 200, AbilityAbortRange 250, PreparationTime 1,000 ms = 30, PersistentPrepTime 500 ms = 15; MissileDefenderLaserGuidedMissileWeapon 40 armour-piercing) is ordered at tick 10 against a China Battlemaster 120 away. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1300-1318, a persistent ability): the power is fired at 10 + 1 + 1 = 12; after the preparation (30) the module fires the secondary weapon at the target and again every persistent period when the weapon is ready: at ticks 42, 57, 72 ... 147 = 8 shots in 150 ticks (every 15), plus the one the unit fired by itself at tick 5 before the order: 9 shots of that weapon. Each hit deals 40 (at least six hits on the tank in the run).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "md",
+      "template": "zh.AmericaInfantryMissileDefender",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "md"
+      ],
+      "power": "zh.SpecialAbilityMissileDefenderLaserGuidedMissiles",
+      "target": "tank"
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 12
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "md",
+        "weapon": "zh.MissileDefenderLaserGuidedMissileWeapon"
+      },
+      "count": 9
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "md",
+        "weapon": "zh.MissileDefenderLaserGuidedMissileWeapon",
+        "tick": 42
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "md",
+        "amount": 40,
+        "damageType": "armorPiercing"
+      },
+      "min": 6
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40505937",
+      "6a3f0043",
+      "f4063b8c",
+      "fcfee39e",
+      "255a1f2f"
+    ]
+  }
+}

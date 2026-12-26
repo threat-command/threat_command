@@ -1,0 +1,257 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.kiln-standard",
+  "description": "Kiln Standard ladder cards (generals K13). A Kiln player (a) with 4000 skill points and a base. A power card, Coolant Burst (rank 2): the press at tick 3 is refused `noScience`, the card is bought at tick 4 and the press at tick 6 fires. A trait card, Forged Plating (rank 4, vehicles grow heat armour): a lacks its upgrade at tick 8 and owns it at tick 40, after the card bought at tick 10, and the Ram's health stays 415 (the card is armour against heat, not health). The Standard ladder has no unit card. Fails with the grant of the power card or the trait card taken out of the rules (tools/content/tests/kilnCardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 301,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "asA",
+      "template": "u2050.Airstrip",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "fwA",
+      "template": "u2050.ForgeWorks",
+      "owner": "a",
+      "pos": [
+        1200,
+        450
+      ]
+    },
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_CoolantBurst",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_CoolantBurst"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_CoolantBurst",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R4_ForgedPlating"
+    }
+  ],
+  "run": {
+    "maxTicks": 60,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_CoolantBurst",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_CoolantBurst",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience"
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ramA",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 8
+    },
+    {
+      "check": "object",
+      "ref": "ramA",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 40
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_TraitForgedPlating",
+      "owns": false,
+      "atTick": 8
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_TraitForgedPlating",
+      "owns": true,
+      "atTick": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "be3957c9",
+      "541bb9f5"
+    ]
+  }
+}

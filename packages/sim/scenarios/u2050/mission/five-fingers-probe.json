@@ -1,0 +1,959 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.five-fingers-probe",
+  "description": "Campaign mission 2.1 Five Fingers (docs/plans/campaign-act2.md, M2.1): the committed mission (content/campaign/act2/five-fingers.json, Easy) on Marrowdyke with the 2050 rules: the Fray (a, slot 1) with a Hideout and a Tinker at start 3 and the mission's camp crew and four Jacks, a Kiln skirmish AI at Easy (b, slot 2) at start 1 behind its no-rush time, and the Kiln script player c (slot 3) whose five motor pools the mission spawns at 30 ticks. The mission's theft switch (setup.overrideTheft) is written at the start. `open` says the intro at 30 ticks and `pull` says Haskett's line and pans to the first pool at 450 ticks. The first steal: a Jack (pj) placed at the north yard presses the Override on a Kiln Hauler (ph) at 1400, after its 45 second reload, and the Hauler is Fray's at 1450. Run to tick 1500, so the hashes cover the switch, the pools and their guards, the camp, and the first steal. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.marrowdyke",
+    "logicHash": "d2605455fa46c4a5052f53e66565c049c9727d60147b0e41103f67374919b733"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 6000,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "allies": [
+        "c"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        4000,
+        4000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "at",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        4079,
+        3992
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "br",
+      "template": "u2050.Rigger",
+      "owner": "b",
+      "pos": [
+        860,
+        760
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "pj",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        2300,
+        3420
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ph",
+      "template": "u2050.Hauler",
+      "owner": "c",
+      "pos": [
+        2330,
+        3470
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "pj"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "ph"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 0
+    },
+    {
+      "check": "owner",
+      "ref": "ph",
+      "is": "c",
+      "atTick": 1390
+    },
+    {
+      "check": "owner",
+      "ref": "ph",
+      "is": "a",
+      "atTick": 1450
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 10800,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "five-fingers",
+    "version": 2,
+    "number": "2.1",
+    "act": 2,
+    "words": "five-fingers",
+    "map": {
+      "core": "marrowdyke"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 6000,
+      "noRushMinutes": 6,
+      "superweapons": "none",
+      "overrideTheft": {
+        "power": "u2050.Ability_JackJackOverride",
+        "kinds": [
+          "vehicle"
+        ]
+      }
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fray",
+        "general": "standard",
+        "start": 3,
+        "team": 1,
+        "deny": [
+          "u2050.ChopShop"
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 1,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 4000,
+        "y": 4000,
+        "r": 400
+      },
+      {
+        "id": "jackStart",
+        "x": 3300,
+        "y": 3700,
+        "r": 150
+      },
+      {
+        "id": "kilnGate",
+        "x": 1500,
+        "y": 1500,
+        "r": 200
+      },
+      {
+        "id": "finger1",
+        "x": 2400,
+        "y": 3540,
+        "r": 150
+      },
+      {
+        "id": "finger2",
+        "x": 3600,
+        "y": 1950,
+        "r": 150
+      },
+      {
+        "id": "finger3",
+        "x": 1200,
+        "y": 2850,
+        "r": 150
+      },
+      {
+        "id": "finger4",
+        "x": 2400,
+        "y": 1260,
+        "r": 150
+      },
+      {
+        "id": "finger5",
+        "x": 1950,
+        "y": 920,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "crew",
+        "owner": 1,
+        "at": "home",
+        "units": [
+          {
+            "template": "u2050.Partisan",
+            "count": 6
+          },
+          {
+            "template": "u2050.Barb",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "team": "jacks",
+        "owner": 1,
+        "at": "jackStart",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "finger1",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "guard1",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "finger2",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "guard2",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "finger3",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Thresher",
+            "count": 1
+          },
+          {
+            "template": "u2050.Hauler",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "guard3",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "finger4",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "guard4",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "finger5",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Thresher",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          },
+          {
+            "template": "u2050.Hauler",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "guard5",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Hark",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          },
+          {
+            "template": "u2050.Levy",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "fingers",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "break",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger1",
+            "at": "finger1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "guard1",
+            "at": "finger1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "finger2",
+            "at": "finger2"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "guard2",
+            "at": "finger2"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "finger3",
+            "at": "finger3"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "guard3",
+            "at": "finger3"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "finger4",
+            "at": "finger4"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "guard4",
+            "at": "finger4"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "finger5",
+            "at": "finger5"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "guard5",
+            "at": "finger5"
+          },
+          {
+            "type": "startTimer",
+            "timer": "resupply",
+            "seconds": 600
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 15
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "yard"
+          }
+        ]
+      },
+      {
+        "id": "firstSteal",
+        "when": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger1",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger2",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger3",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger4",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger5",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "stolen"
+          }
+        ]
+      },
+      {
+        "id": "fingersDone",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger1",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger2",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger3",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger4",
+                "count": 1
+              },
+              {
+                "type": "owns",
+                "player": 1,
+                "team": "finger5",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "fingers",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "active"
+          },
+          {
+            "type": "startTimer",
+            "timer": "recovery",
+            "seconds": 30
+          },
+          {
+            "type": "ping",
+            "to": "kilnGate"
+          },
+          {
+            "type": "say",
+            "line": "notice"
+          }
+        ]
+      },
+      {
+        "id": "recoveryOut",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "recovery"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "recovery",
+            "at": "kilnGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "recovery",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "say",
+            "line": "column"
+          }
+        ]
+      },
+      {
+        "id": "resupply1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "team": "finger1",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger1",
+            "at": "finger1"
+          }
+        ]
+      },
+      {
+        "id": "resupply2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "team": "finger2",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger2",
+            "at": "finger2"
+          }
+        ]
+      },
+      {
+        "id": "resupply3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "team": "finger3",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger3",
+            "at": "finger3"
+          }
+        ]
+      },
+      {
+        "id": "resupply4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "team": "finger4",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger4",
+            "at": "finger4"
+          }
+        ]
+      },
+      {
+        "id": "resupply5",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "team": "finger5",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "finger5",
+            "at": "finger5"
+          }
+        ]
+      },
+      {
+        "id": "resupplySay",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "resupply"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "resupply"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "fingers",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "resupply",
+        "shown": true
+      },
+      {
+        "id": "recovery",
+        "shown": true
+      }
+    ],
+    "hash": 1275081197
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b03239b6",
+      "f5cb1bf8",
+      "0face77c",
+      "9b2b7d6b",
+      "36449e93",
+      "5a386c2d",
+      "37af22e6",
+      "6eed92d1",
+      "0cf2cfaa",
+      "39f5be47",
+      "45828b35",
+      "f5de74ff",
+      "0a62120b",
+      "c33ee0c3",
+      "cee08efe",
+      "a4c6c6d8",
+      "6e9df246",
+      "2a88d3dd",
+      "599d0df9",
+      "b7c37c5d",
+      "31b72bcd",
+      "e36cfbb4",
+      "dd9e2627",
+      "b5bc3fae",
+      "d1e3e6b4",
+      "7ff517e9",
+      "0be8f250",
+      "38543355",
+      "4461e814",
+      "a93b836b",
+      "c3b68d8f",
+      "23696855",
+      "4668c769",
+      "929b9d10",
+      "79545940",
+      "3ac4cdc7",
+      "4a9d3465",
+      "22f3cf96",
+      "f46ffa08",
+      "c92ceddd",
+      "d8970fe8",
+      "01d8e245",
+      "b3145339",
+      "a06683f7",
+      "db10a659",
+      "aa4d4909",
+      "486616a4",
+      "84e75efd",
+      "93a572c0",
+      "77e149b1"
+    ],
+    "controllers": [
+      "56f63fc8",
+      "1895bac3",
+      "3b7031a5",
+      "4ace73de",
+      "359e7559",
+      "596b381d",
+      "c9dd6bce",
+      "2e4dc773",
+      "7c8774f2",
+      "d58110d2",
+      "4875afed",
+      "2a2a6094",
+      "42a5ba79",
+      "813708f0",
+      "27028d0e",
+      "dafdd437",
+      "a104979d",
+      "bf36f129",
+      "b754d827",
+      "a7fd7f75",
+      "ec99611b",
+      "f21a9e6a",
+      "08d1316d",
+      "0f647b33",
+      "46f5cac6",
+      "d30355ef",
+      "ad265a23",
+      "7a0e0f28",
+      "afc9718f",
+      "c1b09a5e",
+      "5691a09d",
+      "491b92d7",
+      "739b8d48",
+      "e28ee6e0",
+      "1e8aab12",
+      "63ad0a86",
+      "8caac0fd",
+      "d6b347fe",
+      "59e6ec15",
+      "b9df3e72",
+      "fd3cb656",
+      "c38b55ef",
+      "755b64e8",
+      "df315245",
+      "d1f4e6d2",
+      "93f4f824",
+      "213ea08d",
+      "374b6a58",
+      "f4903488",
+      "8fc44b0c"
+    ]
+  }
+}

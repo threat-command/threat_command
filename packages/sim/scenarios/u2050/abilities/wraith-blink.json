@@ -1,0 +1,338 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.wraith-blink",
+  "description": "FI-6a-7 proof (the Wraith's Blink, docs/components/blink-override.md): an Argent Wraith (w) at (500,500) stands west of a line of Kiln walls (x 560, y 440 to 572). At tick 700, after the 20 second reload, it blinks to (660,500), 160 away and east of the walls; the order is accepted and one `teleported` event is told. At tick 1400 a blink to (920,500), 260 from where it stands, is refused (invalidTarget) and it stays at (660,500); at 1500 a blink onto a wall (560,500) is refused too; at 1600 it blinks back over the walls to (480,500), 180 away, which is only possible from (660,500) (the final position check). A checkpoint after the first blink (tick 1000) conforms. Fails when there is no blink component (nothing teleports, so the first position check fails).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 48,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k0",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        440
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k1",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        452
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k2",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        464
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k3",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        476
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k4",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        488
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k5",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k6",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        512
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k7",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        524
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k8",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        536
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k9",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        548
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "k10",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        560,
+        560
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithBlink",
+      "pos": [
+        660,
+        500
+      ]
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithBlink",
+      "pos": [
+        920,
+        500
+      ]
+    },
+    {
+      "tick": 1500,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithBlink",
+      "pos": [
+        560,
+        500
+      ]
+    },
+    {
+      "tick": 1600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithBlink",
+      "pos": [
+        480,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1900
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "w",
+      "near": [
+        500,
+        500
+      ],
+      "within": 1,
+      "byTick": 600
+    },
+    {
+      "check": "position",
+      "ref": "w",
+      "near": [
+        660,
+        500
+      ],
+      "within": 1,
+      "byTick": 705
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 1,
+      "minTick": 700,
+      "maxTick": 705
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2,
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 1400,
+      "maxTick": 1599
+    },
+    {
+      "check": "position",
+      "ref": "w",
+      "near": [
+        480,
+        500
+      ],
+      "within": 1
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "35e96d61",
+      "3cf2b753",
+      "c1ed1a66",
+      "3f9af3cc",
+      "40a15b47",
+      "09408ec5",
+      "74f0708b",
+      "11c559e2",
+      "e3e56581",
+      "34733561",
+      "90402490",
+      "feba6677",
+      "fb17b80b",
+      "194b75c1",
+      "4bdfb6be",
+      "8d232dcc",
+      "205a665d",
+      "e2d92947",
+      "facb5e89",
+      "37a47ade",
+      "73069ea0",
+      "d684cea5",
+      "001dd8d9",
+      "547f91c2",
+      "9c428035",
+      "b3173a61",
+      "ae60e170",
+      "ab42116d",
+      "a1bfbe06",
+      "eaa0a9b0",
+      "945c1dc0",
+      "45ec3cff",
+      "9dc90d74",
+      "9c901c91",
+      "db998e38",
+      "72d4f11e",
+      "21d9a8e3",
+      "597fabfe",
+      "b55d045d",
+      "2cc7fd89",
+      "cc565b29",
+      "4732e929",
+      "9821af35",
+      "3c2f9cc6",
+      "1bf071c0",
+      "e267171d",
+      "17f2140a",
+      "b1312f7a",
+      "d8738224",
+      "b3b77d3b",
+      "24039321",
+      "194dc922",
+      "bcffa1a9",
+      "fff353b0",
+      "f93464a2",
+      "6917519d",
+      "b1022859",
+      "20c928d1",
+      "b97b2ad9",
+      "ba18a1db",
+      "13c82726",
+      "e49d8d48",
+      "f4bf706f"
+    ]
+  }
+}

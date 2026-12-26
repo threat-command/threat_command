@@ -1,0 +1,382 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.mire-corrodes-machines",
+  "description": "Card B4 (the Mire's spray corrodes machines): eight Fray Mires each attack one still target at 40 units, 300 ticks (10 s). The second weapon (corrosiveMachines, 4.4 unresistable every 12 ticks, kind targets structure, vehicle and machine) hurts a Null Directive structure (Fabricator 900 down to 790), a Null Directive vehicle (Tote 200 down to 90) and machine infantry (Audit 90, dead at tick 250), a Kiln wall (550 down to 440) and a Kiln vehicle (Canopy 420 down to 310): 25 shots of 4.4 each. Human infantry is unchanged: the Kiln Levy still dies at tick 90 of the poison spray, as on the rules before B4. An Argent drone and an Argent Ferry in the air are out of reach: untouched, and their Mires stay where they stand. Fails when the Mire has no second weapon (nothing but the Levy is hurt), when the spray reaches the air, or when its damage no longer matches the weapon data.",
+  "seed": 17,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "n",
+        "k",
+        "g"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    },
+    {
+      "id": "g",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "m_fab",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "n",
+      "pos": [
+        340,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_tote",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tote",
+      "template": "u2050.Tote",
+      "owner": "n",
+      "pos": [
+        340,
+        600
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_audit",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "audit",
+      "template": "u2050.Audit",
+      "owner": "n",
+      "pos": [
+        340,
+        900
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_wall",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        1200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wall",
+      "template": "u2050.KilnWall",
+      "owner": "k",
+      "pos": [
+        340,
+        1200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_levy",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "k",
+      "pos": [
+        340,
+        1500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_canopy",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        1800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "canopy",
+      "template": "u2050.Canopy",
+      "owner": "k",
+      "pos": [
+        340,
+        1800
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_drone",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        2100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "drone",
+      "template": "u2050.SwarmDrone",
+      "owner": "g",
+      "pos": [
+        340,
+        2100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m_ferry",
+      "template": "u2050.Mire",
+      "owner": "f",
+      "pos": [
+        300,
+        2400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ferry",
+      "template": "u2050.Ferry",
+      "owner": "g",
+      "pos": [
+        340,
+        2400
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_fab"
+      ],
+      "target": "fab"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_tote"
+      ],
+      "target": "tote"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_audit"
+      ],
+      "target": "audit"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_wall"
+      ],
+      "target": "wall"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_levy"
+      ],
+      "target": "levy"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_canopy"
+      ],
+      "target": "canopy"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_drone"
+      ],
+      "target": "drone"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "m_ferry"
+      ],
+      "target": "ferry"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "fab",
+      "min": 789.99,
+      "max": 790.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "tote",
+      "min": 89.99,
+      "max": 90.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "wall",
+      "min": 439.99,
+      "max": 440.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "canopy",
+      "min": 309.99,
+      "max": 310.01,
+      "atTick": 300
+    },
+    {
+      "check": "alive",
+      "ref": "audit",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "drone",
+      "min": 89.99,
+      "max": 90.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "ferry",
+      "min": 339.99,
+      "max": 340.01,
+      "atTick": 300
+    },
+    {
+      "check": "position",
+      "ref": "m_drone",
+      "near": [
+        300,
+        2100
+      ],
+      "within": 5
+    },
+    {
+      "check": "position",
+      "ref": "m_ferry",
+      "near": [
+        300,
+        2400
+      ],
+      "within": 5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bcb95165",
+      "1d541383",
+      "d2e69951",
+      "adaf411a",
+      "a95e9cbf",
+      "cbe36f7b",
+      "1f3beb47",
+      "094c2270",
+      "49ef708a",
+      "07019716"
+    ]
+  }
+}

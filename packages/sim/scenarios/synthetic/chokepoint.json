@@ -1,0 +1,199 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.chokepoint",
+  "description": "8 fixture Crusaders in a column (x=100, y=140..280, 20 apart) west of a cliff wall at x=300 with a 6-cell gap (world y 170..230), ordered to move to (700,200), 600 east. Cliff growth and the pinched ring leave two plain rows through the wall (cells y=19 and 20, world y 190..210). Basis (plan 10.3): the longest route is about 615 units (220 to the gap at (305,200), 395 on) at 2 per tick = 308 ticks free flow; T = 615 / 2 * 1.6 + 300 = 792, plus 400 for eight units to sort into disjoint goal footprints (3 cells wide: centres at least 30 apart, spread at most 6 x 18 = 108 from the goal plus the spiral adjust) = 1192. Unit c4 starts on the gap row and must enter cell (30,20). Centres start 20 apart and must stay 15 apart from tick 30. Integration (real AI, real locomotion and pathfinder): the column squeezes through cell row 21 (world y 210..220, observed: c4 crosses x=300 at y=212.7), so pathVia names (30, 21); units that settle early are asked to step aside by later arrivals (moveOutOfTheWay), so the farthest idle unit ends up to 190 from the goal, hence noIdleStuck within 200.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        90,
+        40
+      ],
+      "height": 20,
+      "x": 300,
+      "gapFrom": 170,
+      "gapTo": 230
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        140
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        160
+      ]
+    },
+    {
+      "ref": "c3",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        180
+      ]
+    },
+    {
+      "ref": "c4",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        200
+      ]
+    },
+    {
+      "ref": "c5",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        220
+      ]
+    },
+    {
+      "ref": "c6",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        240
+      ]
+    },
+    {
+      "ref": "c7",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        260
+      ]
+    },
+    {
+      "ref": "c8",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        280
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "to": [
+        700,
+        200
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1400,
+    "until": {
+      "allArrived": true
+    }
+  },
+  "expect": [
+    {
+      "check": "pathVia",
+      "ref": "c4",
+      "cells": [
+        [
+          30,
+          21
+        ]
+      ]
+    },
+    {
+      "check": "position",
+      "ref": "c1",
+      "near": [
+        700,
+        200
+      ],
+      "within": 140,
+      "byTick": 1192
+    },
+    {
+      "check": "position",
+      "ref": "c4",
+      "near": [
+        700,
+        200
+      ],
+      "within": 140,
+      "byTick": 1192
+    },
+    {
+      "check": "position",
+      "ref": "c8",
+      "near": [
+        700,
+        200
+      ],
+      "within": 140,
+      "byTick": 1192
+    },
+    {
+      "check": "minSeparation",
+      "owner": "usa",
+      "distance": 15,
+      "fromTick": 30
+    },
+    {
+      "check": "count",
+      "owner": "usa",
+      "alive": true,
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "noIdleStuck",
+      "within": 200
+    }
+  ]
+}

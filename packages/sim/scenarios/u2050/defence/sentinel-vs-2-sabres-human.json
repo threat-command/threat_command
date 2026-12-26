@@ -1,0 +1,237 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.sentinel-vs-2-sabres-human",
+  "description": "Rules pass task B: the same fight with the defence owned by a human player (no computer controller); it must fire on its own and kill two main battle tanks.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.Sentinel",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "pp",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1100,
+        700
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 4000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "035dbe82",
+      "6058f425",
+      "65a1dc9d",
+      "1b072b8b",
+      "9118571c",
+      "598b74a3",
+      "3880b45e",
+      "3a005d29",
+      "182113e0",
+      "86bf3bb7",
+      "03867fc1",
+      "309b4bca",
+      "c731b232",
+      "7500f99f",
+      "b0a23f24",
+      "7acb2bde",
+      "ab69b4bf",
+      "27eaebbf",
+      "a3ce497c",
+      "45b7f3d6",
+      "d977304d",
+      "678bc131",
+      "4aa9baec",
+      "5026cd02",
+      "dc9bc751",
+      "fcf850cc",
+      "e38ea27a",
+      "db5792da",
+      "12459bf2",
+      "60f52a17",
+      "167a9bdc",
+      "13d86cc1",
+      "393f9333",
+      "11213138",
+      "3ec1415a",
+      "2601d578",
+      "0186dfb7",
+      "83af4bf5",
+      "bed30a60",
+      "213a9132",
+      "23ee92fd",
+      "3891311f",
+      "31903157",
+      "df6bcf65",
+      "f8de66f2",
+      "57ed4fb0",
+      "786d0425",
+      "3e6cdcd7",
+      "f51ea979",
+      "8484ca62",
+      "4a79acfc",
+      "12f3c812",
+      "cd1d8f24",
+      "6f8f506f",
+      "618072f1",
+      "7c9062d8",
+      "7de7cb6e",
+      "dd5876e5",
+      "798aa09b",
+      "b7734ebf",
+      "d4cbaf69",
+      "63f0be1a",
+      "3df0a234",
+      "1e46ab8d",
+      "1b8fd4cb",
+      "043977e9",
+      "e25765c6",
+      "6ea5e2f4",
+      "d10581cc",
+      "44df6342",
+      "364efb30",
+      "d67b8c7e",
+      "26b9223d",
+      "f13754ab",
+      "4c7dfde1",
+      "6c1c8457",
+      "df128533",
+      "7fd4cf1d",
+      "6c0df037",
+      "85552089",
+      "c4e8e24b",
+      "46260cfc",
+      "38cde8ce",
+      "894d1518",
+      "de6d8762",
+      "1f41133c",
+      "b752f706",
+      "cd1dfa90",
+      "d544af82",
+      "8bd1fa45",
+      "e7aae827",
+      "179085c9",
+      "dd3abae3",
+      "38cafedb",
+      "1a3cbd11",
+      "28636fbf",
+      "72a674fd",
+      "187bd023",
+      "2c02ca08",
+      "4e61cd1e",
+      "05c0d494",
+      "29a96522",
+      "744be5b4",
+      "14cecb2a",
+      "c7319040",
+      "4211161e",
+      "1ba69c75",
+      "55cbcb53",
+      "d43c1011",
+      "021627e7",
+      "4ff7292b",
+      "de0cd185",
+      "d5ac7267",
+      "fc960e49",
+      "f1bb7c53",
+      "3ee17054",
+      "950a59fe",
+      "fac186b8",
+      "a434954a",
+      "5bf00474",
+      "e71aee66",
+      "82b64870",
+      "42a3a48a",
+      "bda2b03d",
+      "450ec4c3",
+      "c8e8b6c5",
+      "5118f097",
+      "75c6ca8a",
+      "16cfd5ec",
+      "201f6dbe",
+      "0ce0de10",
+      "8ecbcd82",
+      "a8f7e9c9"
+    ]
+  }
+}

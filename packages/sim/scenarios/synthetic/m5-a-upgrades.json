@@ -1,0 +1,257 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-a-upgrades",
+  "description": "WP-A upgrades. Three players: usa attacks (two tanks, 40 armor-piercing damage a shot every 30 ticks), china owns an upgrade tank, china2 owns the same tank after its player upgrade (the armour set playerUpgrade: 50 percent). BASIS: a 400 hit point tank dies after ceil(400 / 40) = 10 shots, so 10 hits land, the last 9 x 30 = 270 ticks after the first (the flight time is the same for every shot); behind the 50 percent armour 20 damage a shot needs ceil(400 / 20) = 20 hits: 19 x 30 = 570 ticks. A host buys the Gatling rider upgrade (200 money, 10 s = 300 ticks): the OCL is requested once; buying the conflicting Bunker rider afterwards is refused alreadyOwned and requests nothing.",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china",
+        "china2"
+      ],
+      "money": 1000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "china2",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "a1",
+      "template": "fx.Tank",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "a2",
+      "template": "fx.Tank",
+      "owner": "usa",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "fx.Target",
+      "owner": "china",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "fx.Target",
+      "owner": "china2",
+      "pos": [
+        400,
+        700
+      ]
+    },
+    {
+      "ref": "host",
+      "template": "fx.Host",
+      "owner": "usa",
+      "pos": [
+        900,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china2",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "t2"
+      ],
+      "upgrade": "fx.UpgArmor",
+      "on": true
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "upgrade",
+      "objects": [
+        "host"
+      ],
+      "upgrade": "fx.UpgRiderGatling"
+    },
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "a1"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "a2"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 400,
+      "player": "usa",
+      "type": "upgrade",
+      "objects": [
+        "host"
+      ],
+      "upgrade": "fx.UpgRiderBunker"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "t1"
+      },
+      "count": 10
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "t2"
+      },
+      "count": 20
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "t1"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "t1"
+        }
+      },
+      "min": 270,
+      "max": 270
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "t2"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "t2"
+        }
+      },
+      "min": 570,
+      "max": 570
+    },
+    {
+      "check": "event",
+      "type": "upgradeCompleted",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "alreadyOwned"
+      },
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 800,
+      "atTick": 401
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4670910d",
+      "5a17509f",
+      "765fe10a",
+      "ea0a6064",
+      "c37c7fa8",
+      "d1ac8dac",
+      "d4d5a7a7",
+      "bffb2804",
+      "a5090e59",
+      "f939aadb",
+      "cb9094d9",
+      "3eaba1e2",
+      "280c6b8e",
+      "1db16696",
+      "f41f6f0d",
+      "b30e2bc0",
+      "1ee2adde",
+      "3ebf108a",
+      "ae0cdd98",
+      "81ecdc39",
+      "5a1f3a1b",
+      "afb61058",
+      "5d413056",
+      "5741ac6b",
+      "cc6a74f8",
+      "a14cea42",
+      "0fd75dc4",
+      "b56aa3b9",
+      "5a77b226",
+      "e8f92b57",
+      "deb37245",
+      "fe92dbbe",
+      "7190b036"
+    ]
+  }
+}

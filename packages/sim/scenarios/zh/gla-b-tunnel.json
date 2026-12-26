@@ -1,0 +1,368 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-tunnel",
+  "description": "The Tunnel Network on the real data. BASIS: gameData.maxTunnelCapacity = 10, shared by both zh.GLATunnelNetwork; TimeForFullHeal 5000 ms = 150 ticks. 10 Rebels are ordered in 70 ticks apart (the first 6 at the tunnel at (300,200), the rest at the one at (700,200)), so all are inside 100 ticks after the last order; an 11th is refused tunnelFull; destroying the first tunnel keeps everyone, destroying the second is the cave-in.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t1",
+      "template": "zh.GLATunnelNetwork",
+      "owner": "gla",
+      "pos": [
+        300,
+        200
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "zh.GLATunnelNetwork",
+      "owner": "gla",
+      "pos": [
+        700,
+        200
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        150,
+        300
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        164,
+        300
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        178,
+        300
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        192,
+        300
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        206,
+        300
+      ]
+    },
+    {
+      "ref": "r6",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        220,
+        300
+      ]
+    },
+    {
+      "ref": "r7",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        590,
+        300
+      ]
+    },
+    {
+      "ref": "r8",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        604,
+        300
+      ]
+    },
+    {
+      "ref": "r9",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        618,
+        300
+      ]
+    },
+    {
+      "ref": "r10",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        632,
+        300
+      ]
+    },
+    {
+      "ref": "r11",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        646,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 72,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 142,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 212,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 282,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r5"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 352,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r6"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 422,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r7"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 492,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r8"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 562,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r9"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 632,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r10"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 782,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r11"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 932,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "t1"
+      ]
+    },
+    {
+      "tick": 1032,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "t2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1152
+  },
+  "expect": [
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "max": 10,
+      "atTick": 10
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 10,
+      "atTick": 832
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "tunnelFull"
+      }
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 10,
+      "atTick": 982
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 0,
+      "atTick": 1112
+    },
+    {
+      "check": "event",
+      "type": "caveIn",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "r11"
+    },
+    {
+      "check": "alive",
+      "ref": "r1",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "02af5666",
+      "84d1d0fb",
+      "361116a5",
+      "dccba451",
+      "8f33a4b9",
+      "f3855d67",
+      "e8acbb82",
+      "5459228d",
+      "af88a194",
+      "00eb6b85",
+      "832811bb",
+      "e73e226e",
+      "7041dc85",
+      "532548f5",
+      "323bbee8",
+      "14b7cb13",
+      "849994f4",
+      "cd400dc8",
+      "a465f4c4",
+      "9546c350",
+      "651ba875",
+      "c3e97bc1",
+      "b30719c3",
+      "f3856f39",
+      "cf6bb22e",
+      "10b6e602",
+      "8454b3f6",
+      "59fb1a59",
+      "c9b97155",
+      "1a521ec0",
+      "ed5cd19a",
+      "8ce57324",
+      "c93bb5c8",
+      "23b40256",
+      "465605b9",
+      "d94d0788",
+      "a944631d",
+      "9231f19f"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-fake-detonate",
+  "description": "The fake building's Detonate button (`fireWeapon` of the suicide weapon, EA Command_DetonateFakeBuilding). BASIS: fxg.SuicideGun does 500 damage in radius 80; the enemy vehicle (100 hit points, passive) stands 40 away.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fake",
+      "template": "fxg.FakeBarracksA",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "brick",
+      "template": "fxg.Brick",
+      "owner": "usa",
+      "pos": [
+        340,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "fireWeapon",
+      "objects": [
+        "fake"
+      ],
+      "slot": "primary"
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 1,
+      "where": {
+        "weapon": "fxg.SuicideGun"
+      }
+    },
+    {
+      "check": "alive",
+      "ref": "brick",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "43279fe6",
+      "87c81d01",
+      "96d04a39"
+    ]
+  }
+}

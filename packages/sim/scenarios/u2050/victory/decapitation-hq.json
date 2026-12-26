@@ -1,0 +1,113 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.victory.decapitation-hq",
+  "description": "Ways to win, Decapitation: k's headquarters is killed at tick 30 while its Foundry stands. Under decapitation k is out at once (cause decapitation) and a wins. Under annihilation (no victoryMode) nothing happens: the Foundry keeps k in. Fails when the HQ rule is missing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 211,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "victoryMode": "decapitation",
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "khq",
+      "template": "u2050.CommandBunker",
+      "owner": "k",
+      "pos": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "ref": "afo",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "kfo",
+      "template": "u2050.Foundry",
+      "owner": "k",
+      "pos": [
+        1200,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "khq"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "victory",
+      "winners": [
+        "a"
+      ],
+      "defeated": [
+        "k"
+      ],
+      "minTick": 30,
+      "maxTick": 33,
+      "cause": "decapitation"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "400a9454",
+      "ed73b540",
+      "6a1aff26",
+      "09b4dbfe"
+    ]
+  }
+}

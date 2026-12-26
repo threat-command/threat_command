@@ -1,0 +1,58 @@
+{
+  "schema": "gen.overlay/1",
+  "id": "m7-forge-sample",
+  "label": "M7 Forge sample",
+  "description": "Crusader: cost 675, health 600, gun fires every 1500 ms",
+  "targets": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "source": {
+    "tool": "generals-forge",
+    "ref": "m7-sample",
+    "exportedAt": "2026-10-19T21:00:00Z"
+  },
+  "patches": [
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "zh.AmericaTankCrusader",
+      "path": "cost.money",
+      "value": 675
+    },
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "zh.AmericaTankCrusader",
+      "path": "components[key=ModuleTag_02].config.maxHealth",
+      "value": 600
+    },
+    {
+      "op": "clone",
+      "kind": "weapons",
+      "entry": "ov.CrusaderTankGun_MOD_AmericaTankCrusader",
+      "from": "zh.CrusaderTankGun"
+    },
+    {
+      "op": "set",
+      "kind": "weapons",
+      "entry": "ov.CrusaderTankGun_MOD_AmericaTankCrusader",
+      "path": "delayBetweenShotsMs.min",
+      "value": 1500
+    },
+    {
+      "op": "set",
+      "kind": "weapons",
+      "entry": "ov.CrusaderTankGun_MOD_AmericaTankCrusader",
+      "path": "delayBetweenShotsMs.max",
+      "value": 1500
+    },
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "zh.AmericaTankCrusader",
+      "path": "weaponSets[key=].weapons[slot=primary].ref",
+      "value": "ov.CrusaderTankGun_MOD_AmericaTankCrusader"
+    }
+  ]
+}

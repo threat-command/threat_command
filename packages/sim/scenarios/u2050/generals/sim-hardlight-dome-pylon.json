@@ -1,0 +1,186 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.sim-hardlight-dome-pylon",
+  "description": "Group test 3 (sim, tester): an armed Relay Pylon under a Hardlight Canopy's dome. Player a (Argent, Hardlight general) has a Canopy at (400,300) and a Relay Pylon 60 east of it, inside the dome radius (110). The pylon's Hardlight arc gun shoots the Levy 100 south-east of it (a Kiln Levy, player b). Four Kiln Sabres attack the pylon from tick 5 at 80 north of it. BASIS (docs/components/dome-shield.md R1): the dome covers units, not structures, so the pylon takes every hit in full and dies at tick 122; the Sabres then move to the Canopy, which the pool soaks until it is empty (tick 258, domeBroken), and the Canopy takes fire after that. Checkpoints at 100 (pylon alive, firing), 200 (pool draining) and 270, 290 (dome broken, Canopy taking fire) must restore to the same hashes. Fails when the pylon stops firing, when the dome soaks the pylon, or when the dome breaks at any tick other than 258. Timing re-measured on the generals track after main 9ab0d8733 (turreted vehicles fire while they move): the dome breaks 4 ticks earlier than before (262).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 21,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHardlight"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "canopy",
+      "template": "u2050.Canopy",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pylon",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        460,
+        300
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        520,
+        380
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        440,
+        220
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        452,
+        220
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        464,
+        220
+      ]
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        476,
+        220
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "target": "pylon"
+    }
+  ],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pylon"
+      },
+      "min": 1,
+      "maxTick": 122
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "pylon"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "domeSoaked",
+      "where": {
+        "dome": "canopy"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "count": 1,
+      "minTick": 258,
+      "maxTick": 258,
+      "where": {
+        "dome": "canopy"
+      }
+    },
+    {
+      "check": "alive",
+      "ref": "pylon",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "canopy",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "eaef9ace",
+      "2b28cc40",
+      "27077238",
+      "f165a335",
+      "44eaaa4b",
+      "057da1bf",
+      "f1829fd4",
+      "4b7af63f",
+      "edb103a9",
+      "1ec105ca"
+    ]
+  }
+}

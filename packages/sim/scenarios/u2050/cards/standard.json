@@ -1,0 +1,280 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.standard",
+  "description": "Standard ladder cards (generals L3b, docs/plans/2050-generals-build.md section 4). An Argent player (a) with no general has 4000 skill points (a purchase point for each of ranks 2 to 5) and buys two of the Standard ladder's cards. A power card, Relay Drop (rank 2): the press at tick 3 is refused `noScience` and the player owns no `u2050.Science_RelayDrop`; the card is bought at tick 4 and grants that science, the press at tick 10 fires, and a Relay Pylon and two Kites stand at tick 100. The card's rank 2 rival, Blind, is refused `excluded` at tick 5. A trait card, Hardened Plating (rank 4, vehicles and infantry have 10 percent more health): a Sabre standing from the start has 240 health at tick 3 and 264 at tick 40, the card having been bought at tick 12; a Shrike, an aircraft the card does not name, stays at 275. Fails when the cards' grants are taken out of the rules (tools/content/tests/cardScenarios.scenario.test.ts): the press at tick 10 is refused, and the Sabre keeps 240.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hubA",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "sabre",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        1500,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shrike",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        1600,
+        1500
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        1220,
+        860
+      ]
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_RelayDrop"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_Blind"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        1220,
+        860
+      ]
+    },
+    {
+      "tick": 12,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R4_HardenedPlating"
+    }
+  ],
+  "run": {
+    "maxTicks": 120,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_RelayDrop",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_RelayDrop",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience"
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "excluded"
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayPylon",
+      "player": "a",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Kite",
+      "player": "a",
+      "count": 2,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "sabre",
+      "field": "health",
+      "min": 239.99,
+      "max": 240.01,
+      "atTick": 3
+    },
+    {
+      "check": "object",
+      "ref": "shrike",
+      "field": "health",
+      "min": 274.99,
+      "max": 275.01,
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "sabre",
+      "field": "health",
+      "min": 263.99,
+      "max": 264.01,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e93c8b4c",
+      "d75ac6cc",
+      "62fa4e81",
+      "870820e0"
+    ]
+  }
+}

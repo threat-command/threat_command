@@ -1,0 +1,176 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.talon-strafe",
+  "description": "Skyward U1: a Talon strafes light units. One Argent Talon is ordered at a Kiln Levy (140 health, infantry armour) and, after it is down, at a Kiln Anvil tank (1010 health, heavy armour). The nose gun (small arms, 7 a shot, full damage on infantry and about 8 percent on a heavy) kills the infantryman by tick 500 and barely scratches the tank by tick 900, and the two air-to-air missiles never fire at the ground. Fails when the Talon has no ground weapon (the Levy lives), when the gun does not discriminate by armour (the Anvil is hurt), or when the missiles can hit ground targets.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 62,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "talon",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        900,
+        600
+      ]
+    },
+    {
+      "ref": "anvil",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        900,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talon"
+      ],
+      "target": "levy"
+    },
+    {
+      "tick": 500,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talon"
+      ],
+      "target": "anvil"
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "talon",
+        "weapon": "u2050.Weapon_TalonGun",
+        "slot": "secondary"
+      },
+      "minTick": 0,
+      "maxTick": 499,
+      "min": 15
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "talon",
+        "weapon": "u2050.Weapon_TalonGun",
+        "slot": "secondary"
+      },
+      "minTick": 500,
+      "min": 10
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "u2050.Weapon_TalonMissile"
+      },
+      "count": 0
+    },
+    {
+      "check": "health",
+      "ref": "anvil",
+      "min": 970,
+      "max": 1009.9
+    },
+    {
+      "check": "health",
+      "ref": "talon",
+      "min": 150,
+      "max": 150
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ec5399bc",
+      "16cf3180",
+      "6a66e1fd",
+      "71ef14aa",
+      "28b673b8",
+      "a722b92f",
+      "969de37a",
+      "54cfb3de",
+      "3eecd614",
+      "181dc166",
+      "7ea9ece4",
+      "c4e6ea0f",
+      "bbd1af25",
+      "6d0e2782",
+      "8740886f",
+      "36b03094",
+      "2a2ab9f7",
+      "b8c2cb0b",
+      "5f14922b",
+      "ad35e07b",
+      "9d7a2007",
+      "4c2bb600",
+      "f104ae64",
+      "e494aeb4",
+      "4a3aab40",
+      "6cae38c9",
+      "e22c3c8f",
+      "0685dfc6",
+      "d082f79d",
+      "eddca5bb"
+    ]
+  }
+}

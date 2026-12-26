@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-pilot-eject",
+  "description": "A real America Crusader made veteran at tick 5 (debug.setVeterancy) is killed at tick 30; a second Crusader of the same computer-controlled player stands 120 away. INI: death.ejectPilot (VeterancyLevels VETERAN ELITE HEROIC, GroundOCL OCL_EjectPilotOnGround), the pilot has pilotFindVehicle (ScanRate 1,000 ms = 30, ScanRange 300, MinHealth 0.5). INDEPENDENT BASIS (EjectPilotDie / PilotFindVehicleUpdate, docs/components/pilots.md R1 R2): the pilot (AmericaInfantryPilot) is made at the death tick, inherits the veteran level, and a computer player's idle pilot walks into the nearest friendly vehicle his crate would promote: the second Crusader becomes veteran and the pilot is consumed. A human player's pilot would wait for orders (a unit test pins it).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "type": "computer"
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank2",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "debug.setVeterancy",
+      "objects": [
+        "tank"
+      ],
+      "level": "veteran"
+    },
+    {
+      "tick": 30,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaInfantryPilot",
+        "tick": 30
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "veterancyChanged",
+      "where": {
+        "id": "tank",
+        "to": "veteran"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "veterancyChanged",
+      "where": {
+        "id": "tank2",
+        "to": "veteran"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaInfantryPilot",
+      "min": 1,
+      "max": 1,
+      "atTick": 31
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaInfantryPilot",
+      "min": 0,
+      "max": 0,
+      "atTick": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c1fca51e",
+      "a1c5dc4c",
+      "04068041",
+      "ce369615",
+      "a063dbe9",
+      "dc67f83c",
+      "1f1d3870",
+      "490e7c05",
+      "175e7762",
+      "8ee7a39f",
+      "9cc29483",
+      "b9f054ec",
+      "6aea2a0d",
+      "00b6e9b1",
+      "c9eb0479",
+      "8e7a2155",
+      "929b46f2",
+      "52ccff6f",
+      "7ec2eeec",
+      "40a9da67"
+    ]
+  }
+}

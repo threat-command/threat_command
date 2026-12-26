@@ -1,0 +1,177 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6b-c-inferno-firestorm",
+  "description": "Three real China Inferno Cannons (InfernoCannonGun: range 300, one shot per 4,000 ms = 120 ticks, HistoricBonusCount 3, HistoricBonusRadius 20, HistoricBonusTime 3,000 ms = 90 ticks, HistoricBonusWeapon FirestormSmallCreationWeapon whose FireOCL is OCL_FirestormSmall) are ordered from 400 away to attack a Crusader at (600, 400) (the cannons first drive into range 300) with a second Crusader 40 beyond it. INDEPENDENT BASIS (Weapon.cpp 1240-1275, 967-973, DumbProjectileBehavior.cpp 541): the three cannons fire within a tick or two of each other, so their three shells land on the same point inside one window; the third blast sees two earlier blasts within 20 (count >= 3 - 1) and fires the bonus weapon, and its FireOCL creates one FirestormSmall. EA fires a projectile weapon's blast with the projectile as source, so the list is created where the shells landed, not at the cannons 400 away. The record is then cleared (the E3 hack), so the next volley 120 ticks later makes the next firestorm: the first volley lands near tick 130 and the second near 250. FirestormSmall lives 6,000 ms = 180 ticks, so one exists at tick 140 and none is left that was not made by a later volley. The firestorm (radius growing to 90, DamageAmount 100 flame, TankArmor takes flame at 25 percent = 25) reaches the second Crusader 40 from the centre; the fire fields the shells leave (SmallFireFieldCreationWeapon) deal only 2.5 and 1.25 flame, never 25.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^1"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        100
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c2",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        430
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "c3",
+      "template": "zh.ChinaVehicleInfernoCannon",
+      "owner": "china",
+      "pos": [
+        200,
+        370
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tgt",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "near",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        640,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "target": "tgt"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.FirestormSmall"
+      },
+      "min": 2,
+      "max": 3
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.FirestormSmall",
+      "min": 1,
+      "max": 1,
+      "atTick": 140
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "near",
+        "damageType": "flame",
+        "amount": 25
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "ocl": "zh.OCL_FirestormSmall"
+      },
+      "min": 2,
+      "max": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "457fc3f4",
+      "58d8c80d",
+      "bcf38ac6",
+      "89f08332",
+      "bfd3895e",
+      "6290e247",
+      "02a6b7cc",
+      "f632e888",
+      "56ba92f2",
+      "286bb756",
+      "d32d5376",
+      "004dbd42",
+      "b23e2cb0",
+      "4af6f78d",
+      "3f6832c8",
+      "dfc2e16a",
+      "27e0044f",
+      "d0748be1",
+      "d2868664",
+      "b0d6ff42",
+      "ad3ef0a6",
+      "5f041143",
+      "b0058ac7",
+      "16033f05",
+      "79e1c39f",
+      "356c5170",
+      "1c1b169a",
+      "5187a090",
+      "4654e152",
+      "54ca5248"
+    ]
+  }
+}

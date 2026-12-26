@@ -1,0 +1,508 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.unbroken",
+  "description": "K13 proof (Unbroken, the Ironclad rank 5 card): two Ironclad Kiln players, a and c, each with a Command Bunker and a Ram that eight enemy Sabres attack from tick 8. a presses Unbroken at tick 3 and is refused `noScience`, buys the card at tick 4 and presses at tick 6: for 20 seconds (to tick 606) its Ram cannot drop below 1 health (it stands at 1 at tick 560) and it dies after the power ends; c never buys the card and its Ram is dead by tick 560. Fails with the marker taken off the vehicles or the card's grant taken out of the rules (tools/content/tests/kilnCardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 311,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralIronclad"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralIronclad"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        1600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        1450
+      ]
+    },
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        900,
+        1700
+      ]
+    },
+    {
+      "ref": "foeA0",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1300,
+        700
+      ]
+    },
+    {
+      "ref": "foeA1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1340,
+        700
+      ]
+    },
+    {
+      "ref": "foeA2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1380,
+        700
+      ]
+    },
+    {
+      "ref": "foeA3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1420,
+        700
+      ]
+    },
+    {
+      "ref": "foeA4",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1300,
+        740
+      ]
+    },
+    {
+      "ref": "foeA5",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1340,
+        740
+      ]
+    },
+    {
+      "ref": "foeA6",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1380,
+        740
+      ]
+    },
+    {
+      "ref": "foeA7",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1420,
+        740
+      ]
+    },
+    {
+      "ref": "foeC0",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1300,
+        1700
+      ]
+    },
+    {
+      "ref": "foeC1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1340,
+        1700
+      ]
+    },
+    {
+      "ref": "foeC2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1380,
+        1700
+      ]
+    },
+    {
+      "ref": "foeC3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1420,
+        1700
+      ]
+    },
+    {
+      "ref": "foeC4",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1300,
+        1740
+      ]
+    },
+    {
+      "ref": "foeC5",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1340,
+        1740
+      ]
+    },
+    {
+      "ref": "foeC6",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1380,
+        1740
+      ]
+    },
+    {
+      "ref": "foeC7",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        1420,
+        1740
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_Unbroken"
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Ironclad_R5_Unbroken"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_Unbroken"
+    },
+    {
+      "tick": 8,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "foeA0",
+        "foeA1",
+        "foeA2",
+        "foeA3",
+        "foeA4",
+        "foeA5",
+        "foeA6",
+        "foeA7"
+      ],
+      "target": "ramA"
+    },
+    {
+      "tick": 8,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "foeC0",
+        "foeC1",
+        "foeC2",
+        "foeC3",
+        "foeC4",
+        "foeC5",
+        "foeC6",
+        "foeC7"
+      ],
+      "target": "ramC"
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ramA",
+      "field": "health",
+      "min": 0.99,
+      "max": 1.01,
+      "atTick": 560
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "c",
+      "count": 0,
+      "atTick": 560
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 1,
+      "atTick": 560
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 0,
+      "atTick": 800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5f600808",
+      "bf5a0fe8",
+      "9e25dddb",
+      "baaff5f5",
+      "df8c991a",
+      "667f1395",
+      "8907f696",
+      "851c793e",
+      "360ba121",
+      "c0f4b084",
+      "a6465938",
+      "b49370c2",
+      "2c363a3c",
+      "df10b9ea",
+      "9c0f94f5",
+      "0bc4ced6",
+      "1e9cefb6",
+      "0abf80a5",
+      "524935d3",
+      "fb36cb8d",
+      "cafac9a2",
+      "07ab8318",
+      "0a2cd59d",
+      "959d0065",
+      "8cff95b1",
+      "639af6a0",
+      "643ecc03",
+      "9dbb4e1a",
+      "c9268684",
+      "2edbab75"
+    ]
+  }
+}

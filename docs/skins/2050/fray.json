@@ -1,0 +1,676 @@
+{
+ "faction": {
+  "name": "Fray",
+  "slug": "fray",
+  "index": 3,
+  "identity": "A decentralised insurgency that fights with whatever it can scavenge, print or steal. Cheap fast units, hacked enemy machines and stealth. It has no aircraft and no power grid, and it rebuilds from wreckage: every wreck on the field is Scrap: Tinkers strip it and the scrap buys kits that refit a unit where it stands.",
+  "next": "All three factions are drafted: Argent, Kiln and Fray.",
+  "todo": "voice and sound direction, wrecks and damaged states, and the unit asset contract for real models"
+ },
+ "units": [
+  {
+   "slug": "tinker",
+   "name": "Tinker",
+   "kind": "Infantry",
+   "at": "Hideout, Cache",
+   "cost": 150,
+   "role": "Builder and supply gatherer",
+   "concept": "Scavenger who builds every Fray structure by hand and carries supplies back to the Cache.",
+   "abilities": [
+    "Builds and repairs structures",
+    "Gathers supplies on foot",
+    "Scrap: takes scrap from the wrecks of destroyed vehicles and structures, 20 a second",
+    "Wreck walls (Ghost Cell general): drags a wreck behind it at 70% speed and sets it down as a wall",
+    "In a building: survives its fall and is put out at its edge"
+   ],
+   "strong": "None (unarmed)",
+   "weak": "Everything",
+   "counter": "Any combat unit",
+   "look": "Wiry scavenger in layered desert work clothes and a scarf mask, goggles with a green lens, a big backpack frame loaded with scrap and a cutting torch, tool belt, orange team-colour cloth wrapped on the arm."
+  },
+  {
+   "slug": "partisan",
+   "name": "Partisan",
+   "kind": "Infantry",
+   "at": "Camp",
+   "cost": 130,
+   "role": "Cheap rifle infantry",
+   "concept": "The cheapest soldier in the game. Fast to train, good in buildings.",
+   "abilities": [
+    "Garrisons buildings",
+    "Captures neutral buildings",
+    "In a building: survives its fall and is put out at its edge"
+   ],
+   "strong": "Infantry",
+   "weak": "Vehicles, flame, area damage",
+   "counter": "Brand, Thresher, Conductor",
+   "look": "Fighter in mismatched scavenged gear: a printed polymer chest plate over a hooded jacket, scarf mask, cheap optic on a battered rifle with a taped grip, salvaged ceramic knee pads, orange team-colour headband."
+  },
+  {
+   "slug": "barb",
+   "name": "Barb",
+   "kind": "Infantry",
+   "at": "Camp",
+   "cost": 500,
+   "role": "Anti-vehicle rocket infantry",
+   "concept": "Carries a printed rocket launcher that hits vehicles and aircraft. Cheap, fragile and dangerous in a group.",
+   "abilities": [
+    "Rockets against vehicles and aircraft",
+    "In a building: survives its fall and is put out at its edge"
+   ],
+   "strong": "Vehicles, helicopters",
+   "weak": "Infantry",
+   "counter": "Wardens, Levies",
+   "look": "Fighter in a hooded jacket and scarf mask with a bulky grey 3D-printed rocket launcher on the shoulder, spare rockets in a cloth sling, salvaged armour plates strapped on, orange team-colour sash."
+  },
+  {
+   "slug": "tick",
+   "name": "Tick",
+   "kind": "Vehicle",
+   "at": "Camp",
+   "cost": 400,
+   "role": "Latch-on bomb drone",
+   "concept": "A cheap four-legged bomb robot that scuttles onto an enemy vehicle and clamps on. Fray's answer to tanks it cannot otherwise crack.",
+   "abilities": [
+    "Latch: clamps onto an enemy ground vehicle, which is disabled while the Tick holds; Detonate blows it, or it blows by itself after 15 seconds or when the vehicle dies",
+    "Can ride in a Razor",
+    "Very fast, very fragile"
+   ],
+   "strong": "Vehicles",
+   "weak": "Any fire before it arrives",
+   "counter": "Point-defence, rotary guns",
+   "look": "Small four-legged crawler robot the size of a dog, scuttling pose, a bundle of explosive canisters bolted on its back with exposed wiring, a single red sensor eye, scavenged parts and a printed grey chassis, orange team-colour tape."
+  },
+  {
+   "slug": "jack",
+   "name": "Jack",
+   "kind": "Infantry",
+   "at": "Camp",
+   "cost": 450,
+   "role": "Vehicle thief",
+   "concept": "Hacker who sneaks up to an enemy vehicle, jacks into its control port and drives it away. Stealthed while not moving.",
+   "abilities": [
+    "Stealthed while still",
+    "In a building: survives its fall and is put out at its edge",
+    "Override: an enemy machine within 200 is the Jack's for 30 seconds and fires on its owner; reload 45 s"
+   ],
+   "strong": "Unmanned vehicles",
+   "weak": "Infantry, detection",
+   "counter": "Escort infantry, detectors",
+   "look": "Lean figure in a dark hooded jacket and a respirator with green-lit goggles, a wrist-mounted hacking rig trailing a cable with a plug-in spike, crouched ready to sprint, orange team-colour patch."
+  },
+  {
+   "slug": "nomad",
+   "name": "Nomad",
+   "kind": "Infantry",
+   "at": "Camp",
+   "cost": 1300,
+   "role": "Hero raider (one at a time)",
+   "concept": "Legendary raider with a rickety rocket pack bolted to his back. He launches to any point on the map and drops in, then fights on the ground with a carbine that hits ground and air. Stealthed while still.",
+   "abilities": [
+    "Jet Pack: launches to any point on the map and drops in; anti-air can hit him in flight",
+    "Resurrect: a ground-vehicle wreck within 100 is rebuilt as a Fray vehicle at half health after a 5 second channel; junk (80% weapon damage); reload 60 s",
+    "Fires at ground and air",
+    "Stealthed while still",
+    "Limit one per player",
+    "In a building: survives its fall and is put out at its edge"
+   ],
+   "strong": "Infantry, vehicles, aircraft, deep raids",
+   "weak": "Detection, area damage",
+   "counter": "Detectors with fast units",
+   "look": "Tall raider in a long sand-coloured ghillie cloak of fabric strips, wrapped face and dark goggles, a scavenged carbine with a mismatched barrel shroud, and a rickety rocket pack of scrap tanks and taped nozzles on his back, bandolier, orange team-colour strip on the cloak."
+  },
+  {
+   "slug": "rattler",
+   "name": "Rattler",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 475,
+   "role": "Fast raider",
+   "concept": "Cheap light tank built from scrap, as fast as a Bandit, with a quick-firing gun and thin armour. Best against workers and light vehicles; a main battle tank outlasts it. A scrap kit refits it in the field.",
+   "abilities": [
+    "Scrap refits: flak pod and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap"
+   ],
+   "strong": "Light vehicles, infantry",
+   "weak": "Main battle tanks",
+   "counter": "Sabre, Ram",
+   "look": "Small, light, low two-crew tank about half the size of a main battle tank, fast tracked chassis welded from mismatched scrap plates, a small turret with one short thin cannon, sandbags and a spare wheel strapped on, a rolled tarp on the back, sun-bleached sand and rust paint, orange team-colour spray paint."
+  },
+  {
+   "slug": "bandit",
+   "name": "Bandit",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 405,
+   "role": "Unarmed pickup",
+   "concept": "Fast unarmed pickup truck that carries two soldiers. It has no gun, and it gets better as it gains experience.",
+   "abilities": [
+    "Carries 2 infantry",
+    "Tow: drags any wreck behind it at 70% speed (90% with Tow Winch); set down within 80 of the Chop Shop, the wreck is broken up for 1.5 times its scrap, plus money. It also tows an own vehicle that is disabled and sets it down anywhere (the disable runs on, nothing is repaired)"
+   ],
+   "strong": "Speed",
+   "weak": "Everything (unarmed)",
+   "counter": "Any combat unit",
+   "look": "Battered pickup truck with welded armour plates over the windows, an empty bed with a tow hook and a roll cage, spare fuel cans, sand and rust paint, orange team-colour stripe sprayed on the door."
+  },
+  {
+   "slug": "snoop",
+   "name": "Snoop",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 400,
+   "role": "Scout and detector",
+   "concept": "Van full of stolen sensors. Can scan an area for stealthed units.",
+   "abilities": [
+    "Detects stealthed units within 200"
+   ],
+   "strong": "Stealth units, scouting",
+   "weak": "Everything; unarmed",
+   "counter": "Any combat unit",
+   "look": "Boxy delivery van with a jury-rigged rotating radar dish and a cluster of mismatched antennas on the roof, cables taped along the side, sand and rust paint, orange team-colour door panel."
+  },
+  {
+   "slug": "hail",
+   "name": "Hail",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 920,
+   "role": "Anti-air and anti-infantry gun truck",
+   "concept": "Four autocannons on a flatbed. Shreds aircraft and infantry; scrap kits refit it in the field.",
+   "abilities": [
+    "Hits ground and air",
+    "Scrap refits: flak pod and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap"
+   ],
+   "strong": "Aircraft, infantry",
+   "weak": "Tanks",
+   "counter": "Tanks",
+   "look": "Flatbed truck carrying a turret with four long autocannon barrels in a square, ammunition boxes, armour plates on the cab, sand and rust paint, orange team-colour mark."
+  },
+  {
+   "slug": "mire",
+   "name": "Mire",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 525,
+   "role": "Corrosive sprayer",
+   "concept": "Sprays a corrosive nanite fog that poisons infantry and slowly eats vehicles, machines and buildings.",
+   "abilities": [
+    "Corrosive spray poisons infantry and slowly corrodes vehicles, machines and buildings through their armour (it cannot hit aircraft in the air)"
+   ],
+   "strong": "Infantry, machine infantry",
+   "weak": "Tanks, aircraft",
+   "counter": "Tanks",
+   "look": "Farm tractor converted into a sprayer, with a large green-glowing chemical tank on the back, spray booms with nozzles on both sides, hoses, hazard drums, rust and sand paint, orange team-colour cloth on the cab."
+  },
+  {
+   "slug": "skitter",
+   "name": "Skitter",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 575,
+   "role": "Fast rocket raider",
+   "concept": "Very fast buggy that fires a long rocket salvo, then runs. Deadly against slow targets that cannot catch it.",
+   "abilities": [
+    "Long-range rocket salvo",
+    "Very fast",
+    "Hop: leaps to a point within 250, over walls and cliffs; anti-air can hit it in flight; reload 20 s"
+   ],
+   "strong": "Vehicles, structures",
+   "weak": "Anything that catches it",
+   "counter": "Fast units, aircraft",
+   "look": "Light dune buggy with a big rear rack of rocket tubes angled up, roll cage, large off-road tyres, exposed engine, sand and rust paint, orange team-colour stripe."
+  },
+  {
+   "slug": "magpie",
+   "name": "Magpie",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 880,
+   "role": "Scrap battle tank",
+   "concept": "Fray's brawler: dearer and tougher than the Rattler, no faster than it was. It can eat a wreck to mend itself, and is refitted in the field with scrap kits.",
+   "abilities": [
+    "Eat Wreck: ordered onto a wreck, drives up, works for 3 seconds, and the wreck is gone and it regains half of its full health; the wreck's scrap is lost; another order cancels it; not at full health; reload 5 s",
+    "Scrap refits: plow and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap"
+   ],
+   "strong": "Vehicles",
+   "weak": "Aircraft, focused anti-tank",
+   "counter": "Gunships, Lancers",
+   "look": "Medium tank built from mismatched armour plates in different colours, a turret with a main gun and a welded-on secondary barrel, chains and salvage hanging off, sand and rust paint, orange team-colour spray marks."
+  },
+  {
+   "slug": "trojan",
+   "name": "Trojan",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 855,
+   "role": "Pulse truck",
+   "concept": "Driverless cargo truck that drives into a base and sets off a pulse. The pulse shuts down every machine and structure near it for 8 seconds, the Fray's own included.",
+   "abilities": [
+    "Pulse: on command or when destroyed, disables every object within 120 for 8 seconds, its own side included"
+   ],
+   "strong": "Structures, groups",
+   "weak": "Any fire",
+   "counter": "Long-range fire, perimeter defence",
+   "look": "Box cargo truck with no driver, a canvas-covered load of capacitor banks and visible wiring under the tarp, a coil dish on the cab roof, sand and rust paint, orange team-colour cloth."
+  },
+  {
+   "slug": "sling",
+   "name": "Sling",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 1050,
+   "role": "Missile artillery",
+   "concept": "Truck that lofts a big high-explosive missile across the map.",
+   "abilities": [
+    "Long-range missile: free against anything. At a structure, with 40 scrap in hand, it fires a bunker-buster instead that takes the 40 and does 2.5 times the damage in a smaller blast; with less it fires the free shell"
+   ],
+   "strong": "Structures, groups",
+   "weak": "Close combat, interceptors",
+   "counter": "Raiders, aircraft",
+   "look": "Long truck with a single large missile raised on an erector arm, stabiliser legs down, makeshift armour on the cab, sand and rust paint, orange team-colour band on the missile."
+  },
+  {
+   "slug": "razor",
+   "name": "Razor",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 325,
+   "role": "Fast assault bike",
+   "concept": "Fast electric dirt bike. It carries a Tick and throws it at an enemy vehicle.",
+   "abilities": [
+    "Very fast",
+    "Launch: the Razor throws the Tick it carries up to 250 away; the Tick clamps onto an enemy ground vehicle within 25 of where it lands, or lands free"
+   ],
+   "strong": "Raiding, scouting",
+   "weak": "Everything in a straight fight",
+   "counter": "Any defence",
+   "look": "Rugged electric dirt bike with knobbly tyres and armour plates, a rider in a scarf mask and goggles leaning forward with a rifle slung, battery pack glowing green, sand and rust paint, orange team-colour stripe."
+  },
+  {
+   "slug": "ark",
+   "name": "Ark",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 850,
+   "role": "Armoured troop bus",
+   "concept": "Armoured bus that carries eight infantry who fire out of it.",
+   "abilities": [
+    "Carries 8 infantry who fire from inside",
+    "Riders are thrown clear when it is destroyed",
+    "Unpacks into a Camp where it stands in 6 seconds (half with Quick Hitch); the Camp packs back into an Ark"
+   ],
+   "strong": "Delivering infantry",
+   "weak": "Tanks",
+   "counter": "Tanks, artillery",
+   "look": "Old city bus covered in welded armour plates and cage armour, slit windows, gun ports along the sides, a roof rack with sandbags, sand and rust paint, orange team-colour sprayed stripe."
+  },
+  {
+   "slug": "caravan",
+   "name": "Caravan",
+   "kind": "Vehicle",
+   "cost": 0,
+   "role": "Packed Cache or Hideout",
+   "concept": "A Cache or a Hideout packed up for the road: slow and unarmed, it counts for victory like a structure while packed, and unpacks into what it was packed from wherever it stops. Built only by packing a Cache or a Hideout, never bought. A packed Hideout has no radar and launches no powers, and each power keeps the time it had left.",
+   "abilities": [
+    "Packed Cache or Hideout: unpacks into what it was packed from where it stands in 6 seconds (half with Quick Hitch)",
+    "Counts for victory while packed, like a structure"
+   ],
+   "look": "The Ark's armoured bus body with a tarp roof and crates and fuel drums lashed on the roof rack, sand and rust paint, orange team-colour stripe."
+  },
+  {
+   "slug": "ghost",
+   "name": "Ghost",
+   "kind": "Vehicle",
+   "cost": 0,
+   "role": "Ghost Army decoy",
+   "concept": "One of ten decoy vehicles the Ghost Army power makes. It has no weapon and no collision, can be targeted like any vehicle (any hit makes it vanish), and drives toward the nearest enemy structure for 45 seconds. It vanishes early when an enemy comes within 150. Never bought.",
+   "abilities": [
+    "Drives toward the nearest enemy structure for 45 seconds, then vanishes",
+    "Vanishes when an enemy unit or structure comes within 150",
+    "Can be targeted like a vehicle (any hit makes it vanish) and cannot shoot"
+   ],
+   "look": "A Tick-sized scrap buggy with the same sand and rust paint and orange team-colour stripe as the Fray vehicles, drawn translucent to its owner."
+  },
+  {
+   "slug": "wire",
+   "name": "Wire",
+   "kind": "Infantry",
+   "at": "Camp",
+   "cost": 300,
+   "role": "Hacker",
+   "concept": "Street hacker who crouches in the Hideout with a stolen laptop and adds a second to every hack launched from it. Unarmed.",
+   "abilities": [
+    "Hacks from inside the Hideout",
+    "Unarmed",
+    "Invisible while standing still: visible when it moves or a detector is near",
+    "Taps an enemy structure: goes inside and stays, disabling it for 60 s, then letting it work for 90 s, over and over",
+    "Clears enemy Taps from your buildings it stands beside or inside",
+    "In a building: survives its fall and is put out at its edge"
+   ],
+   "strong": "Enemy power, supply and cash",
+   "weak": "Everything in the open; no weapon",
+   "counter": "Any combat unit",
+   "look": "Hunched figure in a patched hoodie with a salvaged laptop on a strap and cables trailing from a backpack, orange team-colour patch."
+  },
+  {
+   "slug": "war-rig",
+   "name": "War Rig",
+   "kind": "Vehicle",
+   "at": "Chop Shop",
+   "cost": 1400,
+   "role": "Wreckers general: rolling scrapyard",
+   "concept": "Scavenged heavy truck with a crane and a scrap bed: it carries a squad, patches up the vehicles around it with whatever it has on board, and carries a scrap cannon. It collects scrap from every wreck it drives past, and kits can be fitted beside it in the field. Only the Wreckers general fields it.",
+   "abilities": [
+    "Only Wreckers commanders can build it",
+    "Carries 5 infantry",
+    "Repairs nearby vehicles and infantry",
+    "Scrap sweep: takes scrap from every wreck it drives past, moving or still",
+    "Scrap cannon: a heavy gun that kills as it drives",
+    "Scrap refits: plow and flak pod, fitted where it stands beside a Chop Shop, another War Rig or a Tinker, bought with scrap"
+   ],
+   "strong": "Long raids (keeps vehicles alive)",
+   "weak": "Tanks, anti-vehicle infantry",
+   "counter": "Anti-vehicle fire",
+   "look": "Big rusted flatbed truck with welded armour plates, a small crane over a bed of scrap and spare parts, bolted-on cab cage, orange team-colour cloth and paint."
+  },
+  {
+   "slug": "heap",
+   "name": "Heap",
+   "kind": "Vehicle",
+   "cost": 500,
+   "role": "Scrap heavy tank",
+   "concept": "Fray's first heavy tank, welded from what the field left behind and bought with scrap alone. A heavy scrap cannon, and it mends itself by sitting on wrecks. A general's card unlocks it.",
+   "abilities": [
+    "Bought with 500 scrap and no money",
+    "Heavy scrap cannon: a slow, hard-hitting gun against ground targets",
+    "Wreck repair: within 30 of a wreck it heals 2 percent of its health a second and drains 10 scrap a second from that wreck; the scrap is lost"
+   ],
+   "strong": "Vehicles, structures",
+   "weak": "Aircraft, being outrun",
+   "counter": "Gunships, Lancers",
+   "look": "Heavy tank welded from mismatched armour plates, a squat turret with a thick scrap cannon, a bulldozer scoop on the front, chains and salvage hanging off, sand and rust paint, orange team-colour spray marks."
+  },
+  {
+   "slug": "mirage",
+   "name": "Mirage",
+   "kind": "Vehicle",
+   "cost": 650,
+   "role": "Decoy truck",
+   "concept": "Unarmed truck with a projector mast. Fray units beside it look like burnt-out wrecks to the enemy while they stand still or creep, and it can project a column of decoy vehicles. A general's card unlocks it.",
+   "abilities": [
+    "Mirage: own units within 150 look like wrecks to the enemy until they fire or move fast; they stay as they were to you and your allies",
+    "Wreck guise (every Fray ground unit): while a Mirage covers it, the enemy sees a scrap heap in its place and its units do not pick it as a target by themselves; an explicit order to attack it still lands",
+    "Project: four decoy vehicles appear where it stands and drive toward the nearest enemy structure for 45 seconds, each vanishing when an enemy comes within 150; reload 60 s"
+   ],
+   "strong": "Ambushes",
+   "weak": "Everything (unarmed)",
+   "counter": "Any combat unit",
+   "look": "Cargo truck with a tall projector mast and a dish on the bed, cables running to the cab, sand and rust paint, orange team-colour cloth."
+  },
+  {
+   "slug": "gnat",
+   "name": "Gnat",
+   "kind": "Aircraft",
+   "cost": 400,
+   "role": "Cheap gyrocopter gunship",
+   "concept": "A one-seat scrap gyrocopter with a gun pod. It lifts straight off a Chop Shop pad, shoots ground and air, and has no ammo to rearm, so it never flies home. Shot down, it leaves a small wreck. The Sky Rats start with it.",
+   "abilities": [
+    "Light gun: hits ground targets and aircraft",
+    "Rises from the Chop Shop and hovers; it has no ammo (a clip of 0 never empties), so it never flies off to rearm",
+    "Leaves a wreck worth one eighth of its cost in scrap"
+   ],
+   "strong": "Harvesters, infantry, light vehicles",
+   "weak": "Anti-air, any flak",
+   "counter": "Flak, Lumen-type anti-air",
+   "look": "One-seat scrap gyrocopter, an open frame with a pilot in goggles, a single overhead rotor, a gun pod on a pylon under the nose, mismatched plates and sand and rust paint, orange team-colour streamers."
+  },
+  {
+   "slug": "buzzard",
+   "name": "Buzzard",
+   "kind": "Aircraft",
+   "cost": 800,
+   "role": "Tick bomber",
+   "concept": "A slow two-rotor gyro bomber with a rack of three Ticks. It throws them at enemy vehicles and, in the air, builds a new Tick every 20 seconds. A general's card unlocks it.",
+   "abilities": [
+    "Carries three Ticks",
+    "Launch: the Buzzard throws one of the Ticks it carries up to 250 away; the Tick clamps onto an enemy ground vehicle within 25 of where it lands, or lands free",
+    "Restock: a new Tick comes aboard every 20 seconds while it carries fewer than three, free (10 seconds with Tick Racks)",
+    "Slow and unarmed",
+    "Leaves a wreck worth one eighth of its cost in scrap"
+   ],
+   "strong": "Vehicles",
+   "weak": "Anti-air, any fighter",
+   "counter": "Flak, Lumen-type anti-air",
+   "look": "Two-rotor gyro bomber, a fat scrap fuselage with twin overhead rotors, a rack under the belly holding three Tick crawlers, mismatched plates, sand and rust paint, orange team-colour stripes."
+  }
+ ],
+ "structures": [
+  {
+   "slug": "hideout",
+   "name": "Hideout",
+   "cost": 1700,
+   "role": "Headquarters",
+   "concept": "Builds Tinkers and launches most special powers. Packs into a Caravan to move house.",
+   "abilities": [
+    "Builds Tinker",
+    "Provides radar",
+    "Hosts special powers",
+    "Holds up to 15 hackers",
+    "Packs into a Caravan in 6 seconds (half with Quick Hitch); its powers keep their remaining time and the Caravan unpacks back into a Hideout"
+   ],
+   "look": "Fortified compound built into a ruined concrete building, sandbagged walls, tarps and camouflage netting, a scavenged satellite dish and radio antennas, orange team-colour banners."
+  },
+  {
+   "slug": "cache",
+   "name": "Cache",
+   "cost": 1200,
+   "role": "Economy",
+   "concept": "Supply drop-off and Tinker production.",
+   "abilities": [
+    "Builds Tinker",
+    "Supply drop-off",
+    "Packs into a Caravan in 6 seconds (half with Quick Hitch); the Caravan unpacks back into a Cache"
+   ],
+   "look": "Sandbagged supply dump under a tarp canopy, stacks of crates and fuel drums, a small crane, camouflage netting."
+  },
+  {
+   "slug": "tripwire",
+   "name": "Snare Post",
+   "cost": 300,
+   "role": "Hidden snare",
+   "concept": "Half-buried post that catches passing vehicles in a tether. It has no explosive: it pins the nearest enemy ground vehicle for a few seconds and does no damage.",
+   "abilities": [
+    "Stealthed",
+    "Snare: every half second it pins the nearest enemy ground vehicle within 120 for 5 seconds, no damage; reload 15 seconds after a pin"
+   ],
+   "look": "Short steel post on a small foundation pad with a coiled cable and a spring hook, wires running to a sensor stake, partly covered by sand and a scrap of tarp, a faint red light."
+  },
+  {
+   "slug": "snare-post-free",
+   "name": "Snare Post Free",
+   "cost": 0,
+   "role": "Free Snare Post",
+   "concept": "The Snare Post a Ghost Cell Camp brings: the same post, with the same art and stats, made free beside the Camp and never bought. It is a separate object so the free posts can be counted against the Camps.",
+   "abilities": [
+    "Stealthed",
+    "Snare: every half second it pins the nearest enemy ground vehicle within 120 for 5 seconds, no damage; reload 15 seconds after a pin"
+   ],
+   "look": "Short steel post on a small foundation pad with a coiled cable and a spring hook, wires running to a sensor stake, partly covered by sand and a scrap of tarp, a faint red light."
+  },
+  {
+   "slug": "camp",
+   "name": "Camp",
+   "cost": 425,
+   "role": "Infantry production",
+   "concept": "Trains Fray infantry and Ticks.",
+   "abilities": [
+    "Trains infantry and Ticks",
+    "Packs back into an Ark in 6 seconds (half with Quick Hitch; only a Camp made by unpacking an Ark)",
+    "Free Snare Post (Ghost Cell general): each Camp brings one Snare Post beside it while the owner has fewer free Posts than Camps"
+   ],
+   "look": "Ruined two-storey concrete building patched with scrap metal, a tarp awning over a training yard, sandbags, a painted target, orange team-colour flag."
+  },
+  {
+   "slug": "compound",
+   "name": "Workshop",
+   "cost": 2150,
+   "role": "Research",
+   "concept": "Walled workshop where the Fray researches its best upgrades. It holds no soldiers.",
+   "abilities": [
+    "Fortified Structures upgrade",
+    "Hard Cover upgrade",
+    "Quick Hitch upgrade",
+    "Tow Winch upgrade"
+   ],
+   "look": "Walled workshop with a domed central building in faded ornate stone, scrap-metal reinforcements, workbenches, banners, sandbags and cables."
+  },
+  {
+   "slug": "flak-nest",
+   "name": "Flak Nest",
+   "cost": 800,
+   "role": "Anti-air defence",
+   "concept": "Sandbagged automated rocket turret that fires at aircraft and vehicles. It needs no soldiers.",
+   "abilities": [
+    "Automated turret firing rockets at air and ground"
+   ],
+   "look": "Circular sandbagged nest with an automated rocket turret aiming launchers at the sky, camouflage netting on poles, ammunition crates."
+  },
+  {
+   "slug": "hailstorm",
+   "name": "Hailstorm",
+   "cost": 4200,
+   "role": "Superweapon",
+   "concept": "Launches a virus canister that crashes enemy machines in an area.",
+   "abilities": [
+    "Contagion: a computer virus that crashes enemy machines in an area and jumps between them"
+   ],
+   "look": "Open launch pit with a rack of nine missiles raised on rails, green-glowing warheads, rusty gantries, camouflage netting pulled back, sandbags."
+  },
+  {
+   "slug": "chop-shop",
+   "name": "Chop Shop",
+   "cost": 1900,
+   "role": "Vehicle production",
+   "concept": "Workshop that welds Fray vehicles together from scrap, and sells the side's spare scrap for money.",
+   "abilities": [
+    "Builds vehicles",
+    "Sell Scrap (toggle, off at the start): sells 10 scrap a second above a reserve of 300 for 0.3 money each"
+   ],
+   "look": "Open-sided scrapyard workshop under a corrugated roof, a half-built vehicle on blocks, welding sparks, piles of scrap and tyres, a crane hook."
+  }
+ ],
+ "upgrades": [
+  [
+   "Base Stealth",
+   "Hideout",
+   "Enemies see the ground round it as a blur and cannot target what is inside until one of their units comes near. Lost with the building"
+  ],
+  [
+   "Fortified Structures",
+   "Workshop",
+   "Fray structures take about 25% less damage"
+  ],
+  [
+   "Hard Cover",
+   "Workshop",
+   "Fray soldiers inside a building are not killed by garrison-clearing attacks (a rail shot, flame). Without it they still survive the building's fall"
+  ],
+  [
+   "Tow Winch",
+   "Workshop",
+   "The Bandit tows at 90% speed instead of 70%"
+  ],
+  [
+   "Quick Hitch",
+   "Workshop",
+   "Packing and unpacking take half the time: a Cache, a Caravan, an Ark and a Camp"
+  ],
+  [
+   "Scrap Shrouds",
+   "Flak Nest",
+   "Stealthed defences"
+  ],
+  [
+   "Flak Pod",
+   "Scrap",
+   "Refit beside a Chop Shop, War Rig or Tinker: a Rattler or a War Rig gets an anti-air gun beside its cannon; a Hail keeps its flak gun"
+  ],
+  [
+   "Plow",
+   "Scrap",
+   "Refit beside a Chop Shop, War Rig or Tinker: a Magpie or a War Rig takes 40 percent less damage from shooters in its front arc"
+  ],
+  [
+   "Weld Rig",
+   "Scrap",
+   "Refit beside a Chop Shop, War Rig or Tinker: the unit repairs itself, and the vehicles within 90 of it, 5 health a second"
+  ],
+  [
+   "Street Uplink",
+   "Hideout",
+   "Unlocks the Street Hack: hackers inside the headquarters hack one enemy. Bought once; the hack is ready as soon as it completes"
+  ],
+  [
+   "Scrambler I",
+   "Hideout",
+   "Hacks against you last 25% shorter (firewall)"
+  ],
+  [
+   "Scrambler II",
+   "Hideout",
+   "Second step of the Scrambler button: hacks against you last another 25% shorter"
+  ]
+ ],
+ "powers": [
+  [
+   "Contagion",
+   "A computer virus that crashes enemy machines in an area and jumps between them: an infected vehicle, drone or robot shuts down for 3 seconds and takes 20 damage a second for 12 seconds, and passes it to up to 2 more machines within 80 each second, 4 jumps at most. Soldiers, structures and your own machines are untouched; a Faraday field stops the shutdown but not the damage. Fired from the Hailstorm. Recharge 3.5 minutes"
+  ],
+  [
+   "Street Hack",
+   "Hackers inside the headquarters (1 s each, up to 15 s) hack one enemy: a type of their buildings goes dark, or a share of their cash is taken. Cooldown 3 minutes"
+  ],
+  [
+   "Scrap Rain",
+   "Five scrap piles (60 scrap each) land at a point and lie there like wrecks for Tinkers to take. Cooldown 90 seconds"
+  ],
+  [
+   "Ghost Army",
+   "Ten decoy vehicles appear at a point and drive toward the nearest enemy structure for 45 seconds. They can be targeted like vehicles (any hit makes one vanish) and cannot shoot, and each one vanishes when an enemy comes within 150. Cooldown 3 minutes"
+  ],
+  [
+   "Bolt-on",
+   "Repairs your vehicles within 150 of a point over 5 seconds, paid from scrap: 1 scrap for every 10 health restored. Refused below 50 scrap; it stops when scrap runs out. Cooldown 60 seconds"
+  ],
+  [
+   "Scrap Detonation",
+   "Wreckers capstone. Every wreck within 250 of a point blows up: each makes a blast of 150 damage in a radius of 50 that hurts enemies only, then is gone. Scrap Rain piles count as wrecks. Cooldown 4 minutes"
+  ],
+  [
+   "Turncoat",
+   "Ghost Cell capstone. Up to six enemy ground vehicles within 200 of a point and below a third of their health switch to you for good, the weakest first. Aircraft and soldiers are untouched. Cooldown 5 minutes"
+  ],
+  [
+   "Project",
+   "A Mirage makes four decoy vehicles where it stands. They drive toward the nearest enemy structure for 45 seconds, can be targeted like vehicles (any hit makes one vanish), cannot shoot, and each vanishes when an enemy comes within 150. Cooldown 1 minute"
+  ],
+  [
+   "Locust Run",
+   "Draw a line of 120 to 600: ten Gnats arrive from the map edge, fly it in trail, fire their guns along it and leave. They can be shot down on the way. Sky Rats capstone card. Cooldown 5 minutes"
+  ]
+ ],
+ "promotions": {},
+ "support": [
+  {
+   "slug": "tank-trap",
+   "name": "Tank Trap",
+   "kind": "Structure",
+   "from": "Tinker",
+   "role": "Stops vehicles; infantry walk through",
+   "abilities": [
+    "Stops every ground vehicle, walking machines and its owner's own included; infantry of every side walk through it"
+   ],
+   "look": "Three welded steel hedgehog tank traps on sand."
+  }
+ ]
+}

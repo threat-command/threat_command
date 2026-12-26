@@ -1,0 +1,110 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-alive-fray",
+  "description": "Report threat_command-21: the Hideout is capped at one per player (maxSimultaneousOfType 1). With the original standing, the Tinker's order to build another at tick 10 is refused (maxSimultaneous) and only the original ever exists.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionFray",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Tinker",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Hideout",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Hideout",
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "023af408",
+      "06d78d44",
+      "58c71f72",
+      "8f028f54",
+      "ed75d02e",
+      "9b2e992f",
+      "ba744f55",
+      "7addfa1b",
+      "648cda76",
+      "fa03746c",
+      "230a240d",
+      "d1e0114b",
+      "d4d12979"
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.strike-corridor",
+  "description": "L4 proof, Strike Corridor (docs/components/strike-corridor.md; solar.io, 2026-12-12: three Comets bomb along a line you draw). The Argent player (a) buys the capstone at tick 3 (a press at tick 1, before that, is refused noScience), then draws a line from (500, 300) to (1100, 300), 600 long, from its Command Hub at tick 10 (a 700-long line and a 30-long one, under the 120 floor, are refused invalidTarget at ticks 6 and 7; a second press at tick 200 is refused notReady while the 300 s recharge runs). Three aircraft enter from the west edge, behind the line's start, at ticks 10, 34 and 58 and fly the line: 16 bombs, one every 40 along it, aircraft k taking points k, k+3, ...; they are gone by the far edge. Kiln Masons stand on the line at (500, 300), (800, 300) and (1100, 300) and are destroyed; Masons 100 and 160 off it at (800, 400) and (800, 460) are untouched (the blast is 45 wide). A Kiln Lumen (anti-air, range 230) at (300, 230) sits on the approach, 200 short of the line, and fires nothing from the first aircraft's entry to its first bomb at tick 99, because the aircraft are covered by dropCover until then (docs/components/drop-cover.md); a second Lumen at (850, 220) beside the line fires at them after it. Fails without dropCover (the first Lumen fires at the aircraft on their way in) and without strikeRun (nothing is dropped).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        150,
+        100
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        100,
+        800
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        1400,
+        900
+      ]
+    },
+    {
+      "ref": "aa",
+      "template": "u2050.Lumen",
+      "owner": "b",
+      "pos": [
+        300,
+        230
+      ]
+    },
+    {
+      "ref": "aa2",
+      "template": "u2050.Lumen",
+      "owner": "b",
+      "pos": [
+        850,
+        220
+      ]
+    },
+    {
+      "ref": "m0",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        500,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m1",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1100,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "off",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        800,
+        460
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StrikeCorridor",
+      "pos": [
+        500,
+        300
+      ],
+      "to": [
+        1100,
+        300
+      ]
+    },
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Skyward_R5_StrikeCorridor"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StrikeCorridor",
+      "pos": [
+        500,
+        300
+      ],
+      "to": [
+        1200,
+        300
+      ]
+    },
+    {
+      "tick": 7,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StrikeCorridor",
+      "pos": [
+        500,
+        300
+      ],
+      "to": [
+        530,
+        300
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StrikeCorridor",
+      "pos": [
+        500,
+        300
+      ],
+      "to": [
+        1100,
+        300
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StrikeCorridor",
+      "pos": [
+        500,
+        300
+      ],
+      "to": [
+        1100,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 450,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_StrikeCorridor",
+      "owns": true,
+      "atTick": 4
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.StrikeCorridorStriker",
+      "atTick": 62,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.StrikeCorridorStriker",
+      "atTick": 450,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_StrikeCorridorBomb"
+      },
+      "count": 16
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "aa"
+      },
+      "minTick": 10,
+      "maxTick": 98,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "aa2"
+      },
+      "minTick": 100,
+      "maxTick": 300,
+      "min": 1
+    },
+    {
+      "check": "alive",
+      "ref": "m0",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "m1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "m2",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "off",
+      "min": 260,
+      "max": 260
+    },
+    {
+      "check": "health",
+      "ref": "far",
+      "min": 260,
+      "max": 260
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "83db4039",
+      "1970240a",
+      "57ae98df",
+      "c7d76adf",
+      "5127b5c0",
+      "aca69166",
+      "2a30bf7e",
+      "ec50aca6",
+      "6ea79696",
+      "f27a4fc9",
+      "2551a135",
+      "354228f1",
+      "a6153009",
+      "8023678e",
+      "8ea7960d"
+    ]
+  }
+}

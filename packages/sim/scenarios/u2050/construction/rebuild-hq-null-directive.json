@@ -1,0 +1,211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.rebuild-hq-null-directive",
+  "description": "Report threat_command-21 (feature): once a faction's headquarters is destroyed its constructor can raise a new one. FactionNullDirective: the Core is killed at tick 5, the Assembler is told to build a Core at tick 10 (the build menu offers it as Cmd_BuildCore), and a complete Core stands by the end. Fails on rules where the headquarters is not buildable (the command is rejected).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionNullDirective",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Assembler",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Core",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 2900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Core",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Core",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "590011f3",
+      "8ede2d2f",
+      "9c160c2c",
+      "d8f47109",
+      "c1abc8c3",
+      "f20525e8",
+      "5df16b1c",
+      "6e812119",
+      "52cd64e6",
+      "269b47f5",
+      "e8eabe6c",
+      "ca3a210d",
+      "0f7a970a",
+      "a7d07eb4",
+      "0f5b36ce",
+      "3e67d2c8",
+      "5c86a064",
+      "5a04d9ce",
+      "159568cd",
+      "92b7f84c",
+      "608b9996",
+      "7feddcc2",
+      "7d2bc248",
+      "ff743ab6",
+      "25766a5c",
+      "cbb761a3",
+      "17334a49",
+      "a58c371f",
+      "3c3d53c8",
+      "c7626f91",
+      "a7e305b1",
+      "9aa79f49",
+      "a4654d96",
+      "734d6994",
+      "910b0ab2",
+      "d5f65f6d",
+      "10d5b24b",
+      "c5dc42f8",
+      "363760e9",
+      "be16368b",
+      "04d6fb81",
+      "fcd55c5b",
+      "13384d4c",
+      "11f9f9ae",
+      "b7de9554",
+      "ab23bbdf",
+      "419b0ad8",
+      "08a65185",
+      "6ecae9d3",
+      "b3034497",
+      "4c793dc7",
+      "fa372a9e",
+      "f1c15e2e",
+      "9a16e712",
+      "ba6d8dec",
+      "af17594f",
+      "70679221",
+      "d8d6e58c",
+      "4dc46009",
+      "6ae83297",
+      "0077ed89",
+      "7b8d4790",
+      "9c9567da",
+      "50f9c209",
+      "ece1d130",
+      "84dce0fd",
+      "47b3864f",
+      "f9b2c545",
+      "c41543c3",
+      "7e23f174",
+      "792b33ae",
+      "07931190",
+      "16fd2001",
+      "48243143",
+      "5bc8e8f5",
+      "07c7f53f",
+      "c50980bd",
+      "a509015b",
+      "587e8df1",
+      "54f9eb57",
+      "581806c5",
+      "0983b3df",
+      "2990cefd",
+      "5f6f7e9b",
+      "0b469521",
+      "6f9a7b44",
+      "3480548e",
+      "e3d4a448",
+      "7cc7f0ca",
+      "8b9e4b9b",
+      "80478085",
+      "65006c7f",
+      "b004c781",
+      "1d6a426f",
+      "7b1bd65d",
+      "c1344673"
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.detector-audit",
+  "description": "Null Directive basics: the Audit's line 'Detects stealthed units in a wide radius', mapped by assignments.json (detectionRange 300, wider than its 260 vision). A stealthed Fray Nomad stands 280 units from an enemy Audit, a second Nomad stands far from it. BASIS (docs/components/stealth-detector.md): a detector marks every stealthed object of a non-ally within its range every 500 ms. Fails when the detector component is removed (no detected event) or its range falls under 280.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "gl",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "au",
+      "template": "u2050.Audit",
+      "owner": "b",
+      "pos": [
+        680,
+        300
+      ]
+    },
+    {
+      "ref": "gl2",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "gl",
+      "is": "detected",
+      "atTick": 90
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "gl2",
+      "is": "stealthed",
+      "atTick": 90
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "gl",
+        "detector": "au"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "gl2"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3dcf2f2f",
+      "b429036f",
+      "2b717c18",
+      "83986f03",
+      "24cedc71",
+      "9628e6cc"
+    ]
+  }
+}

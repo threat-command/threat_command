@@ -1,0 +1,502 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.firewall-purchase",
+  "description": "One Firewall button at the headquarters (the Kiln Command Bunker), two steps: Air Gap II is not on the bar before Air Gap I, so a sent command to buy it first is refused (no money moves). Air Gap I (700, 900 ticks) is bought next; Argent's hack at 1000 meets level 1: 112 ticks (-25%). Once Air Gap I is owned the same button offers Air Gap II (1200): bought at 1010, a second Argent player's hack at 2000 is 75 ticks (-50%).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 1900,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "hq2",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        400,
+        1000
+      ]
+    },
+    {
+      "ref": "g1",
+      "template": "u2050.Cipher",
+      "owner": "c",
+      "pos": [
+        440,
+        960
+      ]
+    },
+    {
+      "ref": "g2",
+      "template": "u2050.Cipher",
+      "owner": "c",
+      "pos": [
+        452,
+        960
+      ]
+    },
+    {
+      "ref": "g3",
+      "template": "u2050.Cipher",
+      "owner": "c",
+      "pos": [
+        464,
+        960
+      ]
+    },
+    {
+      "ref": "g4",
+      "template": "u2050.Cipher",
+      "owner": "c",
+      "pos": [
+        476,
+        960
+      ]
+    },
+    {
+      "ref": "g5",
+      "template": "u2050.Cipher",
+      "owner": "c",
+      "pos": [
+        488,
+        960
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 1,
+      "player": "c",
+      "type": "enter",
+      "objects": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "target": "hq2"
+    },
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "cb"
+      ],
+      "upgrade": "u2050.Upgrade_AirGapII"
+    },
+    {
+      "tick": 4,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "cb"
+      ],
+      "upgrade": "u2050.Upgrade_AirGapI"
+    },
+    {
+      "tick": 1000,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    },
+    {
+      "tick": 1010,
+      "player": "b",
+      "type": "upgrade",
+      "objects": [
+        "cb"
+      ],
+      "upgrade": "u2050.Upgrade_AirGapII"
+    },
+    {
+      "tick": 2000,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "hq2"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "power"
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "b",
+      "is": 1900,
+      "atTick": 3
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapII",
+      "owns": false,
+      "atTick": 900
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "minTick": 2,
+      "maxTick": 2
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 1200,
+      "atTick": 5
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapI",
+      "owns": false,
+      "atTick": 902
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapI",
+      "owns": true,
+      "atTick": 903
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0,
+      "atTick": 1011
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapII",
+      "owns": false,
+      "atTick": 1908
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_AirGapII",
+      "owns": true,
+      "atTick": 1909
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "durationTicks": 112,
+        "by": 1,
+        "target": 2
+      },
+      "minTick": 1000,
+      "maxTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "durationTicks": 75,
+        "by": 3,
+        "target": 2
+      },
+      "minTick": 2000,
+      "maxTick": 2000
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 2
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1111
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1112
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 2074
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 2075
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "by": 1
+      },
+      "minTick": 1112,
+      "maxTick": 1112
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "by": 3
+      },
+      "minTick": 2075,
+      "maxTick": 2075
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1fc8567f",
+      "9e5ff9ed",
+      "57d7c9af",
+      "5561655a",
+      "2b1b796e",
+      "8466b6bf",
+      "b6171561",
+      "911a3b74",
+      "f0a68403",
+      "c0a7ab24",
+      "8c08fc1a",
+      "76ac2acb",
+      "db603c9f",
+      "096eb079",
+      "62d13712",
+      "9fba3e4c",
+      "8079be1a",
+      "562fa045",
+      "d5d629ef",
+      "20d91102",
+      "87205fad",
+      "8f74ef5a",
+      "19dac31d",
+      "fa1ba855",
+      "bb26e316",
+      "d022efc9",
+      "a92b62f4",
+      "2c75e93d",
+      "3c1a4b24",
+      "9625d92c",
+      "584f116f",
+      "4b1a2153",
+      "ca828921",
+      "7634c3fb",
+      "0ab122bd",
+      "7f5072d9",
+      "7eea0f8a",
+      "fefb028b",
+      "a876bb6f",
+      "d8e7ea8f",
+      "1022f8bd",
+      "57631183",
+      "fdfa4625",
+      "3914c225",
+      "dc366e79",
+      "28c248b0",
+      "f0532f04",
+      "d7e8d16c",
+      "3c40ad31",
+      "517342f1",
+      "86ad7180",
+      "cda6bd0c",
+      "1660944c",
+      "e5349406",
+      "5bde1012",
+      "3ac57b8a",
+      "92da60a9",
+      "7850e4f5",
+      "b24a399d",
+      "9c668163",
+      "c746d94d",
+      "5a54bde3",
+      "f134be62",
+      "4f307d5e",
+      "736666b0",
+      "f3a17bd2",
+      "9344d92f",
+      "44b33345",
+      "fde718f6",
+      "36ee7fd6",
+      "be365238",
+      "7d598c42",
+      "2454d5de",
+      "1c0cca20",
+      "8a0af41a",
+      "b768f88c",
+      "b321e611",
+      "d1f6a61b",
+      "0f21ca1d",
+      "077d2ee7"
+    ]
+  }
+}

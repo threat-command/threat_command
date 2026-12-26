@@ -1,0 +1,110 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-firestorm",
+  "description": "A firestorm (fxc.Firestorm: radius 10 to 60 over 1000 ms = 30 ticks and back, 20 flame damage every 500 ms = 15 ticks) grows over a China tank 40 away. BASIS (DynamicGeometryInfoUpdate.cpp:77-150, FirestormDynamicGeometryInfoUpdate.cpp:221-266): radius at tick k is 10 + 50 (k - 1) / 30 going out and the mirror coming back (the turn is at tick 31); the first damage scan is at tick 15 (radius 33.3 covers the tank, whose circle is 14.4 and 40 away: 25.6 away) and so on at 30 (radius 58), 45 (38.3): 400 to 380, 360, 340; at tick 60 the radius is 13.3 and the tank is out of reach: 340 for good.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fire",
+      "template": "fxc.Firestorm",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxc.Tank",
+      "owner": "china",
+      "pos": [
+        440,
+        400
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 400,
+      "atTick": 14
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 380,
+      "atTick": 15
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 360,
+      "atTick": 30
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 340,
+      "atTick": 45
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 340,
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "77faa8a2",
+      "7d13d241",
+      "6073846e",
+      "8063cb3a",
+      "635801a2",
+      "e487c392"
+    ]
+  }
+}

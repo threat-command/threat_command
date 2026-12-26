@@ -1,0 +1,93 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-ambush-2",
+  "description": "Rebel Ambush 2 (SUPERWEAPON_RebelAmbush2). BASIS: the stock lists create 8 GLAInfantryRebel (UpgradeOCL picks the highest science owned), FormationSpread 20-30 within 400 of the target.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.SCIENCE_RebelAmbush1",
+        "zh.SCIENCE_RebelAmbush2"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponRebelAmbush",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.GLAInfantryRebel",
+      "min": 8,
+      "max": 8,
+      "atTick": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1c921e5e",
+      "0e1c9917"
+    ]
+  }
+}

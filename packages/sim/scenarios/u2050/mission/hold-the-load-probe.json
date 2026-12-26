@@ -1,0 +1,2369 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.hold-the-load-probe",
+  "description": "Campaign mission 4.5 Hold the Load (docs/plans/campaign-act4.md section 2): the committed mission (content/campaign/act4/hold-the-load.json, Hard, the Swarm general) on Hollowmere with the 2050 rules: the Null Directive (a, slot 1, idle) with its Core and Assembler at start 1, the starting group and the six grid nodes the mission places on the village greens, against an Argent skirmish AI at Hard (b, slot 2, start 4) behind its no-rush time and the Kiln, Fray and Argent script players (c, d and e, slots 3 to 5) whose strike teams the mission spawns. At tick 10 (0:10) MERIDIAN lists the nodes and they are pinged; at 600 (0:20) the optional objective opens, without moving the camera; at 900 (0:30) Varga speaks; at 7650 (4:15) the first strike is named and its green is marked on the radar; at 9000 (5:00) the first Kiln strike spawns at its gate and attack-moves to the green. Nobody defends. Run to tick 9900 (5:30), so the hashes cover the timers, the first warning, the spawn and the march. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.hollowmere",
+    "logicHash": "9fa5b27f6f75987af696385ea0bd395288f3c12ba2008b61bfa9a9facf12e80a"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 6000,
+      "enemies": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 6000,
+      "type": "computer",
+      "allies": [
+        "c",
+        "d",
+        "e"
+      ],
+      "ai": {
+        "difficulty": "hard"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "type": "computer"
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acore",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        3000,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "aas",
+      "template": "u2050.Assembler",
+      "owner": "a",
+      "pos": [
+        3060,
+        860
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        3000,
+        5200
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 9900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "missionPing",
+      "count": 7
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 600,
+      "maxTick": 600
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 10800,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "hold-the-load",
+    "version": 1,
+    "number": "4.5",
+    "act": 4,
+    "words": "hold-the-load",
+    "map": {
+      "core": "hollowmere"
+    },
+    "difficulty": "hard",
+    "setup": {
+      "cash": 6000,
+      "noRushMinutes": 6,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "null-directive",
+        "general": "swarm",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "argent",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "hard"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "color": 3
+      },
+      {
+        "slot": 4,
+        "kind": "script",
+        "faction": "fray",
+        "team": 2,
+        "color": 4
+      },
+      {
+        "slot": 5,
+        "kind": "script",
+        "faction": "argent",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "muster",
+        "x": 3000,
+        "y": 1500,
+        "r": 200
+      },
+      {
+        "id": "far",
+        "x": 3000,
+        "y": 4150,
+        "r": 300
+      },
+      {
+        "id": "kilnGate",
+        "x": 1095,
+        "y": 4100,
+        "r": 200
+      },
+      {
+        "id": "frayGate",
+        "x": 4905,
+        "y": 4100,
+        "r": 200
+      },
+      {
+        "id": "argentGate",
+        "x": 3000,
+        "y": 4100,
+        "r": 200
+      },
+      {
+        "id": "wren",
+        "x": 2489,
+        "y": 2114,
+        "r": 150
+      },
+      {
+        "id": "tarn",
+        "x": 3511,
+        "y": 2114,
+        "r": 150
+      },
+      {
+        "id": "sedge",
+        "x": 1977,
+        "y": 3000,
+        "r": 150
+      },
+      {
+        "id": "cairn",
+        "x": 4023,
+        "y": 3000,
+        "r": 150
+      },
+      {
+        "id": "pike",
+        "x": 2489,
+        "y": 3886,
+        "r": 150
+      },
+      {
+        "id": "hob",
+        "x": 3511,
+        "y": 3886,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "muster",
+        "owner": 1,
+        "at": "muster",
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 5
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "strike1",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 9
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "strike2",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Rattler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Bandit",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "strike3",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 9
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "strike4",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Rattler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Bandit",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "jointKiln",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 8
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "jointFray",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Rattler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Bandit",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "jointArgent",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 6
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "far",
+        "kind": "optional",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "bell",
+            "seconds": {
+              "easy": 1200,
+              "normal": 1260,
+              "hard": 1320
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warn1",
+            "seconds": {
+              "easy": 315,
+              "normal": 285,
+              "hard": 255
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "go1",
+            "seconds": {
+              "easy": 360,
+              "normal": 330,
+              "hard": 300
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warn2",
+            "seconds": {
+              "easy": 435,
+              "normal": 405,
+              "hard": 375
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "go2",
+            "seconds": {
+              "easy": 480,
+              "normal": 450,
+              "hard": 420
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warn3",
+            "seconds": {
+              "easy": 555,
+              "normal": 525,
+              "hard": 495
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "go3",
+            "seconds": {
+              "easy": 600,
+              "normal": 570,
+              "hard": 540
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warn4",
+            "seconds": {
+              "easy": 675,
+              "normal": 645,
+              "hard": 615
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "go4",
+            "seconds": {
+              "easy": 720,
+              "normal": 690,
+              "hard": 660
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warnJoint",
+            "seconds": {
+              "easy": 780,
+              "normal": 720,
+              "hard": 660
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "goJoint",
+            "seconds": {
+              "easy": 840,
+              "normal": 780,
+              "hard": 720
+            }
+          }
+        ]
+      },
+      {
+        "id": "list",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 10
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "grid"
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 20
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "far",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "varga",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "varga"
+          }
+        ]
+      },
+      {
+        "id": "farDone",
+        "when": [
+          {
+            "type": "objective",
+            "id": "far",
+            "is": "active"
+          },
+          {
+            "type": "areaHas",
+            "area": "pike",
+            "player": 1,
+            "count": 2
+          },
+          {
+            "type": "areaHas",
+            "area": "hob",
+            "player": 1,
+            "count": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "far",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "far"
+          }
+        ]
+      },
+      {
+        "id": "warn1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warn1"
+          },
+          {
+            "type": "areaHas",
+            "area": "sedge",
+            "team": "grid",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "sedge"
+          },
+          {
+            "type": "setFlag",
+            "name": "warned1"
+          },
+          {
+            "type": "say",
+            "line": "warn1"
+          }
+        ]
+      },
+      {
+        "id": "go1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "go1"
+          },
+          {
+            "type": "flag",
+            "name": "warned1"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "strike1",
+            "at": "kilnGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "strike1",
+            "order": "attackMove",
+            "to": "sedge"
+          }
+        ]
+      },
+      {
+        "id": "warn2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warn2"
+          },
+          {
+            "type": "areaHas",
+            "area": "cairn",
+            "team": "grid",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "cairn"
+          },
+          {
+            "type": "setFlag",
+            "name": "warned2"
+          },
+          {
+            "type": "say",
+            "line": "warn2"
+          }
+        ]
+      },
+      {
+        "id": "go2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "go2"
+          },
+          {
+            "type": "flag",
+            "name": "warned2"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "strike2",
+            "at": "frayGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "strike2",
+            "order": "attackMove",
+            "to": "cairn"
+          }
+        ]
+      },
+      {
+        "id": "warn3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warn3"
+          },
+          {
+            "type": "areaHas",
+            "area": "pike",
+            "team": "grid",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "pike"
+          },
+          {
+            "type": "setFlag",
+            "name": "warned3"
+          },
+          {
+            "type": "say",
+            "line": "warn3"
+          }
+        ]
+      },
+      {
+        "id": "go3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "go3"
+          },
+          {
+            "type": "flag",
+            "name": "warned3"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "strike3",
+            "at": "kilnGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "strike3",
+            "order": "attackMove",
+            "to": "pike"
+          }
+        ]
+      },
+      {
+        "id": "warn4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warn4"
+          },
+          {
+            "type": "areaHas",
+            "area": "hob",
+            "team": "grid",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "hob"
+          },
+          {
+            "type": "setFlag",
+            "name": "warned4"
+          },
+          {
+            "type": "say",
+            "line": "warn4"
+          }
+        ]
+      },
+      {
+        "id": "go4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "go4"
+          },
+          {
+            "type": "flag",
+            "name": "warned4"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "strike4",
+            "at": "frayGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "strike4",
+            "order": "attackMove",
+            "to": "hob"
+          }
+        ]
+      },
+      {
+        "id": "warnJoint",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warnJoint"
+          },
+          {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "tarn"
+          },
+          {
+            "type": "setFlag",
+            "name": "jointNamed"
+          },
+          {
+            "type": "say",
+            "line": "warnJoint"
+          }
+        ]
+      },
+      {
+        "id": "warnJointDark",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warnJoint"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "tarn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "jointNamed"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "tarn"
+          },
+          {
+            "type": "setFlag",
+            "name": "jointNamed"
+          },
+          {
+            "type": "say",
+            "line": "warnJointDark"
+          }
+        ]
+      },
+      {
+        "id": "goJoint",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "goJoint"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "jointKiln",
+            "at": "kilnGate"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "jointFray",
+            "at": "frayGate"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "jointArgent",
+            "at": "argentGate"
+          },
+          {
+            "type": "orderTeam",
+            "team": "jointKiln",
+            "order": "attackMove",
+            "to": "tarn"
+          },
+          {
+            "type": "orderTeam",
+            "team": "jointFray",
+            "order": "attackMove",
+            "to": "tarn"
+          },
+          {
+            "type": "orderTeam",
+            "team": "jointArgent",
+            "order": "attackMove",
+            "to": "tarn"
+          },
+          {
+            "type": "say",
+            "line": "answer"
+          }
+        ]
+      },
+      {
+        "id": "goJointSay",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "goJoint"
+          },
+          {
+            "type": "areaHas",
+            "area": "tarn",
+            "team": "grid",
+            "count": 1
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "jointLanded"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "jointLanded"
+          },
+          {
+            "type": "say",
+            "line": "goJoint"
+          }
+        ]
+      },
+      {
+        "id": "goJointSayDark",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "goJoint"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "tarn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "jointLanded"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "jointLanded"
+          },
+          {
+            "type": "say",
+            "line": "goJointDark"
+          }
+        ]
+      },
+      {
+        "id": "down_wren",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "wren",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "wren"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_wren"
+          },
+          {
+            "type": "say",
+            "line": "down_wren"
+          }
+        ]
+      },
+      {
+        "id": "down_tarn",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "tarn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "tarn"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_tarn"
+          },
+          {
+            "type": "say",
+            "line": "down_tarn"
+          }
+        ]
+      },
+      {
+        "id": "down_sedge",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "sedge",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "sedge"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_sedge"
+          },
+          {
+            "type": "say",
+            "line": "down_sedge"
+          }
+        ]
+      },
+      {
+        "id": "down_cairn",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "cairn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "cairn"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_cairn"
+          },
+          {
+            "type": "say",
+            "line": "down_cairn"
+          }
+        ]
+      },
+      {
+        "id": "down_pike",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "pike",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "pike"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_pike"
+          },
+          {
+            "type": "say",
+            "line": "down_pike"
+          }
+        ]
+      },
+      {
+        "id": "down_hob",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "hob",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "hob"
+          },
+          {
+            "type": "setFlag",
+            "name": "down_hob"
+          },
+          {
+            "type": "say",
+            "line": "down_hob"
+          }
+        ]
+      },
+      {
+        "id": "lastThree",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 4
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "three",
+            "seconds": 8
+          }
+        ]
+      },
+      {
+        "id": "lastThreeSay",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "three"
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "team": "grid",
+            "count": 3
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lastThree"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "bell"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lostNodes",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "lostNodes"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "fatal_wren",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "wren",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_wren"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "wren"
+          },
+          {
+            "type": "say",
+            "line": "fatal_wren"
+          }
+        ]
+      },
+      {
+        "id": "fatal_tarn",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "tarn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_tarn"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "tarn"
+          },
+          {
+            "type": "say",
+            "line": "fatal_tarn"
+          }
+        ]
+      },
+      {
+        "id": "fatal_sedge",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "sedge",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_sedge"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "sedge"
+          },
+          {
+            "type": "say",
+            "line": "fatal_sedge"
+          }
+        ]
+      },
+      {
+        "id": "fatal_cairn",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "cairn",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_cairn"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "cairn"
+          },
+          {
+            "type": "say",
+            "line": "fatal_cairn"
+          }
+        ]
+      },
+      {
+        "id": "fatal_pike",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "pike",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_pike"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "pike"
+          },
+          {
+            "type": "say",
+            "line": "fatal_pike"
+          }
+        ]
+      },
+      {
+        "id": "fatal_hob",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 2
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "hob",
+              "team": "grid",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "grid",
+              "count": 3
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "down_hob"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "ping",
+            "to": "hob"
+          },
+          {
+            "type": "say",
+            "line": "fatal_hob"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "bell",
+        "shown": true
+      },
+      {
+        "id": "warn1",
+        "shown": false
+      },
+      {
+        "id": "go1",
+        "shown": false
+      },
+      {
+        "id": "warn2",
+        "shown": false
+      },
+      {
+        "id": "go2",
+        "shown": false
+      },
+      {
+        "id": "warn3",
+        "shown": false
+      },
+      {
+        "id": "go3",
+        "shown": false
+      },
+      {
+        "id": "warn4",
+        "shown": false
+      },
+      {
+        "id": "go4",
+        "shown": false
+      },
+      {
+        "id": "warnJoint",
+        "shown": false
+      },
+      {
+        "id": "goJoint",
+        "shown": false
+      },
+      {
+        "id": "three",
+        "shown": false
+      }
+    ],
+    "objects": [
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          2489,
+          2114
+        ]
+      },
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          3511,
+          2114
+        ]
+      },
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1977,
+          3000
+        ]
+      },
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          4023,
+          3000
+        ]
+      },
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          2489,
+          3886
+        ]
+      },
+      {
+        "team": "grid",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          3511,
+          3886
+        ]
+      }
+    ],
+    "hash": 3058012074
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b00635e0",
+      "111565e0",
+      "c5a67610",
+      "85c316f5",
+      "e7e76f13",
+      "4ab81e16",
+      "80bc7f9e",
+      "7251a34a",
+      "bfc0c938",
+      "dbed701d",
+      "3e95603c",
+      "dd5c3ca2",
+      "d5bb5a0d",
+      "d396ba1e",
+      "0bfdc4ed",
+      "1b8ccc04",
+      "9d61b0e9",
+      "63d6cf06",
+      "f07addca",
+      "39916ec2",
+      "da59234d",
+      "5b8b4f3c",
+      "95292238",
+      "180f0fe5",
+      "24ade662",
+      "e9ff77e0",
+      "ea7aeff5",
+      "02c87e5b",
+      "b08a662e",
+      "6c590a7e",
+      "3a25aec0",
+      "50ee7cf1",
+      "28aae465",
+      "4c5eb895",
+      "04836ee8",
+      "72d9c33a",
+      "b9ad7c92",
+      "a70d6004",
+      "251425f5",
+      "1bf03495",
+      "c8aa2ad8",
+      "18b4c168",
+      "61bfe1e3",
+      "5ab81f14",
+      "7e6fc695",
+      "63744a69",
+      "7c01f202",
+      "dcb0b694",
+      "a72ef471",
+      "73100db3",
+      "8ac9bdbd",
+      "2716afac",
+      "1070908c",
+      "ecd1cfe1",
+      "0271b88f",
+      "83738e58",
+      "cb6ab80f",
+      "bd49b99d",
+      "db9c22cc",
+      "d5b92b7d",
+      "a6a45e88",
+      "a500e510",
+      "837f3852",
+      "12af72e0",
+      "9b0defee",
+      "4685f1bd",
+      "82f38457",
+      "c96f9146",
+      "501baaf4",
+      "c0268a4c",
+      "e3d3b007",
+      "cd0b2487",
+      "ea6b2f7b",
+      "1419eeb4",
+      "9aae7f94",
+      "5693b66a",
+      "81b3c94e",
+      "0322d8c3",
+      "ecd3ca74",
+      "545c297c",
+      "db21a4f6",
+      "99ee3884",
+      "5e0f56d6",
+      "d52505c9",
+      "5e42f2d8",
+      "b1857a76",
+      "67fe5aac",
+      "2c9a5cf3",
+      "d0f0bb10",
+      "ccea3ade",
+      "f711bf64",
+      "4718b68d",
+      "32292b46",
+      "43821c6b",
+      "1d97441d",
+      "152b306f",
+      "0e0e1f59",
+      "442a3a18",
+      "362c1943",
+      "42854b97",
+      "c92ede59",
+      "2b82662d",
+      "b5364363",
+      "80ce408a",
+      "473f87fc",
+      "4ccf5833",
+      "a4611a9b",
+      "c57bb130",
+      "33c05ff6",
+      "8bd0697d",
+      "5c8a9a9d",
+      "a986bc02",
+      "9adcaa8b",
+      "cabd3dcb",
+      "0e0cc40d",
+      "6259efa5",
+      "ad163006",
+      "d9cf722b",
+      "d3191b7a",
+      "4edc3694",
+      "c42dd56c",
+      "d1950e86",
+      "a1124c56",
+      "f2ee0697",
+      "44ab7b72",
+      "6e9f4d78",
+      "d8658cfb",
+      "ebac0fff",
+      "7a8e753e",
+      "3d189360",
+      "202f230b",
+      "ab304721",
+      "f889af56",
+      "7a294425",
+      "cf47412d",
+      "1ba15bbd",
+      "4aa2db97",
+      "8142d35d",
+      "284cc857",
+      "6cd2cc7a",
+      "70d48126",
+      "eb7e64f7",
+      "30092053",
+      "d4d0646f",
+      "f2bb5fe9",
+      "99311925",
+      "a28aeda1",
+      "2a8d4655",
+      "d73ce8d4",
+      "5a276219",
+      "e0204c56",
+      "23e849a8",
+      "82280387",
+      "aa6ee332",
+      "f645c631",
+      "2e244841",
+      "2dec1b65",
+      "7c50b621",
+      "3702cb8f",
+      "a5d49d92",
+      "1ef81066",
+      "1a00b699",
+      "902c68fa",
+      "26425f5e",
+      "1252073a",
+      "ee53ee9d",
+      "1f56fccb",
+      "b05ccdab",
+      "feb84bbb",
+      "557140c9",
+      "a8c553b1",
+      "c14ce524",
+      "e8726232",
+      "dfda10d7",
+      "8e760887",
+      "37b4df08",
+      "a7ace609",
+      "3d328e45",
+      "e9a26885",
+      "5733abfe",
+      "81ed9087",
+      "94382eba",
+      "33678aa5",
+      "12dba320",
+      "b4d51958",
+      "e9534a70",
+      "78e85af1",
+      "bc828b50",
+      "83c5acf8",
+      "7aa7fa08",
+      "1ec4434d",
+      "9de1093a",
+      "25d9452f",
+      "386340c1",
+      "16c15988",
+      "c66aa627",
+      "7c7997f1",
+      "402dd9e9",
+      "45268d62",
+      "ed31f4c2",
+      "057a04f8",
+      "efb86699",
+      "e59c72b9",
+      "78b112c3",
+      "6fc851a3",
+      "7e36aa6b",
+      "bbb4c5a3",
+      "e39a74a2",
+      "2df022e2",
+      "d404644e",
+      "35bdd6aa",
+      "e7a86d7b",
+      "5029e42d",
+      "ab2d925a",
+      "8a790317",
+      "a7f90cc2",
+      "980645b6",
+      "da46cc5a",
+      "3672e8a2",
+      "50064dba",
+      "541ef128",
+      "ee384c17",
+      "7d996206",
+      "984d7789",
+      "6e6ad864",
+      "bf64986d",
+      "8bbf8a11",
+      "dfcf7d9d",
+      "1d9f4013",
+      "9978ae2c",
+      "640c4233",
+      "e40d197f",
+      "23dde69e",
+      "30d0d06a",
+      "8f3a4e0b",
+      "5d669f02",
+      "f740852f",
+      "578fc2f7",
+      "3c1917c8",
+      "d01708f6",
+      "63b49e63",
+      "d3c07c6f",
+      "5badbbb5",
+      "2e463f2c",
+      "1ed22e30",
+      "66053ee4",
+      "5162e18c",
+      "342df9d0",
+      "9c8398f4",
+      "4be720e2",
+      "6235c20e",
+      "a2e1ee49",
+      "f990d5d1",
+      "458538a4",
+      "3bf780d9",
+      "c018ff47",
+      "d2b55a08",
+      "db3909c1",
+      "125a1021",
+      "212ad799",
+      "f8dd4104",
+      "8458b94f",
+      "0c07f7b3",
+      "0e9a445c",
+      "b258bfbd",
+      "37e70859",
+      "871c0170",
+      "677aadae",
+      "d97388e6",
+      "b467478e",
+      "5654a08c",
+      "6b43d295",
+      "64e9489e",
+      "5190b999",
+      "8b5c0eea",
+      "a908742f",
+      "07ca5a64",
+      "971f5831",
+      "ef4059a3",
+      "6d28f062",
+      "5cf4c165",
+      "9011a87b",
+      "4a501085",
+      "7cae38ef",
+      "eee16ea3",
+      "95318320",
+      "be3f8e9f",
+      "982e9cce",
+      "1dfc7aa9",
+      "bde5fb14",
+      "b10cf620",
+      "ebe2a4ae",
+      "0d757371",
+      "fb3f769f",
+      "b8430401",
+      "836ef900",
+      "ff700f4f",
+      "a07a133a",
+      "8b1ab279",
+      "ec0d7e81",
+      "0a3b5594",
+      "4ae4991b",
+      "bf5ce1d8",
+      "10119d09",
+      "597b8dba",
+      "90887371",
+      "9e4b1260",
+      "86fc1e10",
+      "ff25eba6",
+      "c43a8ab7",
+      "009cc009",
+      "dfef7c49",
+      "af72acac",
+      "51b99050",
+      "c31f75f2",
+      "0712393d",
+      "570bc397",
+      "d50ad0e4",
+      "57b1a6ff",
+      "fdea418b",
+      "83e0eaf3",
+      "615c9c90",
+      "fabf7a8c",
+      "d180f2d9",
+      "37380a19",
+      "cce82648",
+      "32b8995d",
+      "3496fa9b",
+      "5d38e2d1",
+      "70ff9513"
+    ],
+    "controllers": [
+      "f46f2ccd",
+      "01a7f927",
+      "a0b11c38",
+      "57d79b3a",
+      "5d729c44",
+      "84a50200",
+      "cc8090f1",
+      "4f2a3978",
+      "813a8386",
+      "67cb3c67",
+      "b73e6226",
+      "b752255b",
+      "b6c71bfa",
+      "59b70c19",
+      "80d56fbd",
+      "95dac028",
+      "4c538fa5",
+      "adea5eec",
+      "9d4b918e",
+      "3b1fc0e3",
+      "fb464c52",
+      "0288cdc9",
+      "e19358f8",
+      "6c8bba11",
+      "2861081e",
+      "be35c3da",
+      "8c27e83e",
+      "5a948e70",
+      "45057b66",
+      "793ff2f2",
+      "f08bff00",
+      "fe90b381",
+      "4753d547",
+      "f4874679",
+      "aff84c70",
+      "9a566567",
+      "efdb2539",
+      "fbe839ef",
+      "72ab6405",
+      "45071dca",
+      "7b2e3664",
+      "3b2f61e9",
+      "8f7407e2",
+      "04c5c354",
+      "2e39c4cf",
+      "7481c78c",
+      "1a1e2c12",
+      "0aad60a0",
+      "c28a8bcc",
+      "522fee67",
+      "1ef3661e",
+      "c2f1041c",
+      "0fe52773",
+      "4337ea70",
+      "cac23462",
+      "7f201a09",
+      "cfc180b8",
+      "2eecf698",
+      "57fcf13e",
+      "392a19ea",
+      "bcaa9aec",
+      "7746d472",
+      "ef9cf091",
+      "2a76cada",
+      "7528823f",
+      "46a92c59",
+      "0c8d7f4f",
+      "89152e3c",
+      "3758747c",
+      "7c2f4655",
+      "8326b548",
+      "1753502e",
+      "f5140dfe",
+      "a65bd4f5",
+      "206027f8",
+      "f4dde5b9",
+      "101cacfb",
+      "d826abcd",
+      "f4665f7c",
+      "56653a1e",
+      "b410db3f",
+      "9d4f81b8",
+      "5228867f",
+      "6778a292",
+      "d576fc3e",
+      "cc595d2c",
+      "3c81a762",
+      "81bf374f",
+      "4a51736a",
+      "085fa6f3",
+      "9b6fba91",
+      "6f186871",
+      "6e7c83fe",
+      "795d9e2e",
+      "fc8486a2",
+      "b5519393",
+      "c53b60d2",
+      "4f962179",
+      "37498565",
+      "61851d45",
+      "55402d5c",
+      "3a0cf0d8",
+      "ddd1c3f2",
+      "7e5f4fe6",
+      "64e2a8e5",
+      "4584aa4a",
+      "c18b402d",
+      "d48b1ed1",
+      "1519adbc",
+      "4637e52e",
+      "a3a6369d",
+      "d440f439",
+      "5e8dd731",
+      "3de34e4e",
+      "e193e513",
+      "1c28fda1",
+      "4212ee8b",
+      "71c3faf9",
+      "aa366819",
+      "3a8802fa",
+      "89554959",
+      "5a7dc4c0",
+      "65539b54",
+      "9b4014e2",
+      "d0e64728",
+      "a78abcdc",
+      "ccdba59f",
+      "4aa27177",
+      "996907f3",
+      "37365dda",
+      "a6182bf3",
+      "86ca538a",
+      "0f690e06",
+      "ea494bb5",
+      "426c84a1",
+      "383f2753",
+      "d02b70c9",
+      "f70a8a93",
+      "50dc075e",
+      "57c2f64a",
+      "4379209e",
+      "2b0c17fa",
+      "ff55ac87",
+      "f8be46c1",
+      "906a7418",
+      "8b68d2bb",
+      "7bc27212",
+      "342be346",
+      "dc3e6dbb",
+      "e00a78f6",
+      "be9b52bf",
+      "cc02286f",
+      "d14489ce",
+      "66b3e334",
+      "4c40a170",
+      "3800befe",
+      "e7e2167f",
+      "eca7d955",
+      "d21b6348",
+      "2a93d1d8",
+      "e3af0087",
+      "c885b301",
+      "af855868",
+      "8682b374",
+      "502cf839",
+      "8bf05d05",
+      "66e54eb8",
+      "36997624",
+      "6cda0201",
+      "c4976203",
+      "ec3d4607",
+      "485fe723",
+      "c45f27c2",
+      "180c0490",
+      "ee697cd5",
+      "dc51cc36",
+      "c97418c6",
+      "e1de54d3",
+      "fa678808",
+      "d295c719",
+      "a6a9a523",
+      "8ce3b05a",
+      "31876167",
+      "53507f23",
+      "95bf3959",
+      "6f19d158",
+      "7da8944a",
+      "ddc7d112",
+      "3fd6cfe2",
+      "539eecf8",
+      "11a8d3d8",
+      "c99148c5",
+      "d87f06ac",
+      "7db99ad7",
+      "868dfc45",
+      "a142c7c9",
+      "491931fc",
+      "7b1613a6",
+      "9a81849b",
+      "9f3df79f",
+      "63ef2ca6",
+      "ac5d5348",
+      "6815e103",
+      "3a73bdd9",
+      "647c80a5",
+      "f114a8b4",
+      "aca44569",
+      "b84f13ed",
+      "5d3a5284",
+      "8f55acff",
+      "9abf35ce",
+      "2a09645e",
+      "b653ca68",
+      "a4c20044",
+      "9ba04fc5",
+      "663278c3",
+      "02476b02",
+      "cb51357f",
+      "1b2fa506",
+      "7791d557",
+      "e9afda01",
+      "56402898",
+      "2d94fb80",
+      "7b47bbf0",
+      "37c5e0b1",
+      "a0ff9aa9",
+      "96373f10",
+      "550ffc98",
+      "9cddd4b2",
+      "3521f843",
+      "614be595",
+      "3093e3dc",
+      "ca872c31",
+      "2efcc273",
+      "7b1293b2",
+      "c437ae73",
+      "1e67f424",
+      "36312fae",
+      "6fe25453",
+      "9f00593e",
+      "e0281ea6",
+      "fd32972f",
+      "3f057a9a",
+      "2719475e",
+      "acd151ce",
+      "d7b35087",
+      "9f9f6ced",
+      "e472943e",
+      "aaa1496f",
+      "0c9ba915",
+      "11b9f14b",
+      "ed4d9556",
+      "bed86208",
+      "efc3b5a9",
+      "4ffdd92c",
+      "5a7c65c4",
+      "dfa26ba8",
+      "e3a794fa",
+      "74b094b3",
+      "c2305567",
+      "085b5d5e",
+      "965d638a",
+      "2dec426d",
+      "9c446da0",
+      "eb1ec1ca",
+      "ec09b342",
+      "d84bb5cf",
+      "a36acefb",
+      "0050aae2",
+      "ee047eff",
+      "5ab88216",
+      "74f5a507",
+      "328250d8",
+      "d4877b37",
+      "3493b65e",
+      "db62a6b1",
+      "690ba6d8",
+      "2af61556",
+      "471ae8ab",
+      "ba305463",
+      "bae41c1a",
+      "3fbd107b",
+      "e0f72ef9",
+      "1c5636d5",
+      "d3121924",
+      "7d5790b9",
+      "83395684",
+      "43abde68",
+      "011cdf2f",
+      "5ea6b63e",
+      "0193a0c3",
+      "dfd296de",
+      "19e7994f",
+      "7661dc65",
+      "8e1b2d68",
+      "4663306f",
+      "ff9b8552",
+      "15ca80d8",
+      "41042869",
+      "c948d35e",
+      "0f362d5b",
+      "41fa77e5",
+      "22dbaeb8",
+      "32402ec0",
+      "5eaec7ca",
+      "7e3ee4e1",
+      "03d35d3e",
+      "124b7385",
+      "6de2044c",
+      "25c784c2",
+      "f0efece0",
+      "70126745",
+      "3b44a384",
+      "38630bde",
+      "25eb48e3",
+      "1c739be4",
+      "d8a97c92",
+      "5b9e56e4",
+      "476d2509",
+      "f62addcd",
+      "4bea505d",
+      "5a94fc15",
+      "193349c3",
+      "da0bb994",
+      "b5e6281f",
+      "26f2de4e",
+      "7639874b",
+      "45cec4d7",
+      "8008c112",
+      "b91f8ff0"
+    ]
+  }
+}

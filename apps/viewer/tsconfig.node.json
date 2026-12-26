@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-types-node",
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false,
+    "types": ["node"],
+    "lib": ["ES2023"]
+  },
+  "include": ["vite.config.ts", "dev/audioLibraryPlugin.ts", "src/audio/review.ts"],
+  "references": [{ "path": "../../packages/client/tsconfig.node.json" }]
+}

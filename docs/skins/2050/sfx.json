@@ -1,0 +1,573 @@
+{
+ "about": "Weapon and death sounds for the 2050 units and objects, by their ruleset names. weapon names a recipe in tools/audio/sfx.py (null: the unit has no attack sound of its own); die names a shared death pool (null: infantry, whose death cries are their <Unit>VoiceDie lines). Every file is procedural or CC0 (Kenney), so it can ship in the open-source repo (docs/licensing.md). genericEvents: the shared sound events the 2050 game's deaths and hits play by id (the engine-neutral events of the generic look, content/packs/engine-generic fx, tools/world/make-generic-look.ts, and BuildingDie), mapped to the pools. specials: abilities and special weapons by their ruleset id (u2050.<id> without the prefix), each a recipe of tools/audio/sfx.py SPECIALS; a skin catalogue plays an id's own event before the shooter's <Unit>Weapon (docs/plans/2050-abilities.md 2.6).",
+ "weaponTakes": 3,
+ "dieTakes": 4,
+ "buildingDie": false,
+ "units": [
+  {
+   "name": "Warden",
+   "weapon": "carbine",
+   "die": null
+  },
+  {
+   "name": "Lancer",
+   "weapon": "missile",
+   "die": null
+  },
+  {
+   "name": "Wraith",
+   "weapon": "suppressed",
+   "die": null
+  },
+  {
+   "name": "Needle",
+   "weapon": "rail_rifle",
+   "die": null
+  },
+  {
+   "name": "Sweeper",
+   "weapon": "spray",
+   "die": null
+  },
+  {
+   "name": "Mason",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Sabre",
+   "weapon": "coilgun",
+   "die": "heavy"
+  },
+  {
+   "name": "Longbow",
+   "weapon": "salvo",
+   "die": "heavy"
+  },
+  {
+   "name": "Dart",
+   "weapon": "lmg_light",
+   "die": "light"
+  },
+  {
+   "name": "Mender",
+   "weapon": null,
+   "die": "light"
+  },
+  {
+   "name": "Vigil",
+   "weapon": "coilgun_heavy",
+   "die": "heavy"
+  },
+  {
+   "name": "Kite",
+   "weapon": null,
+   "die": "drone"
+  },
+  {
+   "name": "Lumen",
+   "weapon": "twin_laser",
+   "die": "heavy"
+  },
+  {
+   "name": "Hush",
+   "weapon": "pulse",
+   "die": "heavy"
+  },
+  {
+   "name": "Ferry",
+   "weapon": null,
+   "die": "air"
+  },
+  {
+   "name": "Shrike",
+   "weapon": "salvo",
+   "die": "air"
+  },
+  {
+   "name": "Mantis",
+   "weapon": "autocannon",
+   "die": "air"
+  },
+  {
+   "name": "Comet",
+   "weapon": "bomb",
+   "die": "air"
+  },
+  {
+   "name": "Shade",
+   "weapon": "missile",
+   "die": "air"
+  },
+  {
+   "name": "Glare",
+   "weapon": "heavy_laser",
+   "die": "heavy"
+  },
+  {
+   "name": "Nova",
+   "weapon": "bomb",
+   "die": "air"
+  },
+  {
+   "name": "Warferry",
+   "weapon": "lmg",
+   "die": "air"
+  },
+  {
+   "name": "Kestrel",
+   "weapon": "salvo",
+   "die": "air"
+  },
+  {
+   "name": "Levy",
+   "weapon": "rifle",
+   "die": null
+  },
+  {
+   "name": "Breaker",
+   "weapon": "rocket",
+   "die": null
+  },
+  {
+   "name": "Splicer",
+   "weapon": null,
+   "die": null
+  },
+  {
+   "name": "Vesper",
+   "weapon": "suppressed_bright",
+   "die": null
+  },
+  {
+   "name": "Rigger",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Hauler",
+   "weapon": null,
+   "die": "light"
+  },
+  {
+   "name": "Ram",
+   "weapon": "cannon",
+   "die": "heavy"
+  },
+  {
+   "name": "Anvil",
+   "weapon": "cannon_twin",
+   "die": "heavy"
+  },
+  {
+   "name": "Hive",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Hark",
+   "weapon": null,
+   "die": "light"
+  },
+  {
+   "name": "Thresher",
+   "weapon": "rotary",
+   "die": "heavy"
+  },
+  {
+   "name": "Brand",
+   "weapon": "flame",
+   "die": "heavy"
+  },
+  {
+   "name": "Ember",
+   "weapon": "howitzer",
+   "die": "heavy"
+  },
+  {
+   "name": "Pyre",
+   "weapon": "howitzer_big",
+   "die": "heavy"
+  },
+  {
+   "name": "Static",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Flint",
+   "weapon": "rocket_pods",
+   "die": "air"
+  },
+  {
+   "name": "Bison",
+   "weapon": "bomb",
+   "die": "air"
+  },
+  {
+   "name": "Bastion",
+   "weapon": "cannon_twin",
+   "die": "heavy"
+  },
+  {
+   "name": "Rotor",
+   "weapon": "rotary",
+   "die": null
+  },
+  {
+   "name": "Bulwark",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Lookout",
+   "weapon": "lmg_heavy",
+   "die": "light"
+  },
+  {
+   "name": "Assault Bison",
+   "weapon": "lmg",
+   "die": "air"
+  },
+  {
+   "name": "Tinker",
+   "weapon": null,
+   "die": null
+  },
+  {
+   "name": "Partisan",
+   "weapon": "rifle_auto",
+   "die": null
+  },
+  {
+   "name": "Barb",
+   "weapon": "rocket",
+   "die": null
+  },
+  {
+   "name": "Tick",
+   "weapon": "suicide",
+   "die": "light"
+  },
+  {
+   "name": "Rabble",
+   "weapon": "throw",
+   "die": null
+  },
+  {
+   "name": "Jack",
+   "weapon": null,
+   "die": null
+  },
+  {
+   "name": "Nomad",
+   "weapon": "rail_rifle_loud",
+   "die": null
+  },
+  {
+   "name": "Glitch",
+   "weapon": null,
+   "die": null
+  },
+  {
+   "name": "Rattler",
+   "weapon": "cannon_light",
+   "die": "heavy"
+  },
+  {
+   "name": "Bandit",
+   "weapon": "hmg",
+   "die": "light"
+  },
+  {
+   "name": "Snoop",
+   "weapon": null,
+   "die": "light"
+  },
+  {
+   "name": "Hail",
+   "weapon": "autocannon",
+   "die": "light"
+  },
+  {
+   "name": "Mire",
+   "weapon": "spray_wet",
+   "die": "light"
+  },
+  {
+   "name": "Skitter",
+   "weapon": "salvo",
+   "die": "light"
+  },
+  {
+   "name": "Magpie",
+   "weapon": "cannon",
+   "die": "heavy"
+  },
+  {
+   "name": "Trojan",
+   "weapon": "suicide",
+   "die": "light"
+  },
+  {
+   "name": "Sling",
+   "weapon": "salvo",
+   "die": "light"
+  },
+  {
+   "name": "Razor",
+   "weapon": "lmg",
+   "die": "light"
+  },
+  {
+   "name": "Ark",
+   "weapon": null,
+   "die": "light"
+  },
+  {
+   "name": "Venom Partisan",
+   "weapon": "rifle_auto",
+   "die": null
+  },
+  {
+   "name": "Conductor",
+   "weapon": "conductor_gun",
+   "die": null
+  },
+  {
+   "name": "Venom Tick",
+   "weapon": "suicide",
+   "die": null
+  },
+  {
+   "name": "Blockhouse",
+   "weapon": "hmg",
+   "die": null
+  },
+  {
+   "name": "Citadel Blockhouse",
+   "weapon": "hmg",
+   "die": null
+  },
+  {
+   "name": "Flak Nest",
+   "weapon": "missile",
+   "die": null
+  },
+  {
+   "name": "Interceptor",
+   "weapon": "missile",
+   "die": null
+  },
+  {
+   "name": "Lightwall",
+   "weapon": "heavy_laser",
+   "die": null
+  },
+  {
+   "name": "Pulse Battery",
+   "weapon": "pulse",
+   "die": null
+  },
+  {
+   "name": "Rail Battery",
+   "weapon": "coilgun_heavy",
+   "die": null
+  },
+  {
+   "name": "Rotary Turret",
+   "weapon": "rotary",
+   "die": null
+  },
+  {
+   "name": "Anvil Rotary Gun",
+   "weapon": "rotary",
+   "die": null
+  },
+  {
+   "name": "Carpet Bomber",
+   "weapon": "bomb",
+   "die": null
+  },
+  {
+   "name": "Overwatch Gunship",
+   "weapon": "rocket_pods",
+   "die": null
+  },
+  {
+   "name": "Repair Drone",
+   "weapon": "drone_gun",
+   "die": null
+  },
+  {
+   "name": "Strike Drone",
+   "weapon": "rocket",
+   "die": null
+  },
+  {
+   "name": "Swarm Drone",
+   "weapon": "swarm_zap",
+   "die": null
+  },
+  {
+   "name": "Stalker",
+   "weapon": "null_rifle",
+   "die": "machine"
+  },
+  {
+   "name": "Ripper",
+   "weapon": "null_saw",
+   "die": "machine"
+  },
+  {
+   "name": "Packet",
+   "weapon": "null_rocket",
+   "die": "machine"
+  },
+  {
+   "name": "Sentinel",
+   "weapon": "null_turret",
+   "die": null
+  },
+  {
+   "name": "Mite",
+   "weapon": null,
+   "die": "machine"
+  },
+  {
+   "name": "Assembler",
+   "weapon": null,
+   "die": "machineHeavy"
+  },
+  {
+   "name": "Tote",
+   "weapon": null,
+   "die": "machineHeavy"
+  },
+  {
+   "name": "Herald",
+   "weapon": null,
+   "die": "machineHeavy"
+  },
+  {
+   "name": "Forward Relay",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Forge Crawler",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "War Rig",
+   "weapon": null,
+   "die": "heavy"
+  },
+  {
+   "name": "Spindle",
+   "weapon": "null_sniper",
+   "die": "machine"
+  },
+  {
+   "name": "Phalanx",
+   "weapon": "null_hammer",
+   "die": "machine"
+  },
+  {
+   "name": "Auger",
+   "weapon": "null_drill",
+   "die": "machine"
+  },
+  {
+   "name": "Mandate",
+   "weapon": "null_mandate",
+   "die": "machineHeavy"
+  },
+  {
+   "name": "Writ",
+   "weapon": "howitzer",
+   "die": "machineHeavy"
+  },
+  {
+   "name": "Veto",
+   "weapon": "null_veto",
+   "die": null
+  },
+  {
+   "name": "Audit",
+   "weapon": null,
+   "die": "machine"
+  }
+ ],
+ "genericEvents": {
+  "BuildingDie": "building",
+  "gen.sound.Die.Vehicle": "heavy",
+  "gen.sound.Die.Aircraft": "air",
+  "gen.sound.Die.Unit": "light",
+  "gen.sound.Die.Structure": "building",
+  "gen.sound.Hit.Rifle": "impactLight",
+  "gen.sound.Hit.Machinegun": "impactLight",
+  "gen.sound.Hit.Sniper": "impactLight",
+  "gen.sound.Hit.Flak": "impactLight",
+  "gen.sound.Hit.Laser": "impactEnergy",
+  "gen.sound.Hit.Cannon": "impactHeavy",
+  "gen.sound.Hit.Artillery": "impactHeavy",
+  "gen.sound.Hit.Rocket": "blast",
+  "gen.sound.Hit.Missile": "blast",
+  "gen.sound.Hit.Bomb": "blast"
+ },
+ "specials": {
+  "Weapon_WardenStunGrenade": "stun_grenade",
+  "Ability_LancerPaintTarget": "paint",
+  "Weapon_LancerPaintTarget": "guided_missile",
+  "Ability_WraithTimedCharge": "charge_timed",
+  "Ability_WraithRemoteCharge": "charge_remote",
+  "Weapon_WraithTimedCharge": "breach",
+  "Weapon_WraithRemoteCharge": "breach",
+  "Weapon_LumenDesignator": "designator",
+  "Weapon_LumenBeam": "ground_beam",
+  "Ability_SplicerDisableBuilding": "shutdown",
+  "CashReceived": "cash",
+  "DropPadDroneFlyby": "cargo_flyby",
+  "HackLaunch": "hack_launch",
+  "HackIncoming": "hack_incoming",
+  "HackRestored": "hack_restored",
+  "Firewall": "firewall",
+  "BlackoutLaunch": "blackout_launch",
+  "BlackoutIncoming": "blackout_incoming",
+  "BlackoutRestored": "blackout_restored",
+  "ModePickDefensive": "mode_defensive",
+  "ModePickAggressive": "mode_aggressive",
+  "UiRankUp": "rank_up",
+  "Ability_NomadJetPackLaunch": "jetpack_launch",
+  "Ability_NomadJetPackLand": "jetpack_land",
+  "Weapon_VigilPointDefense": "point_defense_vigil",
+  "Weapon_LumenPointDefense": "point_defense_lumen",
+  "DetonationMissile": "detonation_missile",
+  "DetonationShell": "detonation_shell",
+  "DetonationBallistic": "detonation_ballistic",
+  "MunitionShotDown": "shot_down",
+  "MunitionJammed": "jammed"
+ },
+ "ambience": [
+  {"event": "CoreAmbient", "loop": "NullCore"},
+  {"event": "ReactorAmbient", "loop": "NullReactor"},
+  {"event": "FabricatorAmbient", "loop": "NullFabricator"},
+  {"event": "CoreAmbientDamaged", "loop": "NullCore", "state": "damaged"},
+  {"event": "ReactorAmbientDamaged", "loop": "NullReactor", "state": "damaged"},
+  {"event": "FabricatorAmbientDamaged", "loop": "NullFabricator", "state": "damaged"},
+  {"event": "GuidedMissileAmbient", "loop": "GuidedMissile"},
+  {"event": "UnguidedRocketAmbient", "loop": "UnguidedRocket"},
+  {"event": "BallisticMissileAmbient", "loop": "BallisticMissile"},
+  {"event": "ArtilleryShellAmbient", "loop": "ArtilleryShell"},
+  {"event": "FlatShellAmbient", "loop": "FlatShell"},
+  {"event": "FireFieldAmbient", "loop": "FireField"},
+  {"event": "HeatZoneAmbient", "loop": "HeatZone"},
+  {"event": "FireFieldSmallAmbient", "loop": "FireFieldSmall"},
+  {"event": "CorrosivePoolAmbient", "loop": "CorrosivePool"},
+  {"event": "CorrosivePoolSmallAmbient", "loop": "CorrosivePoolSmall"},
+  {"event": "FireWallSegmentAmbient", "loop": "FireWallSegment"},
+  {"event": "StaticAmbient", "loop": "StaticField"}
+ ]
+}

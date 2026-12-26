@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-site-argent",
+  "description": "Report threat_command-21: the CommandHub is killed, one Mason places a new one at tick 10 and a second Mason is refused at tick 12 (maxSimultaneous): a site under construction counts against the cap, so there are never two.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionArgent",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Mason",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "u2050.Mason",
+      "owner": "p",
+      "pos": [
+        460,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.CommandHub",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 12,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b2"
+      ],
+      "template": "u2050.CommandHub",
+      "pos": [
+        300,
+        800
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.CommandHub",
+      "min": 1,
+      "max": 1,
+      "atTick": 399
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4b524762",
+      "f3e88d1d",
+      "a462dd28",
+      "f06efb76",
+      "7d239589",
+      "35b6859a",
+      "2a15479e",
+      "a0ba6dce",
+      "547a8a9b",
+      "8a8f5056",
+      "a4b839c0",
+      "b3ba24f1",
+      "270f73b5"
+    ]
+  }
+}

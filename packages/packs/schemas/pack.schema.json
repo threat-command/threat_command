@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.pack/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "kind",
+    "version",
+    "dependencies",
+    "generator"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.pack/0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "ruleset",
+        "skin",
+        "overlay",
+        "unit",
+        "maps"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "packManifest",
+  "$defs": {
+    "dependency": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "dependency"
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "generator"
+    }
+  }
+}

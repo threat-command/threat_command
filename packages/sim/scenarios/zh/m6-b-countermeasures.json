@@ -1,0 +1,179 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "zh.m6-b-countermeasures",
+  "description": "ReactionLaunchLatency from the real data. USA owns Upgrade_AmericaCountermeasures; two Raptors fly east at 120 above the ground past one China Stinger soldier each. zh.AirF_AmericaJetRaptor (the Air Force general's) has ReactionLaunchLatency 100 ms = 3 ticks in the stock countermeasures module, zh.AmericaJetRaptor has 0. The missile reports itself to the jet as it launches (tick 10, where the soldiers' weapon is ready); the jet's countermeasures update runs before that report in the tick, so a latency of 0 launches the volley on the next tick (gap 1) and a latency of 3 ticks launches it when reactionTick = 10 + 3 is reached (gap 3). The gap is measured from the soldier's `weaponFired` to the jet's first `decoyLaunched` (a flare: the diversion of the missile itself follows 200 ms = 6 ticks after the report). Both missiles must be diverted for the gap to exist (30 percent evasion, one draw per missile); the seed is the one whose first two draws divert both: measured over seeds 1 to 14, seed 8 is the only one that does it for both on the first missile (wherever the first jet is diverted the gap is 3, the second jet's is 1). Milestone 6b integration (gen.rules/4 pack): the Air Force Raptor's `AirF_RaptorPointDefenseLaser` (pointDefenseLaser, WP-C) is live and shoots down each Stinger missile it can see (two extra weaponFired of the laser, ticks 19 and 115, each killing a missile with deathType lasered); the decoy gap bounds (3 and 1 ticks) are unchanged: they pass on the v4 run.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 8,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 100000,
+      "enemies": [
+        "china"
+      ],
+      "upgrades": [
+        "zh.Upgrade_AmericaCountermeasures"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "jetA",
+      "template": "zh.AirF_AmericaJetRaptor",
+      "owner": "usa",
+      "pos": [
+        600,
+        300,
+        120
+      ]
+    },
+    {
+      "ref": "jetB",
+      "template": "zh.AmericaJetRaptor",
+      "owner": "usa",
+      "pos": [
+        1600,
+        300,
+        120
+      ]
+    },
+    {
+      "ref": "sA",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "owner": "china",
+      "pos": [
+        600,
+        200
+      ]
+    },
+    {
+      "ref": "sB",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "owner": "china",
+      "pos": [
+        1600,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "sA"
+      ],
+      "target": "jetA"
+    },
+    {
+      "tick": 3,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "sB"
+      ],
+      "target": "jetB"
+    },
+    {
+      "tick": 3,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "jetA"
+      ],
+      "to": [
+        3000,
+        300
+      ]
+    },
+    {
+      "tick": 3,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "jetB"
+      ],
+      "to": [
+        3000,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 120,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "interval",
+      "from": {
+        "event": "weaponFired",
+        "where": {
+          "source": "sA"
+        }
+      },
+      "to": {
+        "event": "decoyLaunched",
+        "where": {
+          "source": "jetA"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "weaponFired",
+        "where": {
+          "source": "sB"
+        }
+      },
+      "to": {
+        "event": "decoyLaunched",
+        "where": {
+          "source": "jetB"
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5e7c32be",
+      "0394908f",
+      "d0e752d5",
+      "7b110605"
+    ]
+  }
+}

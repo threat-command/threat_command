@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.argent.mender-heals-riders",
+  "description": "C2 (solar.io, 2026-12-12: build it; an audit that read the code said riders are skipped by the Mender's heal aura, which is true, but the carrier's own rider heal is a separate rule): infantry riding a Mender regain health. Two Wardens (145 health) lose 100 at tick 2. One climbs into the Mender at once; the other stands 600 away with no Mender near it. BASIS (docs/components/contain.md R12, TransportContain): a rider inside a transport with healthRegenPercentPerSec 6 regains six percent of its maximum health a second, so the carried Warden is whole again within 20 seconds of climbing in while the other stays at 45. Fails when the Mender's heal rate is 0: the rider is inside but stays hurt.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wi",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "md",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        440,
+        300
+      ]
+    },
+    {
+      "ref": "wc",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1800,
+        1800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "wi",
+        "wc"
+      ],
+      "amount": 100,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "wi"
+      ],
+      "target": "md"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "wi",
+      "field": "health",
+      "atTick": 10,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "check": "contained",
+      "ref": "wi",
+      "in": "md",
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "wi",
+      "field": "health",
+      "atTick": 900,
+      "min": 145,
+      "max": 145
+    },
+    {
+      "check": "object",
+      "ref": "wc",
+      "field": "health",
+      "atTick": 900,
+      "min": 45,
+      "max": 45
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "948e98ed",
+      "1dee76c9",
+      "a49a2c63",
+      "36667b35",
+      "eb0407b6",
+      "5f5d6ad2",
+      "cfbf7d55",
+      "74e61871",
+      "639737be",
+      "76aa6f7f",
+      "124dfb87",
+      "ec2f351a",
+      "225b8608",
+      "f2adc9a5",
+      "3bac242b",
+      "8f263216",
+      "7ee0f4fd",
+      "8b23d2ad",
+      "b09645d1",
+      "4e5c28f5",
+      "f47c6945",
+      "da74c2fe",
+      "d9ba5d68",
+      "6c975c81",
+      "4ddb3051",
+      "b60a3acc",
+      "f4d07dbb",
+      "2255dabd",
+      "8046fe57",
+      "54d4bdd1"
+    ]
+  }
+}

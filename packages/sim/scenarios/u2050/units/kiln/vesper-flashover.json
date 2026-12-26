@@ -1,0 +1,215 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.vesper-flashover",
+  "description": "FI-6b-4 proof (the Vesper's Flashover, docs/components/flashover.md): the heat-overheat set-up twice. ramA (450, 500) and ramB (450, 900) are ordered at tick 1212 to fire at depotA (690, 500) and depotB (690, 900), and drive up to firing range: the shots go out at ticks 1234, 1264 ... (the Ram's cannon is 30 armorPiercing every 30 ticks, 18 on the Depot at no bonus; heat 12 a shot, cap 100, the heat before a shot sets its damage: x1.0 below 25, x1.1 from 25, x1.2 from 50, x1.3 from 75 and while overheated). The Vesper v (a new Vesper's first press is ready 40 s after it appears) marks depotA at tick 1210 for 10 s, to tick 1510: the ten shots at depotA to tick 1504 build no heat, so ramA is cold at tick 1534 and its five shots after the mark (1534, 1564, 1594, 1624, 1654) fire at heat 0, 12, 24, 36 and 48: x1.0, x1.0, x1.0, x1.1, x1.1. depotA takes (10 + 5.2) x 18 = 273.6 and ends at 826.4; ramA never overheats and keeps 415. ramB is not marked: its 15 shots fire at x1.0 (3), x1.1 (2), x1.2 (2) and x1.3 (8) = 18 x 18 = 324, depotB ends at 776, its ninth shot (tick 1474) overheats it and it burns 12 a second from tick 1504, six burns to tick 1654 = 72, 415 down to 343. Fails when the Vesper has no Flashover (ramA burns as ramB does) and when the mark never ends (depotA ends at 830.0: all 15 shots cold).",
+  "seed": 75,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        450,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramB",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        450,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotB",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Vesper",
+      "owner": "a",
+      "pos": [
+        560,
+        700
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1210,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v"
+      ],
+      "power": "u2050.Ability_VesperFlashover",
+      "target": "depotA"
+    },
+    {
+      "tick": 1212,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramA"
+      ],
+      "target": "depotA"
+    },
+    {
+      "tick": 1212,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramB"
+      ],
+      "target": "depotB"
+    }
+  ],
+  "run": {
+    "maxTicks": 1680
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "health",
+      "ref": "ramA",
+      "min": 414.99,
+      "max": 415.01
+    },
+    {
+      "check": "health",
+      "ref": "depotA",
+      "min": 826.39,
+      "max": 826.41
+    },
+    {
+      "check": "health",
+      "ref": "ramB",
+      "min": 342.99,
+      "max": 343.01
+    },
+    {
+      "check": "health",
+      "ref": "depotB",
+      "min": 775.99,
+      "max": 776.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "72b23da2",
+      "284a7610",
+      "2c8d61e6",
+      "b442a0aa",
+      "e2ac2604",
+      "f611bfba",
+      "13207064",
+      "f40fa830",
+      "bffe91ab",
+      "e9f6ff1f",
+      "617b304f",
+      "c14bf403",
+      "2adf7bff",
+      "d554c9a9",
+      "7f469be9",
+      "2e0c2372",
+      "207e7a07",
+      "c5032f27",
+      "953933c4",
+      "ee94906d",
+      "e681ac52",
+      "3d8243d5",
+      "5df1a45a",
+      "0c68db83",
+      "534557ac",
+      "ca5707aa",
+      "a8130489",
+      "78cf56d8",
+      "934e7e4b",
+      "7d76d116",
+      "1bd948d5",
+      "a11a0e6d",
+      "e7062478",
+      "c25552a3",
+      "3d91a8ec",
+      "211c7f75",
+      "7aad80eb",
+      "f12c382a",
+      "3f207bf2",
+      "4df0a1e9",
+      "e8ba9662",
+      "cc05a625",
+      "e64b2e7c",
+      "5a093f6a",
+      "870b5381",
+      "9cb55921",
+      "ea10bcb8",
+      "9b3a54ee",
+      "b3c455b4",
+      "70b645e8",
+      "1d457083",
+      "4d4bf479",
+      "73cd078d",
+      "e6317619",
+      "b97f69f6",
+      "61543f5d"
+    ]
+  }
+}

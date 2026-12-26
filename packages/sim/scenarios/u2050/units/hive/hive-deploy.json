@@ -1,0 +1,272 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.hive.hive-deploy",
+  "description": "FI-6b-8 proof (pack and unpack, docs/components/pack-unpack.md): a Kiln Hive that a Sabre has hurt is told to unpack at tick 62; it stands as a Drill Yard 6 s later (not yet at tick 240, there at tick 245), trains a pair of Levies there, and told to pack at tick 500 it is a Hive again 6 s later at the same health ratio. A second Hive beside a neutral Depot is refused (illegalLocation) and stays a Hive. Fails when the Hive has no unpack component: the Drill Yard does not exist at tick 245.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 83,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 5000,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "furnace",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "hive",
+      "template": "u2050.Hive",
+      "owner": "b",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "hive2",
+      "template": "u2050.Hive",
+      "owner": "b",
+      "pos": [
+        1240,
+        600
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "sab"
+      ],
+      "target": "hive"
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "sab"
+      ]
+    },
+    {
+      "tick": 62,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "hive"
+      ],
+      "power": "u2050.Ability_HiveUnpack"
+    },
+    {
+      "tick": 62,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "hive2"
+      ],
+      "power": "u2050.Ability_HiveUnpack"
+    },
+    {
+      "tick": 260,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "hive"
+      ],
+      "template": "u2050.Levy",
+      "as": "levy"
+    },
+    {
+      "tick": 500,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "hive"
+      ],
+      "power": "u2050.Ability_DrillYardPack"
+    }
+  ],
+  "run": {
+    "maxTicks": 780
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.DrillYard",
+      "count": 0,
+      "atTick": 240
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Hive",
+      "count": 2,
+      "atTick": 240
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.DrillYard",
+      "count": 1,
+      "atTick": 245
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Hive",
+      "count": 1,
+      "atTick": 245
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "illegalLocation"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "objectReplaced",
+      "min": 2,
+      "max": 2
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Levy",
+      "count": 2,
+      "atTick": 490
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.DrillYard",
+      "count": 1,
+      "atTick": 675
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Hive",
+      "count": 1,
+      "atTick": 675
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.DrillYard",
+      "count": 0,
+      "atTick": 685
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Hive",
+      "count": 2,
+      "atTick": 685
+    },
+    {
+      "check": "exists",
+      "player": "b",
+      "template": "u2050.Hive",
+      "count": 2
+    },
+    {
+      "check": "health",
+      "ref": "hive",
+      "min": 379.5,
+      "max": 380.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "46f94e21",
+      "91521815",
+      "96ca2827",
+      "f22e89bc",
+      "b44089b4",
+      "0b0a5734",
+      "b2145bf1",
+      "c0ce55b1",
+      "d21af4be",
+      "03d1a520",
+      "0111c938",
+      "52a13552",
+      "710d70ce",
+      "7711f754",
+      "b13d1e04",
+      "806e1c68",
+      "c9ae9982",
+      "921c0d0a",
+      "154d45dc",
+      "2a9effb9",
+      "7c28b1a0",
+      "f36251b5",
+      "fd83c52f",
+      "849a9511",
+      "06b32e9e",
+      "76550204"
+    ]
+  }
+}

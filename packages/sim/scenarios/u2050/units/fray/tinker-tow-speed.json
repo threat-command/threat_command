@@ -1,0 +1,164 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.tinker-tow-speed",
+  "description": "FI-6c-4 proof (the tow-cap fix, docs/plans/fi-6c-fray.md section 3): two Defensive Fray Tinkers; the one called tow has the wreck of a Kiln Ram (object 4, dead at tick 2) on its hitch from tick 5. At tick 150 both are ordered 800 east. The free Tinker covers 337.5 units in 300 ticks, the towing one 236.6, which is 70% of that (the Tinker's tow speed after the retune; it was half in FI-5f and the cap was never applied: the component read speedPercent from a config that holds speedFraction, so it was NaN and the Tinker towed at full speed). Fails when a tow is refused, when the free Tinker is not where its own speed puts it, and when the towing one is not at 70% of that.",
+  "seed": 64,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGhostCell"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "free",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        300,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tow",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "k",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "tow"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 150,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "free"
+      ],
+      "to": [
+        1100,
+        700
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "tow"
+      ],
+      "to": [
+        1100,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "free",
+      "near": [
+        637.5,
+        700
+      ],
+      "within": 8
+    },
+    {
+      "check": "position",
+      "ref": "tow",
+      "near": [
+        536.6,
+        500
+      ],
+      "within": 8
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c86b73ab",
+      "fbaeffdb",
+      "3b53d119",
+      "f0dcbb36",
+      "6f48e51d",
+      "e60aed8a",
+      "49ab296c",
+      "d690c72b",
+      "55bb0293",
+      "83b8ea31",
+      "e16e0e61",
+      "d8a3161c",
+      "70962067",
+      "2f2cc217",
+      "3c5ac6a2"
+    ]
+  }
+}

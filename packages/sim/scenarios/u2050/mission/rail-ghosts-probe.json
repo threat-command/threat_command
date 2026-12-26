@@ -1,0 +1,1211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.rail-ghosts-probe",
+  "description": "Campaign mission 2.2 Rail Ghosts (docs/plans/campaign-act2.md section 2): the committed mission (content/campaign/act2/rail-ghosts.json, Easy) on Ironvale Yards: Fray (a, slot 1) has no base, only the strike group and the Cache the mission places at the drop, and the script player b is the Kiln with a Hark and a guard at each of the two signal towers. open starts the timetable timers at 30 ticks and orders the towers' guards, the board line follows at 20 s, and the first train (four Haulers) spawns at the roundhouse and sets off east at 1:30 (tick 2700). Run to tick 2800, so the hashes cover the placed groups, the guard orders, the departure board and the first spawn. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.ironvale",
+    "logicHash": "17dddc9c7f8b4b7029d2915379de3c71b39b4f6391572bfab91c83a271e08868"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [],
+  "commands": [],
+  "run": {
+    "maxTicks": 2800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "rail-ghosts",
+    "version": 1,
+    "number": "2.2",
+    "act": 2,
+    "words": "rail-ghosts",
+    "map": {
+      "core": "ironvale"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 0,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fray",
+        "general": "ghost-cell",
+        "start": 1,
+        "team": 1,
+        "base": "none"
+      },
+      {
+        "slot": 2,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "color": 1
+      }
+    ],
+    "areas": [
+      {
+        "id": "drop",
+        "x": 3000,
+        "y": 800,
+        "r": 250
+      },
+      {
+        "id": "round",
+        "x": 3000,
+        "y": 3000,
+        "r": 250
+      },
+      {
+        "id": "eCut",
+        "x": 3450,
+        "y": 2850,
+        "r": 90
+      },
+      {
+        "id": "eTower",
+        "x": 4150,
+        "y": 2900,
+        "r": 500
+      },
+      {
+        "id": "eYard",
+        "x": 4350,
+        "y": 2500,
+        "r": 150
+      },
+      {
+        "id": "wCut",
+        "x": 2550,
+        "y": 2850,
+        "r": 90
+      },
+      {
+        "id": "wTower",
+        "x": 1850,
+        "y": 2900,
+        "r": 500
+      },
+      {
+        "id": "wYard",
+        "x": 1650,
+        "y": 2500,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "strike",
+        "owner": 1,
+        "at": "drop",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 2
+          },
+          {
+            "template": "u2050.Partisan",
+            "count": 10
+          },
+          {
+            "template": "u2050.Barb",
+            "count": 5
+          },
+          {
+            "template": "u2050.Tick",
+            "count": 2
+          },
+          {
+            "template": "u2050.Snoop",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "eHark",
+        "owner": 2,
+        "at": "eTower",
+        "units": [
+          {
+            "template": "u2050.Hark",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "eGuard",
+        "owner": 2,
+        "at": "eTower",
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "team": "wHark",
+        "owner": 2,
+        "at": "wTower",
+        "units": [
+          {
+            "template": "u2050.Hark",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "wGuard",
+        "owner": 2,
+        "at": "wTower",
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "train1",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "train2",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 4
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "train3",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "train4",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "train5",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "train6",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 5
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "train7",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 6
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "train8",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hauler",
+            "count": 6
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "armoured",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Hark",
+            "count": 1
+          },
+          {
+            "template": "u2050.Thresher",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "trains",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "armoured",
+        "kind": "optional",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "last",
+            "seconds": {
+              "easy": 780,
+              "normal": 750,
+              "hard": 720
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 89
+          },
+          {
+            "type": "orderTeam",
+            "team": "eGuard",
+            "order": "guard",
+            "to": "eTower"
+          },
+          {
+            "type": "orderTeam",
+            "team": "eHark",
+            "order": "guard",
+            "to": "eTower"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wGuard",
+            "order": "guard",
+            "to": "wTower"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wHark",
+            "order": "guard",
+            "to": "wTower"
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 20
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "board"
+          }
+        ]
+      },
+      {
+        "id": "depart1",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 90
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train1",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train1",
+            "order": "move",
+            "to": "eYard",
+            "via": [
+              "eCut",
+              "eTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart1"
+          }
+        ]
+      },
+      {
+        "id": "depart2",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 150
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train2",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train2",
+            "order": "move",
+            "to": "wYard",
+            "via": [
+              "wCut",
+              "wTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart3",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 210
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train3",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train3",
+            "order": "move",
+            "to": "eYard",
+            "via": [
+              "eCut",
+              "eTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart4",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 270
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train4",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train4",
+            "order": "move",
+            "to": "wYard",
+            "via": [
+              "wCut",
+              "wTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart5",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 330
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train5",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train5",
+            "order": "move",
+            "to": "eYard",
+            "via": [
+              "eCut",
+              "eTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart6",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 390
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train6",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train6",
+            "order": "move",
+            "to": "wYard",
+            "via": [
+              "wCut",
+              "wTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart7",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 450
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train7",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train7",
+            "order": "move",
+            "to": "eYard",
+            "via": [
+              "eCut",
+              "eTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "depart8",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 510
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "train8",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "train8",
+            "order": "move",
+            "to": "wYard",
+            "via": [
+              "wCut",
+              "wTower"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "next",
+            "seconds": 90
+          },
+          {
+            "type": "say",
+            "line": "depart"
+          }
+        ]
+      },
+      {
+        "id": "alarme",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "eTower",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "eGuard",
+            "order": "attackMove",
+            "to": "eTower"
+          },
+          {
+            "type": "say",
+            "line": "alarme"
+          }
+        ]
+      },
+      {
+        "id": "alarmw",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "wTower",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "wGuard",
+            "order": "attackMove",
+            "to": "wTower"
+          },
+          {
+            "type": "say",
+            "line": "alarmw"
+          }
+        ]
+      },
+      {
+        "id": "firstHit",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 1,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "train1"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train2"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train3"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train4"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train5"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train6"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train7"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train8"
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "firstHit"
+          }
+        ]
+      },
+      {
+        "id": "armouredSoon",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 570
+          }
+        ],
+        "do": [
+          {
+            "type": "camera",
+            "to": "round"
+          },
+          {
+            "type": "say",
+            "line": "armouredSoon"
+          }
+        ]
+      },
+      {
+        "id": "armoured",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 600
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "armoured",
+            "at": "round"
+          },
+          {
+            "type": "orderTeam",
+            "team": "armoured",
+            "order": "attackMove",
+            "to": "drop"
+          },
+          {
+            "type": "say",
+            "line": "armoured"
+          }
+        ]
+      },
+      {
+        "id": "armouredDown",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "armoured"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "armoured",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "armouredDown"
+          }
+        ]
+      },
+      {
+        "id": "enoughEasy",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "train1"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train2"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train3"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train4"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train5"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train6"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train7"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "train8"
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "enough"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "flag",
+            "name": "enough"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "trains",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "strikeLost",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "strike"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "trains",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "strikeLost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "timetableEnds",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "last"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "trains",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "timetableEnds"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "next",
+        "shown": true
+      },
+      {
+        "id": "last",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "cache",
+        "owner": 1,
+        "template": "u2050.Cache",
+        "at": [
+          3000,
+          690
+        ]
+      }
+    ],
+    "hash": 3560625514
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "158162b6",
+      "78d202fc",
+      "ecaae5a8",
+      "610cb0eb",
+      "84aca96b",
+      "2c630d09",
+      "749b8cc1",
+      "9bac1e0f",
+      "6099a58f",
+      "36a96390",
+      "a5399fae",
+      "41f09ce9",
+      "6afceb4d",
+      "14171819",
+      "d67142a1",
+      "2b41eca1",
+      "c59fb063",
+      "8613d257",
+      "d0c80f45",
+      "447acc63",
+      "c145329c",
+      "c77de8a2",
+      "a805eda3",
+      "99a95b8e",
+      "ca92ce0e",
+      "05221030",
+      "2351c0b2",
+      "39fa00b0",
+      "d22998a1",
+      "81321e59",
+      "6da03ace",
+      "b549d071",
+      "a6bf328b",
+      "9c720af8",
+      "99822bc6",
+      "baee1248",
+      "877e057a",
+      "6bfabb04",
+      "e5788719",
+      "88250c39",
+      "2bcc8b51",
+      "16416901",
+      "1b1ae1ea",
+      "b58c63fc",
+      "84e48bee",
+      "c12df620",
+      "740baa8f",
+      "60c81a82",
+      "5d92d0df",
+      "9f50eae8",
+      "4a02d73d",
+      "f0274947",
+      "e1a7f342",
+      "a6985a4a",
+      "8b7ddee2",
+      "bddaf9bc",
+      "ec0135d2",
+      "c66d3b56",
+      "2a62e813",
+      "aa6f1423",
+      "51047c10",
+      "374ff285",
+      "2c45ab89",
+      "d8455f7e",
+      "fa3d955a",
+      "c1f166df",
+      "cdea4716",
+      "0c95396b",
+      "9a1827fa",
+      "a3f79db6",
+      "ef931473",
+      "06749ffb",
+      "1bdc4e30",
+      "efed7717",
+      "f9556e98",
+      "fbe38ee4",
+      "a52619a0",
+      "dab84337",
+      "3837faa2",
+      "a57cbf06",
+      "7d75c034",
+      "f3c133df",
+      "487fcf7c",
+      "a7ead7bd",
+      "371e0337",
+      "8f8423a1",
+      "367c56dd",
+      "1b941ce9",
+      "e9c45e03",
+      "9b3e7037",
+      "fdab2770",
+      "d9475a3c",
+      "90c49147"
+    ],
+    "controllers": [
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "b444bbf8",
+      "d926df87",
+      "b4fa5ef9",
+      "b4fa5ef9",
+      "b4fa5ef9"
+    ]
+  }
+}

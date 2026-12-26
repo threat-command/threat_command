@@ -1,0 +1,376 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.evacuate",
+  "description": "O5 proof: each of the four line infantry sits in its own Police Station (player a's while occupied); at tick 200 player a evacuates the building. At tick 400 the rider is out and unhurt, the building holds nobody and is neutral again, and no command was rejected. Fails when the riders cannot get out (the building stays occupied).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 105,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st-warden",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        250
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        540,
+        250
+      ]
+    },
+    {
+      "ref": "st-partisan",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        550
+      ]
+    },
+    {
+      "ref": "partisan",
+      "template": "u2050.Partisan",
+      "owner": "a",
+      "pos": [
+        540,
+        550
+      ]
+    },
+    {
+      "ref": "st-levy",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        850
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        540,
+        850
+      ]
+    },
+    {
+      "ref": "st-stalker",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        1150
+      ]
+    },
+    {
+      "ref": "stalker",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        540,
+        1150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "warden"
+      ],
+      "target": "st-warden"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "partisan"
+      ],
+      "target": "st-partisan"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "levy"
+      ],
+      "target": "st-levy"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "stalker"
+      ],
+      "target": "st-stalker"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "evacuate",
+      "objects": [
+        "st-warden"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "evacuate",
+      "objects": [
+        "st-partisan"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "evacuate",
+      "objects": [
+        "st-levy"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "evacuate",
+      "objects": [
+        "st-stalker"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "warden",
+      "in": "st-warden",
+      "is": true,
+      "atTick": 190
+    },
+    {
+      "check": "owner",
+      "ref": "st-warden",
+      "is": "a",
+      "atTick": 190
+    },
+    {
+      "check": "contained",
+      "ref": "warden",
+      "in": "st-warden",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "garrison",
+      "ref": "st-warden",
+      "count": 0,
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "st-warden",
+      "is": "n",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "warden",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 400
+    },
+    {
+      "check": "contained",
+      "ref": "partisan",
+      "in": "st-partisan",
+      "is": true,
+      "atTick": 190
+    },
+    {
+      "check": "owner",
+      "ref": "st-partisan",
+      "is": "a",
+      "atTick": 190
+    },
+    {
+      "check": "contained",
+      "ref": "partisan",
+      "in": "st-partisan",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "garrison",
+      "ref": "st-partisan",
+      "count": 0,
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "st-partisan",
+      "is": "n",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "partisan",
+      "field": "health",
+      "min": 85,
+      "max": 85,
+      "atTick": 400
+    },
+    {
+      "check": "contained",
+      "ref": "levy",
+      "in": "st-levy",
+      "is": true,
+      "atTick": 190
+    },
+    {
+      "check": "owner",
+      "ref": "st-levy",
+      "is": "a",
+      "atTick": 190
+    },
+    {
+      "check": "contained",
+      "ref": "levy",
+      "in": "st-levy",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "garrison",
+      "ref": "st-levy",
+      "count": 0,
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "st-levy",
+      "is": "n",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "levy",
+      "field": "health",
+      "min": 140,
+      "max": 140,
+      "atTick": 400
+    },
+    {
+      "check": "contained",
+      "ref": "stalker",
+      "in": "st-stalker",
+      "is": true,
+      "atTick": 190
+    },
+    {
+      "check": "owner",
+      "ref": "st-stalker",
+      "is": "a",
+      "atTick": 190
+    },
+    {
+      "check": "contained",
+      "ref": "stalker",
+      "in": "st-stalker",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "garrison",
+      "ref": "st-stalker",
+      "count": 0,
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "st-stalker",
+      "is": "n",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "stalker",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b9373e95",
+      "adb355f1",
+      "d65820aa",
+      "a6a10fff",
+      "332418a9",
+      "f6b48f86",
+      "eb1f82c8",
+      "945c8327",
+      "e6c70247",
+      "63190db3",
+      "dbdffd84",
+      "75f8b65d",
+      "a04a152d",
+      "b99617da"
+    ]
+  }
+}

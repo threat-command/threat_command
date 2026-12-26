@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.ui-multiplayer/0: skirmish colours, starting money and setup settings",
+  "type": "object",
+  "required": [
+    "schema",
+    "colors",
+    "startingMoney",
+    "settings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.ui-multiplayer/0"
+    },
+    "colors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rgb",
+          "nightRgb",
+          "tooltip"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rgb": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "nightRgb": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "tooltip": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "startingMoney": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "default"
+        ],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "default": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "settings": {
+      "type": "object",
+      "required": [
+        "startCountdownSeconds",
+        "maxBeaconsPerPlayer",
+        "useShroud",
+        "showRandomPlayerTemplate",
+        "showRandomStartPos",
+        "showRandomColor"
+      ],
+      "properties": {
+        "startCountdownSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxBeaconsPerPlayer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "useShroud": {
+          "type": "boolean"
+        },
+        "showRandomPlayerTemplate": {
+          "type": "boolean"
+        },
+        "showRandomStartPos": {
+          "type": "boolean"
+        },
+        "showRandomColor": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

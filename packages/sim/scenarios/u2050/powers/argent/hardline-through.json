@@ -1,0 +1,207 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.hardline-through",
+  "description": "FI-7 A2 proof, the walk-through (docs/plans/2050-fi7-powers.md section 4 A2). Same set-up as hardline.json: Hardline drawn from (150, 0) to (150, 300) at tick 10, six walls each standing 20 seconds. The Kiln Ram (r) is ordered east at tick 40 (blocked, see hardline.json), and ordered again to (260, 45) at tick 650, after the walls are gone (tick 640). It reaches (260, 45) by tick 1000. The Vigil (v) keeps its full 820 health to tick 600 and is hit once the walls have gone (under 790 at tick 1000). The mutation (walls without structure and defensiveWall kinds) is caught by the block check in hardline.json, not by this file.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        30,
+        30
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        40,
+        150
+      ]
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        100,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        240,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        120,
+        45
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Hardline"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_Hardline",
+      "pos": [
+        150,
+        0
+      ],
+      "to": [
+        150,
+        300
+      ]
+    },
+    {
+      "tick": 40,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "r"
+      ],
+      "to": [
+        260,
+        45
+      ]
+    },
+    {
+      "tick": 650,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "r"
+      ],
+      "to": [
+        260,
+        45
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.HardlineWall",
+      "atTick": 640,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "position",
+      "ref": "r",
+      "near": [
+        260,
+        45
+      ],
+      "within": 40,
+      "byTick": 1000
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "max": 790,
+      "atTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "311167bb",
+      "59d5e4db",
+      "0f714698",
+      "125f922b",
+      "4741a71e",
+      "237a0d77",
+      "cf0fe8e9",
+      "7a955508",
+      "6e55389a",
+      "322deaed",
+      "930919f4",
+      "4ceddfa1",
+      "84a4e467",
+      "c355195e",
+      "bfb452c5",
+      "04d5822c",
+      "af70c8ac",
+      "befa19ec",
+      "c114b34e",
+      "7748855e",
+      "d262251d",
+      "0001cb87",
+      "de4839ac",
+      "f3360866",
+      "29e7fee6",
+      "06d414a8",
+      "bce6cb4d",
+      "0364b0b2",
+      "839cea6f",
+      "bee7e7ae",
+      "d70d9827",
+      "d74dfa92",
+      "d66739c8"
+    ]
+  }
+}

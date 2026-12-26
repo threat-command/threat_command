@@ -1,0 +1,191 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.dock-scrap-empty",
+  "description": "2050 long-term income, track D: an empty supply dock is a scrap source for Fray Tinkers (docs/plans/2050-long-term-income.md 3.3). Two Tinkers (a) are sent to a dock with no stock; together they gather 7 scrap and 3.5 money a second, so the 600 ticks between the two checks add 140 scrap and 70 money. A Kiln Hauler and Rattler (b) sent the same way gather nothing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dock",
+      "template": "u2050.SupplyDock",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "boxes": 0
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        700,
+        800
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "hauler",
+      "template": "u2050.Hauler",
+      "owner": "b",
+      "pos": [
+        820,
+        900
+      ]
+    },
+    {
+      "ref": "rattler",
+      "template": "u2050.Rattler",
+      "owner": "b",
+      "pos": [
+        780,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "t1",
+        "t2"
+      ],
+      "target": "dock"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "gatherScrap",
+      "objects": [
+        "hauler",
+        "rattler"
+      ],
+      "target": "dock"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 98,
+      "atTick": 450
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 238,
+      "atTick": 1050
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 48,
+      "atTick": 450
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 118,
+      "atTick": 1050
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "scrap",
+      "is": 0
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ea7b6066",
+      "f8dc8dad",
+      "69f91c44",
+      "f7a424e5",
+      "2e3778dc",
+      "dd52805e",
+      "6a9a8e4d",
+      "d8bb2dfb",
+      "77bb0706",
+      "34a19119",
+      "d28ee0ee",
+      "cab504f8",
+      "3b5fdfa8",
+      "e3a45fc0",
+      "ae7d6be5",
+      "45d515aa",
+      "929ce37c",
+      "85083bed",
+      "c4666039",
+      "1e73c6a4",
+      "e90f20b2",
+      "82e390b8",
+      "463b05c7",
+      "25251b3a",
+      "61a8487d",
+      "df5124b3",
+      "dedc9b69",
+      "a2971c39",
+      "2020a78e",
+      "5af08375",
+      "f60df0c0",
+      "c5e33a2b",
+      "cb69a6ba",
+      "ce5a057b",
+      "58a6dcf5",
+      "507ed77d",
+      "633aabf8",
+      "2c3cbe75",
+      "52e90801",
+      "341ac9c9"
+    ]
+  }
+}

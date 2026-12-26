@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.heal-aura-mender",
+  "description": "Phase D proof ('heal aura'): the Argent Mender's line 'Heals nearby infantry and those carried inside (carries 3)', mapped by assignments.json. Two Wardens are each shot by a Kiln Levy for 45 ticks; one stands 110 units from a Mender, the other has no Mender. Both Levies are then removed (debug.kill). BASIS (docs/components/auto-heal.md): the aura heals every hurt allied infantry within 120 units six hit points a second, and an object takes healing from one benefactor at a time, so the Warden beside the Mender is back to its 130 hit points within 20 seconds and the other keeps the damage it took. Fails when the heal-aura component is removed: both stay damaged.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wh",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "md",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        510,
+        300
+      ]
+    },
+    {
+      "ref": "lh",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        350,
+        300
+      ]
+    },
+    {
+      "ref": "wc",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "lc",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        350,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 45,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "lh"
+      ]
+    },
+    {
+      "tick": 45,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "lc"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "wh",
+      "field": "health",
+      "atTick": 44,
+      "min": 1,
+      "max": 144
+    },
+    {
+      "check": "object",
+      "ref": "wh",
+      "field": "health",
+      "atTick": 700,
+      "min": 145,
+      "max": 145
+    },
+    {
+      "check": "object",
+      "ref": "wc",
+      "field": "health",
+      "atTick": 700,
+      "min": 1,
+      "max": 144
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d7878d58",
+      "018d99e0",
+      "8ca0056e",
+      "b3708141",
+      "3f0971f3",
+      "7c923cdd",
+      "9bf25adf",
+      "b760f0f9",
+      "a489f59d",
+      "d49a4d51",
+      "d564bd62",
+      "5b51c46d",
+      "7ac9588d",
+      "fb9af8a5",
+      "b9937a95",
+      "a6441138",
+      "d8b79573",
+      "52d52d41",
+      "581d8bc4",
+      "b077a0b4",
+      "d8f0a1df",
+      "884cbb5a",
+      "41a94fc9"
+    ]
+  }
+}

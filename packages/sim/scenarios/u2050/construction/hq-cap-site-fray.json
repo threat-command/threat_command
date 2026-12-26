@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.hq-cap-site-fray",
+  "description": "Report threat_command-21: the Hideout is killed, one Tinker places a new one at tick 10 and a second Tinker is refused at tick 12 (maxSimultaneous): a site under construction counts against the cap, so there are never two.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionFray",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Tinker",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "u2050.Tinker",
+      "owner": "p",
+      "pos": [
+        460,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.Hideout",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 12,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b2"
+      ],
+      "template": "u2050.Hideout",
+      "pos": [
+        300,
+        800
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.Hideout",
+      "min": 1,
+      "max": 1,
+      "atTick": 399
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "64b3b6b1",
+      "ccb99747",
+      "674a3ef6",
+      "be495be5",
+      "216e97cb",
+      "133a2675",
+      "b69e7ac6",
+      "c22b21da",
+      "2c765ce0",
+      "edf6d324",
+      "27c1145c",
+      "28ca5431",
+      "fdd0b089"
+    ]
+  }
+}

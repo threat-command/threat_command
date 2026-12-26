@@ -1,0 +1,241 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-b-chinook-loop",
+  "description": "A USA supply center and a supply dock 600 units away; a Chinook (8 boxes, center delay 2900 ms = 87 ticks, warehouse delay 1200 ms = 36 ticks) is sent to the dock once at tick 1 and then harvests on its own. Every delivery is 8 x 75 = 600; boxes come 36 ticks apart. After the player owns Upgrade_AmericaSupplyLines (granted at tick 1200, between the first and the second delivery) each delivery is 600 + 60 = 660. The center unloads 87 ticks after the Chinook reaches the dock point; from being admitted that is 87 plus the short flight inside (measured 14 ticks: the walk from the entry bone to the dock point).",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "fx.BUsaCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "fx.BDock",
+      "owner": "usa",
+      "pos": [
+        800,
+        300
+      ]
+    },
+    {
+      "ref": "chinook",
+      "template": "fx.BChinook",
+      "owner": "usa",
+      "pos": [
+        260,
+        300,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "dock",
+      "objects": [
+        "chinook"
+      ],
+      "target": "dock"
+    },
+    {
+      "tick": 1200,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "center"
+      ],
+      "upgrade": "fx.UpgradeSupplyLines",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 2200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 600
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 660
+      },
+      "min": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 1
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 2
+        }
+      },
+      "min": 36,
+      "max": 36
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 7
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 8
+        }
+      },
+      "min": 36,
+      "max": 36
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "center"
+        }
+      },
+      "to": {
+        "event": "supplyDelivered"
+      },
+      "min": 87,
+      "max": 190
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "843cced1",
+      "e7af276b",
+      "1d631b04",
+      "e9ee8494",
+      "189b5a88",
+      "5e39ab96",
+      "a94376f8",
+      "ba349c67",
+      "78f62790",
+      "b410eece",
+      "c409d89d",
+      "ad2eabd5",
+      "2eb727ae",
+      "1b218225",
+      "9017b296",
+      "768c0378",
+      "2c0e27c8",
+      "53ad7630",
+      "412558b8",
+      "2b11003c",
+      "09f9d634",
+      "59dcc9d7",
+      "7a385e61",
+      "5ca5162a",
+      "16d3f110",
+      "ceec37ef",
+      "da5b3a11",
+      "3ee976fe",
+      "9e486e3d",
+      "b727090f",
+      "830a6171",
+      "6b06114c",
+      "7e7a6e3d",
+      "cbf08a95",
+      "670909a3",
+      "096eed2a",
+      "41cbdb41",
+      "2cc1ece9",
+      "fe55f3ac",
+      "079ae48b",
+      "2640d2dc",
+      "79975b9d",
+      "0fde0505",
+      "f0e1315e",
+      "a63158e6",
+      "3b5d592b",
+      "3aaf1bd8",
+      "15e8b307",
+      "094aad1d",
+      "4b8f34de",
+      "40ee5a89",
+      "ba1cf63f",
+      "308f1228",
+      "e10a7eee",
+      "40ef7622",
+      "b4749f6c",
+      "8acf54b7",
+      "030c3845",
+      "e62a24bc",
+      "f688cddb",
+      "3081a2fd",
+      "e1695629",
+      "19b1c4ec",
+      "7a83017c",
+      "c4521a29",
+      "756fba2b",
+      "582c0e08",
+      "f5a4934e",
+      "3a1c0f6c",
+      "68c09c2e",
+      "1d6e16d3",
+      "f54f3c08",
+      "8b45263d"
+    ]
+  }
+}

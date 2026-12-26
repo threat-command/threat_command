@@ -1,0 +1,286 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.skyward-rearm",
+  "description": "Skyward (S4): aircraft rearm a third faster. A Skyward Talon and a Standard Talon each beside their own powered Flight Deck are sent at a Kiln Bison 500 away at tick 5 and ordered again at 150, 200 and 225 (an order that finds one parked and not yet rearmed sends it up empty, so the last must arrive while it is still coming down; pad flight of 2026-12-14: a 2050 jet turns on the spot over its pad and lands on it, no taxiing). Each flies its first sortie, empties its clip of two missiles, lands (tick 269, parked at 270; it was 200 and 238 on the first airfield points of 2026-12-14, before pad flight) and is rearmed at the deck: the clip reload is 3 s = 90 ticks for the Standard Talon and 90 / (4/3) = 67 ticks for the Skyward one, and each rises off its pad 14 ticks after the reload ends, so the Skyward Talon takes off again at tick 351 (window 331..351) and the Standard Talon 23 ticks later, at 374 (window 374..389; both windows keep their widths and moved by -77 on 2026-12-14, the measured change of rising off the pad instead of taxiing to a runway). The two windows are disjoint, so the Skyward take-off is always before the Standard one with a gap of at least 23 ticks. Fails when the rearm factor does nothing (both take off together) or the Standard Talon is as quick.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "talonA",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        560,
+        560
+      ]
+    },
+    {
+      "ref": "bisonA",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        2300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        2300
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        500,
+        2500
+      ]
+    },
+    {
+      "ref": "talonC",
+      "template": "u2050.Talon",
+      "owner": "c",
+      "pos": [
+        560,
+        2560
+      ]
+    },
+    {
+      "ref": "bisonC",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        1000,
+        2600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talonA"
+      ],
+      "target": "bisonA"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "talonC"
+      ],
+      "target": "bisonC"
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talonA"
+      ],
+      "target": "bisonA"
+    },
+    {
+      "tick": 150,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "talonC"
+      ],
+      "target": "bisonC"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talonA"
+      ],
+      "target": "bisonA"
+    },
+    {
+      "tick": 200,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "talonC"
+      ],
+      "target": "bisonC"
+    },
+    {
+      "tick": 225,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "talonA"
+      ],
+      "target": "bisonA"
+    },
+    {
+      "tick": 225,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "talonC"
+      ],
+      "target": "bisonC"
+    }
+  ],
+  "run": {
+    "maxTicks": 700,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tookOff",
+      "where": {
+        "aircraft": "talonA"
+      },
+      "minTick": 331,
+      "maxTick": 351,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "tookOff",
+      "where": {
+        "aircraft": "talonC"
+      },
+      "minTick": 374,
+      "maxTick": 389,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "tookOff",
+      "where": {
+        "aircraft": "talonA"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "tookOff",
+      "where": {
+        "aircraft": "talonC"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "17a126c0",
+      "4f8a6c09",
+      "73df3c33",
+      "00063671",
+      "0a669eca",
+      "4751df45",
+      "64ab20c1",
+      "9cc5432d",
+      "0fb234bd",
+      "8de9cc48",
+      "e9035ed2",
+      "5ee85934",
+      "fa4d85c8",
+      "18fa242f",
+      "2d350547",
+      "7fa5d5f6",
+      "22b711f0",
+      "6f7ec56a",
+      "9ea6c9d5",
+      "786427da",
+      "1de2cbd2",
+      "5983f56c",
+      "78ee5f49"
+    ]
+  }
+}

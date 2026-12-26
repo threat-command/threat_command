@@ -1,0 +1,140 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.hardlight-pylon",
+  "description": "Live Mesh, now the Hardlight general's (S4; it was the Defensive mode, FI-5e): Hardlight gives every Relay Pylon a light arc gun against infantry and drones. Player a (Argent, Hardlight) and player c (Argent, no general) each have one Relay Pylon and no Command Hub, so neither pylon is in the Mesh (the gun works whether or not the pylon is joined). Player b (Kiln) has a Levy 100 from each pylon. a's pylon shoots its Levy dead; c's pylon never fires and its Levy lives. Fails when the Hardlight pylon has no gun, when the Standard pylon has one, and when the gun waits for the Mesh.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHardlight"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pylonA",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "levyA",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ]
+    },
+    {
+      "ref": "pylonC",
+      "template": "u2050.RelayPylon",
+      "owner": "c",
+      "pos": [
+        2600,
+        500
+      ]
+    },
+    {
+      "ref": "levyC",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        2700,
+        500
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "levyA",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pylonA"
+      },
+      "min": 1
+    },
+    {
+      "check": "alive",
+      "ref": "levyC",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pylonC"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b385f71c",
+      "c6048c31",
+      "2c4e2883",
+      "25d56c10",
+      "80aef276",
+      "0d1358e5",
+      "48f47bfc",
+      "999f9f27",
+      "f43fd9fe",
+      "6d79d91c",
+      "bec8325e",
+      "42a45d64",
+      "dc7f4f5c",
+      "a9b8b67b",
+      "461ae618"
+    ]
+  }
+}

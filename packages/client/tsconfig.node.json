@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-types-node",
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false,
+    "types": ["node"],
+    "lib": ["ES2023"]
+  },
+  "include": ["src/dev/devDataPlugin.ts", "src/dev/overlayStorePlugin.ts", "src/dev/reportStorePlugin.ts", "src/report/zip.ts", "src/mods/modState.ts", "src/report/model.ts", "src/dev/importerBuildPlugin.ts", "src/dev/simVersionPlugin.ts", "src/dev/qaLibraryPlugin.ts", "src/dev/decodersPlugin.ts", "src/dev/contentServePlugin.ts", "src/render/decoderFiles.ts"],
+  "references": [{ "path": "../packs" }]
+}

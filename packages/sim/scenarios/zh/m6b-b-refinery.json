@@ -1,0 +1,117 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-refinery",
+  "description": "A real Oil Refinery (TechOilRefinery: onCreate.grantUpgrade Upgrade_CostReduction to the owner, upgrade.costModifier -10 percent on vehicles) owned by America makes its vehicles 10 percent cheaper. A War Factory (powered by two Power Plants) queues an America Humvee (BuildCost 700) at tick 10: America pays 700 x 0.9 = 630 (5,000 - 630 = 4,370 at tick 12). INDEPENDENT BASIS: Object INI BuildCost 700, EA UpgradeCostModifier / ProductionUpdate cost modifiers (the percentage applies to the template's KindOf VEHICLE). Without the refinery the same order costs the full 700 (m5-b scenarios).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "ref",
+      "template": "zh.TechOilRefinery",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.AmericaVehicleHumvee"
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5000,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 4370,
+      "atTick": 12
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "182743c9",
+      "6f1a59a8",
+      "dd3799c2"
+    ]
+  }
+}

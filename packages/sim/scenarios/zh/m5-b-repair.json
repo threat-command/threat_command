@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-b-repair",
+  "description": "A USA barracks (1000 hit points) is shot by an enemy tank until the tank is killed at tick 400: it fires 7 times, 420 damage in all, leaving 580. The Crusader's gun (60 armor-piercing damage against structure armor at 100 percent, one shell every 2000 ms = 60 ticks, 400 units/s shells) hits at ticks 27, 87, ... 387 (a shell fired at 23 explodes where it first touches the barracks, 4 ticks later: tank and barracks are 113 apart, the barracks is a 110 x 90 box, so its footprint is entered 46.6 along the line, and a shot of about 113 has 9 path points 14.2 apart, the 4th at 56.7; it used to fly on to the aim point and land on the 10th tick, at 33, 93 ... 393); the eighth would land at 447. A dozer 220 units away (outside its BoredRange 150, so it does not repair on its own) is ordered to repair at tick 401. RepairHealthPercentPerSecond 2: 1000 x 2% / 30 = 0.66667 per tick, so the 420 missing hit points take 420 / 0.66667 = 630 ticks of repair. The dozer starts healing as soon as it is within 70 units (MIN_ACTION_TOLERANCE) of its work position, without stopping first: the real barracks is 110 x 90: the work position is 237.5 (the center less half its major radius, pushed out to the first clear ring), 157.5 units from the dozer; healing starts with 88 units left, after 69.5 units. From rest 30 ticks reach the speed of 1 per tick over 15 units, so 30 + (69.5 - 15) = 84.5 ticks plus about 2.5; measured 87. Checks: still 580 until the earliest possible arrival (478); between 790 and 799 at tick 811 (travel 82 to 95, then 0.66667 a tick); full at the end. REAL DATA, MERGED ENGINE: a Barracks also mends itself (BaseRegenerateUpdate, WP-C): 90 ticks after the last hit (tick 387, so from 477) it heals 0.3 hit points every 3 ticks (3 x 1000 x 0.003 / 30), 0.1 a tick. The 580 at tick 476 is untouched and at tick 478 the first pulse (0.3, at tick 477) has landed; at tick 811 the 112 pulses of 477..810 add 33.6 to the dozer's 790 to 799: 823.6 to 832.6, checked as 822 to 834 for the pulse boundary (measured 828.93). FACING (added): healing starts only once the dozer points at the barracks, so after it has stopped and turned: 157.5 units from rest take 30 + 18 + (157.5 - 24) = 181.5 ticks (less the arrival tolerance) then up to 62 ticks of turning: start between tick 566 (order + 165) and 653 (order + 190 + 62). At tick 811: 580 + 33.6 (the regeneration pulses of 477..810) + 0.66667 x (811 - start) = 718.9 to 777 (ESTIMATED; measured 770.93). The 630 ticks of repair end by 1283, so the run lasts to 1290 and ends at 1000.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        60,
+        50
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        300,
+        250
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        80,
+        250
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "china",
+      "pos": [
+        380,
+        330
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "barracks"
+    },
+    {
+      "tick": 400,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    },
+    {
+      "tick": 401,
+      "player": "usa",
+      "type": "repair",
+      "objects": [
+        "dozer"
+      ],
+      "target": "barracks"
+    }
+  ],
+  "run": {
+    "maxTicks": 1290
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "count": 7
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 580,
+      "atTick": 401
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 580,
+      "atTick": 476
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "min": 580.25,
+      "max": 580.35,
+      "atTick": 478
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "min": 718,
+      "max": 778,
+      "atTick": 811
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 1000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fb94dd0d",
+      "f27e916c",
+      "5767ea66",
+      "fc457d9c",
+      "9d9544de",
+      "cad6c505",
+      "c481b8c0",
+      "3cba0752",
+      "3f09b505",
+      "6c812f8f",
+      "721b8a72",
+      "bad344a8",
+      "1822db68",
+      "c8341cec",
+      "2f4f431b",
+      "b85678ed",
+      "a424696a",
+      "db8332cf",
+      "e4df2769",
+      "145bfa54",
+      "cd72c141",
+      "12809abb",
+      "9e7b9185",
+      "078137ca",
+      "a71d8e43",
+      "17d4ecbc",
+      "d0cf5766",
+      "d88cc47c",
+      "accc097e",
+      "326c0d37",
+      "7a986b09",
+      "9355e97d",
+      "d8388640",
+      "bd2fa670",
+      "69a6f536",
+      "50879385",
+      "ca509146",
+      "054be79e",
+      "49987cf5",
+      "9f97f2e7",
+      "9dcea53e",
+      "615661f0",
+      "0969f0a7"
+    ]
+  }
+}

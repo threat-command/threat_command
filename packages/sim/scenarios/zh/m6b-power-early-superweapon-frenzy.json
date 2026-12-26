@@ -1,0 +1,446 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-early-superweapon-frenzy",
+  "description": "The real ChinaInfantryGeneral starting building Infa_ChinaCommandCenter (OCLSpecialPower Early_SuperweaponFrenzy: ReloadTime 240,000 ms = 7,200 ticks, RequiredScience Early_SCIENCE_Frenzy1, SharedSyncedTimer Yes; OCL SUPERWEAPON_Frenzy1) is placed finished. The player starts at rank 1 (ranks grant purchase points 1, 1, 1, 1, 3) and buys Early_SCIENCE_Frenzy1 (PrerequisiteSciences SCIENCE_CHINA SCIENCE_Rank1, cost 1) at tick 100; until then the order to fire is refused noScience (tick 50: the command is accepted exactly when its button is active, and the button needs the science), after it the power can be used (science owned at tick 100). A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 7200 = 7400: not ready at 7399, ready at 7400. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChinaInfantryGeneral",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "rank": 1
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.Infa_ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Early_SuperweaponFrenzy",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "purchaseScience",
+      "science": "zh.Early_SCIENCE_Frenzy1"
+    },
+    {
+      "tick": 200,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Early_SuperweaponFrenzy",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Early_SuperweaponFrenzy",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 7430
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "tick": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "china",
+      "science": "zh.Early_SCIENCE_Frenzy1",
+      "owns": false,
+      "atTick": 99
+    },
+    {
+      "check": "science",
+      "player": "china",
+      "science": "zh.Early_SCIENCE_Frenzy1",
+      "owns": true,
+      "atTick": 100
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponFrenzy",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponFrenzy",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponFrenzy",
+      "ready": false,
+      "atTick": 7399
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponFrenzy",
+      "ready": true,
+      "atTick": 7400
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponFrenzy",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "347d1e6b",
+      "9e06d909",
+      "8832a1df",
+      "c976165a",
+      "b2ceaa34",
+      "a5458d66",
+      "a5671a7d",
+      "e0158d13",
+      "8750ca2a",
+      "8d6376f0",
+      "7d96248e",
+      "6435bff4",
+      "e57aee52",
+      "6ce17538",
+      "b4a7ea96",
+      "52eba41c",
+      "d1e6c1da",
+      "a467f739",
+      "46c571b3",
+      "6531debd",
+      "12287207",
+      "1498d521",
+      "3775ac4b",
+      "1fe7bc35",
+      "13fd6dbf",
+      "6f7f34c2",
+      "1a884adc",
+      "d2cb9396",
+      "67688c20",
+      "f9c0e87a",
+      "72a20864",
+      "80f99e4e",
+      "f2e9f008",
+      "2aee6b32",
+      "ecf16de1",
+      "3af8a4c7",
+      "294bc9a5",
+      "c2989e63",
+      "d23fd861",
+      "bf3f2427",
+      "ba0baa7d",
+      "bf26250b",
+      "f58059d2",
+      "d18b9e48",
+      "0751493e",
+      "81373e0c",
+      "1d92c28a",
+      "b1436c10",
+      "ea6165a6",
+      "3a68d7ac",
+      "10c0163a",
+      "38b9e549",
+      "84a7027b",
+      "2c0e6b3d",
+      "78e8b6a7",
+      "0ca29f99",
+      "f8364bbb",
+      "d0f39865",
+      "39bf1a1f",
+      "67c0edaa",
+      "48171dcc",
+      "864db5e6",
+      "6ed542f0",
+      "db37f532",
+      "241e12a4",
+      "8942146e",
+      "2d5d9800",
+      "86a227c2",
+      "58e75019",
+      "8b2188e7",
+      "e83b2ffd",
+      "f4a2740b",
+      "cc437cc5",
+      "0dcf153b",
+      "9dd06639",
+      "bf38528f",
+      "52c740ea",
+      "fd9c1f40",
+      "c2fc5aee",
+      "97e38784",
+      "b04b9b02",
+      "55aa292c",
+      "0d59feb2",
+      "e94e7920",
+      "c916f056",
+      "00889ae1",
+      "71d5c0e3",
+      "e1b63905",
+      "fc60c007",
+      "8fe5bb85",
+      "15fdc817",
+      "516c9229",
+      "2330f0ab",
+      "016f3a82",
+      "af34fccc",
+      "1475f256",
+      "f07c4350",
+      "4516b0fa",
+      "e9b4ecf8",
+      "2be43fe2",
+      "a7feb2ec",
+      "13ecde26",
+      "d69ad6b1",
+      "5bca251f",
+      "93a595fd",
+      "43dac92b",
+      "be48041d",
+      "181e8473",
+      "742ed209",
+      "1e1af54f",
+      "dc6bf212",
+      "3026cfb8",
+      "a25e27be",
+      "37ad8c44",
+      "713da98a",
+      "c4243d44",
+      "8818a782",
+      "c57cae40",
+      "07ba178e",
+      "e2e969f9",
+      "8c60f6c3",
+      "126e7ba5",
+      "c2df37bf",
+      "23afe1ed",
+      "2856d497",
+      "fa2d8f09",
+      "4e8295a3",
+      "88091e4a",
+      "2fd4ca4c",
+      "56c91ea6",
+      "8f7c6b08",
+      "6920e722",
+      "07822bd8",
+      "bbcf6102",
+      "bc5d52c4",
+      "3c1ac92e",
+      "35f7adcd",
+      "f16cfc73",
+      "d8ca58e1",
+      "54ad7107",
+      "c8907995",
+      "dd18ae1b",
+      "8715c629",
+      "eda9ebef",
+      "1afd4bfd",
+      "0325da18",
+      "091f6e42",
+      "2c7ab3b4",
+      "ac72c4ce",
+      "ca9957a0",
+      "ca33d6aa",
+      "7112017c",
+      "8f3a0d36",
+      "1671f269",
+      "7bf45b0b",
+      "0f6f1c7d",
+      "0560634f",
+      "e0dd7ca1",
+      "5840fac3",
+      "80955855",
+      "dcb6dd27",
+      "42fb69d9",
+      "de94c4fc",
+      "3c9df302",
+      "06a03620",
+      "a892cfe6",
+      "1e8cb584",
+      "ec41e40a",
+      "a2397b88",
+      "943d272e",
+      "1f998bfd",
+      "22296c4b",
+      "ab4168f9",
+      "8fd12057",
+      "34440015",
+      "faa65023",
+      "fb30b211",
+      "5507776f",
+      "eeb9706d",
+      "239ad180",
+      "f8fe0aca",
+      "5fc64674",
+      "ab1ddc2e",
+      "75d8e808",
+      "637ee112",
+      "a507033c",
+      "41bd2fd6",
+      "bd8cc441",
+      "3c442f53",
+      "e2b4ef7d",
+      "e91d06af",
+      "1408fc49",
+      "09776bbb",
+      "844af9e5",
+      "bb495ab7",
+      "6e426511",
+      "f141e9ec",
+      "08f0953a",
+      "aecec348",
+      "8ef0cd86",
+      "10810284",
+      "0ff6fcb2",
+      "b9b6b380",
+      "ec55d2fe",
+      "6697e4ed",
+      "6b66d473",
+      "f69c1351",
+      "fadaf367",
+      "06a770a5",
+      "da81530b",
+      "d4a44fe9",
+      "7ca419bf",
+      "098c3a3d",
+      "19ba45a8",
+      "b9968da2",
+      "74463df4",
+      "9ce175fe",
+      "adcdc440",
+      "3296bcfa",
+      "69be5bac",
+      "6f5ec256",
+      "bb199fd9",
+      "6ed04c6b",
+      "dd9fea0d",
+      "080713ef",
+      "4e246b21",
+      "716c1a93",
+      "68eee735",
+      "c47569b7",
+      "2876da49",
+      "952522fc",
+      "f6cdaaf2",
+      "f74a8990",
+      "365c2176",
+      "e7e0fcd4",
+      "bba45eaa",
+      "f5234aa8",
+      "f8c7812e",
+      "4ec98d5d",
+      "d6f33bdb",
+      "fa8d1319",
+      "51aaa597",
+      "4c737025",
+      "58414683",
+      "1ec89f21",
+      "09f1e9df",
+      "977ce64d"
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-combat-bike",
+  "description": "The Combat Bike on the real data. BASIS: the bike starts with zh.GLAInfantryRebel (RIDER2, weaponRider2); Jarmen Kell is rider 4 (weaponRider4); the Terrorist is rider 5 on the sluggish locomotor. ScuttleDelay 1500 ms = 45 ticks: an emptied bike is gone that long after.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bike",
+      "template": "zh.GLAVehicleCombatBike",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "kell",
+      "template": "zh.GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        430,
+        400
+      ]
+    },
+    {
+      "ref": "terr",
+      "template": "zh.GLAInfantryTerrorist",
+      "owner": "gla",
+      "pos": [
+        430,
+        440
+      ]
+    },
+    {
+      "ref": "bike2",
+      "template": "zh.GLAVehicleCombatBike",
+      "owner": "gla",
+      "pos": [
+        400,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "kell"
+      ],
+      "target": "bike"
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "terr"
+      ],
+      "target": "bike"
+    },
+    {
+      "tick": 200,
+      "player": "gla",
+      "type": "evacuate",
+      "objects": [
+        "bike2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "zh.GLAInfantryRebel",
+      "atTick": 1
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider2",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "zh.GLAInfantryJarmenKell",
+      "atTick": 90
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider4",
+      "is": true,
+      "atTick": 90
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider2",
+      "is": false,
+      "atTick": 90
+    },
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "zh.GLAInfantryTerrorist",
+      "atTick": 190
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider5",
+      "is": true,
+      "atTick": 190
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAVehicleCombatBike",
+      "player": "gla",
+      "count": 2,
+      "atTick": 243
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAVehicleCombatBike",
+      "player": "gla",
+      "count": 1,
+      "atTick": 253
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "82bf9062",
+      "0f4dc7fa",
+      "f9ff435f",
+      "4f7a7bde",
+      "27ce0449",
+      "e8f309ae",
+      "ea0f13a5",
+      "30ca12a7",
+      "daaab144",
+      "4372fd9a"
+    ]
+  }
+}

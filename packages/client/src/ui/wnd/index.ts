@@ -1,0 +1,22 @@
+// Owner: WP-D (The original UI and shell). Stub of the Look milestone phase 0 (docs/plans/milestone-look.md 11.1), filled by WP-D: the barrel of the `.wnd` view models.
+export { reduceGadget, isClick, drawStateOf, buttonLook, textColorOf, checkBoxImage, radioImages, chooseRadio, sliderBoxes, sliderValueAt, progressWidth, scrollToShow, listKey, IDLE, STOCK_PARTS } from './gadgets';
+export type { GadgetEvent, GadgetState, DrawState, ButtonLook } from './gadgets';
+export { layoutFor, layoutTransform, boxOf, fontGrowth, CENTERED, BOTTOM_CENTER, BOTTOM_RIGHT } from './layout';
+export type { UiBox, UiScaleMode, UiAnchor, UiTransform } from './layout';
+export { cropOf, refOf, cropSize } from './images';
+export type { ImageCrop, ImageResolver } from './images';
+export { cssFont, fontSpec, fontStack, GENERALS_SQUEEZE } from './fonts';
+export type { FontSpec } from './fonts';
+export { schemeFor, schemeSideOf, schemeLayers, schemeImage, schemeColor, schemeRect, schemeButton, schemeButtonImage, SCHEME_RECT_OF_ROLE, SCHEME_BUTTON_OF_ROLE } from './scheme';
+export type { SchemePart, SchemeButtonImages } from './scheme';
+export { componentFor, rolesOf, duplicateRoles, series, indexed, parseRole, CB, SC, PROMO, MENU, SETUP, MAPSEL, OPTIONS, LOAD, SCORE, QUIT, MSG, COMMAND_BUTTONS, QUEUE_BUTTONS, UPGRADE_CAMEOS } from './roles';
+export type { WndComponent } from './roles';
+export { commandButtonView, commandGridView, hotkeyTarget, queueView, queueBadge, rightHudOf, moneyText, powerBarView, expBarHeight, borderKindOf, borderColor, generalStarOn } from './controlBarView';
+export type { CommandButtonView, QueueButtonView, PowerBarView, BorderKind, CameoTone, RightHud } from './controlBarView';
+export { sideArtOf } from './sideArt';
+export type { SideArt } from './sideArt';
+export { expectLayoutRects, expectPixelsEqual, expectWidthNear, P12_ROLES } from './probes';
+export { SETUP_QUEUE, withQueueControl } from './setupQueue';
+export { OPTIONS_WASD, withWasdControl } from './optionsWasd';
+export { wideCuts, wideRegion, wideShift, wideBox, wideArt, wideArtRange, stretchColumn, toggleStage, stageOffset, toggleImageRoles, commandBarGrid, NO_DRAW_ROLES, escapeAction } from './barLook';
+export type { WideCuts, WideRegion, ArtSlice, BarStage, GridLine, EscapeAction, EscapeContext } from './barLook';

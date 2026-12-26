@@ -1,0 +1,27 @@
+{
+  "component": "weapon",
+  "note": "Numbers typed by hand from the rules in docs/components/weapon.md and the plan (3.5, 6.2); none were recorded from the sim. Ticks are relative to the first shot.",
+  "schedule": [
+    { "name": "clip 2, 9 ticks between, 60 to reload", "clipSize": 2, "delayTicks": [9, 9], "reloadTicks": 60, "conditions": [], "shots": 6, "expect": [0, 9, 69, 78, 138, 147] },
+    { "name": "unlimited clip, 60 ticks between", "clipSize": 0, "delayTicks": [60, 60], "reloadTicks": 0, "conditions": [], "shots": 4, "expect": [0, 60, 120, 180] },
+    { "name": "veteran rate of fire 120%: floor(60 / 1.2) = 50", "clipSize": 0, "delayTicks": [60, 60], "reloadTicks": 0, "conditions": ["veteran"], "shots": 4, "expect": [0, 50, 100, 150] },
+    { "name": "elite rate of fire 140%: floor(60 / 1.4) = 42", "clipSize": 0, "delayTicks": [60, 60], "reloadTicks": 0, "conditions": ["elite"], "shots": 4, "expect": [0, 42, 84, 126] },
+    { "name": "hero rate of fire 160%: floor(60 / 1.6) = 37", "clipSize": 0, "delayTicks": [60, 60], "reloadTicks": 0, "conditions": ["hero"], "shots": 4, "expect": [0, 37, 74, 111] },
+    { "name": "clip 2 at 120%: between floor(9 / 1.2) = 7, reload floor(60 / 1.2) = 50", "clipSize": 2, "delayTicks": [9, 9], "reloadTicks": 60, "conditions": ["veteran"], "shots": 6, "expect": [0, 7, 57, 64, 114, 121] },
+    { "name": "clip 3, 5 ticks between, 20 to reload", "clipSize": 3, "delayTicks": [5, 5], "reloadTicks": 20, "conditions": [], "shots": 7, "expect": [0, 5, 10, 30, 35, 40, 60] }
+  ],
+  "range": {
+    "note": "Source and target are boxes with bounding-circle radius 18.03 (major 15, minor 10); weapon range 150. Effective range is 150 - 2.5 = 147.5 beyond the two circles.",
+    "weaponRange": 150,
+    "minRange": 0,
+    "centreOffsetInside": 183.5,
+    "centreOffsetOutside": 183.6,
+    "withMinRange": { "minRange": 40, "centreTooClose": 73.4, "centreOk": 73.6 }
+  },
+  "damageDelay": [
+    { "name": "999999 per second: same tick", "distance": 197, "speedPerSecond": 999999, "expectDelayTicks": 0 },
+    { "name": "300 per second at 197: ceil(197 / 10) = 20 ticks", "distance": 197, "speedPerSecond": 300, "expectDelayTicks": 20 },
+    { "name": "300 per second at 5: under one tick, now", "distance": 5, "speedPerSecond": 300, "expectDelayTicks": 0 },
+    { "name": "400 per second at 150: ceil(150 / 13.333) = 12 ticks", "distance": 150, "speedPerSecond": 400, "expectDelayTicks": 12 }
+  ]
+}

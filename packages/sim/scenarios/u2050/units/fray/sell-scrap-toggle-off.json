@@ -1,0 +1,190 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.sell-scrap-toggle-off",
+  "description": "FI-6c-12 proof (Sell Scrap is a toggle): the Tinker gathers the same 475 scrap as in sell-scrap.json. The toggle is pressed at tick 1000 and again at tick 1090: only the sales of ticks 1030 and 1060 happen (the second press is handled before the tick's update), so at tick 1400 the scrap is 455 and the money 243 (237 + 2 x 3), and nothing more is sold: scrap 455 and money 243 still at tick 1499. Fails when the second press does not turn the sale off (the scrap check: the sales go on to 300).",
+  "seed": 92,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ch",
+      "template": "u2050.ChopShop",
+      "owner": "f",
+      "pos": [
+        900,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tk",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "cs",
+      "template": "u2050.ChopShop",
+      "owner": "f",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "cs"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "gatherScrap",
+      "objects": [
+        "tk"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 1000,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ch"
+      ],
+      "power": "u2050.Ability_ChopShopSellScrap"
+    },
+    {
+      "tick": 1090,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ch"
+      ],
+      "power": "u2050.Ability_ChopShopSellScrap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 475,
+      "atTick": 999
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 455,
+      "atTick": 1400
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 243,
+      "atTick": 1400
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 455,
+      "atTick": 1499
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 243,
+      "atTick": 1499
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3814f9ab",
+      "0e1afdd4",
+      "8062369e",
+      "99c9995c",
+      "7606171c",
+      "5eb2cb82",
+      "e4a0323a",
+      "ee4744fb",
+      "dd34878c",
+      "f17fd79f",
+      "d3ef363e",
+      "54aeac2c",
+      "70b48f89",
+      "60b424c1",
+      "09bc58f5",
+      "40c3d777",
+      "ca2acb4b",
+      "b4e11925",
+      "7664981c",
+      "13c9a021",
+      "882d5667",
+      "e76ad350",
+      "9dc5390e",
+      "d61ffaac",
+      "02305076",
+      "97197d7a",
+      "8bb37aad",
+      "ca77d901",
+      "24a09bce",
+      "7d951aac",
+      "49dcc051",
+      "c071ea66",
+      "5cb76975",
+      "25b1cfa0",
+      "3fd981f8",
+      "243d26a6",
+      "77295f3d",
+      "9df83229",
+      "935e2f0b",
+      "51704f02",
+      "b465d424",
+      "84df669f",
+      "c4ac8214",
+      "0a9e04b0",
+      "15a86e06",
+      "a65245e8",
+      "46884dd7",
+      "c7ffaae5",
+      "1df501ea",
+      "6f7ac68a"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.interceptor-clip",
+  "description": "FI-6a-1 proof (the Interceptor's capacitor clip and Capacitor Banks): two Interceptors stand within range of an enemy Fusion Furnace, 120 apart, with a Fusion Plant each for power. The Interceptor 'ia' belongs to player a, who has the Capacitor Banks upgrade (debug.setUpgrade at tick 2); 'ib' belongs to player b, who does not (the upgrade is the player's). A clip of four with a 5 s refill (it was 12 s until 2026-12-12): 'ib' fires six missiles in the 400 ticks (four, one every 45 ticks from tick 31, then it reloads for 150 and fires two more, at ticks 316 and 361; a seventh would come at 406), and 'ia' with the banks fires six. There is no linked fire: nobody fires an assist weapon. Fails when the clip is unlimited (clipSize 0): 'ib' keeps firing every 45 ticks and fires nine. A power plant stands beside the powered structure: the Argent defences go offline while their player is browned out (report 20261025-190334).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ia",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "ib",
+      "template": "u2050.Interceptor",
+      "owner": "b",
+      "pos": [
+        300,
+        420
+      ]
+    },
+    {
+      "ref": "fu",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        480,
+        330
+      ]
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "pw2",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        100,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "ia"
+      ],
+      "upgrade": "u2050.Upgrade_CapacitorBanks",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ib",
+        "weapon": "u2050.Weapon_CapacitorMissile"
+      },
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ia",
+        "weapon": "u2050.Weapon_InterceptorBanks"
+      },
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "ia",
+        "weapon": "u2050.Weapon_CapacitorMissile"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4e38eadd",
+      "8275bf2e",
+      "f4aa74a2",
+      "042f4927",
+      "1928ea5e",
+      "d09edec0",
+      "d54f3af8",
+      "e58aafe2",
+      "34f6d9c9",
+      "46b5e8a3",
+      "f7a92a51",
+      "00bad7e6",
+      "ddbdff8a"
+    ]
+  }
+}

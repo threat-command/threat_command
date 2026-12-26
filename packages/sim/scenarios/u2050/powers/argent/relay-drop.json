@@ -1,0 +1,322 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.relay-drop",
+  "description": "FI-7 A1 proof (Relay Drop). An Argent player (a) buys the Relay Drop card and drops a Relay Pylon and two Kites beside a Longbow 1000 from its Command Hub (the Mesh stops at 400 from the Hub, so nothing there has the Mesh). A press on the Hub itself is refused `illegalLocation` (the pylon does not fit). After the drop the Longbow, ordered at an enemy Depot 534 away, has the Mesh range (500) and fires from where it stands within a second of the order (tick 75; without the Mesh it drives first and fires later): named check `Mesh range at the front`. The dropped anchor lapses after 90 seconds, the pylon stays as an ordinary pylon, and at tick 3100 the same Longbow is ordered at a second Depot, has its plain 400 range, and has to drive: named check `range lost at 90 s`. Fails when the anchor is removed (the Longbow drives from the start) or its lifetime is unlimited (it never drives).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 53,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "longbow",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        1200,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1720,
+        680
+      ]
+    },
+    {
+      "ref": "depot2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1720,
+        920
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_RelayDrop"
+    },
+    {
+      "tick": 20,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub"
+      ],
+      "power": "u2050.Power_RelayDrop",
+      "pos": [
+        1220,
+        860
+      ]
+    },
+    {
+      "tick": 70,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    },
+    {
+      "tick": 3100,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot2"
+    }
+  ],
+  "run": {
+    "maxTicks": 3500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "illegalLocation"
+      },
+      "minTick": 20,
+      "maxTick": 20,
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayPylon",
+      "player": "a",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Kite",
+      "player": "a",
+      "count": 2,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayDropAnchor",
+      "player": "a",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 70,
+      "maxTick": 100,
+      "min": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayDropAnchor",
+      "player": "a",
+      "count": 0,
+      "atTick": 3000
+    },
+    {
+      "check": "exists",
+      "template": "u2050.RelayPylon",
+      "player": "a",
+      "count": 1,
+      "atTick": 3400
+    },
+    {
+      "check": "travel",
+      "ref": "longbow",
+      "fromTick": 3110,
+      "atLeast": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "24b20ff4",
+      "9d3717ee",
+      "e98e3d7e",
+      "d2e6d440",
+      "cbd66de4",
+      "dbb1e4d2",
+      "8c558efd",
+      "5ab608b1",
+      "2207289a",
+      "6adbcbf9",
+      "68e121aa",
+      "6c42a46e",
+      "7c2e9f27",
+      "f4f5e57e",
+      "5b957530",
+      "1bcff0ab",
+      "c770e7ed",
+      "bf269aa1",
+      "94950caf",
+      "0b7b1712",
+      "035f2ac4",
+      "73aac0a9",
+      "a87f3e00",
+      "429710d1",
+      "1d0e7e26",
+      "8f2bd792",
+      "27443e2f",
+      "50c7f3f6",
+      "c6c81583",
+      "4528dc06",
+      "e58e5bb3",
+      "38dda178",
+      "5ee3cc5b",
+      "88819bdc",
+      "47bd6a94",
+      "30b1465d",
+      "c39470d1",
+      "5aba0cb0",
+      "8cceed2f",
+      "0dc2167b",
+      "db664fa4",
+      "2f04780e",
+      "ee5f51c5",
+      "9f83b6f2",
+      "5b75b005",
+      "7a46cac3",
+      "9af3662a",
+      "abb69109",
+      "03752b3e",
+      "7859a31f",
+      "cf4eef40",
+      "3d992e2d",
+      "2e2d0a9b",
+      "31fc9bb4",
+      "3eeb4656",
+      "5e088983",
+      "815595b5",
+      "5f7c14b3",
+      "8f20ce24",
+      "a7c87b55",
+      "cd9e6ef7",
+      "11eb07a4",
+      "983f9ee5",
+      "8fc21606",
+      "47377ab1",
+      "5e050b61",
+      "f5a55eb0",
+      "65225ade",
+      "13d964bd",
+      "cc3692f1",
+      "757b83db",
+      "5468bccc",
+      "a6688035",
+      "4545d133",
+      "582ccba1",
+      "49dbc803",
+      "da554a7e",
+      "c42ab3e0",
+      "387ad8b6",
+      "7099ad84",
+      "355bf427",
+      "cbfb27e8",
+      "7b075fae",
+      "ea90c0cc",
+      "ea9cd923",
+      "4ec37089",
+      "b41cdbbf",
+      "6bbc767d",
+      "09631194",
+      "b1f31a29",
+      "0bb2b9d3",
+      "412f28e6",
+      "e63b4dc0",
+      "bde35ded",
+      "cfc4190f",
+      "ec394aa5",
+      "faa9b6bf",
+      "5c0962f0",
+      "db9715d7",
+      "117de5b9",
+      "796fe723",
+      "dd3aef6c",
+      "b3891312",
+      "2265783c",
+      "8a62a4f8",
+      "e51b2aa1",
+      "d694cd26",
+      "e224aa3c",
+      "e50bb44a",
+      "19350e9a",
+      "5ef19f89",
+      "65539382",
+      "4b7efb25",
+      "83746dbb",
+      "556059b2",
+      "589f9414"
+    ]
+  }
+}

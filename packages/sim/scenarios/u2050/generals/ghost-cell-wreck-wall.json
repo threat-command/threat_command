@@ -1,0 +1,225 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.ghost-cell-wreck-wall",
+  "description": "Wreck walls (docs/plans/2050-faction-identity.md section 6, FI-5f; the Ghost Cell general's since F11, it was the Defensive mode's): a Ghost Cell Fray Tinker drags a wreck into a gap and the wreck blocks vehicles there. A cliff wall at x=1000 has a gap of three clear cell rows (y 490..520). A Kiln Ram (dead) is destroyed at tick 2 and leaves a wreck (object 4) at (880, 440), well off the road. The Tinker (a) is ordered to tow it at tick 5: it hitches the wreck (the wreck leaves the pathfinder and follows behind it, the Tinker at 70% of its speed, FI-6c-4: the cap used to be inert), walks it along y=505 to (1013, 505) and sets it down at tick 700 across the gap's mouth, about (967, 504), where its 20-wide footprint fills all but five units either side of the clear rows. A Kiln Ram (b) at (700, 505) is ordered at tick 900 to (1300, 505), east of the wall: with the wreck in the gap there is no way through, so it stays where it is (the companion fray-wreck-wall-control, the same run with no tow, drives it to (1305, 505)). Fails when the Tinker's tow is refused (no command rejected), when the wreck is not set down where it blocks, when the wreck is not set down where it blocks (its footprint not put back), and when the Ram gets through.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 23,
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 100,
+      "x": 1000,
+      "gapFrom": 480,
+      "gapTo": 530
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGhostCell"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        850,
+        505
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        880,
+        440
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        700,
+        505
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "towWreck",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 120,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "tinker"
+      ],
+      "to": [
+        900,
+        505
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "tinker"
+      ],
+      "to": [
+        1013,
+        505
+      ]
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "releaseWreck",
+      "objects": [
+        "tinker"
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram"
+      ],
+      "to": [
+        1300,
+        505
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "ram",
+      "near": [
+        700,
+        505
+      ],
+      "within": 10
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c10d1042",
+      "726ecea0",
+      "2107c3be",
+      "0f4d666e",
+      "c7f493f6",
+      "bcf781e5",
+      "c940ff04",
+      "ffcd048c",
+      "09c3df89",
+      "9f155d3a",
+      "30b720bf",
+      "e0e68bb9",
+      "f1ebe2bf",
+      "50c22776",
+      "29b7cdbf",
+      "48fd9b75",
+      "fe160ec1",
+      "0d12e812",
+      "a572de76",
+      "b495aadf",
+      "794535df",
+      "defbab3b",
+      "f074cbfb",
+      "ea647c43",
+      "6d94f8a2",
+      "3226158c",
+      "a2ba6005",
+      "94420a8e",
+      "f9ff3f13",
+      "6910441d",
+      "bbc9748b",
+      "358095ab",
+      "64d664e5",
+      "5e398547",
+      "ac8ee4e8",
+      "50ecb424",
+      "8528180c",
+      "6bc65a6d",
+      "b06b9a7d",
+      "84c3a086",
+      "2fbb1a6a",
+      "ce89dc8b",
+      "582b3b5e",
+      "fd819a29",
+      "c281c779",
+      "64b922a1",
+      "acc8dd89",
+      "7cd6a8f3",
+      "9fb6a99d",
+      "f16d32e0",
+      "b51b77f5",
+      "e32f80e1",
+      "ce464666",
+      "79d97d46",
+      "5e7a46a3",
+      "272409db"
+    ]
+  }
+}

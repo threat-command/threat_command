@@ -1,0 +1,240 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-a-factory-rally",
+  "description": "WP-A factory, queue, money, door and rally on the stock ruleset (needs gen.rules/2). A completed China war factory and power plant (10 against 1: full power); 3,000 money; the rally point 200 east; train 4 Battle Masters. BASIS (the stock INI, read by hand): Battle Master 800 money and 10 s = 300 frames; the war factory's door opens for DoorOpeningTime 4000 ms = 120 ticks, so a tank is created on the 121st tick after the 300th frame and productionStarted to unitProduced is 299 + 121 = 420 ticks; three entries queue (2,400) and the fourth is refused cannotAfford (money 600); cancelling the third at tick 100 refunds 800; the second tank is built from the tick after the first (door waits 2000 ms = 60 ticks and closes in 5000 ms = 150, long before frame 300) so it appears 421 ticks after the first, at tick 842.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 3000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "zh.ChinaWarFactory",
+      "owner": "china",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        600,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.ChinaTankBattleMaster",
+      "count": 4,
+      "as": "tank"
+    },
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "cancel",
+      "objects": [
+        "wf"
+      ],
+      "entry": 3
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "china",
+      "is": 600,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 600,
+      "atTick": 99
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 1400,
+      "atTick": 100
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 420,
+      "max": 420
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaTankBattleMaster",
+      "min": 0,
+      "max": 0,
+      "atTick": 420
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaTankBattleMaster",
+      "min": 1,
+      "max": 1,
+      "atTick": 421
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaTankBattleMaster",
+      "min": 1,
+      "max": 1,
+      "atTick": 841
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaTankBattleMaster",
+      "min": 2,
+      "max": 2,
+      "atTick": 842
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 2
+    },
+    {
+      "check": "position",
+      "ref": "tank",
+      "near": [
+        600,
+        300
+      ],
+      "within": 60,
+      "byTick": 1000
+    },
+    {
+      "check": "position",
+      "ref": "tank2",
+      "near": [
+        600,
+        300
+      ],
+      "within": 60,
+      "byTick": 1200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "79d115d1",
+      "19ee67ea",
+      "27d51ce8",
+      "c792eabc",
+      "4dd41467",
+      "039a1056",
+      "14b32f9f",
+      "1a70c8bc",
+      "1f68283e",
+      "c69bad64",
+      "8b96f460",
+      "78d5dea6",
+      "d76daa16",
+      "207293ca",
+      "107464a2",
+      "8b897ab4",
+      "912c4c54",
+      "fcd6dbcf",
+      "39eba43c",
+      "b9f18c54",
+      "20c36272",
+      "56e04b7f",
+      "0b5eebf3",
+      "b7953777",
+      "372f5949",
+      "8d0504a1",
+      "8eb857c8",
+      "ce1c7a96",
+      "237ff72c",
+      "59705b65",
+      "e065f121",
+      "9fc5e0c6",
+      "c2007578",
+      "56930339",
+      "9aca90f8",
+      "b014b8e5",
+      "fd4be117",
+      "1b06d071",
+      "be03f13d",
+      "0fc1645c"
+    ]
+  }
+}

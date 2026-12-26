@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+// check-private: no marker of the private working tree in a public tree (home paths, fleet hosts in
+// URL or ssh positions, the tailnet name, the Infisical project id, a personal email, AI attribution
+// lines, agent harness files). Digest markers live in private-markers.json.
+//
+//   scripts/release/check-private <dir>
+// Exit: 0 clean, 1 a hit, 2 could not run.
+
+import { checkPrivate } from './lib/private.mjs';
+import { parseArgs } from './lib/args.mjs';
+import { errorResult, exitCodeFor, printResult } from './lib/report.mjs';
+
+const USAGE = 'usage: check-private <dir>';
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help || opts.positional.length !== 1) {
+    process.stdout.write(`${USAGE}\n`);
+    return opts.help ? 0 : 2;
+  }
+  const result = await checkPrivate(opts.positional[0]);
+  printResult(result);
+  return exitCodeFor([result]);
+}
+
+main().then(
+  (code) => { process.exitCode = code; },
+  (err) => {
+    printResult(errorResult('private', err));
+    process.exitCode = 2;
+  },
+);

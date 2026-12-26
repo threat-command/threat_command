@@ -1,0 +1,259 @@
+{
+  "schema": "gen.mission/0",
+  "id": "landfall",
+  "version": 1,
+  "number": "1.1",
+  "act": 1,
+  "words": "landfall",
+  "map": { "core": "redcut" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 10000, "noRushMinutes": 8, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "argent", "general": "standard", "start": 1, "team": 1 },
+    { "slot": 2, "kind": "ai", "faction": "kiln", "general": "standard", "start": 4, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } },
+    { "slot": 3, "kind": "script", "faction": "kiln", "team": 2, "colorOf": 2 }
+  ],
+  "areas": [
+    { "id": "landing", "circle": [980, 900, 250] },
+    { "id": "haulYard", "circle": [2400, 1000, 300] },
+    { "id": "kilnGate", "circle": [3350, 800, 120] }
+  ],
+  "marks": [
+    { "while": [ "establish" ], "at": [691, 394], "r": 90, "name": "Supply dock" },
+    { "while": [ "establish" ], "at": [394, 691], "r": 90, "name": "Supply dock" },
+    { "while": [ "cannon" ], "at": [2375, 580], "r": 110, "name": "Quarry cannon" },
+    { "while": [ "factory" ], "at": [2400, 1460], "r": 170, "name": "War Factory" },
+    { "while": [ "cannon", "factory" ], "at": [2400, 1060], "r": 90, "name": "Supply dock" },
+    { "while": [ "break" ], "at": [4000, 800], "r": 350, "name": "Kiln pit" }
+  ],
+  "units": [
+    {
+      "team": "landingParty", "owner": 1, "at": "landing",
+      "units": [ { "template": "u2050.Warden", "count": 4 }, { "template": "u2050.Lancer", "count": 1 } ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "probe", "owner": 3,
+      "units": [
+        { "template": "u2050.Levy", "count": { "easy": 3, "normal": 5, "hard": 7 } },
+        { "template": "u2050.Ram", "count": { "easy": 0, "normal": 1, "hard": 2 } }
+      ]
+    }
+  ],
+  "timers": [ { "id": "lastMark1", "shown": false }, { "id": "lastMark2", "shown": false }, { "id": "lastMark3", "shown": false }, { "id": "lastMark4", "shown": false }, { "id": "lastMark5", "shown": false }, { "id": "lastMark6", "shown": false }, { "id": "lastMark7", "shown": false }, { "id": "lastMark8", "shown": false }, { "id": "lastMark9", "shown": false }, { "id": "lastMark10", "shown": false },
+    { "id": "probe", "shown": false },
+    { "id": "surgeWait", "shown": false },
+    { "id": "surge", "shown": true }
+  ],
+  "objectives": [
+    { "id": "establish", "kind": "primary", "start": "active" },
+    { "id": "mesh", "kind": "optional", "start": "hidden" },
+    { "id": "cannon", "kind": "optional", "start": "hidden" },
+    { "id": "factory", "kind": "optional", "start": "hidden" },
+    { "id": "hold", "kind": "primary", "start": "hidden" },
+    { "id": "break", "kind": "primary", "start": "hidden" }
+  ],
+  "triggers": [
+    {
+      "id": "intro",
+      "when": [ { "type": "time", "atLeast": 2 } ],
+      "do": [
+        { "type": "startTimer", "timer": "probe", "seconds": { "easy": 420, "normal": 360, "hard": 300 } },
+        { "type": "say", "line": "intro" }
+      ]
+    },
+    {
+      "id": "yard",
+      "when": [ { "type": "time", "atLeast": 30 } ],
+      "do": [
+        { "type": "objective", "id": "cannon", "state": "active" },
+        { "type": "objective", "id": "factory", "state": "active" },
+        { "type": "say", "line": "yard" }
+      ]
+    },
+    {
+      "id": "established",
+      "when": [
+        { "type": "owns", "player": 1, "template": "u2050.FusionPlant", "count": 1 },
+        { "type": "owns", "player": 1, "template": "u2050.Depot", "count": 1 },
+        { "type": "owns", "player": 1, "template": "u2050.MusterPoint", "count": 1 }
+      ],
+      "do": [
+        { "type": "objective", "id": "establish", "state": "complete" },
+        { "type": "objective", "id": "mesh", "state": "active" },
+        { "type": "say", "line": "mesh" }
+      ]
+    },
+    {
+      "id": "meshUp",
+      "when": [
+        { "type": "objective", "id": "mesh", "is": "active" },
+        { "type": "owns", "player": 1, "template": "u2050.RelayPylon", "count": 1 }
+      ],
+      "do": [ { "type": "objective", "id": "mesh", "state": "complete" } ]
+    },
+    {
+      "id": "cannonTaken",
+      "when": [
+        { "type": "objective", "id": "cannon", "is": "active" },
+        { "type": "owns", "player": 1, "template": "u2050.obj.MisfireCannon", "count": 1 }
+      ],
+      "do": [
+        { "type": "objective", "id": "cannon", "state": "complete" },
+        { "type": "say", "line": "cannon" }
+      ]
+    },
+    {
+      "id": "factoryTaken",
+      "when": [
+        { "type": "objective", "id": "factory", "is": "active" },
+        { "type": "owns", "player": 1, "template": "u2050.obj.WarFactory", "count": 1 }
+      ],
+      "do": [
+        { "type": "objective", "id": "factory", "state": "complete" },
+        { "type": "say", "line": "factory" }
+      ]
+    },
+    {
+      "id": "probe",
+      "when": [ { "type": "timerDone", "timer": "probe" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "probe", "at": "kilnGate" },
+        { "type": "orderTeam", "team": "probe", "order": "attackMove", "to": "landing", "via": [ "haulYard" ] },
+        { "type": "objective", "id": "hold", "state": "active" },
+        { "type": "say", "line": "probe" }
+      ]
+    },
+    {
+      "id": "held",
+      "when": [
+        { "type": "objective", "id": "hold", "is": "active" },
+        { "type": "teamDestroyed", "team": "probe" }
+      ],
+      "do": [
+        { "type": "objective", "id": "hold", "state": "complete" },
+        { "type": "objective", "id": "break", "state": "active" },
+        { "type": "startTimer", "timer": "surgeWait", "seconds": 90 },
+        { "type": "say", "line": "break" }
+      ]
+    },
+    {
+      "id": "surgeWarning",
+      "when": [ { "type": "timerDone", "timer": "surgeWait" } ],
+      "do": [
+        { "type": "startTimer", "timer": "surge", "seconds": 30 },
+        { "type": "say", "line": "surge" }
+      ]
+    },
+    {
+      "id": "surgeHits",
+      "when": [ { "type": "timerDone", "timer": "surge" } ],
+      "do": [
+        { "type": "powerCut", "player": 1, "seconds": { "easy": 30, "normal": 25, "hard": 20 } },
+        { "type": "powerCut", "player": 2, "seconds": { "easy": 30, "normal": 25, "hard": 20 } },
+        { "type": "say", "line": "dark" }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [ { "type": "playerDefeated", "player": 2 } ],
+      "do": [
+        { "type": "objective", "id": "break", "state": "complete" },
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    },
+    {
+      "id": "lastStanding",
+      "difficulty": [ "easy", "normal" ],
+      "when": [
+        { "type": "objective", "id": "break", "is": "active" },
+        { "type": "standing", "player": 2, "atMost": 1 },
+        { "type": "noKills", "player": 1, "forSeconds": 30 }
+      ],
+      "do": [
+        { "type": "pingStanding", "player": 2 },
+        { "type": "say", "line": "last" },
+        { "type": "startTimer", "timer": "lastMark1", "seconds": 12 },
+        { "type": "startTimer", "timer": "lastMark2", "seconds": 24 },
+        { "type": "startTimer", "timer": "lastMark3", "seconds": 36 },
+        { "type": "startTimer", "timer": "lastMark4", "seconds": 48 },
+        { "type": "startTimer", "timer": "lastMark5", "seconds": 60 },
+        { "type": "startTimer", "timer": "lastMark6", "seconds": 72 },
+        { "type": "startTimer", "timer": "lastMark7", "seconds": 84 },
+        { "type": "startTimer", "timer": "lastMark8", "seconds": 96 },
+        { "type": "startTimer", "timer": "lastMark9", "seconds": 108 },
+        { "type": "startTimer", "timer": "lastMark10", "seconds": 120 }
+      ]
+    },
+    {
+      "id": "lastMark1",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark1" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark2",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark2" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark3",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark3" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark4",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark4" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark5",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark5" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark6",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark6" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark7",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark7" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark8",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark8" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark9",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark9" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    },
+    {
+      "id": "lastMark10",
+      "difficulty": [ "easy", "normal" ],
+      "when": [ { "type": "timerDone", "timer": "lastMark10" }, { "type": "standing", "player": 2, "atMost": 1 } ],
+      "do": [ { "type": "pingStanding", "player": 2 } ]
+    }
+  ]
+}

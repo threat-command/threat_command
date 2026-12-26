@@ -1,0 +1,199 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-quick-hitch",
+  "description": "FI-6c-13a proof (Quick Hitch, a Workshop upgrade that halves packing and unpacking): a Cache packs at tick 2 without the upgrade and takes the full 6 s (a Caravan at tick 190, none at tick 170; 30 ticks a second). The owner gets Quick Hitch at tick 200. The Caravan unpacks at tick 205 and takes 3 s (a Cache at tick 300, none at tick 280); the Cache packs again at tick 310 and takes 3 s (a Caravan at tick 410, none at tick 390). Fails when fastUpgrade is removed from the pack components: the Cache is not back by tick 300.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 93,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 2000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ca",
+      "template": "u2050.Cache",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "ws",
+      "template": "u2050.Workshop",
+      "owner": "f",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CachePack"
+    },
+    {
+      "tick": 200,
+      "player": "f",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "ws"
+      ],
+      "upgrade": "u2050.Upgrade_QuickHitch"
+    },
+    {
+      "tick": 205,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CaravanUnpack"
+    },
+    {
+      "tick": 310,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ca"
+      ],
+      "power": "u2050.Ability_CachePack"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 170
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 190
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 190
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 280
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 280
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 1,
+      "max": 1,
+      "atTick": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 1,
+      "max": 1,
+      "atTick": 390
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 390
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 410
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Cache",
+      "min": 0,
+      "max": 0,
+      "atTick": 410
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6a745e2b",
+      "5fbf3a0f",
+      "301c1465",
+      "7b5e5137",
+      "2f7699a9",
+      "4593b812",
+      "ce17f9a1",
+      "3e77dbfb",
+      "dc8fc46c",
+      "60371eb1",
+      "5459679e",
+      "7194320e",
+      "f9151814",
+      "e6ec822c",
+      "6a475b21"
+    ]
+  }
+}

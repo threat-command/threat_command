@@ -1,0 +1,658 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-d-victory",
+  "description": "VICTORY_NOBUILDINGS on fixture:skirmish (plan 8, m6-d-victory). Player b has a Hq (counts for victory), a Pillbox (does not: the Patriot case) and five Blind units. Player a's five heavy tanks (gun range 150, 40 damage a shot) attack the Hq at tick 5; the Hq has 500 health, so it dies within 500 ticks even at the gun's 1,000 ms rate (13 shots, 5 tanks: well under 100 ticks of fire; ESTIMATED bound 500). Basis: the tick the Hq dies is the tick player b is defeated (the Pillbox and the units are alive until the verdict, they do not count), the game is over that tick with a as the winner, and b's remaining objects are killed by the verdict.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 400
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "fx.Hq",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "bhq",
+      "template": "fx.Hq",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bpill",
+      "template": "fx.Pillbox",
+      "owner": "b",
+      "pos": [
+        950,
+        1050
+      ]
+    },
+    {
+      "ref": "b1",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        1000,
+        1150
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        1010,
+        1150
+      ]
+    },
+    {
+      "ref": "b3",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        1020,
+        1150
+      ]
+    },
+    {
+      "ref": "b4",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        1030,
+        1150
+      ]
+    },
+    {
+      "ref": "b5",
+      "template": "fx.Blind",
+      "owner": "b",
+      "pos": [
+        1040,
+        1150
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1000
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1020
+      ]
+    },
+    {
+      "ref": "t3",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1040
+      ]
+    },
+    {
+      "ref": "t4",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1060
+      ]
+    },
+    {
+      "ref": "t5",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1080
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "target": "bhq"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1
+    },
+    {
+      "check": "victory",
+      "winners": [
+        "a"
+      ],
+      "defeated": [
+        "b"
+      ],
+      "maxTick": 500
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "bhq"
+        }
+      },
+      "to": {
+        "event": "playerDefeated"
+      },
+      "min": 0,
+      "max": 1
+    },
+    {
+      "check": "alive",
+      "ref": "bpill",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "b3",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "ahq",
+      "is": true
+    },
+    {
+      "check": "count",
+      "owner": "b",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "cell",
+      "viewer": "b",
+      "pos": [
+        100,
+        1150
+      ],
+      "is": "clear",
+      "atTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "44ff48f0",
+      "2ad53f59",
+      "b6d41bd6",
+      "32cabada",
+      "a6187f0d",
+      "c63f4b90",
+      "25153f63",
+      "99323f62",
+      "ee4a1986",
+      "6e62aaad",
+      "1e6acbd1",
+      "96357c24",
+      "9bd11cf7",
+      "bbfb4297",
+      "ea565462",
+      "85bc7add",
+      "07a9c985",
+      "2193204a",
+      "57a50297",
+      "07873a2c",
+      "f96d1fc8",
+      "67cbf931",
+      "567e61be",
+      "c8211a5c",
+      "f1c7e401",
+      "b59c13d1",
+      "00e763b4",
+      "40112aac",
+      "f4e3e36f",
+      "ff7b5606",
+      "9dfeb93c",
+      "166ebce3",
+      "77df930a",
+      "b56a623c",
+      "0559c266",
+      "d7ba9648",
+      "65ef2c15",
+      "65194226",
+      "5dee6334",
+      "a3e9e2e6",
+      "497627b3",
+      "9a38068d",
+      "959876fd",
+      "e347926c",
+      "71e3ab8e",
+      "6d9d8081",
+      "e2ebc45b",
+      "9799dab1",
+      "652f484c",
+      "ed381732"
+    ]
+  }
+}

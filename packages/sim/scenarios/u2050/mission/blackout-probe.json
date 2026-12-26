@@ -1,0 +1,1092 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.blackout-probe",
+  "description": "Campaign mission 4.4 Blackout (docs/plans/campaign-act4.md section 2, 4.4, revised): the committed mission (content/campaign/act4/blackout.json, Easy) on Brightmesa with the 2050 rules: the Null Directive (a, slot 1, idle) at start 3 with its Core and Assembler, against an Argent skirmish AI at Easy (b, slot 2, start 6) with its Command Hub and Mason. Slot 3 is the script player (c) the mission gives the Mesh ring, the feed plants and the relays; the mission places them. The intro line, the survey post and Varga's first line come before tick 3700 (2:03); the strike is still at camp. Run to tick 3700, before the first Blackout (2:30).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.brightmesa",
+    "logicHash": "f74a64ad90da8c22f776ae9393eeb9857e0e3b374903dd06dc53512a23c3a8ea"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 8000,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 8000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acore",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        1094.7,
+        4100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "aas",
+      "template": "u2050.Assembler",
+      "owner": "a",
+      "pos": [
+        1141.77,
+        4129.56
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        4905.3,
+        1900
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "bm",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        4952.37,
+        1930.56
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 3700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 16200,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "blackout",
+    "version": 1,
+    "number": "4.4",
+    "act": 4,
+    "words": "blackout",
+    "map": {
+      "core": "brightmesa"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 8000,
+      "noRushMinutes": 9,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "null-directive",
+        "general": "colossus",
+        "start": 3,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "argent",
+        "general": "hardlight",
+        "start": 6,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "argent",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "camp",
+        "x": 1380,
+        "y": 3800,
+        "r": 150
+      },
+      {
+        "id": "post",
+        "x": 3000,
+        "y": 3000,
+        "r": 260
+      },
+      {
+        "id": "wall",
+        "x": 4250,
+        "y": 2300,
+        "r": 120
+      },
+      {
+        "id": "ring",
+        "x": 4480,
+        "y": 1950,
+        "r": 300
+      },
+      {
+        "id": "yard",
+        "x": 4650,
+        "y": 2000,
+        "r": 220
+      },
+      {
+        "id": "relayN",
+        "x": 4550,
+        "y": 1500,
+        "r": 150
+      },
+      {
+        "id": "relayS",
+        "x": 5050,
+        "y": 2400,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "strike",
+        "owner": 1,
+        "at": "camp",
+        "units": [
+          {
+            "template": "u2050.Mandate",
+            "count": 6
+          },
+          {
+            "template": "u2050.Auger",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "team": "post",
+        "owner": 3,
+        "at": "post",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "yard",
+        "owner": 3,
+        "at": "yard",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "guardN",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 0
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "guardS",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 0
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "hub",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "relays",
+        "kind": "primary",
+        "start": "hidden"
+      },
+      {
+        "id": "post",
+        "kind": "optional",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "openEasy",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "island",
+            "seconds": 1320
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "mouthPlace",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "mouth"
+          }
+        ]
+      },
+      {
+        "id": "pullPost",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 15
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "post",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "post"
+          }
+        ]
+      },
+      {
+        "id": "varga",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "varga"
+          }
+        ]
+      },
+      {
+        "id": "pullRing",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 40
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "ring"
+          }
+        ]
+      },
+      {
+        "id": "postDone",
+        "when": [
+          {
+            "type": "objective",
+            "id": "post",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "post"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "post",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "postDone"
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 150
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "ready"
+          }
+        ]
+      },
+      {
+        "id": "failHub",
+        "when": [
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 2,
+              "template": "u2050.CommandHub",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "failover"
+          }
+        ]
+      },
+      {
+        "id": "failover",
+        "when": [
+          {
+            "type": "flag",
+            "name": "failover"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hub",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "relays",
+            "state": "active"
+          },
+          {
+            "type": "pingStanding",
+            "team": "failover"
+          },
+          {
+            "type": "camera",
+            "to": "relayN"
+          },
+          {
+            "type": "say",
+            "line": "failoverVarga"
+          },
+          {
+            "type": "say",
+            "line": "failoverLog"
+          }
+        ]
+      },
+      {
+        "id": "relaysDone",
+        "when": [
+          {
+            "type": "objective",
+            "id": "relays",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "failover"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "relays",
+            "state": "complete"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 2,
+              "template": "u2050.CommandHub",
+              "count": 1
+            }
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "failover"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "islandShut",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "island"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "failover"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hub",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "islandShut"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "islandShutRelays",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "island"
+          },
+          {
+            "type": "flag",
+            "name": "failover"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "relays",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "islandShut"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "island",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "mast",
+        "owner": 1,
+        "template": "u2050.Blackout",
+        "at": [
+          1000,
+          4400
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          600,
+          3800
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          750,
+          3800
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          900,
+          3800
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          600,
+          4050
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          750,
+          4050
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          900,
+          4050
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          800,
+          3650
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          950,
+          3650
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1000,
+          3500
+        ]
+      },
+      {
+        "team": "farm",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          800,
+          3500
+        ]
+      },
+      {
+        "team": "feed",
+        "owner": 3,
+        "template": "u2050.FusionPlant",
+        "at": [
+          5150,
+          1750
+        ]
+      },
+      {
+        "team": "feed",
+        "owner": 3,
+        "template": "u2050.FusionPlant",
+        "at": [
+          5200,
+          1950
+        ]
+      },
+      {
+        "team": "feed",
+        "owner": 3,
+        "template": "u2050.FusionPlant",
+        "at": [
+          5150,
+          2150
+        ]
+      },
+      {
+        "team": "mouth",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4450,
+          2050
+        ],
+        "later": true
+      },
+      {
+        "team": "mouth",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4520,
+          2250
+        ],
+        "later": true
+      },
+      {
+        "team": "mouth",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4540,
+          2380
+        ],
+        "later": true
+      },
+      {
+        "team": "ring",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4700,
+          2000
+        ]
+      },
+      {
+        "team": "ring",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4500,
+          1600
+        ]
+      },
+      {
+        "team": "ring",
+        "owner": 3,
+        "template": "u2050.Interceptor",
+        "at": [
+          4850,
+          2450
+        ]
+      },
+      {
+        "team": "ring",
+        "owner": 3,
+        "template": "u2050.RailBattery",
+        "at": [
+          4800,
+          2150
+        ]
+      },
+      {
+        "team": "ring",
+        "owner": 3,
+        "template": "u2050.RailBattery",
+        "at": [
+          4750,
+          1800
+        ]
+      },
+      {
+        "team": "ringNormal",
+        "owner": 3,
+        "template": "u2050.RailBattery",
+        "at": [
+          4740,
+          2300
+        ],
+        "later": true
+      },
+      {
+        "team": "ringNormal",
+        "owner": 3,
+        "template": "u2050.RailBattery",
+        "at": [
+          4760,
+          2120
+        ],
+        "later": true
+      },
+      {
+        "team": "failover",
+        "owner": 3,
+        "template": "u2050.OpsCenter",
+        "at": [
+          4550,
+          1500
+        ]
+      },
+      {
+        "team": "failover",
+        "owner": 3,
+        "template": "u2050.OpsCenter",
+        "at": [
+          5050,
+          2400
+        ]
+      }
+    ],
+    "hash": 2954578640
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0c0e7785",
+      "fec42623",
+      "27811275",
+      "0272b198",
+      "837facc0",
+      "94165109",
+      "01e8f464",
+      "4ef40e6e",
+      "4fdaa17e",
+      "70e116b4",
+      "61bc68e4",
+      "c3c730e8",
+      "db37d1fe",
+      "861b9e98",
+      "c65596c1",
+      "692ad5e0",
+      "239c7bbc",
+      "69e4276e",
+      "054a0ccf",
+      "5c7ba684",
+      "013d9292",
+      "9e032ae9",
+      "4aea7aa7",
+      "3b82bb6f",
+      "c5d23fed",
+      "5ee0a574",
+      "8762566c",
+      "51ada962",
+      "6de5b4c4",
+      "dde2e418",
+      "3699f383",
+      "d19497a4",
+      "94be5c69",
+      "9d2a08af",
+      "089e7eb6",
+      "35b5a5d1",
+      "9912bee6",
+      "499e2d1e",
+      "4b697345",
+      "b2d1a59e",
+      "7efa3c17",
+      "794f23e9",
+      "0478f7c5",
+      "7f89c460",
+      "9bb690bb",
+      "0935ec65",
+      "49232e34",
+      "45cb2692",
+      "3a3b3f3d",
+      "fb0c1969",
+      "2a999126",
+      "af33d1df",
+      "7a74bedb",
+      "fbe45ed6",
+      "9781c24d",
+      "83b7b60b",
+      "597a861f",
+      "32a988be",
+      "ca3bd1a3",
+      "807f941a",
+      "5d07334d",
+      "e3099cbe",
+      "a25bb0ac",
+      "e77a8de1",
+      "4258637e",
+      "8ba236ea",
+      "a03c8051",
+      "dc0c7db5",
+      "a81d7759",
+      "ba08fadb",
+      "925b85d4",
+      "ffbb2216",
+      "ae10b580",
+      "13077d5e",
+      "29ccec8f",
+      "bf941a20",
+      "371d725e",
+      "080bf99f",
+      "4148537b",
+      "d27a29a3",
+      "095319fe",
+      "41fe096d",
+      "4626a6fb",
+      "7045aa3f",
+      "4d2232c2",
+      "05f8df20",
+      "d3fef22a",
+      "857ead4b",
+      "5f60bea0",
+      "c2f0a8ef",
+      "20f92f5e",
+      "07430456",
+      "423c0583",
+      "efc82d2e",
+      "5a572ef7",
+      "5c6e36fe",
+      "b1c7a76d",
+      "63936e2c",
+      "c5fb5148",
+      "5ee773cd",
+      "04d5bed0",
+      "814c35fb",
+      "e1aa497c",
+      "91a972c0",
+      "12ee6dc2",
+      "61dac2b7",
+      "2807572c",
+      "4920bace",
+      "a1f0c643",
+      "85aa4dc7",
+      "af160789",
+      "8b323974",
+      "eab0d98d",
+      "df2f27b9",
+      "48f05d25",
+      "bc1675cf",
+      "f72d9fe3",
+      "cd1e952b",
+      "1abc0aed",
+      "c3a2d6a5",
+      "f66ce335",
+      "351f90a6",
+      "8d47a56c"
+    ],
+    "controllers": [
+      "0013897a",
+      "960c6ab4",
+      "6ccf819f",
+      "88febfd1",
+      "45a00755",
+      "b165c7f7",
+      "4fb38d49",
+      "4fcd8a57",
+      "960d4477",
+      "49df54ac",
+      "4e6c47a0",
+      "af94a4a7",
+      "ec92ca21",
+      "473cb28a",
+      "c99fbf99",
+      "492ba4a3",
+      "407196e9",
+      "49ed5994",
+      "cbae7a19",
+      "1ccf9fb9",
+      "d69db301",
+      "f6248f42",
+      "fa7b6efc",
+      "485bf5ca",
+      "09fa191e",
+      "41f7ef40",
+      "84f0d3f7",
+      "a5d876a9",
+      "fb3a06c8",
+      "8819d362",
+      "9db8b84b",
+      "e8109c88",
+      "0724ae60",
+      "aecadb5f",
+      "0904c3e7",
+      "0ac142fe",
+      "b215a5d7",
+      "57f01805",
+      "e5827c9c",
+      "2e3575f5",
+      "b09b6028",
+      "fdc26ee4",
+      "b17a07d5",
+      "7054eea4",
+      "0698088e",
+      "5a8cfadd",
+      "deba5aa8",
+      "2bc6d954",
+      "b1422431",
+      "242a48f7",
+      "da532a17",
+      "d8236929",
+      "d1954b77",
+      "3db2d916",
+      "ca296941",
+      "82640c17",
+      "a1e5e072",
+      "f8ac8cf2",
+      "b5ac37ab",
+      "31795155",
+      "91f39ae3",
+      "84bb1485",
+      "3a420d63",
+      "256f68d7",
+      "88c5851c",
+      "d5e39e55",
+      "3f0d00d6",
+      "396b6e6f",
+      "858d92be",
+      "7322f799",
+      "305e15f5",
+      "059be0c8",
+      "d4e613cf",
+      "4aec8fce",
+      "cae9406a",
+      "22e7f3bb",
+      "706784f3",
+      "90498ccf",
+      "19a3875d",
+      "1453ef28",
+      "46b023cc",
+      "131ea498",
+      "c0bcaa82",
+      "6886fde8",
+      "9b3db45f",
+      "28f1be94",
+      "87db76b2",
+      "aef868c7",
+      "855204b1",
+      "c43f5a64",
+      "aafae7ec",
+      "2abe79e3",
+      "eee81c93",
+      "49c229ac",
+      "aa49ff55",
+      "efea37a1",
+      "de3c14f9",
+      "17497ed1",
+      "73fe0a85",
+      "e1223b7b",
+      "0c77bb4c",
+      "13adc1d3",
+      "62506e3d",
+      "1fdb22ff",
+      "322703cd",
+      "1b09db14",
+      "f6e87179",
+      "5b4f4e5d",
+      "04aeef2f",
+      "c6645a68",
+      "c2146dc7",
+      "1d08a614",
+      "f01296cb",
+      "acbda59f",
+      "c3f6b137",
+      "c622e32d",
+      "e75d3c54",
+      "1beb6269",
+      "4af347de",
+      "0e95ab0a",
+      "6c4df155",
+      "475b90f3",
+      "78b15718"
+    ]
+  }
+}

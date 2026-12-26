@@ -1,0 +1,133 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-command-center",
+  "description": "A Saboteur resets a command centre's powers (EA SabotageCommandCenterCrateCollide.cpp: every special power module `startPowerRecharge`). BASIS: the power reloads in 3,000 ms = 90 ticks; the centre is built at tick 0 so the power is ready at tick 90 (specialPowerReady #1); the Saboteur starts 300 away and arrives at T = 300 > 90, so it takes the power away and the reload runs again: ready at T + 90 (specialPowerReady #2), both before the run ends at 600.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "fxgc.Hq",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        210,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "hq",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 650
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerReady",
+      "where": {
+        "power": "fxgc.PowerHq"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "commandCenter"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8d042ac1",
+      "f171cb0a",
+      "243a3574",
+      "4d546516",
+      "8c2c23f8",
+      "b790f34e",
+      "9dce53b4",
+      "af0feedf",
+      "1161ee1e",
+      "4dd667af",
+      "39fd8fad",
+      "91d1c5ca",
+      "78f1359e",
+      "ed4713e0",
+      "805164f9",
+      "f17fc275",
+      "0d9cdaba",
+      "802562f5",
+      "fe1bc95b",
+      "f0aa4f51",
+      "308dd887"
+    ]
+  }
+}

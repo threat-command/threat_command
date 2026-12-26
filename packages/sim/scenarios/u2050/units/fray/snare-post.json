@@ -1,0 +1,140 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.snare-post",
+  "description": "FI-6c-11 proof (the Snare Post, docs/components/tether.md, auto): A Fray Snare Post stands at (300, 300). An enemy Kiln Ram (r1) is ordered along y=250 from x=60 to x=540 at tick 5, and a second Ram (r2) along y=350 at tick 60, both passing the post inside its 120 reach. (1) r1 is pinned the first time the post scans it inside 120 (tick 96, at about (201, 251.5)) and does not move for the 5 s of the pin: it stays within 3 of that spot from tick 110 to the end of the run, tick 235, before the pin ends at about tick 246. (2) r2 passes the post while the 15 s reload runs, and is not pinned: it walks at least 150 over ticks 100 to 235. Fails when the post has no tether: r1 drives off at tick 96.",
+  "seed": 86,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sp",
+      "template": "u2050.SnarePost",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        60,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        60,
+        350
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "k",
+      "type": "move",
+      "objects": [
+        "r1"
+      ],
+      "to": [
+        540,
+        250
+      ]
+    },
+    {
+      "tick": 60,
+      "player": "k",
+      "type": "move",
+      "objects": [
+        "r2"
+      ],
+      "to": [
+        540,
+        350
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 235
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "sp",
+      "is": true
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "r1",
+      "from": [
+        201,
+        251.5
+      ],
+      "atMost": 3,
+      "fromTick": 110
+    },
+    {
+      "check": "travel",
+      "ref": "r2",
+      "atLeast": 150,
+      "fromTick": 100,
+      "toTick": 235
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40a9274f",
+      "b77f6e64",
+      "f860f0c8",
+      "1ca21f95",
+      "97fd9f79",
+      "87b2f040",
+      "f129a7af"
+    ]
+  }
+}

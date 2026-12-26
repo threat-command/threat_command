@@ -1,0 +1,171 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.kite-out-of-reach",
+  "description": "Report 20261023-220241 (the Kite is too low: a tank shoots it). A Kite flies back and forth 100 units from a Kiln Anvil (heavy cannon, range 160, ground targets only) while an Argent Sabre stands 100 units from a second Anvil as the control. BASIS: the Kite hovers 70 above the ground, above its locomotor's air-target height (30), so a weapon that lists only ground targets cannot choose it (docs/components/weapon-set.md, EA getVictimAntiMask). The Kite keeps every hit point, the Anvil fires only at the Sabre. Fails when the Kite is a ground unit again.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kite",
+      "template": "u2050.Kite",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "anv1",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        500,
+        900
+      ]
+    },
+    {
+      "ref": "anv2",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        600,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "kite"
+      ],
+      "to": [
+        520,
+        330
+      ]
+    },
+    {
+      "tick": 180,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "kite"
+      ],
+      "to": [
+        500,
+        280
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "kite"
+      ],
+      "to": [
+        520,
+        330
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 480
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "kite",
+      "field": "health",
+      "atTick": 480,
+      "min": 150,
+      "max": 150
+    },
+    {
+      "check": "altitude",
+      "ref": "kite",
+      "fromTick": 120,
+      "min": 60,
+      "max": 80
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "anv1"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "anv2"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ce0b2c17",
+      "2017ce45",
+      "6607e521",
+      "fbf2464e",
+      "dbfa677f",
+      "6741de1c",
+      "5c071b8c",
+      "4e52f5eb",
+      "8b2756e6",
+      "174d5f45",
+      "5ad9b835",
+      "f3a952a1",
+      "677b23c5",
+      "05f8aa92",
+      "c838e396",
+      "6e2d1db9"
+    ]
+  }
+}

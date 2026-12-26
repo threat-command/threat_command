@@ -1,0 +1,206 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-worker-gather",
+  "description": "The Worker as a supply truck on the stock data. BASIS: MaxBoxes 1 and the stock valuePerSupplyBox 75, so a trip delivers 75; one dock order starts the loop. A round trip with its dock visits is about 1,000 ticks.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "stash",
+      "template": "zh.GLASupplyStash",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "source",
+      "template": "zh.SupplyPile",
+      "owner": "wild",
+      "pos": [
+        500,
+        200
+      ]
+    },
+    {
+      "ref": "worker",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        300,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "dock",
+      "objects": [
+        "worker"
+      ],
+      "target": "source"
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 2,
+      "where": {
+        "amount": 75
+      }
+    },
+    {
+      "check": "event",
+      "type": "boxGained",
+      "min": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9d2cbfb9",
+      "508fb349",
+      "1df3cc92",
+      "b09920e0",
+      "c154c385",
+      "9d5dfeb4",
+      "e5c12164",
+      "f8e5ea26",
+      "60d7c452",
+      "f739fc61",
+      "a8f7c1c7",
+      "f24cecd1",
+      "2b6db5e3",
+      "58253a23",
+      "fd78db5a",
+      "981052c3",
+      "af0ddd28",
+      "c8c88ea4",
+      "ca746d0a",
+      "6b3088de",
+      "9b7ed0b6",
+      "28d4e548",
+      "b09d440f",
+      "7ca09ecc",
+      "8d0ffd65",
+      "e85b6093",
+      "719df129",
+      "2a0d1025",
+      "cf1514d1",
+      "b8177056",
+      "5b4b7a68",
+      "d6a9a94a",
+      "29b08952",
+      "31bd6649",
+      "5349587b",
+      "6cfbfd5a",
+      "a6410256",
+      "bb14b01a",
+      "41993b9b",
+      "dd57c988",
+      "9a4454e7",
+      "8615b8b6",
+      "2ddbc778",
+      "b08d399c",
+      "25a07c6c",
+      "e8d42312",
+      "6d534600",
+      "89dd6a61",
+      "4d0d4ed6",
+      "26945b21",
+      "87a11826",
+      "e0f5dd35",
+      "49ce759c",
+      "c5a17131",
+      "ef4d7f1b",
+      "e837b584",
+      "18a50e6a",
+      "78643692",
+      "18381c94",
+      "0aa96fed",
+      "1dd47612",
+      "d4586671",
+      "3c8c11ba",
+      "0c1a32b5",
+      "91038111",
+      "52775a21",
+      "f585ee84",
+      "9c6b8018",
+      "0ecb6906",
+      "bc1b7dfa",
+      "51b950ef",
+      "974908f8",
+      "ea32550f",
+      "2f0ba732",
+      "d9fb9b74",
+      "f997a9d9",
+      "7e0fd8f4",
+      "4f71c6df",
+      "021e0cb9",
+      "54be4370",
+      "42de6710",
+      "d4ab90b3",
+      "c07a9d14",
+      "b8bf0686",
+      "e3204a4f",
+      "0bc53897",
+      "ba008021",
+      "fdb8bc40",
+      "89c5e3e2",
+      "a08dd08f",
+      "e17469a3",
+      "89bff197",
+      "da77a33f",
+      "e93fd09e",
+      "656d3fe4",
+      "7a1220eb",
+      "696d3dcc",
+      "f38e933a",
+      "3d096cff",
+      "a801afbe"
+    ]
+  }
+}

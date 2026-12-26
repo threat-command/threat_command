@@ -1,0 +1,58 @@
+{
+  "schema": "gen.2050-upgrade-icons/0",
+  "about": "The 2050 object upgrades' icons, rendered from our own unit models by tools/skin-art/render_upgrade_icons.py. Each entry says which model (or part of one) shows the upgrade, how it is drawn and from where.",
+  "studio": {
+    "res": 1024,
+    "samples": 128,
+    "camera": {"azimuth": 32, "elevation": 24, "lens": 85, "fill": 0.86},
+    "lights": {"key": 1.0, "fill": 0.6, "rim": 1.0, "top": 0.8},
+    "ambient": 0.1,
+    "exposure": 0.0
+  },
+  "look": {
+    "backdrop": {"inner": [33, 35, 40], "outer": [20, 21, 25], "grid": 5.0},
+    "grade": {"saturation": 1.0}
+  },
+  "mark": {
+    "corner": "top-right",
+    "size": 0.2,
+    "inset": 0.035,
+    "radius": 0.1,
+    "fill": [255, 138, 31],
+    "ink": [20, 14, 8],
+    "glyph_scale": 0.8,
+    "stroke": 2.9
+  },
+  "sheet": {
+    "bar_px": [54, 85],
+    "reference": {"argent": ["sabre", "mender", "fusion-plant"], "kiln": ["anvil", "bison", "blockhouse"], "fray": ["tinker", "camp", "trojan"]}
+  },
+  "upgrades": {
+    "u2050.Upgrade_PlasmaInjectors": {
+      "label": "Plasma Injectors",
+      "faction": "argent",
+      "slug": "upgrade-plasma-injectors",
+      "plan": "no model of its own: the Fusion Plant's injector cluster (argent/fusion-plant, its left side), framed close, its cyan rings lit, the rest of the plant ghosted",
+      "render": {
+        "models": [
+          {"model": "argent/fusion-plant", "keep": {"min": [0.15, 0.68, 0.18], "max": [0.85, 1.0, 0.8]}, "rest": "ghost", "glow": {"min_val": 0.55, "hue": [165, 205], "min_sat": 0.3, "strength": 8}}
+        ],
+        "floor": "ground",
+        "camera": {"azimuth": 70, "elevation": 22, "fill": 0.9}
+      }
+    },
+    "u2050.Upgrade_ScrapShrouds": {
+      "label": "Scrap Shrouds",
+      "faction": "fray",
+      "slug": "upgrade-camo-netting",
+      "plan": "no model of its own: the camouflage net of the Flak Nest (fray/flak-nest), picked by height and its olive colour, in full colour over the rest of the nest drawn darker and greyer",
+      "render": {
+        "models": [
+          {"model": "fray/flak-nest", "keep": {"min": [0, 0, 0.42], "max": [1, 1, 1], "hue": [40, 110], "sat": [0.08, 0.6]}, "rest": "ghost", "ghost": {"value": 0.3, "saturation": 0.15}}
+        ],
+        "floor": "ground",
+        "camera": {"elevation": 38, "fill": 0.94}
+      }
+    }
+  }
+}

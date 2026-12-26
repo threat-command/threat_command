@@ -1,0 +1,134 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-salvage-drop",
+  "description": "The salvage crate (EA CreateCrateDie: KilledByType SALVAGER, KillerScience SCIENCE_GLA, CreationChance 1.0): a salvager of a player with SCIENCE_GLA that kills a vehicle makes one crate where it died; a killer that is not a salvager makes none. BASIS: two passive 40-hit-point vehicles, one killed by a salvager tank (one shot of 40), one by a plain tank.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "salvager",
+      "template": "fxg.SalvagerFull",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "victim1",
+      "template": "fxg.DropTank",
+      "owner": "usa",
+      "pos": [
+        260,
+        200
+      ]
+    },
+    {
+      "ref": "hunter",
+      "template": "fxg.Hunter",
+      "owner": "gla",
+      "pos": [
+        200,
+        700
+      ]
+    },
+    {
+      "ref": "victim2",
+      "template": "fxg.DropTank",
+      "owner": "usa",
+      "pos": [
+        260,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "salvager"
+      ],
+      "target": "victim1"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "hunter"
+      ],
+      "target": "victim2"
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "victim1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "victim2",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 1,
+      "where": {
+        "template": "fxg.SalvageCrate"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c0ccd363",
+      "e5ef8e01",
+      "4d6440a0",
+      "dacd4c25",
+      "d6c01cb3"
+    ]
+  }
+}

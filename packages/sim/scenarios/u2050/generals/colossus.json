@@ -1,0 +1,412 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.colossus",
+  "description": "Colossus (N8): a Null Directive player with the Colossus general and one with none (Standard) each have a Core, a Reactor, a Fabricator, Escalation Protocol and $100,000, and each order a Stalker, a Ripper, a Spindle, a Decree, a Writ and a Mandate. Colossus is refused the Ripper and the Spindle (two notInCommandSet) and the Decree (its button is on the bar but its promotion card is not bought: one prerequisites refusal, the card is slice N9); Standard builds the Ripper and the Spindle and has no Decree button (one notInCommandSet). Small units cost 20 percent more: Colossus pays 180 for the Stalker (Standard 150). The Writ costs 15 percent less: 1,275 (Standard 1,500); the Mandate is unchanged at 1,615 (Colossus $96,930 left, Standard $96,310). Large units have 15 percent more health: Writ 345 against 300, Mandate 610 against 530. Large units draw 0.67 of their power: at tick 700 Colossus's Fabricator, Stalker and Writ draw 1 + 2 + 4 = 7 and Standard's Fabricator, Stalker, Ripper, Spindle and Writ draw 1 + 2 + 1 + 2 + 6 = 12. Fails when the Ripper, Spindle or Decree can be built, when a price or health is the Standard one, or when the Writ draws 6.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralColossus",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1500,
+        660
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Ripper",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Spindle",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Decree",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Writ",
+      "count": 1,
+      "as": "writ_a"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Mandate",
+      "count": 1,
+      "as": "mandate_a"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Ripper",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Spindle",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Decree",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Writ",
+      "count": 1,
+      "as": "writ_c"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Mandate",
+      "count": 1,
+      "as": "mandate_c"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ripper",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Spindle",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Decree",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Ripper",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Spindle",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Stalker",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Writ",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Mandate",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "health",
+      "ref": "writ_a",
+      "min": 344.5,
+      "max": 345.5
+    },
+    {
+      "check": "health",
+      "ref": "writ_c",
+      "min": 299.5,
+      "max": 300.5
+    },
+    {
+      "check": "health",
+      "ref": "mandate_a",
+      "min": 609.5,
+      "max": 610.5
+    },
+    {
+      "check": "health",
+      "ref": "mandate_c",
+      "min": 529.5,
+      "max": 530.5
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 12,
+      "atTick": 700
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 96929.5,
+      "max": 96930.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 96309.5,
+      "max": 96310.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b7e766f2",
+      "ffe2d374",
+      "273fc051",
+      "119ecfe1",
+      "8b82a206",
+      "d60af3f7",
+      "69544ed2",
+      "da0b9ef0",
+      "8464482d",
+      "757ade53",
+      "77c819a2",
+      "de99f83f",
+      "79559603",
+      "71d565f3",
+      "f71d1e5d",
+      "5466b999",
+      "b8d706ed",
+      "2eb93576",
+      "32fcdd66",
+      "11f9d5e4",
+      "41f3cde1",
+      "ab271df8",
+      "224d2ee6",
+      "0f6ca81c",
+      "99a4ff9b",
+      "177dc4ca",
+      "8d26b2dc",
+      "cb1145d8",
+      "fc6c30b9",
+      "33ad6931",
+      "e9ff3a1b",
+      "d99ef1a8",
+      "ee6df1c5"
+    ]
+  }
+}

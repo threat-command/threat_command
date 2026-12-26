@@ -1,0 +1,124 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.projectiles.dodge-parked",
+  "description": "Review step 3, task S, gate 2 (docs/plans/2050-projectiles.md section 1, item 2): an Ember shell (Weapon_Artillery, now an artillery shell object on an arc with no aim correction) fired at a Sabre that stays parked lands on it and hurts it. The Sabre carries an Aegis shield of 150 and the Ember's shell is incendiary (FI-8 C3: flame, 40% against a vehicle), so over the 300 ticks (the Ember fires at ticks 6, 126 and 246) the shield soaks every shell and the Sabre's health is not touched: the proof the shells land is the shield below 150, where it used to be the third shell's one damaged event. The twin scenario dodge-moves is the same layout with the Sabre driving off after the launch. (FI-6b-1: the Ember starts at (515, 600), 230 from the Sabre: its mortar reaches 240, no longer 360.)",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "em",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        515,
+        600
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        745,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em"
+      ],
+      "target": "sb"
+    }
+  ],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "source": "em",
+        "weapon": "u2050.Weapon_Artillery"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "source": "em",
+        "weapon": "u2050.Weapon_Artillery"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "sb",
+        "source": "em"
+      },
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "sb",
+      "field": "shield",
+      "atTick": 300,
+      "max": 149
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7f5d4853",
+      "a20b0a41",
+      "73acd356",
+      "c9454d75",
+      "32d419d3",
+      "79f092e5",
+      "01cf070f",
+      "5995644e",
+      "1edcfdc0",
+      "24e40646"
+    ]
+  }
+}

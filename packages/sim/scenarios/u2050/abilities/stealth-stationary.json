@@ -1,0 +1,129 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.stealth-stationary",
+  "description": "Phase C proof ('stealth while stationary'): the Argent Wraith's line 'Invisible while standing still: visible when it moves or a detector is near', mapped by assignments.json (FI-6a-1: the Needle lost its camo, the Wraith took the rule; solar.io, 2026-11-16: the Needle has it again, see stealth-stationary-needle). A Wraith stands idle (a lone Kiln Levy far away gives the viewer a presence); at tick 100 it is ordered to walk, at tick 200 to stop. BASIS (docs/components/stealth.md): the 'moving' condition (speed above moveThresholdSpeed 3) forbids stealth, so the Wraith is hidden after the 30-tick delay, visible while it walks, hidden again 30 ticks after it stops. Fails when the stealth component is removed: the Wraith is visible while it stands.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wr",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1000,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wr"
+      ],
+      "to": [
+        400,
+        420
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "wr"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 340
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "visible",
+      "atTick": 150
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 260
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wr",
+      "is": "stealthed",
+      "atTick": 99
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fe08a396",
+      "bd7e2f2a",
+      "72f2713d",
+      "fb8be91e",
+      "ef7109ee",
+      "8b5fb8fd",
+      "33a62d8c",
+      "31196e83",
+      "68be4370",
+      "af71e3c4",
+      "8182ec8b"
+    ]
+  }
+}

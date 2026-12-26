@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-kell-snipe",
+  "description": "Jarmen Kell's vehicle snipe (zh.GLAJarmenKellVehiclePilotSniperRifle, range 225, damage type killPilot) and the re-crew. BASIS: the snipe leaves the Crusader (480 HP) unmanned and neutral with its health untouched; a Rebel entering it takes it (owner gla, one recrewed event).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kell",
+      "template": "zh.GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "crusader",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "rebel",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        420,
+        450
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "fireWeapon",
+      "objects": [
+        "kell"
+      ],
+      "slot": "secondary",
+      "target": "crusader"
+    },
+    {
+      "tick": 150,
+      "player": "gla",
+      "type": "stop",
+      "objects": [
+        "kell"
+      ]
+    },
+    {
+      "tick": 160,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "rebel"
+      ],
+      "target": "crusader"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "crusader",
+      "is": "neutral",
+      "atTick": 140
+    },
+    {
+      "check": "object",
+      "ref": "crusader",
+      "field": "health",
+      "is": 480,
+      "atTick": 140
+    },
+    {
+      "check": "event",
+      "type": "vehicleSniped",
+      "count": 1,
+      "where": {
+        "vehicle": "crusader"
+      }
+    },
+    {
+      "check": "owner",
+      "ref": "crusader",
+      "is": "gla"
+    },
+    {
+      "check": "event",
+      "type": "recrewed",
+      "count": 1,
+      "where": {
+        "vehicle": "crusader"
+      }
+    },
+    {
+      "check": "alive",
+      "ref": "rebel",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a61d4ebf",
+      "5faed0dc",
+      "fbc76453",
+      "7bf4970d",
+      "07ab9bf3",
+      "f5c69272",
+      "cf94c3c9",
+      "5c1fcd35",
+      "7c3a25b9",
+      "943498e7",
+      "c98ca5a3",
+      "0bdd8ff2",
+      "caf3e433",
+      "eed8dc41",
+      "51e2093d"
+    ]
+  }
+}

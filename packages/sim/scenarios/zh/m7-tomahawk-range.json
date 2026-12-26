@@ -1,0 +1,105 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "zh.m7-tomahawk-range",
+  "description": "The gate overlay applied before the content is compiled: Tomahawk range x 1.15. BASIS (stock INI values, plan fact F11, EA Weapon.cpp:461 and :2159): zh.TomahawkMissileWeapon has range 350 (reach 347.5 between bounding circles after the 2.5 undersize), a 250 ms = 8 ticks pre-attack delay and one missile per clip; the gate overlay multiplies its range by 1.15 (402.5: reach 400). The Tomahawk (box 15 x 10: bounding radius 18.03) is ordered to attack a China power plant (immobile, 1500 HP; box 27 x 34: radius 43.41) 440 away between centres, a gap of 440 - 18.03 - 43.41 = 378.6: beyond 347.5, inside 400 (about 380 apart, the plan's case). zh.TomahawkLocomotor runs at 30 per second = 1 per tick with an acceleration of 1000 per second squared (it is at speed within 2 ticks). The map is revealed so that sight is not what is tested. With the overlay the plant is already in reach (378.6 < 400): the Tomahawk stays where it is and fires within the first 60 ticks (its first missile leaves on tick 43), 33 ticks sooner than the base twin, which needs 0.15 x 350 = 52.5 more reach, of which 31.1 was missing, at 1 per tick plus 2 ticks to reach speed. Run without its overlay this file gives the base twin's hashes.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "toma",
+      "template": "zh.AmericaVehicleTomahawk",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        840,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "debug.reveal",
+      "toPlayer": "usa"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "toma"
+      ],
+      "target": "plant"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ee32fb23",
+      "869f65a6"
+    ]
+  },
+  "run": {
+    "maxTicks": 60
+  },
+  "overlays": [
+    "content/overlays/m7-gate.json"
+  ],
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "toma"
+      },
+      "min": 1
+    },
+    {
+      "check": "position",
+      "ref": "toma",
+      "near": [
+        400,
+        400
+      ],
+      "within": 1
+    }
+  ]
+}

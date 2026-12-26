@@ -1,0 +1,665 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.blackout-ally-and-extend",
+  "description": "WP7 Blackout, two checks the sim must hold: (1) an ally (Argent b) of the launcher is untouched (grid, radar, powered Interceptor, Command Hub) as are both launchers; only the enemy Kiln (c) is cut. (2) A second Blackout (d, an ally of a) 60 ticks into the first extends the cut to the later end (tick 4960) instead of stacking: the Rotary Turret and the grid come back once, on tick 4960, and the one blackoutEnded names the later launcher. Fails when the ally is cut, when the second launch is ignored, or when the cut lasts 600 ticks.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "allies": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "allies": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "allies": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bo",
+      "template": "u2050.Blackout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "rx",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "bo2",
+      "template": "u2050.Blackout",
+      "owner": "d",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "rx3",
+      "template": "u2050.Reactor",
+      "owner": "d",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "fp",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "ic",
+      "template": "u2050.Interceptor",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ff",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1200
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 4600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "bo"
+      ],
+      "power": "u2050.Power_Blackout"
+    },
+    {
+      "tick": 4660,
+      "player": "d",
+      "type": "specialPower",
+      "objects": [
+        "bo2"
+      ],
+      "power": "u2050.Power_Blackout"
+    }
+  ],
+  "run": {
+    "maxTicks": 5010
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4700
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4959
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "radar",
+      "is": true,
+      "atTick": 4959
+    },
+    {
+      "check": "object",
+      "ref": "ic",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4959
+    },
+    {
+      "check": "object",
+      "ref": "hub",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4959
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4959
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4959
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4660
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4959
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4960
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 4959
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 4960
+    },
+    {
+      "check": "event",
+      "type": "blackoutStarted",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1,
+      "where": {
+        "target": 3,
+        "by": 4
+      },
+      "minTick": 4960,
+      "maxTick": 4960
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "15d70a5f",
+      "12367f89",
+      "12beee1d",
+      "4d25e2ab",
+      "6b242445",
+      "841a5a95",
+      "8eda6f3b",
+      "30e40936",
+      "33f0c7f5",
+      "7d227d02",
+      "85cde282",
+      "c4c6a94d",
+      "aeaa405d",
+      "0c4d45dd",
+      "a589795a",
+      "f88a1ed2",
+      "34240959",
+      "08356022",
+      "c2faa3b7",
+      "447cf870",
+      "0fb9f4be",
+      "5e230699",
+      "346ca3a2",
+      "a3615d2f",
+      "a9b006dc",
+      "c7cfd412",
+      "4e229935",
+      "de9db26f",
+      "96aeb00b",
+      "b817dce6",
+      "e0c76939",
+      "944dc368",
+      "def4cf21",
+      "8a9b7801",
+      "55abdc4e",
+      "1a5aae2c",
+      "2afbb28c",
+      "95a2d022",
+      "012230c7",
+      "41260b59",
+      "c7fc064a",
+      "68cfe003",
+      "2b32f80a",
+      "5cf7fd70",
+      "0c6f3e87",
+      "7580bbe1",
+      "73f96dfc",
+      "254eb546",
+      "9206e957",
+      "ec95e977",
+      "bbaa8d08",
+      "bcfdb701",
+      "577e6f0c",
+      "4761bf68",
+      "f6290802",
+      "cab2ff30",
+      "a1bef949",
+      "f6df59c6",
+      "198cb554",
+      "f367a1d6",
+      "45cf55d8",
+      "ee61f7eb",
+      "839e337e",
+      "d2977ce8",
+      "1d09f0b6",
+      "b93c4e9c",
+      "572a9067",
+      "8a34cfbe",
+      "015026c1",
+      "9acdbab2",
+      "d6e2605b",
+      "762384cd",
+      "eedcdc4a",
+      "f077a352",
+      "984879d0",
+      "d6b5167e",
+      "289bdbc9",
+      "dcf30f30",
+      "e127424e",
+      "cbc51294",
+      "9e19c7fb",
+      "38c08e0b",
+      "ef3eac65",
+      "4342d5ae",
+      "643a3caa",
+      "51de9403",
+      "8c177df1",
+      "4ff4a1dd",
+      "e20259b7",
+      "7ffc2750",
+      "d4be369f",
+      "d60d503e",
+      "6561466c",
+      "3afad676",
+      "af9dd122",
+      "6acc4d68",
+      "ed7dbeae",
+      "3a2de035",
+      "b32b9a71",
+      "269d6bdb",
+      "baee9de5",
+      "4ea738e9",
+      "42990865",
+      "d66286d3",
+      "478e9f30",
+      "48a0cbe9",
+      "99a8eb2e",
+      "54634268",
+      "08a69dd4",
+      "80881382",
+      "71f05198",
+      "719f038b",
+      "ac997b2a",
+      "03393090",
+      "1f71f895",
+      "d676f557",
+      "35fd9009",
+      "5304414b",
+      "2db00a30",
+      "7df0378f",
+      "d9f02615",
+      "38a3cb83",
+      "90af61eb",
+      "e33a9a6c",
+      "1daedb56",
+      "2c712dc9",
+      "90b6bb78",
+      "cc3fcc1a",
+      "66fd6994",
+      "b226c6dc",
+      "1d408622",
+      "bf6a4ce7",
+      "10df4666",
+      "6e46c997",
+      "76cf9669",
+      "4f8ecd3b",
+      "6e2111b5",
+      "9436bdcb",
+      "3c856549",
+      "8af66a81",
+      "ccb4d956",
+      "3d744cd0",
+      "df4f49f2",
+      "bc053c19",
+      "a0d13ee0",
+      "54a53d4b",
+      "40654fb7",
+      "a1b6bf18",
+      "b358ef2a",
+      "2f84b654",
+      "1506ee0f",
+      "8da9fe91",
+      "12bcf09b",
+      "cfe7d05a",
+      "ea31a567",
+      "64cfc5f0",
+      "438ef908",
+      "c8b37029",
+      "41c83f79",
+      "62d267e1",
+      "3ac13ee7",
+      "26967f2a",
+      "c599b425",
+      "a7fae945",
+      "cf031884",
+      "13816be1",
+      "2c3ad28f"
+    ]
+  }
+}

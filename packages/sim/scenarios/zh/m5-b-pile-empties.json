@@ -1,0 +1,351 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-b-pile-empties",
+  "description": "A supply truck, a China supply center and one small supply pile of 50 boxes (deleted when empty). A truck takes 4 boxes a trip: 12 trips of 300 (48 boxes) and a last trip of the remaining 2 boxes = 150, so 3,750 in all (50 x 75). The pile is destroyed with its last box. The truck then finds no warehouse, regroups at the closest cash generator (the center) and stays there idle.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "zh.ChinaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "pile",
+      "template": "zh.SupplyPileSmall",
+      "owner": "usa",
+      "pos": [
+        420,
+        300
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "zh.ChinaVehicleSupplyTruck",
+      "owner": "usa",
+      "pos": [
+        270,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "dock",
+      "objects": [
+        "truck"
+      ],
+      "target": "pile"
+    }
+  ],
+  "run": {
+    "maxTicks": 6600
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 13750
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 300
+      },
+      "count": 12
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 150
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDestroyed",
+      "where": {
+        "id": "pile"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "pile",
+      "is": false
+    },
+    {
+      "check": "position",
+      "ref": "truck",
+      "near": [
+        200,
+        300
+      ],
+      "within": 170
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f53bca1b",
+      "eb7cd8af",
+      "c8a4e18e",
+      "8893d915",
+      "cb6e8ac0",
+      "8c16bc2e",
+      "1eedcf84",
+      "a73d3570",
+      "3239a96d",
+      "1aff6746",
+      "3cc3d973",
+      "d57e1280",
+      "d52abee4",
+      "8e30594b",
+      "d0945227",
+      "3436e416",
+      "9dc32a89",
+      "aaf96227",
+      "8008e736",
+      "e4515584",
+      "0c0f7a63",
+      "82cb8c52",
+      "7bf00deb",
+      "84b0799c",
+      "b000a6a7",
+      "a24dd142",
+      "fdc0859b",
+      "762a61fe",
+      "e429de4e",
+      "c0189735",
+      "cad5f4d6",
+      "5f0614a8",
+      "8e27f82f",
+      "10ecc880",
+      "a2d0e3e4",
+      "54f76f27",
+      "cf95d9ec",
+      "af14e009",
+      "036cb22e",
+      "15e2e932",
+      "8d7eaea9",
+      "d3a157a5",
+      "34af4087",
+      "1eb096c7",
+      "b63ecdc9",
+      "0dc8f5c7",
+      "e138da39",
+      "19f77772",
+      "9b4e3644",
+      "460dc008",
+      "760a0813",
+      "469fc92a",
+      "03f1d44e",
+      "1c83f197",
+      "a50678b1",
+      "806042ec",
+      "11aa6c34",
+      "da608269",
+      "e380a88f",
+      "e29a346b",
+      "dd3cce48",
+      "65322076",
+      "3414afc2",
+      "8e89ec47",
+      "e2af79c3",
+      "a27b7e66",
+      "0aa0c10a",
+      "e35966ea",
+      "b90a2b5e",
+      "35a5a690",
+      "2ee0657e",
+      "f2c82e21",
+      "75556ea8",
+      "d70c3437",
+      "9fe7c35c",
+      "b76bb6da",
+      "073cff60",
+      "ccee96d8",
+      "a7526380",
+      "ac3eeeb5",
+      "251a906f",
+      "cccff3fb",
+      "0d0850cf",
+      "a3da96a2",
+      "19e44380",
+      "f92a7d47",
+      "2b07cd25",
+      "f0f28442",
+      "2d987e31",
+      "5e5284d9",
+      "d7b5a4e7",
+      "42071823",
+      "121392d9",
+      "0aebf695",
+      "da6c9edd",
+      "1ec2b22a",
+      "7ed966d5",
+      "b4c2899f",
+      "f87a9370",
+      "97ce38d7",
+      "78a5483d",
+      "4ea5dfa0",
+      "36e05a5a",
+      "6885a594",
+      "1fb439e3",
+      "e7ca32c1",
+      "f35321d8",
+      "d9c3464a",
+      "1f380502",
+      "3ee78861",
+      "bf09906a",
+      "048f3538",
+      "d11d5ff9",
+      "bbe166b8",
+      "f467686f",
+      "0776222f",
+      "9e6c1a1f",
+      "21595ed5",
+      "e5596576",
+      "12d92267",
+      "937f8350",
+      "0839de05",
+      "65a042d7",
+      "ea212a88",
+      "c0952fb0",
+      "d318481a",
+      "1b1d2e2c",
+      "853fb212",
+      "5ef66dd0",
+      "8d9ed57e",
+      "201f5bd4",
+      "a0823de4",
+      "d2697dd5",
+      "e1095abb",
+      "a20b3c69",
+      "e359fb5f",
+      "f3fb90d4",
+      "ea796c7c",
+      "9ec9b01c",
+      "3797000c",
+      "6e429fb4",
+      "a254a37c",
+      "7a32188c",
+      "e04affee",
+      "8b5ffa9e",
+      "142e1f1a",
+      "f31f0f76",
+      "74aa6172",
+      "9fbebc86",
+      "08a7b2da",
+      "ca171fa6",
+      "b70e6aec",
+      "e9e5a438",
+      "3d1ab698",
+      "7968ca98",
+      "f04ce618",
+      "2dd835a0",
+      "6a3f2b68",
+      "722a45e8",
+      "d7fec3a8",
+      "ffa3a1e0",
+      "de353d6a",
+      "edba3876",
+      "edab295a",
+      "25feceae",
+      "2e5389da",
+      "8980b186",
+      "13ba749a",
+      "7e5353ce",
+      "1f214184",
+      "4e7f74dc",
+      "9d37db44",
+      "55aa2b24",
+      "00aa9434",
+      "f90f605c",
+      "b72fb7e4",
+      "24a26874",
+      "02422b16",
+      "7c7a52e6",
+      "2056787a",
+      "6d83d0ce",
+      "a022b122",
+      "49e6eebe",
+      "bd9a950a",
+      "ca70ddce",
+      "d7729b22",
+      "126da5fe",
+      "41b0cbf8",
+      "087506e8",
+      "0e4d0ae8",
+      "08cc8c00",
+      "698adee8",
+      "fef51d38",
+      "5f8d1b58",
+      "d816aa00",
+      "e6d05512",
+      "ffc48976",
+      "5eed2162",
+      "9080569e",
+      "7123f2d2",
+      "916cc2f6",
+      "cd7e4132",
+      "a8bde60e",
+      "6393fcec",
+      "3264db34",
+      "aacb52dc",
+      "1893165c",
+      "953ad64c",
+      "10fc8ab4",
+      "f20191fc",
+      "a2fa6d2c",
+      "9e97ccee",
+      "ac5ba75e",
+      "0655c94a",
+      "08811566",
+      "e239c9f2",
+      "edb862c6",
+      "42f10fea",
+      "8ec5e9b6",
+      "7f0ebe42"
+    ]
+  }
+}

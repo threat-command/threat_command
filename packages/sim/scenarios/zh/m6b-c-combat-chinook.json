@@ -1,0 +1,258 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-combat-chinook",
+  "description": "A real America Chinook (ChinookAIUpdate: NumRopes 4, PerRopeDelayMin 900 ms = 27 ticks, PerRopeDelayMax 1,500 ms = 45, RappelSpeed 30/s, MinDropHeight 40; TransportContain 8 slots; ChinookLocomotor 150/s, PreferredHeight 100) takes four America Rangers aboard (all four enter at tick 1) and is given the combat drop (`combatDrop`) at tick 120 to a point 220 away. INDEPENDENT BASIS (ChinookAIUpdate.cpp 343-675, AIRappelState): it flies to the point (200 of the 220 at 5 a tick = at least 40 ticks, so nothing leaves it before tick 160), is held there, and lets its riders down the ropes: there are 4 ropes and 4 riders, the first drop of each rope comes a random 0 to 18 ticks (PerRopeDelayMax - Min) after the drop starts, so all four riders are released (four `released` events, none sooner than the flight allows) and every rider ends on the ground, alive. At tick 700 (the rappel is 1 a tick from a hover of about 100: a hundred ticks at most) the four Rangers are out of the helicopter, owned by the caster, and the Chinook is alive.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "chin",
+      "template": "zh.AmericaVehicleChinook",
+      "owner": "usa",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        290,
+        380
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        295,
+        380
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        300,
+        380
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        305,
+        380
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "chin"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "chin"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "chin"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "chin"
+    },
+    {
+      "tick": 120,
+      "player": "usa",
+      "type": "combatDrop",
+      "objects": [
+        "chin"
+      ],
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "container": "chin"
+      },
+      "count": 4
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 1,
+      "atTick": 160
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "contained",
+      "is": 1,
+      "atTick": 160
+    },
+    {
+      "check": "object",
+      "ref": "r3",
+      "field": "contained",
+      "is": 1,
+      "atTick": 160
+    },
+    {
+      "check": "object",
+      "ref": "r4",
+      "field": "contained",
+      "is": 1,
+      "atTick": 160
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "chin"
+      },
+      "count": 4
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "contained",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "r3",
+      "field": "contained",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "r4",
+      "field": "contained",
+      "is": 0,
+      "atTick": 700
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaInfantryRanger",
+      "min": 4,
+      "max": 4,
+      "atTick": 700
+    },
+    {
+      "check": "alive",
+      "ref": "chin"
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {},
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f0c53c33",
+      "7b935408",
+      "e83a0186",
+      "168f3397",
+      "0482a1d6",
+      "75dfd7e5",
+      "a690bbd1",
+      "755b9355",
+      "96094179",
+      "e76d3afb",
+      "5536d98b",
+      "9a55b276",
+      "6f252a7a",
+      "f1e09ffa",
+      "7665fca6",
+      "b5aef536",
+      "65600783",
+      "f575f444",
+      "b46de3d7",
+      "0fa12eee",
+      "85dbf473",
+      "3dc5bbc8",
+      "96f2381d"
+    ]
+  }
+}

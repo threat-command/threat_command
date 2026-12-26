@@ -1,0 +1,84 @@
+{
+  "schema": "gen.2050-glyph-icons/0",
+  "about": "Bar pictures drawn as lit symbols for the two 2050 commands whose own art is not picked yet: stand-ins for the Audit and the Veto, a unit and a building, until their model renders are picked. Each is a symbol lit in its faction's own light (theme.css --fa-<faction>) on the build icons' studio backdrop; tools/skin-art/draw_glyph_icons.py draws them. A glyph item is a name, or {\"g\": name, \"at\": [dx, dy, scale]} to move and scale it about the grid centre. Every other command with no model of its own (the powers and their promotions, the hacks, uplinks and firewalls, the player upgrades and the unit abilities) is a render of a unit doing the action (tools/skin-art/ability-renders.json, solar.io 2026-11-15); the hand-drawn SVG pictures that were here went then. The level tag (\"level_tag\") and the faction lights (\"colors\") are also what render_ability_icons.py tags a promotion's or a firewall's level with.",
+  "colors": {
+    "argent": "#6fd3ec",
+    "kiln": "#f2c443",
+    "fray": "#a9d05e",
+    "null-directive": "#ff4a3d"
+  },
+  "draw": {
+    "center": [
+      0.5,
+      0.385
+    ],
+    "scale": 0.58,
+    "stroke": 1.85,
+    "core": 0.34,
+    "core_mix": 0.32,
+    "bloom": {
+      "radius": 0.022,
+      "alpha": 0.24
+    },
+    "pool": {
+      "alpha": 0.06,
+      "width": 0.62,
+      "height": 0.2,
+      "y": 0.8
+    },
+    "fill_alpha": 0.14,
+    "ink_stroke": 1.3
+  },
+  "glyphs": {
+    "pylon": {
+      "d": "M12 3.2v1.6 M8.4 20.8L11 6.8h2l2.6 14 M9.4 15.6h5.2 M10.2 11.2h3.6 M6.4 20.8h11.2 M6.6 8a5.4 1.8 0 1 0 10.8 0a5.4 1.8 0 1 0 -10.8 0",
+      "fill": "",
+      "about": "the Blackout mast with its ring (until its render is picked)"
+    },
+    "detector": {
+      "d": "M17.6 3.2l-4 6.8 M7.6 11a4.4 1.8 0 1 0 8.8 0a4.4 1.8 0 1 0 -8.8 0 M5.4 14.4c1.8 1 4.2 1.6 6.6 1.6s4.8-.6 6.6-1.6",
+      "fill": "",
+      "about": "a mine detector sweeping"
+    },
+    "missileDown": {
+      "d": "M12 13.4l-1.6-2.2V3.6h3.2v7.6z M10.4 5l-1.6-1.6 M13.6 5l1.6-1.6",
+      "fill": "",
+      "about": "a missile coming straight down"
+    }
+  },
+  "icons": {
+    "null-directive/stand-in-audit": {
+      "label": "Audit",
+      "ids": [
+        "u2050.Audit"
+      ],
+      "glyphs": [
+        "detector"
+      ]
+    },
+    "null-directive/stand-in-veto": {
+      "label": "Veto",
+      "ids": [
+        "u2050.Veto"
+      ],
+      "glyphs": [
+        "pylon",
+        "missileDown"
+      ]
+    }
+  },
+  "level_tag": {
+    "size": 0.2,
+    "inset": 0.035,
+    "radius": 0.1,
+    "fill": [
+      16,
+      17,
+      20
+    ],
+    "edge_width": 0.06,
+    "stroke": 0.11,
+    "gap": 0.22,
+    "height": 0.5
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.conscription",
+  "description": "FI-7 K2 proof (Conscription, the Kiln Standard rank 3 card): the Kiln player (a) buys the card and presses the power from its first Command Bunker on its Assembly Plant at tick 10 (refused: invalidTarget, no Levy made), on a finished Drill Yard at tick 12 (two Levy batches of two stand beside it at once: four Levies), and from its second Command Bunker on a Hive at tick 14 (four more Levies). The enemy's Drill Yard is refused too (tick 16, from a third Command Bunker: not an own object).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kb1",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "kb2",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "kb3",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        1100
+      ]
+    },
+    {
+      "ref": "yard",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        700,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "hive",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1100,
+        500
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "u2050.DrillYard",
+      "owner": "b",
+      "pos": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        1500,
+        1900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Conscription"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "kb1"
+      ],
+      "power": "u2050.Power_Conscription",
+      "target": "plant"
+    },
+    {
+      "tick": 12,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "kb1"
+      ],
+      "power": "u2050.Power_Conscription",
+      "target": "yard"
+    },
+    {
+      "tick": 14,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "kb2"
+      ],
+      "power": "u2050.Power_Conscription",
+      "target": "hive"
+    },
+    {
+      "tick": 16,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "kb3"
+      ],
+      "power": "u2050.Power_Conscription",
+      "target": "foe"
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Conscription",
+      "owns": true,
+      "atTick": 6
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 0,
+      "max": 0,
+      "atTick": 11
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 4,
+      "max": 4,
+      "atTick": 12
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 4,
+      "max": 4,
+      "atTick": 13
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 8,
+      "max": 8,
+      "atTick": 14
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 10,
+      "maxTick": 10,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 16,
+      "maxTick": 16,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5dbdd02b",
+      "c0ccf2e6"
+    ]
+  }
+}

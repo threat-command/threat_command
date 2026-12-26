@@ -1,0 +1,22 @@
+{
+  "comment": "Construction progress vectors (docs/components/construction.md; EA DozerActionDoActionState::update, DozerAIUpdate.cpp:538-560). Each tick the percent gains fround(100 / framesToBuild), added in float32, until it reaches 100. 'ticksToComplete' is that count from an independent float32 loop (scratch script, not the sim): it is framesToBuild, or one more when the float32 sum falls just short of 100 on the last tick (60, 150, 225, 600 and 1350 frames). Nothing here was recorded from a run.",
+  "progress": [
+    { "framesToBuild": 30, "ticksToComplete": 30 },
+    { "framesToBuild": 60, "ticksToComplete": 61 },
+    { "framesToBuild": 90, "ticksToComplete": 90 },
+    { "framesToBuild": 150, "ticksToComplete": 151 },
+    { "framesToBuild": 225, "ticksToComplete": 226 },
+    { "framesToBuild": 300, "ticksToComplete": 300 },
+    { "framesToBuild": 375, "ticksToComplete": 375 },
+    { "framesToBuild": 420, "ticksToComplete": 420 },
+    { "framesToBuild": 600, "ticksToComplete": 601 },
+    { "framesToBuild": 900, "ticksToComplete": 900 },
+    { "framesToBuild": 1350, "ticksToComplete": 1351 }
+  ],
+  "sell": {
+    "comment": "BuildAssistant::update and sellObject (BuildAssistant.cpp:176-290, 1499): the percent starts at fround(99.9); after a 45-tick scaffold delay it falls by fround(100 / 90) per tick; at <= -50 the owner is paid and the object destroyed. The destroy takes effect at the next tick's destroy step. 45 ticks + ceil((99.9 + 50) / 1.1111) = 45 + 135 = 180 ticks after the sell command's tick.",
+    "scaffoldTicks": 45,
+    "countdownTicks": 135,
+    "objectDestroyedAfterSellTick": 180
+  }
+}

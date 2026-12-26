@@ -1,0 +1,201 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.breaker-drag-down",
+  "description": "FI-6b-3 proof (the Breaker's harpoon on a helicopter, docs/components/tether.md): an Argent Mantis (m) is ordered at tick 580 to hover 165 from a Kiln Breaker (bk) and 65 from a Kiln Ram (kr), which sees it (the Breaker sees 150 only; the Mantis cannon reaches 160, so it shoots the Ram and not the Breaker). The Breaker presses the harpoon on the Mantis at tick 780 (its 25 s reload has run) and the Mantis is ordered away at tick 800. (1) The Mantis is brought down: it is on the ground (altitude 0..1) from tick 950 to the end of the run at tick 1000, and its order to fly away is dropped (it stays within 70 of where it hovered). (2) A ground target: the Ram's cannon cannot hit it in the air (its 345 health are whole at tick 780) and does hurt it on the ground. Fails when the Breaker has no tether: the Mantis stays at its height, flies off and keeps its 345 health.",
+  "seed": 72,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bk",
+      "template": "u2050.Breaker",
+      "owner": "b",
+      "pos": [
+        200,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "kr",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m",
+      "template": "u2050.Mantis",
+      "owner": "a",
+      "pos": [
+        365,
+        800
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 580,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m"
+      ],
+      "to": [
+        365,
+        300
+      ]
+    },
+    {
+      "tick": 780,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "bk"
+      ],
+      "power": "u2050.Ability_BreakerHarpoon",
+      "target": "m"
+    },
+    {
+      "tick": 800,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m"
+      ],
+      "to": [
+        365,
+        900
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "m",
+      "field": "health",
+      "atTick": 780,
+      "min": 344.99,
+      "max": 345.01
+    },
+    {
+      "check": "altitude",
+      "ref": "m",
+      "min": 0,
+      "max": 1,
+      "fromTick": 950,
+      "toTick": 1000
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "m",
+      "from": [
+        365,
+        300
+      ],
+      "atMost": 70,
+      "fromTick": 800
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "kr"
+      },
+      "min": 1
+    },
+    {
+      "check": "object",
+      "ref": "m",
+      "field": "health",
+      "atTick": 1000,
+      "min": 1,
+      "max": 344
+    },
+    {
+      "check": "alive",
+      "ref": "bk",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5c1cbc85",
+      "34a873dd",
+      "bbf2668f",
+      "a0dd516a",
+      "d6a07e1f",
+      "8dac2c55",
+      "48b255e6",
+      "307e8d6d",
+      "eef135b8",
+      "e3174148",
+      "7de2ac07",
+      "963611e7",
+      "a277dc27",
+      "8e7c5a95",
+      "b407d06d",
+      "11927b33",
+      "adec9d36",
+      "212ec4da",
+      "51681131",
+      "1e480765",
+      "1e5f4b05",
+      "6c42152c",
+      "febb46db",
+      "e244c942",
+      "ce06cd18",
+      "c68e2a45",
+      "cedb13c8",
+      "b6e54ca1",
+      "f010cb13",
+      "c39e596f",
+      "8f76d896",
+      "3ea422f7",
+      "815e05bb"
+    ]
+  }
+}

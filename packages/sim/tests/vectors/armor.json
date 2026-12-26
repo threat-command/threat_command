@@ -1,0 +1,26 @@
+{
+  "component": "armor-and-damage",
+  "note": "Hand-typed. Armour: damage * coefficient, floored at 0; unresistable and subdualUnresistable skip armour (EA Armor.cpp:62).",
+  "armor": { "id": "fx.Vec", "multiplier": { "armorPiercing": 1, "smallArms": 0.25, "explosion": 0.5, "unresistable": 0.1, "subdualUnresistable": 0.1, "radiation": -0.5 } },
+  "adjust": [
+    { "type": "armorPiercing", "amount": 60, "expect": 60 },
+    { "type": "smallArms", "amount": 40, "expect": 10 },
+    { "type": "explosion", "amount": 30, "expect": 15 },
+    { "type": "flame", "amount": 20, "expect": 20, "note": "type not listed: coefficient 1" },
+    { "type": "unresistable", "amount": 100, "expect": 100, "note": "armour lists 10% but must not apply (mutation 10)" },
+    { "type": "subdualUnresistable", "amount": 100, "expect": 100 },
+    { "type": "radiation", "amount": 40, "expect": 0, "note": "negative coefficient floors at 0" }
+  ],
+  "damageStates": {
+    "maxHealth": 100,
+    "cases": [
+      { "health": 100, "state": "pristine" },
+      { "health": 71, "state": "pristine" },
+      { "health": 70, "state": "damaged", "note": "ratio 0.7 is not > 0.7" },
+      { "health": 35.5, "state": "damaged" },
+      { "health": 35, "state": "reallyDamaged", "note": "ratio 0.35 is not > 0.35" },
+      { "health": 1, "state": "reallyDamaged" },
+      { "health": 0, "state": "rubble" }
+    ]
+  }
+}

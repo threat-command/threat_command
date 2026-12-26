@@ -1,0 +1,269 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.ghost-cell-ghosts",
+  "description": "Ghost Cell decoys (F11): two Fray players with a Hideout each, one with the Ghost Cell general (a) and one with none (c, Standard), and no enemies, so nothing makes a ghost vanish but its own clock. Each buys the Ghost Army card at tick 4 and presses it at tick 10: ten ghosts appear for each. A Standard ghost lives 45 seconds (1350 ticks): c has ten at tick 1300 and none at tick 1400. The Ghost Cell's last twice as long (decoy.duration 2, 90 seconds, 2700 ticks): a still has ten at tick 1400 and at tick 2600, and none at tick 2800. Fails when the Ghost Cell's ghosts vanish with the Standard ones or outlast 90 seconds.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 33,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGhostCell"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "hC",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        200,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_GhostCell_R2_GhostArmy"
+    },
+    {
+      "tick": 4,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_GhostArmy"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hA"
+      ],
+      "power": "u2050.Power_GhostArmy",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "hC"
+      ],
+      "power": "u2050.Power_GhostArmy",
+      "pos": [
+        400,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ghost",
+      "atTick": 1300,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Ghost",
+      "atTick": 1300,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ghost",
+      "atTick": 1400,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Ghost",
+      "atTick": 1400,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ghost",
+      "atTick": 2600,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ghost",
+      "atTick": 2800,
+      "min": 0,
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ce971687",
+      "030fa47d",
+      "41ae64cf",
+      "75825fa9",
+      "3d0cefc3",
+      "20f661e5",
+      "9ddf1b9f",
+      "6edfbe11",
+      "fd38b1fe",
+      "19288148",
+      "1a2ea5f2",
+      "43c3ec1c",
+      "feed7476",
+      "0cd80110",
+      "e6da79ca",
+      "e090c334",
+      "1d7c9d66",
+      "ab968d6b",
+      "34d93989",
+      "4726cbff",
+      "316c6d05",
+      "6641c85b",
+      "34e74fe1",
+      "d5cf400f",
+      "c3c8e90d",
+      "46780716",
+      "d1fcfecc",
+      "6f877e6a",
+      "2ab45590",
+      "e2720246",
+      "47603dfc",
+      "55420bda",
+      "825b23b8",
+      "33b19bee",
+      "d75c943b",
+      "36e58225",
+      "09fcaedf",
+      "bb81e879",
+      "212b090b",
+      "2e2117d5",
+      "0d852517",
+      "18f0d4d1",
+      "a97bf08e",
+      "cf331790",
+      "f089409a",
+      "3b715928",
+      "0d74e202",
+      "05ae5c40",
+      "e101f942",
+      "94af2678",
+      "77de5e8e",
+      "6cae93bb",
+      "53b4d735",
+      "ae91da1b",
+      "8e645e65",
+      "c5737c2b",
+      "78f82835",
+      "a65091c3",
+      "c979be1d",
+      "21d275da",
+      "2fd1711c",
+      "eb0d9482",
+      "b0779474",
+      "6a1399aa",
+      "fa17cafc",
+      "abf8812a",
+      "b2d5f664",
+      "f5c0ca86",
+      "ff8c2e0b",
+      "0b41d0e1",
+      "f2195f07",
+      "a982f66d",
+      "ddb5d99f",
+      "a56953ad",
+      "faae2f6b",
+      "d02ee249",
+      "ea73664a",
+      "88deb198",
+      "6be0de56",
+      "fce97f54",
+      "1b6a45ae",
+      "16abd144",
+      "7f5ce122",
+      "7d789430",
+      "9de2b73e",
+      "6f8b75e3",
+      "04d04985",
+      "95f0fa7f",
+      "ccc34151",
+      "537808df",
+      "e3036a02",
+      "09e41a68",
+      "3e1e07b6",
+      "441d85e9",
+      "d2a2e977",
+      "0ee5f91d"
+    ]
+  }
+}

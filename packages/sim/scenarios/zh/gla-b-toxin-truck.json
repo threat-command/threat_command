@@ -1,0 +1,109 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-toxin-truck",
+  "description": "The Toxin Truck's puddle on the real data. BASIS: secondary slot (zh.ToxinTruckSprayer, shot every 200 ms), MinShotsToCreateOCL 4, 10000 ms of life per second fired, capped at 180000 ms. The truck is ordered to fire its secondary (the sprayer, AutoChooseSources SECONDARY NONE) at a Ranger and is stopped; a puddle appears after the stop and lives (seconds fired x 10) seconds.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truck",
+      "template": "zh.GLAVehicleToxinTruck",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "fireWeapon",
+      "objects": [
+        "truck"
+      ],
+      "slot": "secondary",
+      "target": "target"
+    },
+    {
+      "tick": 122,
+      "player": "gla",
+      "type": "stop",
+      "objects": [
+        "truck"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "min": 1,
+      "where": {
+        "ocl": "zh.OCL_PoisonFieldMedium"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "540df91d",
+      "79e31054",
+      "b4a49cf9",
+      "1ab4bb24",
+      "54eff0b8",
+      "48f59835",
+      "755457c0",
+      "26072744",
+      "e071ea03",
+      "be5cddc4",
+      "cef80e8e",
+      "be6cf90a",
+      "463eebd9"
+    ]
+  }
+}

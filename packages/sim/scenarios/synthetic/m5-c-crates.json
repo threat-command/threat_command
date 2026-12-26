@@ -1,0 +1,180 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-c-crates",
+  "description": "A crate dropped by a death, and a crate lying on the map, are walked over. A China rifleman with a sure crate data (fx.C.SureVictim, CreationChance 100 percent, one money crate of 1000) is killed at tick 5; a USA rifleman walks onto the spot, and another walks onto a China-owned boost crate (fx.C.BoostCrate: 1000, plus 250 for a player that owns the upgrade fx.UpgradeSupplyLines, which USA does). INDEPENDENT BASIS (EA data and rules, not a sim run): a crate data with chance 1 drops a crate on every death its filters accept, at the corpse and on the tick of the death (interval 0); the first crate gives exactly MoneyProvided = 1000 and the second 1000 + 250 = 1250, so the USA ends with 2250; each pick-up reports crateCollected once and the crate is gone; the walkers start 60 units away and move 1 unit per tick, so both pick-ups are done by tick 200.",
+  "ruleset": {
+    "pack": "fixture:baseC",
+    "schema": "^2"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "upgrades": [
+        "fx.UpgradeSupplyLines"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "victim",
+      "template": "fx.C.SureVictim",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "c1",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        340,
+        400
+      ]
+    },
+    {
+      "ref": "boost",
+      "template": "fx.C.BoostCrate",
+      "owner": "china",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        540,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "victim"
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "c1"
+      ],
+      "to": [
+        400,
+        400
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "c2"
+      ],
+      "to": [
+        600,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "victim"
+        }
+      },
+      "to": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fx.MoneyCrate"
+        }
+      },
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fx.MoneyCrate"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "crateCollected",
+      "where": {
+        "kind": "money"
+      },
+      "count": 2
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 2250
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 0
+    },
+    {
+      "check": "alive",
+      "ref": "c1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "c2",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a19f98f7",
+      "32ee5cbc",
+      "3420f44f",
+      "f274b9c4",
+      "fc53c9aa",
+      "d586730e"
+    ]
+  }
+}

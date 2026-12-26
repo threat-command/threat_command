@@ -1,0 +1,339 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.air.ablative-airframes",
+  "description": "C1 proof, Ablative Airframes (Flight Deck player upgrade). One Argent Comet (300 health) from a Flight Deck (Ops Center built) holds the upgrade (debug.setUpgrade at tick 800), so it carries an ablative layer of 20 percent of its health, 60 points. Each debug.damage of 100 small arms is 40 after the aircraft armour. Parked: the first hit (tick 811) is soaked whole (300 health, layer 20 left), the second (812) is soaked for 20 and 20 reach the Comet (280, layer 0), the third (813) all 40 (240). The Comet is then sent on a sortie against a Fray Hideout (tick 840) and lands and rearms, which renews the layer: the airfield pad has healed it by then (300); an unresistable 10 (tick 2398) goes straight through the layer (290), the next hit (tick 2399) is soaked whole (290, the layer is whole again) and the one after (2400) is soaked for 20 and 20 reach it (270). Pad flight (2026-12-14): the Comet parks at tick 483, so the pad beats (every 6 ticks from the park) fall at 807 and 813 and the first three hits (811-813) lie between them; it lands at 1475 and parks at 1476, so the beats fall at 2394 and 2400 and the second three hits (2398-2400) lie between them. These checks and ticks are the same as before pad flight. Each count is read on the tick of its hit, before the pad's repair (2 health every 6 ticks, on a beat that follows the aircraft parking: the three hits fall between two beats) adds anything back. Without the layer (the rule stripped) the first hit already costs 40.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Hideout",
+      "owner": "b",
+      "pos": [
+        2000,
+        500
+      ]
+    },
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        2400,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Comet",
+      "count": 1,
+      "as": "jet"
+    },
+    {
+      "tick": 800,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "jet"
+      ],
+      "upgrade": "u2050.Upgrade_AblativeAirframes",
+      "on": true
+    },
+    {
+      "tick": 811,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 100,
+      "damageType": "smallArms"
+    },
+    {
+      "tick": 812,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 100,
+      "damageType": "smallArms"
+    },
+    {
+      "tick": 813,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 100,
+      "damageType": "smallArms"
+    },
+    {
+      "tick": 840,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 2398,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 10
+    },
+    {
+      "tick": 2399,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 100,
+      "damageType": "smallArms"
+    },
+    {
+      "tick": 2400,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "jet"
+      ],
+      "amount": 100,
+      "damageType": "smallArms"
+    }
+  ],
+  "run": {
+    "maxTicks": 2500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tookOff",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 300,
+      "atTick": 811
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 280,
+      "atTick": 812
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 240,
+      "atTick": 813
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 290,
+      "atTick": 2398
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 290,
+      "atTick": 2399
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 270,
+      "atTick": 2400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0dff6550",
+      "718c4a67",
+      "b5e1d9c7",
+      "cde7808d",
+      "69b4b3cb",
+      "36ef09e5",
+      "b8c8c6c6",
+      "0fd31fe3",
+      "b4e9d8c2",
+      "15447fa2",
+      "490e6102",
+      "2a8688c1",
+      "cbff4cdf",
+      "3fab745e",
+      "b12cbee0",
+      "b0398b1f",
+      "e356e4a9",
+      "a130bb89",
+      "eee2ce1f",
+      "38800210",
+      "579ccce5",
+      "baeb6a12",
+      "8cebb573",
+      "43430374",
+      "ecbe0df1",
+      "10b17a4f",
+      "1b3285d0",
+      "f1137cfa",
+      "a6981608",
+      "12b97198",
+      "2c95f124",
+      "367e6d59",
+      "4c5867e8",
+      "e2b433b4",
+      "2ae9868d",
+      "e72aa427",
+      "b8b09075",
+      "689b1e8e",
+      "5c0cbf2f",
+      "f3e94f83",
+      "219623f6",
+      "ecb7865f",
+      "debc6b0b",
+      "3f3ec6db",
+      "2c8905c8",
+      "c45b5abd",
+      "57b10123",
+      "abcf3cc3",
+      "851f7b19",
+      "fe04b199",
+      "c15dfe8f",
+      "14f24f99",
+      "5713b57b",
+      "85cf1cb1",
+      "a4ea0d97",
+      "78e3e0c8",
+      "8442e80a",
+      "a1a6fc11",
+      "a0be9a43",
+      "5abb2715",
+      "a22d196f",
+      "02f5a7e2",
+      "31d61e6c",
+      "01db3053",
+      "cb399f01",
+      "56360f5f",
+      "0b36242e",
+      "504bd86c",
+      "85ed58e2",
+      "f93f5270",
+      "2c8f2c86",
+      "28df55f8",
+      "bd9c1fe9",
+      "43f3b2b7",
+      "ca56abbd",
+      "cea55be3",
+      "4b13cd95",
+      "6b8b7547",
+      "24689389",
+      "a43cd44b",
+      "db9c6db6",
+      "180a4a66",
+      "f9c9a89c"
+    ]
+  }
+}

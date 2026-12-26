@@ -1,0 +1,196 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.abilities.vigil-projector",
+  "description": "FI-6a-8 proof (the Argent Vigil's Projector, docs/components/recall-projector.md): a Vigil (v) at (500,500) faces east. At tick 905, after the 30 second reload, it projects a wall: one `u2050.VigilWall` of player a stands 30 ahead of it (the count is 0 at 904 and 1 at 910), and it is gone 15 seconds later (still there at 1350, gone at 1400; the 450 tick lifetime). A Kiln Anvil (an) at (900,500) is sent to (640,500) at tick 910 and shells the Vigil from there: the shells meet the wall first, so the Vigil keeps its full 820 health to tick 1340 and is hit only after the wall has gone (under 790 at tick 1500, which also shows the Anvil does fire). BASIS: the wall is a structure with a footprint, and a projectile that touches an enemy structure detonates on it. Fails when the Vigil has no projector component (no wall) or the wall has no lifetime (still there at 1400); a checkpoint taken at tick 1100, in the wall's life, conforms.",
+  "seed": 62,
+  "objects": [
+    {
+      "ref": "v",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        900,
+        500
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 905,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "v"
+      ],
+      "power": "u2050.Ability_VigilProjector"
+    },
+    {
+      "tick": 910,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "an"
+      ],
+      "to": [
+        640,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 904,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 910,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 1350,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.VigilWall",
+      "atTick": 1400,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "min": 819.99,
+      "max": 820.01,
+      "atTick": 1340
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "min": 600,
+      "max": 790,
+      "atTick": 1500
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6ef8eb4f",
+      "7d150667",
+      "895f4293",
+      "468e868b",
+      "3b1bae1a",
+      "58efa3be",
+      "dbde80fb",
+      "30e8ccd1",
+      "b05f7895",
+      "87b61e38",
+      "f6fd4579",
+      "2a1aa45c",
+      "abe88f6b",
+      "6102079b",
+      "31afe846",
+      "d47fa55c",
+      "e26c9f39",
+      "c8450415",
+      "f71ccfca",
+      "347b9d12",
+      "a6cfd3e6",
+      "a326f3db",
+      "31fb2971",
+      "027f33f7",
+      "b65705e5",
+      "6ce5d722",
+      "704c7c28",
+      "adb31c6d",
+      "49379400",
+      "b146e621",
+      "08e19b0c",
+      "d938922e",
+      "8ef6eb25",
+      "051dac1f",
+      "49870663",
+      "a1f3ba1c",
+      "78b7d9b3",
+      "0f7b1a1f",
+      "72e53f3c",
+      "2ff18465",
+      "e31dbb56",
+      "4ed9d61f",
+      "5c798397",
+      "30095c35",
+      "4306f46e",
+      "b713c19d",
+      "f020009a",
+      "5eed5e61",
+      "60b9c3b7",
+      "9f9ccfa5"
+    ]
+  }
+}

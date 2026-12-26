@@ -1,0 +1,593 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-b-countermeasures",
+  "description": "Fifty anti-air launchers with exactly twenty missiles each (1,000 in all, one per launcher every 30 ticks) fire at one jet with flares, EvasionRate 30 %, that has 100,000 hp and a stock of 600 single flares launched one a tick (never reloaded). Every missile gets its draw while a flare is loaded or in the air, so 300 diverted on average (binomial, sigma 14.5, so +-45 is three sigma); each diversion is one `decoyLaunched` with the missile's id and each flare one with none, so the total is 600 flares + 300 +- 45 = 855..945. (The vitest twin, tests/combat/countermeasures.test.ts, holds the plan +-30 over its own 1000 draws.) Follow-up to Milestone 6b (projectile collision): a missile now explodes where it first touches the jet or the flare it was diverted to, instead of snapping onto its centre, so the blasts land a little sooner; the counts the scenario pins did not move (1,000 shots, 600 flares, 934 diversions) and the hashes were re-recorded.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.air",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          300,
+          300
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            2850,
+            2850,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "jet",
+      "template": "fxb.FlareRich",
+      "owner": "a",
+      "pos": [
+        1200,
+        1300,
+        80
+      ]
+    },
+    {
+      "ref": "l1",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1000,
+        800
+      ]
+    },
+    {
+      "ref": "l2",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1040,
+        800
+      ]
+    },
+    {
+      "ref": "l3",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1080,
+        800
+      ]
+    },
+    {
+      "ref": "l4",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1120,
+        800
+      ]
+    },
+    {
+      "ref": "l5",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1160,
+        800
+      ]
+    },
+    {
+      "ref": "l6",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "l7",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1240,
+        800
+      ]
+    },
+    {
+      "ref": "l8",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1280,
+        800
+      ]
+    },
+    {
+      "ref": "l9",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1320,
+        800
+      ]
+    },
+    {
+      "ref": "l10",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1360,
+        800
+      ]
+    },
+    {
+      "ref": "l11",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1000,
+        840
+      ]
+    },
+    {
+      "ref": "l12",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1040,
+        840
+      ]
+    },
+    {
+      "ref": "l13",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1080,
+        840
+      ]
+    },
+    {
+      "ref": "l14",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1120,
+        840
+      ]
+    },
+    {
+      "ref": "l15",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1160,
+        840
+      ]
+    },
+    {
+      "ref": "l16",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1200,
+        840
+      ]
+    },
+    {
+      "ref": "l17",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1240,
+        840
+      ]
+    },
+    {
+      "ref": "l18",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1280,
+        840
+      ]
+    },
+    {
+      "ref": "l19",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1320,
+        840
+      ]
+    },
+    {
+      "ref": "l20",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1360,
+        840
+      ]
+    },
+    {
+      "ref": "l21",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1000,
+        880
+      ]
+    },
+    {
+      "ref": "l22",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1040,
+        880
+      ]
+    },
+    {
+      "ref": "l23",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1080,
+        880
+      ]
+    },
+    {
+      "ref": "l24",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1120,
+        880
+      ]
+    },
+    {
+      "ref": "l25",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1160,
+        880
+      ]
+    },
+    {
+      "ref": "l26",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1200,
+        880
+      ]
+    },
+    {
+      "ref": "l27",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1240,
+        880
+      ]
+    },
+    {
+      "ref": "l28",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1280,
+        880
+      ]
+    },
+    {
+      "ref": "l29",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1320,
+        880
+      ]
+    },
+    {
+      "ref": "l30",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1360,
+        880
+      ]
+    },
+    {
+      "ref": "l31",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1000,
+        920
+      ]
+    },
+    {
+      "ref": "l32",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1040,
+        920
+      ]
+    },
+    {
+      "ref": "l33",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1080,
+        920
+      ]
+    },
+    {
+      "ref": "l34",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1120,
+        920
+      ]
+    },
+    {
+      "ref": "l35",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1160,
+        920
+      ]
+    },
+    {
+      "ref": "l36",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1200,
+        920
+      ]
+    },
+    {
+      "ref": "l37",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1240,
+        920
+      ]
+    },
+    {
+      "ref": "l38",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1280,
+        920
+      ]
+    },
+    {
+      "ref": "l39",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1320,
+        920
+      ]
+    },
+    {
+      "ref": "l40",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1360,
+        920
+      ]
+    },
+    {
+      "ref": "l41",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1000,
+        960
+      ]
+    },
+    {
+      "ref": "l42",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1040,
+        960
+      ]
+    },
+    {
+      "ref": "l43",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1080,
+        960
+      ]
+    },
+    {
+      "ref": "l44",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1120,
+        960
+      ]
+    },
+    {
+      "ref": "l45",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1160,
+        960
+      ]
+    },
+    {
+      "ref": "l46",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1200,
+        960
+      ]
+    },
+    {
+      "ref": "l47",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1240,
+        960
+      ]
+    },
+    {
+      "ref": "l48",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1280,
+        960
+      ]
+    },
+    {
+      "ref": "l49",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1320,
+        960
+      ]
+    },
+    {
+      "ref": "l50",
+      "template": "fxb.ClipLauncher",
+      "owner": "b",
+      "pos": [
+        1360,
+        960
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "fxb.AaMissileClip"
+      },
+      "count": 1000
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.Flare"
+      },
+      "count": 600
+    },
+    {
+      "check": "event",
+      "type": "decoyLaunched",
+      "min": 855,
+      "max": 945
+    },
+    {
+      "check": "alive",
+      "ref": "jet"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "33a76bbf",
+      "fd62fde1",
+      "9d0fe200",
+      "02bca716",
+      "b23d0114",
+      "7b81ce5b",
+      "354ecc22",
+      "5c529829",
+      "e96de441",
+      "29fe93b9",
+      "31a5bed2",
+      "c933247e",
+      "d8172723",
+      "13169fe5",
+      "8142e1f8",
+      "881e56d9",
+      "c1865fd3",
+      "6a6b4084",
+      "6c2d242f",
+      "cc206ea4",
+      "66b9dd36",
+      "2dab8a2f",
+      "2ae8fac3",
+      "575fd498",
+      "0961f503",
+      "b2d65e21",
+      "24e08f99",
+      "4bbe5fc3",
+      "7a1b5d8e",
+      "0352b2f8",
+      "b0d784ed",
+      "e2b30ce0",
+      "d672d256"
+    ]
+  }
+}

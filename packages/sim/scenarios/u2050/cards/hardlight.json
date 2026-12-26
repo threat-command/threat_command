@@ -1,0 +1,505 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.hardlight",
+  "description": "Hardlight ladder cards (generals L3b). Two Argent players, a with the Hardlight general and c with none (Standard), each have 4000 skill points and a base with a Foundry. A unit card, the Canopy (rank 2): a is refused a Canopy at the Foundry at tick 3 (`prerequisites`), buys the card at tick 4 and trains one at tick 6, which is made at tick 366; c is refused the Canopy at tick 3 and tick 6 (`notInCommandSet`) and the Hardlight card at tick 5 (`notBuildable`). A trait card, Bulwark (rank 3, defences have 20 percent more health): a Rail Battery of a's has 700 health before the card, at tick 7, and 840 after it, at tick 40; c's stays at 700. A power card, Blind (rank 4): the press at tick 1850, once the power's first minute has run, is refused `noScience`, the card is bought at tick 1860 and the press at tick 1870 fires. Fails with the grant of the unit card, the power card or the trait card taken out of the rules (tools/content/tests/cardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHardlight"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hubA",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "hubC",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        200,
+        2000
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1500
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1500
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1500
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1650
+      ]
+    },
+    {
+      "ref": "foC",
+      "template": "u2050.Foundry",
+      "owner": "c",
+      "pos": [
+        600,
+        1700
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        800,
+        1650
+      ]
+    },
+    {
+      "ref": "railA",
+      "template": "u2050.RailBattery",
+      "owner": "a",
+      "pos": [
+        1500,
+        700
+      ]
+    },
+    {
+      "ref": "railC",
+      "template": "u2050.RailBattery",
+      "owner": "c",
+      "pos": [
+        1500,
+        1900
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Canopy",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "foC"
+      ],
+      "template": "u2050.Canopy",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R2_Canopy"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Canopy",
+      "count": 1
+    },
+    {
+      "tick": 6,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "foC"
+      ],
+      "template": "u2050.Canopy",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R3_Bulwark"
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_Blind",
+      "pos": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "tick": 1860,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Hardlight_R4_Blind"
+    },
+    {
+      "tick": 1870,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_Blind",
+      "pos": [
+        1500,
+        1500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Canopy",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Canopy",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_Unit_Canopy",
+      "owns": false,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "minTick": 3,
+      "maxTick": 6,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notBuildable",
+        "player": 2
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "where": {
+        "template": "u2050.Canopy"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Canopy",
+      "player": "a",
+      "count": 1,
+      "atTick": 2000
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Canopy",
+      "player": "c",
+      "count": 0,
+      "atTick": 2000
+    },
+    {
+      "check": "object",
+      "ref": "railA",
+      "field": "health",
+      "min": 699.99,
+      "max": 700.01,
+      "atTick": 7
+    },
+    {
+      "check": "object",
+      "ref": "railA",
+      "field": "health",
+      "min": 839.99,
+      "max": 840.01,
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "railC",
+      "field": "health",
+      "min": 699.99,
+      "max": 700.01,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 1850,
+      "maxTick": 1850,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_Blind"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e16d2d9b",
+      "e3f3b0e6",
+      "51ee75bb",
+      "7a90bede",
+      "4c6ef878",
+      "6bdd110d",
+      "2b6a6633",
+      "9da6b125",
+      "dd26fba4",
+      "246cdfe8",
+      "506ec963",
+      "f7df49c1",
+      "f56322bc",
+      "3ca5906a",
+      "2d62ede4",
+      "e34f58ae",
+      "54a9bc81",
+      "25bcda5d",
+      "caef86d3",
+      "b23f61b1",
+      "f9fe69f4",
+      "1260ff70",
+      "5bab8174",
+      "55d75bbc",
+      "dee73aa4",
+      "c47e471f",
+      "7b7fe387",
+      "854c75e7",
+      "92181f93",
+      "16603007",
+      "da9423cf",
+      "f1e29717",
+      "47c8b8a4",
+      "c927166a",
+      "05a93900",
+      "13e34493",
+      "b9676ef6",
+      "e49c09cc",
+      "bfd761c8",
+      "53d2f5ce",
+      "5b1fa75a",
+      "cd0dd370",
+      "4e9e1daf",
+      "a2ac861d",
+      "e1c10429",
+      "4e7717ef",
+      "bf5c33e3",
+      "3dc18329",
+      "b3517792",
+      "f3265037",
+      "2197e316",
+      "1942c9a8",
+      "67e50cba",
+      "24ffe19e",
+      "72164a90",
+      "17e429d0",
+      "68dcf162",
+      "53b07f32",
+      "b0f38524",
+      "9874a977",
+      "60ab1441",
+      "6f9ede02",
+      "b6d26145",
+      "6b32b9c1",
+      "29b4107b",
+      "119ec0bc"
+    ]
+  }
+}

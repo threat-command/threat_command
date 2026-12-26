@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.seer-lenses",
+  "description": "FI-5a, detectors: an Argent Relay Pylon 150 from a still Kiln Splicer does not reveal it, and does from the moment Seer Lenses (bought at the Ops Center) completes. A second Splicer 600 away stays hidden throughout. Fails when the upgrade does not enable the pylon detector (never revealed) or the pylon detects without it (revealed at tick 100).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 2000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "oc",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pylon",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "u2050.Splicer",
+      "owner": "b",
+      "pos": [
+        950,
+        800
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Splicer",
+      "owner": "b",
+      "pos": [
+        800,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "oc"
+      ],
+      "upgrade": "u2050.Upgrade_SeerLenses"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "near",
+      "is": "stealthed",
+      "atTick": 140
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_SeerLenses",
+      "is": true
+    },
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "near",
+      "is": "detected",
+      "atTick": 1400
+    },
+    {
+      "check": "stealth",
+      "viewer": "a",
+      "ref": "far",
+      "is": "stealthed",
+      "atTick": 1400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fd6cad30",
+      "4fd32604",
+      "f23e192a",
+      "c21c7134",
+      "f230d59e",
+      "d87146e9",
+      "cd3f607e",
+      "e3e43e17",
+      "526cab4a",
+      "59aa7c68",
+      "c480de53",
+      "b81e78b0",
+      "de4bb0cd",
+      "1e9e8bae",
+      "e2d38836",
+      "77760215",
+      "d58c0b2c",
+      "f492e7c0",
+      "f1a66125",
+      "e0dcb904",
+      "bef81b74",
+      "22e8cf13",
+      "1670450c",
+      "969038f6",
+      "a79047d9",
+      "ebfe91cd",
+      "af87c504",
+      "9787dc21",
+      "4cd918ae",
+      "9c56e937",
+      "3e6019d7",
+      "38706c93",
+      "4ccde6e0",
+      "4a0f2459",
+      "646779e0",
+      "0581f2eb",
+      "1bf06c94",
+      "088e4097",
+      "8c2e8ede",
+      "6c203175",
+      "9890f5c7",
+      "59c183d1",
+      "b0d195c4",
+      "58b33ed6",
+      "08f2400a",
+      "91a5903c",
+      "45e62c8c",
+      "e4918176",
+      "0967eaa8",
+      "28622f48"
+    ]
+  }
+}

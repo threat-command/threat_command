@@ -1,0 +1,231 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.units.fray.nomad-resurrect-broken",
+  "description": "FI-6c-10 proof (a move breaks the channel): a Kiln Ram (ram) is destroyed at tick 5 and leaves a wreck (object 3) 60 from a Fray Nomad (n) at (500, 500). The Nomad casts Resurrect at tick 1850 and is ordered to (480, 500) at tick 1900, in the middle of the 5 second channel: the channel breaks, the wreck stays (one neutral wreck and no Fray Ram at tick 2100) and the reload has not started, so a second cast at tick 2200 (the Nomad stands 80 from the wreck) completes at tick 2350 and Fray owns the Ram. Fails when a move does not break the channel (the wreck is gone at tick 2100).",
+  "seed": 92,
+  "objects": [
+    {
+      "ref": "n",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadResurrect",
+      "target": "#3"
+    },
+    {
+      "tick": 1900,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "n"
+      ],
+      "to": [
+        480,
+        500
+      ]
+    },
+    {
+      "tick": 2200,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadResurrect",
+      "target": "#3"
+    }
+  ],
+  "run": {
+    "maxTicks": 2450
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 2100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 0,
+      "atTick": 2100
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_NomadResurrect"
+      },
+      "minTick": 2340,
+      "maxTick": 2360
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 1,
+      "atTick": 2400
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0,
+      "atTick": 2400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e18d399f",
+      "ee7dae75",
+      "f24f10b0",
+      "e0a38cf3",
+      "a246ba19",
+      "616bebe5",
+      "978b08be",
+      "3bb1337f",
+      "1287b785",
+      "a247050b",
+      "aaeb82b8",
+      "cf06f4c6",
+      "7806fdec",
+      "3bb8e483",
+      "e030acf1",
+      "0c94f04f",
+      "9c5a3d88",
+      "a7cffbb5",
+      "9c50b728",
+      "656c9b10",
+      "2cd0f638",
+      "51be0bbc",
+      "49b15c10",
+      "e0bb33c8",
+      "48e9e478",
+      "97bc091d",
+      "016210bd",
+      "92276781",
+      "c7a3d045",
+      "78e900ae",
+      "47fcec24",
+      "43667ffa",
+      "ab3027aa",
+      "e24adfe4",
+      "35f293cf",
+      "cf81a0ae",
+      "47d87337",
+      "8891341c",
+      "d2f04eff",
+      "2fe52176",
+      "c9a749af",
+      "7d5eb468",
+      "e0a53b12",
+      "ba26651f",
+      "434bbe0a",
+      "176df578",
+      "c21c0f8a",
+      "5056de20",
+      "e5429b6c",
+      "16ac72b0",
+      "d24e692f",
+      "030f65a7",
+      "ee94a4ca",
+      "5a92288f",
+      "25b2e668",
+      "aabedd77",
+      "01d5d892",
+      "79dff617",
+      "23006e3c",
+      "7820f69a",
+      "1781699b",
+      "183aaa26",
+      "fe30e00c",
+      "336f52d7",
+      "9e4a972b",
+      "cf29b9c8",
+      "309725b4",
+      "337e397f",
+      "938a4539",
+      "8a93fbea",
+      "0ce74164",
+      "334d8dbd",
+      "e30ca504",
+      "67cfce0d",
+      "14ae042b",
+      "f14fe629",
+      "76574cb9",
+      "57e5bfcb",
+      "8dcffe78",
+      "8552214e",
+      "4f6c808f"
+    ]
+  }
+}

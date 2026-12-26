@@ -1,0 +1,595 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.destroyed-exits",
+  "description": "O5 proof: four Cottages (u2050.garrison.CivCottage), each with one line infantry inside, are shot down by three of player b's Rams each (they fall at tick 501, since the Ram hits for 30). The riders are inside and unhurt at tick 480 and out and alive at tick 505: the Warden, Levy and Stalker at 50 percent of their health (damagePercentToUnits 50), the Partisan at full health (the Fray garrisonSurvive rule, docs/components/garrison-survive.md, puts its occupant out unhurt). Fails when the building does not hurt its riders by half, or keeps them inside.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 104,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st-warden",
+      "template": "u2050.garrison.CivCottage",
+      "owner": "n",
+      "pos": [
+        600,
+        250
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        545,
+        250
+      ]
+    },
+    {
+      "ref": "ram0-warden",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        220
+      ]
+    },
+    {
+      "ref": "ram1-warden",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        250
+      ]
+    },
+    {
+      "ref": "ram2-warden",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        280
+      ]
+    },
+    {
+      "ref": "st-partisan",
+      "template": "u2050.garrison.CivCottage",
+      "owner": "n",
+      "pos": [
+        600,
+        550
+      ]
+    },
+    {
+      "ref": "partisan",
+      "template": "u2050.Partisan",
+      "owner": "a",
+      "pos": [
+        545,
+        550
+      ]
+    },
+    {
+      "ref": "ram0-partisan",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        520
+      ]
+    },
+    {
+      "ref": "ram1-partisan",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        550
+      ]
+    },
+    {
+      "ref": "ram2-partisan",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        580
+      ]
+    },
+    {
+      "ref": "st-levy",
+      "template": "u2050.garrison.CivCottage",
+      "owner": "n",
+      "pos": [
+        600,
+        850
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        545,
+        850
+      ]
+    },
+    {
+      "ref": "ram0-levy",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        820
+      ]
+    },
+    {
+      "ref": "ram1-levy",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        850
+      ]
+    },
+    {
+      "ref": "ram2-levy",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        880
+      ]
+    },
+    {
+      "ref": "st-stalker",
+      "template": "u2050.garrison.CivCottage",
+      "owner": "n",
+      "pos": [
+        600,
+        1150
+      ]
+    },
+    {
+      "ref": "stalker",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        545,
+        1150
+      ]
+    },
+    {
+      "ref": "ram0-stalker",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        1120
+      ]
+    },
+    {
+      "ref": "ram1-stalker",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        1150
+      ]
+    },
+    {
+      "ref": "ram2-stalker",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        850,
+        1180
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "warden"
+      ],
+      "target": "st-warden"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "partisan"
+      ],
+      "target": "st-partisan"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "levy"
+      ],
+      "target": "st-levy"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "stalker"
+      ],
+      "target": "st-stalker"
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram0-warden"
+      ],
+      "to": [
+        680,
+        226
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram1-warden"
+      ],
+      "to": [
+        680,
+        250
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram2-warden"
+      ],
+      "to": [
+        680,
+        274
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram0-partisan"
+      ],
+      "to": [
+        680,
+        526
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram1-partisan"
+      ],
+      "to": [
+        680,
+        550
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram2-partisan"
+      ],
+      "to": [
+        680,
+        574
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram0-levy"
+      ],
+      "to": [
+        680,
+        826
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram1-levy"
+      ],
+      "to": [
+        680,
+        850
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram2-levy"
+      ],
+      "to": [
+        680,
+        874
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram0-stalker"
+      ],
+      "to": [
+        680,
+        1126
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram1-stalker"
+      ],
+      "to": [
+        680,
+        1150
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram2-stalker"
+      ],
+      "to": [
+        680,
+        1174
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 540
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "warden",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 480
+    },
+    {
+      "check": "garrison",
+      "ref": "st-warden",
+      "count": 1,
+      "atTick": 480
+    },
+    {
+      "check": "alive",
+      "ref": "st-warden",
+      "is": false
+    },
+    {
+      "check": "contained",
+      "ref": "warden",
+      "in": "st-warden",
+      "is": false,
+      "atTick": 505
+    },
+    {
+      "check": "alive",
+      "ref": "warden",
+      "is": true,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "warden",
+      "field": "health",
+      "min": 71.05,
+      "max": 73.95,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "partisan",
+      "field": "health",
+      "min": 85,
+      "max": 85,
+      "atTick": 480
+    },
+    {
+      "check": "garrison",
+      "ref": "st-partisan",
+      "count": 1,
+      "atTick": 480
+    },
+    {
+      "check": "alive",
+      "ref": "st-partisan",
+      "is": false
+    },
+    {
+      "check": "contained",
+      "ref": "partisan",
+      "in": "st-partisan",
+      "is": false,
+      "atTick": 505
+    },
+    {
+      "check": "alive",
+      "ref": "partisan",
+      "is": true,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "partisan",
+      "field": "health",
+      "min": 85,
+      "max": 85,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "levy",
+      "field": "health",
+      "min": 140,
+      "max": 140,
+      "atTick": 480
+    },
+    {
+      "check": "garrison",
+      "ref": "st-levy",
+      "count": 1,
+      "atTick": 480
+    },
+    {
+      "check": "alive",
+      "ref": "st-levy",
+      "is": false
+    },
+    {
+      "check": "contained",
+      "ref": "levy",
+      "in": "st-levy",
+      "is": false,
+      "atTick": 505
+    },
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": true,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "levy",
+      "field": "health",
+      "min": 68.75,
+      "max": 71.25,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "stalker",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 480
+    },
+    {
+      "check": "garrison",
+      "ref": "st-stalker",
+      "count": 1,
+      "atTick": 480
+    },
+    {
+      "check": "alive",
+      "ref": "st-stalker",
+      "is": false
+    },
+    {
+      "check": "contained",
+      "ref": "stalker",
+      "in": "st-stalker",
+      "is": false,
+      "atTick": 505
+    },
+    {
+      "check": "alive",
+      "ref": "stalker",
+      "is": true,
+      "atTick": 505
+    },
+    {
+      "check": "object",
+      "ref": "stalker",
+      "field": "health",
+      "min": 71.05,
+      "max": 73.95,
+      "atTick": 505
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f7c8306a",
+      "14ab8561",
+      "859ba5de",
+      "a20a7fd9",
+      "135b89c6",
+      "76917013",
+      "e2e8b1b4",
+      "90e4e4dd",
+      "f1d50f9c",
+      "3ff0a204",
+      "96c9d56a",
+      "7a347580",
+      "ae67b5b4",
+      "affbbc7e",
+      "cf5e556e",
+      "26270182",
+      "ec1c341c",
+      "2dca5abd"
+    ]
+  }
+}

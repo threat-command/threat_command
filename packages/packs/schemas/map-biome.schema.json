@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map-biome/0: the terrain types a generator biome paints with",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "ground",
+    "worn",
+    "rock",
+    "baseLevel"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map-biome/0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ground": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "tilesAcross"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tilesAcross": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "worn": {
+      "type": "object",
+      "required": [
+        "type",
+        "tilesAcross"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tilesAcross": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rock": {
+      "type": "object",
+      "required": [
+        "type",
+        "tilesAcross"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tilesAcross": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "baseLevel": {
+      "type": "number"
+    },
+    "road": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roadPaved": {
+      "type": "string",
+      "minLength": 1
+    },
+    "laneGradeMax": {
+      "type": "number"
+    },
+    "shore": {
+      "type": "object",
+      "required": [
+        "type",
+        "tilesAcross"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tilesAcross": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.mantis-perch",
+  "description": "FI-6a-9 proof (the Mantis's Perch, docs/components/perch.md). Two Argent Mantises (m1, m2) press Perch at tick 31 and land where they hover; a third (m3) never does. (1) Range: m1 stands 200 from an enemy Hauler (h); the cannon reaches 160, the perched +40 percent reaches 224, so the landed Mantis wears the Hauler down without moving (m1 stays put, h is hurt by tick 400). (2) Ground target: an enemy Ram (r2, ground cannon only) 100 from the landed m2 hurts it; an identical Ram (r3) 100 from the airborne m3 cannot, m3 keeps its 240 health. A checkpoint mid-landing (tick 60) and mid-perch (tick 200) conforms. Fails when the Mantis does not land, when the perched range row is missing, or when the landed Mantis is not a ground target.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 45,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "m1",
+      "template": "u2050.Mantis",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "h",
+      "template": "u2050.Hauler",
+      "owner": "b",
+      "pos": [
+        500,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Mantis",
+      "owner": "a",
+      "pos": [
+        300,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        400,
+        800
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m3",
+      "template": "u2050.Mantis",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        900,
+        800
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "m1",
+        "m2"
+      ],
+      "power": "u2050.Ability_MantisPerch"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "altitude",
+      "ref": "m1",
+      "fromTick": 150,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "check": "altitude",
+      "ref": "m2",
+      "fromTick": 150,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "check": "altitude",
+      "ref": "m3",
+      "fromTick": 100,
+      "min": 90,
+      "max": 110
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "m1"
+      },
+      "min": 10
+    },
+    {
+      "check": "object",
+      "ref": "h",
+      "field": "health",
+      "atTick": 200,
+      "min": 207,
+      "max": 208
+    },
+    {
+      "check": "object",
+      "ref": "h",
+      "field": "health",
+      "atTick": 300,
+      "min": 80.5,
+      "max": 81.5
+    },
+    {
+      "check": "object",
+      "ref": "m2",
+      "field": "health",
+      "atTick": 400,
+      "min": 1,
+      "max": 344
+    },
+    {
+      "check": "object",
+      "ref": "m3",
+      "field": "health",
+      "atTick": 400,
+      "min": 344.99,
+      "max": 345.01
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "r2"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "r3"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "06800141",
+      "4bba3563",
+      "f0b2e8e4",
+      "eaf789f8",
+      "054b5443",
+      "833fa242",
+      "d5f03dcc",
+      "7a5bc539",
+      "3a1eb44b",
+      "cd733823",
+      "8c4d2a53",
+      "fa0febcb",
+      "bee8f8a3"
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.claim.levy-claim-crews",
+  "description": "FI-6b-2 proof (Claim Crews): the same claim with the owner's Claim Crews upgrade takes half as long. The Depot is still neutral at tick 630 and Kiln's by tick 660 (15 s after the order, plus one scan). Fails when the claim ignores the upgrade: the Depot is still neutral at tick 660.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        736,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "levy"
+      ],
+      "upgrade": "u2050.Upgrade_ClaimCrews",
+      "on": true
+    },
+    {
+      "tick": 196,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "n",
+      "atTick": 630
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b",
+      "atTick": 660
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "065822f8",
+      "33b70493",
+      "28f54449",
+      "2a8baf54",
+      "7e84f479",
+      "78baf3d1",
+      "89cd4ae1",
+      "c88bc5af",
+      "6a1cba27",
+      "27a4c012",
+      "c3bd9163",
+      "a30fc6b7",
+      "f13cc0ab",
+      "8e18e7f7",
+      "5e437243",
+      "79722ac8",
+      "3f66e24c",
+      "7c2ad9bd",
+      "ecebb9e2",
+      "797ba8b6",
+      "17b7ca35",
+      "1c0f3fab",
+      "c780661c",
+      "36058d94",
+      "9310c401",
+      "718ad209"
+    ]
+  }
+}

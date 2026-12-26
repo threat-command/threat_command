@@ -1,0 +1,194 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ],
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.generals.stratos-guns",
+  "description": "Skyward's armed Stratos (2026-12-13): two light guns on one turret, ground targets and drones only. One Stratos (600,600) is ordered at a Kiln Levy 220 east at tick 5 (inside the 237.5 its own Mesh gives the 190-range gun, outside the 190 plain range), at a Kiln Swarm Drone 220 south at tick 350 and at a Kiln Talon 220 west at tick 700. The Levy (140 health) and the drone (90) die; the Talon (150 health) is never hit and no shot leaves the Stratos between ticks 700 and 1000: the gun refuses aircraft. Fails when the gun does not reach its own Mesh radius (the Levy lives), when drones are refused (the drone lives), or when it answers the aircraft (the Talon takes damage or a shot is fired at it).",
+  "seed": 67,
+  "objects": [
+    {
+      "ref": "stratos",
+      "template": "u2050.Stratos",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        820,
+        600
+      ]
+    },
+    {
+      "ref": "drone",
+      "template": "u2050.SwarmDrone",
+      "owner": "b",
+      "pos": [
+        600,
+        820
+      ]
+    },
+    {
+      "ref": "talon",
+      "template": "u2050.Talon",
+      "owner": "b",
+      "pos": [
+        380,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "stratos"
+      ],
+      "target": "levy"
+    },
+    {
+      "tick": 350,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "stratos"
+      ],
+      "target": "drone"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "stratos"
+      ],
+      "target": "talon"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "levy",
+      "min": 0,
+      "max": 0.01,
+      "atTick": 340
+    },
+    {
+      "check": "health",
+      "ref": "drone",
+      "min": 0,
+      "max": 0.01,
+      "atTick": 690
+    },
+    {
+      "check": "health",
+      "ref": "talon",
+      "min": 150,
+      "max": 150,
+      "atTick": 990
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "stratos",
+        "weapon": "u2050.Weapon_StratosGun"
+      },
+      "minTick": 0,
+      "maxTick": 340,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "stratos"
+      },
+      "minTick": 700,
+      "maxTick": 1000,
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d2046ac9",
+      "96dabfe3",
+      "5b151393",
+      "1e8dd78d",
+      "022f3a54",
+      "5a55b7d6",
+      "2735f671",
+      "ca666d09",
+      "8ace988e",
+      "4e4a7fac",
+      "b1c346cf",
+      "9a91ad7d",
+      "8511fed4",
+      "d63f4b2f",
+      "3d136736",
+      "76fb2627",
+      "690c6335",
+      "96667641",
+      "1a3a58a4",
+      "05444f41",
+      "0662f5af",
+      "8bcb1f2e",
+      "02b13bb3",
+      "daaa397e",
+      "52ac23d9",
+      "b9a6336e",
+      "c52a24f2",
+      "76731729",
+      "54a6f263",
+      "362be287",
+      "5189783f",
+      "f3586973",
+      "90fac0bc"
+    ]
+  }
+}

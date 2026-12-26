@@ -1,0 +1,144 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-worker",
+  "description": "WorkerAIUpdate as a dozer on the stock data. BASIS: the stock GLA Barracks costs 500 and takes 10 s = 300 frames; GLA has no power so decision G-S1 (the literal 0/0 energy rule) doubles it: 600 ticks from the first work tick to the last. The 500 is paid at tick 1.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "worker",
+      "template": "zh.GLAInfantryWorker",
+      "owner": "gla",
+      "pos": [
+        200,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker"
+      ],
+      "template": "zh.GLABarracks",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 4500,
+      "atTick": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionBegan"
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLABarracks",
+      "player": "gla",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9d453b2d",
+      "079e1d25",
+      "9ef65454",
+      "a89946e8",
+      "786dcca4",
+      "4c2379c1",
+      "8bb3f842",
+      "68838509",
+      "e392e81b",
+      "d668d1c3",
+      "0266b207",
+      "72ce66e9",
+      "2c6defd0",
+      "4daaf0d1",
+      "b0812675",
+      "e5ce314d",
+      "8a22079f",
+      "efe870ed",
+      "63a08445",
+      "00bc3dad",
+      "85e2f4c4",
+      "b94ee977",
+      "ac27fec4",
+      "36724a15",
+      "f1f3f026",
+      "891b811a",
+      "f1501a58",
+      "519a9205",
+      "923d3c42",
+      "8f49631b",
+      "6c1bcfec",
+      "9e624941",
+      "bb07f229"
+    ]
+  }
+}

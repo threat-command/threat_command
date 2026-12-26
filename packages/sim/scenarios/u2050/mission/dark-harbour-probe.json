@@ -1,0 +1,1302 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.dark-harbour-probe",
+  "description": "Campaign mission 1.5 Dark Harbour (docs/plans/campaign-act1.md, T2b): the committed mission (content/campaign/act1/dark-harbour.json, Easy, Hardlight picked) on Marrowdyke: Argent (a, slot 1, idle) with its Command Hub and Mason, the harbour defences the mission places, and the script player b (Null Directive) with the relay site. `open` starts the fault timer at 30 ticks; at tick 9030 (300 s) the director cuts slot 1's power for 240 s, starts the power and wave timers, spawns the first wave at the machine yard and pans the camera. Run to tick 9300, so the hashes cover the placed defences and relay site, the cut and the first wave's steps. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.marrowdyke",
+    "logicHash": "d2605455fa46c4a5052f53e66565c049c9727d60147b0e41103f67374919b733"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 10000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "am",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        847.76,
+        740.42
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 9300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "dark-harbour",
+    "version": 1,
+    "number": "1.5",
+    "act": 1,
+    "words": "dark-harbour",
+    "map": {
+      "core": "marrowdyke"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "argent",
+        "general": "hardlight",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "script",
+        "faction": "null-directive",
+        "team": 2,
+        "color": 6
+      }
+    ],
+    "areas": [
+      {
+        "id": "harbour",
+        "x": 800,
+        "y": 800,
+        "r": 500
+      },
+      {
+        "id": "dykeWest",
+        "x": 700,
+        "y": 2325,
+        "r": 200
+      },
+      {
+        "id": "dykeEast",
+        "x": 4050,
+        "y": 2325,
+        "r": 200
+      },
+      {
+        "id": "machineYard",
+        "x": 2400,
+        "y": 4100,
+        "r": 300
+      },
+      {
+        "id": "relaySite",
+        "x": 4000,
+        "y": 4000,
+        "r": 350
+      }
+    ],
+    "units": [
+      {
+        "team": "relayGuard",
+        "owner": 2,
+        "at": "relaySite",
+        "units": [
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "wave1",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 4
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Phalanx",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "owner": 2,
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 6
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "prepare",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "hidden"
+      },
+      {
+        "id": "break",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "fault",
+            "seconds": {
+              "easy": 300,
+              "normal": 270,
+              "hard": 240
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "warning",
+            "seconds": {
+              "easy": 255,
+              "normal": 225,
+              "hard": 195
+            }
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "warn",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "warning"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "warn"
+          }
+        ]
+      },
+      {
+        "id": "fault",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "fault"
+          }
+        ],
+        "do": [
+          {
+            "type": "powerCut",
+            "player": 1,
+            "seconds": 240
+          },
+          {
+            "type": "startTimer",
+            "timer": "power",
+            "seconds": 240
+          },
+          {
+            "type": "startTimer",
+            "timer": "w2",
+            "seconds": 60
+          },
+          {
+            "type": "startTimer",
+            "timer": "w3",
+            "seconds": 120
+          },
+          {
+            "type": "startTimer",
+            "timer": "w4",
+            "seconds": 180
+          },
+          {
+            "type": "spawnTeam",
+            "team": "wave1",
+            "at": "machineYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave1",
+            "order": "attackMove",
+            "to": "harbour",
+            "via": [
+              "dykeWest"
+            ]
+          },
+          {
+            "type": "camera",
+            "to": "dykeWest"
+          },
+          {
+            "type": "objective",
+            "id": "prepare",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "fault"
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w2"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave2",
+            "at": "machineYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave2",
+            "order": "attackMove",
+            "to": "harbour",
+            "via": [
+              "dykeEast"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w3"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave3",
+            "at": "machineYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave3",
+            "order": "attackMove",
+            "to": "harbour",
+            "via": [
+              "dykeWest"
+            ]
+          },
+          {
+            "type": "say",
+            "line": "waves"
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w4"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave4",
+            "at": "machineYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave4",
+            "order": "attackMove",
+            "to": "harbour",
+            "via": [
+              "dykeEast"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "power",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "power"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "active"
+          },
+          {
+            "type": "camera",
+            "to": "relaySite"
+          },
+          {
+            "type": "say",
+            "line": "power"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "objective",
+            "id": "break",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "relay"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lastStanding",
+        "when": [
+          {
+            "type": "objective",
+            "id": "break",
+            "is": "active"
+          },
+          {
+            "type": "standing",
+            "team": "relay",
+            "atMost": 1
+          },
+          {
+            "type": "noKills",
+            "player": 1,
+            "forSeconds": 60
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "relay"
+          },
+          {
+            "type": "say",
+            "line": "last"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "warning",
+        "shown": false
+      },
+      {
+        "id": "fault",
+        "shown": true
+      },
+      {
+        "id": "power",
+        "shown": true
+      },
+      {
+        "id": "w2",
+        "shown": false
+      },
+      {
+        "id": "w3",
+        "shown": false
+      },
+      {
+        "id": "w4",
+        "shown": false
+      }
+    ],
+    "objects": [
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.FusionPlant",
+        "at": [
+          1150,
+          700
+        ]
+      },
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.FusionPlant",
+        "at": [
+          1150,
+          950
+        ]
+      },
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.RailBattery",
+        "at": [
+          800,
+          1250
+        ]
+      },
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.RailBattery",
+        "at": [
+          900,
+          1200
+        ]
+      },
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.RailBattery",
+        "at": [
+          1250,
+          800
+        ]
+      },
+      {
+        "team": "defences",
+        "owner": 1,
+        "template": "u2050.Interceptor",
+        "at": [
+          1000,
+          1100
+        ]
+      },
+      {
+        "team": "relay",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          4000,
+          4000
+        ]
+      },
+      {
+        "team": "relay",
+        "owner": 2,
+        "template": "u2050.Fabricator",
+        "at": [
+          4150,
+          4000
+        ]
+      },
+      {
+        "team": "relay",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          3850,
+          4100
+        ]
+      },
+      {
+        "team": "relay",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          4150,
+          4150
+        ]
+      },
+      {
+        "team": "relay",
+        "owner": 2,
+        "template": "u2050.Veto",
+        "at": [
+          3900,
+          3850
+        ]
+      }
+    ],
+    "hash": 1562441883
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b7f44269",
+      "e1904298",
+      "b56a0d61",
+      "32713ba1",
+      "474b41c3",
+      "51d3ce15",
+      "897d50eb",
+      "e1fa6b84",
+      "7655b7b6",
+      "f20ab8f7",
+      "be39e8af",
+      "95b5f881",
+      "21b7d048",
+      "61f61f3d",
+      "3691f3d1",
+      "0348b9fb",
+      "9bd3042e",
+      "136d1a7b",
+      "0310f41f",
+      "ae793237",
+      "a4bdb28d",
+      "4b411a3f",
+      "5104c855",
+      "d8cc7573",
+      "32e88dc1",
+      "08b57fcd",
+      "c673038b",
+      "29639c87",
+      "a9f41c1c",
+      "66c0c178",
+      "d0ba2495",
+      "11fc7f73",
+      "2aff2ac7",
+      "42b5da5b",
+      "882873cd",
+      "047cfebb",
+      "4963d56a",
+      "4cc1149b",
+      "521d49cd",
+      "863de77f",
+      "d6afec79",
+      "ad862c21",
+      "224eb540",
+      "b23e137d",
+      "fc36fbbc",
+      "dc8accc3",
+      "0d7e28b0",
+      "c0c9d017",
+      "3b7df47f",
+      "8ad1ecff",
+      "2c33db80",
+      "75cb0f60",
+      "2a90d596",
+      "e5d1afef",
+      "39285bb1",
+      "77aee214",
+      "d43c9085",
+      "c975ddff",
+      "e5ce8963",
+      "926e4476",
+      "f5567f2b",
+      "6242b582",
+      "0bde5217",
+      "cf64f433",
+      "d1531a65",
+      "d0417937",
+      "3f9644b5",
+      "66e3fb50",
+      "228c4124",
+      "f9a99b6c",
+      "9e051679",
+      "265730f3",
+      "4ec0f741",
+      "bc6a2b75",
+      "834792a7",
+      "bf498eb8",
+      "91bd144b",
+      "d9a55a42",
+      "e981f978",
+      "17a90773",
+      "9bb7b665",
+      "eddce109",
+      "0cda9323",
+      "00012224",
+      "144e4995",
+      "720df53c",
+      "d440123e",
+      "0bdb1dae",
+      "7502ebb4",
+      "b88113ea",
+      "bd1766fa",
+      "a18fa617",
+      "c78a6448",
+      "39e63caa",
+      "5bdc375e",
+      "d21be1dd",
+      "78c57d67",
+      "b0bec948",
+      "4ff12825",
+      "6d445b0b",
+      "644264f9",
+      "b6b4dddd",
+      "0f800b34",
+      "c64399f2",
+      "f6ba4129",
+      "c1d02f1f",
+      "8d450069",
+      "89a82997",
+      "3dec6817",
+      "0f111b40",
+      "51c80de6",
+      "74f96268",
+      "46378cd5",
+      "02fb2493",
+      "df5d9b16",
+      "c5bbc8e1",
+      "15901ae3",
+      "7fbacecd",
+      "341aec16",
+      "83352834",
+      "3367ce46",
+      "aaca0fd8",
+      "ffe162f1",
+      "70f62bd5",
+      "c320fa1f",
+      "a27f7e90",
+      "0a8cf835",
+      "3d67048a",
+      "52d6cbe8",
+      "fa48f6b0",
+      "2ca16092",
+      "a076c56f",
+      "4a608817",
+      "9280a163",
+      "cd1d8639",
+      "ccc39748",
+      "f1bdb359",
+      "8efbfa7d",
+      "0977ccf6",
+      "a7c512cc",
+      "544d01c1",
+      "1ac2b9e9",
+      "6d7da679",
+      "5940d584",
+      "691257b2",
+      "8d42657d",
+      "6e2257bb",
+      "c4147876",
+      "94a228de",
+      "70391553",
+      "d1512686",
+      "e107435a",
+      "d7ab4d4a",
+      "358b6073",
+      "144718d9",
+      "3fbd4899",
+      "986cdd11",
+      "11d5cfd0",
+      "04063b40",
+      "15460d50",
+      "47f99432",
+      "206099a0",
+      "56c1d64e",
+      "f872973e",
+      "b817b6fb",
+      "d69365a6",
+      "7573e832",
+      "7a9bf65c",
+      "8654f4d1",
+      "d8a42d14",
+      "779a49be",
+      "ee47bdb7",
+      "6613254b",
+      "bb1ae0a7",
+      "5b410fc5",
+      "d3fac90f",
+      "c50706e7",
+      "9c51889f",
+      "f769ba82",
+      "4b51078f",
+      "0699503f",
+      "175d3c1c",
+      "c7acfd59",
+      "2080bd6d",
+      "3df15a11",
+      "da74702c",
+      "488fa212",
+      "01f1883f",
+      "48e05781",
+      "b8266348",
+      "228c39ec",
+      "98982557",
+      "98d24c8e",
+      "132b85de",
+      "612a8526",
+      "ccc187bb",
+      "7e451328",
+      "2ff58e85",
+      "d64b4819",
+      "d3aad0f0",
+      "da5d76ac",
+      "870dcc20",
+      "414343ba",
+      "7e45696e",
+      "705467a8",
+      "aa2418ec",
+      "325c6a05",
+      "bfb4b9ea",
+      "b0b888ba",
+      "8cdc8040",
+      "5fb2f1ed",
+      "0b6b4985",
+      "6afc4b51",
+      "577b4dd9",
+      "0db4bf19",
+      "af7ece99",
+      "e4f4e877",
+      "1a58e0d2",
+      "afdf4c2b",
+      "acac7b07",
+      "968fe1e3",
+      "3d959571",
+      "a2ab5b45",
+      "5e925670",
+      "e23a30cd",
+      "b197456d",
+      "9aa1f645",
+      "63f5aa24",
+      "78da6c74",
+      "666a423c",
+      "7f89720f",
+      "d0faee52",
+      "a5478682",
+      "e4856b5a",
+      "5a75838e",
+      "b1085312",
+      "288f9b56",
+      "6ae9e435",
+      "253c90ca",
+      "5d135eb5",
+      "02ba5e45",
+      "f538a730",
+      "7c8f9698",
+      "44e5ca38",
+      "36dd94b6",
+      "2a2028eb",
+      "22b6a673",
+      "463bf7d2",
+      "77c9ae1b",
+      "bf75cca3",
+      "c42dd792",
+      "20d775c0",
+      "0e08dd3d",
+      "c5e01379",
+      "77f12e85",
+      "9c5ceb03",
+      "04f4629f",
+      "f7b9284b",
+      "76105c1d",
+      "fe757234",
+      "d9f33998",
+      "3c1a055b",
+      "230925c2",
+      "9b0864ce",
+      "00daa59f",
+      "38799939",
+      "d8ce0105",
+      "53087719",
+      "49611615",
+      "377ee094",
+      "870d3dd8",
+      "71c41a54",
+      "8d962772",
+      "d0809337",
+      "60c125c6",
+      "41a3e4cd",
+      "7108dfd0",
+      "548a8618",
+      "889244bd",
+      "0bf44ea5",
+      "5cfb6970",
+      "41eabcd6",
+      "2f9a74ae",
+      "38add491",
+      "3fa0c878",
+      "9dc160a7",
+      "a45352d9",
+      "b8f87ca0",
+      "7027ef19",
+      "fe6b22e2",
+      "38ca070c",
+      "6bdd6f07",
+      "e2ff5a36",
+      "4ea70c41",
+      "21c78070",
+      "80ddec47",
+      "a35a525e",
+      "a01eda91",
+      "a887090d",
+      "2bf1f292",
+      "1945b4a1",
+      "ecbe9d57",
+      "5da5a34e",
+      "6ae6eb3e",
+      "7034569d",
+      "7c77fcc8",
+      "f14762e5",
+      "277a83ba",
+      "e2a97929",
+      "0b5c985c"
+    ],
+    "controllers": [
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "ead6d025",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "6547be46",
+      "0eaf13b8",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4",
+      "c164dbc4"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-p0-patriot-powered",
+  "description": "The same Patriot and dozer, with a completed USA power plant (production 5 against the Patriot's 3): no brown-out, nothing is disabled, and the Patriot shoots the dozer (200 hit points, 30 damage a shot, one shot per 15 ticks) dead well inside 300 ticks. Pairs with m5-p0-patriot-unpowered: the only difference between them is the plant.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pat",
+      "template": "fx.Patriot",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Dozer",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 5,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 1
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pat"
+      },
+      "min": 5
+    },
+    {
+      "check": "alive",
+      "ref": "foe",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d36a53ce",
+      "1d28897a",
+      "05209e04",
+      "8e7b6982",
+      "41556159",
+      "7400d250",
+      "939a4771",
+      "0229bce3",
+      "0bfc0734",
+      "cfd14108"
+    ]
+  }
+}

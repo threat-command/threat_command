@@ -1,0 +1,375 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.grid",
+  "description": "Grid (N8): a Null Directive player with the Grid general and one with none (Standard) each have a Core, a Reactor, a Fabricator, Escalation Protocol and $100,000. Both order a Herald, a Stalker, a Mite, a Phalanx and an Auger. Grid builds the Herald (a walking reactor, $600: its supply of 4 makes the grid 4 + 6 + 4 = 14 against Standard's 10) and is refused the Phalanx and the Auger (two notInCommandSet); Standard has no Herald button (one notInCommandSet) and builds the Phalanx ($1,045) and the Auger ($750) at full price ($97,905 left against Grid's $99,100). Every Grid unit has 10 percent less health: Stalker 131 (Standard 145), Mite 54 (60), Herald 135 (150). The Taps, the Blackout and the linked Sentinels of the general are grid-tap, grid-blackout and grid-linked-sentinels. Fails when the Herald is not Grid's alone, when the Phalanx or Auger can be built, or when a unit keeps its full health.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGrid",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1500,
+        660
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Herald",
+      "count": 1,
+      "as": "herald_a"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1,
+      "as": "stalker_a"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Mite",
+      "count": 1,
+      "as": "mite_a"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Phalanx",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Auger",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Herald",
+      "count": 1,
+      "as": "herald_c"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1,
+      "as": "stalker_c"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Mite",
+      "count": 1,
+      "as": "mite_c"
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Phalanx",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Auger",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Herald",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Herald",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Phalanx",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Auger",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Phalanx",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Auger",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 14,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 1000
+    },
+    {
+      "check": "health",
+      "ref": "stalker_a",
+      "min": 130.5,
+      "max": 131.5
+    },
+    {
+      "check": "health",
+      "ref": "stalker_c",
+      "min": 144.5,
+      "max": 145.5
+    },
+    {
+      "check": "health",
+      "ref": "mite_a",
+      "min": 53.5,
+      "max": 54.5
+    },
+    {
+      "check": "health",
+      "ref": "mite_c",
+      "min": 59.5,
+      "max": 60.5
+    },
+    {
+      "check": "health",
+      "ref": "herald_a",
+      "min": 134.5,
+      "max": 135.5
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 99099.5,
+      "max": 99100.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 97904.5,
+      "max": 97905.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ea7cb147",
+      "24acfbba",
+      "0b4fb511",
+      "c40968db",
+      "adcd7853",
+      "d6226368",
+      "e2401643",
+      "e6cfcd26",
+      "b624d162",
+      "742193be",
+      "446f454f",
+      "69e2c05b",
+      "17d952d0",
+      "6c8c9e04",
+      "204b43a2",
+      "5fb509bb",
+      "71f124f6",
+      "7068d9e9",
+      "7f7b201f",
+      "ad1f740d",
+      "c0226cfc",
+      "b0d5acec",
+      "275624ed",
+      "b7447a14",
+      "3110232c",
+      "27cd7032",
+      "9f4add75",
+      "855413cf",
+      "cc78dc27",
+      "f53e8c83",
+      "cbab4ba8",
+      "39350ed0",
+      "98266357"
+    ]
+  }
+}

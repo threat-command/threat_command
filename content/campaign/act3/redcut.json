@@ -1,0 +1,210 @@
+{
+  "schema": "gen.mission/0",
+  "id": "redcut",
+  "version": 1,
+  "number": "3.1",
+  "act": 3,
+  "words": "redcut",
+  "after": ["contagion"],
+  "map": { "core": "redcut" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 10000, "noRushMinutes": 6, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "kiln", "general": "standard", "start": 2, "team": 1 },
+    { "slot": 2, "kind": "ai", "faction": "null-directive", "general": "standard", "start": 4, "team": 2, "level": { "easy": "easy", "normal": "easy", "hard": "hard" } },
+    { "slot": 3, "kind": "script", "faction": "null-directive", "team": 2, "colorOf": 2 }
+  ],
+  "names": { "u2050.obj.SolarTower": "Crusher Head" },
+  "areas": [
+    { "id": "pit", "circle": [1050, 3750, 220] },
+    { "id": "home", "circle": [800, 4000, 450] },
+    { "id": "worksEdge", "circle": [1931, 2869, 250], "shown": true, "name": "Lookout" },
+    { "id": "works", "circle": [2400, 2400, 150] },
+    { "id": "worksRing", "circle": [2400, 2400, 400], "shown": true, "name": "Works" },
+    { "id": "pitGate", "circle": [1900, 925, 150] },
+    { "id": "baseRoad", "circle": [3000, 1800, 350] }
+  ],
+  "units": [
+    {
+      "team": "crowd", "owner": 1, "at": "pit",
+      "units": [ { "template": "u2050.Levy", "count": 12 }, { "template": "u2050.Ram", "count": 2 } ]
+    },
+    {
+      "team": "guards", "owner": 3, "at": "works",
+      "units": [
+        { "template": "u2050.Spindle", "count": { "easy": 3, "normal": 4, "hard": 6 } },
+        { "template": "u2050.Stalker", "count": { "easy": 4, "normal": 6, "hard": 8 } }
+      ]
+    }
+  ],
+  "objects": [
+    { "team": "works", "owner": 0, "template": "u2050.obj.SolarTower", "at": [2170, 2400] },
+    { "team": "works", "owner": 0, "template": "u2050.obj.SolarTower", "at": [2400, 2630] },
+    { "team": "works", "owner": 0, "template": "u2050.obj.SolarTower", "at": [2630, 2400] },
+    { "team": "works", "owner": 0, "template": "u2050.obj.SolarTower", "at": [2400, 2170] }
+  ],
+  "teams": [
+    {
+      "id": "raidA", "owner": 3,
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 10, "hard": 14 } },
+        { "template": "u2050.Spindle", "count": { "easy": 3, "normal": 4, "hard": 6 } }
+      ]
+    },
+    {
+      "id": "raidB", "owner": 3,
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 8, "hard": 14 } },
+        { "template": "u2050.Phalanx", "count": { "easy": 1, "normal": 1, "hard": 3 } }
+      ]
+    },
+    {
+      "id": "frames", "owner": 3,
+      "units": [
+        { "template": "u2050.Stalker", "count": { "easy": 6, "normal": 8, "hard": 12 } },
+        { "template": "u2050.Spindle", "count": { "easy": 2, "normal": 3, "hard": 5 } }
+      ]
+    }
+  ],
+  "timers": [ { "id": "hold", "shown": true }, { "id": "wake", "shown": true }, { "id": "raid", "shown": false }, { "id": "raid2", "shown": false } ],
+  "objectives": [
+    { "id": "hold", "kind": "primary", "start": "active" },
+    { "id": "look", "kind": "optional", "start": "hidden" }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [ { "type": "time", "atLeast": 1 } ],
+      "do": [ { "type": "say", "line": "intro" } ]
+    },
+    {
+      "id": "pull",
+      "when": [ { "type": "time", "atLeast": 20 } ],
+      "do": [
+        { "type": "objective", "id": "look", "state": "active" },
+        { "type": "say", "line": "pull" }
+      ]
+    },
+    {
+      "id": "lookDone",
+      "when": [
+        { "type": "objective", "id": "look", "is": "active" },
+        { "type": "areaHas", "area": "worksEdge", "player": 1, "count": 1 }
+      ],
+      "do": [
+        { "type": "objective", "id": "look", "state": "complete" },
+        { "type": "say", "line": "edge" }
+      ]
+    },
+    {
+      "id": "trade",
+      "when": [ { "type": "time", "atLeast": 50 } ],
+      "do": [ { "type": "say", "line": "trade" } ]
+    },
+    {
+      "id": "firstHead",
+      "when": [ { "type": "owns", "player": 1, "team": "works", "count": 1 } ],
+      "do": [ { "type": "say", "line": "firstHead" } ]
+    },
+    {
+      "id": "warnClaim",
+      "when": [ { "type": "owns", "player": 1, "team": "works", "count": 1 }, { "type": "not", "of": { "type": "flag", "name": "woken" } } ],
+      "do": [
+        { "type": "setFlag", "name": "woken" },
+        { "type": "startTimer", "timer": "wake", "seconds": 30 },
+        { "type": "say", "line": "warn" }
+      ]
+    },
+    {
+      "id": "warnLate",
+      "difficulty": ["easy", "normal"],
+      "when": [ { "type": "time", "atLeast": 690 }, { "type": "not", "of": { "type": "flag", "name": "woken" } } ],
+      "do": [
+        { "type": "setFlag", "name": "woken" },
+        { "type": "startTimer", "timer": "wake", "seconds": 30 },
+        { "type": "say", "line": "warn" }
+      ]
+    },
+    {
+      "id": "warnLateHard",
+      "difficulty": ["hard"],
+      "when": [ { "type": "time", "atLeast": 510 }, { "type": "not", "of": { "type": "flag", "name": "woken" } } ],
+      "do": [
+        { "type": "setFlag", "name": "woken" },
+        { "type": "startTimer", "timer": "wake", "seconds": 30 },
+        { "type": "say", "line": "warn" }
+      ]
+    },
+    {
+      "id": "wakes",
+      "when": [ { "type": "timerDone", "timer": "wake" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "frames", "at": "pitGate" },
+        { "type": "orderTeam", "team": "frames", "order": "attackMove", "to": "home", "via": ["works"] },
+        { "type": "say", "line": "wake" }
+      ]
+    },
+    {
+      "id": "allFour",
+      "when": [ { "type": "owns", "player": 1, "team": "works", "count": 4 } ],
+      "do": [ { "type": "say", "line": "fray" } ]
+    },
+    {
+      "id": "raidOne",
+      "when": [ { "type": "owns", "player": 1, "team": "works", "count": 4 } ],
+      "do": [
+        { "type": "startTimer", "timer": "raid", "seconds": 25 },
+        { "type": "say", "line": "raidWarn" }
+      ]
+    },
+    {
+      "id": "raidOneGoes",
+      "when": [ { "type": "timerDone", "timer": "raid" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "raidA", "at": "pitGate" },
+        { "type": "orderTeam", "team": "raidA", "order": "attackMove", "to": "works" },
+        { "type": "startTimer", "timer": "raid2", "seconds": { "easy": 40, "normal": 60, "hard": 40 } },
+        { "type": "say", "line": "raid" }
+      ]
+    },
+    {
+      "id": "raidTwoGoes",
+      "when": [ { "type": "timerDone", "timer": "raid2" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "raidB", "at": "pitGate" },
+        { "type": "orderTeam", "team": "raidB", "order": "attackMove", "to": "works" },
+        { "type": "say", "line": "raidTwo" }
+      ]
+    },
+    {
+      "id": "baseAttack",
+      "when": [
+        { "type": "owns", "player": 1, "team": "works", "count": 1 },
+        { "type": "areaHas", "area": "baseRoad", "player": 2, "count": 4 }
+      ],
+      "do": [ { "type": "ping", "to": "baseRoad" }, { "type": "say", "line": "baseAttack" } ]
+    },
+    {
+      "id": "won",
+      "when": [
+        { "type": "all", "forSeconds": 120, "timer": "hold", "of": [
+          { "type": "owns", "player": 1, "team": "works", "count": 4, "brokenSay": "holdBrokenHead" },
+          { "type": "areaHas", "area": "worksRing", "player": 1, "count": 12, "brokenSay": "holdBrokenRing" }
+        ] }
+      ],
+      "do": [
+        { "type": "objective", "id": "hold", "state": "complete" },
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    }
+  ]
+}

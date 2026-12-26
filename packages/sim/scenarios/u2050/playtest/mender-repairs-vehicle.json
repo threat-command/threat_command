@@ -1,0 +1,169 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.mender-repairs-vehicle",
+  "description": "Report 20261023-221142 (the Mender does not repair vehicles). An Argent Sabre (240 hit points behind an Aegis shield of 150) and a Warden (145) are each shot by a Kiln Levy until tick 200, then the Levies are removed; the shield soaks the first 150 and the Sabres are hurt below 240 by tick 199. One Sabre and one Warden stand 80 units from a Mender, a second Sabre stands alone. BASIS (docs/components/auto-heal.md R6): the Mender's aura heals every hurt friendly unit within 120 units, vehicles as well as infantry (not structures or aircraft), six hit points a second, so the Sabre beside the Mender regains about 6 a second for the rest of the run and the lone Sabre does not. Fails when the aura is infantry-only again: the Sabre beside the Mender stays where the Levy left it.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "md",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        580,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        580,
+        420
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        500,
+        900
+      ]
+    },
+    {
+      "ref": "lc",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        500,
+        1020
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 200,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "lv"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "lc"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 720
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "sb",
+      "field": "health",
+      "atTick": 199,
+      "min": 100,
+      "max": 239
+    },
+    {
+      "check": "object",
+      "ref": "sb",
+      "field": "health",
+      "atTick": 720,
+      "min": 240,
+      "max": 240
+    },
+    {
+      "check": "object",
+      "ref": "sc",
+      "field": "health",
+      "atTick": 199,
+      "min": 100,
+      "max": 239
+    },
+    {
+      "check": "object",
+      "ref": "sc",
+      "field": "health",
+      "atTick": 720,
+      "min": 100,
+      "max": 239
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "361272a7",
+      "34743710",
+      "14fefec7",
+      "d7f16843",
+      "8bb6f0ab",
+      "9425acbb",
+      "7f46f724",
+      "df32115c",
+      "1e1b513c",
+      "064e76d3",
+      "30e9b951",
+      "d524f609",
+      "0a309746",
+      "6e366bca",
+      "8a5c3726",
+      "9be80595",
+      "f2e90c20",
+      "5b9160b6",
+      "eeb9a159",
+      "99abe226",
+      "03ec4a1b",
+      "6b21509d",
+      "80cdf666",
+      "51e3f7b7"
+    ]
+  }
+}

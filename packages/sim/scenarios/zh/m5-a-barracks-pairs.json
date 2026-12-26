@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-a-barracks-pairs",
+  "description": "WP-A quantity modifier and queue-exit delay on the stock ruleset (needs gen.rules/2). A completed China barracks and power plant; train one Red Guard. BASIS (stock INI): Red Guard 300 money and 10 s = 300 frames; ChinaBarracks has QuantityModifier ChinaInfantryRedguard 2 and ExitDelay 300 ms = 9 ticks (no InitialBurst, so 0); one queue entry, 300 withdrawn, the first Red Guard leaves on frame 300 (productionStarted at tick 1 to unitProduced at tick 300 is 299 ticks) and the second 9 ticks later, tick 309.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 1000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bar",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "train",
+      "objects": [
+        "bar"
+      ],
+      "template": "zh.ChinaInfantryRedguard",
+      "as": "rg"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "china",
+      "is": 700,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 299,
+      "max": 299
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaInfantryRedguard",
+      "min": 0,
+      "max": 0,
+      "atTick": 299
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaInfantryRedguard",
+      "min": 1,
+      "max": 1,
+      "atTick": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaInfantryRedguard",
+      "min": 1,
+      "max": 1,
+      "atTick": 308
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaInfantryRedguard",
+      "min": 2,
+      "max": 2,
+      "atTick": 309
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "912aec94",
+      "49ec58dc",
+      "1ed7017a",
+      "2b28b814",
+      "e3d5c07d",
+      "faeb5016",
+      "62ef0c75",
+      "83a0d824",
+      "020b016c",
+      "8ceace88",
+      "d0799aaf",
+      "82672be3",
+      "4aeee76f"
+    ]
+  }
+}

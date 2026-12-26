@@ -1,0 +1,267 @@
+{
+  "schema": "gen.mission/0",
+  "id": "firebreak", "version": 1, "number": "3.4", "act": 3, "words": "firebreak",
+  "after": ["redcut"],
+  "map": { "core": "brightmesa" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 6000, "noRushMinutes": 11, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "kiln", "general": "firestorm", "start": 1, "team": 1 },
+    { "slot": 2, "kind": "ai", "faction": "null-directive", "general": "standard", "start": 4, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } },
+    { "slot": 3, "kind": "script", "faction": "null-directive", "team": 2, "colorOf": 2 }
+  ],
+  "areas": [
+    {"id": "camp", "circle": [3000, 1150, 150]},
+    {"id": "yard", "circle": [3000, 3000, 150]},
+    {"id": "ruin1", "circle": [2667, 2387, 110], "shown": true, "name": "SW block"},
+    {"id": "ruin2", "circle": [3364, 2405, 110], "shown": true, "name": "SE block"},
+    {"id": "ruin3", "circle": [3698, 3018, 110], "shown": true, "name": "E block"},
+    {"id": "ruin4", "circle": [3333, 3613, 110], "shown": true, "name": "NE block"},
+    {"id": "ruin5", "circle": [2636, 3595, 110], "shown": true, "name": "NW block"},
+    {"id": "ruin6", "circle": [2302, 2982, 110], "shown": true, "name": "W block"},
+    {"id": "guard3", "circle": [3478, 3012, 90]},
+    {"id": "guard4", "circle": [3228, 3420, 90]},
+    {"id": "guard5", "circle": [2751, 3407, 90]},
+    {"id": "guard6", "circle": [2522, 2988, 90]}
+  ],
+  "units": [
+    {
+      "team": "strike", "owner": 1, "at": "camp",
+      "units": [ { "template": "u2050.Brand", "count": 6 }, { "template": "u2050.Ember", "count": 4 } ]
+    },
+    {
+      "team": "guard3", "owner": 3, "at": "guard3",
+      "units": [ { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 10, "hard": 12 } }, { "template": "u2050.Spindle", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Phalanx", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Mandate", "count": { "easy": 2, "normal": 3, "hard": 4 } } ]
+    },
+    {
+      "team": "guard4", "owner": 3, "at": "guard4",
+      "units": [ { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 10, "hard": 12 } }, { "template": "u2050.Spindle", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Phalanx", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Mandate", "count": { "easy": 2, "normal": 3, "hard": 4 } } ]
+    },
+    {
+      "team": "guard5", "owner": 3, "at": "guard5",
+      "units": [ { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 10, "hard": 12 } }, { "template": "u2050.Spindle", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Phalanx", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Mandate", "count": { "easy": 2, "normal": 3, "hard": 4 } } ]
+    },
+    {
+      "team": "guard6", "owner": 3, "at": "guard6",
+      "units": [ { "template": "u2050.Stalker", "count": { "easy": 8, "normal": 10, "hard": 12 } }, { "template": "u2050.Spindle", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Phalanx", "count": { "easy": 4, "normal": 5, "hard": 6 } }, { "template": "u2050.Mandate", "count": { "easy": 2, "normal": 3, "hard": 4 } } ]
+    }
+  ],
+  "objects": [
+    { "team": "block1", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2667, 2387] },
+    { "team": "block1", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2667, 2387], "later": true },
+    { "team": "block2", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3364, 2405] },
+    { "team": "block2", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3364, 2405], "later": true },
+    { "team": "block3", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3698, 3018] },
+    { "team": "block3", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3698, 3018], "later": true },
+    { "team": "block4", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3333, 3613] },
+    { "team": "block4", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [3333, 3613], "later": true },
+    { "team": "block5", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2636, 3595] },
+    { "team": "block5", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2636, 3595], "later": true },
+    { "team": "block6", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2302, 2982] },
+    { "team": "block6", "owner": 0, "template": "u2050.garrison.CivWarehouse", "at": [2302, 2982], "later": true }
+  ],
+  "teams": [
+    { "id": "crew1", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] },
+    { "id": "crew2", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] },
+    { "id": "crew3", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] },
+    { "id": "crew4", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] },
+    { "id": "crew5", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] },
+    { "id": "crew6", "owner": 3, "units": [ { "template": "u2050.Assembler", "count": { "easy": 2, "normal": 2, "hard": 3 } } ] }
+  ],
+  "timers": [ { "id": "online", "shown": true }, { "id": "rebuild1", "shown": true }, { "id": "rebuild2", "shown": true }, { "id": "rebuild3", "shown": true }, { "id": "rebuild4", "shown": true }, { "id": "rebuild5", "shown": true }, { "id": "rebuild6", "shown": true } ],
+  "objectives": [ { "id": "burn", "kind": "primary", "start": "active" } ],
+  "triggers": [
+    {
+      "id": "open",
+      "difficulty": ["easy"],
+      "when": [ {"type": "time", "atLeast": 1} ],
+      "do": [
+        {"type": "startTimer", "timer": "online", "seconds": 960},
+        {"type": "say", "line": "intro"}
+      ]
+    },
+    {
+      "id": "openNormal",
+      "difficulty": ["normal"],
+      "when": [ {"type": "time", "atLeast": 1} ],
+      "do": [
+        {"type": "startTimer", "timer": "online", "seconds": 900},
+        {"type": "say", "line": "intro"}
+      ]
+    },
+    {
+      "id": "openHard",
+      "difficulty": ["hard"],
+      "when": [ {"type": "time", "atLeast": 1} ],
+      "do": [
+        {"type": "startTimer", "timer": "online", "seconds": 840},
+        {"type": "say", "line": "intro"}
+      ]
+    },
+    {
+      "id": "pull",
+      "when": [ {"type": "time", "atLeast": 30} ],
+      "do": [
+        {"type": "say", "line": "pull"}
+      ]
+    },
+    {
+      "id": "fire",
+      "when": [ {"type": "time", "atLeast": 150} ],
+      "do": [
+        {"type": "say", "line": "fire"}
+      ]
+    },
+    {
+      "id": "firstDown",
+      "when": [ {"type": "atLeast", "count": 1, "of": [{"type": "teamDestroyed", "team": "block1"}, {"type": "teamDestroyed", "team": "block2"}, {"type": "teamDestroyed", "team": "block3"}, {"type": "teamDestroyed", "team": "block4"}, {"type": "teamDestroyed", "team": "block5"}, {"type": "teamDestroyed", "team": "block6"}]} ],
+      "do": [
+        {"type": "say", "line": "firstDown"}
+      ]
+    },
+    {
+      "id": "twoDown",
+      "when": [ {"type": "atLeast", "count": 2, "of": [{"type": "teamDestroyed", "team": "block1"}, {"type": "teamDestroyed", "team": "block2"}, {"type": "teamDestroyed", "team": "block3"}, {"type": "teamDestroyed", "team": "block4"}, {"type": "teamDestroyed", "team": "block5"}, {"type": "teamDestroyed", "team": "block6"}]} ],
+      "do": [
+        {"type": "say", "line": "twoDown"}
+      ]
+    },
+    {
+      "id": "repairs",
+      "when": [ {"type": "time", "atLeast": 420} ],
+      "do": [
+        {"type": "say", "line": "repairs"}
+      ]
+    },
+    {
+      "id": "crew1",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block1"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew1", "at": "yard"},
+        {"type": "orderTeam", "team": "crew1", "order": "move", "to": "ruin1"}
+      ]
+    },
+    {
+      "id": "crew2",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block2"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew2", "at": "yard"},
+        {"type": "orderTeam", "team": "crew2", "order": "move", "to": "ruin2"}
+      ]
+    },
+    {
+      "id": "crew3",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block3"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew3", "at": "yard"},
+        {"type": "orderTeam", "team": "crew3", "order": "move", "to": "ruin3"}
+      ]
+    },
+    {
+      "id": "crew4",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block4"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew4", "at": "yard"},
+        {"type": "orderTeam", "team": "crew4", "order": "move", "to": "ruin4"}
+      ]
+    },
+    {
+      "id": "crew5",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block5"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew5", "at": "yard"},
+        {"type": "orderTeam", "team": "crew5", "order": "move", "to": "ruin5"}
+      ]
+    },
+    {
+      "id": "crew6",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "teamDestroyed", "team": "block6"} ],
+      "do": [
+        {"type": "spawnTeam", "team": "crew6", "at": "yard"},
+        {"type": "orderTeam", "team": "crew6", "order": "move", "to": "ruin6"}
+      ]
+    },
+    {
+      "id": "crewsOut",
+      "when": [ {"type": "time", "atLeast": 420}, {"type": "atLeast", "count": 1, "of": [{"type": "teamDestroyed", "team": "block1"}, {"type": "teamDestroyed", "team": "block2"}, {"type": "teamDestroyed", "team": "block3"}, {"type": "teamDestroyed", "team": "block4"}, {"type": "teamDestroyed", "team": "block5"}, {"type": "teamDestroyed", "team": "block6"}]} ],
+      "do": [
+        {"type": "camera", "to": "yard"},
+        {"type": "say", "line": "crews"}
+      ]
+    },
+    {
+      "id": "rebuild1",
+      "when": [ {"type": "areaHas", "area": "ruin1", "team": "crew1", "count": 1, "forSeconds": 30, "timer": "rebuild1"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block1"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "rebuild2",
+      "when": [ {"type": "areaHas", "area": "ruin2", "team": "crew2", "count": 1, "forSeconds": 30, "timer": "rebuild2"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block2"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "rebuild3",
+      "when": [ {"type": "areaHas", "area": "ruin3", "team": "crew3", "count": 1, "forSeconds": 30, "timer": "rebuild3"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block3"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "rebuild4",
+      "when": [ {"type": "areaHas", "area": "ruin4", "team": "crew4", "count": 1, "forSeconds": 30, "timer": "rebuild4"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block4"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "rebuild5",
+      "when": [ {"type": "areaHas", "area": "ruin5", "team": "crew5", "count": 1, "forSeconds": 30, "timer": "rebuild5"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block5"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "rebuild6",
+      "when": [ {"type": "areaHas", "area": "ruin6", "team": "crew6", "count": 1, "forSeconds": 30, "timer": "rebuild6"} ],
+      "do": [
+        {"type": "placeObjects", "team": "block6"},
+        {"type": "say", "line": "rebuilt"}
+      ]
+    },
+    {
+      "id": "won",
+      "when": [ {"type": "atLeast", "count": 4, "of": [{"type": "teamDestroyed", "team": "block1"}, {"type": "teamDestroyed", "team": "block2"}, {"type": "teamDestroyed", "team": "block3"}, {"type": "teamDestroyed", "team": "block4"}, {"type": "teamDestroyed", "team": "block5"}, {"type": "teamDestroyed", "team": "block6"}]} ],
+      "do": [
+        {"type": "objective", "id": "burn", "state": "complete"},
+        {"type": "say", "line": "won"},
+        {"type": "end", "result": "win"}
+      ]
+    },
+    {
+      "id": "farmOnline",
+      "when": [ {"type": "timerDone", "timer": "online"} ],
+      "do": [
+        {"type": "objective", "id": "burn", "state": "failed"},
+        {"type": "say", "line": "online"},
+        {"type": "end", "result": "lose"}
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ {"type": "playerDefeated", "player": 1} ],
+      "do": [
+        {"type": "say", "line": "lost"},
+        {"type": "end", "result": "lose"}
+      ]
+    }
+  ]
+}

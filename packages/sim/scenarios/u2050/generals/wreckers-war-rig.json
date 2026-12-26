@@ -1,0 +1,235 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.wreckers-war-rig",
+  "description": "Wreckers' War Rig (F11; it was the Aggressive mode's FI-5f run): the Rig carries a scrap cannon, collects scrap from wrecks it drives past, and fits kits in the field. A Kiln Ram (b) is destroyed at tick 2 and leaves a wreck holding a quarter of its cost (object 6, the sixth: the five placed objects come first) at (600, 540). The War Rig (a) is driven to (640, 500) at tick 10; with no order to gather it takes 20 scrap a second from the wreck within 60 of its edge, until the wreck is empty and gone, paying half the scrap as money (salvage). A Fray Partisan (b) at (760, 500), 120 from where the Rig stops, is engaged on its own by the Rig's scrap cannon, which kills it (the Partisan carries a small-arms rifle and loses). At tick 900 a Rattler (a) at (1500, 900), far outside 150 of any Chop Shop or War Rig, is ordered to fit the Weld Rig and the order is refused (one commandRejected, scrap unchanged); at tick 910 a Rattler (a) 40 from the Rig is fitted (80 scrap spent; the Weld Rig adds no health, so it stays at 220, as the far one does). Fails when the Rig collects nothing, when its cannon does not kill the Partisan, when the kit fits far from a Rig or Chop Shop, or when the kit does not fit beside the Rig. The Fray player holds the Wreckers general, so the scrap is worth 30 percent more (scrap.yield 1.3) and a kit costs a third less (kit.cost 0.67): the 157 scrap bank as 204 (15 sweeps of 10 scrap bank 13 each and pay 6 money each, floored per take, and the last 7 bank 9 and pay 4: 105 money), and the Weld Rig costs 54 of 80, so 204 - 54 = 150 scrap is left.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralWreckers"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "rig",
+      "template": "u2050.WarRig",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        600,
+        540
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "foe",
+      "template": "u2050.Partisan",
+      "owner": "b",
+      "pos": [
+        760,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "near",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        600,
+        460
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        1500,
+        900
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "rig"
+      ],
+      "to": [
+        640,
+        500
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "far"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    },
+    {
+      "tick": 910,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "near"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    }
+  ],
+  "run": {
+    "maxTicks": 960
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 204,
+      "atTick": 899
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 94,
+      "atTick": 899
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0,
+      "atTick": 899
+    },
+    {
+      "check": "alive",
+      "ref": "foe",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "rig",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 900,
+      "maxTick": 905
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "health",
+      "min": 219.99,
+      "max": 220.01
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 150
+    },
+    {
+      "check": "object",
+      "ref": "near",
+      "field": "health",
+      "min": 219.99,
+      "max": 220.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7d317443",
+      "4408f87f",
+      "2949907c",
+      "38b58513",
+      "e9294186",
+      "7476d6f7",
+      "7c343951",
+      "d1e10e18",
+      "96c192bd",
+      "12df99b7",
+      "b39420fb",
+      "4163e186",
+      "d3cf4b6c",
+      "50c0ae9c",
+      "95f7ad25",
+      "d2855b9d",
+      "ab77f5f9",
+      "a92e9529",
+      "c628bd86",
+      "b3682183",
+      "60e49944",
+      "61c6f3c5",
+      "a27af18a",
+      "96bf06e7",
+      "a4c2d527",
+      "15f8b371",
+      "3f5ed6b0",
+      "af1cb6eb",
+      "e64255a3",
+      "67cbdf5a",
+      "f612edb6",
+      "1fe55ec8"
+    ]
+  }
+}

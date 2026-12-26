@@ -1,0 +1,159 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-war-rig-plow",
+  "description": "Fray War Rig, card C3 (the Plow on a War Rig): a Kiln Ram is destroyed at tick 5 and leaves a wreck of 157 scrap (object 5). The Tinker (a) gathers it (the only scrap source here). At tick 700 the War Rig (a), 60 from the Tinker, is fitted with the Plow (80 scrap; 77 left). Nothing fires on it here: the check is the fit and its price.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 131,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rig",
+      "template": "u2050.WarRig",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ferry",
+      "template": "u2050.Ferry",
+      "owner": "b",
+      "pos": [
+        500,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#5"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rig"
+      ],
+      "kit": "u2050.Upgrade_Plow"
+    }
+  ],
+  "run": {
+    "maxTicks": 820
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 77,
+      "atTick": 710
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3e1dc7d5",
+      "88ae9786",
+      "91318c04",
+      "2157a6cc",
+      "3e4b4a3b",
+      "6d081dab",
+      "6df1a2a2",
+      "29662b2d",
+      "2db75a87",
+      "6e17fc77",
+      "e3258b4f",
+      "10dee282",
+      "930a74ba",
+      "7039e514",
+      "d66fa8e4",
+      "f14bc95d",
+      "7bed170a",
+      "710ec14c",
+      "84e96067",
+      "f556029c",
+      "0bc02e43",
+      "65b2257e",
+      "7146b92b",
+      "9f822f90",
+      "c9044351",
+      "b915c26f",
+      "b6137623"
+    ]
+  }
+}

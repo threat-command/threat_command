@@ -1,0 +1,249 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-b-chinook-loop",
+  "description": "A USA supply center and a supply dock 600 units away; a Chinook (8 boxes, center delay 2900 ms = 87 ticks, warehouse delay 1200 ms = 36 ticks) is sent to the dock once at tick 1 and then harvests on its own. Every delivery is 8 x 75 = 600; boxes come 36 ticks apart. After the player owns Upgrade_AmericaSupplyLines (granted at tick 1300, after the first delivery of each of the two Chinooks and before the second) each delivery is 600 + 60 = 660. The center unloads 87 ticks after the Chinook reaches the dock point; from being admitted that is 87 plus the short flight inside (the real model's bones add the short flight from the entry bone to the dock point). REAL DATA, MERGED ENGINE: the USA Supply Center brings its own free Chinook (WP-C one-shot spawn through the exit slot, which starts it gathering), so two Chinooks work the dock: each makes one 600 delivery before the upgrade at tick 1300, hence 2 deliveries of 600 (the upgrade was at tick 1200 until the Chinooks came down to a hover at the dock: the second Chinook's first delivery moved from before it to tick 1275) (it was 1 with the interim single-Chinook config).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "zh.AmericaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "zh.SupplyDock",
+      "owner": "usa",
+      "pos": [
+        800,
+        300
+      ]
+    },
+    {
+      "ref": "chinook",
+      "template": "zh.AmericaVehicleChinook",
+      "owner": "usa",
+      "pos": [
+        260,
+        300,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "dock",
+      "objects": [
+        "chinook"
+      ],
+      "target": "dock"
+    },
+    {
+      "tick": 1300,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "center"
+      ],
+      "upgrade": "zh.Upgrade_AmericaSupplyLines",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 2200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaVehicleChinook"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 600
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 660
+      },
+      "min": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 1
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 2
+        }
+      },
+      "min": 36,
+      "max": 36
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 7
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 8
+        }
+      },
+      "min": 36,
+      "max": 36
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "center"
+        }
+      },
+      "to": {
+        "event": "supplyDelivered"
+      },
+      "min": 87,
+      "max": 127
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e885b5c9",
+      "b6134e0d",
+      "c19280fb",
+      "536e0c8a",
+      "39c79ead",
+      "a7ebc674",
+      "a77bc50f",
+      "f534f071",
+      "4ddae617",
+      "11033508",
+      "324db960",
+      "4c91d02a",
+      "83a46b2f",
+      "affd4f60",
+      "23984155",
+      "b7b1db0e",
+      "e81ae00b",
+      "3393b070",
+      "7930aa17",
+      "92d7d438",
+      "744ac4a9",
+      "adc8ad3f",
+      "8049cdb8",
+      "24fc3af5",
+      "c0116350",
+      "2be75219",
+      "787e0484",
+      "ea079451",
+      "da625005",
+      "c2e0b709",
+      "cbb45c5a",
+      "51701d69",
+      "44b9758d",
+      "34a9b063",
+      "a3b9ff9d",
+      "35263e26",
+      "d9b0c9e1",
+      "838af5e1",
+      "a410927f",
+      "fa302909",
+      "8c8fc79e",
+      "31541e07",
+      "59f2b5a0",
+      "52c8a35a",
+      "a17b2210",
+      "1b2f8396",
+      "f142964b",
+      "883aa2d9",
+      "6a2bcdb6",
+      "c88746dd",
+      "debcef76",
+      "db395925",
+      "4a570813",
+      "d2284cea",
+      "2156a9a6",
+      "5fb21ddf",
+      "be6190d0",
+      "d3b7282b",
+      "b55a30a1",
+      "a62ec8f9",
+      "e8930c21",
+      "ddb3ff41",
+      "f75c6a00",
+      "cc9a7840",
+      "c3fbd263",
+      "aa12fcdf",
+      "765e6a0c",
+      "76f3bc96",
+      "0daed37e",
+      "009fd7e6",
+      "c931b8da",
+      "cde6fcfd",
+      "94619dac"
+    ]
+  }
+}

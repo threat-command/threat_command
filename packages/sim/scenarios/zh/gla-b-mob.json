@@ -1,0 +1,94 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-mob",
+  "description": "The Angry Mob nexus on the real data. BASIS: SpawnNumber 10, InitialBurst 5, exit delay 5000 ms = 150 ticks: 5 members at once, then one every 150 ticks (budding), 10 in all by tick 765. The members are 6 templates, counted by the nexus's own slaves.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nexus",
+      "template": "zh.GLAInfantryAngryMobNexus",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 870
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 11
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "50771cd4",
+      "040bf0f0",
+      "58d9fce1",
+      "1979e383",
+      "fd219c28",
+      "6b0a0713",
+      "ac9be160",
+      "4635fdea",
+      "2697c401",
+      "a157adce",
+      "5ff1f3d6",
+      "200ff66f",
+      "8cc22160",
+      "4dc4ca0b",
+      "180d61e2",
+      "aff2c51d",
+      "a7d8183d",
+      "a27a2a68",
+      "eccb3de0",
+      "9d0291f3",
+      "ffee101e",
+      "641d133d",
+      "40306ed7",
+      "8d3cbe55",
+      "cca2fa7c",
+      "912cad1a",
+      "8c87117f",
+      "e6bca829",
+      "886481b5"
+    ]
+  }
+}

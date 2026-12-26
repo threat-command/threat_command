@@ -1,0 +1,128 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-tunnel-heal",
+  "description": "The tunnel heals its network (EA TunnelTracker::healObject, TimeForFullHeal 5,000 ms = 150 ticks). BASIS: fxgb.Wounded has 100 max HP and starts at 1 HP, one tunnel stands. It is ordered in at tick 2, walks 40 units (1 a tick, boards when it has come to a stop beside the footprint) and is inside by tick 40 at the latest, not yet at tick 8: entry tick E is between 8 and 40. From E on it gains 100/150 = 0.667 HP a tick: at tick 104 it has 1 + 0.667 x (104 - E), which for E in 8..40 is 43.7 to 64.7; at tick 130, 61.0 to 82.0 (less than full either way); and 150 ticks after E at the latest, tick 190, it is full.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t",
+      "template": "fxgb.Tunnel",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "w",
+      "template": "fxgb.Wounded",
+      "owner": "gla",
+      "pos": [
+        60,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "w"
+      ],
+      "target": "t"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "w",
+      "in": "tunnels",
+      "is": false,
+      "atTick": 8
+    },
+    {
+      "check": "contained",
+      "ref": "w",
+      "in": "tunnels",
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "w",
+      "field": "health",
+      "is": 1,
+      "atTick": 8
+    },
+    {
+      "check": "object",
+      "ref": "w",
+      "field": "health",
+      "min": 43,
+      "max": 65,
+      "atTick": 104
+    },
+    {
+      "check": "object",
+      "ref": "w",
+      "field": "health",
+      "min": 61,
+      "max": 82.5,
+      "atTick": 130
+    },
+    {
+      "check": "object",
+      "ref": "w",
+      "field": "health",
+      "is": 100,
+      "atTick": 195
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ac9a0e22",
+      "05c104da",
+      "3bb694c8",
+      "4ccc7ce9",
+      "63f849db",
+      "3187f8a2"
+    ]
+  }
+}

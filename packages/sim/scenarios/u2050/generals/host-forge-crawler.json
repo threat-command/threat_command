@@ -1,0 +1,185 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.host-forge-crawler",
+  "description": "The Forge Crawler (K12): a mobile factory of a Kiln with the Host general. The Assembly Plant and the Drill Yard stand at (600, 500) and (600, 700); the Crawler stands 1500 east of them at (2100, 500). Player a orders a Ram and a Breaker at the Crawler (and one Ram at the Assembly Plant, the control): both come out of the Crawler's rear and stand within 80 of it (about 1500 from the plant), and the plant's Ram comes out beside the plant. Fails when the Crawler builds nothing and when the units appear anywhere but at the Crawler.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 3000,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHost"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "plant",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "yard",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        600,
+        700
+      ]
+    },
+    {
+      "ref": "crawler",
+      "template": "u2050.ForgeCrawler",
+      "owner": "a",
+      "pos": [
+        2100,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "crawler"
+      ],
+      "template": "u2050.Ram",
+      "as": "ramC"
+    },
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "plant"
+      ],
+      "template": "u2050.Ram",
+      "as": "ramP"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "crawler"
+      ],
+      "template": "u2050.Breaker",
+      "as": "breakerC"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "ramC",
+      "near": [
+        2100,
+        500
+      ],
+      "within": 80
+    },
+    {
+      "check": "position",
+      "ref": "breakerC",
+      "near": [
+        2100,
+        500
+      ],
+      "within": 60
+    },
+    {
+      "check": "position",
+      "ref": "ramP",
+      "near": [
+        600,
+        500
+      ],
+      "within": 120
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4dd845e2",
+      "71591082",
+      "0af8790d",
+      "e9b79e10",
+      "ea8e2166",
+      "d9b9eee4",
+      "208a9e63",
+      "5ba37835",
+      "878ee554",
+      "a4fa4a0a",
+      "cce8b63c",
+      "f7296abe",
+      "7ea672fc",
+      "caa34e46",
+      "a602d027",
+      "03701dea",
+      "4310f382",
+      "c6326d01",
+      "f0cefd30",
+      "1f598383",
+      "a6ee2a2b",
+      "4eef1a42",
+      "5828ff37",
+      "c1bb88fb",
+      "8152226d",
+      "7dfba0dd",
+      "6e49358d",
+      "2e517dbb",
+      "07f7b01d",
+      "3285a68a",
+      "27889bfb",
+      "ba6a2400",
+      "c96372c9",
+      "a86f8cc2",
+      "5c3ac8e3",
+      "03495ff9",
+      "51bfef9d",
+      "5d8ddaac",
+      "2d20a357",
+      "256ad997",
+      "196ae6ce",
+      "d6c6380f",
+      "191cdfed",
+      "db5f5a57",
+      "d11001c5",
+      "b7ca376f",
+      "b0a862ed",
+      "0694cdbf",
+      "6e04b621",
+      "699f02ff"
+    ]
+  }
+}

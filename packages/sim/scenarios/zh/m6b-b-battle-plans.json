@@ -1,0 +1,221 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-battle-plans",
+  "description": "Battle plans on a real USA Strategy Center (battlePlan: each plan animation 7,000 ms = 210 ticks, HoldTheLinePlanArmorDamageScalar 0.9, BattlePlanChangeParalyzeTime 5,000 ms = 150 ticks). The center chooses Hold the Line at tick 1; the plan is active 210 ticks later. A China Red Guard (RedguardMachineGun: 15 smallArms per 1,000 ms = 30 ticks, range 100; HumanArmor takes 100 percent of smallArms) shoots a Ranger from tick 5 to tick 100 (before the plan is active): every hit is 15. A second Red Guard (200 away, it walks into range) is ordered at the first Ranger at tick 215 (the plan is active): every hit is 15 x 0.9 = 13.5. At tick 520 the center changes to Bombardment: the pack starts at once and the Hold the Line bonus ends, so the hits after tick 520 are 15 again and the members are paralysed for 150 ticks from the start of the pack: the Ranger is disabled at 600 and free at 690 (520 + 150 = 670). INDEPENDENT BASIS: docs/components/battle-plans.md R1, R3, R6 (EA BattlePlanUpdate.cpp 322-403, Player.cpp 3406-3640): the player's plan counts only while ACTIVE; a member takes damage x the scalar; packing paralyses members for 150 ticks from the start of the pack.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "centre",
+      "template": "zh.AmericaStrategyCenter",
+      "owner": "usa",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        700,
+        900
+      ]
+    },
+    {
+      "ref": "e2",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        740,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "battlePlan",
+      "objects": [
+        "centre"
+      ],
+      "plan": "holdTheLine"
+    },
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "e2"
+      ],
+      "target": "r2"
+    },
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "e2"
+      ]
+    },
+    {
+      "tick": 215,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "e1"
+      ],
+      "target": "r1"
+    },
+    {
+      "tick": 520,
+      "player": "usa",
+      "type": "battlePlan",
+      "objects": [
+        "centre"
+      ],
+      "plan": "bombardment"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r2",
+        "amount": 15
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r2",
+        "amount": 13.5
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r1",
+        "amount": 13.5
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r1",
+        "amount": 15
+      },
+      "min": 2
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 510
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 690
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "207dd3eb",
+      "3e1be507",
+      "f60332ad",
+      "b4d18aa4",
+      "9f70368d",
+      "f2c58b07",
+      "2bd03b1f",
+      "e448ee47",
+      "7e7e9253",
+      "c17ec98d",
+      "06b49dbb",
+      "ba0f8ba1",
+      "27dd873c",
+      "ccaef355",
+      "7691b339",
+      "3461aa70",
+      "a7151d43",
+      "1d9cf24a",
+      "1d202a23",
+      "202e6255",
+      "b450c1e5",
+      "99caff49",
+      "d982dfc0"
+    ]
+  }
+}

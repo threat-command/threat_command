@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.conductor-turret-corner",
+  "description": "solar.io's pilot report 20261025-191210, rebuilt from his own game (replayed on the pilot build to tick 27372, world hash 11aa3d03 as reported): the only unit near is one Conductor, among Interceptors and a supply dock, and for 700 ticks it stood 'moving' at about (3810, 3147), never nearer to its goal. The coordinates here are his moved by (-3400, -2900), a whole number of cells, so every footprint falls on the same cells. The Conductor starts where his last move order began, (390, 180), and is ordered to (390, 296). Its route runs between Interceptor t2 (395, 234) and t3 (429, 260) through the nodes (420.5, 230.5), (410.5, 240.5) and (400.5, 250.5); the step between the last two crosses the corner of the cell (400..410, 240..250), which t2's footprint (386.8..402.8, 226.1..242.1) touches by 2.8 units. That cell is an obstacle cell, and before the fix the locomotor pushed the unit out of it on every tick, to the free cell on the other side, against the route (backOntoTerrain), so the walk to the next node never finished: it hovered at (410, 247) for ever. No other unit is involved (the earlier unwedge cannot release it). Now a 2050 unit whose centre is in an obstacle cell, outside the footprint that made it, is left there when the push-out would lead away from the point it steers to: it must be at (390, 296) by tick 360 (the route is 140 units at 1.13 a tick, so about 125 ticks, and the order is given at tick 40; the unfixed run is 52 away from it at its closest). Fails when the push-out is back (locomotion.ts, standsInObstacleCells).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "co",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        390.2324496403453,
+        180.3305245362826
+      ],
+      "yawDeg": -129.59
+    },
+    {
+      "ref": "dock",
+      "template": "u2050.SupplyDock",
+      "owner": "a",
+      "pos": [
+        404,
+        138
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        364.26184503321474,
+        229.81562062053217
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        394.7722944495622,
+        234.05669439942267
+      ]
+    },
+    {
+      "ref": "t3",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        429.37043141826734,
+        260.25938447886347
+      ]
+    },
+    {
+      "ref": "t4",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        463.68030730696,
+        279.9373316284132
+      ]
+    },
+    {
+      "ref": "t5",
+      "template": "u2050.Interceptor",
+      "owner": "a",
+      "pos": [
+        492.29078780202326,
+        318.4634093642644
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "c",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "co"
+      ],
+      "to": [
+        389.5586637383103,
+        296.1258160458046
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "co",
+      "near": [
+        389.5586637383103,
+        296.1258160458046
+      ],
+      "within": 15,
+      "byTick": 360
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3e171591",
+      "a7ed8189",
+      "523cbcc3",
+      "b504a441",
+      "c7c055c9",
+      "203dff1f",
+      "e85ca7f2",
+      "1c67e706",
+      "2ede36df",
+      "6227be4d",
+      "ed1df314",
+      "3c6cd6e4",
+      "6adaa91d"
+    ]
+  }
+}

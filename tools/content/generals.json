@@ -1,0 +1,405 @@
+{
+  "schema": "gen.generals/0",
+  "note": "The generals of the 2050 game (docs/plans/2050-generals-build.md): each is a player upgrade granted at tick 0 that adds units, removes units and tilts the faction. Standard is not an entry: it is the faction with none. `npm run content -- build` compiles this file into the rules pack (tools/content/build-generals.ts); `content/games/2050.json` setup.generals is the lobby's copy of each general's key, faction, label and upgrade, and `check` fails when they disagree. An entry is added by one general only. `cards` is the library of promotion cards (a power, a unit or a trait of the closed vocabulary; a price never changes) and `ladders` gives each ladder (Standard has no general, and each general has its own) three cards at each of ranks 2 to 5: a card is bought as a wrapper science of its ladder and rank that grants what the card is (build-cards.ts). The percentages and factors are first numbers for the balance pass. A card's `art` names its picture (`<faction>/<slug>` of docs/skins/2050; the trait cards' are drawn from tools/skin-art/card-icons.json): the icon index lists it under the card's name, and it never reaches the rules.",
+  "generals": [
+    {
+      "key": "skyward", "faction": "argent", "label": "Skyward",
+      "tagline": "Air first: cheap interceptors and an armed flying Mesh node, tougher aircraft that rearm faster, dearer ground vehicles.",
+      "desc": "Adds the Talon, a cheap interceptor drone, and the Stratos, an armed flying Mesh node that sees hidden units. Gives up the Vigil, the Longbow and the Kite. Aircraft have 15% more health and rearm a third faster. Ground vehicles cost 10% more.",
+      "adds": [{ "slug": "talon", "from": "start" }, { "slug": "stratos", "from": "start" }],
+      "removes": ["vigil", "longbow", "kite"],
+      "tilt": {
+        "health": [{ "kinds": ["aircraft"], "notKinds": ["harvester"], "percent": 15 }],
+        "cost": [{ "kinds": ["vehicle"], "notKinds": ["aircraft", "drone"], "percent": 10 }],
+        "factors": { "air.rearm": 1.3333333333333333 }
+      }
+    },
+    {
+      "key": "hardlight", "faction": "argent", "label": "Hardlight",
+      "tagline": "Fortress: armed Relay Pylons and a Canopy over the base, cheaper and faster defences, dearer aircraft.",
+      "desc": "The Relay Pylons carry a light arc gun against infantry and drones, and the Canopy (by card) covers the base. Gives up the Comet and the Shade. Defences (base defences, walls and Relay Pylons) cost 20% less and build 20% faster. Aircraft cost 15% more.",
+      "adds": [{ "slug": "canopy", "from": "card" }],
+      "removes": ["comet", "shade"],
+      "grants": {
+        "upgrade": { "on": ["relay-pylon"], "effects": [{ "use": "modeLook" }] },
+        "abilities": { "relay-pylon": { "Live Mesh (Hardlight general): carries a light arc gun against infantry and drones": { "use": "arcGunByUpgrade", "id": "LiveMesh" } } }
+      },
+      "tilt": {
+        "cost": [{ "kinds": ["fsBaseDefense", "defensiveWall"], "objects": ["relay-pylon"], "percent": -20 }, { "kinds": ["aircraft"], "notKinds": ["harvester"], "percent": 15 }],
+        "buildTime": [{ "kinds": ["fsBaseDefense", "defensiveWall"], "objects": ["relay-pylon"], "percent": -20 }]
+      }
+    },
+    {
+      "key": "netrunner", "faction": "argent", "label": "Netrunner",
+      "tagline": "The Mesh at the front: a Forward Relay truck and the Rookery, a wider and stronger Mesh, cheaper hackers and scouts.",
+      "desc": "Adds the Forward Relay, the field relay truck, and the Rookery, a drone carrier (by card). Gives up the Vigil and the Needle. The Mesh reaches 25% further and gives more. The Hush, the Kite and the Cipher cost 25% less.",
+      "adds": [{ "slug": "forward-relay", "from": "start" }, { "slug": "rookery", "from": "card" }],
+      "removes": ["vigil", "needle"],
+      "tilt": {
+        "cost": [{ "objects": ["hush", "kite", "cipher"], "percent": -25 }],
+        "factors": { "mesh.reach": 1.25, "mesh.bonus": 1.25 }
+      }
+    },
+    {
+      "key": "ironclad", "faction": "kiln", "label": "Ironclad",
+      "tagline": "Heat becomes armour. A slow column of hot steel and dug-in guns, with no air force.",
+      "desc": "Adds the Crucible, a siege tank that digs in to become a long-range gun (by card), and Cool defences: the Blockhouse and Rotary Turret take no damage from their own heat, burn no unit beside them and scorch every enemy next to them. Gives up the Flint, the Bison and the Airstrip. Threshers have 25% more health and cost 25% less. Vehicles move 10% slower, and the hotter a vehicle runs the less damage it takes, up to a fifth less at the heat cap.",
+      "adds": [{ "slug": "crucible", "from": "card" }],
+      "removes": ["flint", "bison", "airstrip"],
+      "grants": {
+        "upgrade": { "on": ["blockhouse", "rotary-turret"], "effects": [{ "use": "modeLook" }] }
+      },
+      "tilt": {
+        "health": [{ "objects": ["thresher"], "percent": 25 }],
+        "cost": [{ "objects": ["thresher"], "percent": -25 }],
+        "speed": [{ "kinds": ["vehicle"], "notKinds": ["aircraft"], "percent": -10 }],
+        "factors": { "heat.armour": 1.0 }
+      }
+    },
+    {
+      "key": "host", "faction": "kiln", "label": "The Host",
+      "tagline": "The factory marches with the army. Soldiers come off the line hot, close to the fight.",
+      "desc": "Adds the Forge Crawler, a mobile forge that trains infantry in the field, and the Stoker, a heavy flamer whose back tank cools the Kiln units beside it (by card). Gives up the Anvil and the Pyre. Infantry have 20% more health and cost 15% less, and Threshers cost 20% less. Levies come three to an order, build 25% faster and leave production at half heat.",
+      "adds": [{ "slug": "forge-crawler", "from": "start" }, { "slug": "stoker", "from": "card" }],
+      "removes": ["anvil", "pyre"],
+      "tilt": {
+        "quantity": { "levy": 3 },
+        "health": [{ "kinds": ["infantry"], "percent": 20 }],
+        "cost": [{ "kinds": ["infantry"], "percent": -15 }, { "objects": ["thresher"], "percent": -20 }],
+        "buildTime": [{ "kinds": ["infantry"], "percent": -25 }],
+        "factors": { "heat.start": 0.5 }
+      }
+    },
+    {
+      "key": "firestorm", "faction": "kiln", "label": "Firestorm",
+      "tagline": "Burn the ground, then fight in it. Kiln's own fire stokes its units instead of hurting them.",
+      "desc": "Adds the Cinder, a bomber that lays a strip of burning ground (by card), and Lasting fire: the burning ground from the Brand and the Ember lasts twice as long. Gives up the Hive and the Blockhouse. Kiln units standing in Kiln fire gain heat instead of taking damage, run 25% hotter before they burn and hit 10% harder when hot. The Flint costs 20% less. Vehicles have 10% less health.",
+      "adds": [{ "slug": "cinder", "from": "card" }],
+      "removes": ["hive", "blockhouse"],
+      "tilt": {
+        "cost": [{ "objects": ["flint"], "percent": -20 }],
+        "health": [{ "kinds": ["vehicle"], "notKinds": ["aircraft"], "percent": -10 }],
+        "factors": { "heat.cap": 1.25, "heat.bonus": 1.1, "fire.friendlyHeat": 1, "fire.duration": 2 }
+      }
+    },
+    {
+      "key": "wreckers", "faction": "fray", "label": "Wreckers",
+      "tagline": "Every wreck is a factory: trade units freely and weld the scrap into Fray's first heavy tank.",
+      "desc": "Adds the War Rig, a rolling scrapyard, and the Heap, Fray's first heavy tank, bought with scrap (by card). Gives up the Ark and the Mire. Scrap from wrecks is worth 30% more and kits cost a third less. Infantry cost 10% more.",
+      "adds": [{ "slug": "war-rig", "from": "start" }, { "slug": "heap", "from": "card" }],
+      "removes": ["ark", "mire"],
+      "tilt": {
+        "cost": [{ "kinds": ["infantry"], "percent": 10 }],
+        "factors": { "scrap.yield": 1.3, "kit.cost": 0.67 }
+      }
+    },
+    {
+      "key": "ghost-cell", "faction": "fray", "label": "Ghost Cell",
+      "tagline": "The army you see is not the army: decoys, stolen vehicles and units hiding as wrecks.",
+      "desc": "The Tinker tows wrecks into walls, each Camp brings a free Snare Post, and the Mirage, a decoy-projecting truck, comes by card. Gives up the Sling and the Magpie. Jacks cost a third less and build 30% faster, and Ghost Army decoys last twice as long. Vehicles cost 10% less.",
+      "adds": [{ "slug": "mirage", "from": "card" }],
+      "removes": ["sling", "magpie"],
+      "grants": {
+        "upgrade": { "on": ["tinker"], "effects": [{ "use": "modeLook" }] }
+      },
+      "tilt": {
+        "cost": [{ "objects": ["jack"], "percent": -33 }, { "kinds": ["vehicle"], "notKinds": ["aircraft", "drone"], "percent": -10 }],
+        "buildTime": [{ "objects": ["jack"], "percent": -30 }],
+        "factors": { "decoy.duration": 2 }
+      }
+    },
+    {
+      "key": "sky-rats", "faction": "fray", "label": "Sky Rats",
+      "tagline": "Fray takes to the air: scrap gyrocopters off the Chop Shop roof, no runway.",
+      "desc": "Adds the Gnat, a cheap gyrocopter gunship with no ammo to rearm, and the Buzzard, a slow gyro bomber that carries Tick drones (by card). Gives up the Rattler and the Trojan. Aircraft wrecks return all their scrap. Aircraft cost 10% less.",
+      "adds": [{ "slug": "gnat", "from": "start" }, { "slug": "buzzard", "from": "card" }],
+      "removes": ["rattler", "trojan"],
+      "tilt": {
+        "cost": [{ "kinds": ["aircraft"], "percent": -10 }],
+        "factors": { "scrap.yield.air": 2 }
+      }
+    },
+    {
+      "key": "swarm", "faction": "null-directive", "label": "Swarm",
+      "tagline": "More than you can count. Small machines printed in pairs and replaced at the front.",
+      "desc": "Paired printing: Stalkers and Rippers come two to an order, and each Stalker draws half the power. Adds the Batch, a walking fabricator that prints Rippers and Stalkers in the field (by card). Gives up the Mandate and the Auger. Large units cost 15% more.",
+      "adds": [{ "slug": "batch", "from": "card" }],
+      "removes": ["mandate", "auger"],
+      "tilt": {
+        "cost": [{ "kinds": ["largeFrame"], "percent": 15 }],
+        "quantity": { "stalker": 2, "ripper": 2 },
+        "factors": { "upkeep.small": 0.5 }
+      }
+    },
+    {
+      "key": "colossus", "faction": "null-directive", "label": "Colossus",
+      "tagline": "A few machines the size of buildings. The showpiece for the larger Null Directive models.",
+      "desc": "Adds the Decree, a super-heavy walker, at most two on the field (by card). Cheaper Writ: the siege walker costs 15% less. Gives up the Ripper and the Spindle. Large units have 15% more health and draw a third less power. Small units cost 20% more.",
+      "adds": [{ "slug": "decree", "from": "card" }],
+      "removes": ["ripper", "spindle"],
+      "tilt": {
+        "health": [{ "kinds": ["largeFrame"], "percent": 15 }],
+        "cost": [{ "kinds": ["infantry"], "percent": 20 }, { "objects": ["writ"], "percent": -15 }],
+        "factors": { "upkeep.large": 0.67 }
+      }
+    },
+    {
+      "key": "grid", "faction": "null-directive", "label": "Grid",
+      "tagline": "Your power is my power. It wins by turning your lights off.",
+      "desc": "Adds the Herald, a walking reactor, from the start, and Linked Sentinels: Sentinels and Vetoes share damage and take less of it. Adds the Lien, which drains power from an enemy building into your grid (by card). Gives up the Auger and the Phalanx. Taps take half as much again, the Blackout lasts 5 seconds longer, and units have 10% less health.",
+      "adds": [{ "slug": "herald", "from": "start" }, { "slug": "lien", "from": "card" }],
+      "removes": ["auger", "phalanx"],
+      "grants": {
+        "upgrade": { "on": ["sentinel", "veto"], "effects": [{ "use": "armorLattice" }] }
+      },
+      "tilt": {
+        "health": [{ "kinds": ["infantry", "vehicle"], "percent": -10 }],
+        "factors": { "tap.take": 1.5, "blackout.duration": 1.5 }
+      }
+    }
+  ],
+  "cards": {
+    "Relay Drop": {"kind": "power", "power": "Relay Drop", "text": "Call down a Relay Pylon and two Kites; the pylon is a Mesh node for 90 seconds. Cooldown 2 minutes.", "textByGeneral": {"skyward": "Call down a Relay Pylon and two Talons; the pylon is a Mesh node for 90 seconds. Cooldown 2 minutes."}},
+    "Blind": {"kind": "power", "power": "Blind", "text": "Enemies within 200 of the point see a quarter as far and shoot half as far for 10 seconds. Cooldown 1 minute."},
+    "Hardline": {"kind": "power", "power": "Hardline", "text": "Draw a hard-light wall up to 400 long: it blocks enemy units and shells for 20 seconds. Cooldown 90 seconds."},
+    "Recall": {"kind": "power", "power": "Recall", "text": "Send up to 6 selected units back to the Command Hub at once. Cooldown 90 seconds."},
+    "Strike Corridor": {"kind": "power", "power": "Strike Corridor", "text": "Draw a line of 120 to 600: three Comets bomb along it, untouchable until their first bomb drops, then leave. Cooldown 5 minutes."},
+    "Total Network": {"kind": "power", "power": "Total Network", "text": "For 30 seconds every unit you own counts as linked to the Mesh, wherever it stands. Cooldown 4 minutes."},
+    "Stand Fast": {"kind": "power", "power": "Stand Fast","text": "For 30 seconds every wall and dome you own has double health. Cooldown 5 minutes."},
+    "Overwatch": {"kind": "trait", "art": "argent/stratos", "text": "The Stratos's Mesh reaches 25% further and its guns with it.", "effects": {"factors": {"mesh.reach.stratos": 1.25}, "weaponBonus": [{"objects": ["stratos"], "field": "range", "percent": 25}]}},
+    "Canopy": {"kind": "unit", "unit": "canopy", "text": "Unlocks the Canopy at the Foundry: a carrier that raises a hard-light dome (600 shield) over its friends ($1,100)."},
+    "Rookery": {"kind": "unit", "unit": "rookery", "text": "Unlocks the Rookery at the Foundry: a carrier with four attack drones that replace themselves ($1,450)."},
+    "Wide Mesh": {"kind": "trait", "art": "argent/card-wide-mesh", "text": "The Mesh reaches 25% further than before.", "effects": {"factors": {"mesh.reach": 1.25}}},
+    "Veteran Crews": {"kind": "trait", "art": "argent/card-veteran-crews", "text": "Ground vehicles you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "level": "veteran"}]}},
+    "Hardened Plating": {"kind": "trait", "art": "argent/card-hardened-plating", "text": "Ground vehicles and infantry have 10% more health.", "effects": {"health": [{"kinds": ["vehicle", "infantry"], "notKinds": ["aircraft"], "percent": 10}]}},
+    "Long Optics": {"kind": "trait", "art": "argent/card-long-optics", "text": "Every weapon reaches 10% further.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "range", "percent": 10}]}},
+    "Rapid Assembly": {"kind": "trait", "art": "argent/card-rapid-assembly", "text": "Units take 20% less time to build.", "effects": {"buildTime": [{"kinds": ["vehicle", "infantry", "aircraft"], "percent": -20}]}},
+    "Linked Fire": {"kind": "trait", "art": "argent/card-linked-fire", "text": "The Mesh's range bonus is twice as big: units in the Mesh shoot 50% farther instead of 25%.", "effects": {"factors": {"mesh.bonus": 2}}},
+    "Field Command": {"kind": "trait", "art": "argent/card-field-command", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle", "infantry", "aircraft"], "level": "veteran"}]}},
+    "Overclock": {"kind": "trait", "art": "argent/card-overclock", "text": "Every weapon fires 15% faster.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "rateOfFire", "percent": 15}]}},
+    "Hot Pads": {"kind": "trait", "art": "argent/card-hot-pads", "text": "Aircraft rearm a further 25% faster.", "effects": {"factors": {"air.rearm": 1.25}}},
+    "Ace Wings": {"kind": "trait", "art": "argent/card-ace-wings", "text": "Aircraft you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["aircraft"], "notKinds": ["harvester"], "level": "veteran"}]}},
+    "Long Pods": {"kind": "trait", "art": "argent/card-long-pods", "text": "Aircraft weapons reach 15% further.", "effects": {"weaponBonus": [{"kinds": ["aircraft"], "notKinds": ["harvester"], "field": "range", "percent": 15}]}},
+    "Strafing Runs": {"kind": "trait", "art": "argent/card-strafing-runs", "text": "Aircraft deal 15% more damage.", "effects": {"weaponBonus": [{"kinds": ["aircraft"], "notKinds": ["harvester"], "field": "damage", "percent": 15}]}},
+    "Air Superiority": {"kind": "trait", "art": "argent/card-air-superiority", "text": "Talons and Shrikes have 20% more health.", "effects": {"health": [{"objects": ["talon", "shrike"], "percent": 20}]}},
+    "Sky Fortress": {"kind": "trait", "art": "argent/card-sky-fortress", "text": "Aircraft have 25% more health.", "effects": {"health": [{"kinds": ["aircraft"], "notKinds": ["harvester"], "percent": 25}]}},
+    "Endless Sorties": {"kind": "trait", "art": "argent/card-endless-sorties", "text": "Aircraft take 40% less time to build.", "effects": {"buildTime": [{"kinds": ["aircraft"], "percent": -40}]}},
+    "Overcharged Pylons": {"kind": "trait", "art": "argent/card-overcharged-pylons", "text": "Relay Pylon arc guns deal 25% more damage.", "effects": {"weaponBonus": [{"objects": ["relay-pylon"], "field": "damage", "percent": 25}]}},
+    "Bulwark": {"kind": "trait", "art": "argent/card-bulwark", "text": "Defences have 20% more health.", "effects": {"health": [{"kinds": ["fsBaseDefense", "defensiveWall"], "objects": ["relay-pylon"], "percent": 20}]}},
+    "Hard-light Plating": {"kind": "trait", "art": "argent/card-hard-light-plating", "text": "Ground vehicles and structures have 10% more health.", "effects": {"health": [{"kinds": ["vehicle", "structure"], "notKinds": ["aircraft"], "percent": 10}]}},
+    "Rapid Fortification": {"kind": "trait", "art": "argent/card-rapid-fortification", "text": "Defences take a further 30% less time to build.", "effects": {"buildTime": [{"kinds": ["fsBaseDefense", "defensiveWall"], "objects": ["relay-pylon"], "percent": -30}]}},
+    "Fortress Grid": {"kind": "trait", "art": "argent/card-fortress-grid", "text": "Defences reach 25% further.", "effects": {"weaponBonus": [{"kinds": ["fsBaseDefense"], "objects": ["relay-pylon"], "field": "range", "percent": 25}]}},
+    "Last Line": {"kind": "trait", "art": "argent/card-last-line", "text": "Defences have 30% more health.", "effects": {"health": [{"kinds": ["fsBaseDefense", "defensiveWall"], "objects": ["relay-pylon"], "percent": 30}]}},
+    "Deep Mesh": {"kind": "trait", "art": "argent/card-deep-mesh", "text": "The Mesh's range bonus is 50% bigger than it was.", "effects": {"factors": {"mesh.bonus": 1.5}}},
+    "Ghost Signals": {"kind": "trait", "art": "argent/card-ghost-signals", "text": "The Hush, the Kite and the Cipher take 30% less time to build.", "effects": {"buildTime": [{"objects": ["hush", "kite", "cipher"], "percent": -30}]}},
+    "Drone Plating": {"kind": "trait", "art": "argent/card-drone-plating", "text": "Drones and Conductors have 25% more health.", "effects": {"health": [{"kinds": ["drone"], "objects": ["conductor"], "percent": 25}]}},
+    "Rapid Fabrication": {"kind": "trait", "art": "argent/card-rapid-fabrication", "text": "Drones are replaced twice as fast.", "effects": {"factors": {"drone.replace": 0.5}}},
+    "Swarm Doctrine": {"kind": "trait", "art": "argent/card-swarm-doctrine", "text": "Drones deal 20% more damage.", "effects": {"weaponBonus": [{"kinds": ["drone"], "field": "damage", "percent": 20}]}},
+    "Full Spectrum": {"kind": "trait", "art": "argent/card-full-spectrum", "text": "The Mesh reaches 50% further than before.", "effects": {"factors": {"mesh.reach": 1.5}}},
+    "Coolant Burst": {"kind": "power", "power": "Coolant Burst", "text": "Kiln units within 150 of a point drop to zero heat. Cooldown 2 minutes."},
+    "Smoke Line": {"kind": "power", "power": "Smoke Line", "text": "Draw a line of smoke up to 600 long and 60 wide: for 25 seconds nothing inside it can be seen or targeted from outside. Cooldown 90 seconds."},
+    "Stoke": {"kind": "power", "power": "Stoke", "text": "Kiln units within 150 of a point jump to just below the heat cap. Cooldown 2 minutes."},
+    "Conscription": {"kind": "power", "power": "Conscription", "text": "Two Levy batches at once (four Levies) beside one of your Drill Yards or Hives. Cooldown 2 minutes."},
+    "Unbroken": {"kind": "power", "power": "Unbroken", "text": "For 20 seconds none of your vehicles can drop below 1 health. Cooldown 5 minutes."},
+    "Total Mobilisation": {"kind": "power", "power": "Total Mobilisation", "text": "For 45 seconds every Drill Yard, Hive and Forge Crawler makes free Levies. Cooldown 5 minutes."},
+    "Firebreak": {"kind": "power", "power": "Firebreak", "text": "Draw a line up to 600 long: a wall of fire along it burns every enemy that crosses it for 30 seconds. Cooldown 5 minutes."},
+    "Crucible": {"kind": "unit", "unit": "crucible", "text": "Unlocks the Crucible at the Assembly Plant: a siege tank that digs in to become a long-range gun and vents its heat into its armour while dug in ($1,400)."},
+    "Stoker": {"kind": "unit", "unit": "stoker", "text": "Unlocks the Stoker at the Drill Yard: heavy infantry with a flame lance whose back tank pulls heat off nearby Kiln units ($700)."},
+    "Cinder": {"kind": "unit", "unit": "cinder", "text": "Unlocks the Cinder at the Airstrip: a bomber that lays a strip of burning ground along a drawn line ($1,500)."},
+    "Thick Hulls": {"kind": "trait", "art": "kiln/upgrade-bunker", "label": "Banked Fires", "text": "The Ram and the Brand leave the plant at half heat, so their heat armour works from the first shot.", "effects": {"factors": {"heat.start.plant": 0.5}}},
+    "Slag Armour": {"kind": "trait", "art": "kiln/upgrade-aircraft-plating", "text": "Heat armour is half again as strong: a vehicle at its heat cap takes up to 30% less damage instead of 20%.", "effects": {"factors": {"heat.armour": 1.5}}},
+    "Ironclad Veteran Crews": {"kind": "trait", "art": "kiln/science-levy-training", "label": "Veteran Crews", "text": "Ground vehicles you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "level": "veteran"}]}},
+    "Cool Running": {"kind": "trait", "art": "kiln/upgrade-fusion-drives", "text": "Defences and the Crucible take 30% less time to build.", "effects": {"buildTime": [{"kinds": ["fsBaseDefense"], "objects": ["crucible"], "percent": -30}]}},
+    "Ironclad Long Barrels": {"kind": "trait", "art": "kiln/upgrade-rotary-gun", "label": "Long Barrels", "text": "Ground vehicle weapons reach 15% further.", "effects": {"weaponBonus": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "field": "range", "percent": 15}]}},
+    "Iron Column": {"kind": "trait", "art": "kiln/upgrade-unity", "text": "Heat armour is stronger again: with Slag Armour a vehicle at its heat cap takes up to 48% less damage instead of 30%.", "effects": {"factors": {"heat.armour": 1.6}}},
+    "Siege Shells": {"kind": "trait", "art": "kiln/science-artillery-training", "text": "The Crucible and the Pyre deal 20% more damage.", "effects": {"weaponBonus": [{"objects": ["crucible", "pyre"], "field": "damage", "percent": 20}]}},
+    "Forward Forges": {"kind": "trait", "art": "kiln/upgrade-claim-crews", "text": "Forge Crawlers train infantry in 30% less time.", "effects": {"factors": {"crawler.train": 0.7}}},
+    "Blooded Levies": {"kind": "trait", "art": "kiln/upgrade-seizure-teams", "text": "Infantry you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["infantry"], "level": "veteran"}]}},
+    "Flame Reach": {"kind": "trait", "art": "kiln/upgrade-hot-shells", "label": "Hot Blood", "text": "Kiln units run 15% hotter before they overheat.", "effects": {"factors": {"heat.cap": 1.15}}},
+    "Infantry Plate": {"kind": "trait", "art": "kiln/upgrade-air-gap-1", "text": "Infantry have 15% more health.", "effects": {"health": [{"kinds": ["infantry"], "percent": 15}]}},
+    "Crawler Convoy": {"kind": "trait", "art": "kiln/upgrade-rail-rotors", "text": "Forge Crawlers cost 30% less.", "effects": {"cost": [{"objects": ["forge-crawler"], "percent": -30}]}},
+    "White Heat": {"kind": "trait", "art": "kiln/upgrade-white-thermite", "text": "Hot units hit harder: the heat damage bonus is 15% bigger.", "effects": {"factors": {"heat.bonus": 1.15}}},
+    "Afterburners": {"kind": "trait", "art": "kiln/upgrade-air-gap-2", "text": "Aircraft rearm 30% faster.", "effects": {"factors": {"air.rearm": 1.3}}},
+    "Napalm Tanks": {"kind": "trait", "art": "kiln/upgrade-thermite-bomb", "text": "The Brand and the Ember deal 15% more damage.", "effects": {"weaponBonus": [{"objects": ["brand", "ember"], "field": "damage", "percent": 15}]}},
+    "Wildfire": {"kind": "trait", "art": "kiln/science-barrage-1", "text": "Burning ground spreads 25% wider.", "effects": {"factors": {"fire.radius": 1.25}}},
+    "Hot Wings": {"kind": "trait", "art": "kiln/upgrade-loop-broadcast", "text": "Aircraft you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["aircraft"], "notKinds": ["harvester"], "level": "veteran"}]}},
+    "Deep Sinks": {"kind": "trait", "art": "kiln/upgrade-orbital-tap-1", "text": "Every Kiln unit can run 20% hotter before it overheats.", "effects": {"factors": {"heat.cap": 1.2}}},
+    "Scorched Earth": {"kind": "trait", "art": "kiln/science-barrage-2", "text": "Burning ground lasts 50% longer.", "effects": {"factors": {"fire.duration": 1.5}}},
+    "Hot Start": {"kind": "trait", "art": "kiln/upgrade-back-trace", "text": "The Ram and the Brand leave the plant at half heat.", "effects": {"factors": {"heat.start.plant": 0.5}}},
+    "Forged Plating": {"kind": "trait", "art": "kiln/upgrade-purge-shells", "text": "Vehicles grow heat armour: a vehicle at its heat cap takes 20% less damage, 10% at half heat.", "effects": {"factors": {"heat.armour": 1.0}}},
+    "Standard Long Barrels": {"kind": "trait", "art": "kiln/upgrade-shrapnel-mines", "label": "Long Barrels", "text": "Every weapon reaches 10% further.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "range", "percent": 10}]}},
+    "Line Speed": {"kind": "trait", "art": "kiln/upgrade-wire-uplink", "text": "Units take 20% less time to build.", "effects": {"buildTime": [{"kinds": ["vehicle", "infantry", "aircraft"], "percent": -20}]}},
+    "Firewalkers": {"kind": "trait", "art": "kiln/upgrade-emp-mines", "text": "Hot Kiln units no longer burn each other.", "effects": {"factors": {"heat.splash": 0}}},
+    "Blooded Crews": {"kind": "trait", "art": "kiln/upgrade-broadcast-mast", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle", "infantry", "aircraft"], "level": "veteran"}]}},
+    "Scrap Rain": {"kind": "power", "power": "Scrap Rain", "text": "Five scrap piles (60 scrap each) land at a point for Tinkers to take. Cooldown 90 seconds."},
+    "Ghost Army": {"kind": "power", "power": "Ghost Army", "text": "Ten decoy vehicles drive at the nearest enemy structure for 45 seconds and vanish when an enemy comes within 150. Cooldown 3 minutes.", "textByGeneral": {"ghost-cell": "Ten decoy vehicles drive at the nearest enemy structure for 90 seconds and vanish when an enemy comes within 150. Cooldown 3 minutes."}},
+    "Bolt-on": {"kind": "power", "power": "Bolt-on", "text": "Repairs your vehicles within 150 of a point over 5 seconds, 1 scrap for every 10 health. Refused below 50 scrap. Cooldown 60 seconds."},
+    "Scrap Detonation": {"kind": "power", "power": "Scrap Detonation", "text": "Every wreck within 250 of the point blows up: 150 damage in 50 to enemies, then it is gone. Cooldown 4 minutes."},
+    "Turncoat": {"kind": "power", "power": "Turncoat", "text": "Up to six enemy ground vehicles below a third of their health within 200 of the point switch to you for good. Cooldown 5 minutes."},
+    "Locust Run": {"kind": "power", "power": "Locust Run", "text": "Draw a line up to 600: ten Gnats fly one pass along it, strafing, and leave. Cooldown 5 minutes."},
+    "Heap": {"kind": "unit", "unit": "heap", "text": "Unlocks the Heap at the Chop Shop: a heavy scrap tank that costs 500 scrap and no money, and repairs itself on wrecks."},
+    "Mirage": {"kind": "unit", "unit": "mirage", "text": "Unlocks the Mirage at the Chop Shop: a truck that makes your units within 150 look like wrecks to the enemy and projects four decoys ($650)."},
+    "Buzzard": {"kind": "unit", "unit": "buzzard", "text": "Unlocks the Buzzard at the Chop Shop: a slow gyro bomber that carries three Ticks and restocks one every 20 seconds."},
+    "Strip Crews": {"kind": "trait", "art": "fray/upgrade-sweep-script", "text": "Tinkers strip wrecks 50% faster.", "effects": {"factors": {"scrap.strip": 1.5}}},
+    "Heap Armour": {"kind": "trait", "art": "fray/upgrade-plating-kit", "text": "Heaps and Magpies have 20% more health.", "effects": {"health": [{"objects": ["heap", "magpie"], "percent": 20}]}},
+    "Rolling Yard": {"kind": "trait", "art": "fray/upgrade-junk-repair", "text": "War Rigs have 25% more health and sweep wrecks 30% faster.", "effects": {"health": [{"objects": ["war-rig"], "percent": 25}], "factors": {"rig.sweep": 1.3}}},
+    "Salvage Rights": {"kind": "trait", "art": "fray/science-bounty-1", "text": "Wrecks you strip give 25% more scrap.", "effects": {"factors": {"scrap.yield": 1.25}}},
+    "Welded Plating": {"kind": "trait", "art": "fray/upgrade-patch-kit", "text": "Ground vehicles have 10% more health.", "effects": {"health": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "percent": 10}]}},
+    "Junk King": {"kind": "trait", "art": "fray/upgrade-piercer-kit", "text": "Heaps do 20% more damage.", "effects": {"weaponBonus": [{"objects": ["heap"], "field": "damage", "percent": 20}]}},
+    "Everything Bolts On": {"kind": "trait", "art": "fray/upgrade-flak-kit", "text": "Kits cost 30% less scrap.", "effects": {"factors": {"kit.cost": 0.7}}},
+    "Quick Hands": {"kind": "trait", "art": "fray/upgrade-runner-boots", "text": "Override reloads 50% faster and Jacks have 25% more health.", "effects": {"health": [{"objects": ["jack"], "percent": 25}], "factors": {"hijack.speed": 1.5}}},
+    "Snare Web": {"kind": "trait", "art": "fray/upgrade-booby-trap", "text": "Snare Posts build 50% faster and have 30% more health.", "effects": {"health": [{"objects": ["tripwire", "snare-post-free"], "percent": 30}], "buildTime": [{"objects": ["tripwire"], "percent": -50}]}},
+    "Wide Mirage": {"kind": "trait", "art": "fray/upgrade-camo-netting", "text": "The Mirage covers units 30% further out.", "effects": {"factors": {"mirage.radius": 1.3}}},
+    "Ghost Cell Seasoned Crews": {"kind": "trait", "label": "Seasoned Crews", "art": "fray/science-bandit-training", "text": "Ground vehicles you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "level": "veteran"}]}},
+    "Hot-wired": {"kind": "trait", "art": "fray/upgrade-seize", "text": "Vehicles you take with Override or Turncoat become Veteran.", "effects": {"factors": {"steal.veteran": 1}}},
+    "Ghost Cell Field Command": {"kind": "trait", "label": "Field Command", "art": "fray/science-ambush-3", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle", "infantry", "aircraft"], "level": "veteran"}]}},
+    "Hair Trigger": {"kind": "trait", "art": "fray/upgrade-ap-rounds", "text": "Every weapon fires 15% faster.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "rateOfFire", "percent": 15}]}},
+    "Rotor Plating": {"kind": "trait", "art": "fray/upgrade-adaptive-tarps", "text": "Aircraft have 20% more health.", "effects": {"health": [{"kinds": ["aircraft"], "percent": 20}]}},
+    "Tick Racks": {"kind": "trait", "art": "fray/upgrade-skitter-ammo", "text": "The Buzzard restocks a Tick twice as fast.", "effects": {"factors": {"tick.restock": 0.5}}},
+    "Hot Rotors": {"kind": "trait", "art": "fray/upgrade-ap-rockets", "text": "Aircraft do 15% more damage.", "effects": {"weaponBonus": [{"kinds": ["aircraft"], "field": "damage", "percent": 15}]}},
+    "Rat Lines": {"kind": "trait", "art": "fray/upgrade-quick-hitch", "text": "Aircraft take 30% less time to build.", "effects": {"buildTime": [{"kinds": ["aircraft"], "percent": -30}]}},
+    "Spotter Gnats": {"kind": "trait", "art": "fray/upgrade-snoop-scan", "text": "Gnats shoot 25% further.", "effects": {"weaponBonus": [{"objects": ["gnat"], "field": "range", "percent": 25}]}},
+    "Armoured Gnats": {"kind": "trait", "art": "fray/upgrade-fortified-structures", "text": "Gnats have 25% more health.", "effects": {"health": [{"objects": ["gnat"], "percent": 25}]}},
+    "Cheap Rotors": {"kind": "trait", "art": "fray/science-bounty-2", "text": "Aircraft cost 20% less.", "effects": {"cost": [{"kinds": ["aircraft"], "percent": -20}]}},
+    "Salvage Crews": {"kind": "trait", "art": "fray/science-bounty-3", "text": "Wrecks you strip give 25% more scrap.", "effects": {"factors": {"scrap.yield": 1.25}}},
+    "Cheap Kits": {"kind": "trait", "art": "fray/upgrade-he-kit", "text": "Kits cost 20% less scrap.", "effects": {"factors": {"kit.cost": 0.8}}},
+    "Fray Seasoned Crews": {"kind": "trait", "label": "Seasoned Crews", "art": "fray/science-ambush-1", "text": "Ground vehicles you build start Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle"], "notKinds": ["aircraft"], "level": "veteran"}]}},
+    "Fray Long Barrels": {"kind": "trait", "label": "Long Barrels", "art": "fray/upgrade-rattler-rocket", "text": "Every weapon reaches 10% further.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "range", "percent": 10}]}},
+    "Quick Builds": {"kind": "trait", "art": "fray/upgrade-street-uplink", "text": "Units take 20% less time to build.", "effects": {"buildTime": [{"kinds": ["vehicle", "infantry", "aircraft"], "percent": -20}]}},
+    "Fray Field Command": {"kind": "trait", "label": "Field Command", "art": "fray/science-ambush-2", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "effects": {"startVeterancy": [{"kinds": ["vehicle", "infantry", "aircraft"], "level": "veteran"}]}},
+    "Scrap Kings": {"kind": "trait", "art": "fray/science-patch-job-3", "text": "Wrecks you strip give 25% more scrap, and kits cost 15% less.", "effects": {"factors": {"scrap.yield": 1.25, "kit.cost": 0.85}}},
+    "Lean Draw": {"kind": "power", "power": "Lean Draw", "text": "Your units draw half their power for 60 seconds. Cooldown 3 minutes."},
+    "Reactor Overclock": {"kind": "power", "art": "null-directive/power-overclock", "power": "Overclock", "text": "Power output is doubled for 30 seconds, then the power plants go offline for 15 seconds. Cooldown 4 minutes."},
+    "Rapid Print Surge": {"kind": "power", "power": "Rapid Print Surge", "text": "Swarm capstone. For 20 seconds Fabricators and Batches print the unit at the front of their queue four times as fast. Cooldown 4 minutes."},
+    "Final Notice": {"kind": "power", "power": "Final Notice", "text": "Colossus capstone. One of your Decrees cannot be targeted or hurt and walks through units for 15 seconds. Cooldown 5 minutes."},
+    "Foreclosure": {"kind": "power", "power": "Foreclosure", "text": "Grid capstone. For 30 seconds every enemy building with no power loses 1% of its health each second, whatever its armour. Cooldown 5 minutes."},
+    "Batch": {"kind": "unit", "unit": "batch", "text": "Unlocks the Batch at the Fabricator: a walking fabricator that prints Rippers and Stalkers in the field."},
+    "Decree": {"kind": "unit", "unit": "decree", "text": "Unlocks the Decree at the Fabricator: a super-heavy walker, at most two on the field."},
+    "Lien": {"kind": "unit", "unit": "lien", "text": "Unlocks the Lien at the Fabricator: a walker that drains power from an enemy building at range and feeds it to your grid."},
+    "Stalker Firmware": {"kind": "trait", "art": "null-directive/science-stalker-firmware", "text": "Stalkers and Rippers you build start Veteran: 15% more health, 10% faster fire.", "label": "Stalker Firmware", "effects": {"startVeterancy": [{"objects": ["stalker", "ripper"], "level": "veteran"}]}},
+    "Swarm Stalker Firmware": {"kind": "trait", "art": "null-directive/science-stalker-firmware", "text": "Stalkers and Rippers you build start Veteran: 15% more health, 10% faster fire.", "label": "Stalker Firmware", "effects": {"startVeterancy": [{"objects": ["stalker", "ripper"], "level": "veteran"}]}},
+    "Colossus Stalker Firmware": {"kind": "trait", "art": "null-directive/science-stalker-firmware", "text": "Stalkers and Rippers you build start Veteran: 15% more health, 10% faster fire.", "label": "Stalker Firmware", "effects": {"startVeterancy": [{"objects": ["stalker", "ripper"], "level": "veteran"}]}},
+    "Grid Stalker Firmware": {"kind": "trait", "art": "null-directive/science-stalker-firmware", "text": "Stalkers and Rippers you build start Veteran: 15% more health, 10% faster fire.", "label": "Stalker Firmware", "effects": {"startVeterancy": [{"objects": ["stalker", "ripper"], "level": "veteran"}]}},
+    "Null Field Command": {"kind": "trait", "art": "argent/card-field-command", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "label": "Field Command", "effects": {"startVeterancy": [{"kinds": ["infantry", "vehicle"], "level": "veteran"}]}},
+    "Swarm Field Command": {"kind": "trait", "art": "argent/card-field-command", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "label": "Field Command", "effects": {"startVeterancy": [{"kinds": ["infantry", "vehicle"], "level": "veteran"}]}},
+    "Grid Field Command": {"kind": "trait", "art": "argent/card-field-command", "text": "Every unit you build starts Veteran: 15% more health, 10% faster fire.", "label": "Field Command", "effects": {"startVeterancy": [{"kinds": ["infantry", "vehicle"], "level": "veteran"}]}},
+    "Null Long Optics": {"kind": "trait", "art": "argent/card-long-optics", "text": "Every weapon reaches 10% further.", "label": "Long Optics", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "range", "percent": 10}]}},
+    "Mass Print": {"kind": "trait", "art": "argent/card-rapid-assembly", "text": "Small units take 25% less time to build.", "effects": {"buildTime": [{"kinds": ["infantry"], "percent": -25}]}},
+    "Hardened Frames": {"kind": "trait", "art": "argent/card-hardened-plating", "text": "Small units have 15% more health.", "effects": {"health": [{"kinds": ["infantry"], "percent": 15}]}},
+    "Batch Lines": {"kind": "trait", "art": "null-directive/herald", "text": "The Batch has 30% more health and prints 25% faster.", "effects": {"health": [{"objects": ["batch"], "percent": 30}], "factors": {"batch.print": 0.75}}},
+    "Packet Volley": {"kind": "trait", "art": "null-directive/packet", "text": "Packets reach 20% further.", "effects": {"weaponBonus": [{"objects": ["packet"], "field": "range", "percent": 20}]}},
+    "Zero Draw": {"kind": "trait", "art": "null-directive/power-reclaim", "text": "Every unit draws 25% less power.", "effects": {"factors": {"upkeep": 0.75}}},
+    "Heavy Frames": {"kind": "trait", "art": "argent/card-bulwark", "text": "The Mandate, Writ and Decree have 15% more health.", "effects": {"health": [{"objects": ["mandate", "writ", "decree"], "percent": 15}]}},
+    "Siege Optics": {"kind": "trait", "art": "argent/card-long-optics", "text": "The Writ reaches 20% further.", "effects": {"weaponBonus": [{"objects": ["writ"], "field": "range", "percent": 20}]}},
+    "Deep Reactors": {"kind": "trait", "art": "null-directive/reactor", "text": "Power plants make 20% more power.", "effects": {"factors": {"power.output": 1.2}}},
+    "Escort Protocol": {"kind": "trait", "art": "null-directive/mandate", "text": "The Phalanx has 20% more health.", "effects": {"health": [{"objects": ["phalanx"], "percent": 20}]}},
+    "Titan Cores": {"kind": "trait", "art": "null-directive/reactor", "text": "Large units draw half the power.", "effects": {"factors": {"upkeep.large": 0.5}}},
+    "Heavy Rounds": {"kind": "trait", "art": "argent/card-linked-fire", "text": "Large units deal 20% more damage.", "effects": {"weaponBonus": [{"kinds": ["largeFrame"], "field": "damage", "percent": 20}]}},
+    "Tap Mastery": {"kind": "trait", "art": "null-directive/ability-tap", "text": "Taps take a third more power from what they tap.", "effects": {"factors": {"tap.take": 1.34}}},
+    "Herald Plating": {"kind": "trait", "art": "null-directive/herald", "text": "The Herald has 25% more health.", "effects": {"health": [{"objects": ["herald"], "percent": 25}]}},
+    "Long Lien": {"kind": "trait", "art": "argent/card-long-pods", "text": "The Lien reaches 30% further.", "effects": {"weaponBonus": [{"objects": ["lien"], "field": "range", "percent": 30}]}},
+    "Sentinel Reach": {"kind": "trait", "art": "null-directive/sentinel", "text": "Sentinels reach 20% further.", "effects": {"weaponBonus": [{"objects": ["sentinel"], "field": "range", "percent": 20}]}},
+    "Efficient Cores": {"kind": "trait", "art": "null-directive/intake", "text": "Every unit draws 15% less power.", "effects": {"factors": {"upkeep": 0.85}}},
+    "Hardened Chassis": {"kind": "trait", "art": "argent/card-hardened-plating", "text": "Units have 10% more health.", "effects": {"health": [{"kinds": ["infantry", "vehicle"], "percent": 10}]}},
+    "Rapid Print": {"kind": "trait", "art": "argent/card-rapid-fabrication", "text": "Units take 20% less time to build.", "effects": {"buildTime": [{"kinds": ["infantry", "vehicle"], "percent": -20}]}},
+    "Overclocked Weapons": {"kind": "trait", "art": "argent/card-overclock", "text": "Every weapon fires 15% faster.", "effects": {"weaponBonus": [{"kinds": ["canAttack"], "field": "rateOfFire", "percent": 15}]}}
+  },
+  "ladders": [
+    { "faction": "argent", "general": null, "ranks": {
+      "2": ["Relay Drop", "Blind", "Wide Mesh"],
+      "3": ["Hardline", "Recall", "Veteran Crews"],
+      "4": ["Hardened Plating", "Long Optics", "Rapid Assembly"],
+      "5": ["Linked Fire", "Field Command", "Overclock"]
+    } },
+    { "faction": "argent", "general": "skyward", "ranks": {
+      "2": ["Overwatch", "Blind", "Hot Pads"],
+      "3": ["Relay Drop", "Ace Wings", "Long Pods"],
+      "4": ["Recall", "Strafing Runs", "Air Superiority"],
+      "5": ["Strike Corridor", "Sky Fortress", "Endless Sorties"]
+    } },
+    { "faction": "argent", "general": "hardlight", "ranks": {
+      "2": ["Canopy", "Hardline", "Overcharged Pylons"],
+      "3": ["Recall", "Bulwark", "Wide Mesh"],
+      "4": ["Blind", "Hard-light Plating", "Rapid Fortification"],
+      "5": ["Stand Fast", "Fortress Grid", "Last Line"]
+    } },
+    { "faction": "argent", "general": "netrunner", "ranks": {
+      "2": ["Rookery", "Relay Drop", "Deep Mesh"],
+      "3": ["Blind", "Ghost Signals", "Drone Plating"],
+      "4": ["Recall", "Rapid Fabrication", "Wide Mesh"],
+      "5": ["Total Network", "Swarm Doctrine", "Full Spectrum"]
+    } },
+    { "faction": "kiln", "general": null, "ranks": {
+      "2": ["Coolant Burst", "Smoke Line", "Hot Start"],
+      "3": ["Stoke", "Conscription", "Deep Sinks"],
+      "4": ["Forged Plating", "Standard Long Barrels", "Line Speed"],
+      "5": ["Firewalkers", "Blooded Crews", "White Heat"]
+    } },
+    { "faction": "kiln", "general": "ironclad", "ranks": {
+      "2": ["Crucible", "Coolant Burst", "Thick Hulls"],
+      "3": ["Smoke Line", "Slag Armour", "Ironclad Veteran Crews"],
+      "4": ["Stoke", "Ironclad Long Barrels", "Cool Running"],
+      "5": ["Unbroken", "Iron Column", "Siege Shells"]
+    } },
+    { "faction": "kiln", "general": "host", "ranks": {
+      "2": ["Stoker", "Conscription", "Smoke Line"],
+      "3": ["Coolant Burst", "Forward Forges", "Blooded Levies"],
+      "4": ["Stoke", "Flame Reach", "Infantry Plate"],
+      "5": ["Total Mobilisation", "Crawler Convoy", "White Heat"]
+    } },
+    { "faction": "kiln", "general": "firestorm", "ranks": {
+      "2": ["Cinder", "Stoke", "Smoke Line"],
+      "3": ["Coolant Burst", "Afterburners", "Napalm Tanks"],
+      "4": ["Wildfire", "Hot Wings", "Deep Sinks"],
+      "5": ["Firebreak", "White Heat", "Scorched Earth"]
+    } },
+    { "faction": "fray", "general": null, "ranks": {
+      "2": ["Scrap Rain", "Ghost Army", "Salvage Crews"],
+      "3": ["Bolt-on", "Cheap Kits", "Fray Seasoned Crews"],
+      "4": ["Welded Plating", "Fray Long Barrels", "Quick Builds"],
+      "5": ["Fray Field Command", "Hair Trigger", "Scrap Kings"]
+    } },
+    { "faction": "fray", "general": "wreckers", "ranks": {
+      "2": ["Heap", "Scrap Rain", "Bolt-on"],
+      "3": ["Strip Crews", "Heap Armour", "Ghost Army"],
+      "4": ["Rolling Yard", "Salvage Rights", "Welded Plating"],
+      "5": ["Scrap Detonation", "Junk King", "Everything Bolts On"]
+    } },
+    { "faction": "fray", "general": "ghost-cell", "ranks": {
+      "2": ["Mirage", "Ghost Army", "Scrap Rain"],
+      "3": ["Bolt-on", "Quick Hands", "Snare Web"],
+      "4": ["Wide Mirage", "Ghost Cell Seasoned Crews", "Hot-wired"],
+      "5": ["Turncoat", "Ghost Cell Field Command", "Hair Trigger"]
+    } },
+    { "faction": "fray", "general": "sky-rats", "ranks": {
+      "2": ["Buzzard", "Scrap Rain", "Ghost Army"],
+      "3": ["Bolt-on", "Rotor Plating", "Tick Racks"],
+      "4": ["Hot Rotors", "Rat Lines", "Spotter Gnats"],
+      "5": ["Locust Run", "Armoured Gnats", "Cheap Rotors"]
+    } },
+    { "faction": "null-directive", "general": null, "ranks": {
+      "2": ["Stalker Firmware", "Lean Draw", "Efficient Cores"],
+      "3": ["Reactor Overclock", "Hardened Chassis", "Rapid Print"],
+      "4": ["Null Long Optics", "Deep Reactors", "Tap Mastery"],
+      "5": ["Null Field Command", "Overclocked Weapons", "Zero Draw"]
+    } },
+    { "faction": "null-directive", "general": "swarm", "ranks": {
+      "2": ["Batch", "Lean Draw", "Swarm Stalker Firmware"],
+      "3": ["Reactor Overclock", "Mass Print", "Hardened Frames"],
+      "4": ["Batch Lines", "Null Long Optics", "Packet Volley"],
+      "5": ["Rapid Print Surge", "Zero Draw", "Swarm Field Command"]
+    } },
+    { "faction": "null-directive", "general": "colossus", "ranks": {
+      "2": ["Decree", "Lean Draw", "Reactor Overclock"],
+      "3": ["Colossus Stalker Firmware", "Heavy Frames", "Siege Optics"],
+      "4": ["Deep Reactors", "Null Long Optics", "Escort Protocol"],
+      "5": ["Final Notice", "Titan Cores", "Heavy Rounds"]
+    } },
+    { "faction": "null-directive", "general": "grid", "ranks": {
+      "2": ["Lien", "Lean Draw", "Reactor Overclock"],
+      "3": ["Tap Mastery", "Herald Plating", "Grid Stalker Firmware"],
+      "4": ["Deep Reactors", "Long Lien", "Sentinel Reach"],
+      "5": ["Foreclosure", "Zero Draw", "Grid Field Command"]
+    } }
+  ]
+}

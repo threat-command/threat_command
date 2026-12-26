@@ -1,0 +1,177 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-dragon",
+  "description": "A real China Dragon Tank (ChinaTankDragon: DragonTankFlameWeapon, AttackRange 75, DelayBetweenShots 40 ms = ceil(1.2) = 2 ticks, DamageType FLAME, PrimaryDamage 10, ProjectileCollidesWith ENEMIES STRUCTURES WALLS SHRUBBERY, ProjectileObject DragonTankFlameProjectile = a MissileAIUpdate with TryToFollowTarget No, InitialVelocity 120/s, FuelLifetime 350 ms = 11 ticks, DetonateOnNoFuel, thrust locomotor 300/s) is ordered at tick 5 to attack an America Ranger 60 away (180 health, HumanArmor takes FLAME at 150 percent; a cylinder of radius 7). The flame has no victim of its own (it does not follow its target), so it can only explode on what its weapon says it collides with: ENEMIES, and the Ranger is one. INDEPENDENT BASIS (Weapon.cpp:666 shouldProjectileCollideWith, MissileAIUpdate.cpp:303 projectileHandleCollision): before projectile collision existed in the sim no flame ever hit anything (the missile flew through its target); now the flame bolts, one per shot, explode on the Ranger. Shots every 2 ticks from the order tick 5: 5, 7, 9 ... Each hit deals 10 x 150 percent = 15, so the 180-health Ranger takes exactly 12 hits and dies of the 12th, burned (the hits are one per shot, all with the same flight, so 11 shots = 22 ticks from the first hit to the death). The flight to the Ranger's side (60 - 7 - 2 = 51 units) takes at least 6 ticks at the locomotor's top speed of 300/s = 10 a tick and, from the initial 4 a tick accelerating 2.4 a tick, about 7: between 6 and 10 ticks after the shot. The Ranger fires back (5 small arms, 1.25 after the Dragon's armour) and the Dragon survives.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dragon",
+      "template": "zh.ChinaTankDragon",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        460,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "dragon"
+      ],
+      "target": "ranger"
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "dragon",
+        "weapon": "zh.DragonTankFlameWeapon",
+        "tick": 5
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "dragon",
+        "weapon": "zh.DragonTankFlameWeapon",
+        "tick": 7
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "dragon",
+        "weapon": "zh.DragonTankFlameWeapon",
+        "tick": 6
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ranger",
+        "source": "dragon",
+        "damageType": "flame",
+        "amount": 15
+      },
+      "count": 12
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "weaponFired",
+        "where": {
+          "source": "dragon"
+        }
+      },
+      "to": {
+        "event": "damaged",
+        "where": {
+          "victim": "ranger",
+          "source": "dragon"
+        }
+      },
+      "min": 6,
+      "max": 10
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "ranger",
+          "source": "dragon"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "ranger"
+        }
+      },
+      "min": 22,
+      "max": 22
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "ranger",
+        "deathType": "burned"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "ranger",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "dragon"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40baa466",
+      "e41e64b0",
+      "3b7e9d54"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "comment": "Supply vectors (docs/components/supply-truck.md, chinook.md, resource-gathering.md). Config milliseconds become ticks as ceil(ms x 3 / 100) (content/units.ts msToTicks); money per box is GameData ValuePerSupplyBox 75. Typed by hand from the stock INI values (China truck: MaxBoxes 4, SupplyCenterActionDelay 400, SupplyWarehouseActionDelay 1000; Chinook: 8, 2900, 1200, UpgradedSupplyBoost 60; scan distance 700). Nothing recorded from a run.",
+  "valuePerBox": 75,
+  "truck": { "maxBoxes": 4, "centerDelayMs": 400, "warehouseDelayMs": 1000, "centerDelayTicks": 12, "warehouseDelayTicks": 30, "perTrip": 300, "warehouseVisitTicks": 150 },
+  "chinook": { "maxBoxes": 8, "centerDelayMs": 2900, "warehouseDelayMs": 1200, "centerDelayTicks": 87, "warehouseDelayTicks": 36, "perTrip": 600, "boost": 60, "perTripWithBoost": 660 },
+  "pile": { "boxes": 50, "trips": [300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 150], "total": 3750 },
+  "scanDistance": 700,
+  "computerScanFactor": 2
+}

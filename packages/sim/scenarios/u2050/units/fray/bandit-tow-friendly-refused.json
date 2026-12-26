@@ -1,0 +1,271 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-tow-friendly-refused",
+  "description": "FI-6c-5 proof (what the ownDisabled class refuses): a Fray Bandit with an own Rattler that is not disabled (rat) and a Kiln Rattler that is subdued (foe). The tow order on each is refused (two commandRejected) and the Bandit hitches nothing: it stays at (300, 500). Fails when either order is taken.",
+  "seed": 68,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rat",
+      "template": "u2050.Rattler",
+      "owner": "f",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "foe",
+      "template": "u2050.Rattler",
+      "owner": "k",
+      "pos": [
+        340,
+        560
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 240,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "bd"
+      ],
+      "target": "rat"
+    },
+    {
+      "tick": 6,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "bd"
+      ],
+      "target": "foe"
+    },
+    {
+      "tick": 22,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 42,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 62,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 82,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 102,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 122,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 142,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 162,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 182,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 202,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 222,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 242,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 262,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 282,
+      "player": "k",
+      "type": "debug.damage",
+      "objects": [
+        "foe"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "position",
+      "ref": "bd",
+      "near": [
+        300,
+        500
+      ],
+      "within": 5,
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c2ee22ea",
+      "5df024c9",
+      "4e527976",
+      "4ac552b5",
+      "c3265c59",
+      "b9c8634a"
+    ]
+  }
+}

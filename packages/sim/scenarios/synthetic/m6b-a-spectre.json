@@ -1,0 +1,182 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-spectre",
+  "description": "fxa.SpecCenter (spectreGunshipDeployment + the power; the power reloads in 30,000 ms = 900 ticks) fires at tick 910 at (1000, 1000) with an enemy fxa.Target (100,000 hp) at (1040, 1000). INDEPENDENT BASIS (SpectreGunshipDeploymentUpdate.cpp, SpectreGunshipUpdate.cpp): the gunship is made at the (0, 0) corner (EA tests x < width / 2, and 1000 < 1000 is false: the lo corner), the power is spent for 900 ticks, and it is ORBITING the first tick it is within GunshipOrbitRadius 250 of the target, for OrbitTime 10000 ms = 300 ticks, then departs and is deleted off the map. ESTIMATED bounds (a wings aircraft accelerating at 0.1 per tick^2 from rest to 9.67 per tick covers the 1,414 from the corner in 160 to 260 ticks): the gunship is gone by tick 1,900. The target is 40 from the reticle (on the aim point, radius 25) but the reticle test measures to the target's bounding circle (a 25-radius box: 35.4), 4.6 away, so it is in the reticle: the gunner (10 per shot, a shot every 330 ms = 10 ticks, at most 30 in the 300-tick orbit) and the howitzer (200 per shell, one every 9 ticks once the aim has sat on the spot for 12, at most 33) hurt it: ESTIMATED, at least 10 and at most 30 x 10 + 33 x 200 = 6,900 damage, in whole tens.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c",
+      "template": "fxa.SpecCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "fxa.Target",
+      "owner": "china",
+      "pos": [
+        1040,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 910,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "c"
+      ],
+      "power": "fxa.PowerSpectre",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1900
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerSpectre",
+      "ready": false,
+      "atTick": 1000
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerSpectre",
+      "ready": true,
+      "atTick": 1811
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Gunship",
+      "min": 1,
+      "max": 1,
+      "atTick": 1000
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Gunship",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "target",
+      "field": "health",
+      "min": 93100,
+      "max": 99990
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b51cdc95",
+      "5328b648",
+      "3afc49c6",
+      "c87a8edc",
+      "bde0ac1e",
+      "11f098b8",
+      "11a2b5e2",
+      "19362774",
+      "92470f65",
+      "07144369",
+      "616aca0d",
+      "a30b8ad9",
+      "b922e295",
+      "b4ea80b9",
+      "4bdb16ad",
+      "b04820e9",
+      "a1afc0fc",
+      "3fb26d6c",
+      "ee76eef5",
+      "6f8ba832",
+      "e2cd04df",
+      "b2696110",
+      "783ad681",
+      "c831928e",
+      "2842a7c3",
+      "6f1d4e0d",
+      "10996d28",
+      "4e748cb7",
+      "7a2ef2ee",
+      "c4a0a7a9",
+      "64f1da09",
+      "93db362d",
+      "caaa3ecb",
+      "fd535732",
+      "64ffd945",
+      "93ab614a",
+      "988d35c7",
+      "e5dbec7d",
+      "f386d008",
+      "6f8ba40e",
+      "6c5cc6a9",
+      "c8da4fa8",
+      "c4b98bbc",
+      "c8ef92c8",
+      "6ffe4839",
+      "819e6791",
+      "f7c1e867",
+      "2fccd7fe",
+      "2d34e675",
+      "40c43db3",
+      "9f19cd8e",
+      "210122df",
+      "899abf9f",
+      "650e3f64",
+      "dadf1027",
+      "30711656",
+      "1bd26124",
+      "a1b0c829",
+      "bd3245a7",
+      "629d55a1",
+      "dc809a7b",
+      "192b58de",
+      "cba70d88"
+    ]
+  }
+}

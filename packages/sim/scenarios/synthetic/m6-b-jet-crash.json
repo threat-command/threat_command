@@ -1,0 +1,250 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-b-jet-crash",
+  "description": "A jet flying east at 60 high, then circling its goal, is shot down by an anti-air launcher (the jet has 100 hp, a missile does 20: five hits). It falls at half gravity (the fixture's FallHowFast 50 %), cannot turn, and: the initial effect runs at once, the secondary 21 ticks (700 ms) later, the ground effect when it lands, the final blow-up 30 ticks (1,000 ms) after that, then it is destroyed. Follow-up to Milestone 6b (projectile collision): the missiles now explode where they touch the jet, so the fifth hit, and with it the whole fall, comes 3 ticks sooner (the initial effect at tick 342, was 345; the final blow-up at 430, was 434); every interval above is unchanged.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.air",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          300,
+          300
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            2850,
+            2850,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "jet",
+      "template": "fxb.DoomedJet",
+      "owner": "a",
+      "pos": [
+        300,
+        1000,
+        60
+      ]
+    },
+    {
+      "ref": "aa",
+      "template": "fxb.Launcher",
+      "owner": "b",
+      "pos": [
+        1500,
+        1300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "jet"
+      ],
+      "to": [
+        1500,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "jet",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.MarkInitial"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.MarkSecondary"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.MarkHitGround"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.MarkFinal"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "fxb.MarkGroundDeath"
+      },
+      "count": 0
+    },
+    {
+      "check": "order",
+      "events": [
+        {
+          "event": "objectCreated",
+          "where": {
+            "template": "fxb.MarkInitial"
+          }
+        },
+        {
+          "event": "objectCreated",
+          "where": {
+            "template": "fxb.MarkSecondary"
+          }
+        },
+        {
+          "event": "objectCreated",
+          "where": {
+            "template": "fxb.MarkHitGround"
+          }
+        },
+        {
+          "event": "objectCreated",
+          "where": {
+            "template": "fxb.MarkFinal"
+          }
+        },
+        {
+          "event": "objectDestroyed",
+          "where": {
+            "id": "jet"
+          }
+        }
+      ]
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxb.MarkInitial"
+        }
+      },
+      "to": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxb.MarkSecondary"
+        }
+      },
+      "min": 21,
+      "max": 23
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxb.MarkHitGround"
+        }
+      },
+      "to": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxb.MarkFinal"
+        }
+      },
+      "min": 30,
+      "max": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "18b62ddb",
+      "468494e9",
+      "50336aa2",
+      "0089a1cb",
+      "53664078",
+      "3a2a4235",
+      "f730c388",
+      "85c0a52b",
+      "e3c6830a",
+      "f89be42b",
+      "f81357d1",
+      "fe09234d",
+      "ffcad4fc",
+      "0437896f",
+      "fd36eb96",
+      "3a93bdbc",
+      "92a8ef60",
+      "58a8ce2e",
+      "59500378",
+      "d64f9c75",
+      "2c03cfea",
+      "b42b0b83",
+      "78fa739c",
+      "a4a169a1",
+      "16397266",
+      "4b725510",
+      "05211d33",
+      "e1dbd192",
+      "a23e1749",
+      "385031a4"
+    ]
+  }
+}

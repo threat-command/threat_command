@@ -1,0 +1,148 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-sabotage-power",
+  "description": "A Saboteur shuts the enemy power plant (SabotagePowerPlantCrateCollide). BASIS: SabotagePowerDuration 30,000 ms = 900 ticks from the contact T (within 300 ticks of the order): USA is out of power at tick 500 and back by 1,300.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "zh.GLAInfantrySaboteur",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        720,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "plant",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 1400
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 500
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "powerPlant"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4d54c0fb",
+      "cbe7f043",
+      "7673bf15",
+      "a9e236a7",
+      "e36a101d",
+      "8a1c496a",
+      "e5c152d5",
+      "434b319f",
+      "1fdc9bce",
+      "4a9172d6",
+      "2a30b53e",
+      "38cfb256",
+      "7164bd1e",
+      "3884fd56",
+      "3f2d0f2e",
+      "ac415256",
+      "9754a765",
+      "e4fec13f",
+      "ba71887c",
+      "41bb80d5",
+      "7181b41e",
+      "3910624b",
+      "f3cead60",
+      "874d8849",
+      "e1b4a60a",
+      "f4787986",
+      "f53b80cd",
+      "ee59dd2c",
+      "1200e54f",
+      "37d00fe2",
+      "0a26d5f1",
+      "be7fc820",
+      "e11d2aa5",
+      "0e203ada",
+      "caf09eca",
+      "2b30f4f0",
+      "36d7e007",
+      "b9d9cd2d",
+      "7a564c24",
+      "03708b16",
+      "1a6b9f51",
+      "e7e0ded3",
+      "1083c881",
+      "f0976cf7",
+      "c9a09e04",
+      "017fffca"
+    ]
+  }
+}

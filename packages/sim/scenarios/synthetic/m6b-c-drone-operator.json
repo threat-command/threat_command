@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-drone-operator",
+  "description": "The M8 hook: an Operator-like unit (fxc.Operator: spawn SpawnNumber 2, InitialBurst 2, SpawnReplaceDelay 10000 ms = 300 ticks, SpawnedRequireSpawner, spawnCountUpgrades [fxc.UpgSwarm +2]). BASIS (SpawnBehavior.cpp:200-273, 754-783; the count hook is the engine's addition, docs/components/spawn.md): the module updates on ticks 1, 16, 31 ... (every 15): two drones from the first update (ids 2 and 3); the drone #2 is killed at tick 30, so a replacement is due at tick 30 + 300 and is made in the first update after it, tick 331 (331 = 1 + 15 x 22): one drone at 330, two at 331. The swarm upgrade is granted at tick 400: the module sees the new capacity in its update of tick 406 and queues two more, made at the update of tick 421: two at 420, four at 421. The Operator dying kills them all.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "op",
+      "template": "fxc.Operator",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "#2"
+      ]
+    },
+    {
+      "tick": 400,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "op"
+      ],
+      "upgrade": "fxc.UpgSwarm",
+      "on": true
+    },
+    {
+      "tick": 500,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "op"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 520
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 2,
+      "max": 2,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 1,
+      "max": 1,
+      "atTick": 31
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 1,
+      "max": 1,
+      "atTick": 330
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 2,
+      "max": 2,
+      "atTick": 331
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 2,
+      "max": 2,
+      "atTick": 420
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 4,
+      "max": 4,
+      "atTick": 421
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Drone",
+      "min": 0,
+      "max": 0,
+      "atTick": 510
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "28d38c1c",
+      "47c6b003",
+      "0298b617",
+      "fd1608c4",
+      "4e3b2647",
+      "0c5641cc",
+      "5ba95d07",
+      "4eb113ea",
+      "2f5eb12f",
+      "bfa95271",
+      "dec6f722",
+      "e86181d2",
+      "aa0bb467",
+      "a94db647",
+      "e52bf482",
+      "9460cff9",
+      "d1f9fcee"
+    ]
+  }
+}

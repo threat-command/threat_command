@@ -1,0 +1,650 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 400,
+      "type": "computer",
+      "allies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "synthetic-mission-place-later",
+    "version": 1,
+    "number": "T.3",
+    "act": 0,
+    "words": "synthetic",
+    "map": {
+      "core": "fx.skirmish"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 0
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fx.FactionUsa",
+        "general": "g",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "fx.FactionChina",
+        "general": "g",
+        "start": 2,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "fx.FactionChina",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "landing",
+        "x": 400,
+        "y": 400,
+        "r": 100
+      },
+      {
+        "id": "nest",
+        "x": 900,
+        "y": 300,
+        "r": 60
+      }
+    ],
+    "units": [
+      {
+        "team": "party",
+        "owner": 1,
+        "at": "landing",
+        "units": [
+          {
+            "template": "fx.HeavyTank",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "teams": [],
+    "objectives": [
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "drop",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 5
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "nest"
+          },
+          {
+            "type": "say",
+            "line": "nest up"
+          }
+        ]
+      },
+      {
+        "id": "seen",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "nest",
+            "player": 2,
+            "template": "fx.Pillbox",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "nest seen"
+          },
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 8
+          }
+        ],
+        "do": [
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "team": "nest",
+        "owner": 2,
+        "template": "fx.Pillbox",
+        "at": [
+          900,
+          300
+        ],
+        "later": true
+      }
+    ],
+    "hash": 748094959
+  },
+  "id": "synthetic.mission-place-later",
+  "description": "Campaign act 3, A5 (docs/plans/campaign-act3.md section 3): a later structure (owner 2, fx.Pillbox at the nest) is absent until its team's placeObjects. At 5 s the director places it (complete, at its exact point) and says so; at the nest the areaHas sees it, the objective completes; at 8 s the mission is won (not at once, so the placed structure is still checked standing). The conformance check takes checkpoints before and after the placement, so a save across it is checked.",
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "fx.Hq",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "bhq",
+      "template": "fx.Hq",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "fx.Pillbox",
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "fx.Pillbox",
+      "min": 1,
+      "max": 1,
+      "atTick": 200,
+      "complete": true
+    },
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1
+    },
+    {
+      "check": "victory",
+      "winners": [
+        "a"
+      ],
+      "cause": "mission"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f8143170",
+      "d4ff5756",
+      "6e129339",
+      "da452a63",
+      "1d156f80",
+      "cf05aab1",
+      "522afc7a",
+      "6eff2946",
+      "5e345217",
+      "c54f04a7",
+      "ca403ef0",
+      "14cfbbe0",
+      "3e9d1118"
+    ],
+    "controllers": [
+      "12230e33",
+      "12230e33",
+      "12230e33",
+      "12230e33",
+      "0f70d88f",
+      "9a9ef4bd",
+      "9a9ef4bd",
+      "27eedb79",
+      "27eedb79",
+      "27eedb79",
+      "27eedb79",
+      "27eedb79",
+      "27eedb79"
+    ]
+  }
+}

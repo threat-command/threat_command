@@ -1,0 +1,184 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-a-paradrop",
+  "description": "The real USA Command Center fires SuperweaponParadropAmerica (science SCIENCE_Paradrop1 owned) at (1000, 1000) at tick 100. INI: OCL SUPERWEAPON_Paradrop1 = one AmericaJetCargoPlane carrying 5 AmericaInfantryRanger each put in an AmericaParachute (PutInContainer, ParachuteDirectly), DropDelay 150 ms, MaxAttempts 4. INDEPENDENT BASIS: EA ObjectCreationList.cpp DeliverPayloadNugget creates every payload object with its parachute when the plane is made (tick 100: 5 Rangers, 5 parachutes, 5 Rangers contained in their chutes and 5 chutes contained in the plane = 10 contained events, all owned by the caster: EA TransportContain.cpp 171-183 judges a zero-slot parachute by the Ranger inside it, so the plane CARRIES them), the plane delivers once over the target (payloadDelivered 1), lets the 5 chutes go and the chutes let the 5 Rangers go (10 released events) and every Ranger is on the ground afterwards: at tick 900 the caster owns 5 Rangers and no parachute (a parachute is deleted when its passenger lands) and no plane. The power is spent for 240,000 ms = 7,200 ticks (ready at 99, not ready at 150). RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "sciences": [
+        "zh.SCIENCE_Paradrop1"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponParadropAmerica",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponParadropAmerica",
+      "ready": true,
+      "atTick": 99
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponParadropAmerica",
+      "ready": false,
+      "atTick": 150
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaJetCargoPlane"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaInfantryRanger"
+      },
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.AmericaParachute"
+      },
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "contained",
+      "count": 10
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "count": 10
+    },
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaInfantryRanger",
+      "min": 5,
+      "max": 5,
+      "atTick": 900
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaParachute",
+      "min": 0,
+      "max": 0,
+      "atTick": 900
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaJetCargoPlane",
+      "min": 0,
+      "max": 0,
+      "atTick": 900
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d597a444",
+      "ce09048c",
+      "b7cdbc26",
+      "9e0acc9f",
+      "91dba32c",
+      "bb67dc35",
+      "8f64d421",
+      "52f6692f",
+      "09cb4c4f",
+      "b926b97e",
+      "5c8e3e31",
+      "c1aaf488",
+      "34df6969",
+      "513037c3",
+      "ecdfb58a",
+      "aed4627e",
+      "fe611ea3",
+      "972e90c8",
+      "e9c17fde",
+      "4921da78",
+      "7caecdf0",
+      "d73519fe",
+      "20f55db6",
+      "a7b04723",
+      "be66d4be",
+      "0d571c5e",
+      "38082a0b",
+      "bcfca206",
+      "ba72aacb",
+      "cb12efde"
+    ]
+  }
+}

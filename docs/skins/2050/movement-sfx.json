@@ -1,0 +1,38 @@
+{
+ "sources": {
+  "jc": {"name":"Sci-Fi Pack Vol 1","author":"JC Sounds","licence":"CC BY 4.0","url":"https://opengameart.org/content/jc-sounds-sci-fi-pack-vol-1"},
+  "mecha": {"name":"Retro Mecha SFX","author":"Helton Yan","licence":"CC BY 4.0","url":"https://heltonyan.itch.io/retro-mecha-sfx"},
+  "impact": {"name":"Impact Sounds","author":"Kenney","licence":"CC0 1.0","url":"https://kenney.nl/assets/impact-sounds"},
+  "scifi": {"name":"Sci-Fi Sounds","author":"Kenney","licence":"CC0 1.0","url":"https://kenney.nl/assets/sci-fi-sounds"},
+  "heli": {"name":"Helicopter Sounds","author":"aquinn","licence":"CC0 1.0","url":"https://opengameart.org/content/helicopter-sounds"}
+ },
+ "synth": {
+  "tread": {"name":"Procedural tread clatter","author":"Threat Command","licence":"original, procedural (no recording)","url":"tools/audio/movement_pack.py"}
+ },
+ "loops": [
+  {"event":"MoveTracked","source":"jc","volume":29,"range":470,"limit":2,"filter":"lowpass=f=620","crossfade":0.18,
+   "tread":{"synth":"tread","clanks":16,"seed":7,"partials":[[240,0.6,38,1.7],[395,0.5,55,2.9],[690,0.35,80,1.1],[1130,0.2,110,3.7]],"noise_hz":1600,"noise_decay":150,"noise_db":-6,"lowpass":3000,"db":-2},
+   "clips":[
+   {"path":"oga-jc-scifi-vol1/files/SciFi Pack Vol 1/Loop_SciFi Pack Vol 1_Vehicle Engine Running_acceleration level 1_var 1.wav","sha256":"3ddcb0a7930b6fa69f98ed82038a63d31f60a0b4a9dafea062c5cf21105e647a","start":0,"length":5}
+  ]},
+  {"event":"MoveWheeled","source":"jc","volume":26,"range":430,"limit":2,"filter":"lowpass=f=1700","crossfade":0.18,"clips":[
+   {"path":"oga-jc-scifi-vol1/files/SciFi Pack Vol 1/Loop_SciFi Pack Vol 1_Vehicle Engine Running_acceleration level 3_var 1.wav","sha256":"79cca9278844a716825eee97eb0f0e8192bdf0029f8380578e3b5d42663d27c8","start":0,"length":5}
+  ]},
+  {"event":"MoveMechanicalSteps","source":"mecha","volume":25,"range":300,"limit":2,"filter":"lowpass=f=2200","crossfade":0.06,"clips":[
+   {"path":"itch-heltonyan-mecha/files/Foosteps/Mecha FOOTSTEP 1.wav","sha256":"83e958b1fd034ba8b34f61c18b63c41f76241060a7aed488be3a21b997d56869","start":0.08,"length":2.22}
+  ]},
+  {"event":"MoveInfantrySteps","source":"impact","volume":20,"range":250,"limit":2,"filter":"lowpass=f=3400","crossfade":0.04,"clips":[
+   {"path":"kenney/files/impact/Audio/footstep_concrete_000.ogg","sha256":"d7267e183067757c92c169de2a379abea592cfca6b39bb2e8feea15221ad79fe","start":0,"length":0.1,"pad":0.39},
+   {"path":"kenney/files/impact/Audio/footstep_concrete_001.ogg","sha256":"507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d","start":0,"length":0.1,"pad":0.34}
+  ]},
+  {"event":"MoveHover","source":"scifi","volume":25,"range":420,"limit":2,"filter":"lowpass=f=1900","crossfade":0.3,"clips":[
+   {"path":"kenney/files/sci-fi/Audio/spaceEngineSmall_002.ogg","sha256":"3d7da67ca2d24ca2abd1e257556d74ff28cf152402968c2035d6f1ea92517f25","start":0.65,"length":3.25}
+  ]},
+  {"event":"MoveRotor","source":"heli","volume":27,"range":450,"limit":2,"filter":"highpass=f=50,lowpass=f=2600","crossfade":0.4,"clips":[
+   {"path":"oga-helicopter/files/heli_0.ogg","sha256":"39c574ce2c95b456863481b93873d6576b60acda6771d050168f1600529f0a24","start":11,"length":5}
+  ]},
+  {"event":"MoveJet","source":"scifi","volume":28,"range":600,"limit":2,"filter":"highpass=f=110,lowpass=f=4200","crossfade":0.3,"clips":[
+   {"path":"kenney/files/sci-fi/Audio/spaceEngineLarge_000.ogg","sha256":"885aeda16116b715be5e8fd03d0d77959761015e1ca5823fd3b53d4fd965107f","start":0.65,"length":3.25}
+  ]}
+ ]
+}

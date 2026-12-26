@@ -1,0 +1,315 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-garrison",
+  "description": "Garrisons. A usa bunker (ContainMax 3) is entered by four usa rangers: three get in, the fourth is refused (mutation 13). A usa hut (ContainMax 4) and a usa Fire Base (ContainMax 4, ImmuneToClearBuildingAttacks) each hold two rangers; a china Microwave tank (killGarrisoned weapon: floor(damage 1) = one occupant per shot, one shot per 15 ticks, range 120) is ordered at the hut and a second at the Fire Base. The hut is emptied; the Fire Base keeps both rangers (mutation 14). INDEPENDENT BASIS (GarrisonContain.cpp, ContainModule): Admission is refused over ContainMax; DAMAGE_KILL_GARRISONED kills floor(amount) occupants per hit unless the building is immune; two shots clear the hut.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bunker",
+      "template": "fx.Bunker",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        540,
+        300
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        540,
+        320
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        540,
+        340
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        540,
+        360
+      ]
+    },
+    {
+      "ref": "hut",
+      "template": "fx.B.Hut",
+      "owner": "usa",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        250,
+        700
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        250,
+        720
+      ]
+    },
+    {
+      "ref": "fb",
+      "template": "fx.B.FireBase",
+      "owner": "usa",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        850,
+        700
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        850,
+        720
+      ]
+    },
+    {
+      "ref": "mw1",
+      "template": "fx.B.Microwave",
+      "owner": "china",
+      "pos": [
+        300,
+        840
+      ]
+    },
+    {
+      "ref": "mw2",
+      "template": "fx.B.Microwave",
+      "owner": "china",
+      "pos": [
+        900,
+        840
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "h1"
+      ],
+      "target": "hut"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "h2"
+      ],
+      "target": "hut"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "f1"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "f2"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 150,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "mw1"
+      ],
+      "target": "hut"
+    },
+    {
+      "tick": 150,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "mw2"
+      ],
+      "target": "fb"
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "bunker",
+      "count": 3,
+      "atTick": 140
+    },
+    {
+      "check": "alive",
+      "ref": "r4"
+    },
+    {
+      "check": "garrison",
+      "ref": "hut",
+      "count": 2,
+      "atTick": 140
+    },
+    {
+      "check": "garrison",
+      "ref": "fb",
+      "count": 2,
+      "atTick": 140
+    },
+    {
+      "check": "garrison",
+      "ref": "hut",
+      "count": 0,
+      "atTick": 500
+    },
+    {
+      "check": "garrison",
+      "ref": "fb",
+      "count": 2,
+      "atTick": 500
+    },
+    {
+      "check": "owner",
+      "ref": "bunker",
+      "is": "usa",
+      "atTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "68b56f8a",
+      "49d3c114",
+      "264522ee",
+      "70bb6859",
+      "e404b0ef",
+      "70b492c6",
+      "d1bc79e3",
+      "88522ac1",
+      "a27a9bf2",
+      "7bd7d4ea",
+      "007e6af8",
+      "2e1602eb",
+      "4fe0eeb1",
+      "e7e6d500",
+      "7afd11e7",
+      "ed832da9"
+    ]
+  }
+}

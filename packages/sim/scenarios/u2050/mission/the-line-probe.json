@@ -1,0 +1,1341 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.the-line-probe",
+  "description": "Campaign mission 3.3 The Line (docs/plans/campaign-act3.md section 2): the committed mission (content/campaign/act3/the-line.json, Easy) on Ashgrove Interchange with the 2050 rules: Kiln (a, slot 1, idle, no base) at start 2 with the Forge Crawler, 6 Rams, 10 Levies and 4 Breakers the mission places in the south-west suburb, against the machine line crew (b, a script player: two Assemblers and their escorts) from start 4. The intro says its line at tick 30 and leaves the camera with the person; at tick 450 (0:15) the first-minute pull opens the optional objective and says the Lisk line. The crew reaches station 1 at about 1:30 (its stop timer starts) and the first relay, a Reactor and a Sentinel placed with `placeObjects`, goes up when the 60 s stop ends, so the hashes cover a later object placed on real content. Run to tick 5400 (3:00). Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.ashgrove",
+    "logicHash": "bd9f80e6e40789651ec107d1f491ee1b79b70f8ac3ac97e06b57f6a204e00abe"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 4000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [],
+  "commands": [],
+  "run": {
+    "maxTicks": 5400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 450,
+      "maxTick": 450
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "the-line",
+    "version": 1,
+    "number": "3.3",
+    "act": 3,
+    "words": "the-line",
+    "map": {
+      "core": "ashgrove"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 4000,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "kiln",
+        "general": "host",
+        "start": 2,
+        "team": 1,
+        "base": "none"
+      },
+      {
+        "slot": 2,
+        "kind": "script",
+        "faction": "null-directive",
+        "team": 2,
+        "color": 6
+      }
+    ],
+    "areas": [
+      {
+        "id": "camp",
+        "x": 800,
+        "y": 4000,
+        "r": 300
+      },
+      {
+        "id": "crawlerPad",
+        "x": 740,
+        "y": 4060,
+        "r": 80
+      },
+      {
+        "id": "crewYard",
+        "x": 4000,
+        "y": 800,
+        "r": 220
+      },
+      {
+        "id": "northFactory",
+        "x": 2400,
+        "y": 1600,
+        "r": 150
+      },
+      {
+        "id": "overpass",
+        "x": 2400,
+        "y": 2400,
+        "r": 150
+      },
+      {
+        "id": "westTower",
+        "x": 1300,
+        "y": 2400,
+        "r": 150
+      },
+      {
+        "id": "westEnd",
+        "x": 200,
+        "y": 2400,
+        "r": 150
+      },
+      {
+        "id": "southFactory",
+        "x": 2400,
+        "y": 3200,
+        "r": 150
+      },
+      {
+        "id": "southEnd",
+        "x": 2400,
+        "y": 4600,
+        "r": 150
+      }
+    ],
+    "units": [
+      {
+        "team": "crawler",
+        "owner": 1,
+        "at": "crawlerPad",
+        "units": [
+          {
+            "template": "u2050.ForgeCrawler",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "host",
+        "owner": 1,
+        "at": "camp",
+        "units": [
+          {
+            "template": "u2050.Ram",
+            "count": 6
+          },
+          {
+            "template": "u2050.Levy",
+            "count": 10
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "team": "asmA",
+        "owner": 2,
+        "at": "crewYard",
+        "units": [
+          {
+            "template": "u2050.Assembler",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "escortA",
+        "owner": 2,
+        "at": "crewYard",
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 9
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "team": "asmB",
+        "owner": 2,
+        "at": "crewYard",
+        "units": [
+          {
+            "template": "u2050.Assembler",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "escortB",
+        "owner": 2,
+        "at": "crewYard",
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 9
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "teams": [],
+    "objectives": [
+      {
+        "id": "cut",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "scout",
+        "kind": "optional",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "asmA"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "asmB"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cut",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lostCrawler",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "crawler"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lostCrawler"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmA",
+            "order": "move",
+            "to": "northFactory"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortA",
+            "order": "attackMove",
+            "to": "northFactory"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmB",
+            "order": "move",
+            "to": "northFactory"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortB",
+            "order": "attackMove",
+            "to": "northFactory"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 15
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "scout",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "scouted",
+        "when": [
+          {
+            "type": "objective",
+            "id": "scout",
+            "is": "active"
+          },
+          {
+            "type": "areaHas",
+            "area": "overpass",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "scout",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "scouted"
+          }
+        ]
+      },
+      {
+        "id": "arrive1",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 1,
+            "of": [
+              {
+                "type": "areaHas",
+                "area": "northFactory",
+                "team": "asmA",
+                "count": 1
+              },
+              {
+                "type": "areaHas",
+                "area": "northFactory",
+                "team": "asmB",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop1",
+            "seconds": 60
+          }
+        ]
+      },
+      {
+        "id": "relay1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop1"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "not",
+                "of": {
+                  "type": "teamDestroyed",
+                  "team": "asmA"
+                }
+              },
+              {
+                "type": "not",
+                "of": {
+                  "type": "teamDestroyed",
+                  "team": "asmB"
+                }
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay1"
+          },
+          {
+            "type": "say",
+            "line": "relay1"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmA",
+            "order": "move",
+            "to": "overpass"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortA",
+            "order": "attackMove",
+            "to": "overpass"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmB",
+            "order": "move",
+            "to": "overpass"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortB",
+            "order": "attackMove",
+            "to": "overpass"
+          }
+        ]
+      },
+      {
+        "id": "arrive2",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 1,
+            "of": [
+              {
+                "type": "areaHas",
+                "area": "overpass",
+                "team": "asmA",
+                "count": 1
+              },
+              {
+                "type": "areaHas",
+                "area": "overpass",
+                "team": "asmB",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop2",
+            "seconds": 60
+          }
+        ]
+      },
+      {
+        "id": "relay2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop2"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "not",
+                "of": {
+                  "type": "teamDestroyed",
+                  "team": "asmA"
+                }
+              },
+              {
+                "type": "not",
+                "of": {
+                  "type": "teamDestroyed",
+                  "team": "asmB"
+                }
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay2"
+          },
+          {
+            "type": "say",
+            "line": "relay2"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmA",
+            "order": "move",
+            "to": "westTower"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortA",
+            "order": "attackMove",
+            "to": "westTower"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmB",
+            "order": "move",
+            "to": "southFactory"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortB",
+            "order": "attackMove",
+            "to": "southFactory"
+          },
+          {
+            "type": "camera",
+            "to": "overpass"
+          }
+        ]
+      },
+      {
+        "id": "arrive3a",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "westTower",
+            "team": "asmA",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop3a",
+            "seconds": 60
+          }
+        ]
+      },
+      {
+        "id": "relay3a",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop3a"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmA"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay3a"
+          },
+          {
+            "type": "say",
+            "line": "relay3a"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmA",
+            "order": "move",
+            "to": "westEnd"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortA",
+            "order": "attackMove",
+            "to": "westEnd"
+          }
+        ]
+      },
+      {
+        "id": "arrive4a",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "westEnd",
+            "team": "asmA",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop4a",
+            "seconds": 60
+          }
+        ]
+      },
+      {
+        "id": "relay4a",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop4a"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmA"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay4a"
+          },
+          {
+            "type": "say",
+            "line": "lasta"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "arrive3b",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "southFactory",
+            "team": "asmB",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop3b",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "street"
+          }
+        ]
+      },
+      {
+        "id": "relay3b",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop3b"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmB"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay3b"
+          },
+          {
+            "type": "say",
+            "line": "relay3b"
+          },
+          {
+            "type": "orderTeam",
+            "team": "asmB",
+            "order": "move",
+            "to": "southEnd"
+          },
+          {
+            "type": "orderTeam",
+            "team": "escortB",
+            "order": "attackMove",
+            "to": "southEnd"
+          }
+        ]
+      },
+      {
+        "id": "arrive4b",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "southEnd",
+            "team": "asmB",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "stop4b",
+            "seconds": 60
+          }
+        ]
+      },
+      {
+        "id": "relay4b",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "stop4b"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmB"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "placeObjects",
+            "team": "relay4b"
+          },
+          {
+            "type": "say",
+            "line": "lastb"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "westDown",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "asmA"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmB"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "westDown"
+          }
+        ]
+      },
+      {
+        "id": "southDown",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "asmB"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "asmA"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "southDown"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "stop1",
+        "shown": true
+      },
+      {
+        "id": "stop2",
+        "shown": true
+      },
+      {
+        "id": "stop3a",
+        "shown": true
+      },
+      {
+        "id": "stop4a",
+        "shown": true
+      },
+      {
+        "id": "stop3b",
+        "shown": true
+      },
+      {
+        "id": "stop4b",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "relay1",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          2660,
+          1600
+        ],
+        "later": true
+      },
+      {
+        "team": "relay1",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          2660,
+          1660
+        ],
+        "later": true
+      },
+      {
+        "team": "relay2",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          2490,
+          2490
+        ],
+        "later": true
+      },
+      {
+        "team": "relay2",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          2310,
+          2310
+        ],
+        "later": true
+      },
+      {
+        "team": "relay3a",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          1300,
+          2640
+        ],
+        "later": true
+      },
+      {
+        "team": "relay3a",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          1360,
+          2640
+        ],
+        "later": true
+      },
+      {
+        "team": "relay4a",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          200,
+          2640
+        ],
+        "later": true
+      },
+      {
+        "team": "relay4a",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          260,
+          2640
+        ],
+        "later": true
+      },
+      {
+        "team": "relay3b",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          2660,
+          3200
+        ],
+        "later": true
+      },
+      {
+        "team": "relay3b",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          2660,
+          3140
+        ],
+        "later": true
+      },
+      {
+        "team": "relay4b",
+        "owner": 2,
+        "template": "u2050.Reactor",
+        "at": [
+          2640,
+          4600
+        ],
+        "later": true
+      },
+      {
+        "team": "relay4b",
+        "owner": 2,
+        "template": "u2050.Sentinel",
+        "at": [
+          2640,
+          4660
+        ],
+        "later": true
+      }
+    ],
+    "hash": 218970370
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8565bb3d",
+      "ed1667a0",
+      "3bc9616e",
+      "f21b7a83",
+      "90a8c0c1",
+      "6c62b8a9",
+      "a3cccc0e",
+      "fbfc7cfb",
+      "e84b58d6",
+      "3124dd47",
+      "ce4b5f4d",
+      "434675df",
+      "6fcb83f8",
+      "a84cf713",
+      "1468b826",
+      "42d95cdf",
+      "9d7afd8e",
+      "8126ad6f",
+      "86e2ecb5",
+      "6fb3c6b6",
+      "b6cb89e0",
+      "9cfc7cd0",
+      "55ff0713",
+      "6ccc444e",
+      "2d198f4d",
+      "d9e93f44",
+      "9105e6da",
+      "10165161",
+      "434a6ddf",
+      "b5ea47c6",
+      "b9d79f09",
+      "adcbf483",
+      "bfac2932",
+      "c8014373",
+      "8b85b498",
+      "1d553ff6",
+      "83ef43f8",
+      "3630501f",
+      "4935bf54",
+      "40a31439",
+      "10d957f6",
+      "afe0c126",
+      "889a8ebc",
+      "f5f337a7",
+      "10f2de82",
+      "d3e7b757",
+      "e6fef866",
+      "e49bf59a",
+      "4fc8bd91",
+      "48b95d8a",
+      "17c372f2",
+      "de65460d",
+      "4784a86b",
+      "04cb6a0f",
+      "f398dc49",
+      "dfae523a",
+      "02584b1a",
+      "85617e9e",
+      "ff8a1603",
+      "716991eb",
+      "13d936f0",
+      "b78ed190",
+      "95cc1bc2",
+      "f8b44eea",
+      "615ec7f9",
+      "32ba4941",
+      "54c2ceb2",
+      "53edfa08",
+      "5021c4e2",
+      "f67ff5d9",
+      "98638e68",
+      "7f329d96",
+      "aa3657ba",
+      "d1b40d50",
+      "c1073972",
+      "81595427",
+      "ca2595fd",
+      "f5ec2103",
+      "c1423aa8",
+      "8b8822b1",
+      "7282d029",
+      "6e789dcc",
+      "89770147",
+      "2ba3b8a2",
+      "fe616b86",
+      "bdbe2125",
+      "24cbd25f",
+      "1ca340e2",
+      "0d80e494",
+      "d0bd34e5",
+      "4cab969d",
+      "94b448d3",
+      "a21c1922",
+      "2e948e6b",
+      "1e24eeb4",
+      "1c3e75c4",
+      "6c521ba2",
+      "e5064b32",
+      "1e339488",
+      "f2a99d6b",
+      "dbec9fcc",
+      "da1f5d5b",
+      "4b03b737",
+      "b6dcdfda",
+      "310bbc21",
+      "c43274da",
+      "82eda5a2",
+      "6b8cafd6",
+      "de6ff074",
+      "86e5cd78",
+      "8378455f",
+      "d9b6ff8b",
+      "17692e81",
+      "04b4fe90",
+      "95e537e0",
+      "00450772",
+      "8c6ff9b0",
+      "31ab2776",
+      "ba1ebb46",
+      "ce53d974",
+      "73e8393a",
+      "0362f120",
+      "1685ec87",
+      "3932f1ca",
+      "f64441a9",
+      "6e9fa257",
+      "f4cc3404",
+      "36265c47",
+      "56a0efa9",
+      "c9614973",
+      "00aed21a",
+      "0f1c41f6",
+      "536e1c8e",
+      "eeb0b748",
+      "1f070262",
+      "a44e96a8",
+      "8d7f8309",
+      "a697a3e3",
+      "97e26ffa",
+      "4e9f0f75",
+      "7b0c17dd",
+      "06cc55cc",
+      "1d294e1d",
+      "0d1099a2",
+      "53fd336b",
+      "a81281a2",
+      "ff0e47a7",
+      "7ce80a69",
+      "18b6dd0f",
+      "c8c3bc0b",
+      "097c5f86",
+      "bbfb5d05",
+      "5cb3e47c",
+      "25eec2d9",
+      "8a87767a",
+      "05d87613",
+      "054142b7",
+      "8f238cb4",
+      "cdb00a07",
+      "ee20af4d",
+      "ba281584",
+      "b1f1a406",
+      "e65d28f5",
+      "65af132b",
+      "f85a1f18",
+      "09797651",
+      "028e6e95",
+      "5ff7272d",
+      "1e348115",
+      "2f69eae7",
+      "f76fdba7",
+      "f131398e",
+      "44dd6caf",
+      "53a650ea",
+      "40f14add",
+      "2f764253",
+      "c302305d",
+      "df0beb41",
+      "c61fb9fd",
+      "3f6a7cc6"
+    ],
+    "controllers": [
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "515b463c",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "1f7f67e6",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "599b125a",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229",
+      "757c7229"
+    ]
+  }
+}

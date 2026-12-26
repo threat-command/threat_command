@@ -1,0 +1,254 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.needle-kills-rider",
+  "description": "O5 proof (the Argent Needle's garrison-clearing shot against a real occupied building): four of player a's line infantry hold a Police Station; at tick 200 player b's Needle is ordered to shoot it from 400 away. Each garrison shot kills one occupant (4, 3, 2, 1, 0 inside at ticks 270, 330, 480, 620, 760), the building is a's until the last one dies and neutral again at tick 760. Fails when the building is immune to garrison-clearing (the occupants stay).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 103,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        520,
+        440
+      ]
+    },
+    {
+      "ref": "partisan",
+      "template": "u2050.Partisan",
+      "owner": "a",
+      "pos": [
+        520,
+        460
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        520,
+        480
+      ]
+    },
+    {
+      "ref": "stalker",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        520,
+        500
+      ]
+    },
+    {
+      "ref": "needle",
+      "template": "u2050.Needle",
+      "owner": "b",
+      "pos": [
+        1000,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "warden"
+      ],
+      "target": "st"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "partisan"
+      ],
+      "target": "st"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "levy"
+      ],
+      "target": "st"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "stalker"
+      ],
+      "target": "st"
+    },
+    {
+      "tick": 200,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "needle"
+      ],
+      "target": "st"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 4,
+      "atTick": 150
+    },
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 4,
+      "atTick": 270
+    },
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 3,
+      "atTick": 330
+    },
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 2,
+      "atTick": 480
+    },
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 1,
+      "atTick": 620
+    },
+    {
+      "check": "garrison",
+      "ref": "st",
+      "count": 0,
+      "atTick": 760
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "a",
+      "atTick": 620
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "n",
+      "atTick": 760
+    },
+    {
+      "check": "alive",
+      "ref": "warden",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "partisan",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "stalker",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "028d3f58",
+      "5f355744",
+      "f3a5551c",
+      "831dd426",
+      "1dc951a0",
+      "9c079cc9",
+      "b6707171",
+      "ad215f16",
+      "6a95fc49",
+      "2c3349a6",
+      "06553c9c",
+      "edec3a41",
+      "68a5cf51",
+      "3316da1f",
+      "e685d55e",
+      "a5e1913b",
+      "b5e92764",
+      "46e27723",
+      "78e951c6",
+      "fc682902",
+      "dfc1b53a",
+      "ac9a1a19",
+      "3ae0dd7a",
+      "213eadc9",
+      "cf09b1c1",
+      "fe85fae6",
+      "b74df99e",
+      "061e219b",
+      "477ead94",
+      "46bfa5f7"
+    ]
+  }
+}

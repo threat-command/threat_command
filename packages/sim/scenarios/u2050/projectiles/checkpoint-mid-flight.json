@@ -1,0 +1,509 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.projectiles.checkpoint-mid-flight",
+  "description": "Review step 3, task S, gate 11 (docs/plans/2050-projectiles.md section 1, item 11): four Embers open fire on four parked Sabres 30 ticks apart and a Veto shoots at a Shrike hovering within its range a Longbow fires its ballistic missile at a far Sabre and eight Lancers, started 8 ticks apart, fire their guided missiles at eight Hives, so that shells and missiles are in flight at every checkpoint of a run. `npm run scenario -- packages/sim/scenarios/u2050/projectiles --checkpoint 4` restores each checkpoint, runs it on beside the original and requires the same hashes: the projectile objects and their flight state are in the saved state. The Sabres carry an Aegis shield of 150, so the run lasts 300 ticks: the Ember shells (incendiary since FI-8 C3, 40% against a vehicle) are all soaked, and the proof they land is the first Sabre's shield below 150. (FI-6b-1: the Embers start at x = 440, 200 from the Sabres: the mortar reaches 240, no longer 360.)",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b",
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "em0",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        440,
+        200
+      ]
+    },
+    {
+      "ref": "em1",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        440,
+        300
+      ]
+    },
+    {
+      "ref": "em2",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        440,
+        400
+      ]
+    },
+    {
+      "ref": "em3",
+      "template": "u2050.Ember",
+      "owner": "a",
+      "pos": [
+        440,
+        500
+      ]
+    },
+    {
+      "ref": "sb0",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        640,
+        200
+      ]
+    },
+    {
+      "ref": "sb1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        640,
+        300
+      ]
+    },
+    {
+      "ref": "sb2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        640,
+        400
+      ]
+    },
+    {
+      "ref": "sb3",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        640,
+        500
+      ]
+    },
+    {
+      "ref": "vt",
+      "template": "u2050.Veto",
+      "owner": "c",
+      "pos": [
+        160,
+        150
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        60,
+        60
+      ]
+    },
+    {
+      "ref": "sk",
+      "template": "u2050.Shrike",
+      "owner": "b",
+      "pos": [
+        300,
+        150
+      ]
+    },
+    {
+      "ref": "lb",
+      "template": "u2050.Longbow",
+      "owner": "d",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "sbl",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        690,
+        900
+      ]
+    },
+    {
+      "ref": "ln0",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        100
+      ]
+    },
+    {
+      "ref": "ln1",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        190
+      ]
+    },
+    {
+      "ref": "ln2",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        280
+      ]
+    },
+    {
+      "ref": "ln3",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        370
+      ]
+    },
+    {
+      "ref": "ln4",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        460
+      ]
+    },
+    {
+      "ref": "ln5",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        550
+      ]
+    },
+    {
+      "ref": "ln6",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        640
+      ]
+    },
+    {
+      "ref": "ln7",
+      "template": "u2050.Lancer",
+      "owner": "d",
+      "pos": [
+        850,
+        730
+      ]
+    },
+    {
+      "ref": "hv0",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        100
+      ]
+    },
+    {
+      "ref": "hv1",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        190
+      ]
+    },
+    {
+      "ref": "hv2",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        280
+      ]
+    },
+    {
+      "ref": "hv3",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        370
+      ]
+    },
+    {
+      "ref": "hv4",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        460
+      ]
+    },
+    {
+      "ref": "hv5",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        550
+      ]
+    },
+    {
+      "ref": "hv6",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        640
+      ]
+    },
+    {
+      "ref": "hv7",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        1010,
+        730
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "lb"
+      ],
+      "target": "sbl"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em0"
+      ],
+      "target": "sb0"
+    },
+    {
+      "tick": 5,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln0"
+      ],
+      "target": "hv0"
+    },
+    {
+      "tick": 13,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln1"
+      ],
+      "target": "hv1"
+    },
+    {
+      "tick": 21,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln2"
+      ],
+      "target": "hv2"
+    },
+    {
+      "tick": 29,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln3"
+      ],
+      "target": "hv3"
+    },
+    {
+      "tick": 35,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em1"
+      ],
+      "target": "sb1"
+    },
+    {
+      "tick": 37,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln4"
+      ],
+      "target": "hv4"
+    },
+    {
+      "tick": 45,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln5"
+      ],
+      "target": "hv5"
+    },
+    {
+      "tick": 53,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln6"
+      ],
+      "target": "hv6"
+    },
+    {
+      "tick": 61,
+      "player": "d",
+      "type": "attackObject",
+      "objects": [
+        "ln7"
+      ],
+      "target": "hv7"
+    },
+    {
+      "tick": 65,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em2"
+      ],
+      "target": "sb2"
+    },
+    {
+      "tick": 95,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "em3"
+      ],
+      "target": "sb3"
+    }
+  ],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "weapon": "u2050.Weapon_Artillery"
+      },
+      "min": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_Artillery"
+      },
+      "min": 4
+    },
+    {
+      "check": "object",
+      "ref": "sb0",
+      "field": "shield",
+      "atTick": 300,
+      "max": 149
+    },
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "weapon": "u2050.Weapon_AaMissile"
+      },
+      "min": 2
+    },
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "source": "lb",
+        "weapon": "u2050.Weapon_MissileArtillery"
+      },
+      "min": 2
+    },
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "weapon": "u2050.Weapon_SmartMissile"
+      },
+      "min": 16
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "970a8aad",
+      "eb18e6bf",
+      "f868d00b",
+      "fe398fbf",
+      "db2abb9e",
+      "9cc98e95",
+      "3d09c9f3",
+      "6af2dd6d",
+      "78a5a107",
+      "e3f909ce"
+    ]
+  }
+}

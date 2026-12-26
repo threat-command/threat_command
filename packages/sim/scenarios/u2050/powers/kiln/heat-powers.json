@@ -1,0 +1,477 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.heat-powers",
+  "description": "FI-7 K1 proof (Coolant Burst and Stoke, docs/components/heat-set.md). Player a (Kiln) buys Coolant Burst and player c (Kiln) buys Stoke at tick 4. From tick 3000 four Rams of a (ramA to ramD, in a 70-spaced square, out of the splash radius of each other) fire at an enemy bunker until they are overheated and burning (the last burn is at tick 3596). At tick 3600 a presses Coolant Burst at the middle of the square: every Kiln object with heat inside 150 goes to zero heat, and the Rams take no burn in the next 2 s (health at 3720 is the health at 3596). The Rams overheat again only after about nine more shots (tick 3877). At tick 3600 c presses Stoke on ramE, which goes to just below the cap (88 of 100): its first shot at tick 3613 is fired at 88 heat, the top tier (the 130 percent bonus), so the depot takes 23.40 against the 18.00 of ramF, a cold control 200 away, outside the press radius. ramE then burns from tick 3631 (343 health at 3800), and ramF stays at full health. Fails when the modes are swapped: Coolant leaves the Rams at 88 (they burn again within the 2 s), Stoke takes ramE to zero (its shot does 18.00 and it never burns by 3800).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        150
+      ]
+    },
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        380,
+        480
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramB",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        380,
+        550
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        450,
+        480
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramD",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        450,
+        550
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hqB",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        720,
+        515
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        300,
+        850
+      ]
+    },
+    {
+      "ref": "ramE",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        520,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotE",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        900
+      ]
+    },
+    {
+      "ref": "ramF",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        520,
+        1100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotF",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_CoolantBurst"
+    },
+    {
+      "tick": 4,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Stoke"
+    },
+    {
+      "tick": 3000,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramA",
+        "ramB",
+        "ramC",
+        "ramD"
+      ],
+      "target": "hqB"
+    },
+    {
+      "tick": 3600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_CoolantBurst",
+      "pos": [
+        415,
+        515
+      ]
+    },
+    {
+      "tick": 3600,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "cbC"
+      ],
+      "power": "u2050.Power_Stoke",
+      "pos": [
+        520,
+        900
+      ]
+    },
+    {
+      "tick": 3600,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "ramE"
+      ],
+      "target": "depotE"
+    },
+    {
+      "tick": 3600,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "ramF"
+      ],
+      "target": "depotF"
+    }
+  ],
+  "run": {
+    "maxTicks": 4000
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_CoolantBurst",
+      "owns": true,
+      "atTick": 6
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_Stoke",
+      "owns": true,
+      "atTick": 6
+    },
+    {
+      "check": "power",
+      "player": "a",
+      "power": "u2050.Power_CoolantBurst",
+      "fired": 1
+    },
+    {
+      "check": "power",
+      "player": "c",
+      "power": "u2050.Power_Stoke",
+      "fired": 1
+    },
+    {
+      "check": "object",
+      "ref": "ramA",
+      "field": "health",
+      "min": 0,
+      "max": 374.99,
+      "atTick": 3596
+    },
+    {
+      "check": "object",
+      "ref": "ramA",
+      "field": "health",
+      "min": 244.59,
+      "max": 244.61,
+      "atTick": 3720
+    },
+    {
+      "check": "object",
+      "ref": "ramB",
+      "field": "health",
+      "min": 198.39,
+      "max": 198.41,
+      "atTick": 3720
+    },
+    {
+      "check": "object",
+      "ref": "ramC",
+      "field": "health",
+      "min": 192.39,
+      "max": 192.41,
+      "atTick": 3720
+    },
+    {
+      "check": "object",
+      "ref": "ramD",
+      "field": "health",
+      "min": 235.59,
+      "max": 235.61,
+      "atTick": 3720
+    },
+    {
+      "check": "object",
+      "ref": "depotE",
+      "field": "health",
+      "min": 1076.59,
+      "max": 1076.61,
+      "atTick": 3620
+    },
+    {
+      "check": "object",
+      "ref": "depotF",
+      "field": "health",
+      "min": 1081.99,
+      "max": 1082.01,
+      "atTick": 3620
+    },
+    {
+      "check": "object",
+      "ref": "ramE",
+      "field": "health",
+      "min": 342.99,
+      "max": 343.01,
+      "atTick": 3800
+    },
+    {
+      "check": "object",
+      "ref": "ramF",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 3800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "db121e1b",
+      "de7a66cf",
+      "f4cd7f1d",
+      "501aece5",
+      "52b9e4ea",
+      "89353146",
+      "a8ec325f",
+      "de862cba",
+      "6d816b61",
+      "218bc63b",
+      "96e584ae",
+      "53bb54d2",
+      "76802fbf",
+      "a4ad253d",
+      "09a1d3c3",
+      "f2de4300",
+      "4eb90196",
+      "1fc2ed73",
+      "e88078cd",
+      "bcf3ce83",
+      "ffb32250",
+      "f5bef26c",
+      "443fe741",
+      "a27162e7",
+      "6e6d0a07",
+      "8a19ce40",
+      "92ff44b2",
+      "f082c904",
+      "4c05140f",
+      "b7f9c0b3",
+      "612862bf",
+      "df0f68f8",
+      "fabf8694",
+      "a5b2902a",
+      "abe9d9e1",
+      "3e04b871",
+      "d5f757a9",
+      "2e17c2a4",
+      "bd382b8d",
+      "d1676a01",
+      "18dbe3dd",
+      "2a727337",
+      "8cca5820",
+      "e174f826",
+      "92534cf8",
+      "50b62ac3",
+      "74c0e79c",
+      "921c000a",
+      "9338aa36",
+      "67c57822",
+      "f6d3b4e2",
+      "ea771b49",
+      "d3499186",
+      "f00d1a01",
+      "de068a69",
+      "287ebf65",
+      "dd2eb333",
+      "aba435c5",
+      "fabcbf1b",
+      "ab23a848",
+      "fc7b8c55",
+      "3d02dc70",
+      "16b0b277",
+      "24651b54",
+      "f1535cce",
+      "3437bb4e",
+      "e7816866",
+      "69059a94",
+      "fea70593",
+      "b10e7a0d",
+      "182811df",
+      "4fca9067",
+      "5ba1f5ff",
+      "2aa49519",
+      "92d700e7",
+      "ececab11",
+      "f3d8f5e2",
+      "047b87cc",
+      "0e35fbc6",
+      "be0d4f28",
+      "a06445a8",
+      "c4d22a90",
+      "7f2de4c6",
+      "2f1aa8c0",
+      "9ad0adc5",
+      "be2938eb",
+      "1520f159",
+      "ceedda87",
+      "1db41f35",
+      "e13a6747",
+      "3ee0a95d",
+      "841267c7",
+      "8c4294a4",
+      "bb13be1a",
+      "1ef80018",
+      "f5702c66",
+      "47da1c2c",
+      "5d449310",
+      "7dd3db8c",
+      "4cf7ff23",
+      "751d0cd6",
+      "42e2f2d6",
+      "35355e38",
+      "77b354b3",
+      "9b00d0ea",
+      "3a817d0d",
+      "8aa092ca",
+      "58ffda19",
+      "2f25d0bf",
+      "fbbcbe80",
+      "bd2c11a2",
+      "943baf1f",
+      "3b6445d0",
+      "efde7b2f",
+      "f5b2c42b",
+      "9e2af284",
+      "0f45b318",
+      "a21d4f58",
+      "29062b9c",
+      "ef6d35e4",
+      "e1bffa64",
+      "69e15610",
+      "b8e7b2cb",
+      "d939fe63",
+      "201e8294",
+      "67fe06ba",
+      "28d01384",
+      "b248529e",
+      "dbfedd78",
+      "e31c1ca6",
+      "13d729df",
+      "aa72e074",
+      "d90a6dc3"
+    ]
+  }
+}

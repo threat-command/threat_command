@@ -1,0 +1,202 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-c-heal",
+  "description": "Auto-heal and base regeneration after one hit each. A USA self-healer (fx.C.SelfHealer, 500 HP, AutoHeal 10 HP every 1000 ms = 30 ticks, StartHealingDelay 5000 ms = 150 ticks) and a USA building with BaseRegenerate (fx.C.Regen, 1000 HP) are each shot once by a China tank (40 damage; the tanks are killed at tick 25, before their second shot at 30 ticks between shots), so the last damage lands at some tick t with 1 <= t <= 25 (the one damaged event per target proves a shot landed before the kill). INDEPENDENT BASIS (EA data, not a sim run): the self-healer heals nothing until t + 150 (so it is still at 460 at tick 150), then 10 HP at t + 150, t + 180, ... so at tick 176 it has had exactly 1 pulse (470) and at tick 206 exactly 2 (480) for any t between 1 and 25, and is back at 500 long before tick 700. Base regeneration waits BaseRegenDelay 3000 ms = 90 ticks after the last damage (the building is still at 960 at tick 80), then heals 3 * 1000 * 0.003 / 30 = 0.3 HP every 3 ticks: at tick 150 it has had floor((60 - t) / 3) + 1 heals, 12 to 20, so 963.6 to 966.0 HP, and it is back at 1000 before tick 700 (40 HP is 134 heals, 400 ticks).",
+  "ruleset": {
+    "pack": "fixture:baseC",
+    "schema": "^2"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "healer",
+      "template": "fx.C.SelfHealer",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "regen",
+      "template": "fx.C.Regen",
+      "owner": "usa",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "foe1",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        300,
+        380
+      ]
+    },
+    {
+      "ref": "foe2",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        500,
+        380
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "foe1"
+      ],
+      "target": "healer"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "foe2"
+      ],
+      "target": "regen"
+    },
+    {
+      "tick": 25,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "foe1",
+        "foe2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "healer"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "regen"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "healer",
+      "field": "health",
+      "is": 460,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "healer",
+      "field": "health",
+      "is": 470,
+      "atTick": 176
+    },
+    {
+      "check": "object",
+      "ref": "healer",
+      "field": "health",
+      "is": 480,
+      "atTick": 206
+    },
+    {
+      "check": "object",
+      "ref": "healer",
+      "field": "health",
+      "is": 500,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "regen",
+      "field": "health",
+      "is": 960,
+      "atTick": 80
+    },
+    {
+      "check": "object",
+      "ref": "regen",
+      "field": "health",
+      "min": 963.6,
+      "max": 966,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "regen",
+      "field": "health",
+      "is": 1000,
+      "atTick": 700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "18aae847",
+      "60814f61",
+      "c65759c3",
+      "63fd0e62",
+      "c84b1808",
+      "0485b6c1",
+      "85f98314",
+      "98e74c8a",
+      "8b13c6fe",
+      "ecfad105",
+      "2f1fac25",
+      "75e64ebd",
+      "830ec7cd",
+      "2c1d3b35",
+      "7f026046",
+      "a2fdcf5a",
+      "fcca5e1a",
+      "0df72def",
+      "b444009d",
+      "cc8f5cc3",
+      "0b4d2dd1",
+      "3510d937",
+      "dd99a415"
+    ]
+  }
+}

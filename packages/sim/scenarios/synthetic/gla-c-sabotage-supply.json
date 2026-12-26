@@ -1,0 +1,132 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-sabotage-supply",
+  "description": "A Saboteur robs the enemy's supply centre (EA SabotageSupplyCenterCrateCollide.cpp). BASIS: StealCashAmount is 1,000; USA has 5,000 and GLA 5,000; after the contact gla has 6,000 and usa 4,000 and china is untouched (mutation 20: the cash comes from the building's owner, not from somebody else).",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "fxgc.Saboteur",
+      "owner": "gla",
+      "pos": [
+        510,
+        600
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "fxgc.Depot",
+      "owner": "usa",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "depot",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 6000,
+      "atTick": 280
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 4000,
+      "atTick": 280
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 5000,
+      "atTick": 280
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "supplyCenter"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "24daab2e",
+      "4b47f316",
+      "c7fc57a0",
+      "d7c4d657",
+      "fba5bf07",
+      "31a3e23f",
+      "99513f04",
+      "17f5bc59",
+      "c4c88c16",
+      "02523298"
+    ]
+  }
+}

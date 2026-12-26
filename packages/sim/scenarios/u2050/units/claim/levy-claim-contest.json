@@ -1,0 +1,218 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.claim.levy-claim-contest",
+  "description": "FI-6b-2 proof (contest pauses a claim): the claim of levy-claim, and an Argent Warden that walks up from the east and stops 150 from the Depot's centre at about 15 s into the claim: it is within 120 of the Depot's edge but out of its own range of the Levy, so nobody fires. The claim stops where it is. The Warden walks away at tick 900 and the claim runs on. The Depot is still neutral at tick 1200, when the uncontested claim would have finished at 1095. Fails when a nearby enemy infantry does not pause the claim: the Depot is Kiln's at tick 1200.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        736,
+        800
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        1250,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 196,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "depot"
+    },
+    {
+      "tick": 390,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "warden"
+      ],
+      "to": [
+        950,
+        800
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "warden"
+      ],
+      "to": [
+        1500,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1700
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "n",
+      "atTick": 1200
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "n",
+      "atTick": 1365
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b",
+      "atTick": 1395
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b"
+    },
+    {
+      "check": "health",
+      "ref": "levy",
+      "min": 100,
+      "max": 1000
+    },
+    {
+      "check": "health",
+      "ref": "warden",
+      "min": 100,
+      "max": 1000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ae4cb71c",
+      "d13099ec",
+      "e3dc597a",
+      "8dbf000e",
+      "ea03a3af",
+      "afc6df9c",
+      "cded36d2",
+      "c54d4539",
+      "2b85815d",
+      "ea175e23",
+      "c9b6f29c",
+      "193f4c2a",
+      "75b5cbf2",
+      "99d64b89",
+      "124f4303",
+      "f6ca1ca7",
+      "74eaa392",
+      "f5885798",
+      "0932ad45",
+      "2a077af8",
+      "62193b3c",
+      "fe4c1237",
+      "70ddbc49",
+      "2076865f",
+      "11abddb4",
+      "94f74a38",
+      "e2c72d81",
+      "2f94fa88",
+      "25d82980",
+      "47392adf",
+      "a2d85a4c",
+      "d3a295ec",
+      "c444041c",
+      "44f17f69",
+      "47245d74",
+      "1f3bf9cb",
+      "65e7536a",
+      "b458eb91",
+      "0897a138",
+      "23dd3ebb",
+      "9dce1b0e",
+      "63192d90",
+      "615a2ed9",
+      "049cb03e",
+      "6a17df8d",
+      "618e6c88",
+      "8a5f10cb",
+      "978ac97d",
+      "d8bcc31e",
+      "9223ed18",
+      "910780df",
+      "3f3dfaca",
+      "221d49d4",
+      "d467f5c3",
+      "82cec5e1",
+      "72a07614"
+    ]
+  }
+}

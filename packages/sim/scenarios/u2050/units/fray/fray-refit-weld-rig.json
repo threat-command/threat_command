@@ -1,0 +1,204 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-refit-weld-rig",
+  "description": "Fray scrap refit, card C3 (the Weld Rig): a Kiln Ram is destroyed at tick 5 and leaves a wreck of 157 scrap. The Tinker (a) gathers it. At tick 2 the Rattler (r, a) is knocked down by 120 (220 to 100). At tick 700 the Magpie (m, a) is fitted with the Weld Rig (80 scrap) beside the Fray Chop Shop: scrap 157 - 80 = 77. The Rattler stands 60 from the Magpie, inside the Weld Rig's 90, so the Magpie's welder heals it 5 health a second: it stays at 100 until the rig is fitted, then a pulse of 5 lands the tick after the fit (105) and one more each second: 110 at tick 731 and 130 at tick 852, six pulses (the first at the fit, the last 5 seconds on). Fails when the Weld Rig is not fitted (no 77 scrap left), when the Rattler is not healed, or when it heals faster than 5 a second.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 139,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        420,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        480,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shop",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        420,
+        580
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "r"
+      ],
+      "amount": 120,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#6"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "m"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    }
+  ],
+  "run": {
+    "maxTicks": 860
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 77,
+      "atTick": 710
+    },
+    {
+      "check": "object",
+      "ref": "r",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "r",
+      "field": "health",
+      "min": 109.99,
+      "max": 110.01,
+      "atTick": 731
+    },
+    {
+      "check": "object",
+      "ref": "r",
+      "field": "health",
+      "min": 129.99,
+      "max": 130.01,
+      "atTick": 852
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "72c7fa0c",
+      "a53f802a",
+      "e61fd52d",
+      "9baa0dbe",
+      "9b8e15f4",
+      "fd08d5ef",
+      "5d4a6468",
+      "3e70858a",
+      "e7f7915f",
+      "26cbc8ff",
+      "15771aef",
+      "146173c6",
+      "8dfad45a",
+      "c397817e",
+      "81309752",
+      "b2381c4f",
+      "f158d75f",
+      "d747e1e3",
+      "77c8cba4",
+      "bf13008a",
+      "ec257ee3",
+      "74bd910e",
+      "ee72823d",
+      "2f5a1bdf",
+      "590c265c",
+      "6ca68c86",
+      "f877642c",
+      "9df4b92f"
+    ]
+  }
+}

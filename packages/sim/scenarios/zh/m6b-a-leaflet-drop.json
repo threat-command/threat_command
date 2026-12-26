@@ -1,0 +1,221 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-a-leaflet-drop",
+  "description": "The real USA Command Center fires SuperweaponLeafletDrop (science SCIENCE_LeafletDrop owned, ReloadTime 300,000 ms = 9,000 ticks) at tick 100 at a China Dozer at (1000, 1000); a China Barracks stands 60 away and an America Dozer (the caster's own) 50 away (unarmed vehicles, so nothing fights). INI: OCL SUPERWEAPON_LeafletDrop = one AmericaJetB52 with one LeafletContainer; leafletDrop: DisabledDuration 20,000 ms = 600 ticks, Delay 2,500 ms = 75 ticks, AffectRadius 110. INDEPENDENT BASIS: docs/components/leaflet-drop.md L1 and L2 (EA LeafletDropBehavior.cpp): the container sleeps for the delay, so the effect happens when it lands (HeightDie; tick L, 423 in the run, after the plane released it at 355), and every ENEMY infantry or vehicle within 110 of it is disabled for 600 ticks: the China Dozer is disabled from L to L + 600 (about 1,023): disabled at 440 and at 990, free at 1,100; the Barracks (a structure) and the caster's own Dozer are never disabled. specialPowerCompleted fires once, when the container dies. RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "sciences": [
+        "zh.SCIENCE_LeafletDrop"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.ChinaVehicleDozer",
+      "owner": "china",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        1000,
+        1060
+      ]
+    },
+    {
+      "ref": "own",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        1000,
+        950
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.SuperweaponLeafletDrop",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SuperweaponLeafletDrop",
+      "ready": false,
+      "atTick": 150
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.LeafletContainer"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerCompleted",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 440
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": true,
+      "atTick": 990
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1100
+    },
+    {
+      "check": "object",
+      "ref": "bar",
+      "field": "disabled",
+      "is": false,
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "own",
+      "field": "disabled",
+      "is": false,
+      "atTick": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d62386e5",
+      "c7b4129a",
+      "57bd1bd4",
+      "f3d12d34",
+      "0e8ab5e0",
+      "3c7872b2",
+      "7baccb70",
+      "93a7f784",
+      "94cc9d24",
+      "03a4f116",
+      "999b3e4c",
+      "2e264321",
+      "47296e2e",
+      "66e7e0a6",
+      "8b2d2c50",
+      "cc98eada",
+      "d366ca42",
+      "5fb3a4e8",
+      "f05e07d1",
+      "6fdba77f",
+      "51d1b441",
+      "ba65e236",
+      "ca2c8f24",
+      "b9af068e",
+      "13b50504",
+      "d53c225b",
+      "19c0d0fe",
+      "7eff1470",
+      "07cee4ae",
+      "9f4239c0",
+      "bbb103ce",
+      "7cc98088",
+      "67cbcb1a",
+      "46aa8d65",
+      "19141bc9",
+      "e6ad058b",
+      "3f7acaed",
+      "204c62f2",
+      "29f17838",
+      "e8d7de66",
+      "ff7caec4",
+      "d8e0ac1a",
+      "7adefc3d",
+      "a8c5e763",
+      "d912412a",
+      "4da134a8",
+      "21c4e656",
+      "73ce9a37",
+      "a5903a65",
+      "094aa717"
+    ]
+  }
+}

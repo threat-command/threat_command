@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.orders.stop-clears-queue",
+  "description": "Stop drops the queued orders (2050): the Sabre is queued to B and then C, and is stopped on its way to B. It stays where it stopped; the queued B and C are gone. The stop point is measured from a trace, not read back from the sim.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        600
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        800
+      ],
+      "queue": true
+    },
+    {
+      "tick": 7,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        300,
+        800
+      ],
+      "queue": true
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "s1"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        505,
+        641
+      ],
+      "within": 5,
+      "byTick": 600
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s1",
+      "from": [
+        505,
+        641
+      ],
+      "atMost": 5,
+      "fromTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "767c18ed",
+      "bf03cf92",
+      "f9944a9f",
+      "ba7ecb0f",
+      "a7fbc520",
+      "264c40d8",
+      "50612e25",
+      "559be110",
+      "67bbfb3b",
+      "38b82bd1",
+      "944527fd",
+      "f2a59e81",
+      "9242c7f5",
+      "d3bb7121",
+      "688d230d",
+      "1af4d75c",
+      "5a967113",
+      "c4259e11",
+      "fc71c862",
+      "1ce3fd6b"
+    ]
+  }
+}

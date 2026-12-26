@@ -1,0 +1,638 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-a-ai-rebuild",
+  "description": "A Normal China AI with a finished power plant and barracks (the barracks stands on its build-list position) and four dozers (so one is free whenever the planner wants one). At tick 100 the barracks is killed (debug.kill). The \"Build Barracks\" script marks the barracks entry for priority build at once (no barracks, a power plant stands), but the planner will not build a lost structure again before RebuildDelayTimeSeconds 30 = 900 ticks after it noticed the loss. It notices at a planner pass, at most 60 ticks after the death (the planner looks every 60 ticks). So the new barracks is chosen (aiBuildChosen) no earlier than tick 1000 and no later than 1060 + 150 = 1210 (the structure timer of the previous placement is at most 90 ticks and the pass interval 60).",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 41,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.AiUsa",
+      "money": 5000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "g",
+      "faction": "fx.AiUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "ad1",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bd1",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bd2",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1012,
+        1000
+      ]
+    },
+    {
+      "ref": "bd3",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1024,
+        1000
+      ]
+    },
+    {
+      "ref": "bd4",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1036,
+        1000
+      ]
+    },
+    {
+      "ref": "bpp",
+      "template": "fx.ChinaPowerPlant",
+      "owner": "b",
+      "pos": [
+        979,
+        1121
+      ]
+    },
+    {
+      "ref": "bbar",
+      "template": "fx.ChinaBarracks",
+      "owner": "b",
+      "pos": [
+        1120.7106781186549,
+        979.2893218813452
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        880,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "bbar"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1300
+  },
+  "expect": [
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiBuildChosen",
+      "where": {
+        "template": "fx.ChinaBarracks"
+      },
+      "nth": 1,
+      "minTick": 1000,
+      "maxTick": 1210
+    },
+    {
+      "check": "event",
+      "type": "aiBuildChosen",
+      "where": {
+        "template": "fx.ChinaBarracks"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "bbar",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "commandType": "build"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4b437c1a",
+      "26022eff",
+      "91feb1ac",
+      "957647e4",
+      "0e8b12d3",
+      "c9da94e8",
+      "3ccd2dc9",
+      "2b992efd",
+      "1bf03df9",
+      "d758262c",
+      "20aec164",
+      "f687ecda",
+      "8ce5d03a",
+      "2f2ca0a1",
+      "82a38153",
+      "7744cd70",
+      "e52c9096",
+      "9fc0caf0",
+      "cdb98169",
+      "7cd7e2f2",
+      "62147838",
+      "75334e4f",
+      "ecbe46ff",
+      "58ff93b3",
+      "e62e707e",
+      "3ca66efd",
+      "2f37d036",
+      "f92c1619",
+      "7238124c",
+      "1ccb7439",
+      "519e14d4",
+      "796441ac",
+      "1e882a54",
+      "8956c8e0",
+      "c051f286",
+      "d2174d7e",
+      "8b6bfc7d",
+      "a89149c3",
+      "338b2781",
+      "0116b6b8",
+      "11b464e9",
+      "50f1eb37",
+      "18d1a603"
+    ],
+    "controllers": [
+      "66f7a5ef",
+      "ba5db712",
+      "e0c8f5d2",
+      "8d9b57e6",
+      "61ee83f0",
+      "e789b590",
+      "82d53ba4",
+      "1aa79756",
+      "d01225f4",
+      "6c546803",
+      "c4ec8a6c",
+      "75613e4c",
+      "52158c7e",
+      "d0f6e995",
+      "522a31ce",
+      "9d131775",
+      "3c607e60",
+      "e42485f4",
+      "d13f9813",
+      "d28661e8",
+      "4c23010f",
+      "d666fd16",
+      "9c9ca489",
+      "505dbc27",
+      "37702208",
+      "778e8804",
+      "ba26684f",
+      "e184e341",
+      "41286239",
+      "42fe7236",
+      "0570c5b7",
+      "b7e0f5b2",
+      "68cda63b",
+      "04f389c0",
+      "4c8b0f1c",
+      "59810e2d",
+      "a080cc09",
+      "9b7c42d2",
+      "0a47ebd3",
+      "433cf471",
+      "7e3b8305",
+      "bdf915f7",
+      "3191007e"
+    ]
+  }
+}

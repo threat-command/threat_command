@@ -1,0 +1,130 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-p0-patriot-unpowered",
+  "description": "Phase 0 kernel, disabled scheduling. A USA Patriot (an armed building that consumes 3 power, `powered`) stands 100 from an unarmed China dozer, in range of its gun (200), with no power plant. 0 produced against 3 consumed is a brown-out from the first tick: the player's radar and every `powered` object are disabled `underpowered`, and a disabled object's AI does not run (`ai.basic` processes only `held`), so the Patriot never fires and the dozer is untouched. Expectations are hand-typed: consumption 3, production 0, zero shots, dozer at its full 200 hit points.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pat",
+      "template": "fx.Patriot",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Dozer",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "radar",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pat"
+      },
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "foe",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "foe",
+      "min": 200,
+      "max": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cfde23f4",
+      "82290c1a",
+      "2fc343e8",
+      "2c525e46",
+      "cc805c44",
+      "b07af423",
+      "e12da0b5",
+      "e1c0b927",
+      "2d395b1e",
+      "7c4117b8"
+    ]
+  }
+}

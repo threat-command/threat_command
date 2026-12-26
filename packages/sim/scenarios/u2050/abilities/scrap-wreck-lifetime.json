@@ -1,0 +1,227 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.scrap-wreck-lifetime",
+  "description": "Fray Scrap (docs/plans/2050-faction-identity.md section 4.3, docs/components/scrap.md): the Kiln Ram (b) is destroyed at tick 5 and leaves a wreck, a neutral u2050.Wreck. The wreck stands at tick 10 and still at tick 2600 (its life is 90 s, 2700 ticks, plus up to 30 s picked by the object id) and is gone by tick 3700 (120 s is 3600 ticks). Fails when a destroyed vehicle leaves no wreck, when the wreck lasts less than 90 seconds and when it lasts more than 120.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        300,
+        900
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 3800
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 10
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 2600
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0,
+      "atTick": 3700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a9b615fd",
+      "b25571fa",
+      "02d5207f",
+      "920f0c09",
+      "fcda7787",
+      "c48f3c8e",
+      "0211b0a1",
+      "2fda50e7",
+      "8a85553b",
+      "43986c83",
+      "a892b92f",
+      "8584b4d7",
+      "a33aadf7",
+      "1d51c23f",
+      "d92012ff",
+      "4fc8c477",
+      "063d4bff",
+      "d3f7bc73",
+      "aaa96525",
+      "92990358",
+      "2aa6819b",
+      "5796e1ed",
+      "c9fa875e",
+      "cac531fb",
+      "984b7240",
+      "76764678",
+      "4add0952",
+      "5bb08df7",
+      "5f09a95c",
+      "facd42cd",
+      "926150a6",
+      "09bc25ab",
+      "1d56bd98",
+      "79f70e8d",
+      "abfcae4c",
+      "25d1a256",
+      "07c25f0d",
+      "c4cb36a4",
+      "8be7e11d",
+      "e60eac87",
+      "c3f62774",
+      "896a0746",
+      "16b6ada2",
+      "dce9b550",
+      "051b8f5b",
+      "ce807c51",
+      "33c7bef0",
+      "fac6d06b",
+      "0154fae0",
+      "0007ce6a",
+      "5f7bca04",
+      "ce1b503e",
+      "723bdb70",
+      "f0a6d320",
+      "586a3cc6",
+      "1ab8f53b",
+      "61843c95",
+      "607c9032",
+      "a03f99b4",
+      "ed6d8d04",
+      "6d221462",
+      "5276771d",
+      "a0c04df3",
+      "bda47faf",
+      "da16c1e9",
+      "5b18c4be",
+      "c41ac3d8",
+      "24ff973a",
+      "e38d9f3a",
+      "faeda763",
+      "bcdbd509",
+      "4b795f1f",
+      "b3b2e468",
+      "6bf12eb6",
+      "70ff08ec",
+      "3f75f8f2",
+      "62c74652",
+      "37da49d4",
+      "2ef8e0d6",
+      "909cda35",
+      "aee6cfc2",
+      "52bca9f4",
+      "bf6904d6",
+      "dca8a720",
+      "3984c09a",
+      "678ff848",
+      "e4cf6302",
+      "04a4289c",
+      "83190b5e",
+      "a49cb3c5",
+      "a00af244",
+      "4b7a32fa",
+      "f45fcdd0",
+      "c0ec1c34",
+      "e07f8226",
+      "758f2595",
+      "5ef9c027",
+      "97f4ba0c",
+      "5314d6ae",
+      "9107f128",
+      "becad53a",
+      "45608f5c",
+      "36f845ce",
+      "f2353948",
+      "0809605a",
+      "11a9fc3c",
+      "135e58a4",
+      "fbcbf282",
+      "85cad228",
+      "1142b37e",
+      "1abf73d6",
+      "245d84bd",
+      "9eadf497",
+      "25a0a471",
+      "804a5aa3",
+      "8d4ea04d",
+      "7f7d1c67",
+      "7756ec59",
+      "1687c1d3",
+      "a9d7416c",
+      "0f2d3c42",
+      "d45a5198",
+      "7926d49f",
+      "9136e689",
+      "7e4ef41b",
+      "63db77c5"
+    ]
+  }
+}

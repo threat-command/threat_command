@@ -1,0 +1,144 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.victory.decapitation-hideout-caravan",
+  "description": "Ways to win, Decapitation: f's only structure is a Hideout, packed at tick 5. From tick 185 its Caravan is all f has, and a Caravan packed from a Hideout is a headquarters: nothing ends the game before the debug kill at tick 600, when f is out (cause decapitation). Fails when the Caravan does not count as a headquarters.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 211,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "victoryMode": "decapitation",
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    },
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0,
+      "maxTick": 599
+    },
+    {
+      "check": "victory",
+      "winners": [
+        "a"
+      ],
+      "defeated": [
+        "f"
+      ],
+      "minTick": 600,
+      "maxTick": 603,
+      "cause": "decapitation"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a219b2cf",
+      "771c921f",
+      "d53b026d",
+      "dcf5cf6f",
+      "4d762109",
+      "1c25981b",
+      "b5dab5c1",
+      "c899f6eb",
+      "859ee6f0",
+      "643577f4",
+      "d0276b98",
+      "ccef845e",
+      "feb3fb1a",
+      "ac4b737e",
+      "ad70d7a2",
+      "ce6266de",
+      "3839bdb7",
+      "2d79b10d",
+      "4f173378",
+      "b1479795",
+      "8434b33d",
+      "4d97eb61",
+      "076d4485",
+      "25c1f358",
+      "df75b552",
+      "ecafbb1e",
+      "79759680",
+      "162b496a",
+      "807a839c",
+      "c7768b7e"
+    ]
+  }
+}

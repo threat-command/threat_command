@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Derived from EA's w3d_file.h (WW3D2) (Command & Conquer Generals Zero Hour source, Copyright 2025 Electronic Arts Inc., GPL-3.0-or-later with additional terms).
+// Modified: ported to TypeScript. See LICENSE and NOTICE.
+/**
+ * W3D chunk ids and flag bits, from EA's `w3d_file.h` (WW3D2). Only the ids the reader
+ * understands, or deliberately ignores, are listed.
+ */
+export const W3D_CHUNK = {
+  // meshes
+  MESH: 0x000,
+  VERTICES: 0x002,
+  VERTEX_NORMALS: 0x003,
+  MESH_USER_TEXT: 0x00c,
+  VERTEX_INFLUENCES: 0x00e,
+  MESH_HEADER3: 0x01f,
+  TRIANGLES: 0x020,
+  VERTEX_SHADE_INDICES: 0x022,
+  MATERIAL_INFO: 0x028,
+  SHADERS: 0x029,
+  VERTEX_MATERIALS: 0x02a,
+  VERTEX_MATERIAL: 0x02b,
+  VERTEX_MATERIAL_NAME: 0x02c,
+  VERTEX_MATERIAL_INFO: 0x02d,
+  VERTEX_MAPPER_ARGS0: 0x02e,
+  VERTEX_MAPPER_ARGS1: 0x02f,
+  TEXTURES: 0x030,
+  TEXTURE: 0x031,
+  TEXTURE_NAME: 0x032,
+  TEXTURE_INFO: 0x033,
+  MATERIAL_PASS: 0x038,
+  VERTEX_MATERIAL_IDS: 0x039,
+  SHADER_IDS: 0x03a,
+  DCG: 0x03b,
+  DIG: 0x03c,
+  SCG: 0x03e,
+  TEXTURE_STAGE: 0x048,
+  TEXTURE_IDS: 0x049,
+  STAGE_TEXCOORDS: 0x04a,
+  PER_FACE_TEXCOORD_IDS: 0x04b,
+  DEFORM: 0x058,
+  PS2_SHADERS: 0x080,
+  AABTREE: 0x090,
+  AABTREE_HEADER: 0x091,
+  AABTREE_POLYINDICES: 0x092,
+  AABTREE_NODES: 0x093,
+  // hierarchy
+  HIERARCHY: 0x100,
+  HIERARCHY_HEADER: 0x101,
+  PIVOTS: 0x102,
+  PIVOT_FIXUPS: 0x103,
+  // animation
+  ANIMATION: 0x200,
+  ANIMATION_HEADER: 0x201,
+  ANIMATION_CHANNEL: 0x202,
+  BIT_CHANNEL: 0x203,
+  COMPRESSED_ANIMATION: 0x280,
+  COMPRESSED_ANIMATION_HEADER: 0x281,
+  COMPRESSED_ANIMATION_CHANNEL: 0x282,
+  COMPRESSED_BIT_CHANNEL: 0x283,
+  // emitters (skipped)
+  EMITTER: 0x500,
+  // hlod
+  HLOD: 0x700,
+  HLOD_HEADER: 0x701,
+  HLOD_LOD_ARRAY: 0x702,
+  HLOD_SUB_OBJECT_ARRAY_HEADER: 0x703,
+  HLOD_SUB_OBJECT: 0x704,
+  BOX: 0x740,
+} as const;
+
+/** `W3dMeshHeader3Struct.Attributes` bits. */
+export const W3D_MESH_FLAG = {
+  HIDDEN: 0x00001000,
+  TWO_SIDED: 0x00002000,
+  GEOMETRY_TYPE_MASK: 0x00ff0000,
+  GEOMETRY_TYPE_NORMAL: 0x00000000,
+  GEOMETRY_TYPE_CAMERA_ALIGNED: 0x00010000,
+  GEOMETRY_TYPE_SKIN: 0x00020000,
+} as const;
+
+/** `W3dVertexMaterialStruct.Attributes`: stage-0 texture mapping selector. */
+export const W3DVERTMAT_STAGE0_MAPPING_MASK = 0x00ff0000;
+export const W3D_STAGE0_MAPPING = {
+  UV: 0x00000000,
+  ENVIRONMENT: 0x00010000,
+  CHEAP_ENVIRONMENT: 0x00020000,
+  SCREEN: 0x00030000,
+  LINEAR_OFFSET: 0x00040000,
+  SILHOUETTE: 0x00050000,
+  SCALE: 0x00060000,
+  GRID: 0x00070000,
+  ROTATE: 0x00080000,
+  SINE_LINEAR_OFFSET: 0x00090000,
+  STEP_LINEAR_OFFSET: 0x000a0000,
+  ZIGZAG_LINEAR_OFFSET: 0x000b0000,
+  WS_CLASSIC_ENV: 0x000c0000,
+  WS_ENVIRONMENT: 0x000d0000,
+  GRID_CLASSIC_ENV: 0x000e0000,
+  GRID_ENVIRONMENT: 0x000f0000,
+  RANDOM: 0x00100000,
+  EDGE: 0x00110000,
+  BUMPENV: 0x00120000,
+  GRID_WS_CLASSIC_ENV: 0x00130000,
+  GRID_WS_ENVIRONMENT: 0x00140000,
+} as const;
+
+/** `W3dShaderStruct` field values the converter maps. */
+export const W3D_SHADER = {
+  SRC_ZERO: 0,
+  SRC_ONE: 1,
+  SRC_SRC_ALPHA: 2,
+  SRC_ONE_MINUS_SRC_ALPHA: 3,
+  DEST_ZERO: 0,
+  DEST_ONE: 1,
+  DEST_SRC_COLOR: 2,
+  DEST_ONE_MINUS_SRC_COLOR: 3,
+  DEST_SRC_ALPHA: 4,
+  DEST_ONE_MINUS_SRC_ALPHA: 5,
+  PRIGRADIENT_DISABLE: 0,
+  PRIGRADIENT_MODULATE: 1,
+} as const;
+
+/** `W3dTextureInfoStruct.Attributes` bits. */
+export const W3DTEXTURE_CLAMP_U = 0x0008;
+export const W3DTEXTURE_CLAMP_V = 0x0010;
+
+/** Animation channel types (`ANIM_CHANNEL_*`). */
+export const ANIM_CHANNEL = {
+  X: 0,
+  Y: 1,
+  Z: 2,
+  XR: 3,
+  YR: 4,
+  ZR: 5,
+  Q: 6,
+  TIMECODED_X: 7,
+  TIMECODED_Y: 8,
+  TIMECODED_Z: 9,
+  TIMECODED_Q: 10,
+  ADAPTIVEDELTA_X: 11,
+  ADAPTIVEDELTA_Y: 12,
+  ADAPTIVEDELTA_Z: 13,
+  ADAPTIVEDELTA_Q: 14,
+} as const;
+export const BIT_CHANNEL_VIS = 0;
+export const ANIM_FLAVOR_TIMECODED = 0;
+export const ANIM_FLAVOR_ADAPTIVE_DELTA = 1;
+/** MSB of a time code: the step to this key is not interpolated. */
+export const W3D_TIMECODED_BINARY_MOVEMENT_FLAG = 0x80000000;
+export const W3D_TIMECODED_BIT_MASK = 0x80000000;

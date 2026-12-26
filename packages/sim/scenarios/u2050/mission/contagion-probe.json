@@ -1,0 +1,1080 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.contagion-probe",
+  "description": "Campaign mission 2.5 Contagion (docs/plans/campaign-act2.md section 2): the committed mission (content/campaign/act2/contagion.json, Easy) on Coldwater Basin with the 2050 rules: the Fray (a, slot 1, idle) at start 1 with its Hideout and a Tinker, a Null Directive skirmish AI at Easy (b, slot 2) at start 4 with its Core, the Haskett cell script player (c, slot 3, Fray, with its Hideout, Camp and two FlakNests the mission places), and the Null Directive script player (d, slot 4). `open` at tick 30 says the intro and starts the six strike timers; `pull` at 20 s says Haskett's line, pans to the inner hall, spawns the relay crew and opens the optional `relay` objective. Run to tick 1800.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.coldwater",
+    "logicHash": "bbfc772554b02e5c3122af7bad9201d85210b8e27437506527bcfee239ee7840"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 10000,
+      "enemies": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "type": "computer"
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        3000,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "at",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        3079,
+        792
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bcore",
+      "template": "u2050.Core",
+      "owner": "b",
+      "pos": [
+        3000,
+        5200
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 600,
+      "maxTick": 600
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 10800,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "contagion",
+    "version": 1,
+    "number": "2.5",
+    "act": 2,
+    "words": "contagion",
+    "map": {
+      "core": "coldwater"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "noRushMinutes": 6
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fray",
+        "general": "pick",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "null-directive",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "fray",
+        "team": 1,
+        "color": 5
+      },
+      {
+        "slot": 4,
+        "kind": "script",
+        "faction": "null-directive",
+        "team": 2,
+        "color": 6
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 3000,
+        "y": 800,
+        "r": 450
+      },
+      {
+        "id": "strikeYard",
+        "x": 3000,
+        "y": 4300,
+        "r": 250
+      },
+      {
+        "id": "westMouth",
+        "x": 1800,
+        "y": 2400,
+        "r": 250
+      },
+      {
+        "id": "eastMouth",
+        "x": 4150,
+        "y": 2400,
+        "r": 250
+      },
+      {
+        "id": "innerHall",
+        "x": 1987,
+        "y": 2611,
+        "r": 150
+      },
+      {
+        "id": "cell",
+        "x": 4905,
+        "y": 1900,
+        "r": 200
+      },
+      {
+        "id": "coreGuard",
+        "x": 3000,
+        "y": 5200,
+        "r": 110
+      }
+    ],
+    "units": [
+      {
+        "team": "strike",
+        "owner": 1,
+        "at": "home",
+        "units": [
+          {
+            "template": "u2050.Hail",
+            "count": 6
+          },
+          {
+            "template": "u2050.Barb",
+            "count": 8
+          },
+          {
+            "template": "u2050.Mire",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "team": "coreGuard",
+        "owner": 4,
+        "at": "coreGuard",
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 3
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 3
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 6
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 8
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 10
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "relayCrew",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "wave1",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 4
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 6
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave5",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Mandate",
+            "count": 1
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "wave6",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 1
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 1
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 8
+          }
+        ]
+      },
+      {
+        "id": "cellStrike",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Ripper",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lien",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "core",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "relay",
+        "kind": "optional",
+        "start": "hidden"
+      },
+      {
+        "id": "cell",
+        "kind": "optional",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "w1",
+            "seconds": 480
+          },
+          {
+            "type": "startTimer",
+            "timer": "w2",
+            "seconds": 630
+          },
+          {
+            "type": "startTimer",
+            "timer": "w3",
+            "seconds": 780
+          },
+          {
+            "type": "startTimer",
+            "timer": "w4",
+            "seconds": 930
+          },
+          {
+            "type": "startTimer",
+            "timer": "w5",
+            "seconds": 1080
+          },
+          {
+            "type": "startTimer",
+            "timer": "w6",
+            "seconds": 1230
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 20
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "relayCrew",
+            "at": "innerHall"
+          },
+          {
+            "type": "objective",
+            "id": "relay",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "relayCut",
+        "when": [
+          {
+            "type": "objective",
+            "id": "relay",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "relayCrew"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "relay",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "relayCut"
+          }
+        ]
+      },
+      {
+        "id": "wave1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w1"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave1",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave1",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          },
+          {
+            "type": "camera",
+            "to": "westMouth"
+          },
+          {
+            "type": "say",
+            "line": "waves"
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w2"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave2",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave2",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w3"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave3",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave3",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w4"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave4",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave4",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wave5",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w5"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave5",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave5",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wave6",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w6"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave6",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave6",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "westMouth"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "twist",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Hailstorm",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cell",
+            "state": "active"
+          },
+          {
+            "type": "startTimer",
+            "timer": "cellStrike",
+            "seconds": 45
+          },
+          {
+            "type": "camera",
+            "to": "cell"
+          },
+          {
+            "type": "say",
+            "line": "haskettFire"
+          },
+          {
+            "type": "say",
+            "line": "meridian"
+          }
+        ]
+      },
+      {
+        "id": "cellStrike",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "cellStrike"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "cellStrike",
+            "at": "strikeYard"
+          },
+          {
+            "type": "orderTeam",
+            "team": "cellStrike",
+            "order": "attackMove",
+            "to": "cell",
+            "via": [
+              "eastMouth"
+            ]
+          },
+          {
+            "type": "startTimer",
+            "timer": "cellHold",
+            "seconds": 180
+          },
+          {
+            "type": "say",
+            "line": "cellStrike"
+          }
+        ]
+      },
+      {
+        "id": "coreMark",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "cellStrike"
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "coreGuard"
+          },
+          {
+            "type": "say",
+            "line": "coreMarked"
+          }
+        ]
+      },
+      {
+        "id": "cellHeld",
+        "when": [
+          {
+            "type": "objective",
+            "id": "cell",
+            "is": "active"
+          },
+          {
+            "type": "timerDone",
+            "timer": "cellHold"
+          },
+          {
+            "type": "owns",
+            "player": 3,
+            "template": "u2050.Hideout",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cell",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "cellHeld"
+          }
+        ]
+      },
+      {
+        "id": "cellLost",
+        "when": [
+          {
+            "type": "objective",
+            "id": "cell",
+            "is": "active"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 3,
+              "template": "u2050.Hideout",
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cell",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "cellLost"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 2,
+              "template": "u2050.Core",
+              "count": 1
+            }
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "objective",
+              "id": "cell",
+              "is": "failed"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "core",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "wonCellLost",
+        "when": [
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 2,
+              "template": "u2050.Core",
+              "count": 1
+            }
+          },
+          {
+            "type": "objective",
+            "id": "cell",
+            "is": "failed"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "core",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "wonCellLost"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "w1",
+        "shown": false
+      },
+      {
+        "id": "w2",
+        "shown": false
+      },
+      {
+        "id": "w3",
+        "shown": false
+      },
+      {
+        "id": "w4",
+        "shown": false
+      },
+      {
+        "id": "w5",
+        "shown": false
+      },
+      {
+        "id": "w6",
+        "shown": false
+      },
+      {
+        "id": "cellStrike",
+        "shown": false
+      },
+      {
+        "id": "cellHold",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "cell",
+        "owner": 3,
+        "template": "u2050.Hideout",
+        "at": [
+          4905,
+          1900
+        ]
+      },
+      {
+        "team": "cell",
+        "owner": 3,
+        "template": "u2050.Camp",
+        "at": [
+          4780,
+          1800
+        ]
+      },
+      {
+        "team": "cell",
+        "owner": 3,
+        "template": "u2050.FlakNest",
+        "at": [
+          5030,
+          1800
+        ]
+      },
+      {
+        "team": "cell",
+        "owner": 3,
+        "template": "u2050.FlakNest",
+        "at": [
+          4960,
+          2010
+        ]
+      }
+    ],
+    "hash": 2011467515
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7fc1aeb9",
+      "6e51e9bf",
+      "47334534",
+      "8811dbfc",
+      "57dc3bfb",
+      "11f228a9",
+      "adecf1e7",
+      "b1ba2637",
+      "8737362f",
+      "30f3f095",
+      "914ae74b",
+      "ebf1bacf",
+      "7af3c5e1",
+      "815e9d11",
+      "c736af3a",
+      "d29f70db",
+      "c3a10333",
+      "43702ef4",
+      "5fdfb689",
+      "b497934c",
+      "78be58db",
+      "b0b93050",
+      "5eed16d3",
+      "92111ec6",
+      "c0c2a762",
+      "99e1aafb",
+      "4b965127",
+      "3d1e4681",
+      "ebf10a32",
+      "d2f6aa76",
+      "887e3073",
+      "9f91910f",
+      "63c71e83",
+      "698a3601",
+      "edaa62cd",
+      "380d057f",
+      "74ba126a",
+      "6d7f9a10",
+      "640379d6",
+      "541ae895",
+      "b1722a38",
+      "be832c1f",
+      "4cde5e6d",
+      "8c9c672e",
+      "ada272e2",
+      "c517dde1",
+      "66991a05",
+      "84965668",
+      "d75a4489",
+      "a0513a44",
+      "b1581c6a",
+      "3c47feaf",
+      "5611f005",
+      "8a09f190",
+      "e3b186db",
+      "c3e6ba95",
+      "0a60ae9f",
+      "fad62611",
+      "f7353a2b",
+      "8c1ef558"
+    ],
+    "controllers": [
+      "d0d0f5e4",
+      "49d642c2",
+      "a244ee25",
+      "2078c79c",
+      "44e25231",
+      "fd3a3ffb",
+      "1d784936",
+      "93f12ad7",
+      "7197f5cd",
+      "64945115",
+      "8921e87a",
+      "096c59db",
+      "469067f9",
+      "2b0abce1",
+      "533b9a05",
+      "5a0f6333",
+      "13886275",
+      "55573cf1",
+      "cb2405ee",
+      "9c5b94c9",
+      "3ce972f4",
+      "d0e35fb2",
+      "4f101291",
+      "d7e6f82c",
+      "8b7a6a97",
+      "6c680e19",
+      "ebf0be9b",
+      "f28dd18a",
+      "f5c5cbda",
+      "f5b045c4",
+      "f87826e7",
+      "a963eb2c",
+      "c328c4c9",
+      "be186deb",
+      "fedc9fef",
+      "86ff56a7",
+      "47d3cb90",
+      "31d87ac9",
+      "b1f31c86",
+      "4e27785e",
+      "fa87e90a",
+      "b3557ef5",
+      "f2e7f113",
+      "d5eada08",
+      "cd033df4",
+      "3161e5ee",
+      "08ab83fc",
+      "235dda77",
+      "9a3247d0",
+      "9664a629",
+      "d76a59aa",
+      "c7ee19bd",
+      "756e9329",
+      "ecb42526",
+      "4a630833",
+      "58278c15",
+      "a1500312",
+      "07e973f3",
+      "4dab4d9e",
+      "079029ba"
+    ]
+  }
+}

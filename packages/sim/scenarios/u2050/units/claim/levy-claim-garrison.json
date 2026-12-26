@@ -1,0 +1,246 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.claim.levy-claim-garrison",
+  "description": "FI-6b-2 proof (a garrison does not revert a finished claim): two neutral Blockhouses, two Levies, each ordered to claim its own at tick 195. A Levy goes inside and the Blockhouse shows Kiln's while it is in there. The first Levy stays for the whole claim and is ordered out at tick 1300: the Blockhouse stays Kiln's. The second is ordered out at tick 600, before the claim is done: its Blockhouse goes back to neutral and the claim drains away. Fails when emptying the garrison gives the finished Blockhouse back.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 74,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "u2050.Blockhouse",
+      "owner": "n",
+      "pos": [
+        800,
+        600
+      ]
+    },
+    {
+      "ref": "l1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        736,
+        600
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "u2050.Blockhouse",
+      "owner": "n",
+      "pos": [
+        800,
+        1000
+      ]
+    },
+    {
+      "ref": "l2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        736,
+        1000
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 196,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "l1"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "c1"
+    },
+    {
+      "tick": 196,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "l2"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "c2"
+    },
+    {
+      "tick": 600,
+      "player": "b",
+      "type": "evacuate",
+      "objects": [
+        "c2"
+      ]
+    },
+    {
+      "tick": 610,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "l2"
+      ],
+      "to": [
+        1100,
+        1300
+      ]
+    },
+    {
+      "tick": 1300,
+      "player": "b",
+      "type": "evacuate",
+      "objects": [
+        "c1"
+      ]
+    },
+    {
+      "tick": 1310,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "l1"
+      ],
+      "to": [
+        1100,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "c1",
+      "is": "b",
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "c2",
+      "is": "b",
+      "atTick": 400
+    },
+    {
+      "check": "owner",
+      "ref": "c2",
+      "is": "n",
+      "atTick": 700
+    },
+    {
+      "check": "owner",
+      "ref": "c1",
+      "is": "b",
+      "atTick": 1250
+    },
+    {
+      "check": "owner",
+      "ref": "c1",
+      "is": "b"
+    },
+    {
+      "check": "owner",
+      "ref": "c2",
+      "is": "n"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0422eefa",
+      "a354f81e",
+      "aa7e3d59",
+      "2e41ff94",
+      "59cba184",
+      "bd850fe0",
+      "82d6f96e",
+      "cfbf8a02",
+      "c4f2ade5",
+      "36ddb7bf",
+      "ff1ab8a2",
+      "9c6ce483",
+      "e0587f9f",
+      "9cb11a90",
+      "db8a0d3b",
+      "203e5686",
+      "88917b26",
+      "227b9847",
+      "d4ace892",
+      "1d0cec8f",
+      "49b9a4ee",
+      "b110f903",
+      "14e425a5",
+      "14503997",
+      "1ef3ca91",
+      "c41deac5",
+      "e5574f9a",
+      "16a46ea6",
+      "4f5aabfa",
+      "4e482c10",
+      "f4004fff",
+      "daee7f31",
+      "0a8aa5f0",
+      "28f82582",
+      "71316a5a",
+      "bc8724bd",
+      "8c05ef2b",
+      "a1f2af47",
+      "e209ba00",
+      "6e5361a2",
+      "60c4a8cb",
+      "1c893bf1",
+      "0e583b45",
+      "e3219bcd",
+      "242d9938",
+      "897ef37b",
+      "c4adc68e",
+      "34a85ec6",
+      "3bcdc961",
+      "4c4ba8f5"
+    ]
+  }
+}

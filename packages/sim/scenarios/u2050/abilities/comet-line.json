@@ -1,0 +1,271 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.comet-line",
+  "description": "FI-6a-10 proof (the Comet's line run, docs/components/line-run.md): an Argent Comet (c) at (300,700) is ordered at tick 60 to run the line (1000,700) to (1400,700), 400 long. Six Kiln Masons stand on the six evenly spaced drop points (every 80); each takes exactly one 200 bomb (260 health to 60). A seventh Mason 50 off the line at (1240,750) is untouched. Two Kiln Lumens stand either side of the line and fire at the Comet while it flies it; nothing hurts it until its first bomb leaves (the Comet's sortie rule, dropCover) and the Lumens do hurt it after (the run gives it no shelter of its own). Each Lumen laser that lands takes 14 and which land depends on when the Lumens finish aiming. Its health at tick 285 is the count of hits by then: 244 (four: the first Lumen at ticks 252 and 263, the second at 266 and 276; the shots of the first Lumen were fired at 247 and 256 and the second's at 261 and 270, all after the first bomb left at 226). Main's version of this scenario ended at 286 (one hit, the second Lumen at 276: main's note says the first Lumen's two shots, at 247 and 256, detonated at 252 and 263 without a hit, since its Lumens carry a turret slot, 2026-12-12). On this track the Comet can be hurt once its first bomb leaves (dropCover) and those shots land, so four hits count. Fails when the lineRun component is removed (nothing is dropped).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 49,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c",
+      "template": "u2050.Comet",
+      "owner": "a",
+      "pos": [
+        300,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        2400,
+        1000
+      ]
+    },
+    {
+      "ref": "m0",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1000,
+        700
+      ]
+    },
+    {
+      "ref": "m1",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1080,
+        700
+      ]
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1160,
+        700
+      ]
+    },
+    {
+      "ref": "m3",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1240,
+        700
+      ]
+    },
+    {
+      "ref": "m4",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1320,
+        700
+      ]
+    },
+    {
+      "ref": "m5",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1400,
+        700
+      ]
+    },
+    {
+      "ref": "off",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        1240,
+        750
+      ]
+    },
+    {
+      "ref": "l1",
+      "template": "u2050.Lumen",
+      "owner": "b",
+      "pos": [
+        1120,
+        800
+      ]
+    },
+    {
+      "ref": "l2",
+      "template": "u2050.Lumen",
+      "owner": "b",
+      "pos": [
+        1280,
+        620
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "c"
+      ],
+      "power": "u2050.Ability_CometLineRun",
+      "pos": [
+        1000,
+        700
+      ],
+      "to": [
+        1400,
+        700
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 420,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_CometLineRun"
+      },
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "m0",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "m1",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "m2",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "m3",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "m4",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "m5",
+      "field": "health",
+      "min": 59.9,
+      "max": 60.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "off",
+      "field": "health",
+      "min": 259.9,
+      "max": 260.1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "c",
+      "field": "health",
+      "min": 243.99,
+      "max": 244.01,
+      "atTick": 285
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "l1"
+      },
+      "min": 1,
+      "minTick": 226,
+      "maxTick": 285
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "53a5b253",
+      "0819a00e",
+      "dcddea5d",
+      "cec7ca85",
+      "f490456b",
+      "b66a891f",
+      "72300002",
+      "879c31a0",
+      "0db3b299",
+      "cd68a496",
+      "f1960309",
+      "ef6899db",
+      "c10f5b34",
+      "f1c41cd6"
+    ]
+  }
+}

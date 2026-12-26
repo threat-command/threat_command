@@ -1,0 +1,56 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "objects",
+  "draft": true,
+  "note": "Aircraft archetypes. Jets need an airfield (parking place); helicopters and the flying harvester do not. DRAFT numbers of ours.",
+  "entries": {
+    "aircraft.harvester": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "harvester"], "hp": 300, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 15, "minorRadius": 15, "height": 10 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "hover", "weapons": {}, "cost": { "money": 1200, "buildTimeSec": 15, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.flyingHarvester"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "aircraft.jet": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 160, "armor": "aircraft",
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 10, "height": 6 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "jet", "locomotorSets": { "taxiing": "jetTaxi" }, "weapons": { "primary": "jetMissile" }, "cost": { "money": 1400, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.jet"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "aircraft.interceptor": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 150, "armor": "aircraft",
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 8, "height": 5 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "locomotor": "jetQuick", "locomotorSets": { "taxiing": "jetTaxi" }, "weapons": { "primary": "talonMissile", "secondary": "talonGun" }, "cost": { "money": 700, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.jet"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "aircraft.bomber": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 180, "armor": "aircraft",
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 12, "height": 6 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "jet", "locomotorSets": { "taxiing": "jetTaxi" }, "weapons": { "primary": "bomb" }, "cost": { "money": 2500, "buildTimeSec": 15, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.jet"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "aircraft.heli": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 240, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 14, "minorRadius": 14, "height": 8 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "hover", "weapons": { "primary": "gunshipRocket" }, "cost": { "money": 1500, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.heli"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "aircraft.heli.gunship": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "canAttack", "uncappedAtAirfield"], "hp": 240, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 14, "minorRadius": 14, "height": 8 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "hover", "weapons": { "primary": "gunshipRocket" }, "cost": { "money": 1500, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.heli"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "aircraft.transport": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft", "transport"], "hp": 320, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 16, "minorRadius": 16, "height": 10 }, "vision": { "range": 160, "shroudClearRange": 160 },
+      "locomotor": "hover", "weapons": {}, "cost": { "money": 1500, "buildTimeSec": 15, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.heli"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "aircraft.node": {
+      "category": "aircraft", "kinds": ["vehicle", "aircraft"], "hp": 300, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 15, "minorRadius": 15, "height": 8 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "hover", "weapons": {}, "cost": { "money": 900, "buildTimeSec": 14, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.heli"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    }
+  }
+}

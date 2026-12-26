@@ -1,0 +1,188 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-tow-winch",
+  "description": "FI-6c-4 proof (Tow Winch, docs/components/wreck-tow.md `winchUpgrade`): two Fray players each have a Bandit (no mode, no gate) with a Ram wreck beside it (objects 5 and 6, from the Kiln Rams that die at tick 2). Both Bandits are ordered at tick 5 to hitch the wreck and at tick 60 to drive 800 east. Player a holds Tow Winch, so its Bandit tows at 90% of its speed; player b's tows at 70%. At tick 300 the winch Bandit stands near (799, 503) and the plain one near (689, 802): 499 and 389 units out, a ratio of 1.28 (90/70). Without the upgrade's cap the two would stand at the same x. Fails when a tow is refused, or when either Bandit is not where its cap puts it.",
+  "seed": 66,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_TowWinch"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "winch",
+      "template": "u2050.Bandit",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "plain",
+      "template": "u2050.Bandit",
+      "owner": "b",
+      "pos": [
+        300,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead1",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead2",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        340,
+        800
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "k",
+      "type": "debug.kill",
+      "objects": [
+        "dead1",
+        "dead2"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "towWreck",
+      "objects": [
+        "winch"
+      ],
+      "target": "#5"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "towWreck",
+      "objects": [
+        "plain"
+      ],
+      "target": "#6"
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "winch"
+      ],
+      "to": [
+        1100,
+        500
+      ]
+    },
+    {
+      "tick": 60,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "plain"
+      ],
+      "to": [
+        1100,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "winch",
+      "near": [
+        799,
+        503
+      ],
+      "within": 12
+    },
+    {
+      "check": "position",
+      "ref": "plain",
+      "near": [
+        689,
+        802
+      ],
+      "within": 12
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "48bcf74f",
+      "081ec6a3",
+      "966dfec4",
+      "0de2b407",
+      "6efb9c6f",
+      "ed0c61ea",
+      "bb0d34a6",
+      "532eb4a9",
+      "b2ef0482",
+      "5f8ec364"
+    ]
+  }
+}

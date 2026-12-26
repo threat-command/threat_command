@@ -1,0 +1,257 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.razor-launch",
+  "description": "FI-6c-9 proof (the Razor carries a Tick and throws it, docs/components/launch-passenger.md). Three Fray Razors (r1, r2, r3, owner f) and two Kiln Rams (v2, v3, owner k, enemies of f). (1) r1 carries no Tick: its Launch at tick 120 is refused (invalidTarget, one commandRejected) and nothing else changes. (2) t2, ordered at tick 5 to ride r2 (40 away), is inside r2 at tick 100 and is thrown at tick 120 at v2's place, 200 away: it lands against v2's edge (within 25), latches onto it, and v2 is disabled by tick 200. (3) t3 rides r3 and is thrown at tick 120 to empty ground at (400, 1000), 200 away: it lands free, and v3, 70 beyond that point (more than 25 from the Tick's edge), is not latched. Fails when the Razor has no launch component (v2 stays enabled), when the landing range is 0 (v2 stays enabled), and when it is 100 (the free Tick latches v3).",
+  "seed": 71,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "r1",
+      "template": "u2050.Razor",
+      "owner": "f",
+      "pos": [
+        200,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Razor",
+      "owner": "f",
+      "pos": [
+        200,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        240,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v2",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        400,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Razor",
+      "owner": "f",
+      "pos": [
+        200,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t3",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        240,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v3",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        470,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "t2"
+      ],
+      "target": "r2"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "t3"
+      ],
+      "target": "r3"
+    },
+    {
+      "tick": 120,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "r1"
+      ],
+      "power": "u2050.Ability_RazorLaunch",
+      "pos": [
+        400,
+        200
+      ]
+    },
+    {
+      "tick": 120,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "r2"
+      ],
+      "power": "u2050.Ability_RazorLaunch",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "tick": 120,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "r3"
+      ],
+      "power": "u2050.Ability_RazorLaunch",
+      "pos": [
+        400,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      }
+    },
+    {
+      "check": "contained",
+      "ref": "t2",
+      "in": "r2",
+      "atTick": 100
+    },
+    {
+      "check": "contained",
+      "ref": "t3",
+      "in": "r3",
+      "atTick": 100
+    },
+    {
+      "check": "contained",
+      "ref": "t2",
+      "in": "r2",
+      "is": false,
+      "atTick": 130
+    },
+    {
+      "check": "object",
+      "ref": "v2",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 110
+    },
+    {
+      "check": "object",
+      "ref": "v2",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "v3",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 200
+    },
+    {
+      "check": "position",
+      "ref": "t3",
+      "near": [
+        400,
+        1000
+      ],
+      "within": 40,
+      "byTick": 200
+    },
+    {
+      "check": "alive",
+      "ref": "t2",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "t3",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f7463e29",
+      "dca25073",
+      "cc72c590",
+      "9a9d09e1",
+      "a8ccddbc",
+      "e15b9600",
+      "7158c93a",
+      "e37eee0a",
+      "ddb0e32b",
+      "12f3a27b"
+    ]
+  }
+}

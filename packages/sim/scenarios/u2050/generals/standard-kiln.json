@@ -1,0 +1,311 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.standard-kiln",
+  "description": "Standard Kiln (K12): a Kiln player with no general has power, a Command Bunker, a Drill Yard, an Assembly Plant, an Airstrip, a Supply Yard, a Rigger, $100,000, and a Rotary Turret (told to shoot a far Depot) with an Argent Warden 30 beside it. It is told to train an Anvil, a Pyre, a Hive, a Flint, a Bison and a Forge Crawler and to build a Blockhouse: it takes everything the generals share out (the Anvil, Pyre, Hive, Flint and Bison are all queued, the Blockhouse stands) and refuses the Forge Crawler, which only the Host builds (one notInCommandSet). The Warden beside its Rotary Turret loses nothing in 4 s: Standard Kiln has no cool defences (the scorch is Ironclad's). Fails when the Crawler can be built by a player with no general, when a general's removal reaches Standard, or when the Standard turret scorches.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "asC",
+      "template": "u2050.Airstrip",
+      "owner": "c",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "rigC",
+      "template": "u2050.Rigger",
+      "owner": "c",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "fwC",
+      "template": "u2050.ForgeWorks",
+      "owner": "c",
+      "pos": [
+        1200,
+        450
+      ]
+    },
+    {
+      "ref": "wdC",
+      "template": "u2050.Warden",
+      "owner": "c",
+      "pos": [
+        2000,
+        900
+      ]
+    },
+    {
+      "ref": "turC",
+      "template": "u2050.RotaryTurret",
+      "owner": "c",
+      "pos": [
+        2000,
+        800
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        3800,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.Anvil",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.Pyre",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.Hive",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "asC"
+      ],
+      "template": "u2050.Flint",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "asC"
+      ],
+      "template": "u2050.Bison",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "apC"
+      ],
+      "template": "u2050.ForgeCrawler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "build",
+      "objects": [
+        "rigC"
+      ],
+      "template": "u2050.Blockhouse",
+      "pos": [
+        1200,
+        1000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "turC"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 120,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionStarted",
+      "where": {
+        "ref": "u2050.Anvil"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionStarted",
+      "where": {
+        "ref": "u2050.Flint"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Blockhouse",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ForgeCrawler",
+      "player": "c",
+      "count": 0
+    },
+    {
+      "check": "health",
+      "ref": "wdC",
+      "min": 144.99,
+      "max": 145.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "445d556c",
+      "aceb965a",
+      "56b8c9ab",
+      "8a001ed3"
+    ]
+  }
+}

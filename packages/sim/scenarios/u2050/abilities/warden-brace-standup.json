@@ -1,0 +1,159 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.warden-brace-standup",
+  "description": "FI-6a-5 proof (Brace, docs/components/brace-aegis.md): a braced Warden (wm) and an unbraced one (wc) are both ordered to move at tick 100. wc is on its way at once (it has walked at least 2 by tick 112); wm kneels for the stand-up (15 ticks) and has not moved at tick 112. A third Warden (wt) is braced at tick 31 and pressed again at tick 70, which stands it up at once: it takes its move order at tick 71 and is walking by tick 80. Fails when a braced Warden walks at the order, or the stand-up never ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 42,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wm",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wc",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wt",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        200,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 31,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "wm",
+        "wt"
+      ],
+      "power": "u2050.Ability_WardenBrace"
+    },
+    {
+      "tick": 70,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "wt"
+      ],
+      "power": "u2050.Ability_WardenBrace"
+    },
+    {
+      "tick": 71,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wt"
+      ],
+      "to": [
+        500,
+        600
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wm",
+        "wc"
+      ],
+      "to": [
+        500,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 112
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "wm",
+      "near": [
+        200,
+        200
+      ],
+      "within": 0.5
+    },
+    {
+      "check": "travel",
+      "ref": "wc",
+      "atLeast": 8,
+      "fromTick": 100
+    },
+    {
+      "check": "travel",
+      "ref": "wt",
+      "atLeast": 30,
+      "fromTick": 72
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c520391a",
+      "2b9bb77b",
+      "651c4d6f"
+    ]
+  }
+}

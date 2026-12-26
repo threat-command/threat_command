@@ -1,0 +1,386 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.fray.bolt-on",
+  "description": "FI-7 R1 proof (Bolt-on, the Fray's level 2 power): the Fray player (a) buys the card, takes 120 scrap from two Scrap Rain piles and spends 80 of it on a Weld Rig (no health added: a Rattler has 220) for the Rattler beside the Chop Shop, which leaves 40. The press at tick 1810 is refused `cannotAfford` (the press is refused below 50 scrap) and nothing is spent. A third pile makes 100. The Rattler is cut by 100, to 120 of its 220 health, at tick 2100 and Bolt-on is pressed on it at tick 2150: it heals 44 a second (20% of 220) for five seconds, so it is at about 164 a second in and back to 220 when the heal has done 100, and 100 health costs exactly 10 scrap (100 - 10 = 90). A Rattler 300 away from the point is not healed. Fails when the scrap charge is removed (the named check `scrap spent` reads 100 where it must read 85), when the refusal is removed (`cannotAfford refused`), and when the repair does not run (`rattler repaired`).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "shop",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "u2050.ScrapRainPile",
+      "owner": "a",
+      "pos": [
+        640,
+        400
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "u2050.ScrapRainPile",
+      "owner": "a",
+      "pos": [
+        660,
+        430
+      ]
+    },
+    {
+      "ref": "p3",
+      "template": "u2050.ScrapRainPile",
+      "owner": "a",
+      "pos": [
+        640,
+        460
+      ]
+    },
+    {
+      "ref": "rattler",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        470,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        470,
+        900
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1500,
+        1700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_BoltOn"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "far"
+      ],
+      "amount": 120,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "p1"
+    },
+    {
+      "tick": 400,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "p2"
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rattler"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    },
+    {
+      "tick": 1810,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_BoltOn",
+      "pos": [
+        470,
+        600
+      ]
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "p3"
+    },
+    {
+      "tick": 2100,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "rattler"
+      ],
+      "amount": 100,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 2150,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_BoltOn",
+      "pos": [
+        470,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2500
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 120,
+      "atTick": 880
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 40,
+      "atTick": 1800
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "minTick": 1810,
+      "maxTick": 1810,
+      "count": 1
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 40,
+      "atTick": 1840
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 100,
+      "atTick": 2099
+    },
+    {
+      "check": "object",
+      "ref": "rattler",
+      "field": "health",
+      "min": 119.99,
+      "max": 120.01,
+      "atTick": 2149
+    },
+    {
+      "check": "object",
+      "ref": "rattler",
+      "field": "health",
+      "min": 155,
+      "max": 175,
+      "atTick": 2181
+    },
+    {
+      "check": "object",
+      "ref": "rattler",
+      "field": "health",
+      "min": 219.99,
+      "max": 220.01,
+      "atTick": 2300
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 90,
+      "atTick": 2300
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6d8bf08a",
+      "52977b58",
+      "f3655fcf",
+      "6cf20b58",
+      "89d1cdb4",
+      "c50c5d44",
+      "47fd46ae",
+      "c53bd1dc",
+      "755d6e7a",
+      "dfe9ae57",
+      "423fc3de",
+      "8d312dae",
+      "179653b1",
+      "a01609b4",
+      "4e613508",
+      "3291b4fb",
+      "cfac1a09",
+      "8f0f3f21",
+      "50ec769d",
+      "a69e8d8c",
+      "3ea2714c",
+      "7e693e54",
+      "980585f4",
+      "8b05caf7",
+      "b246faa1",
+      "b983efa2",
+      "6f5743d4",
+      "cd95ecda",
+      "e300ae4c",
+      "c1fff2ff",
+      "b00deb87",
+      "604a9b9c",
+      "e3ba5243",
+      "1a1f6f8b",
+      "8e125faf",
+      "8d2ee2ac",
+      "db772d9d",
+      "58e6f1db",
+      "d01ab904",
+      "2f382b59",
+      "8310228b",
+      "eb26e558",
+      "2628239f",
+      "d5d6b382",
+      "a64e99f8",
+      "e321ddb1",
+      "8ba69142",
+      "a9d2aec0",
+      "b0df47ff",
+      "6c40203f",
+      "5609a699",
+      "a87c652c",
+      "94602cee",
+      "bf0a9243",
+      "d8f19d11",
+      "3e16ffb6",
+      "5b013ee3",
+      "9ca6d895",
+      "9b1d3f66",
+      "938e0731",
+      "ec98a324",
+      "f368a1e6",
+      "ef3ab808",
+      "03b89a4a",
+      "eb227cfe",
+      "7680a5a6",
+      "0f02d60c",
+      "31dc7c04",
+      "c04ee71d",
+      "32dce7cf",
+      "3e31f3ad",
+      "42f8ef9f",
+      "3137b425",
+      "acaccade",
+      "224bf452",
+      "38143c18",
+      "9c3854de",
+      "b555d67d",
+      "e603d8e3",
+      "3a7a9221",
+      "ea0b1244",
+      "4c27afb7",
+      "63362cad"
+    ]
+  }
+}

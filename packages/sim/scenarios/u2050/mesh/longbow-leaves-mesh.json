@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mesh.longbow-leaves-mesh",
+  "description": "Argent Mesh, done-when 1, outside half: the same Longbow fires at the Depot from inside the Mesh (tick 5 to 200). At tick 200 it is moved to (1120,1000), 500 from the Depot and 721 from the Command Hub, where its range is 400 and the gap is 427, so it drives there (about tick 510) and fires no shot from tick 201 to 599. At tick 600, standing there, it is ordered to attack the Depot again and must drive in (travel of at least 20) before its first shot. Fails when the Mesh bonus sticks to a unit that has left it (the Longbow then fires from where it stands at tick 600, with no travel).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "longbow",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        600,
+        620
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1120,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "longbow"
+      ],
+      "to": [
+        1120,
+        1000
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 0,
+      "maxTick": 200,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 201,
+      "maxTick": 599,
+      "count": 0
+    },
+    {
+      "check": "travel",
+      "ref": "longbow",
+      "fromTick": 600,
+      "atLeast": 20
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 600,
+      "min": 1
+    },
+    {
+      "check": "health",
+      "ref": "depot",
+      "min": 0,
+      "max": 1099.99
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2989930d",
+      "f1f1006b",
+      "ece0513f",
+      "b6ccb8f0",
+      "b601f0b4",
+      "df90d766",
+      "b5070264",
+      "a0ccc593",
+      "0de341b2",
+      "8a4fa2c3",
+      "deafa720",
+      "74aff7d1",
+      "d034d312",
+      "02c3db20",
+      "ad50eb57",
+      "9a9d2536",
+      "317852f4",
+      "5221f767",
+      "2a045c8a",
+      "d143452e",
+      "53605f11",
+      "94743a3c",
+      "3633af7c",
+      "2b93c4b9",
+      "9ea10d50",
+      "1250b4a2",
+      "2441fcbe",
+      "c4d5bbbe",
+      "43594272",
+      "348a4629"
+    ]
+  }
+}

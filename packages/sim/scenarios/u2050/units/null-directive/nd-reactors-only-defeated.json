@@ -1,0 +1,124 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.null-directive.nd-reactors-only-defeated",
+  "description": "D5 (FI-8 C4a) proof: Null Directive Reactors do not count for victory. The Null Directive has a Core and two Reactors; the Core is killed at tick 100 and the two Reactors still stand, yet the Null Directive is defeated then and the game ends. Fails when Reactors count for victory.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 205,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "n"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "n",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        900,
+        600
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "core"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 0,
+      "maxTick": 99
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 1,
+      "minTick": 100
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1,
+      "minTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1985e2ef",
+      "1ae9e97a",
+      "ecb0e810",
+      "994dccf7",
+      "baba75c9",
+      "3947e064",
+      "502b7d42",
+      "2aa25f40",
+      "f0141402",
+      "b528ff98"
+    ]
+  }
+}

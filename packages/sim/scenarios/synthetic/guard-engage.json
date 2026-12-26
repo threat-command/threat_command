@@ -1,0 +1,119 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.guard-engage",
+  "description": "A fixture Crusader guards (400,400). A Runner (1,000,000 HP, unarmed) is ordered to (560,400), 160 from the post: inside weapon range (150 + the two circle radii 18.0 and 11.7) and inside the inner range 270. The guard engages (and pursues) from the moment its scan sees the Runner inside the inner range: the Runner closes at 3 per tick from 270 away to weapon range (about 180 centre to centre) in under 30 ticks, the guard scans at most 15 ticks late and walks at 2 per tick, so it leaves its post by at most 40 units. It must shoot at least once every 60 ticks while the Runner stays: at least 5 shots in 400 ticks.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "g",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "r",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        900,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardPosition",
+      "objects": [
+        "g"
+      ],
+      "at": [
+        400,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "r"
+      ],
+      "to": [
+        560,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 5
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "g",
+      "from": [
+        400,
+        400
+      ],
+      "atMost": 40
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40ca5927",
+      "8ab40d0c",
+      "a89fffad",
+      "af4126c6",
+      "80d374f9",
+      "968483b0",
+      "4d188de2",
+      "0e9c285c",
+      "931a1767",
+      "dc71b1e9",
+      "46034ccd",
+      "83f10e07",
+      "31d48603"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-worker",
+  "description": "ai.worker as a dozer (EA WorkerAIUpdate). BASIS: the stock Barracks costs 600 and takes 10 s = 300 frames; GLA has no power plant and no consumer, so decision G-S1 (the literal 0/0 energy rule) doubles every GLA build: 600 ticks from the first work tick to the last. The worker is ordered to build at tick 1; the 600 is paid then; the build is 100 away so it begins within the first 100 ticks.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "worker",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        200,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "build",
+      "objects": [
+        "worker"
+      ],
+      "template": "fxg.BarracksV",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 4400,
+      "atTick": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "constructionBegan"
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 600,
+      "max": 600
+    },
+    {
+      "check": "event",
+      "type": "constructionCompleted",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "fxg.BarracksV",
+      "player": "gla",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "aff36438",
+      "96e562e1",
+      "74060a0d",
+      "e2f69806",
+      "281fb680",
+      "b5727a4f",
+      "f94cb648",
+      "812f3cfe",
+      "c456b50b",
+      "9b74b608",
+      "6b21e31a",
+      "ba0c6191",
+      "7fdedbc9",
+      "44ab8d7e",
+      "58bada21",
+      "d3ae7ae5",
+      "3dd1c136",
+      "b46483b7",
+      "09f59413",
+      "2dbea1b2",
+      "11581bb3",
+      "9ecb4172",
+      "6de41245",
+      "7cd22f1d",
+      "11166d79",
+      "ac8e8cb2",
+      "7c84ebb8",
+      "f7b0e858",
+      "64ca21cc",
+      "d740af18",
+      "853ee8b8",
+      "7e5c7bf3",
+      "fd0b6f31"
+    ]
+  }
+}

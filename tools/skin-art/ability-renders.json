@@ -1,0 +1,1058 @@
+{
+  "schema": "gen.ability-renders/0",
+  "about": "Unit abilities shown as realistic renders of the unit doing the action, in the style of the build icons (solar.io, 2026-11-15: the flat line icons were too hard to read). Each icon is one Nano Banana 2.1 Advanced render on Wiro (relay /misc/wiro/run_model, 2K, about $0.06), made from `system` (with the faction's `materials` and `foe` filled in) plus the entry's `scene`, with the unit's own concept render (`ref`, as hosted on Wiro) as inputImage. tools/skin-art/render_ability_icons.py makes the candidates and cuts the picked one (`render`, its Wiro URL) to docs/skins/2050/<faction>/ability-art (1024 px master), icon512 (512 px) and icon (256 px, the bar's tile); scripts/make-2050-icon-index.ts lists each of the entry's `ids` in the icon index. An entry here replaces the drawn picture of the same name in glyph-icons.json.",
+  "model": "google/nano-banana-2-1-advanced",
+  "system": "You create photorealistic ability icons for a near-future (year 2050) real-time strategy game: one square image per unit ability, showing the unit performing it. The icon is shown as a 64-pixel button, so it must read instantly at that size. Look: a high-end 3D game-asset render as from Unreal Engine 5 or Marmoset Toolbag, physically based materials, realistic scale and proportions, military-grade engineering detail, subtle wear: scuffs, chipped paint, dust and grime on lower surfaces. Not a painting, not a cartoon, not stylised, not a sketch. Staging: a diorama on a dark charcoal studio backdrop with a faint reflective grid floor and soft contact shadows; no sky, no landscape, no scenery beyond the objects the action names. Composition for a small button: the acting unit and the one thing it acts on fill most of the square, large, with bold clean silhouettes that do not tangle; the ability itself (a cable, a beam, a target mark, a dust wake) is the brightest thing in the image, glowing {glow}, so it carries the meaning at 64 pixels. Friend and foe read by brightness: our unit wears the faction materials below; any enemy is in {foe}. {corners} Studio lighting: soft key light from the upper left, a cool rim light that separates dark parts from the backdrop. Faction materials: {materials} No text, no letters, no numbers, no logos, no UI, no arrows or overlaid symbols, no frame, no border, no watermark. {reference}",
+  "factions": {
+    "kiln": {
+      "materials": "heavy dark olive-drab and gunmetal cast steel, thick riveted slab armour, worn industrial finish, yellow-and-black hazard stripes, quilted padded fabric on infantry, orange team-colour paint on stripes, armbands and panels only, white-hot yellow glow from vents, lenses and energy parts, small red indicator lights.",
+      "foe": "pale grey-white ceramic armour with cyan lights and no orange",
+      "glow": "white-hot yellow"
+    },
+    "argent": {
+      "materials": "matte white and light-grey ceramic composite armour (a subtle grey digital-camo pattern is allowed on infantry armour), dark gunmetal and graphite mechanical parts, black rubber and fabric, orange team-colour paint on stripes, shoulder plates and panels only, glowing cyan lights, optics and energy parts.",
+      "foe": "dark olive-drab and blackened gunmetal steel armour with dull red indicator lights, never white and never orange",
+      "glow": "bright cyan-white"
+    },
+    "fray": {
+      "materials": "mismatched scavenged parts: sun-bleached sand-coloured and rust-brown painted steel, bare welded metal, bolted-on salvaged armour panels of other colours, grey 3D-printed polymer parts, fabric wraps, tarps, sandbags and camouflage netting, worn and dusty finish, orange team-colour cloth, tape and spray paint on a few areas only, acid-green glowing screens, chemicals and lenses, small red indicator lights.",
+      "foe": "pale grey-white ceramic armour with cyan lights and no orange",
+      "glow": "acid-green"
+    },
+    "null-directive": {
+      "materials": "armour plates of dark blued gunmetal and blackened steel with a cool blue-black satin finish (never olive, never white, never tan), bolted over a visible machine endoskeleton of brushed bright steel with chrome pistons, black hoses and braided cables; no fabric, no camouflage, no hazard stripes; orange team-colour paint on one chest or shoulder panel only (on a building: door panels or one wall band); every optic, sensor and light glows deep crimson red, the only glowing colour (no cyan, no yellow, no green). Factory-built autonomous machines with no people inside, limbs thinner than the armour they carry, legs or tracks, never wheels, wings or rotors; heads are sensor housings with no face.",
+      "foe": "pale grey-white ceramic armour with cyan lights and no orange",
+      "glow": "bright crimson red"
+    },
+    "shared": {
+      "materials": "neutral near-future military hardware with no faction colours or markings: matte mid-grey and dark gunmetal composite armour plates, graphite mechanical parts, black rubber tyres, small white indicator lights, scuffed edges, dust and grime on lower surfaces; buildings are bare grey concrete and dark steel. No orange paint anywhere on the vehicles, soldiers or buildings: the only orange in the image is the glowing order.",
+      "foe": "pale grey-white ceramic armour with dull red lights",
+      "glow": "signal orange"
+    }
+  },
+  "icons": {
+    "kiln/ability-grapple": {
+      "label": "Grapple",
+      "ids": [
+        "u2050.Cmd_VesperGrapple"
+      ],
+      "unit": "kiln/vesper",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-a33ffcd0-e3419d0f-7d14322f-16a211fe-6f655f71-2c43bb48-b85e9a01-fe9ba5ae/4563442_Image0.webp",
+      "scene": "The Vesper, the hooded infiltrator in the reference image, rides a zip line up and over a wall. A thick reinforced-concrete defensive wall segment stands on the right of the frame, tall and blocky, filling the right third from the floor to well above the middle. A taut cable glowing white-hot yellow runs in one straight diagonal from the lower-left corner up to a steel grappling hook bitten into the top edge of the wall. The Vesper hangs from the cable by one hand on a small motorised trolley, her body angled up along the line, legs trailing, long coat flapping behind her, already higher than the middle of the wall and about to clear it. She is large in the frame, seen from the side at three-quarters.",
+      "render": "https://cdn1.wiro.ai/f2b87a20-36af51cf-f6847cd9-7f89f601-30ce7273-9f93eab8-2eb013f1-02766a12-8301c677-2b71c3a1-6f961bb6-cfc4a9e7/6174500_Image0.webp"
+    },
+    "kiln/ability-yank": {
+      "label": "Yank",
+      "ids": [
+        "u2050.Cmd_VesperYank"
+      ],
+      "unit": "kiln/vesper",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-a33ffcd0-e3419d0f-7d14322f-16a211fe-6f655f71-2c43bb48-b85e9a01-fe9ba5ae/4563442_Image0.webp",
+      "scene": "The Vesper, the hooded infiltrator in the reference image, stands on the left with her feet braced wide, leaning back hard and hauling with both hands on a taut cable glowing white-hot yellow that runs from her wrist emitter horizontally to the right. The far end of the cable is wrapped tight around the waist of one enemy rifleman, who is jerked off his feet toward her: stumbling forward, arms flung out, his rifle falling, his boots skidding through a short spray of dust. Both figures full body and about the same size, filling the width of the frame, with clear backdrop between them.",
+      "render": "https://cdn1.wiro.ai/f2b87a20-36af51cf-f6847cd9-7f89f601-28fa2c24-f5dd564f-936e6876-a0d62c0e-ccd17379-716b0c6f-999d2fab-62da6c6e/6174573_Image0.webp"
+    },
+    "kiln/ability-flashover": {
+      "label": "Flashover",
+      "ids": [
+        "u2050.Cmd_VesperFlashover"
+      ],
+      "unit": "kiln/vesper",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-a33ffcd0-e3419d0f-7d14322f-16a211fe-6f655f71-2c43bb48-b85e9a01-fe9ba5ae/4563442_Image0.webp",
+      "scene": "The Vesper, the hooded infiltrator in the reference image, crouches in the lower-left foreground, seen from behind her shoulder at three-quarters, one arm stretched out toward an enemy battle tank. Her wrist emitter shoots one thin bright beam that paints a glowing white-hot yellow target mark on the tank: a bright ring projected on the floor all the way around the tank, with four short bracket ticks, and a bright dot on its hull where the beam lands. The tank stands in the right half of the frame, large and whole, facing lower-left, lit by the mark. The Vesper is smaller, in front.",
+      "render": "https://cdn1.wiro.ai/d94b8747-afccec12-041e718c-e5f698c1-5d635340-5927db31-a5436da7-4fb79312-a8c0ce19-4617b903-42337144-f0317b56/6174496_Image0.webp"
+    },
+    "kiln/ability-harpoon": {
+      "label": "Harpoon",
+      "ids": [
+        "u2050.Cmd_BreakerHarpoon"
+      ],
+      "unit": "kiln/breaker",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-b224188e-ee05de6e-efeea0c2-6a32a2bc-c13c837f-15c1e281-fd77d7f3-f5064bc0/4563431_Image0.webp",
+      "scene": "The Breaker, the heavy infantryman in the reference image, kneels in the lower left and leans back hard, heels dug in, reeling in a catch: his big shoulder launcher points steeply up to the right, and from its muzzle a taut braided steel cable glowing white-hot yellow runs in one straight line to a small barbed harpoon head sunk into the belly of one enemy attack helicopter in the upper right. The helicopter is large and whole, tipped steeply nose-down with its tail high, being dragged down toward the floor by the cable, rotor blurred, a small puff of smoke where the harpoon struck. The harpoon head is small, much smaller than the helicopter's nose.",
+      "render": "https://cdn1.wiro.ai/fee9ec03-95144a54-bfb77fce-d541e3fa-e1b94aa1-9eb88110-01e64660-565a71db-a84ae6ce-2507db10-d2d28658-b9f34780/6174671_Image0.webp"
+    },
+    "kiln/ability-charge": {
+      "label": "Charge",
+      "ids": [
+        "u2050.Cmd_RamCharge"
+      ],
+      "unit": "kiln/ram",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-cfb3412a-23673340-d4d49ea4-6d8233f2-4a8ec727-3ad3fd84-3ea3988b-ddb3c67a/4563462_Image0.webp",
+      "scene": "The Ram, the battle tank in the reference image, charges at full speed toward the lower left, seen low from its front three-quarters, hull pitched forward, tracks throwing up dirt, a long plume of dust streaming out behind it to the upper right, its engine vents glowing white-hot. Under its front it crushes one small enemy scout buggy, which crumples and tips over. The Ram is large and fills most of the frame; the buggy is much smaller.",
+      "render": "https://cdn1.wiro.ai/fee9ec03-95144a54-bfb77fce-d541e3fa-7ff0f062-b5ab77bf-7f608508-2b066d5d-38a01170-320687d0-c5d75f94-28f8a45c/6174611_Image0.webp"
+    },
+    "argent/power-mesh-hack": {
+      "label": "Mesh Hack",
+      "ids": [
+        "u2050.Power_MeshHack"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "The Command Hub, the white headquarters tower in the reference image, stands smaller in the lower left. From the ring of antennas on its top a thin data beam glowing bright cyan-white arcs across the frame and strikes one enemy power plant on the right: a squat dark steel industrial block with two cooling stacks, large and whole. Where the beam lands the enemy building is going dark: its red lights dying, its windows black, sparks bursting from a blown panel.",
+      "render": "https://cdn1.wiro.ai/94433bdb-6f8f103d-94840d86-7024d669-ad06d25f-496ea3cf-c4742f27-48e7bca7-fe0836fb-02317e52-3a5c8319-cd6ed2ca/6175837_Image0.webp"
+    },
+    "argent/upgrade-mesh-uplink": {
+      "label": "Mesh Uplink",
+      "ids": [
+        "u2050.Upgrade_MeshUplink"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "The Command Hub, the white headquarters tower in the reference image, large and whole in the middle of the frame. A new tall uplink antenna mast has just been raised on its top, glowing bright cyan-white along its whole length, and from its tip one straight vertical beam of cyan-white light shoots up out of the top edge of the frame. No enemy in the image.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/94433bdb-6f8f103d-94840d86-7024d669-4b00435c-16945377-aa7be53b-255ec860-90eedf56-baffc68a-6f95ae4b-9e7731d0/6175838_Image0.webp"
+    },
+    "argent/upgrade-mesh-firewall-1": {
+      "label": "Mesh Firewall I",
+      "ids": [
+        "u2050.Upgrade_MeshFirewallI"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "The Command Hub, the white headquarters tower in the reference image, stands in the lower middle inside a dome-shaped energy shield made of glowing bright cyan-white hexagonal cells. Two jagged bolts of red enemy hacking energy come in from the left and shatter on the dome in red sparks without getting through.",
+      "mark": true,
+      "level": 1,
+      "also": [
+        {
+          "key": "argent/upgrade-mesh-firewall-2",
+          "label": "Mesh Firewall II",
+          "ids": [
+            "u2050.Upgrade_MeshFirewallII"
+          ],
+          "mark": true,
+          "level": 2
+        }
+      ],
+      "render": "https://cdn1.wiro.ai/a3bbc9d1-2afab969-3e4c5e66-c9db4b0b-33439da5-dd4f214b-ac4da197-d1caeb6f-50c46c4f-032155b3-3d88c0a0-fe5d1206/6175697_Image0.webp"
+    },
+    "argent/power-sensor-stake": {
+      "label": "Sensor Stake",
+      "ids": [
+        "u2050.Power_SensorStake"
+      ],
+      "unit": "argent/dart",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-ba7b2725-a4bb012f-fd865329-9671cdc7-fcad3638-f1c82e12-0c4359a0-e4b0f86b/4563093_Image0.webp",
+      "scene": "The Dart, the six-wheeled autonomous buggy in the reference image, stands on the left. Beside it, it has just driven a tall slim white sensor stake into the floor. The stake's lens head glows bright cyan-white and sends three wide glowing cyan-white rings rippling out across the floor around it, like ripples on water.",
+      "render": "https://cdn1.wiro.ai/94433bdb-6f8f103d-94840d86-7024d669-b5eae370-42aa4ece-dda8e4b1-2a2abaa2-a59be8bf-9b067f78-54f250b7-f215c189/6175840_Image0.webp"
+    },
+    "argent/upgrade-logistics-ai": {
+      "label": "Logistics AI",
+      "ids": [
+        "u2050.Upgrade_LogisticsAI"
+      ],
+      "unit": "argent/cargo-drone",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-7f3bb08d-a0412b8e-8ae88d05-4c1eb555-774ec39e-6936ec53-1db11db6-aa3db26c/4563776_Image0.webp",
+      "scene": "The cargo drone in the reference image flies low toward the left, carrying two large supply crates slung under it where it used to carry one. A glowing bright cyan-white route line runs along the floor beneath it, back to a neat stack of supply crates at the lower right.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-f6814e8c-118e5aa7-a57b1f8e-4ffd1089-1de18667-8820da01-4fbca02d-60c943b5/6175903_Image0.webp"
+    },
+    "argent/upgrade-seeker-missiles": {
+      "label": "Seeker Missiles",
+      "ids": [
+        "u2050.Upgrade_SeekerMissiles"
+      ],
+      "unit": "argent/shrike",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-befc1cc4-0e77ed00-e3cf40d9-0b7e87bd-c665a776-6b125136-b510d2bb-5941f171/4563130_Image0.webp",
+      "scene": "The Shrike, the unmanned jet in the reference image, flies on the left of the frame, banked. A missile from under its wing curves in a long arc with a glowing bright cyan-white trail across the frame and strikes one enemy tank on the lower right dead centre in a bright explosion.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-223fed9c-7d35cfa0-439c24bc-71290bc6-59391abd-e9002f33-33c5d0f8-b246bd6d/6175921_Image0.webp"
+    },
+    "argent/ability-brace": {
+      "label": "Brace",
+      "ids": [
+        "u2050.Cmd_WardenBrace"
+      ],
+      "unit": "argent/warden",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-33310129-741ec7c5-f0d490a7-430d58c6-9fd928d3-b302fdc3-e5166c17-b58734e4/4563034_Image0.webp",
+      "scene": "The Warden, the soldier in the reference image, kneels low, braced behind a tall curved shield of hard light projected from his forearm: a translucent pane glowing bright cyan-white in front of him. Enemy rounds coming from the right flatten and spark against the face of the shield. Two steel braces from his exoframe legs are dug into the floor.",
+      "render": "https://cdn1.wiro.ai/a3bbc9d1-2afab969-3e4c5e66-c9db4b0b-75280b18-9d1fc645-0ed89cd3-9f955b98-885df0c9-e99b2694-8cd61fdb-2f7307c6/6175698_Image0.webp"
+    },
+    "argent/ability-blink": {
+      "label": "Blink",
+      "ids": [
+        "u2050.Cmd_WraithBlink"
+      ],
+      "unit": "argent/wraith",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-c791c2a7-c47036a5-38295f98-a46c6d80-a32571a7-8c8b4cd2-64b0e431-121a81cf/4563057_Image0.webp",
+      "scene": "A low concrete wall stands across the middle of the floor. On the left of the wall, a fading glowing bright cyan-white afterimage of the Wraith's silhouette marks where it was; on the right of the wall the Wraith, the operative in the reference image, has just appeared, crouched in a landing pose, its body still edged with cyan-white light. A bright streak of light arcs over the wall joining the two.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-981b08c9-307421ad-6fbd48bb-57f735ad-7e089c62-63d3d4bc-bb3ad7b3-c2d29852/6175920_Image0.webp"
+    },
+    "argent/ability-override": {
+      "label": "Override",
+      "ids": [
+        "u2050.Cmd_WraithOverride"
+      ],
+      "unit": "argent/wraith",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-c791c2a7-c47036a5-38295f98-a46c6d80-a32571a7-8c8b4cd2-64b0e431-121a81cf/4563057_Image0.webp",
+      "scene": "The Wraith, the operative in the reference image, on the left, one hand raised toward one enemy gun turret on the right: a heavy dark steel twin-gun turret on a concrete emplacement, large. A thin beam glowing bright cyan-white runs from the Wraith's palm into the turret; the turret's lights are flipping from red to cyan-white, and it has swung its guns away from the Wraith, firing toward the right edge of the frame.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-6600eb88-56082035-8dd119fe-94518324-c0ec43bc-fb9a39ad-757ac301-2f57be99/6175924_Image0.webp"
+    },
+    "argent/ability-perch": {
+      "label": "Perch",
+      "ids": [
+        "u2050.Cmd_MantisPerch"
+      ],
+      "unit": "argent/mantis",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-b3312dc4-b8c691e3-cf4e1774-7ffff41c-81a4c802-7f46ac05-106c7133-bbceab54/4563134_Image0.webp",
+      "scene": "The Mantis, the gunship in the reference image, has landed on the floor: perched on its landing struts like an insect on a low block of concrete, fans idle. From its chin cannon a long thin aiming beam glowing bright cyan-white reaches far out to the right across the floor to one small enemy tank in the distance.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp"
+    },
+    "argent/ability-line-run": {
+      "label": "Line run",
+      "ids": [
+        "u2050.Cmd_CometLineRun"
+      ],
+      "unit": "argent/comet",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-ff4c8be9-773f25dd-f07c4356-befefb4a-eb4dea52-20130594-6cc78b8f-7b3c7f71/4563140_Image0.webp",
+      "scene": "The Comet, the hypersonic bomber in the reference image, races low across the frame toward the right. Behind and beneath it, a dead straight line of six bombs explodes one after another along the floor from the lower left toward the middle: a row of bright cyan-white flashes and bursts of fire in a perfectly straight line.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-9b5df68e-8443dc7c-d5f08f4e-01261ef9-8af191d7-a7eafe5b-00977323-92f88988/6175949_Image0.webp"
+    },
+    "argent/ability-recall": {
+      "label": "Recall",
+      "ids": [
+        "u2050.Cmd_MenderRecall"
+      ],
+      "unit": "argent/mender",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-49e8698e-bb6795df-9b159afa-fc15ad28-94699496-4956ab55-825ca560-281c7a01/4563095_Image0.webp",
+      "scene": "The Mender, the white wheeled medical carrier in the reference image, stands on the left with its rear hatch open. Two Argent soldiers in white armour are dissolving into streams of glowing bright cyan-white light as they leave the hatch, and the light streaks away to the right toward a small distant white Argent shelter.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-c3c6739b-21ab026b-733b30b2-28692636-5a8fe399-974a9ccb-220d1c9a-afa5a7fe/6175951_Image0.webp"
+    },
+    "argent/ability-projector": {
+      "label": "Projector",
+      "ids": [
+        "u2050.Cmd_VigilProjector",
+        "u2050.Cmd_HushPulse"
+      ],
+      "unit": "argent/vigil",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-a7923e5a-e6183f87-2ab404cd-55ee8ae5-45520a1d-179706fb-ed6752ec-bb9e4c21/4563100_Image0.webp",
+      "scene": "The Vigil, the heavy tank in the reference image, on the left. The domed emitter on its turret roof projects a solid wall of hard light ahead of it: a tall flat translucent panel glowing bright cyan-white standing upright across the floor on the right. An enemy shell from the right explodes harmlessly against the far side of the wall.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-ecd96aa3-48d63d69-3822ee23-1bba69eb-1a3fdc8c-a7351ae5-6ae5daec-c22142b1/6175958_Image0.webp"
+    },
+    "argent/ability-overwatch": {
+      "label": "Overwatch",
+      "ids": [
+        "u2050.Cmd_LancerOverwatch"
+      ],
+      "unit": "argent/lancer",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-4f44ae7e-dcea4644-32cf7d1a-30bb2946-33912ba3-6d02fb75-aec2349a-cd4835c4/4563058_Image0.webp",
+      "scene": "The Lancer, the missile soldier in the reference image, kneels in the lower left with his shoulder launcher aimed steeply up to the right, his targeting monocle and a thin aiming laser glowing bright cyan-white, locked on one enemy attack helicopter in the upper right. The launcher fires its first missile with a bright cyan-white flash.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-185911f1-ffb5a114-78cb0796-292d67ba-72b59eff-6b351a9d-6e19a949-d528b555/6175963_Image0.webp"
+    },
+    "argent/ability-tap": {
+      "label": "Tap",
+      "ids": [
+        "u2050.Cmd_CipherTap"
+      ],
+      "unit": "argent/cipher",
+      "ref": "https://cdn1.wiro.ai/2643bce1-2039d59a-9f12d053-8fcd13cb-6a43610c-a920f9df-abdf6da5-c4c196ff-68ec0180-9d3f4cc2-0fcb18d9-87728e47/5107134_Image0.webp",
+      "scene": "The Cipher, the hacker in the reference image, crouches at the foot of one enemy building on the right: a squat dark steel armoured bunker with red lights, large. He presses a small device into a panel on its wall; the device glows bright cyan-white, and threads of cyan-white light run from it into the wall, lighting the building's seams from inside.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-58c28678-5070328b-58caf055-d7e1882b-598d870c-76ae4bda-a2288469-e2c99583/6175971_Image0.webp"
+    },
+    "argent/upgrade-seer-lenses": {
+      "label": "Seer Lenses",
+      "ids": [
+        "u2050.Upgrade_SeerLenses"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "A slim white Argent relay pylon on a square concrete footing stands on the left, a large lens crown at its top glowing bright cyan-white and casting a wide cone of light across the floor to the right. Inside the light, an enemy soldier who was invisible is revealed: a dark armoured soldier, his body half shimmering and see-through, caught crouching, his outline lit cyan-white.",
+      "reference": "style",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-c4d3c1c5-7b073f48-daae97e6-484fde9b-edc3b937-4cf89b61-b3df1cf3-91b6dc9e/6175974_Image0.webp"
+    },
+    "argent/upgrade-capacitor-banks": {
+      "label": "Capacitor Banks",
+      "ids": [
+        "u2050.Upgrade_CapacitorBanks"
+      ],
+      "unit": "argent/interceptor",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-11a8a50e-3723ff1c-b5bf1ed5-da91055b-1017d042-a7c50e95-11b69552-0fa705fb/4563194_Image0.webp",
+      "scene": "The Interceptor, the missile defence turret in the reference image, large, now with heavy capacitor banks bolted along both sides glowing bright cyan-white. It fires a full clip of six missiles at once in a spread fan toward the upper middle, six bright exhaust trails.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-81880a6e-51a88305-4f32cd42-7f20a4e6-fa8cdea7-106e2445-18894bcd-4bb8bde3/6175980_Image0.webp"
+    },
+    "argent/upgrade-tungsten-rounds": {
+      "label": "Tungsten Rounds",
+      "ids": [
+        "u2050.Upgrade_TungstenRounds"
+      ],
+      "unit": "argent/dart",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-ba7b2725-a4bb012f-fd865329-9671cdc7-fcad3638-f1c82e12-0c4359a0-e4b0f86b/4563093_Image0.webp",
+      "scene": "The Dart, the six-wheeled autonomous buggy in the reference image, large on the left, fires its remote gun turret toward the right in a short burst, a stream of glowing bright cyan-white tungsten slugs streaking across the frame. On the right, a pale-armoured enemy infantry soldier in dark olive-drab armour is torn apart by the burst, and beside him a dented dark enemy tank plate is struck and sparks.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/8ea6b4bc-6f6a1989-4b453974-fd7ccb87-0bb96872-80a10422-6103bd43-4bb46c48-eaad5506-defc8206-0747b13f-7b07cc55/6375184_Image0.webp"
+    },
+    "argent/ability-capture": {
+      "label": "Capture",
+      "ids": [
+        "u2050.Cmd_WardenCapture"
+      ],
+      "unit": "argent/warden",
+      "ref": "https://cdn1.wiro.ai/d32d82c8-4a33aca5-5989d4b1-c655d43b-33310129-741ec7c5-f0d490a7-430d58c6-9fd928d3-b302fdc3-e5166c17-b58734e4/4563034_Image0.webp",
+      "scene": "On the right stands a plain neutral two-storey building of bare grey concrete with an open doorway and a flagpole on its flat roof, large. A Warden, the soldier in the reference image, runs in through its doorway, and bright cyan-white light spills out of the doorway behind him. On the roof an orange flag is being raised on the flagpole.",
+      "render": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-f6022601-928f1b48-f0266cd4-45147a6e-77257016-9df09b4c-887304bb-5d237a0b/6175982_Image0.webp"
+    },
+    "argent/upgrade-base-stealth": {
+      "label": "Base Stealth",
+      "ids": [
+        "u2050.Upgrade_BaseStealth"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "A large fortified headquarters building of bare grey concrete and dark steel with no faction markings stands in the middle, half hidden under a transparent shimmering dome of heat-haze: the lower half of the building is sharp, the upper half dissolves into a wavy blur. A thin ring of bright cyan-white light glows on the floor where the dome meets it.",
+      "reference": "style",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/653cc245-bfe6d9c3-ddb89bb2-688dc913-1f54f75d-8647547a-e40644bb-8e506620-bdddd353-cd869f7e-6baed9dc-86a3513a/6176005_Image0.webp"
+    },
+    "kiln/power-wire-hack": {
+      "label": "Wire Hack",
+      "ids": [
+        "u2050.Power_WireHack"
+      ],
+      "unit": "kiln/command-bunker",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-53f35a8c-fdc04456-33d31a2d-cd19bef9-f5192c2f-2a686569-502c7b04-413f6ca7/4563513_Image0.webp",
+      "scene": "The Command Bunker, the concrete headquarters in the reference image, stands smaller in the lower left. From it a thick armoured data cable glowing white-hot yellow runs across the floor to the right and is plugged, with a big steel jack plug, into the side of one enemy power plant: a pale white ceramic building with cyan lights, large and whole. Where it is plugged in the enemy building is going dark: half its cyan lights dead, sparks bursting from a panel.",
+      "render": "https://cdn1.wiro.ai/653cc245-bfe6d9c3-ddb89bb2-688dc913-ac214b7e-df44a304-051ab5dc-19fbf132-c04d5b1f-0361c1ce-622df6f1-b66b9c45/6176006_Image0.webp"
+    },
+    "kiln/upgrade-wire-uplink": {
+      "label": "Wire Uplink",
+      "ids": [
+        "u2050.Upgrade_WireUplink"
+      ],
+      "unit": "kiln/command-bunker",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-53f35a8c-fdc04456-33d31a2d-cd19bef9-f5192c2f-2a686569-502c7b04-413f6ca7/4563513_Image0.webp",
+      "scene": "The Command Bunker, the concrete headquarters in the reference image, large and whole in the middle. A huge armoured jack plug on a thick new data cable glowing white-hot yellow is being pushed home into a socket on its front wall, sparks at the joint, and the tip of the bunker's tall radio mast glows white-hot yellow. No enemy in the image.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/653cc245-bfe6d9c3-ddb89bb2-688dc913-8ed56268-4a63d864-03ed3004-cb4a92aa-634148fc-5b25993e-82513860-5a255691/6176020_Image0.webp"
+    },
+    "kiln/upgrade-air-gap-1": {
+      "label": "Air Gap I",
+      "ids": [
+        "u2050.Upgrade_AirGapI"
+      ],
+      "unit": "kiln/command-bunker",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-53f35a8c-fdc04456-33d31a2d-cd19bef9-f5192c2f-2a686569-502c7b04-413f6ca7/4563513_Image0.webp",
+      "scene": "The Command Bunker, the concrete headquarters in the reference image, stands in the lower middle. Its thick data cable on the left has been cut and pulled apart: two severed cable ends hang a clear gap apart, the gap crackling with white-hot yellow sparks. A jagged cyan enemy hacking bolt coming along the cable from the left stops dead at the gap.",
+      "mark": true,
+      "level": 1,
+      "also": [
+        {
+          "key": "kiln/upgrade-air-gap-2",
+          "label": "Air Gap II",
+          "ids": [
+            "u2050.Upgrade_AirGapII"
+          ],
+          "mark": true,
+          "level": 2
+        }
+      ],
+      "render": "https://cdn1.wiro.ai/653cc245-bfe6d9c3-ddb89bb2-688dc913-a1f58ed9-b800d780-651ded17-92fc4ea3-3b0354e9-00238877-99277fe9-ce6c7d76/6176021_Image0.webp"
+    },
+    "kiln/upgrade-claim-crews": {
+      "label": "Claim Crews",
+      "ids": [
+        "u2050.Upgrade_ClaimCrews"
+      ],
+      "unit": "kiln/levy",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-1864afe1-2608b415-9eb0bca4-2be9e6f4-0e78ced7-d4963827-9542e7e6-9a6ac61b/4563432_Image0.webp",
+      "scene": "On the right stands a plain neutral two-storey building of bare grey concrete with an open doorway and a flagpole on its flat roof. Two Levies, the conscript soldier in the reference image, sprint into its doorway at full speed, leaving a white-hot yellow dust wake behind them, and an orange flag is already halfway up the flagpole on its roof.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/653cc245-bfe6d9c3-ddb89bb2-688dc913-8518aa6d-ccd005c3-61018115-dde994aa-205efc39-6030328f-437c6fbc-650f8fcd/6176023_Image0.webp"
+    },
+    "kiln/upgrade-aircraft-plating": {
+      "label": "Aircraft Plating",
+      "ids": [
+        "u2050.Upgrade_AircraftPlating"
+      ],
+      "unit": "kiln/flint",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-550644f1-a9398cc5-28c019aa-445089d2-c95310fd-583c5b98-a1d02144-7daa36f7/4563500_Image0.webp",
+      "scene": "The Flint, the strike jet in the reference image, flies large toward the left, its fuselage and wings covered with thick new riveted armour plates. An enemy flak shell bursts beside it on the right, and the shrapnel sparks off the new plates in white-hot yellow flashes.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-5ebd65d5-e3df67f5-7c7f78aa-1128362c-da189464-b5eaac39-ac08fe20-7e69a9ae/6176145_Image0.webp"
+    },
+    "kiln/upgrade-rail-rotors": {
+      "label": "Rail Rotors",
+      "ids": [
+        "u2050.Upgrade_RailRotors"
+      ],
+      "unit": "kiln/thresher",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-9762b820-98031b34-a90dccf4-c2a169c0-a6aa9e16-095825c3-8b8777b4-cd529540/4563473_Image0.webp",
+      "scene": "The Thresher, the tank in the reference image, fires its six-barrel rotary gun toward the right, the barrels spinning in a blur and the coil rings glowing white-hot yellow, pouring a solid stream of glowing tracer fire that shreds one pale enemy armoured vehicle on the right.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-3878bd40-84dc8653-1740155c-aaa7939d-1cad8e22-117f6d08-fc006ffe-c11b2897/6176151_Image0.webp"
+    },
+    "kiln/ability-unpack": {
+      "label": "Unpack",
+      "ids": [
+        "u2050.Cmd_HiveUnpack"
+      ],
+      "unit": "kiln/hive",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-fb615344-23856993-15052574-b11bd8f2-7225422a-7cf3368e-6a990feb-f4593085/4563463_Image0.webp",
+      "scene": "The Hive, the eight-wheel armoured carrier in the reference image, is unfolding into a fortified barracks where it stands: the carrier's front half is still on the left, and toward the right its armour panels hinge open outward and concrete barrier walls and a watchtower rise out of it, white-hot yellow work lights at the opening seams, dust kicked up round its wheels.",
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-4b1cdcdb-ac5fcfc5-a07cc462-c0f237f1-99226ee3-8e707880-1d7a7b2c-3f245582/6176168_Image0.webp"
+    },
+    "kiln/ability-pack-up": {
+      "label": "Pack up",
+      "ids": [
+        "u2050.Cmd_DrillYardPack"
+      ],
+      "unit": "kiln/drill-yard",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-3e4ab1e9-0983b4c3-2afcf0c8-3dd373bf-20715c05-377c1170-8d96a62b-812eceeb/4563519_Image0.webp",
+      "scene": "The Drill Yard, the fortified barracks in the reference image, is folding itself up into an eight-wheel armoured carrier: on the right its walls and watchtower hinge down and inward, and on the left they have already closed into a carrier on big wheels, white-hot yellow light glowing at the closing seams.",
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-fba45d93-bdf9928a-2cf02669-b378b528-093cd59e-a0fcc43f-59f0689c-0807668b/6176176_Image0.webp"
+    },
+    "kiln/ability-tap": {
+      "label": "Tap",
+      "ids": [
+        "u2050.Cmd_SplicerTap"
+      ],
+      "unit": "kiln/splicer",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-d540b635-ae934b25-e54cdb71-f0022723-11b7d16d-a7b9b799-4692cf0a-6e6f7165/4563439_Image0.webp",
+      "scene": "The Splicer, the hacker in the reference image, kneels at the foot of one pale white enemy building with cyan lights on the right, clamping a heavy cable clamp onto a conduit on its wall. A stream of white-hot yellow light flows out of the building along the cable to his backpack server.",
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-1a68bfa9-fbe989f7-d7e47490-0505d86f-492e6f80-450446c3-ca02284e-e1902073/6176183_Image0.webp"
+    },
+    "kiln/ability-capture": {
+      "label": "Capture",
+      "ids": [
+        "u2050.Cmd_LevyCapture"
+      ],
+      "unit": "kiln/levy",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-1864afe1-2608b415-9eb0bca4-2be9e6f4-0e78ced7-d4963827-9542e7e6-9a6ac61b/4563432_Image0.webp",
+      "scene": "On the right stands a plain neutral two-storey building of bare grey concrete with an open doorway and a flagpole on its flat roof, large. A Levy, the conscript soldier in the reference image, kneels on guard in its open doorway with his rifle ready, a glowing white-hot yellow ring on the floor round the building, and an orange flag being raised on its roof.",
+      "render": "https://cdn1.wiro.ai/9c6b09cf-51bbbd93-8eff1934-5bca2903-01aa685e-87a0d12f-b7fbb373-5b8a0647-19208d86-651160d3-dd8a55e9-4d6ace04/6176191_Image0.webp"
+    },
+    "fray/power-street-hack": {
+      "label": "Street Hack",
+      "ids": [
+        "u2050.Power_StreetHack"
+      ],
+      "unit": "fray/hideout",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-cd10582d-0b357cdc-292906a3-bfcc7ecb-d8d32928-cab9055e-18d6155e-3d7b5996/4563801_Image0.webp",
+      "scene": "The Hideout, the fortified ruin in the reference image, stands smaller in the lower left. From its scavenged satellite dish a crackling beam of acid-green static runs across the frame to one enemy power plant on the right: a pale white ceramic building with cyan lights, large and whole, which is going dark: its cyan lights dying, sparks bursting from a panel.",
+      "render": "https://cdn1.wiro.ai/117330b9-84125ea2-620786ea-e96da56e-9613a5f5-6903635d-e337d4d0-72feb7b9-5ea3ee16-0fa7ccf1-e6b623a4-2d8ed3ca/6176207_Image0.webp"
+    },
+    "fray/upgrade-street-uplink": {
+      "label": "Street Uplink",
+      "ids": [
+        "u2050.Upgrade_StreetUplink"
+      ],
+      "unit": "fray/hideout",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-cd10582d-0b357cdc-292906a3-bfcc7ecb-d8d32928-cab9055e-18d6155e-3d7b5996/4563801_Image0.webp",
+      "scene": "The Hideout, the fortified ruin in the reference image, large and whole in the middle. A new jury-rigged antenna mast of scrap pipe and cables has just been raised on its roof, its tip glowing acid-green, sending one straight vertical acid-green beam up out of the top edge of the frame. No enemy in the image.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/117330b9-84125ea2-620786ea-e96da56e-598852a3-67278976-ddd4987c-525f1849-c7183768-a7eefe8c-7310311b-32c6e049/6176223_Image0.webp"
+    },
+    "fray/upgrade-scrambler-1": {
+      "label": "Scrambler I",
+      "ids": [
+        "u2050.Upgrade_ScramblerI"
+      ],
+      "unit": "fray/hideout",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-cd10582d-0b357cdc-292906a3-bfcc7ecb-d8d32928-cab9055e-18d6155e-3d7b5996/4563801_Image0.webp",
+      "scene": "The Hideout, the fortified ruin in the reference image, stands in the lower middle, its antennas throwing out a sphere of crackling acid-green static and zigzag interference round it. A jagged cyan enemy hacking bolt coming from the left breaks up into scattered fragments on the static.",
+      "mark": true,
+      "level": 1,
+      "also": [
+        {
+          "key": "fray/upgrade-scrambler-2",
+          "label": "Scrambler II",
+          "ids": [
+            "u2050.Upgrade_ScramblerII"
+          ],
+          "mark": true,
+          "level": 2
+        }
+      ],
+      "render": "https://cdn1.wiro.ai/117330b9-84125ea2-620786ea-e96da56e-34718cb9-94a55fe7-776ac9ae-6213143e-231ad8d2-d6629836-0258ccac-7e63ea45/6176226_Image0.webp"
+    },
+    "fray/upgrade-fortified-structures": {
+      "label": "Fortified Structures",
+      "ids": [
+        "u2050.Upgrade_FortifiedStructures"
+      ],
+      "unit": "fray/camp",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-06dd50b7-dd880d0c-6f61da6b-c05aba00-bb950b2c-1ca21be5-068b9be4-161bdac7/4563817_Image0.webp",
+      "scene": "The Camp, the patched ruin in the reference image, large, its walls freshly reinforced with thick bolted-on scrap steel plates and banks of sandbags, the new weld seams glowing acid-green. An enemy shell bursts against the new plates on its front and they hold.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-4775ef4c-d1ef4c9c-52ec08bd-4a375974-fa039780-374ccc1e-d0594cfa-c8a7673d/6176302_Image0.webp"
+    },
+    "fray/ability-jet-pack": {
+      "label": "Jet Pack",
+      "ids": [
+        "u2050.Ability_NomadJetPack"
+      ],
+      "unit": "fray/nomad",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-498f1588-925a67fc-c8e4438a-36b9095e-e22d4bb2-b02a9e98-bb1a08c2-e34a9288/4563714_Image0.webp",
+      "scene": "The Nomad, the raider in the reference image, flies high through the middle of the frame toward the right on his rickety rocket pack, which blasts a long acid-green-white exhaust flame, his long cloak streaming behind him. A curved smoke trail rises behind him from the lower left.",
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-437c7c9f-c33c5d64-f4d725f0-47d3b009-a4a5f8af-c7cc971f-a7ee3123-39161a3e/6176313_Image0.webp"
+    },
+    "fray/ability-detonate": {
+      "label": "Detonate",
+      "ids": [
+        "u2050.Cmd_TrojanDetonate"
+      ],
+      "unit": "fray/trojan",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-ff879908-6ab23cfa-46e22e72-4b26aebc-37dac22c-cf2367e0-13829c2b-8bdfbedb/4563775_Image0.webp",
+      "scene": "The Trojan, the driverless cargo truck in the reference image, bursts in the middle of the frame: a huge ring-shaped shockwave of crackling acid-green energy races out from it across the floor, and one pale enemy tank on the right caught in the ring goes dead, its cyan lights out, arcs of acid-green electricity crawling over its hull.",
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-3a0ff741-f301d08c-72f506ff-e71e2bf4-72cf0739-3c7b56e9-9e845044-8206a7b7/6176322_Image0.webp"
+    },
+    "fray/ability-tap": {
+      "label": "Tap",
+      "ids": [
+        "u2050.Cmd_WireTap"
+      ],
+      "unit": "fray/wire",
+      "ref": "https://cdn1.wiro.ai/2643bce1-2039d59a-9f12d053-8fcd13cb-696c917b-84257edd-17a062ee-f1000979-693e34d8-0745b2fb-cc9b2e49-39976f20/5107150_Image0.webp",
+      "scene": "The Wire, the hooded street hacker in the reference image, crouches at the foot of one pale white enemy building with cyan lights on the right, his salvaged laptop open on his knee. A cable glowing acid-green runs from the laptop into a panel on the wall, and the building's cyan lights are flickering off.",
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-10d11fbd-3cb87911-6c764590-27108d2e-ad7f437c-72687a92-abea8e85-f5b5110a/6176338_Image0.webp"
+    },
+    "fray/ability-tow-wreck": {
+      "label": "Tow wreck",
+      "ids": [
+        "u2050.Cmd_TowWreck"
+      ],
+      "unit": "fray/bandit",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-a67fb08f-fb2ae562-60043c3a-5554370f-9e1c1bd9-65e0820a-05242242-eaf198eb/4563729_Image0.webp",
+      "scene": "The Bandit, the battered pickup truck in the reference image, drives toward the lower left, dragging behind it on a taut heavy chain the burnt-out blackened wreck of a pale enemy tank that ploughs a furrow through the floor. The chain's hitch glows acid-green.",
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-7b101930-a59dcfcd-b2a71787-5c1d20c8-35d68f15-3704dda6-7a4e90dd-de1c9712/6176343_Image0.webp"
+    },
+    "fray/ability-sell-scrap": {
+      "label": "Sell Scrap",
+      "ids": [
+        "u2050.Cmd_ChopShopSellScrap"
+      ],
+      "unit": "fray/bazaar",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-9bd8f1db-3286165b-00152b0c-5e53f592-d2a1bb29-6799ce93-79c73591-327eb6ba/4563842_Image0.webp",
+      "scene": "The Scrapyard, the ramshackle scrap yard in the reference image, smaller in the lower left, sells its scrap: a steady stream of twisted scrap-metal chunks and gears rises from its piles and arcs through the air toward the upper right, where a small stack of glowing acid-green coins waits on the floor. The arcing stream of scrap and the coin stack glow acid-green.",
+      "render": "https://cdn1.wiro.ai/a6ec0bee-64657999-a3cffbd5-9ccefd1d-81d60d3c-56752c70-5ad43328-3ccc8bf2-77d6169e-171934ef-1d14c317-4c839ce8/6177805_Image0.webp"
+    },
+    "fray/ability-set-down-wreck": {
+      "label": "Set down",
+      "ids": [
+        "u2050.Cmd_SetDownWreck"
+      ],
+      "unit": "fray/bandit",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-a67fb08f-fb2ae562-60043c3a-5554370f-9e1c1bd9-65e0820a-05242242-eaf198eb/4563729_Image0.webp",
+      "scene": "The Bandit, the battered pickup truck in the reference image, stands still on the left with a slack chain lying on the floor behind it. It has just set down the burnt-out blackened wreck of a pale enemy tank across the middle of the floor as a barricade, beside two other wrecks in a row, and an acid-green glowing ring marks the spot on the floor where it was dropped.",
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-d9961273-35429b1a-37d4705b-2a91a2bc-918a5580-6e6a2b92-3ca8e8b2-58fb8128/6176354_Image0.webp"
+    },
+    "fray/upgrade-flak-kit": {
+      "label": "Flak Pod",
+      "ids": [
+        "u2050.Upgrade_FlakPod"
+      ],
+      "unit": "fray/hail",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-fb3aa11f-48b62b38-555f920b-49c3368e-40b29708-814ab755-b661b58d-d8e61f48/4563746_Image0.webp",
+      "scene": "The Hail, the gun truck in the reference image, its four autocannons fitted with bolted-on flak barrels, fires steeply up toward the upper middle. Flak shells burst in acid-green-white puffs all round one pale enemy aircraft with cyan lights, which is breaking apart.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-0d0ee118-003f36f3-31da0915-b559b25b-82258dad-8f90b782-967847e4-2846da48/6176371_Image0.webp"
+    },
+    "fray/upgrade-patch-kit": {
+      "label": "Weld Rig",
+      "ids": [
+        "u2050.Upgrade_WeldRig"
+      ],
+      "unit": "fray/magpie",
+      "ref": "https://cdn1.wiro.ai/43dec415-c3d7afac-3d862e26-8e61ca46-c31750a1-f7299cd2-3262dc95-ff777cec-88d1d617-671f8ee8-11c5574d-f11b5b63/4563672_Image0.webp",
+      "scene": "The Magpie, the scrap-built tank in the reference image, large, with a welding rig arm bolted to its turret. The arm reaches down and welds a scrap patch over a hole in its own hull: a bright acid-green-white welding arc and a shower of sparks.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/e4f2d259-76721643-e9503cd8-4cd6d44f-0aab98c3-dad850af-3e32bf33-04d4707e-b14afeec-92886a47-f3cae32c-b3668a93/6176561_Image0.webp"
+    },
+    "fray/upgrade-plating-kit": {
+      "label": "Plow",
+      "ids": [
+        "u2050.Upgrade_Plow"
+      ],
+      "unit": "fray/magpie",
+      "ref": "https://cdn1.wiro.ai/a35d0fba-973429cd-ea88e50a-d0ac43ca-3fe4ae0d-226ab4c9-67f7901c-bc327d61-2cde61e0-84a49c7e-2118a65a-7cc92024/4563906_Image0.webp",
+      "scene": "The Rattler, the small scrap-built light tank in the reference image, large, now covered with thick bolted-on scrap armour plates of mismatched colours over its hull and turret, the fresh bolts and weld seams glowing acid-green. Enemy rounds from the right spark off the new plates.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/b9e00a12-194a8058-f4bbe863-0b47e96c-6cdb6039-1127ceda-59b318ee-c11872db-86d57bd3-c60f743f-d9c32010-3bb8ea39/6176395_Image0.webp"
+    },
+    "fray/ability-capture": {
+      "label": "Capture",
+      "ids": [
+        "u2050.Cmd_PartisanCapture"
+      ],
+      "unit": "fray/partisan",
+      "ref": "https://cdn1.wiro.ai/43dec415-c3d7afac-3d862e26-8e61ca46-f881bde9-74f0e12f-516e7146-816d3a36-cb7060c0-1451612e-52dc2502-560c64a2/4563671_Image0.webp",
+      "scene": "On the right stands a plain neutral two-storey building of bare grey concrete with an open doorway and a flagpole on its flat roof, large. Two Partisans, the fighter in the reference image, run in through its doorway, acid-green light spilling from the doorway, and an orange flag is being raised on its roof.",
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-66e02e07-f0d10970-10b03cf7-b69dab72-73a3822a-8df34ddc-69d4dbe7-66ba0bd9/6176412_Image0.webp"
+    },
+    "fray/ability-hop": {
+      "label": "Hop",
+      "ids": [
+        "u2050.Cmd_SkitterHop"
+      ],
+      "unit": "fray/skitter",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-7782bc4c-96bc3206-56a0b373-84db1804-f6c62de8-eef3868b-b5d3e746-17ee02f5/4563757_Image0.webp",
+      "scene": "The Skitter, the light dune buggy in the reference image, leaps through the air high in the middle of the frame, all four big tyres off the ground, its nose tilted up, trailing a plume of dust and a puff of acid-green-white exhaust from its engine. Below it on the right stands a thick pale grey-white ceramic defensive wall segment, tall and blocky, filling the right third from the floor to the middle; the buggy is just clearing its top edge. It is large in the frame, seen from the side at three-quarters.",
+      "render": "https://cdn1.wiro.ai/a6ec0bee-64657999-a3cffbd5-9ccefd1d-9b92a4e9-e35d25ea-e92848d8-a2b4338c-bd9222d8-1c9255c4-a6f47dde-76bf2360/6177831_Image0.webp"
+    },
+    "fray/ability-override": {
+      "label": "Override",
+      "ids": [
+        "u2050.Cmd_JackJackOverride"
+      ],
+      "unit": "fray/jack",
+      "ref": "https://cdn1.wiro.ai/43dec415-c3d7afac-3d862e26-8e61ca46-dffdba6e-837b1eb7-fa3c4110-c4458c2c-18ec4ac6-3b260345-2c223121-b500e422/4563699_Image0.webp",
+      "scene": "The Jack, the hooded hacker in the reference image, crouches low on the left with one arm thrust out. The cable from his wrist-mounted rig runs taut through the air and its plug-in spike is jammed into a port on the flank of one enemy robot tank on the right, large: an unmanned pale grey-white ceramic tracked drone with a gun turret and a sensor eye, no crew hatch. The whole cable glows acid-green, the drone's cyan lights are turning acid-green where the spike goes in, and its turret has swung away from the Jack to fire toward the right edge of the frame.",
+      "render": "https://cdn1.wiro.ai/67c279bf-a267b78d-a4da6522-27ca1fdb-da807be0-ece4ce7e-f9214d05-bf8bd239-f6e3b89b-7d1f68b4-759bfcf3-2d90b3c9/6244809_Image0.webp"
+    },
+    "fray/ability-launch": {
+      "label": "Launch",
+      "ids": [
+        "u2050.Cmd_RazorLaunch"
+      ],
+      "unit": "fray/razor",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-60376a2d-dd95f649-5aff0c49-3d135935-53f40701-fcbabeac-baa922b4-071192a6/4563786_Image0.webp",
+      "scene": "The Razor, the electric dirt bike and its rider in the reference image, skids to a stop low on the left, the rider leaning back. A scrap-built spring catapult arm on the bike's rear rack has just flung a Tick, a small four-legged bomb robot the size of a dog with a bundle of explosive canisters on its back and a single red eye: it flies through the middle of the frame, legs spread wide, down toward one pale enemy tank on the lower right. A bright acid-green trail traces its arc from the catapult arm to the robot. The bike and the flying robot are large.",
+      "render": "https://cdn1.wiro.ai/67c279bf-a267b78d-a4da6522-27ca1fdb-ba96b4cd-1c9804d7-f8d96122-082a8b7e-05ff75a2-c8833e37-169224e9-b17bbbe7/6244810_Image0.webp"
+    },
+    "fray/ability-latch": {
+      "label": "Latch",
+      "ids": [
+        "u2050.Cmd_TickLatch"
+      ],
+      "unit": "fray/tick",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-6dc0a9b0-4e1a8962-5cb4edf8-1e92e698-f262ece7-8bb283d5-5be3b53b-cc4c72b9/4563703_Image0.webp",
+      "scene": "Close view: the near flank and turret of one pale enemy tank fill the middle and right of the frame. The Tick, the four-legged bomb robot in the reference image, large, clings to the tank's side like a crab, its four legs clamped round the hull and turret, their claw tips sunk into the armour and glowing acid-green, acid-green electric arcs crawling from its claws over the hull. The tank is dead still, its cyan lights gone dark.",
+      "render": "https://cdn1.wiro.ai/67c279bf-a267b78d-a4da6522-27ca1fdb-52213e20-371c8190-652c1798-52145581-1ae61d26-43a3ec2c-f011a8f7-89a3057b/6244867_Image0.webp"
+    },
+    "fray/ability-tick-detonate": {
+      "label": "Detonate",
+      "ids": [
+        "u2050.Cmd_TickDetonate"
+      ],
+      "unit": "fray/tick",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-6dc0a9b0-4e1a8962-5cb4edf8-1e92e698-f262ece7-8bb283d5-5be3b53b-cc4c72b9/4563703_Image0.webp",
+      "scene": "Close view: one pale enemy tank fills the middle and right of the frame. The Tick, the four-legged bomb robot in the reference image, clamped to the tank's flank, blows up: a fierce blast with a blinding acid-green-white core bursts from its canisters against the hull, tearing armour plates off the tank and throwing sparks and fragments outward, the Tick's legs still gripping the hull at the edge of the blast. The blast is the brightest thing in the image, in the middle of the frame.",
+      "render": "https://cdn1.wiro.ai/67c279bf-a267b78d-a4da6522-27ca1fdb-e4ae84c2-38cce049-e18e0a33-91097b3a-3f51d6a7-786ac28d-79096afb-a28b7724/6244869_Image0.webp"
+    },
+    "fray/ability-resurrect": {
+      "label": "Resurrect",
+      "ids": [
+        "u2050.Cmd_NomadResurrect"
+      ],
+      "unit": "fray/nomad",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-498f1588-925a67fc-c8e4438a-36b9095e-e22d4bb2-b02a9e98-bb1a08c2-e34a9288/4563714_Image0.webp",
+      "scene": "A three-quarter view. A wrecked tank, large, at the right and centre of the square, is half rebuilt: the half nearest us is whole again, rebuilt Fray style from clean sand-coloured and rust-brown bolted scrap plates, fresh welds and orange tape, its headlight lit; the far half is still a burnt-out wreck, charred black and twisted. Where the two meet, a glowing acid-green weld line crosses the hull and turret with a shower of welding sparks, and new scrap plates and a road wheel are being bolted on, glowing acid-green at their edges. The Nomad, the cloaked raider in the reference image, smaller, kneels at the lower left with one gloved hand on the tank's track, acid-green light running from his palm into the hull. No beams, no electric arcs, no lightning. The top-left corner is plain dark backdrop.",
+      "render": "https://cdn1.wiro.ai/7e17bd66-fd03b569-2781f684-5c269dca-39d50b2c-a50ceb5e-9202b91c-540a294d-aed6d5b0-7ab585e4-dca16cee-89e73a77/6272112_Image0.webp"
+    },
+    "fray/ability-hideout-pack": {
+      "label": "Pack up",
+      "ids": [
+        "u2050.Cmd_HideoutPack"
+      ],
+      "unit": "fray/ark",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-9e70967e-a659dafb-76ee7ae9-26c316d3-c8a5ee20-bb036fa0-8404679e-3f62c095/4563791_Image0.webp",
+      "scene": "The Hideout, a fortified headquarters built into a ruined concrete building with sandbagged walls, tarps, camouflage netting, a scavenged satellite dish and radio antennas, packs itself into a Caravan, the armoured bus in the reference image. The bus stands whole on the left, large, its rear doors open; on the right the last of the Hideout folds down into it: its concrete walls hinge flat, its tarps and netting fold over, and the satellite dish tilts down onto the bus's roof. Acid-green light glows along every closing hinge and seam, and dust rises where the walls come down.",
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-c3f3dbdc-2a9bf2be-8050afd5-bf9f20d7-5f20924c-be4b3240-c8ed8f8d-a170a9ed/6244905_Image0.webp"
+    },
+    "fray/ability-cache-pack": {
+      "label": "Pack up",
+      "ids": [
+        "u2050.Cmd_CachePack"
+      ],
+      "unit": "fray/ark",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-9e70967e-a659dafb-76ee7ae9-26c316d3-c8a5ee20-bb036fa0-8404679e-3f62c095/4563791_Image0.webp",
+      "scene": "The Cache, a sandbagged supply dump under a tarp canopy with stacks of crates, fuel drums and a small crane, packs itself into a Caravan, the armoured bus in the reference image. The bus stands whole on the left, large; on the right the Cache folds down onto it: the tarp canopy collapses flat, the little crane swings its last crate onto the bus's roof rack and folds its arm down, and the sandbag walls drop. Acid-green light glows along the folding seams and on the crane's cable.",
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-c1a9d5ed-ee1c6a38-381175ce-6f17148b-a8d717b1-e31ae817-1adef0a2-91cb1e66/6244934_Image0.webp"
+    },
+    "fray/ability-camp-pack": {
+      "label": "Pack up",
+      "ids": [
+        "u2050.Cmd_CampPack"
+      ],
+      "unit": "fray/ark",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-9e70967e-a659dafb-76ee7ae9-26c316d3-c8a5ee20-bb036fa0-8404679e-3f62c095/4563791_Image0.webp",
+      "scene": "The Camp, a ruined two-storey concrete building patched with scrap metal, with a tarp awning, sandbags and an orange flag on its roof, packs itself back into an Ark, the armoured bus in the reference image. The bus stands whole on the left, large; on the right the Camp's patched walls hinge down flat toward it, its tarp awning folds over and its flagpole tilts down onto the bus's roof. Acid-green light glows along every closing hinge and seam, and dust rises where the walls come down.",
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-d07c6352-35122132-54499598-38a8d392-aa1675f8-b8eb8b30-8a1b7016-b7bac587/6244948_Image0.webp"
+    },
+    "fray/ability-ark-unpack": {
+      "label": "Unpack",
+      "ids": [
+        "u2050.Cmd_ArkUnpack"
+      ],
+      "unit": "fray/camp",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-06dd50b7-dd880d0c-6f61da6b-c05aba00-bb950b2c-1ca21be5-068b9be4-161bdac7/4563817_Image0.webp",
+      "scene": "The Ark, an old city bus covered in welded armour plates and cage armour, with slit windows and a roof rack of sandbags, unpacks into the Camp, the patched two-storey concrete building in the reference image. The bus's front end is still on the left; toward the right its armour side panels have swung wide open and the Camp rises out of it, large, its patched walls unfolding upward, its tarp awning spreading and its orange flag going up on the roof. Acid-green work light glows at the opening seams and hinges, and dust kicks up round the bus's wheels.",
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-724482f3-e3b84fcb-236f9aff-eaa413f8-0140d4ce-8f91e5a4-4f6c813c-490c8046/6244956_Image0.webp"
+    },
+    "fray/ability-caravan-unpack": {
+      "label": "Unpack",
+      "ids": [
+        "u2050.Cmd_CaravanUnpack"
+      ],
+      "unit": "fray/cache",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-bccc4050-be0fc804-91dead40-828c6485-40868a3c-e3459185-978c72d4-b9f5282c/4563804_Image0.webp",
+      "scene": "The Caravan, an old city bus covered in welded armour plates and cage armour, with slit windows and a roof rack of sandbags, unpacks into the Cache, the sandbagged supply dump in the reference image. The bus's front end is still on the left; toward the right its armour sides have swung open and the Cache spreads out of it, large: the tarp canopy springs up on its poles, crates and fuel drums slide out in stacks and the small crane unfolds its arm. Acid-green light glows at the opening seams and along the crane's cable, and dust kicks up round the bus's wheels.",
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-660c1987-8c75aa9b-bd0a1b0a-508a9209-e4a31c68-183b61ce-8d675d5a-0261a24e/6244964_Image0.webp"
+    },
+    "fray/upgrade-hard-cover": {
+      "label": "Hard Cover",
+      "ids": [
+        "u2050.Upgrade_HardCover"
+      ],
+      "unit": "fray/partisan",
+      "ref": "https://cdn1.wiro.ai/43dec415-c3d7afac-3d862e26-8e61ca46-f881bde9-74f0e12f-516e7146-816d3a36-cb7060c0-1451612e-52dc2502-560c64a2/4563671_Image0.webp",
+      "scene": "A ruined concrete building shown in cutaway, its front wall cut open like a doll's house so the room inside shows. Two Partisans, the fighter in the reference image, crouch inside behind a thick inner wall of welded scrap-steel plates whose weld seams glow acid-green. A roaring jet of enemy flame pours in through a window from the right at mid-height and breaks against the steel wall in a spray of fire; the Partisans behind it are untouched, one aiming his rifle out of a slit.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/dbd6a053-29030472-47d720e2-7cd2d3ee-2432466c-e8b0098a-5037789c-52e17ce5-39b92b00-113a4158-dd0de5c1-00ea73bf/6244974_Image0.webp"
+    },
+    "fray/upgrade-tow-winch": {
+      "label": "Tow Winch",
+      "ids": [
+        "u2050.Upgrade_TowWinch"
+      ],
+      "unit": "fray/bandit",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-a67fb08f-fb2ae562-60043c3a-5554370f-9e1c1bd9-65e0820a-05242242-eaf198eb/4563729_Image0.webp",
+      "scene": "A low three-quarter view. The Bandit, the battered pickup truck in the reference image, large in the lower right, races toward the lower right corner, a big new scavenged motor winch bolted in its open bed, its drum spinning and glowing acid-green. A taut acid-green glowing cable runs from the winch back to the lower left, where the scorched wreck of a pale grey-white enemy tank, its turret gone, skids along the floor close behind the truck, a long wake of dust and sparks under it. Everything sits in the lower two thirds of the square; the whole top quarter of the image, left and right, is plain dark backdrop.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/0c061482-dae598bb-88a7d6df-b434e76a-6d955d0d-53a420cd-4568fde4-1d361583-f2552015-15eed821-87f8455d-c900d301/6271905_Image0.webp"
+    },
+    "fray/upgrade-quick-hitch": {
+      "label": "Quick Hitch",
+      "ids": [
+        "u2050.Upgrade_QuickHitch"
+      ],
+      "unit": "fray/ark",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-9e70967e-a659dafb-76ee7ae9-26c316d3-c8a5ee20-bb036fa0-8404679e-3f62c095/4563791_Image0.webp",
+      "scene": "The Ark, the armoured bus in the reference image, seen from the front three-quarters, stands sharp on the left, large, with heavy scavenged hydraulic claw arms on its roof that glow acid-green. On the right, a whole Camp, a small ruined concrete hut patched with scrap metal, with a tarp awning, sandbags, crates and an orange flag, is being yanked into the side of the bus at tremendous speed and is already half swallowed by it. The Camp is smeared into a long horizontal motion blur stretching away to the right edge of the square, ripped through by a few thick, long, bright acid-green speed streaks that all point into the bus, like a long-exposure photograph of something extremely fast; the bus stays perfectly sharp. Dust and grit blast out from under the bus. Everything sits in the lower three quarters of the square, the bus and the blur large; the top-left and top-right corners are plain dark backdrop.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/7e17bd66-fd03b569-2781f684-5c269dca-854932ac-5abc5c6d-ba489041-671cd8b2-7598f2a9-f4de6374-57eddd17-a7905899/6272174_Image0.webp"
+    },
+    "null-directive/power-hack": {
+      "label": "Hack",
+      "ids": [
+        "u2050.Power_Hack"
+      ],
+      "unit": "null-directive/core",
+      "ref": "https://cdn1.wiro.ai/932340da-e533a840-a854dd16-5019947e-9e92803e-affb36f1-c747b9f1-7d9c1cca-031ade92-698f4344-37368ca3-a70a41b1/5104028_Image0.webp",
+      "scene": "The Core, the dark steel command hall in the reference image, stands smaller in the lower left. From the ring of red optics on its central mast a jagged beam of bright crimson red data runs across the frame to one enemy power plant on the right: a pale white ceramic building with cyan lights, large and whole, which is going dark: its cyan lights dying, sparks bursting from a panel.",
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-10b0212b-09f4e386-0a91091e-73fe9de0-8900a59b-cf1af0c3-0f9f7a14-d29b482b/6176428_Image0.webp"
+    },
+    "null-directive/upgrade-hack-uplink": {
+      "label": "Hack Uplink",
+      "ids": [
+        "u2050.Upgrade_HackUplink"
+      ],
+      "unit": "null-directive/core",
+      "ref": "https://cdn1.wiro.ai/932340da-e533a840-a854dd16-5019947e-9e92803e-affb36f1-c747b9f1-7d9c1cca-031ade92-698f4344-37368ca3-a70a41b1/5104028_Image0.webp",
+      "scene": "The Core, the dark steel command hall in the reference image, large and whole in the middle. A new tall antenna mast rises out of its roof, its tip glowing bright crimson red, sending one straight vertical red beam up out of the top edge of the frame. No enemy in the image.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-fe923a63-b7c40299-ee903ef4-7df169fa-838dc922-f8528666-8656d363-9b6783d9/6176445_Image0.webp"
+    },
+    "null-directive/upgrade-firewall-1": {
+      "label": "Firewall I",
+      "ids": [
+        "u2050.Upgrade_FirewallI"
+      ],
+      "unit": "null-directive/core",
+      "ref": "https://cdn1.wiro.ai/932340da-e533a840-a854dd16-5019947e-9e92803e-affb36f1-c747b9f1-7d9c1cca-031ade92-698f4344-37368ca3-a70a41b1/5104028_Image0.webp",
+      "scene": "The Core, the dark steel command hall in the reference image, stands in the lower middle behind a curved barrier of glowing bright crimson red hexagonal gate bars that rises from the floor round it. A jagged cyan enemy hacking bolt coming from the left shatters on the bars.",
+      "mark": true,
+      "level": 1,
+      "also": [
+        {
+          "key": "null-directive/upgrade-firewall-2",
+          "label": "Firewall II",
+          "ids": [
+            "u2050.Upgrade_FirewallII"
+          ],
+          "mark": true,
+          "level": 2
+        }
+      ],
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-f11a0602-346432d5-22584ca6-5eaa75e4-69dc4494-735e34d3-4b219546-94f3b2a1/6176449_Image0.webp"
+    },
+    "null-directive/power-blackout": {
+      "label": "Blackout",
+      "ids": [
+        "u2050.Power_Blackout"
+      ],
+      "unit": "null-directive/blackout",
+      "ref": "https://cdn1.wiro.ai/4f1b9a9f-e33439a3-fd7e7248-e3401925-fd135238-07b886c7-c0ce581c-af90b809-208f8567-ecf8aa14-d648dc20-2e76d9af/5514898_Image0.webp",
+      "scene": "The Blackout, the capacitor mast in the reference image, on the left, discharges: a wave of bright crimson red lightning ripples out across the floor to the right. On the right stand two pale white enemy buildings, and every one of their cyan lights has gone out: their windows black, smoke rising.",
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-9f179452-e8ab5881-a865715c-03899372-40ebf682-2ade5d3d-aa2e0a4f-0b8bdfa7/6176459_Image0.webp"
+    },
+    "null-directive/science-stalker-firmware": {
+      "label": "Stalker Firmware",
+      "ids": [],
+      "unit": "null-directive/stalker",
+      "ref": "https://cdn1.wiro.ai/7746dd98-18df7dc2-60080ffe-9b66d895-14ef31be-58f926c1-461325d1-5d2f12e8-d03a7ef8-010bb57a-062f03e6-56641d6e/5104193_Image0.webp",
+      "scene": "A Stalker, the armoured humanoid machine in the reference image, stands large in a ready combat pose, its red optic bar blazing brighter than ever. Lines of bright crimson red light flow through the seams of its armour like a firmware update, and three crimson red rank chevrons glow on its chest plate.",
+      "render": "https://cdn1.wiro.ai/06869b91-bec1e180-402bd3c3-afc84ce8-f12087f9-f94fbb6f-8943126c-f51a8d51-db0e81e2-643bcacc-dd90e985-5dcadc97/6176497_Image0.webp"
+    },
+    "null-directive/upgrade-escalation-protocol": {
+      "label": "Escalation Protocol",
+      "ids": [
+        "u2050.Upgrade_EscalationProtocol"
+      ],
+      "unit": "null-directive/mandate",
+      "ref": "https://cdn1.wiro.ai/4f1b9a9f-e33439a3-fd7e7248-e3401925-bfe65cab-6d453554-9be72d9b-7d6509f4-125861bb-4a292eb7-600b44da-a302a1c6/5514892_Image0.webp",
+      "scene": "The Mandate, the large walking mech in the reference image, strides out of the open roller door of a dark steel assembly hall toward the lower left, bright crimson red work lights blazing round the door. Behind it inside the hall more heavy machines stand in assembly frames.",
+      "mark": true,
+      "render": "https://cdn1.wiro.ai/e4f2d259-76721643-e9503cd8-4cd6d44f-86475333-0e6df1df-bdbab1f9-3257b021-0dd8b0e2-ebb60420-e7bd9a1f-bc279ee5/6176501_Image0.webp"
+    },
+    "null-directive/ability-tap": {
+      "label": "Tap",
+      "ids": [
+        "u2050.Cmd_MiteTap"
+      ],
+      "unit": "null-directive/mite",
+      "ref": "https://cdn1.wiro.ai/86cdbb2a-34792c06-eedba2c5-4da68e2a-9d90ccc9-910787d2-a991748d-64fb9cd4-442bc1be-7548761b-4631abdf-e6cf7ba6/5103935_Image0.webp",
+      "scene": "The Mite, the small spider bot in the reference image, crawls into a vent at the base of one enemy power plant on the right: a pale white ceramic cylinder with cyan lights, large. Thick cables glowing bright crimson red trail from the Mite's back, and red light pulses out along them, drawing the power away.",
+      "render": "https://cdn1.wiro.ai/e4f2d259-76721643-e9503cd8-4cd6d44f-00e797fe-59c179ac-6f1136ca-48263a4b-05311d16-528677a0-878aade6-cb755cb5/6176516_Image0.webp"
+    },
+    "null-directive/ability-capture": {
+      "label": "Capture",
+      "ids": [
+        "u2050.Cmd_StalkerCapture"
+      ],
+      "unit": "null-directive/stalker",
+      "ref": "https://cdn1.wiro.ai/7746dd98-18df7dc2-60080ffe-9b66d895-14ef31be-58f926c1-461325d1-5d2f12e8-d03a7ef8-010bb57a-062f03e6-56641d6e/5104193_Image0.webp",
+      "scene": "On the right stands a plain neutral two-storey building of bare grey concrete with an open doorway and a flagpole on its flat roof, large. Two Stalkers, the armoured humanoid machine in the reference image, walk in through its doorway, crimson red light spilling from the doorway, and an orange flag is being raised on its roof.",
+      "render": "https://cdn1.wiro.ai/e4f2d259-76721643-e9503cd8-4cd6d44f-705efe9f-b72cf69c-8ff192fe-6cd950c3-b0caa127-05901a77-10898dc2-1951897c/6176524_Image0.webp"
+    },
+    "argent/power-relay-drop": {
+      "label": "Relay Drop",
+      "ids": [
+        "u2050.Power_RelayDrop",
+        "u2050.Science_RelayDrop"
+      ],
+      "unit": "argent/kite",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0671a3fb-aa18e608-4d3011a3-87fedc6c-fa084974-5ad58538-04baee24-2cc8adc5/4563106_Image0.webp",
+      "scene": "A Relay Pylon, a slim tall white ceramic pylon on a square footing with a glowing bright cyan-white lens crown at its top and one orange band, drops straight down out of the air in the middle of the frame, about to land, slowed by four bright cyan-white thruster jets firing down from the corners of its footing onto a glowing cyan-white landing ring on the floor. Two Kites, the quad-rotor hover drone in the reference image, descend beside it, one on each side and a little behind it. The pylon is large and upright and fills the middle of the frame.",
+      "render": "https://cdn1.wiro.ai/ad36bfd7-3b8c5783-3773499a-66912947-0a076b6c-fc08f28e-5d9a3c40-4633c9a5-863a5a16-b449e533-b7049ac7-f0085e61/6277326_Image0.webp"
+    },
+    "argent/power-blind": {
+      "label": "Blind",
+      "ids": [
+        "u2050.Power_Blind",
+        "u2050.Science_Blind"
+      ],
+      "unit": "argent/kite",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0671a3fb-aa18e608-4d3011a3-87fedc6c-fa084974-5ad58538-04baee24-2cc8adc5/4563106_Image0.webp",
+      "scene": "One enemy battle tank stands a little below and right of the middle of the floor under a low dome of blinding glare. The dome is filled with dazzling cyan-white light and glittering static, so bright that the tank inside shows only as a dim dark silhouette, its dull red lights washed out and its gun pointing nowhere. The glare is soft: it fades smoothly into the dark backdrop all around, with no rays, streaks or hard edges anywhere. No other unit in the image.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/df9ff334-5e79c2cb-3f368224-74db4838-628471dd-6aa45116-d0f6ef14-f0ef7d18-8e54e274-82463ec0-0a5f80e0-067ec655/6278526_Image0.webp"
+    },
+    "argent/power-hardline": {
+      "label": "Hardline",
+      "ids": [
+        "u2050.Power_Hardline",
+        "u2050.Science_Hardline"
+      ],
+      "unit": "argent/vigil",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-a7923e5a-e6183f87-2ab404cd-55ee8ae5-45520a1d-179706fb-ed6752ec-bb9e4c21/4563100_Image0.webp",
+      "scene": "A long straight wall of hard light runs diagonally across the whole floor, from the lower left to the right edge: a row of tall flat translucent panels glowing bright cyan-white, standing edge to edge, the near panels solid and the far end still flickering into being panel by panel, as if the wall were racing along a drawn line. One enemy battle tank on the far side has driven nose first into the wall and is stopped dead against it, sparks flying where it touches. No Argent unit in the image.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/ad36bfd7-3b8c5783-3773499a-66912947-e67feeee-39280864-3784e8c7-6d159b02-30355a37-5bf05487-1351be1a-3ae8e65a/6277395_Image0.webp"
+    },
+    "argent/power-recall": {
+      "label": "Recall",
+      "ids": [
+        "u2050.Power_Recall",
+        "u2050.Science_Recall"
+      ],
+      "unit": "argent/command-hub",
+      "ref": "https://cdn1.wiro.ai/d01f7286-9bad800f-48277b45-b18e65ff-0a0ea3f1-bc7e3f43-943219b2-52c87243-fd823870-1b5e4eed-b0683226-993908bb/4563153_Image0.webp",
+      "scene": "The Command Hub, the white headquarters in the reference image, stands at the back on the right. In front of it, large in the middle of the frame, one Argent battle tank in white ceramic armour with orange stripes is arriving out of thin air inside a tall column of bright cyan-white light: its rear half already solid, its front half still a glowing outline of light particles. A long bright cyan-white streak of light arcs in from the far left edge of the frame and lands in the column.",
+      "render": "https://cdn1.wiro.ai/23152f5c-88018161-87024378-b9413894-599dc37b-2ff997d7-513cbb2c-bbbd1f5d-c04481c5-48988b98-b0297b10-7a425f9a/6278094_Image0.webp"
+    },
+    "kiln/power-coolant-burst": {
+      "label": "Coolant Burst",
+      "ids": [
+        "u2050.Power_CoolantBurst",
+        "u2050.Science_CoolantBurst"
+      ],
+      "unit": "kiln/ram",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-cfb3412a-23673340-d4d49ea4-6d8233f2-4a8ec727-3ad3fd84-3ea3988b-ddb3c67a/4563462_Image0.webp",
+      "scene": "The Ram, the battle tank in the reference image, large, in the middle, seen from its front three-quarters. A burst of freezing coolant has just hit it: a wide ring of thick icy white vapour blasts outward across the floor from under it, and its hull vents and gun barrel, which still glow faintly orange from heat, are crusted with white frost and ice crystals, cold steam pouring off them. The coolant burst is icy pale blue-white, the brightest thing in the image and the only cold colour in it.",
+      "render": "https://cdn1.wiro.ai/4a93a0c2-d2844f6d-ac48b9ed-89378f78-eff6a492-2b272508-15354187-4e882585-be48914e-3c3ace97-aa9f2b4f-5c95e300/6278119_Image0.webp"
+    },
+    "kiln/power-smoke-line": {
+      "label": "Smoke Line",
+      "ids": [
+        "u2050.Power_SmokeLine",
+        "u2050.Science_SmokeLine"
+      ],
+      "unit": "kiln/ram",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-cfb3412a-23673340-d4d49ea4-6d8233f2-4a8ec727-3ad3fd84-3ea3988b-ddb3c67a/4563462_Image0.webp",
+      "scene": "A straight line of five squat dark olive steel smoke canisters stands across the floor from the lower left to the right edge, evenly spaced. Each has a white-hot yellow glowing vent on top pouring out thick billowing dark grey smoke, so together they raise one tall solid wall of smoke along the line. Inside the smoke wall, only the faint dark silhouette of a Kiln battle tank shows through, almost hidden. No enemy in the image.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/7ce1d713-42a0105e-a6a64f86-4cfefcce-d1fdd69d-f5f6c498-ead412d3-14877a3a-35d57597-0d8c0f2e-19b58cb0-ebd3df1c/6277441_Image0.webp"
+    },
+    "kiln/power-stoke": {
+      "label": "Stoke",
+      "ids": [
+        "u2050.Power_Stoke",
+        "u2050.Science_Stoke"
+      ],
+      "unit": "kiln/ram",
+      "ref": "https://cdn1.wiro.ai/2750e50b-beb32676-639b0244-1998596a-cfb3412a-23673340-d4d49ea4-6d8233f2-4a8ec727-3ad3fd84-3ea3988b-ddb3c67a/4563462_Image0.webp",
+      "scene": "The Ram, the battle tank in the reference image, large, in the middle, standing still, seen from its front three-quarters. It is stoked to the edge of overheating: every vent along its hull and turret blazes white-hot yellow with roaring tongues of flame and heat shimmer, its long gun barrel glows white-hot yellow from breech to muzzle, and a swirl of white-hot yellow embers rises from the floor around it, as if bellows were blowing on a forge.",
+      "render": "https://cdn1.wiro.ai/7ce1d713-42a0105e-a6a64f86-4cfefcce-3e163f22-f78fa1df-9aae4832-32867f4f-f83f35fd-dcff28e6-057a06e2-dd7b549f/6277452_Image0.webp"
+    },
+    "kiln/power-conscription": {
+      "label": "Conscription",
+      "ids": [
+        "u2050.Power_Conscription",
+        "u2050.Science_Conscription"
+      ],
+      "unit": "kiln/drill-yard",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-3e4ab1e9-0983b4c3-2afcf0c8-3dd373bf-20715c05-377c1170-8d96a62b-812eceeb/4563519_Image0.webp",
+      "scene": "The Drill Yard, the walled training yard with a watchtower in the reference image, on the right and upper right. Its big gate is flung wide open and two tight files of Kiln Levy soldiers, eight of them, in quilted padded uniforms, steel helmets and orange armbands, rifles in hand, charge out of it at a run toward the lower left. Blazing white-hot yellow light pours out of the open gate behind them.",
+      "render": "https://cdn1.wiro.ai/7ce1d713-42a0105e-a6a64f86-4cfefcce-5ea07d68-3593a097-94683b20-37a61f92-3b34704f-906869f3-8a56c552-da9ce54e/6277479_Image0.webp"
+    },
+    "fray/power-scrap-rain": {
+      "label": "Scrap Rain",
+      "ids": [
+        "u2050.Power_ScrapRain",
+        "u2050.Science_ScrapRain"
+      ],
+      "unit": "fray/chop-shop",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-d5bbe7fa-e68ad468-a897e43b-b7d7fbc2-96bcb36a-4ad3e8fc-7774e0f4-4fd90592/4563855_Image0.webp",
+      "scene": "Bundles of scavenged scrap metal, bent girders, wheels, an engine block and rusty armour plates lashed together with chains, fall steeply from the top of the frame on the right, trailing acid-green glowing smoke streamers, and crash onto a big heap of scrap in the middle of the floor, throwing up dust and sparks. Each falling bundle carries a small glowing acid-green beacon light.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/8d03a40e-a8926c52-9affc373-ee10f88e-aa74ca62-cf70cc6c-a3e9c009-f344e4ae-b5af6fdc-17867bba-cd161109-b56362a2/6277519_Image0.webp"
+    },
+    "fray/power-ghost-army": {
+      "label": "Ghost Army",
+      "ids": [
+        "u2050.Power_GhostArmy",
+        "u2050.Science_GhostArmy"
+      ],
+      "unit": "fray/rattler",
+      "ref": "https://cdn1.wiro.ai/a35d0fba-973429cd-ea88e50a-d0ac43ca-3fe4ae0d-226ab4c9-67f7901c-bc327d61-2cde61e0-84a49c7e-2118a65a-7cc92024/4563906_Image0.webp",
+      "scene": "Three Fray tanks, copies of the scrap-built tank in the reference image, drive in a staggered column toward the lower left. All three are translucent glowing acid-green holograms, see-through, the floor visible through them, with flickering scan lines; the nearest is large and the other two follow close behind it, a little fainter. No real vehicle in the image.",
+      "render": "https://cdn1.wiro.ai/c32ce9c5-9c2e0930-539f84e6-b758bbb0-3b7ede71-997d20c1-0a682082-4fa64193-e27bea7d-7ed3aa2a-bea8299b-e9b69745/6278247_Image0.webp"
+    },
+    "fray/power-bolt-on": {
+      "label": "Bolt-on",
+      "ids": [
+        "u2050.Power_BoltOn",
+        "u2050.Science_BoltOn"
+      ],
+      "unit": "fray/rattler",
+      "ref": "https://cdn1.wiro.ai/a35d0fba-973429cd-ea88e50a-d0ac43ca-3fe4ae0d-226ab4c9-67f7901c-bc327d61-2cde61e0-84a49c7e-2118a65a-7cc92024/4563906_Image0.webp",
+      "scene": "The Rattler, the scrap-built tank in the reference image, large, in the middle, freshly patched: big mismatched scrap armour plates are bolted all over its hull, every bolt head glowing bright acid-green, and two more plates fly in toward it from a scrap heap on the right, trailing acid-green streaks, about to snap into place. A ring of acid-green light glows on the floor around the tank.",
+      "render": "https://cdn1.wiro.ai/4a93a0c2-d2844f6d-ac48b9ed-89378f78-b298f650-7f94313d-02c2ac74-169a6a86-5f6e200e-93b7b7e6-b51193a5-96e4462a/6278136_Image0.webp"
+    },
+    "null-directive/power-lean-draw": {
+      "label": "Lean Draw",
+      "ids": [
+        "u2050.Power_LeanDraw",
+        "u2050.Science_LeanDraw"
+      ],
+      "unit": "null-directive/stalker",
+      "ref": "https://cdn1.wiro.ai/7746dd98-18df7dc2-60080ffe-9b66d895-14ef31be-58f926c1-461325d1-5d2f12e8-d03a7ef8-010bb57a-062f03e6-56641d6e/5104193_Image0.webp",
+      "scene": "A Stalker, the armoured humanoid machine in the reference image, large, kneeling on one knee in a calm power-saving stance. Strapped to its back is one big clear glass power cylinder, as tall as its torso, with a sharp level line exactly across its middle: below the line it glows bright crimson red, above the line the glass is empty and dark. A thin crimson red cable runs from the cylinder down into the floor. Its red optic bar is dimmed to a low glow.",
+      "render": "https://cdn1.wiro.ai/4a93a0c2-d2844f6d-ac48b9ed-89378f78-269721f3-3381a32a-9725e2d0-5d8b6a26-29ba924d-fe1d6874-d35fb36e-e113e82b/6278159_Image0.webp"
+    },
+    "null-directive/power-overclock": {
+      "label": "Overclock",
+      "ids": [
+        "u2050.Power_Overclock",
+        "u2050.Science_Overclock"
+      ],
+      "unit": "null-directive/reactor",
+      "ref": "https://cdn1.wiro.ai/932340da-e533a840-a854dd16-5019947e-6d8b1d0c-5766129b-d582fd63-19c66fdd-7add2f37-e999408e-c48d919e-7796a20f/5104084_Image0.webp",
+      "scene": "The Reactor, the caged power plant in the reference image, large, in the middle, running far past its limit: its red core blazes crimson-white, crimson red lightning arcs from its cage bars down to the floor, its fins glow red-hot and jets of steam blast from its vents. Two thick power cables run out of its base across the floor, glowing crimson red and pulsing.",
+      "render": "https://cdn1.wiro.ai/253e1eb9-ca7762b0-ea591202-5f806a64-919e8f2b-8ab0a351-7c5cce51-b524c18f-aba67b42-1a244dfa-ac89014f-39d3fd9a/6277673_Image0.webp"
+    },
+    "argent/power-drone-cloud": {
+      "label": "Nanite Cloud",
+      "ids": [
+        "u2050.Power_DroneCloud"
+      ],
+      "unit": "argent/swarm-drone",
+      "ref": "https://cdn1.wiro.ai/07a470e2-1052849c-3f1dfcae-e1dc904e-f0944d16-ecc8f5c8-155ffd37-298018f5-93e79d7c-c153424b-ab46ddfc-d19b5148/4563747_Image0.webp",
+      "scene": "A huge swirling cloud of hundreds of small bright white Argent drones, each a copy of the drone in the reference image with a glowing cyan light, fills the upper half of the frame like a glittering storm cloud, lit cyan-white from within. Beneath it one enemy battle tank is being stripped: its armour plates peel off and are pulled up into the swarm in a spiral, its bare inner frame showing. Thin cyan-white sparks flicker between the drones and the tank.",
+      "render": "https://cdn1.wiro.ai/4a93a0c2-d2844f6d-ac48b9ed-89378f78-1c004371-904cb3d0-05748d48-bc8506f0-4c6474c6-0851e47b-76869c5b-72de6391/6278178_Image0.webp"
+    },
+    "kiln/power-deep-bore": {
+      "label": "Deep Bore",
+      "ids": [
+        "u2050.Power_DeepBore"
+      ],
+      "unit": "kiln/fusion-silo",
+      "ref": "https://cdn1.wiro.ai/f50f5c3f-dcec8acc-0480453e-553535cf-deb336a6-6c9125f5-8bd6b254-b1abca8c-4a66c534-cc605e0d-99cf3dc0-d9a93127/4563571_Image0.webp",
+      "scene": "A straight crack splits the floor from the lower left toward the upper right, glowing white-hot yellow from deep below, the floor bulging and buckling along it as a boring charge tunnels underneath. Where the crack ends on the right, an enemy building is collapsing straight down into the ground, breaking apart in a cloud of dust, its walls sinking into a glowing white-hot yellow pit. No Kiln unit in the image.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/1f098b23-9526985b-400a65d4-b99dae58-21cf6d0c-75337e37-8618b4b6-d16b6380-a2a22b09-c6b3dd5c-2def042a-c1c02ba2/6277704_Image0.webp"
+    },
+    "fray/power-contagion": {
+      "label": "Contagion",
+      "ids": [
+        "u2050.Power_Contagion"
+      ],
+      "unit": "fray/hailstorm",
+      "ref": "https://cdn1.wiro.ai/d9f87743-cda917f4-942d9ca1-ea74f257-ee854f10-8fbed4e3-94f36a3d-9129d88f-84f95ad7-2b03cc9d-79e22ac8-f4a0694c/4563852_Image0.webp",
+      "scene": "A tight group of five enemy soldiers in pale grey-white ceramic armour with cyan visor lights stagger and fall to their knees, clutching their helmets. A sickly glowing acid-green mist clings to them, and bright acid-green arcs of infection jump from one soldier to the next, chaining through the group. The nearest one has already collapsed. No Fray unit in the image.",
+      "reference": "style",
+      "render": "https://cdn1.wiro.ai/1f098b23-9526985b-400a65d4-b99dae58-6707477e-3c9befae-527aec84-00892a04-33871032-b31e1219-fb4c9634-e570b09c/6277741_Image0.webp"
+    },
+    "shared/order-guard": {
+      "label": "Guard",
+      "ids": [
+        "u2050.Cmd_Guard"
+      ],
+      "ref": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp",
+      "reference": "house",
+      "scene": "A compact armoured six-wheeled combat vehicle with a small gun turret stands on watch in the middle of the floor, close beside a low stack of supply crates it protects, its turret turned outward toward the right. A single solid ring of glowing signal-orange light lies on the floor close around both the vehicle and the crates, like a fence of light; the ring is the brightest thing in the image.",
+      "render": "https://cdn1.wiro.ai/69a33539-9f7e29f2-1d102858-9e0582eb-8cb64e65-34fcbbe4-a2ef963f-62f70532-db024f8a-7d710d15-abf3aea8-ca8a8bf6/6661532_Image0.webp"
+    },
+    "shared/order-guard-area": {
+      "label": "Guard area",
+      "ids": [
+        "u2050.Cmd_GuardArea"
+      ],
+      "ref": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp",
+      "reference": "house",
+      "scene": "Seen from a higher three-quarter view than usual: a wide circle of glowing signal-orange light, drawn as a dashed ring of evenly spaced bright segments, fills the upper three quarters of the square. Three small armoured six-wheeled combat vehicles stand spread evenly around the inside of the ring, each facing outward toward the edge with its gun turned out; a faint orange light trail runs behind one of them along the ring, as if it is patrolling. The middle of the ring is empty floor.",
+      "render": "https://cdn1.wiro.ai/e83577dd-22b86adb-2730b992-0300d9a4-cfc260af-e4f44635-172e6b82-72ced2fa-766f7343-1a29ec84-42e26fde-3ff37de4/6661780_Image0.webp"
+    },
+    "shared/order-evacuate": {
+      "label": "Evacuate",
+      "ids": [
+        "u2050.Cmd_Evacuate"
+      ],
+      "ref": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp",
+      "reference": "house",
+      "scene": "An armoured eight-wheeled troop carrier stands on the left, seen from its rear quarter, its wide rear door lowered to the floor as a ramp and the inside of its hull lit bright signal-orange. Three armoured soldiers run down the ramp and away across the floor toward the right in a loose file, silhouetted against the orange light pouring out of the open hatch, which spills along the floor beneath them.",
+      "render": "https://cdn1.wiro.ai/69a33539-9f7e29f2-1d102858-9e0582eb-f8d6904b-b452dab9-b530c116-0536e6ab-94de4fc0-2e480f6a-9d0eaba2-bd170a6a/6661588_Image0.webp"
+    },
+    "shared/order-rally": {
+      "label": "Rally point",
+      "ids": [
+        "u2050.Cmd_Rally"
+      ],
+      "ref": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp",
+      "reference": "house",
+      "scene": "In the lower left, smaller: the open garage gate of a squat factory building of bare grey concrete and dark steel, with no markings. From the gate a dotted trail of glowing signal-orange light runs across the floor toward the upper right, where it ends at a beacon: a tall post standing large in the upper right of the image, its tip and a wide ring of light on the floor at its foot glowing bright signal-orange. Two armoured six-wheeled vehicles have rolled out along the trail and wait inside the ring at the beacon.",
+      "render": "https://cdn1.wiro.ai/e83577dd-22b86adb-2730b992-0300d9a4-4eb50fab-f0471d58-14da75e7-cd8b6a8a-25f8e91f-11812865-4ea59481-fb1e3889/6661779_Image0.webp"
+    },
+    "shared/order-sell": {
+      "label": "Sell",
+      "ids": [
+        "u2050.Cmd_Sell"
+      ],
+      "ref": "https://cdn1.wiro.ai/d5018d27-7e4458d5-9e558ed3-76f966a4-e6a5d445-31edef40-d08c6bb4-5f839a89-8e6881a7-2b1d3642-2818a9f7-07f3809b/6175937_Image0.webp",
+      "reference": "house",
+      "scene": "A small military building of bare grey concrete and dark steel with no markings stands on the left, being taken apart from the top down: its roof plates and wall panels lift off and float upward in a neat column, leaving the steel frame half bare. From its base a stream of glowing signal-orange coins pours out across the floor to the right into a tall neat stack of coins. The coins are the brightest thing in the image.",
+      "render": "https://cdn1.wiro.ai/24fe3412-757d185c-53f8cc69-34f3a615-158e092d-98b8d861-9f5598c9-dd234583-5dd3520f-8ca4ea23-ccfd2746-aa44e041/6661691_Image0.webp"
+    }
+  },
+  "corners": {
+    "default": "Keep the top-left corner plain backdrop.",
+    "upgrade": "Keep the top-left and top-right corners plain backdrop: the button prints its key letter top left and an upgrade tag top right.",
+    "tiered": "Keep the top-left corner and the whole upper right of the image, from the top edge down to the middle, plain backdrop: the button prints its key letter top left and an upgrade tag with its level top right."
+  },
+  "reference": {
+    "unit": "The reference image shows our unit: keep its design, silhouette, proportions, materials and colours exactly; change only its pose and what it is doing.",
+    "style": "The reference image shows one of our own faction's units or buildings: match its render style, materials and finish exactly, and draw it only where the scene names it.",
+    "house": "The reference image is another button picture from this same set: match its render style, studio backdrop, reflective grid floor, lighting, camera height and finish exactly, but draw nothing from it: none of its vehicles, objects or paint colours appear in this image."
+  }
+}

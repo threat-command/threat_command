@@ -1,0 +1,139 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "zh.m7-live-damage-base",
+  "description": "The base twin of m7-live-damage. BASIS (stock INI values, plan fact F11): zh.CrusaderTankGun deals 60 armorPiercing every 2000 ms = 60 ticks; zh.ChinaPowerPlant has 1500 HP and StructureArmor takes 100 percent of armorPiercing. The Crusader is ordered at tick 1: it fires on ticks 1, 61, 121 ... and a shell lands 5 ticks later: it explodes where it first touches the plant (the projectile collision of the follow-up to Milestone 6b; it used to fly on to the aim point and land on the 9th tick). The plant is a box with a half-length of 27 along the line, 100 away, so its near face is 73 from the tank and the shell, a sphere of radius 2, touches it 71 out; a shot of about 100 at 400 per second (13.33 a tick) has 8 path points 14.3 apart and the 5th is at 71.4. So hits land on ticks 6, 66, 126, 186 ...: 6 + 60k. 25 hits of 60 are needed for 1500 HP, so the plant dies at hit 25, tick 6 + 24 x 60 = 1446, after the 1100-tick run: it has 1500 - 60 x 19 = 360 at the end (hits 6 ... 1086 are 19).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "plant"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "53fab10c",
+      "eae634e8",
+      "a84a979c",
+      "fa1c8162",
+      "62048a8f",
+      "61643dc9",
+      "401428d1",
+      "4662491f",
+      "ff7d6113",
+      "7dcbc3df",
+      "bae86dba",
+      "a0a9e3e2",
+      "dd5b82f5",
+      "0215ee31",
+      "01009d14",
+      "57abf8dc",
+      "6256c1b8",
+      "9a300726",
+      "f2cf3fbf",
+      "2938fcc4",
+      "b9f9b9b5",
+      "f9833702",
+      "b7801584",
+      "a7804c2b",
+      "a29f783e",
+      "cc66d51a",
+      "2055772f",
+      "16aa3d34",
+      "9b25e6ad",
+      "117ea38a",
+      "df92b742",
+      "7d760c8d",
+      "6e78d327",
+      "a8926d5e",
+      "361dd824",
+      "80cb302a"
+    ]
+  },
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1380,
+      "atTick": 125
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1320,
+      "atTick": 126
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 360,
+      "atTick": 1100
+    },
+    {
+      "check": "event",
+      "type": "overlayApplied",
+      "count": 0
+    }
+  ]
+}

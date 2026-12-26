@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map-palette/0: a game's roles for the map tools",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "starts",
+    "supply",
+    "tech",
+    "props",
+    "ai",
+    "biomes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map-palette/0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "starts": {
+      "type": "object",
+      "required": [
+        "buildListRadius"
+      ],
+      "properties": {
+        "buildListRadius": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "supply": {
+      "type": "object",
+      "required": [
+        "main",
+        "expansion",
+        "value"
+      ],
+      "properties": {
+        "main": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expansion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tech": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "template"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "objectives": {
+      "type": "object",
+      "required": [
+        "cannon",
+        "droneTower",
+        "factory",
+        "solar"
+      ],
+      "properties": {
+        "cannon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "droneTower": {
+          "type": "string",
+          "minLength": 1
+        },
+        "factory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solar": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "objectiveRules": {
+      "type": "object",
+      "required": [
+        "range",
+        "geometry"
+      ],
+      "properties": {
+        "range": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "shape",
+              "majorRadius",
+              "minorRadius",
+              "height"
+            ],
+            "properties": {
+              "shape": {
+                "enum": [
+                  "sphere",
+                  "cylinder",
+                  "box"
+                ]
+              },
+              "majorRadius": {
+                "type": "number"
+              },
+              "minorRadius": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "garrisons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "class",
+            "templates",
+            "blocking"
+          ],
+          "properties": {
+            "class": {
+              "type": "string",
+              "minLength": 1
+            },
+            "templates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "blocking": {
+              "type": "boolean"
+            },
+            "radius": {
+              "type": "number"
+            },
+            "share": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "labels"
+      ],
+      "properties": {
+        "labels": {
+          "type": "object",
+          "required": [
+            "center",
+            "flank",
+            "backdoor"
+          ],
+          "properties": {
+            "center": {
+              "type": "string",
+              "minLength": 1
+            },
+            "flank": {
+              "type": "string",
+              "minLength": 1
+            },
+            "backdoor": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "biomes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,44 @@
+/* The intake, Manage and the storage panel: plain and functional, in the front door's look. The 2050 designer may restyle them. */
+.ik, .mg {
+  --ik-ink: #e4eaf3; --ik-dim: #98a6bb; --ik-line: #34415a; --ik-card: #141b27; --ik-accent: #d0603a; --ik-ok: #6fcf8f; --ik-warn: #e0b84f; --ik-bad: #ef6b6b;
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; overflow: auto;
+  color: var(--ik-ink); font: 14px/1.5 ui-sans-serif, system-ui, sans-serif;
+  background: radial-gradient(ellipse at 50% 28%, #25334b 0%, #0b1018 62%), #0b1018;
+}
+.mg { background: rgba(7, 10, 15, 0.82); z-index: 55; }
+.ik-panel { width: min(680px, 100%); display: flex; flex-direction: column; gap: 12px; background: var(--ik-card); border: 1px solid var(--ik-line); border-radius: 8px; padding: 22px; }
+.ik-title { margin: 0; font-size: 22px; letter-spacing: 0.04em; }
+.ik-sub, .ik-hint { margin: 0; color: var(--ik-dim); font-size: 13px; }
+.ik-scope { margin: 0; font-size: 14px; font-weight: 600; }
+.ik-line { margin: 0; }
+.ik-note { margin: 0; color: var(--ik-warn); }
+.ik-error { margin: 0; color: var(--ik-bad); }
+.ik-hidden { display: none; }
+.ik-picks, .ik-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ik-picks.small { gap: 14px; }
+.ik-btn { padding: 8px 18px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--ik-ink); background: transparent; border: 1px solid var(--ik-line); }
+.ik-btn:hover, .ik-btn:focus-visible { border-color: var(--ik-ink); outline: none; }
+.ik-btn.primary { background: var(--ik-accent); border-color: var(--ik-accent); color: #fff; font-weight: 600; }
+.ik-btn.danger { border-color: var(--ik-bad); color: var(--ik-bad); }
+.ik-btn[disabled] { opacity: 0.45; cursor: default; }
+.ik-link { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: #7fb4e8; text-decoration: underline; }
+.ik-drop { border: 2px dashed var(--ik-line); border-radius: 8px; padding: 22px; text-align: center; color: var(--ik-dim); }
+.ik-drop.over { border-color: var(--ik-accent); color: var(--ik-ink); }
+.ik-messages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ik-msg { padding: 8px 10px; border-radius: 4px; border-left: 4px solid var(--ik-line); background: rgba(255, 255, 255, 0.03); }
+.ik-msg.block { border-left-color: var(--ik-bad); }
+.ik-msg.ask { border-left-color: var(--ik-warn); }
+.ik-msg.warn { border-left-color: var(--ik-warn); }
+.ik-msg.ok { border-left-color: var(--ik-ok); }
+.ik-msg.info { color: var(--ik-dim); }
+.ik-option { display: flex; gap: 10px; padding: 10px; border: 1px solid var(--ik-line); border-radius: 6px; cursor: pointer; }
+.ik-option.off { opacity: 0.55; cursor: default; }
+.ik-opt-text { display: flex; flex-direction: column; gap: 2px; }
+.ik-opt-text span { color: var(--ik-dim); font-size: 13px; }
+.ik-bar { height: 14px; border-radius: 7px; background: #0b1018; border: 1px solid var(--ik-line); overflow: hidden; }
+.ik-bar-fill { height: 100%; width: 0; background: var(--ik-accent); transition: width 0.3s; }
+.ik-phase { margin: 0; color: var(--ik-dim); }
+.mg-grid { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.mg-grid dt { color: var(--ik-dim); }
+.mg-grid dd { margin: 0; word-break: break-word; }
+.mg-list { margin: 0; padding-left: 18px; color: var(--ik-dim); font-size: 13px; max-height: 120px; overflow: auto; }

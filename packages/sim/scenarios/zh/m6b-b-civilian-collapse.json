@@ -1,0 +1,134 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-civilian-collapse",
+  "description": "A real civilian high-rise (CivilianHighrise01: container.garrison, structureCollapse: Min/MaxCollapseDelay 500..1,000 ms = 15..30 ticks, CollapseDamping 0, geometry height 81) holds a Red Guard and is killed at tick 10. It stays in the world as a ruin and sinks by its own height. INDEPENDENT BASIS (EA StructureCollapseUpdate.cpp 170-272, the same recurrence m6b-b-collapse-synthetic pins): update k lowers it by (k - 1) a with a = gravity (1 - damping) = 64 / 900 = 0.0711; it has sunk its own height 81 at k = 49 (a x 48 x 49 / 2 = 83.6 >= 81, 47 x 48 gives 80.2), so the FINAL list runs 48 updates after the sink starts, which is 15..30 ticks after the death: 63..78 ticks after it. The INITIAL list goes off at death (once). The Red Guard inside walks out alive (EA DamagePercentToUnits default 0).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tower",
+      "template": "zh.CivilianHighrise01",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        550,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "tower"
+    },
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "tower"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "ocl": "zh.OCL_StructureCollapseInitial"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "ocl": "zh.OCL_StructureCollapseFinal"
+      },
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "tower"
+        }
+      },
+      "to": {
+        "event": "oclRequested",
+        "where": {
+          "ocl": "zh.OCL_StructureCollapseFinal"
+        }
+      },
+      "min": 63,
+      "max": 78
+    },
+    {
+      "check": "alive",
+      "ref": "ranger"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9abd64e7",
+      "cc992497",
+      "235ed07f",
+      "e31cac5f",
+      "292bfaef",
+      "15cb30e9",
+      "bb3598cc",
+      "2c72b773",
+      "8e83a34c",
+      "5c80960e"
+    ]
+  }
+}

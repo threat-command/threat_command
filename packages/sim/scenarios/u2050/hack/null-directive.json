@@ -1,0 +1,343 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.null-directive",
+  "description": "P4: Null Directive's Core holds Mites (the hacker kind) and launches the Hack once the Hack Uplink is owned (here from the start; no 180 s wait any more, the uplink makes the Hack ready the tick it is owned): five Mites give a 5 s (150 tick) outage of every Kiln Furnace, launched at tick 300. hackEnded follows on tick 450. The purchase has its own scenarios (unlock-*). Kiln item B: the Rotary Turret draws 1 power, so with both furnaces out the base browns out and the turret is offline (disabled) for the outage.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_HackUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_Hack",
+      "targetPlayer": "b",
+      "category": "power"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": true,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": true,
+      "atTick": 449
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": true,
+      "atTick": 449
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 450
+    },
+    {
+      "check": "object",
+      "ref": "f2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 450
+    },
+    {
+      "check": "object",
+      "ref": "sy",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "ap",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "rt",
+      "field": "disabled",
+      "is": true,
+      "atTick": 310
+    },
+    {
+      "check": "object",
+      "ref": "cb",
+      "field": "disabled",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 12,
+      "atTick": 299
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 12,
+      "atTick": 450
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "durationTicks": 150,
+        "target": 2,
+        "by": 1
+      }
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "power",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 450,
+      "maxTick": 450
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "49f86258",
+      "4dd42172",
+      "c31c05ad",
+      "85addd08",
+      "89586491",
+      "0ca613bf",
+      "1250773d",
+      "efd76da7",
+      "34006dcf",
+      "4d808e00",
+      "7277bc97",
+      "e841ac93",
+      "9b7078c7",
+      "ab7b16cb",
+      "6b4302eb",
+      "8c1badae",
+      "9cd15198",
+      "604bd97e",
+      "82fed853",
+      "f3611c7c",
+      "03291af1",
+      "7639606e",
+      "b20d0d3f"
+    ]
+  }
+}

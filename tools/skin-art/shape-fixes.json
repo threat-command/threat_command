@@ -1,0 +1,39 @@
+{
+  "_doc": "glb_reshape.py: pieces of a built model moved after its build, per model key. Crucible (2026-12-21): the Look line wants a very long barrel, and the generator followed the picture, so the plain tube ahead of the finned sleeve is 2.2 m longer. Its front spades came out 0.2 m above the ground; they are raised the way the machine would raise them: the lower arm turns 32 degrees about its hull pin, the blade follows the arm's end and tilts 15 degrees, and the hydraulic cylinder swings 10 degrees about its top pin with the rod drawn in.",
+  "crucible": {
+    "lengthen": [{"mesh": "BARREL_MESH", "from": 3.1, "to": 5.1, "add": 2.2}],
+    "pieces": [
+      {"mesh": "HULL", "name": "front arms", "side": [1.0, 1.72], "in": [[3.0, 0.74], [3.0, 1.0], [3.2, 1.25], [3.45, 1.12], [3.8, 0.8], [3.84, 0.66], [3.8, 0.42], [3.5, 0.42], [3.1, 0.7]],
+       "moves": [{"turn": 32, "about": [3.08, 0.97], "from": 0.12, "full": 0.38}]},
+      {"mesh": "HULL", "name": "front spades", "side": [1.0, 2.8], "in": [[3.58, 1.18], [4.3, 1.17], [4.6, 0.1], [4.1, 0.1], [3.8, 0.45], [3.66, 0.8], [3.58, 1.0]],
+       "moves": [{"turn": 15, "about": [3.7, 0.65]}, {"slide": [0.0754, 0.3772]}]},
+      {"mesh": "HULL", "name": "front cylinders", "side": [1.72, 2.35], "in": [[3.17, 1.93], [3.38, 1.33], [3.5, 1.22], [3.58, 1.18], [3.95, 1.17], [3.85, 1.5], [3.55, 2.1], [3.45, 2.05]],
+       "moves": [{"turn": 10.16, "about": [3.26, 2.17]}]}
+    ]
+  },
+  "relay-pylon": {
+    "_why": "2026-12-22: one gun with no moving part. The lens is a ball with a face on each side, so the bolt starts at its centre and leaves by whichever face looks at the target.",
+    "points": [{"name": "MUZZLE01", "under": "HULL", "at": [0, 0, 7.5]}]
+  },
+  "lien": {
+    "_why": "2026-12-22: the generator let the arm hang. It reaches out ahead instead: the forearm turns up 36 degrees about the elbow with its crank and hose, the elbow ram draws in, the clamp turns 44 more about the wrist, and the wrist hoses follow it at one end. The two probes under the sensor box are pressed flat. The clamp is the gun: its muzzle is between the jaw tips.",
+    "pieces": [
+      {"mesh": "ARM_MESH", "name": "clamp", "side": [0, 1], "in": [[2.84, -0.88], [2.863, -0.88], [2.874, -0.909], [2.894, -0.933], [2.92, -0.948], [2.95, -0.953], [2.98, -0.948], [3.004, -0.935], [3.006, -0.925], [3.1, -0.925], [3.4, -1.05], [3.4, -2.0], [2.5, -2.0], [2.5, -1.3], [2.67, -1.25], [2.725, -1.205], [2.735, -1.135], [2.8, -1.1], [2.8, -1.0], [2.84, -0.98]], "moves": [{"turn": 44, "about": [2.95, -0.865]}, {"turn": 36, "about": [1.382, 0.97]}]},
+      {"mesh": "ARM_MESH", "name": "upper wrist hose", "side": [0, 1], "in": [[2.41, -0.01], [2.45, 0.02], [2.8, -0.2], [3.1, -0.55], [3.1, -0.925], [3.006, -0.925], [3.006, -0.8], [2.985, -0.765], [2.96, -0.7], [2.91, -0.61]], "moves": [{"slide": [0.02, 0.081], "along": [[2.97, -0.4], [3.03, -0.93]]}, {"turn": 36, "about": [1.382, 0.97]}]},
+      {"mesh": "ARM_MESH", "name": "lower wrist hose", "side": [0, 1], "in": [[2.17, -0.2], [2.27, -0.145], [2.45, -0.8], [2.6, -1.1], [2.735, -1.135], [2.725, -1.205], [2.67, -1.25], [2.5, -1.3], [2.4, -1.35], [2.1, -0.9]], "moves": [{"slide": [0.268, -0.053], "along": [[2.3, -0.45], [2.74, -1.17]]}, {"turn": 36, "about": [1.382, 0.97]}]},
+      {"mesh": "ARM_MESH", "name": "forearm with its crank", "side": [0, 1], "in": [[1.155, 1.3], [1.157, 1.19], [1.182, 1.15], [1.258, 1.018], [1.285, 1.022], [1.35, 1.042], [1.4, 1.05], [1.45, 1.03], [1.468, 0.97], [1.45, 0.915], [1.41, 0.885], [1.36, 0.85], [1.36, -1.2], [3.4, -1.2], [3.4, 1.3]], "moves": [{"turn": 36, "about": [1.382, 0.97]}]},
+      {"mesh": "ARM_MESH", "name": "elbow rod", "side": [0, 1], "in": [[0.955, 1.1], [0.993, 1.01], [1.05, 1.02], [1.181, 1.14], [1.157, 1.185], [1.155, 1.24]], "moves": [{"slide": [-0.1353, -0.0757]}, {"turn": -6.7, "about": [0.55, 0.825]}]},
+      {"mesh": "ARM_MESH", "name": "elbow cylinder", "side": [0, 0.1], "in": [[0.6, 0.9], [0.628, 0.845], [0.66, 0.823], [0.8, 0.885], [0.985, 0.965], [0.993, 1.01], [0.955, 1.1], [0.88, 1.1]], "moves": [{"turn": -6.7, "about": [0.55, 0.825], "from": 0.04, "full": 0.15}]},
+      {"mesh": "HULL", "name": "probes under the sensor box", "side": [0, 0.3], "in": [[0.785, 2.18], [1.05, 2.18], [1.05, 2.325], [0.785, 2.325]], "moves": [{"flatten": 0.785}]}
+    ],
+    "points": [{"name": "MUZZLE01", "under": "ARM", "at": [4.658, -0.086, 0.256], "aim": [0.9848, 0.0, -0.1736]}]
+  },
+  "batch": {
+    "_why": "2026-12-22: the rear ramp's lip, in the middle of its outer edge: where a printed machine leaves the Batch. The lip hangs 4.3 m above the ground; the ground under it is (-7.0, 0, 0).",
+    "points": [{"name": "EXIT01", "under": "HULL", "at": [-7.0, 0.0, 4.3], "aim": [-1.0, 0.0, 0.0]}]
+  },
+  "buzzard": {
+    "_why": "2026-12-22: the generator set the whole tail half a metre to the left of the body; seen from behind or above it looks broken. It bends back onto the keel over the rear third of the body.",
+    "aside": [{"mesh": "HULL", "from": -1.2, "to": -4.4, "add": -0.56}]
+  }
+}

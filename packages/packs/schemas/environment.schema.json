@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.environment/0: the sky, clouds, water extras, snow defaults and lighting mode of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "lighting",
+    "infantryLightScale",
+    "skyBox",
+    "clouds",
+    "lightMap",
+    "water",
+    "snow"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.environment/0"
+    },
+    "lighting": {
+      "enum": [
+        "map",
+        "studio"
+      ]
+    },
+    "infantryLightScale": {
+      "type": "object",
+      "required": [
+        "morning",
+        "afternoon",
+        "evening",
+        "night"
+      ],
+      "properties": {
+        "morning": {
+          "type": "number"
+        },
+        "afternoon": {
+          "type": "number"
+        },
+        "evening": {
+          "type": "number"
+        },
+        "night": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "skyBox": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "model",
+        "positionZ",
+        "scale",
+        "textureOverrides"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positionZ": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "textureOverrides": {
+          "type": "object",
+          "required": [
+            "north",
+            "east",
+            "south",
+            "west",
+            "up",
+            "down"
+          ],
+          "properties": {
+            "north": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "east": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "south": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "west": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "up": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "down": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "clouds": {
+      "type": "object",
+      "required": [
+        "texture",
+        "scrollPerSecond",
+        "offAtNight"
+      ],
+      "properties": {
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scrollPerSecond": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "offAtNight": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lightMap": {
+      "type": "object",
+      "required": [
+        "texture"
+      ],
+      "properties": {
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "water": {
+      "type": "object",
+      "required": [
+        "bubbles",
+        "noise",
+        "alphaEdge",
+        "moon",
+        "caustics"
+      ],
+      "properties": {
+        "bubbles": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "noise": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alphaEdge": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "moon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "caustics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-pack-path": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "snow": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "texture",
+        "boxDimensions",
+        "boxDensity",
+        "frequencyScaleX",
+        "frequencyScaleY",
+        "amplitude",
+        "velocity",
+        "pointSize",
+        "maxPointSize",
+        "minPointSize",
+        "pointSprites",
+        "quadSize"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "boxDimensions": {
+          "type": "number"
+        },
+        "boxDensity": {
+          "type": "number"
+        },
+        "frequencyScaleX": {
+          "type": "number"
+        },
+        "frequencyScaleY": {
+          "type": "number"
+        },
+        "amplitude": {
+          "type": "number"
+        },
+        "velocity": {
+          "type": "number"
+        },
+        "pointSize": {
+          "type": "number"
+        },
+        "maxPointSize": {
+          "type": "number"
+        },
+        "minPointSize": {
+          "type": "number"
+        },
+        "pointSprites": {
+          "type": "boolean"
+        },
+        "quadSize": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

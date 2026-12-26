@@ -1,0 +1,314 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.upkeep.null-directive-herald-and-death",
+  "description": "Null Directive power upkeep (docs/components/power-upkeep.md): a negative draw supplies power and a draw ends with the unit's life. A Core (4 power), a Fabricator (1) and three Stalkers (2 each): demand 7, a tier-1 deficit. The Herald (draw -4) completes at tick 300: supply 8, no brown-out. A Stalker killed at 600 takes its 2 out of the demand at once (7 to 5). The Herald killed at 900 takes its 4 out of the supply (8 to 4) and the base is short again; a second Stalker killed at 1000 ends the shortage (3 against 4). Fails when a negative draw does not supply power, and when a dead unit goes on drawing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 12,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        700
+      ]
+    },
+    {
+      "ref": "u1",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        200,
+        500
+      ]
+    },
+    {
+      "ref": "u2",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        240,
+        500
+      ]
+    },
+    {
+      "ref": "u3",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        280,
+        500
+      ]
+    },
+    {
+      "ref": "h",
+      "template": "u2050.Herald",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ],
+      "complete": false
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        1000,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "h"
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "u1"
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "h"
+      ]
+    },
+    {
+      "tick": 1000,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "u2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 4,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 1,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 8,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 310
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 590
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 5,
+      "atTick": 610
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 8,
+      "atTick": 610
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 8,
+      "atTick": 890
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 4,
+      "atTick": 910
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 1,
+      "atTick": 910
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 5,
+      "atTick": 990
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 1,
+      "atTick": 990
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 1010
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 1010
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1010
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7c030958",
+      "62265304",
+      "e30509cc",
+      "2d952753",
+      "ae664761",
+      "8c3f3aaf",
+      "4460e0b1",
+      "321bc76e",
+      "00b0c3cb",
+      "1bfe08fd",
+      "3f1a134e",
+      "1639147c",
+      "a2b8cc8a",
+      "9f3cdc48",
+      "a31203f1",
+      "199c36aa",
+      "7472a086",
+      "5e38a667",
+      "2e1cd37f",
+      "7c3b6142",
+      "b7e7fed8",
+      "2ed27de6",
+      "c37797a5",
+      "9c491fd5",
+      "47b1db55",
+      "da6c061e",
+      "604c3377",
+      "0ac2e61d",
+      "8d59a5a3",
+      "982aaec1",
+      "ceb6de45",
+      "f35bf369",
+      "c0720338",
+      "84ba062c",
+      "5cf18877",
+      "82a7b31f",
+      "2adece2b",
+      "917d265d",
+      "50fc831b",
+      "d6fd8e60"
+    ]
+  }
+}

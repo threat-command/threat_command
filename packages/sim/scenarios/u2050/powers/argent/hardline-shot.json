@@ -1,0 +1,180 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.hardline-shot",
+  "description": "FI-7 A2 proof, the shot (solar.io's report: a Hardline drawn across a river did not stop shots fired over it). Same set-up as hardline-through.json: Hardline drawn from (150, 0) to (150, 300) at tick 10, six walls each standing 20 seconds (to tick 610). The Kiln Ram (an instant-hit cannon, no projectile object, range 140) at (200, 150) is ordered at tick 40 to fire at the Argent Mender (an unarmed support unit, so nothing shoots back) at (100, 150), 100 away on the other side of the line. The shot has to end on the wall: the Mender keeps its full health to tick 600 and a wall takes damage. Before the fix an instant-hit weapon ignored the wall and the Vigil was hit at once. Once the walls are gone (tick 640) the same order hurts the Vigil (under 170 at tick 700), so the check is not a Mender that cannot be hurt.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        30,
+        30
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        40,
+        40
+      ]
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        100,
+        150
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        200,
+        150
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Hardline"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_Hardline",
+      "pos": [
+        150,
+        0
+      ],
+      "to": [
+        150,
+        300
+      ]
+    },
+    {
+      "tick": 40,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "r"
+      ],
+      "target": "v"
+    },
+    {
+      "tick": 650,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "r"
+      ],
+      "target": "v"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "min": 170,
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "max": 169,
+      "atTick": 700
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "046b713c",
+      "7f4cc96b",
+      "78bf2d89",
+      "c2ae71b2",
+      "dc6eb473",
+      "ad6d1ad9",
+      "f79813fb",
+      "9109b6ba",
+      "621d7147",
+      "80be37c7",
+      "cc22c39d",
+      "67c8e8be",
+      "a8837246",
+      "d3e501da",
+      "a05c651e",
+      "7f60b917",
+      "d1e99e18",
+      "7e081c6f",
+      "d06e6504",
+      "7bf1bd83",
+      "238d5cf4",
+      "2300cad4",
+      "7bce9a6c",
+      "b5394632",
+      "d379c9fc",
+      "e989b755",
+      "e0e05a06",
+      "47f05eb6",
+      "1fb4c954",
+      "edb3745d",
+      "4b9983b6",
+      "db40c950",
+      "fcd4bf83"
+    ]
+  }
+}

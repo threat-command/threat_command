@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.ui-cameos/0: which image each button, object and upgrade draws",
+  "type": "object",
+  "required": [
+    "schema",
+    "cameos"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.ui-cameos/0"
+    },
+    "cameos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "buttonImage",
+          "selectPortrait",
+          "upgradeCameos",
+          "textLabel",
+          "descriptLabel"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "objects",
+              "upgrades",
+              "commands"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "buttonImage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selectPortrait": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "upgradeCameos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "textLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "descriptLabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

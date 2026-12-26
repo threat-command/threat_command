@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.audio/0: sound events of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "events",
+    "eva",
+    "misc"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.audio/0"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "files",
+          "filesMorning",
+          "filesEvening",
+          "filesNight",
+          "attack",
+          "decay",
+          "volume",
+          "minVolume",
+          "volumeShift",
+          "pitchShift",
+          "delayMs",
+          "limit",
+          "loopCount",
+          "priority",
+          "control",
+          "type",
+          "minRange",
+          "maxRange",
+          "lowPassCutoff"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "sound",
+              "dialog"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "filesMorning": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "filesEvening": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "filesNight": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "attack": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "decay": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "volume": {
+            "type": "number"
+          },
+          "minVolume": {
+            "type": "number"
+          },
+          "volumeShift": {
+            "type": "number"
+          },
+          "pitchShift": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "delayMs": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "loopCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "priority": {
+            "enum": [
+              "lowest",
+              "low",
+              "normal",
+              "high",
+              "critical"
+            ]
+          },
+          "control": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "loop",
+                "random",
+                "all",
+                "postdelay",
+                "interrupt"
+              ]
+            }
+          },
+          "type": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ui",
+                "world",
+                "shrouded",
+                "global",
+                "voice",
+                "player",
+                "allies",
+                "enemies",
+                "everyone"
+              ]
+            }
+          },
+          "minRange": {
+            "type": "number"
+          },
+          "maxRange": {
+            "type": "number"
+          },
+          "lowPassCutoff": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "eva": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "priority",
+          "timeBetweenChecksMs",
+          "expirationTimeMs",
+          "sideSounds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "timeBetweenChecksMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expirationTimeMs": {
+            "type": "integer",
+            "minimum": -1
+          },
+          "sideSounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "side",
+                "sounds"
+              ],
+              "properties": {
+                "side": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "misc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "event"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "skin": {
+      "type": "object",
+      "required": [],
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

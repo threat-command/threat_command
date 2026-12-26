@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.conductor-drones-defend",
+  "description": "Same report, the other half of it: the drones defend their master. No order is given; the Conductor sees the enemy Camp 80 units away and engages it on its own (an idle unit's auto-acquire), and its four drones must join in (their master's engagement counts as its target) and fire at least 10 DroneGun shots each in ticks 60 to 400. Fails when the drones' slaved component stops firing at the master's target. Argent's drones fire only inside the Mesh (docs/components/mesh.md), so a Command Hub stands 100 from the Conductor, the Mesh anchor, and the drones hover inside its 250 radius.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "co",
+      "template": "u2050.Conductor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "ca",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        480,
+        300
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 4,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 60,
+      "maxTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6ecb6d9f",
+      "5c1ed647",
+      "680cc873",
+      "288c0ef7",
+      "3585095f",
+      "487a7ab4",
+      "e987ae37",
+      "c9c5345b",
+      "e71bc4a7",
+      "518628e4",
+      "b82e0cb4",
+      "337f802e",
+      "42a9d374",
+      "b4614ca7"
+    ]
+  }
+}

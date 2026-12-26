@@ -1,0 +1,250 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.flush",
+  "description": "FI-5b, done-when T4 and T7: a Kiln Splicer taps an Argent Depot (money drains from Argent to Kiln, 3 a second), a second Splicer taps a Depot far from the defender. The Argent Cipher, with no upgrade bought, walks beside the first Depot at tick 600 and ends that Tap within a scan (tapEnded flushed, the Splicer dies); the far Tap lives on. Kiln ends with 279: the far Tap siphons 70 times (3 each, from tick 328 to 2398), the flushed one 23 times (from 328 to 988) and no more. The Depot still stands. Fails when the flush does nothing or flushes the Tap it is not near.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "d1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        400,
+        1200
+      ]
+    },
+    {
+      "ref": "d2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        800,
+        1200
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "b",
+      "pos": [
+        1300,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "s1"
+      ],
+      "target": "d1",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "s2"
+      ],
+      "target": "d2",
+      "kind": "tap"
+    },
+    {
+      "tick": 600,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "cipher"
+      ],
+      "to": [
+        800,
+        480
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 2
+    },
+    {
+      "check": "object",
+      "ref": "s1",
+      "field": "health",
+      "is": 100,
+      "atTick": 590
+    },
+    {
+      "check": "alive",
+      "ref": "s1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "s2",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "d1",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "flushed"
+      },
+      "minTick": 600
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 279
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a20eaf6e",
+      "bcfdbb5e",
+      "9b5b139b",
+      "64e38ce5",
+      "f1e281ee",
+      "78e720c7",
+      "6dd2a658",
+      "06372beb",
+      "3a8420df",
+      "b023489a",
+      "38a3dadb",
+      "6f9dfc34",
+      "179b9724",
+      "533aaa7b",
+      "1112c4cb",
+      "401b0ad9",
+      "15553fe4",
+      "4fe26d09",
+      "8604f12c",
+      "881b3b44",
+      "f644058e",
+      "3ba59db3",
+      "5f45129d",
+      "decdba4b",
+      "e67c8c6c",
+      "249568ec",
+      "8873fb41",
+      "edd95c13",
+      "1c324e4f",
+      "87455dcb",
+      "8ff711cc",
+      "626364df",
+      "7090ed1b",
+      "dbc833af",
+      "b7f5edd4",
+      "18f4a04a",
+      "f515de67",
+      "5948c1df",
+      "cdfd2383",
+      "ebf27f38",
+      "a4fd4d5e",
+      "e98694ff",
+      "3ceb2090",
+      "9562a99a",
+      "4d5a1e30",
+      "0ba5c284",
+      "d8faa65a",
+      "b9c6ff18",
+      "d34664f6",
+      "7fe4afb7",
+      "92975b45",
+      "701e12f8",
+      "cb36d321",
+      "1c98625f",
+      "2d9d7684",
+      "7cae8d83",
+      "39cfcc53",
+      "c6aa2a61",
+      "be054233",
+      "f75ebf3f",
+      "1066d73d",
+      "8329315b",
+      "1c612811",
+      "e9137c2f",
+      "b225b34e",
+      "53e553b7",
+      "52f22b4b",
+      "d39cb7a5",
+      "9ccf7013",
+      "6c00aede",
+      "594ebe78",
+      "6f9c5b1e",
+      "0e383558",
+      "fccc653a",
+      "29b11cc4",
+      "4ada813d",
+      "a66acc81",
+      "5d49c5e7",
+      "b31c7fad",
+      "628de49b"
+    ]
+  }
+}

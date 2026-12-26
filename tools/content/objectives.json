@@ -1,0 +1,89 @@
+{
+  "schema": "gen.content-objectives/0",
+  "about": "The four capturable map structures of the 2050 objectives build (docs/plans/2050-objectives-build.md section 2, with solar.io's answers of 2026-12-12). They belong to no faction and no document: tools/content/lib/objectives.ts turns this file into ruleset objects, weapons and one command set, and build-rules.ts adds them next to the props. Ids are fixed (the map slices place them by id): u2050.obj.<entry name>. Every structure carries the kinds structure, selectable, immobile, capturable, objective and unattackable, an immortal body (they are never destroyed, they only change hands) and the `objective` component. `weapons` are weapon archetypes (the shape of archetypes/weapons.json) that only these structures use. `weaponSets` name a weapon archetype per slot; a set with conditions replaces the plain one while the condition is on (the cannon's `playerUpgrade` is the objective's `heldWeaponSetFlag`, on while a player holds it). `components` are library components (`use`, with `with` over the library config) or whole components. Numbers are start numbers for the balance gate.",
+  "weapons": {
+    "objMisfireShell": {
+      "type": "explosion", "damage": 120, "radius": 30, "range": 480, "minRange": 120, "delayMs": 8000, "clip": 0, "reloadMs": 0, "speed": 270, "targets": ["ground"],
+      "native": { "scatter": { "radius": 80, "vsInfantry": 0, "targetScalar": 0, "targets": [] }, "radiusDamageAffects": ["enemies", "neutrals"], "projectileCollidesWith": [] }
+    },
+    "objAccurateShell": {
+      "type": "explosion", "damage": 120, "radius": 30, "range": 480, "minRange": 120, "delayMs": 6000, "clip": 0, "reloadMs": 0, "speed": 270, "targets": ["ground"],
+      "native": { "radiusDamageAffects": ["allies", "enemies", "neutrals"], "projectileCollidesWith": [] }
+    },
+    "objDroneSwarm": {
+      "type": "explosion", "damage": 9.25, "radius": 0, "range": 180, "minRange": 0, "delayMs": 333, "clip": 0, "reloadMs": 0, "speed": 500, "targets": ["ground"]
+    }
+  },
+  "entries": {
+    "MisfireCannon": {
+      "label": "Misfire Cannon",
+      "role": "cannon",
+      "hp": 1000,
+      "geometry": { "shape": "box", "majorRadius": 28, "minorRadius": 16, "height": 42 },
+      "vision": { "range": 480, "shroudClearRange": 300 },
+      "kinds": ["canAttack"],
+      "weaponSets": [
+        { "conditions": [], "weapons": { "primary": "objMisfireShell" } },
+        { "conditions": ["playerUpgrade"], "weapons": { "primary": "objAccurateShell" } }
+      ],
+      "turrets": [{ "turnRateDegPerSec": 60, "controlledSlots": ["primary"] }],
+      "objective": { "role": "cannon", "hostileWhileUnheld": true, "hostileWhenHeld": "enemies", "heldWeaponSetFlag": "playerUpgrade", "claimSeconds": 10 },
+      "components": [{ "key": "tech", "type": "techBuilding", "config": {} }]
+    },
+    "DroneTower": {
+      "label": "Drone Tower",
+      "role": "droneTower",
+      "hp": 1000,
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 14, "height": 60 },
+      "vision": { "range": 250, "shroudClearRange": 200 },
+      "kinds": ["canAttack"],
+      "weaponSets": [
+        { "conditions": [], "weapons": { "primary": "objDroneSwarm" } }
+      ],
+      "turrets": [{ "turnRateDegPerSec": 180, "controlledSlots": ["primary"] }],
+      "objective": { "role": "droneTower", "hostileWhileUnheld": true, "hostileWhenHeld": "nonAllies", "heldWeaponSetFlag": null, "claimSeconds": 10 },
+      "components": [
+        { "key": "tech", "type": "techBuilding", "config": {} },
+        { "use": "autoHeal.field", "with": { "healingAmount": 6, "healingDelayMs": 1000, "radius": 200, "requiredKindOf": ["infantry", "vehicle"], "skipSelfForHealing": true } }
+      ]
+    },
+    "WarFactory": {
+      "label": "War Factory",
+      "role": "factory",
+      "hp": 1000,
+      "geometry": { "shape": "box", "majorRadius": 30, "minorRadius": 30, "height": 48 },
+      "vision": { "range": 250, "shroudClearRange": 150 },
+      "kinds": [],
+      "weaponSets": [],
+      "objective": {
+        "role": "factory", "hostileWhileUnheld": false, "hostileWhenHeld": "enemies", "heldWeaponSetFlag": null, "periodSeconds": 60,
+        "spawns": [
+          { "faction": "u2050.FactionArgent", "default": [{ "template": "u2050.Warden", "count": 2 }, { "template": "u2050.Dart", "count": 1 }], "byGeneral": [] },
+          { "faction": "u2050.FactionKiln", "default": [{ "template": "u2050.Levy", "count": 4 }, { "template": "u2050.Breaker", "count": 1 }], "byGeneral": [] },
+          { "faction": "u2050.FactionFray", "default": [{ "template": "u2050.Partisan", "count": 4 }, { "template": "u2050.Razor", "count": 1 }], "byGeneral": [] },
+          { "faction": "u2050.FactionNullDirective", "default": [{ "template": "u2050.Stalker", "count": 4 }, { "template": "u2050.Ripper", "count": 2 }], "byGeneral": [{ "general": "u2050.Upgrade_GeneralColossus", "groups": [{ "template": "u2050.Stalker", "count": 4 }, { "template": "u2050.Phalanx", "count": 1 }] }] }
+        ]
+      },
+      "components": [
+        { "key": "tech", "type": "techBuilding", "config": {} },
+        { "use": "exit.default" }
+      ],
+      "exit": { "node": "EXIT01", "rallyAhead": 40 },
+      "rally": true
+    },
+    "SolarTower": {
+      "label": "Solar Tower",
+      "role": "solar",
+      "hp": 1000,
+      "geometry": { "shape": "box", "majorRadius": 26, "minorRadius": 26, "height": 66 },
+      "vision": { "range": 150, "shroudClearRange": 100 },
+      "kinds": [],
+      "weaponSets": [],
+      "objective": { "role": "solar", "hostileWhileUnheld": false, "hostileWhenHeld": "enemies", "heldWeaponSetFlag": null },
+      "components": [
+        { "key": "tech", "type": "techBuilding", "config": {} },
+        { "use": "autoDeposit", "with": { "depositTimingMs": 10000, "depositAmount": 40, "initialCaptureBonus": 0 } }
+      ]
+    }
+  }
+}

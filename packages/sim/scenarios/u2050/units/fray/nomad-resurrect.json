@@ -1,0 +1,248 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.units.fray.nomad-resurrect",
+  "description": "FI-6c-10 proof (the Nomad's Resurrect, docs/components/resurrect.md): a Kiln Ram (ram) and a Kiln Depot (depot) are destroyed at tick 5 and leave wrecks (objects 6 and 7; the Depot's Ferry is object 5). After its 60 second reload a Fray Nomad (n1) at (500, 500) casts Resurrect on the Ram wreck 60 away at tick 1850: for the 5 second channel (tick 1925 is the middle of it) the wreck stands and Fray owns no Ram; at tick 2000 the wreck is rebuilt as a Fray Ram (object 8) (its half health is checked in packages/sim/tests/scrap/resurrect.test.ts, which can read the new object). A second Nomad (n2) casts it on the Depot wreck, a structure, and the verdict refuses it (one commandRejected; the Depot wreck stays). Fails when the Nomad has no `resurrect` (Fray owns no Ram at tick 2010), and when the wreck forgets what it was (no Ram is rebuilt).",
+  "seed": 91,
+  "objects": [
+    {
+      "ref": "n1",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "n2",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        360,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "depot"
+      ]
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n1"
+      ],
+      "power": "u2050.Ability_NomadResurrect",
+      "target": "#6"
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n2"
+      ],
+      "power": "u2050.Ability_NomadResurrect",
+      "target": "#7"
+    }
+  ],
+  "run": {
+    "maxTicks": 2100
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 0,
+      "atTick": 1925
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 2,
+      "atTick": 1925
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "a",
+      "count": 1,
+      "atTick": 2010
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 2010
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Ram",
+      "player": "b",
+      "count": 0,
+      "atTick": 2010
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_NomadResurrect"
+      },
+      "minTick": 1999,
+      "maxTick": 2002
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "12f1bed6",
+      "bf828aa5",
+      "b977b70c",
+      "4fca19e0",
+      "efc59dd7",
+      "53487810",
+      "c8cc4c51",
+      "06dff6df",
+      "46ec7438",
+      "e3c028d6",
+      "e836e915",
+      "27fb8f53",
+      "6217147e",
+      "5bba7270",
+      "1d48909b",
+      "525d02f5",
+      "9ab6e484",
+      "5627aa17",
+      "8ebea724",
+      "912dec5a",
+      "a668bbf4",
+      "b1d45802",
+      "50b55a74",
+      "bca4bd7a",
+      "397089fc",
+      "7adb24d7",
+      "936a8f49",
+      "557faaf3",
+      "91082eb5",
+      "58b71537",
+      "a2846044",
+      "214e9ec0",
+      "8007c9cc",
+      "f1fb5920",
+      "9e5457f9",
+      "ac7b6b78",
+      "7644b193",
+      "bf1fae58",
+      "844e333d",
+      "0c93403c",
+      "f0cf0f23",
+      "116e1de4",
+      "2d93bc20",
+      "3205554d",
+      "34e39776",
+      "5e473dbd",
+      "badb2e60",
+      "4d2891a2",
+      "ed1d5b42",
+      "3eb577f4",
+      "2eca7863",
+      "3101ff31",
+      "36429724",
+      "bb63c72b",
+      "50be5304",
+      "58b2d775",
+      "d7b75cd8",
+      "a6bd8a2b",
+      "60c0db68",
+      "e236b938",
+      "3d8923c9",
+      "a2577795",
+      "8aebc50f",
+      "c3be9c92",
+      "3c05dca8",
+      "b862fafc",
+      "e08ab06a",
+      "d456e2ca",
+      "1f54a84c",
+      "9d88dcea"
+    ]
+  }
+}

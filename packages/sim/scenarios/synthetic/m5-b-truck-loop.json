@@ -1,0 +1,280 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-b-truck-loop",
+  "description": "A China supply center and a supply dock (400 boxes) 400 units apart, centre to centre; one supply truck (4 boxes, center delay 400 ms = 12 ticks, warehouse delay 1000 ms = 30 ticks) is sent to the dock once at tick 1 and then harvests on its own. Exact (config and data): every delivery is 4 x 75 = 300; boxes come 30 ticks apart; the center unloads 12 ticks after the truck is admitted; a visit to the dock ends five actions (150 ticks) after admission. Travel is a bound: a leg is the turn-around of up to 180 degrees at 90 deg/s (60 ticks) + acceleration to 40/30 per tick over 5 ticks + braking over 24 ticks + the cruise over about 280 +-40 units: 195 to 315 ticks; a trip is two legs + 150 + 12 + about 10 of machine hand-over: 551 to 801 ticks, so 3 to 5 deliveries in 3,000 ticks; measured 4 (at ticks 673, 1400, 2128, 2856: a trip every 728 ticks).",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        100,
+        60
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "center",
+      "template": "fx.BChinaCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "fx.BDock",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "fx.BTruck",
+      "owner": "usa",
+      "pos": [
+        260,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "dock",
+      "objects": [
+        "truck"
+      ],
+      "target": "dock"
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 3,
+      "max": 5
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "amount": 300
+      },
+      "min": 3,
+      "max": 5
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 1
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 2
+        }
+      },
+      "min": 30,
+      "max": 30
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 3
+        }
+      },
+      "to": {
+        "event": "boxGained",
+        "where": {
+          "boxes": 4
+        }
+      },
+      "min": 30,
+      "max": 30
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "center"
+        }
+      },
+      "to": {
+        "event": "supplyDelivered"
+      },
+      "min": 12,
+      "max": 12
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "docked",
+        "where": {
+          "dock": "dock"
+        }
+      },
+      "to": {
+        "event": "undocked",
+        "where": {
+          "dock": "dock"
+        }
+      },
+      "min": 150,
+      "max": 150
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "min": 10900,
+      "max": 11500,
+      "atTick": 3000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f8057e5c",
+      "67bfc817",
+      "a75d1b3d",
+      "8a6bb1db",
+      "4f3a5854",
+      "d7586c4d",
+      "7db0ee9a",
+      "d111636d",
+      "daee4e4d",
+      "feee16d8",
+      "de09419e",
+      "16705c07",
+      "34e7d4c0",
+      "9dc814b2",
+      "08c6c46c",
+      "4733fea7",
+      "a05990cd",
+      "ad48fef4",
+      "6393fd29",
+      "9d8c94ae",
+      "11907451",
+      "03020202",
+      "a568f080",
+      "2a458924",
+      "6a9509c8",
+      "87e69616",
+      "27032bcc",
+      "10d0ca4c",
+      "39c1bfe9",
+      "565e4b07",
+      "820f8ff0",
+      "6de4418c",
+      "0e108b37",
+      "18166af9",
+      "c704f4d1",
+      "4704b918",
+      "e35b153f",
+      "282cf29b",
+      "7bd510b7",
+      "998f839a",
+      "75ac9a04",
+      "fdcdf272",
+      "bfacf4ca",
+      "d4469dba",
+      "2edfdac6",
+      "3c99663f",
+      "408e28c9",
+      "9c248756",
+      "cd47f28d",
+      "0f17ef8f",
+      "1981bad0",
+      "a9cf0f0f",
+      "a033b260",
+      "4ce502af",
+      "82e68c4d",
+      "404f5897",
+      "1b255482",
+      "d4922e23",
+      "02c03c38",
+      "36d2ca12",
+      "718e68de",
+      "c8710338",
+      "6b24ffad",
+      "048210db",
+      "07705887",
+      "74325f07",
+      "a3c29e1b",
+      "8e0fab82",
+      "64b3b71b",
+      "43ef7cb7",
+      "b373c8d2",
+      "3c411c8a",
+      "ed4cb71d",
+      "37310594",
+      "7714703b",
+      "32b4457d",
+      "5a973ae2",
+      "f4af99f7",
+      "3b395077",
+      "672698a8",
+      "e96736a5",
+      "cc22f1c0",
+      "d2264a1d",
+      "6f68ea6f",
+      "14dafa8a",
+      "6682937e",
+      "c17d265b",
+      "fcf7de95",
+      "95d5abc8",
+      "43d4ecef",
+      "52d1d5d9",
+      "75358547",
+      "08b4259d",
+      "326b1e05",
+      "17fa00c2",
+      "40fc396c",
+      "b1697028",
+      "b04517b3",
+      "4b832d14",
+      "19eaae26"
+    ]
+  }
+}

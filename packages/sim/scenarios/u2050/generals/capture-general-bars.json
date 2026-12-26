@@ -1,0 +1,345 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.capture-general-bars",
+  "description": "Tester (generals QA, 2026-12-12): a captured production structure shows the captor's command bar in the two cases the other capture scenario does not cover. Player a (Skyward) owns a Foundry fo; player n (Netrunner, Forward Relay and Rookery in its generals) captures it with a Warden, then is told to train a Longbow there: the Longbow is Skyward's removal, so it is in Netrunner's bar and not in Skyward's, and it is accepted only if the captor's bar is in use. Player s (Standard) owns a Foundry fs; player h (Hardlight) captures it, then is told to train a Comet there: the Comet is Hardlight's removal, so the captor's bar refuses it as notInCommandSet, while Standard's bar would have let it past the bar check to the prerequisite; and a Sabre, which every bar holds, is accepted. Fails when a captured Foundry keeps the previous owner's general bar in either direction.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "s",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": []
+    },
+    {
+      "id": "h",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHardlight"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ppA",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "ppA2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fo",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "ppN",
+      "template": "u2050.FusionPlant",
+      "owner": "n",
+      "pos": [
+        300,
+        2300
+      ]
+    },
+    {
+      "ref": "ppN2",
+      "template": "u2050.FusionPlant",
+      "owner": "n",
+      "pos": [
+        400,
+        2300
+      ]
+    },
+    {
+      "ref": "ocN",
+      "template": "u2050.OpsCenter",
+      "owner": "n",
+      "pos": [
+        400,
+        2450
+      ]
+    },
+    {
+      "ref": "wardenN",
+      "template": "u2050.Warden",
+      "owner": "n",
+      "pos": [
+        520,
+        500
+      ]
+    },
+    {
+      "ref": "ppS",
+      "template": "u2050.FusionPlant",
+      "owner": "s",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "ppS2",
+      "template": "u2050.FusionPlant",
+      "owner": "s",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "fs",
+      "template": "u2050.Foundry",
+      "owner": "s",
+      "pos": [
+        600,
+        1300
+      ]
+    },
+    {
+      "ref": "ppH",
+      "template": "u2050.FusionPlant",
+      "owner": "h",
+      "pos": [
+        300,
+        1700
+      ]
+    },
+    {
+      "ref": "ppH2",
+      "template": "u2050.FusionPlant",
+      "owner": "h",
+      "pos": [
+        400,
+        1700
+      ]
+    },
+    {
+      "ref": "wardenH",
+      "template": "u2050.Warden",
+      "owner": "h",
+      "pos": [
+        520,
+        1300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 250,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "wardenN"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "fo"
+    },
+    {
+      "tick": 250,
+      "player": "h",
+      "type": "specialPower",
+      "objects": [
+        "wardenH"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "fs"
+    },
+    {
+      "tick": 700,
+      "player": "n",
+      "type": "train",
+      "objects": [
+        "fo"
+      ],
+      "template": "u2050.Longbow",
+      "count": 1
+    },
+    {
+      "tick": 700,
+      "player": "h",
+      "type": "train",
+      "objects": [
+        "fs"
+      ],
+      "template": "u2050.Comet",
+      "count": 1
+    },
+    {
+      "tick": 700,
+      "player": "h",
+      "type": "train",
+      "objects": [
+        "fs"
+      ],
+      "template": "u2050.Sabre",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "fo",
+      "is": "a",
+      "atTick": 240
+    },
+    {
+      "check": "owner",
+      "ref": "fo",
+      "is": "n"
+    },
+    {
+      "check": "owner",
+      "ref": "fs",
+      "is": "s",
+      "atTick": 240
+    },
+    {
+      "check": "owner",
+      "ref": "fs",
+      "is": "h"
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 4
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Longbow",
+      "player": "n",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Comet",
+      "player": "h",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Sabre",
+      "player": "h",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5b7046cd",
+      "3b92da6d",
+      "98f4f03c",
+      "de84b066",
+      "0c6114d4",
+      "1548ebaa",
+      "41c5fba7",
+      "e5705d7d",
+      "525286d0",
+      "6b13c586",
+      "83780924",
+      "02596f2c",
+      "5abc6cd4",
+      "4d633b4c",
+      "674784f4",
+      "4697197c",
+      "85ad8109",
+      "9fbfcc7c",
+      "0c067c4f",
+      "6a19362e",
+      "e20b14a1",
+      "d51a00a0",
+      "b9f640c5",
+      "dd080d8e",
+      "c59ab664",
+      "18eeb962",
+      "d3f1a4b4",
+      "2d9d3a16",
+      "e8388084",
+      "5ec7206e",
+      "16d1b22f",
+      "36f0c8d7",
+      "c9993360",
+      "0963a89f",
+      "5584b212",
+      "9173338f",
+      "305d0b51",
+      "75ff9a4a",
+      "945e763a",
+      "642369b1",
+      "603aaab6",
+      "d7500d84",
+      "9824ef40",
+      "f99b8c19",
+      "71c6e5a3",
+      "9e2c57dc",
+      "cd516a91",
+      "5cb2d3fb",
+      "548bb7a9",
+      "f73cd62e"
+    ]
+  }
+}

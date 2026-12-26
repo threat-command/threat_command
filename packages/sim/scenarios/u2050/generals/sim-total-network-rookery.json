@@ -1,0 +1,316 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.sim-total-network-rookery",
+  "description": "Group test 3 check 5 (sim, tester): Netrunner's Total Network with a Rookery and a Forward Relay on the field. Player a (Argent, Netrunner general) has a Command Hub at (200,800) (Mesh radius 250); the Rookery at (400,300) is 539 from it, outside the Mesh, and a Kiln Camp (b) stands 80 east of it. The Forward Relay stands at (900,900), far from the Rookery and the Hub's Mesh. The Rookery is ordered on the Camp at tick 40; its four drones may fire only inside the Mesh (docs/components/mesh.md), so none fires before the power. Total Network is pressed at tick 100 and lasts 900 ticks (to 1000), during which the drones fire outside the Mesh; after it ends they fire no more. Expected: no drone fires before tick 100 or after tick 1000; each of the four fires at least 10 shots in between; four drones are still alive when the power ends.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 31,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "ro",
+      "template": "u2050.Rookery",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "ca",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        480,
+        300
+      ]
+    },
+    {
+      "ref": "fr",
+      "template": "u2050.ForwardRelay",
+      "owner": "a",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R5_TotalNetwork"
+    },
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ro"
+      ],
+      "target": "ca"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub"
+      ],
+      "power": "u2050.Power_TotalNetwork"
+    }
+  ],
+  "run": {
+    "maxTicks": 1300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 0,
+      "maxTick": 99
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 0,
+      "maxTick": 99
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 0,
+      "maxTick": 99
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 8,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 0,
+      "maxTick": 99
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 100,
+      "maxTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 100,
+      "maxTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 100,
+      "maxTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 8,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "min": 10,
+      "minTick": 100,
+      "maxTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 5,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 1001,
+      "maxTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 6,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 1001,
+      "maxTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 7,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 1001,
+      "maxTick": 1300
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": 8,
+        "weapon": "u2050.Weapon_DroneGun"
+      },
+      "count": 0,
+      "minTick": 1001,
+      "maxTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "atTick": 1001,
+      "min": 4,
+      "max": 4
+    },
+    {
+      "check": "alive",
+      "ref": "ca",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "ca",
+      "min": 1,
+      "max": 100000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "27422913",
+      "5d219f28",
+      "af95ca3d",
+      "9e7e55cb",
+      "331d0af7",
+      "ae5c9323",
+      "c2dab9cc",
+      "4adab914",
+      "c449e9ae",
+      "6d2fb333",
+      "54c2c27c",
+      "3bec230c",
+      "6f3cd381",
+      "81fc9b85",
+      "3d4e2ba1",
+      "4d69b7a1",
+      "4b54b8f0",
+      "1760006b",
+      "d1cac552",
+      "73b44376",
+      "82c666e9",
+      "b730b79c",
+      "124a8d88",
+      "581eca52",
+      "05ac09fa",
+      "1799aba7",
+      "9e20743d",
+      "ef84402c",
+      "8391c960",
+      "e411fd3e",
+      "9d814235",
+      "49c73da7",
+      "10422e3f",
+      "c50e266b",
+      "2ebd0297",
+      "e6ccdec8",
+      "a74c8bbb",
+      "8d596409",
+      "23d70ef7",
+      "fa27d26f",
+      "60df1e94",
+      "10d92f47",
+      "f1039e0e"
+    ]
+  }
+}

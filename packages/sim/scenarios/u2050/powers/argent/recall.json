@@ -1,0 +1,422 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.recall",
+  "description": "FI-7 A3 proof (Argent's Recall, docs/components/recall-units.md): an Argent player (a) owns the Recall card (rank 3, 4000 skill points, bought at tick 4) and a Command Hub (hq) at (400, 300); seven Sabres (s1 to s7) stand about 2000 away and a Kiln Ram (ram) stands among them. The power starts on its 90 s reload, so the first press is at tick 2800. A press naming the enemy Ram with two Sabres is refused whole (invalidTarget; check `enemy id refused`), a press naming all seven Sabres is refused whole (check `seventh id refused`), and a press naming s1 to s6 puts all six within 120 of the Hub the next tick (six `teleported` events, none before). A repeat at tick 2806 is refused notReady. Fails when the component is removed from the Hub (nothing is recalled: `six Sabres within 120 of the Hub` fails) and, with the ownership check taken out of the verdict, on `enemy id refused` (the press moves s1 and s2 and the check for the one refusal at tick 2800 reads 0).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        400
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        400,
+        2600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        1900,
+        1900
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        1950,
+        1900
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2000,
+        1900
+      ]
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2050,
+        1900
+      ]
+    },
+    {
+      "ref": "s5",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2100,
+        1900
+      ]
+    },
+    {
+      "ref": "s6",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2150,
+        1900
+      ]
+    },
+    {
+      "ref": "s7",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2200,
+        1900
+      ]
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1800,
+        1700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Recall"
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "specialPowerShortcut",
+      "power": "u2050.Power_Recall",
+      "objs": [
+        "s1",
+        "ram",
+        "s2"
+      ]
+    },
+    {
+      "tick": 2802,
+      "player": "a",
+      "type": "specialPowerShortcut",
+      "power": "u2050.Power_Recall",
+      "objs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "tick": 2804,
+      "player": "a",
+      "type": "specialPowerShortcut",
+      "power": "u2050.Power_Recall",
+      "objs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "tick": 2806,
+      "player": "a",
+      "type": "specialPowerShortcut",
+      "power": "u2050.Power_Recall",
+      "objs": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2900
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Recall",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 2800,
+      "maxTick": 2800,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 2802,
+      "maxTick": 2802,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 0,
+      "maxTick": 2803
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 6,
+      "minTick": 2804,
+      "maxTick": 2805
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 3
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    },
+    {
+      "check": "position",
+      "ref": "s2",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    },
+    {
+      "check": "position",
+      "ref": "s3",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    },
+    {
+      "check": "position",
+      "ref": "s4",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    },
+    {
+      "check": "position",
+      "ref": "s5",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    },
+    {
+      "check": "position",
+      "ref": "s6",
+      "near": [
+        400,
+        300
+      ],
+      "within": 120,
+      "byTick": 2805
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3c433f9e",
+      "3a4232bc",
+      "5925dedc",
+      "d57afd8c",
+      "b7967f13",
+      "073b4781",
+      "7f9f89ce",
+      "b1df0e9a",
+      "1fea3c79",
+      "b73b1467",
+      "57a206ad",
+      "a22586f2",
+      "fff01e8d",
+      "9e39762b",
+      "9d15778e",
+      "3ca6c31d",
+      "a7463630",
+      "37548fc5",
+      "af4312a3",
+      "c70a4251",
+      "8981af1f",
+      "18bd3a15",
+      "8c907bb2",
+      "01ddab92",
+      "a8e20192",
+      "9eab4e0f",
+      "aa5a85e3",
+      "9928ffdc",
+      "ed4cc22b",
+      "d8b7251f",
+      "cbf0100f",
+      "f5b94e50",
+      "52225e1a",
+      "45bd9b98",
+      "c18f81a1",
+      "07e9303f",
+      "69cdee29",
+      "57278eeb",
+      "9a8fc649",
+      "7570af60",
+      "f38eb101",
+      "abda151e",
+      "8edd45cc",
+      "921e85d2",
+      "47168cb4",
+      "63eb0e5f",
+      "7f77bbfc",
+      "f112182e",
+      "cbf25aec",
+      "379f0116",
+      "e7654a78",
+      "8beb7da9",
+      "c3af8b63",
+      "a4832fb1",
+      "202392a6",
+      "4c5cf771",
+      "6e7c98e0",
+      "58bae419",
+      "b8ccf87a",
+      "9e67a844",
+      "f8df6515",
+      "a1eaea4c",
+      "4d4f5a73",
+      "894e11f4",
+      "98e3aa22",
+      "b75c4e54",
+      "654a378a",
+      "7e787d9c",
+      "42aacb35",
+      "aceb9dcf",
+      "30eb45e9",
+      "98d76e9c",
+      "be4591b1",
+      "7b407ef3",
+      "b0e3bf75",
+      "02d7d0fb",
+      "f9284178",
+      "fb3d035a",
+      "61f3feac",
+      "a8fd463e",
+      "1766d1b0",
+      "f861ce9e",
+      "007e10c8",
+      "594681a2",
+      "c16eaee0",
+      "bd9595a5",
+      "5f8390b3",
+      "7fcd7939",
+      "f115e73c",
+      "2297c601",
+      "de8a5aff",
+      "287b0325",
+      "e87beab2",
+      "afddb2b0",
+      "822e6663",
+      "12ecb98d"
+    ]
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-tunnel",
+  "description": "container.tunnel on the player network (EA TunnelContain / TunnelTracker). BASIS: gameData.maxTunnelCapacity 10 is shared by both tunnels. Ten Rebels are ordered in 70 ticks apart (r1-r6 at tunnel t1, r7-r10 at t2; each walks 50 to 65 units at 1 a tick), so all ten are inside by tick 740, 100 ticks after the last order. At tick 760 an eleventh is ordered at t1 and refused: one commandRejected tunnelFull, it stays out. At tick 800 r1, who went in at t1, is ordered out of t2 (the list is the network's): it stands at t2's exit path, 40 in front of (400,100) and walks to 60, so it ends within 25 of (460,100) and nine are inside. Destroying t1 at tick 900 keeps all nine (t2 stands, the passengers are re-pointed); destroying t2 at 1000 is the cave-in: one caveIn event, the network is empty, r2-r10 are dead, only r1 and r11 live.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "t1",
+      "template": "fxgb.Tunnel",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "fxgb.Tunnel",
+      "owner": "gla",
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        60,
+        150
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        70,
+        150
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        80,
+        150
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        90,
+        150
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        100,
+        150
+      ]
+    },
+    {
+      "ref": "r6",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        110,
+        150
+      ]
+    },
+    {
+      "ref": "r7",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        360,
+        150
+      ]
+    },
+    {
+      "ref": "r8",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        370,
+        150
+      ]
+    },
+    {
+      "ref": "r9",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        380,
+        150
+      ]
+    },
+    {
+      "ref": "r10",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        390,
+        150
+      ]
+    },
+    {
+      "ref": "r11",
+      "template": "fxg.Rebel",
+      "owner": "gla",
+      "pos": [
+        400,
+        150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 72,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 142,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 212,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 282,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r5"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 352,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r6"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 422,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r7"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 492,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r8"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 562,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r9"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 632,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r10"
+      ],
+      "target": "t2"
+    },
+    {
+      "tick": 760,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "r11"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 800,
+      "player": "gla",
+      "type": "exit",
+      "objects": [
+        "t2"
+      ],
+      "passenger": "r1"
+    },
+    {
+      "tick": 900,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "t1"
+      ]
+    },
+    {
+      "tick": 1000,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "t2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1150
+  },
+  "expect": [
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "max": 10,
+      "atTick": 10
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 10,
+      "atTick": 740
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "atTick": 740
+    },
+    {
+      "check": "contained",
+      "ref": "r10",
+      "in": "tunnels",
+      "atTick": 740
+    },
+    {
+      "check": "contained",
+      "ref": "r11",
+      "in": "tunnels",
+      "is": false,
+      "atTick": 850
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "tunnelFull"
+      }
+    },
+    {
+      "check": "contained",
+      "ref": "r1",
+      "in": "tunnels",
+      "is": false,
+      "atTick": 850
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 9,
+      "atTick": 850
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 9,
+      "atTick": 950
+    },
+    {
+      "check": "contained",
+      "ref": "r2",
+      "in": "tunnels",
+      "atTick": 950
+    },
+    {
+      "check": "tunnel",
+      "player": "gla",
+      "count": 0,
+      "atTick": 1060
+    },
+    {
+      "check": "event",
+      "type": "caveIn",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "r1"
+    },
+    {
+      "check": "alive",
+      "ref": "r2",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "r10",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "r11"
+    },
+    {
+      "check": "position",
+      "ref": "r1",
+      "near": [
+        460,
+        100
+      ],
+      "within": 25
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "10a92ad4",
+      "fe418fb7",
+      "5a7196f0",
+      "d8797d31",
+      "a1ce0e6d",
+      "2ac63af1",
+      "9599c0f4",
+      "b0a3b1d4",
+      "638f03ec",
+      "2d31f65c",
+      "0a2da3bf",
+      "4ec80e94",
+      "a86651b7",
+      "4acdbdf5",
+      "056f6cb1",
+      "6ae94779",
+      "717afaca",
+      "7a9ab8ac",
+      "c6d493bd",
+      "7b4ef94f",
+      "a445f466",
+      "d94489b4",
+      "4e1db616",
+      "60dc0a63",
+      "6754d7fa",
+      "971a6c7c",
+      "66868257",
+      "aa1d7b40",
+      "85a4d7b1",
+      "4b85fc4e",
+      "5cd9ef3c",
+      "8f5bb1e2",
+      "23429997",
+      "e7f5b3d8",
+      "9a707be1",
+      "eaae0971",
+      "aaed0eb3",
+      "991a4cbb"
+    ]
+  }
+}

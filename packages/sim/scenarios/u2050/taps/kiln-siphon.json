@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.kiln-siphon",
+  "description": "FI-5b, done-when T7: a Kiln Splicer in an Argent Depot takes 3 money a second from Argent (50 at the start) for Kiln, never more than Argent holds. Fails when money does not move, moves more than the rate, or goes below zero.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 50,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "d1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "s1"
+      ],
+      "target": "d1",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "a",
+      "min": 6,
+      "max": 15,
+      "atTick": 130
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 50
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "94448008",
+      "ef0205e7",
+      "f290326f",
+      "81137b3e",
+      "53719659",
+      "fcd2e444",
+      "a1b497ce",
+      "3f654eea",
+      "f8da6ee5",
+      "9e6ea532",
+      "af961ef3",
+      "2e3cf332",
+      "36d399df",
+      "e8eba33a",
+      "eaea029a",
+      "e24c645c",
+      "b25d9ebb",
+      "cbc15c9e",
+      "2c27f508",
+      "2714f647",
+      "d62266de",
+      "cf37f15b",
+      "866a261e",
+      "b0b45ff5",
+      "ae94a547",
+      "0a7232d4",
+      "68c5af71",
+      "9699053e",
+      "e3754e4f",
+      "6c491590",
+      "51cbd78d",
+      "ebadf51e",
+      "6231c73e",
+      "90ec9e03",
+      "7574006a",
+      "f9c84f5c",
+      "5a9e6a33",
+      "8759cd85",
+      "63d2c988",
+      "d984163a",
+      "cc0ec549",
+      "91877588",
+      "42c1ac55",
+      "c399dfaf",
+      "7a793ac8",
+      "41c06abe",
+      "43c4e993",
+      "36678e09",
+      "c0166114",
+      "fee08790"
+    ]
+  }
+}

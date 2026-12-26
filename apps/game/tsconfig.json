@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist-types", "noEmit": false, "types": ["vite/client"] },
+  "include": ["src"],
+  "references": [
+    { "path": "../../packages/formats" },
+    { "path": "../../packages/packs" },
+    { "path": "../../packages/importer" },
+    { "path": "../../packages/mapkit" },
+    { "path": "../../packages/sim" },
+    { "path": "../../packages/client" },
+    { "path": "../../packages/reporter" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

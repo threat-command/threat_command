@@ -1,0 +1,175 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.detector-marks",
+  "description": "FI-5b, done-when T5: an Argent Cipher taps two Fray structures. A Fray Snoop (detector, range 200) stands 150 from the first one and 900 from the second: the owner is told of the first Tap (one tapDetected, naming it) and never of the second. A Tap placed by a hacker nobody detects stays unmarked. Fails when the mark needs no detector, ignores the range, or is not sent.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        1000
+      ]
+    },
+    {
+      "ref": "cache1",
+      "template": "u2050.Cache",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "cache2",
+      "template": "u2050.Cache",
+      "owner": "b",
+      "pos": [
+        800,
+        1000
+      ]
+    },
+    {
+      "ref": "snoop",
+      "template": "u2050.Snoop",
+      "owner": "b",
+      "pos": [
+        800,
+        550
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "c1"
+      ],
+      "target": "cache1",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "c2"
+      ],
+      "target": "cache2",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "tapDetected",
+      "count": 1,
+      "where": {
+        "building": "cache1"
+      }
+    },
+    {
+      "check": "event",
+      "type": "tapDetected",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "252fad50",
+      "9cc6c9d7",
+      "224f176e",
+      "fe4bbff6",
+      "15c77a0c",
+      "c01f7546",
+      "b2e70176",
+      "dc595471",
+      "074d1e5d",
+      "c576363a",
+      "7ac6c3ca",
+      "9ecbaada",
+      "3d2de3be",
+      "e87f7f1c",
+      "7a114615",
+      "b483eac0",
+      "0026dc16",
+      "a1dbd904",
+      "10b20a5b",
+      "3311497d",
+      "826093bc",
+      "f20c7f9d",
+      "dbc75d52",
+      "d3e58619",
+      "b23cfa54",
+      "bcdbe7b1",
+      "72c5b8aa",
+      "eb8c83b1",
+      "8df785d8",
+      "c2f9850f",
+      "b9d21906",
+      "494f453d",
+      "67341ae6",
+      "fda9cbb8",
+      "8aa21e59",
+      "9be77a69",
+      "5568c318",
+      "5e2c2c92",
+      "971f33d1",
+      "4b7ddc19"
+    ]
+  }
+}

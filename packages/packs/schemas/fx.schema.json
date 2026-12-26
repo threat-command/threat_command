@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.fx/0: FX lists of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "lists"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.fx/0"
+    },
+    "lists": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nuggets"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nuggets": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "system",
+                    "count",
+                    "offset",
+                    "radius",
+                    "height",
+                    "delay",
+                    "rotate",
+                    "orientToObject",
+                    "ricochet",
+                    "attachToObject",
+                    "createAtGroundHeight",
+                    "useCallersRadius"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "particles"
+                    },
+                    "system": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "offset": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "radius": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "height": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "delay": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "rotate": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "orientToObject": {
+                      "type": "boolean"
+                    },
+                    "ricochet": {
+                      "type": "boolean"
+                    },
+                    "attachToObject": {
+                      "type": "boolean"
+                    },
+                    "createAtGroundHeight": {
+                      "type": "boolean"
+                    },
+                    "useCallersRadius": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "event"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "sound"
+                    },
+                    "event": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "shake"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "viewShake"
+                    },
+                    "shake": {
+                      "enum": [
+                        "subtle",
+                        "normal",
+                        "strong",
+                        "severe",
+                        "cineExtreme",
+                        "cineInsane"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "color",
+                    "radius",
+                    "radiusAsPercentOfObjectSize",
+                    "increaseTicks",
+                    "decreaseTicks"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "lightPulse"
+                    },
+                    "color": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "radius": {
+                      "type": "number"
+                    },
+                    "radiusAsPercentOfObjectSize": {
+                      "type": "number"
+                    },
+                    "increaseTicks": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "decreaseTicks": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "scorch",
+                    "radius"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "terrainScorch"
+                    },
+                    "scorch": {
+                      "enum": [
+                        "scorch1",
+                        "scorch2",
+                        "scorch3",
+                        "scorch4",
+                        "shadowScorch",
+                        "random"
+                      ]
+                    },
+                    "radius": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "tracer",
+                    "bone",
+                    "speed",
+                    "decayAt",
+                    "length",
+                    "width",
+                    "color",
+                    "probability"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "tracer"
+                    },
+                    "tracer": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bone": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "speed": {
+                      "type": "number"
+                    },
+                    "decayAt": {
+                      "type": "number"
+                    },
+                    "length": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number"
+                    },
+                    "color": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "probability": {
+                      "type": "number"
+                    },
+                    "arc": {
+                      "type": "number"
+                    },
+                    "trail": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "look": {
+                      "enum": [
+                        "bolt",
+                        "shell",
+                        "missile",
+                        "beam",
+                        "flame",
+                        "pulse"
+                      ]
+                    },
+                    "curve": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "name",
+                    "primaryOffset",
+                    "secondaryOffset"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "rayEffect"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "primaryOffset": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "secondaryOffset": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "fx",
+                    "bone",
+                    "orientToBone"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "fxAtBone"
+                    },
+                    "fx": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bone": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "orientToBone": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

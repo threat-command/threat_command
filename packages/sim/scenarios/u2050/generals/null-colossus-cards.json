@@ -1,0 +1,283 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.null-colossus-cards",
+  "description": "Colossus ladder (N9): player a, with the Colossus general, has a Core, a Reactor, a Fabricator, a Decree (dec1) and a Mandate (bait), and orders a second Decree before it holds the card (refused: one commandRejected) and again after buying the rank 2 card (accepted and built: two Decrees stand at the end, the most the unit allows). Final Notice (rank 5, a power from the Core, aimed at dec1) covers dec1 for 15 seconds: three enemy Stalkers beside them can shoot only the Mandate, so dec1 keeps its full 863 health (750 plus 15 percent) where the Mandate is hurt (596 of 610 by tick 300). Fails when a card grants nothing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralColossus",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "dec1",
+      "template": "u2050.Decree",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "bait",
+      "template": "u2050.Mandate",
+      "owner": "a",
+      "pos": [
+        400,
+        960
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        470,
+        930
+      ]
+    },
+    {
+      "ref": "e2",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        470,
+        960
+      ]
+    },
+    {
+      "ref": "e3",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        470,
+        900
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Decree",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Colossus_R2_Decree"
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Colossus_R5_FinalNotice"
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Decree",
+      "count": 1
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core_a"
+      ],
+      "power": "u2050.Power_FinalNotice",
+      "target": "dec1"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 1
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "health",
+      "ref": "dec1",
+      "min": 862.5,
+      "max": 863.5,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "bait",
+      "min": 1,
+      "max": 609,
+      "atTick": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Decree",
+      "min": 2,
+      "max": 2,
+      "atTick": 1500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9f2fae42",
+      "bacbf11b",
+      "2598dc66",
+      "4c79566c",
+      "a2385e6d",
+      "5d48b76c",
+      "b155d47d",
+      "aa51bb29",
+      "8d27ad4a",
+      "11480864",
+      "9e49913f",
+      "415b3e84",
+      "a33e7f25",
+      "5d295811",
+      "89f3de34",
+      "ca606e04",
+      "65e98801",
+      "d1afa4d4",
+      "96260738",
+      "c8ae5838",
+      "5c8ed338",
+      "5ad7e539",
+      "2e60b750",
+      "0019b526",
+      "1358ff46",
+      "8d0ea1c4",
+      "02911c40",
+      "bc23320b",
+      "425cd96a",
+      "13eda446",
+      "5ee940d2",
+      "3af443b2",
+      "9efd9947",
+      "a61c7361",
+      "3e5b15d3",
+      "5b919d0c",
+      "db79628d",
+      "220c3cb4",
+      "0cc72f6f",
+      "1931652d",
+      "8074e615",
+      "ea12cd2f",
+      "54bab500",
+      "f5894b6e",
+      "befacbb6",
+      "7fdeb384",
+      "3da27ca8",
+      "0841ddc6",
+      "15ea5011",
+      "fce04fe0"
+    ]
+  }
+}

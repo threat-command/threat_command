@@ -1,0 +1,205 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.footprints.factory-lane",
+  "description": "Footprints fit the models (docs/decisions.md, '2050 footprints fit their models'): units walk out of the only lane through a wall of buildings, the 32 units between a Foundry and a Fusion Plant, the least gap the AI's base layouts leave (tools/content/ai/build-orders). The wall is a Flight Deck, the Foundry, the lane, the Plant and an Assembly Plant, side by side across a 410-unit-wide map, so there is no way round. BASIS (the rules, not a recorded run): the pathfinder passes a lane of 26 units or more, so a Sabre that starts in the lane at the Foundry's side, and a Hauler and a Warden that walk in from the south, all reach the ground north of the wall. Fails when the footprints are Zero Hour's: the Foundry's box (54 by 60) then covers the lane and the Plant's leaves it too narrow, so nothing passes.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        41,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wall1",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        72,
+        400
+      ]
+    },
+    {
+      "ref": "f",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        178,
+        400
+      ]
+    },
+    {
+      "ref": "p",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        268,
+        400
+      ]
+    },
+    {
+      "ref": "wall2",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        348,
+        400
+      ]
+    },
+    {
+      "ref": "sabre",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        228,
+        400
+      ]
+    },
+    {
+      "ref": "hauler",
+      "template": "u2050.Hauler",
+      "owner": "a",
+      "pos": [
+        228,
+        300
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        228,
+        270
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "sabre"
+      ],
+      "to": [
+        228,
+        540
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "hauler"
+      ],
+      "to": [
+        180,
+        620
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "warden"
+      ],
+      "to": [
+        280,
+        620
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "sabre",
+      "near": [
+        228,
+        540
+      ],
+      "within": 30,
+      "byTick": 890
+    },
+    {
+      "check": "position",
+      "ref": "hauler",
+      "near": [
+        180,
+        620
+      ],
+      "within": 30,
+      "byTick": 890
+    },
+    {
+      "check": "position",
+      "ref": "warden",
+      "near": [
+        280,
+        620
+      ],
+      "within": 30,
+      "byTick": 890
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "604b6fc9",
+      "1fd1957b",
+      "bef5e785",
+      "bd6a435a",
+      "83b4e74e",
+      "b6f8ddc7",
+      "6a9cfa0c",
+      "e6ba226c",
+      "0280e0d2",
+      "cb6ad006",
+      "1c122cd1",
+      "a4778fc2",
+      "8bb792fc",
+      "20595422",
+      "44b038df",
+      "9c5f010a",
+      "78554ed6",
+      "713df9aa",
+      "f7123949",
+      "d5739184",
+      "22f31fe5",
+      "6221444f",
+      "15158189",
+      "b05ccb41",
+      "89ec8db1",
+      "a70406b0",
+      "03f6ebe0",
+      "011b4f40",
+      "3c79319c",
+      "5659656c"
+    ]
+  }
+}

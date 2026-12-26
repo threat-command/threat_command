@@ -1,0 +1,122 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-carpet-bomb",
+  "description": "A carpet run (fxa.OclCarpet: five bombs of 100 damage in radius 40, DeliveryDistance 120, a drop every 7 ticks) over an enemy fxa.Bank (700 hp, a 25-radius box, base armour: normal 100 %) at the aim point (1000, 1000). ESTIMATED bound (the hover bomber brakes into its stop at the target, so the drop places bunch near it and are not a hand sum): the aircraft drops while within 120 of the target, 900 to 1,100 on its line, and a bomb reaches the bank when it lands within 40 + 25 sqrt 2 = 75.4 of its centre. At least one bomb and at most the five do, so the bank has between 700 - 500 = 200 and 700 - 100 = 600 left, in whole hundreds; and the first bomb that lands (about 52 ticks after the first drop) is the start of it: nothing is hurt before tick 100 + 106 + 52.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c",
+      "template": "fxa.DropCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "bank",
+      "template": "fxa.Bank",
+      "owner": "china",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "c"
+      ],
+      "power": "fxa.PowerCarpet",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "bank",
+      "field": "health",
+      "is": 700,
+      "atTick": 250
+    },
+    {
+      "check": "object",
+      "ref": "bank",
+      "field": "health",
+      "min": 200,
+      "max": 600
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "count": 5
+    },
+    {
+      "check": "alive",
+      "ref": "bank"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "162f1ace",
+      "0c527648",
+      "5f5c07aa",
+      "bcf25ef4",
+      "c3db5884",
+      "0859d942",
+      "d48a0940",
+      "7cb28762",
+      "a1c90e34",
+      "29f3acae",
+      "41eca70e",
+      "b7188ca5",
+      "6d007dc0",
+      "6e5f6264",
+      "d72022a5",
+      "38c33284"
+    ]
+  }
+}

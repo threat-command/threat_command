@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.claim.levy-claim",
+  "description": "FI-6b-2 proof (hold-to-claim, docs/components/hold-to-claim.md): a Kiln Levy standing beside a neutral Depot is ordered to claim it at tick 195. The claim gains 15 ticks of progress every 15 ticks, so the Depot is still neutral at tick 1080 (30 s less one scan after the order) and Kiln's by tick 1110 (30 s after it, plus one scan). Fails when the Levy has no hold-to-claim component: the Depot is still neutral at tick 1110.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Depot",
+      "owner": "n",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        736,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 196,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "n",
+      "atTick": 1080
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b",
+      "atTick": 1110
+    },
+    {
+      "check": "owner",
+      "ref": "depot",
+      "is": "b"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ab0618a2",
+      "e1205909",
+      "49e0d94f",
+      "fb911bbd",
+      "5b3bef47",
+      "cd460cd0",
+      "ebca4e91",
+      "1286d889",
+      "9074de12",
+      "ef3d4338",
+      "38d41df2",
+      "0f1dfee0",
+      "b420476e",
+      "fb83c534",
+      "beb099ba",
+      "621d66a1",
+      "44e9ad0c",
+      "a66f5e5c",
+      "2250f69d",
+      "2423acfe",
+      "066cbd13",
+      "55cc9890",
+      "0ea4d2cd",
+      "bbc21871",
+      "e78db0bc",
+      "58b8aafa",
+      "1ce20a33",
+      "df3cd39c",
+      "f402c435",
+      "3c6a0206",
+      "32aece8f",
+      "8f5ab9d0",
+      "50a8439d",
+      "f81d2174",
+      "3d5a3308",
+      "208fe584",
+      "57a012ff",
+      "d6e9d142",
+      "5070109f",
+      "c5df09bf"
+    ]
+  }
+}

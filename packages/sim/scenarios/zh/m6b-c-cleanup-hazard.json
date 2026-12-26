@@ -1,0 +1,131 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-cleanup-hazard",
+  "description": "A real America Biohazard Tech (CleanupHazardUpdate: ScanRate 1,000 ms = 30 ticks, ScanRange 100; BioHazardTechCleanHazardWeapon: PrimaryDamage 4, DamageType HAZARD_CLEANUP, AttackRange 100, DelayBetweenShots 40 ms = 2 ticks, a stream like the Dragon's) has a toxin pool (PoisonFieldSmall: KindOf CLEANUP_HAZARD, 100 health, HazardousMaterialArmor takes HAZARD_CLEANUP at 100 percent and everything else at 0, a LifetimeUpdate of 10,000 ms = 300 ticks) 70 away. INDEPENDENT BASIS (CleanupHazardUpdate.cpp 131-293, Weapon.cpp:666): the unit finds the pool in range, shoots it (its stream collides with the pool: ENEMIES STRUCTURES WALLS SHRUBBERY, and the pool is the weapon's intended target) and the pool takes 4 a hit: 100 / 4 = 25 hits, one per shot 2 ticks apart, so 24 x 2 = 48 ticks from the first hit to the pool's death. The pool is gone long before its 300-tick lifetime would end it (it is not alive at tick 100), and the unit, which the pool's own weapon does not reach, keeps its 100 health. A pool with no cleaner dies of its lifetime at tick 300.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "man",
+      "template": "zh.AmericaInfantryBiohazardTech",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "pool",
+      "template": "zh.PoisonFieldSmall",
+      "owner": "china",
+      "pos": [
+        470,
+        400
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.PoisonFieldSmall",
+      "min": 1,
+      "max": 1,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "pool",
+        "source": "man",
+        "damageType": "hazardCleanup",
+        "amount": 4
+      },
+      "count": 25
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "pool"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "pool"
+        }
+      },
+      "min": 48,
+      "max": 48
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.PoisonFieldSmall",
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "alive",
+      "ref": "pool",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "man",
+      "field": "health",
+      "is": 100,
+      "atTick": 150
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6c7c83ef",
+      "eb5e92bc",
+      "116288f2",
+      "38d60e3b",
+      "2343bbc5",
+      "72ce2102"
+    ]
+  }
+}

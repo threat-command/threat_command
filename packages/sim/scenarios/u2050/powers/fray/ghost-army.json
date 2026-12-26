@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.fray.ghost-army",
+  "description": "FI-7 R2 proof (the Ghost Army, docs/components/ghost.md): a Fray player (f) buys the Ghost Army card and presses it at (400,400) at tick 10. Ten ghost vehicles appear there. To an enemy they are real vehicles: an Argent Sabre (a) stands at (600,600), on the line they drive along toward the Argent Command Hub at (900,900), and fires at them. At tick 50 all ten are still there (Argent's radar counts ten Fray vehicles). The ghosts no longer stack on one spot (2026-12-12), so they stand spread round (400,400) and the three nearest the Sabre come within 150 of it first: they vanish at ticks 52 and 58, and seven are left at tick 60. Each ghost vanishes when it comes within 150 of an enemy object that is not a ghost, or when it is hit, so by tick 500 none is left, and a vanished ghost leaves no wreck. The Sabre fires at them (at least once). Fails on the named check `ghosts removed` when the scout distance is 0 and the Sabre cannot reach them (the ghosts drive on and stay), and on the named check `shots at ghosts` when the ghost is not a target (the `unattackable` kind is added and the Sabre never fires). A checkpoint taken mid-run conforms.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 83,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h",
+      "template": "u2050.Hideout",
+      "owner": "f",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "ref": "sabre",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "f",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_GhostArmy"
+    },
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "h"
+      ],
+      "power": "u2050.Power_GhostArmy",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ghost",
+      "atTick": 50,
+      "min": 10,
+      "max": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ghost",
+      "atTick": 60,
+      "min": 7,
+      "max": 7
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ghost",
+      "atTick": 500,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 1,
+      "max": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "043d5964",
+      "8486c1e9",
+      "444f4c30",
+      "1e6c285c",
+      "249f2aef",
+      "6e730f26",
+      "f4ba5cd1",
+      "e9457bc6",
+      "190659ef",
+      "f0e91cb1",
+      "0fca3a3b",
+      "bd22c2fd",
+      "033ea5f7",
+      "5cfb5659",
+      "57271076",
+      "70665768",
+      "0b165643",
+      "d46e54b6",
+      "d03ccad0",
+      "08c1a042"
+    ]
+  }
+}

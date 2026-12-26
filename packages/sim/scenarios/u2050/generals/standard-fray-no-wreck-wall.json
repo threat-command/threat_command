@@ -1,0 +1,193 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.standard-fray-no-wreck-wall",
+  "description": "Standard Fray has no wreck walls (F11; the control of ghost-cell-wreck-wall): the same cliff wall, the same dead Kiln Ram and its wreck at (880, 440), the same Tinker and the same Ram order at tick 900, but the Fray player has no general and the Tinker is ordered to tow the wreck at tick 5 as in the Ghost Cell run. The tow is refused (one commandRejected), the wreck stays where it fell, off the road, and the Ram drives through the gap to (1305, 505). Fails when a Standard Tinker can tow (the Ram does not get through).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 23,
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 100,
+      "x": 1000,
+      "gapFrom": 480,
+      "gapTo": 530
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        850,
+        505
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "dead",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        880,
+        440
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        700,
+        505
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "dead"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "towWreck",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 900,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ram"
+      ],
+      "to": [
+        1300,
+        505
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "player": 1
+      }
+    },
+    {
+      "check": "position",
+      "ref": "ram",
+      "near": [
+        1305,
+        505
+      ],
+      "within": 15
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "46391f30",
+      "93f8e6ce",
+      "fb0f82bc",
+      "5e7e8e6a",
+      "6839e93c",
+      "d342f4bf",
+      "360b9325",
+      "bf0379b3",
+      "09f41b4a",
+      "48a2ba42",
+      "b6b4f94f",
+      "9a732bd7",
+      "9929d417",
+      "7da8920f",
+      "d1f2c07f",
+      "0cf3ca77",
+      "2bd71fa6",
+      "708666fa",
+      "086db98b",
+      "55408fd0",
+      "420d0a55",
+      "e758951d",
+      "c83a8064",
+      "4c2b3c93",
+      "af3c0876",
+      "ed9ee6c4",
+      "85cf03cc",
+      "7fb04073",
+      "6e9a5376",
+      "5bfb8a7a",
+      "657205ad",
+      "ffa6da72",
+      "e7c00d1b",
+      "cd622cb8",
+      "c65f05c8",
+      "4c6ace27",
+      "d3589913",
+      "bd8f4c92",
+      "16a78633",
+      "83cd797c",
+      "54c5e7d9",
+      "eeb9a77f",
+      "0f486f73",
+      "30e28b5e",
+      "8457e5f8",
+      "fba7b61d",
+      "ddc3d97e",
+      "6cb2fb38",
+      "8960b91a",
+      "8bcccd33",
+      "cf92dbc5",
+      "21f2ee5b",
+      "3ce28865",
+      "94dc7e90",
+      "9e120aca",
+      "69be458d"
+    ]
+  }
+}

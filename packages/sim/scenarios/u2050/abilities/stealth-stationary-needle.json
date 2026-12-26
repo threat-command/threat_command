@@ -1,0 +1,129 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.stealth-stationary-needle",
+  "description": "solar.io's 2026-11-16 decision: the Argent Needle hides while standing still again (assignments.json maps its 'Invisible while standing still: visible when it moves or a detector is near' line to stealthStationary, as the Wraith's). A Needle stands idle (a lone Kiln Levy far away gives the viewer a presence); at tick 100 it is ordered to walk, at tick 200 to stop. BASIS (docs/components/stealth.md): the 'moving' condition forbids stealth, so the Needle is hidden after the 30-tick delay, visible while it walks, hidden again 30 ticks after it stops. Fails when the stealth component is removed: the Needle is visible while it stands.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nd",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1000,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "nd"
+      ],
+      "to": [
+        400,
+        420
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "nd"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 340
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "nd",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "nd",
+      "is": "visible",
+      "atTick": 150
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "nd",
+      "is": "stealthed",
+      "atTick": 260
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "nd",
+      "is": "stealthed",
+      "atTick": 99
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "56040750",
+      "f4ce5e08",
+      "b57328e1",
+      "e4ee3663",
+      "39c519c9",
+      "19f85ef7",
+      "24fca920",
+      "a9196eb1",
+      "d4fc68b4",
+      "a8b57d41",
+      "39444463"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.fog.spotted-longbow",
+  "description": "Review step 2, task F: the same Longbow and Supply Yard as fog/blind-longbow, plus an Argent Mender (no weapon, vision 200) 100 units from the Supply Yard. The Yard is in sight of Argent, so the computer-owned Longbow fires on it.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "type": "computer",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lb",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "spotter",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        700,
+        600
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "lb"
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lb"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "32220559",
+      "9b45c510",
+      "a52a17ea",
+      "7f823746",
+      "953e4673",
+      "b75cbb72",
+      "a2e29d1a",
+      "109f2a06",
+      "82965b7f",
+      "2c908125"
+    ]
+  }
+}

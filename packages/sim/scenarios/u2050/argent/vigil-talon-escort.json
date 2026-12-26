@@ -1,0 +1,118 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.vigil-talon-escort",
+  "description": "QA (generals track, 2050 rules): the Vigil's escort laser against a Talon's missiles. Player a's Vigil (400,300) guards a friendly Talon 80 east of it (480,300). Player b's Talon 200 south of the friend (480,500) fires air-to-air missiles at the friend (aimedAt = friend). Expected: the Vigil's laser fires at those missiles (weaponFired source vigil), the friend Talon takes no missile damage at the end, the Vigil is untouched. Fails when the escort laser does not take the Talon's missile (the friend is hit) or fires at nothing aimed at a friend. Measured at this tip: the first Talon missile is shot down at tick 16 (the beam's 800 ms cadence, about 16 ticks, allows one shot in that window); the second, fired at tick 18, hits the friend at tick 29 (48). Without the Vigil (control) both hit (ticks 20 and 29).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "vigil",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friendTalon",
+      "template": "u2050.Talon",
+      "owner": "a",
+      "pos": [
+        480,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "enemyTalon",
+      "template": "u2050.Talon",
+      "owner": "b",
+      "pos": [
+        480,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "enemyTalon"
+      ],
+      "target": "friendTalon"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "enemyTalon"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "vigil",
+        "weapon": "u2050.Weapon_VigilBeam"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9f144bce",
+      "ad64dd60",
+      "dbd00c00",
+      "250640e6",
+      "b7ec2bbe",
+      "02157a38",
+      "f482844d",
+      "202d0e1e",
+      "b4a0f67c",
+      "c2781d65"
+    ]
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.smoke-line",
+  "description": "FI-7 V proof (Smoke Line): the Kiln Command Bunker (player b) presses Smoke Line along a line of 400 at tick 2710, the first tick the power is ready (90 s from the bunker being made, level 1 card bought at tick 4). Nine smoke segments, each 60 wide (a band 30 either side of the line), are laid one every 3 ticks and each stands 25 s. A Fray Rattler on the line is obscured from the Argent player (a): check `hidden in smoke` (sight obscured at tick 2760 and 3400); a second Rattler 100 off the line stays visible (control). An Argent Longbow ordered to attack the hidden Rattler at tick 2800 is refused `targetNotVisible` (the one refusal of the run); at tick 3500, after the last segment is gone (3484), the Rattler is visible again: check `visible again`. The same order at tick 3600 is taken. Fails when the band is not read (the segment has no vision hook): the Rattler stays visible and `hidden in smoke` reads visible. Fails when the segments never expire: `visible again` reads obscured.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 47,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "lb",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        1100,
+        1100
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        900,
+        200
+      ]
+    },
+    {
+      "ref": "inside",
+      "template": "u2050.Rattler",
+      "owner": "c",
+      "pos": [
+        500,
+        600
+      ]
+    },
+    {
+      "ref": "outside",
+      "template": "u2050.Rattler",
+      "owner": "c",
+      "pos": [
+        500,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "b",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "b",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_SmokeLine"
+    },
+    {
+      "tick": 2710,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "kb"
+      ],
+      "power": "u2050.Power_SmokeLine",
+      "pos": [
+        300,
+        600
+      ],
+      "to": [
+        700,
+        600
+      ]
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lb"
+      ],
+      "target": "inside"
+    },
+    {
+      "tick": 3600,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "lb"
+      ],
+      "target": "inside"
+    }
+  ],
+  "run": {
+    "maxTicks": 3700
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "inside",
+      "is": "visible",
+      "atTick": 2000
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "inside",
+      "is": "obscured",
+      "atTick": 2760
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "outside",
+      "is": "visible",
+      "atTick": 2760
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "inside",
+      "is": "obscured",
+      "atTick": 3400
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "outside",
+      "is": "visible",
+      "atTick": 3400
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "inside",
+      "is": "visible",
+      "atTick": 3500
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "targetNotVisible"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a4dee474",
+      "5f70d28f",
+      "e87c4077",
+      "8adf60e9",
+      "c2ea64c4",
+      "a858bf59",
+      "62ce3c24",
+      "9e94794f",
+      "2a8e1a05",
+      "6b4959a7",
+      "1c384188",
+      "b29d6436",
+      "1c511634",
+      "1d18999d",
+      "20d45e0f",
+      "0436d439",
+      "876c6a0f",
+      "a17b7806",
+      "bbb68af8",
+      "d316bd9e",
+      "6a3d95d8",
+      "c370a7ae",
+      "3055f1e8",
+      "dad993ee",
+      "3cadb551",
+      "fbfe008c",
+      "91a0cc55",
+      "92d897cf",
+      "e452e505",
+      "fa28923a",
+      "21b23d8a",
+      "43a21f26",
+      "98e7a3ad",
+      "c038dc4f",
+      "0fca93db",
+      "cf96f5ac",
+      "8056ff45",
+      "7e5137bc",
+      "ec288917",
+      "27478c78",
+      "48d116fd",
+      "b38d06e9",
+      "3c57ad36",
+      "c4d669ed",
+      "77b2172c",
+      "3e8e4246",
+      "1850cb9e",
+      "6e0b26d0",
+      "44632123",
+      "93d952ca",
+      "fb629223",
+      "721fa6c3",
+      "afcf3df8",
+      "d505cffd",
+      "5501d398",
+      "5e86afff",
+      "79c21643",
+      "2be90585",
+      "50418fb4",
+      "7b4dd90e",
+      "364fba89",
+      "7d7420a4",
+      "56171c62",
+      "11d13506",
+      "2732512c",
+      "ab72e49b",
+      "aa1ca736",
+      "2ce30143",
+      "ae571a99",
+      "1296b76f",
+      "16d24825",
+      "9e973e6a",
+      "54a96b23",
+      "da0c8439",
+      "48b65b6f",
+      "db7abb36",
+      "886dabd0",
+      "42945cbe",
+      "4a786fdc",
+      "b366e18a",
+      "acac3949",
+      "bbc83638",
+      "947f785e",
+      "5a9379a4",
+      "479480a5",
+      "f24a9aa9",
+      "0541116b",
+      "c8005855",
+      "42f0d6c5",
+      "d35f8c6b",
+      "284e4c95",
+      "a34cde5d",
+      "a254b994",
+      "11a6898e",
+      "edb152e4",
+      "856fd172",
+      "3899f318",
+      "b3f1676f",
+      "4158d5ea",
+      "73b303c0",
+      "bf6c4bae",
+      "41b3c897",
+      "24b0cea3",
+      "0b7be1e5",
+      "eb75c30f",
+      "1a15dd83",
+      "7f912c59",
+      "677b7603",
+      "6272f445",
+      "806bf84f",
+      "4969c436",
+      "7fdd9938",
+      "23dc88e2",
+      "f5506a74",
+      "56f32137",
+      "cbd469e2",
+      "187ca898",
+      "65a6d6d2",
+      "142c5cef",
+      "b7c1cad2",
+      "dc17acc4",
+      "6dd963e3",
+      "d1e058c4"
+    ]
+  }
+}

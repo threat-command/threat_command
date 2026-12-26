@@ -1,0 +1,175 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.heal-inside-mender",
+  "description": "Phase B proof ('heal inside'): the Argent Mender's 'carries 3' with the transport map's heal rate (6 percent a second), mapped by assignments.json. A Warden is shot by a Kiln Levy for 45 ticks, the Levy is removed, and the Warden climbs into the Mender; a second damaged Warden stays outside with no Mender near it. BASIS (docs/components/contain.md, TransportContain): a rider inside a transport with healthRegenPercentPerSec 6 regains six percent of its maximum health a second, so the carried Warden is back to 130 within 20 seconds while the other stays hurt. Fails when the Mender's container is removed: the enter order is refused and the Warden is neither inside nor healed.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wi",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "md",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        470,
+        300
+      ]
+    },
+    {
+      "ref": "li",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        350,
+        300
+      ]
+    },
+    {
+      "ref": "wc",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "lc",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        350,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 45,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "li"
+      ]
+    },
+    {
+      "tick": 45,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "lc"
+      ]
+    },
+    {
+      "tick": 50,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "wi"
+      ],
+      "target": "md"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "wi",
+      "field": "health",
+      "atTick": 44,
+      "min": 1,
+      "max": 144
+    },
+    {
+      "check": "contained",
+      "ref": "wi",
+      "in": "md",
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "wi",
+      "field": "health",
+      "atTick": 700,
+      "min": 145,
+      "max": 145
+    },
+    {
+      "check": "object",
+      "ref": "wc",
+      "field": "health",
+      "atTick": 700,
+      "min": 1,
+      "max": 144
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8dbb8287",
+      "c2aceb69",
+      "1c1268b6",
+      "4e7035de",
+      "a728fed2",
+      "75203c3c",
+      "9dfd160a",
+      "0a134a81",
+      "20750198",
+      "a4e9ad58",
+      "7b4e22d3",
+      "45da036f",
+      "210c85f3",
+      "4883d627",
+      "95cb2e13",
+      "4b82a2e8",
+      "36afef5c",
+      "3f9618f8",
+      "c72c342b",
+      "9c82cfee",
+      "92684fad",
+      "6f2fd63c",
+      "4889255f"
+    ]
+  }
+}

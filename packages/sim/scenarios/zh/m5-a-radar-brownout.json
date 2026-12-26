@@ -1,0 +1,222 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-a-radar-brownout",
+  "description": "WP-A radar upgrade and brown-out on the stock ruleset (needs gen.rules/2). A completed China command center, power plant (10) and war factory (-1); buy Upgrade_ChinaRadar. BASIS (stock INI): 500 money, 20 s = 600 ticks (no power penalty on upgrades): money 1,500 after the queue; productionStarted at tick 1 to upgradeCompleted at tick 600 is 599 ticks; radar false at 599, true at 600; at tick 700 the plant is killed: radar off and brown-out true the same tick (0 against 1); at tick 800 a second plant that was under construction completes: brown-out ends and the radar is back the same tick.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 2000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "wf",
+      "template": "zh.ChinaWarFactory",
+      "owner": "china",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "plant2",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ],
+      "complete": false,
+      "constructionPercent": 10
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "upgrade",
+      "objects": [
+        "cc"
+      ],
+      "upgrade": "zh.Upgrade_ChinaRadar"
+    },
+    {
+      "tick": 700,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "plant"
+      ]
+    },
+    {
+      "tick": 800,
+      "player": "china",
+      "type": "debug.complete",
+      "objects": [
+        "plant2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "china",
+      "is": 1500,
+      "atTick": 2
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "radar",
+      "is": false,
+      "atTick": 599
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "radar",
+      "is": true,
+      "atTick": 600
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "upgradeCompleted"
+      },
+      "min": 599,
+      "max": 599
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 699
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "radar",
+      "is": true,
+      "atTick": 699
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "radar",
+      "is": false,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 800
+    },
+    {
+      "check": "player",
+      "player": "china",
+      "field": "radar",
+      "is": true,
+      "atTick": 800
+    },
+    {
+      "check": "event",
+      "type": "radarChanged",
+      "count": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "914d9f7a",
+      "57067eb7",
+      "b998f959",
+      "7e039a47",
+      "bf738762",
+      "2b3dca5d",
+      "899d84da",
+      "b9acd117",
+      "fa433921",
+      "b28275ac",
+      "e1359334",
+      "0be07be7",
+      "e572a007",
+      "92f0bb0c",
+      "8583c2d1",
+      "94704e3d",
+      "52be4715",
+      "86f88e1b",
+      "09232c63",
+      "39f0f475",
+      "8c13c9ce",
+      "282171bf",
+      "1c4cc77c",
+      "4352f3f1",
+      "672eea60",
+      "d031a498",
+      "fa0a0ced",
+      "e2c3d171",
+      "48b5696b",
+      "49114283"
+    ]
+  }
+}

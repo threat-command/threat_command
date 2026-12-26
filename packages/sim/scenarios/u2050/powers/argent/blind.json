@@ -1,0 +1,230 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.blind",
+  "description": "FI-7 V proof (Blind): a Kiln Fusion Furnace (6 power, so the Rotary Turret, which draws 1, is not browned out) and a Kiln Rotary Turret (range 180, 177.5 with its own bonus) stands 170 from an Argent Depot, which it shoots from tick 31 (it acquires a target within its range of the middle, 170 <= 177.5). The Argent Command Hub presses Blind at the turret at tick 1850, the first tick the power is ready (60 s from the hub being made, level 1 card bought at tick 4). Two helpers last 10 s: one sets the `blinded` status on enemy objects within 200 (sight cut to 25%), the other the `blinded` weapon bonus (range cut by half, 87.5). The gap to the Depot is 89, so the turret loses its target and does not shoot between ticks 1850 and 2150 (check `range cut`: no shot in 1860..2150), and shoots again once the helpers go (check `regained`: a shot in 2200..2300). It shot before the press (check `shot before`). Fails when the game-data row of the `blinded` condition is removed: the turret keeps firing through the blind and `range cut` finds shots.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        400,
+        430
+      ]
+    },
+    {
+      "ref": "turret",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "ff",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        100,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_Blind"
+    },
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hub"
+      ],
+      "power": "u2050.Power_Blind",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "turret"
+      },
+      "minTick": 100,
+      "maxTick": 1840,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "turret"
+      },
+      "minTick": 1860,
+      "maxTick": 2150,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "turret"
+      },
+      "minTick": 2200,
+      "maxTick": 2300,
+      "min": 1
+    },
+    {
+      "check": "alive",
+      "ref": "depot"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "265eb77c",
+      "3ab4e472",
+      "c573d827",
+      "7870207b",
+      "7065ab7c",
+      "e2d2e438",
+      "42842526",
+      "73a7f3c1",
+      "9969c6e8",
+      "f085ed45",
+      "981134eb",
+      "6c6aa848",
+      "597babba",
+      "2ed5f5a7",
+      "f1a7e0ff",
+      "b15557b1",
+      "f34fdb38",
+      "73b20088",
+      "0268217e",
+      "e6a8b6da",
+      "2fb6ea1e",
+      "83391b46",
+      "dd8bff8c",
+      "1141dc0a",
+      "ad761635",
+      "853dddb7",
+      "90d75437",
+      "961800ab",
+      "5ed143a7",
+      "da05778f",
+      "8c1bcd1e",
+      "3dcd72d8",
+      "9e862e45",
+      "a149f50d",
+      "a0f3108c",
+      "28a4f953",
+      "1e3f2e1f",
+      "6c70777e",
+      "b235cbe7",
+      "d7a0545d",
+      "ecafc365",
+      "8655f1f2",
+      "a1e7ffa6",
+      "6035f248",
+      "4799cf70",
+      "9b30605b",
+      "6964ed67",
+      "c2dc9ff8",
+      "ffe17a15",
+      "74f7f1f8",
+      "85fcbbe6",
+      "3490aa62",
+      "aaa6892f",
+      "8a571ff0",
+      "c512c1b2",
+      "b975c5bc",
+      "91d26b7b",
+      "b0b846e1",
+      "006b1949",
+      "ff337487",
+      "040158aa",
+      "cdb5eef9",
+      "71bb5780",
+      "703ec712",
+      "b5ac9fc7",
+      "f2aff26e",
+      "4ebd486a",
+      "5e374ddb",
+      "ef99aa10",
+      "32ba15a1",
+      "91f61175",
+      "2b390e60",
+      "8777daa0",
+      "f6dd160a",
+      "774c20ee",
+      "2ebb9cb2",
+      "22e5e776",
+      "3b35977d",
+      "0cd6173b",
+      "cf2def14",
+      "4518a23c",
+      "f70845ec",
+      "a014d155"
+    ]
+  }
+}

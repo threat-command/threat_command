@@ -1,0 +1,156 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.hidden-not-buildable",
+  "description": "Skyward U1: a standard Argent player cannot build the Talon or the Stratos. An Argent player with money and a powered Flight Deck is told to train a Talon, a Stratos and, as the control, a Shrike on the same deck. The deck accepts and builds the Shrike and refuses the other two (the two objects are hidden until the Skyward general wires them in, slice S4): two commandRejected events, no Talon and no Stratos ever exists, one Shrike does. Fails when either unit is buildable by a player.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 65,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Talon",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Stratos",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Shrike",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "count": 2
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Talon",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Stratos",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Shrike",
+      "player": "a",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "99b3652d",
+      "f24b2a9e",
+      "ec4e3597",
+      "7c1e8c3c",
+      "0efc90c3",
+      "584b7307",
+      "b04ebcec",
+      "cb33db17",
+      "f85bd9f3",
+      "853a6685",
+      "1e1b3ac2",
+      "9ec8f22b",
+      "c15606bd",
+      "86f3caea",
+      "caa75147",
+      "c0cce224",
+      "2914498f",
+      "1a8fd43a",
+      "c151d4a0",
+      "5ff8e417"
+    ]
+  }
+}

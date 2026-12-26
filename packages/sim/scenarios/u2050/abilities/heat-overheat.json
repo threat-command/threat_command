@@ -1,0 +1,144 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.heat-overheat",
+  "description": "Kiln Heat (docs/plans/2050-faction-identity.md section 4.2, docs/components/heat.md): a Ram (ramA) fires at an enemy Depot without pause; a second Ram (ramB) stands 30 behind it, out of the cannon's reach, and a third (ramC) 400 away. The Ram's cannon is 30 armorPiercing every 30 ticks (first shot at tick 6, so shots 6, 36, 66 ... and 20 shots by tick 576) and the Depot's structure armour takes 60 percent, 18 a shot at no bonus. Heat: 12 a shot, cap 100, so the ninth shot (tick 246) reaches the cap and overheats the Ram. The heat before each shot sets its damage: shots 1 to 3 (heat 0, 12, 24) hit at x1.0, shots 4 and 5 (36, 48) x1.1, shots 6 and 7 (60, 72) x1.2, shots 8 on (84, 96, then the cap) x1.3: 20 shots add up to 3 + 2.2 + 2.4 + 16.9 = 24.5 times 18 = 441, so the Depot ends at 1100 - 441 = 659. Overheated, ramA burns 12 a second from tick 276: 11 burns (276, 306 ... 576) = 132, 415 down to 283. ramB takes the splash share, 0.25 of each burn = 3, 33 in all, 415 down to 382; ramC is out of the splash radius (60) and keeps 415. Fails when the heat component is missing (nothing burns, the Depot takes 20 x 18 = 360), when the heat does not raise the damage, when nothing is overheated and when the splash radius is ignored.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramB",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        530,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramA"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "ramA",
+      "min": 282.99,
+      "max": 283.01
+    },
+    {
+      "check": "health",
+      "ref": "ramB",
+      "min": 381.99,
+      "max": 382.01
+    },
+    {
+      "check": "health",
+      "ref": "ramC",
+      "min": 414.99,
+      "max": 415.01
+    },
+    {
+      "check": "health",
+      "ref": "depot",
+      "min": 658.99,
+      "max": 659.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f542c08e",
+      "ce438109",
+      "ad3bbe04",
+      "bcf79299",
+      "f7209043",
+      "76db76d1",
+      "48064407",
+      "4e98e971",
+      "da1414f4",
+      "36be5952",
+      "0f393f29",
+      "f832f788",
+      "39888de8",
+      "6da10b0f",
+      "3be9cd28",
+      "f4288587",
+      "1187f4ab",
+      "6074b976",
+      "fd1587b1",
+      "bbc15a66"
+    ]
+  }
+}

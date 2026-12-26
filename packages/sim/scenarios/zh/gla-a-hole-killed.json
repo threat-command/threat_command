@@ -1,0 +1,180 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-hole-killed",
+  "description": "A hole destroyed before its worker spawns leaves nothing. BASIS: the Barracks dies at tick 10, its hole (object 4 after cc, bar and foeBase) is killed at tick 100, 500 ticks before the worker would come.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.GLABarracks",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foeBase",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "bar"
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "#4"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "zh.GLAHoleBarracks",
+      "player": "gla",
+      "count": 1,
+      "atTick": 50
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAHoleBarracks",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "rebuildStarted",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLAInfantryWorker",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "zh.GLABarracks",
+      "player": "gla",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c5c76dce",
+      "ce639f25",
+      "22417a49",
+      "ac0f7b58",
+      "3bfc02ba",
+      "43e14e63",
+      "4aa990bd",
+      "f44c7bd7",
+      "1c39178a",
+      "cb851d20",
+      "5951d77e",
+      "c18bf004",
+      "1ad21672",
+      "9985b288",
+      "17cfddc6",
+      "653666ec",
+      "d3618f76",
+      "8be0e173",
+      "f43e48c1",
+      "9fb181a7",
+      "a4db63f5",
+      "82cf18b3",
+      "30c586f9",
+      "b2e365d7",
+      "1e04b00d",
+      "34a0a5c2",
+      "499263c0",
+      "4ab3ee76",
+      "b4316234",
+      "2c682f1a",
+      "1e7cf6f0",
+      "1b46214e",
+      "ad6907e8",
+      "df86707e",
+      "d12630eb",
+      "d315bcd9",
+      "a695b94b",
+      "166fced1",
+      "c0d5bc73",
+      "64317ed1",
+      "189ba5bb",
+      "628083a1",
+      "5d77c9e2",
+      "b05e1948",
+      "20a422c2",
+      "a575b2b0",
+      "1aa06ae2",
+      "f10b2678",
+      "805245fe",
+      "e43e1528"
+    ]
+  }
+}

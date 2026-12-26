@@ -1,0 +1,47 @@
+# Release secret gate (scripts/release/check-secrets). Passed to betterleaks with --config,
+# so a scanned tree cannot supply its own rules or allowlists.
+#
+# Default rules, plus allowlists for the string-table and INI key shapes that generic-api-key
+# flags in the 2050 rules and the Zero Hour scenario notes (docs/plans/release-prep.md section 2).
+# Every allowlist is scoped to generic-api-key and matches the secret VALUE by shape. There are
+# no path ignores: content files stay scanned.
+#
+# The default path prefilter is replaced. The default skips whole paths: images including .svg,
+# fonts, lockfiles, node_modules and vendor folders, so a token pasted into an .svg or
+# package-lock.json would pass. Here only git metadata is skipped; every other file is scanned.
+#
+# The regexes are RE2 (betterleaks' default engine), so they have no lookahead.
+prefilter = '''
+matchesAny(attributes["path"], [
+  `^\.git(?:/|$)`
+])
+'''
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "dotted string-table / INI key ids, e.g. pw.SignalScramble.e1, u2050.cmd_x.label, zh.m6b-ai-usa-vs-nuke"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^[A-Za-z][A-Za-z0-9_+-]{0,31}(?:\.[A-Za-z0-9_+-]{1,32}){1,8}$''']
+
+[[allowlists]]
+description = "plus-joined INI expressions, e.g. weaponRider1+weaponRider2"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^[a-z]{3,}[A-Z][a-z]{2,}[0-9]*(?:\+[a-z]{3,}[A-Z][a-z]{2,}[0-9]*)+$''']
+
+[[allowlists]]
+description = "CamelCase INI identifiers, e.g. VertexWaterXPosition1, Use3WayTerrainBlends, weaponRider1"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^(?:[a-z]{3}[a-z0-9]*|[A-Z][a-z0-9]{2,})(?:[A-Z][a-z0-9]+|[XYZ]){1,5}(?:[0-9][A-Z])?[0-9]*$''']
+
+# Exact value, not a shape: the one kebab-case value the 2050 and Zero Hour data carries. A general
+# kebab shape also suppressed UUID-shaped and random hyphenated lowercase keys, so it is not used.
+[[allowlists]]
+description = "kebab-case value in the 2050 and Zero Hour data (exact match only)"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^float32-rounded$''']

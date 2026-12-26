@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.heat-coolant",
+  "description": "Kiln Heat with Coolant (docs/components/heat.md): the heat-overheat scenario with the Kiln player holding the Coolant upgrade from tick 0. The shots, the heat and the Depot are the same (the Depot ends at 659: Coolant changes no damage dealt), but every burn is halved: ramA burns 6 a second, 11 burns = 66, 415 down to 349; ramB takes 0.25 of each burn, 1.5 a second, 16.5 in all, 415 down to 358.5; ramC is out of the splash radius and keeps 415. Fails when Coolant is not read (the Rams take the whole 132 and 33).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "upgrades": [
+        "u2050.Upgrade_Coolant"
+      ],
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ramA",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramB",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        530,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        560,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ramA"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "ramA",
+      "min": 348.99,
+      "max": 349.01
+    },
+    {
+      "check": "health",
+      "ref": "ramB",
+      "min": 398.49,
+      "max": 398.51
+    },
+    {
+      "check": "health",
+      "ref": "ramC",
+      "min": 414.99,
+      "max": 415.01
+    },
+    {
+      "check": "health",
+      "ref": "depot",
+      "min": 658.99,
+      "max": 659.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "927c8ef5",
+      "858a0e26",
+      "a7bae76f",
+      "b6284e22",
+      "a7556890",
+      "48f53566",
+      "e0b188bc",
+      "6385b5ca",
+      "8e448ce3",
+      "d80a3749",
+      "1ac756a1",
+      "2a9ee6fe",
+      "32aa37f9",
+      "ff5cc33e",
+      "44eb1a9a",
+      "c75e3492",
+      "1ebe1544",
+      "f5968241",
+      "6145f0ad",
+      "e0afe123"
+    ]
+  }
+}

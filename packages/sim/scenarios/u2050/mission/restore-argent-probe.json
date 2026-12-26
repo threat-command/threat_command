@@ -1,0 +1,1478 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.restore-argent-probe",
+  "description": "Campaign mission F Restore (docs/plans/campaign-act4.md section 2): the committed finale (content/campaign/act5/restore.json, Easy) on Coldwater with the 2050 rules, picked side argent (a, slot 1, idle) with its HQ and the starting group the mission places; its two allies (b and c, team 1, Normal) with their HQs; the Null Directive skirmish AI (d, Easy, start 4) and the machine script player (e) with the feeds, the core and its guard. The shed-load and wave triggers run as the mission has them. Run to tick 2700 (1:30), past the first-minute pull.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.coldwater",
+    "logicHash": "bbfc772554b02e5c3122af7bad9201d85210b8e27437506527bcfee239ee7840"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 10000,
+      "allies": [
+        "b",
+        "c"
+      ],
+      "enemies": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "normal"
+      },
+      "allies": [
+        "a",
+        "c"
+      ],
+      "enemies": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "normal"
+      },
+      "allies": [
+        "a",
+        "b"
+      ],
+      "enemies": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 10000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      },
+      "allies": [
+        "e"
+      ],
+      "enemies": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "type": "computer",
+      "allies": [
+        "d"
+      ],
+      "enemies": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hqa",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        3000,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hqb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1094.7,
+        1900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hqc",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        4905.3,
+        1900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hqd",
+      "template": "u2050.Core",
+      "owner": "d",
+      "pos": [
+        3000,
+        5200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart0",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        3060,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart1",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        3057,
+        857
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart2",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        3000,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart3",
+      "template": "u2050.Lancer",
+      "owner": "a",
+      "pos": [
+        2915,
+        885
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart4",
+      "template": "u2050.Kite",
+      "owner": "a",
+      "pos": [
+        2940,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart5",
+      "template": "u2050.Kite",
+      "owner": "a",
+      "pos": [
+        2943,
+        743
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart6",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        3000,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ustart7",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        3085,
+        715
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "urelayCrew0",
+      "template": "u2050.Stalker",
+      "owner": "e",
+      "pos": [
+        2047,
+        2611
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "urelayCrew1",
+      "template": "u2050.Stalker",
+      "owner": "e",
+      "pos": [
+        2012,
+        2687
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "urelayCrew2",
+      "template": "u2050.Stalker",
+      "owner": "e",
+      "pos": [
+        1906,
+        2670
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "urelayCrew3",
+      "template": "u2050.Spindle",
+      "owner": "e",
+      "pos": [
+        1890,
+        2541
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "urelayCrew4",
+      "template": "u2050.Spindle",
+      "owner": "e",
+      "pos": [
+        2006,
+        2554
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ofeedW0",
+      "template": "u2050.Reactor",
+      "owner": "e",
+      "pos": [
+        592,
+        4478
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oringW1",
+      "template": "u2050.Sentinel",
+      "owner": "e",
+      "pos": [
+        700,
+        4560
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oringW2",
+      "template": "u2050.Sentinel",
+      "owner": "e",
+      "pos": [
+        600,
+        4300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ofeedE3",
+      "template": "u2050.Reactor",
+      "owner": "e",
+      "pos": [
+        5330,
+        4530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oringE4",
+      "template": "u2050.Sentinel",
+      "owner": "e",
+      "pos": [
+        5330,
+        4330
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oringE5",
+      "template": "u2050.Sentinel",
+      "owner": "e",
+      "pos": [
+        5250,
+        4560
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ocore6",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        3000,
+        5600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ocore7",
+      "template": "u2050.Reactor",
+      "owner": "e",
+      "pos": [
+        2680,
+        5600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ocore8",
+      "template": "u2050.Reactor",
+      "owner": "e",
+      "pos": [
+        3320,
+        5600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oguard9",
+      "template": "u2050.Veto",
+      "owner": "e",
+      "pos": [
+        2900,
+        5450
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "oguard10",
+      "template": "u2050.Veto",
+      "owner": "e",
+      "pos": [
+        3100,
+        5450
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 2700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 14400,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "restore",
+    "version": 1,
+    "number": "F",
+    "act": 5,
+    "words": "restore",
+    "map": {
+      "core": "coldwater"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "noRushMinutes": 8,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "argent",
+        "general": "hardlight",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 2,
+        "team": 1,
+        "level": "normal"
+      },
+      {
+        "slot": 3,
+        "kind": "ai",
+        "faction": "fray",
+        "general": "standard",
+        "start": 6,
+        "team": 1,
+        "level": "normal"
+      },
+      {
+        "slot": 4,
+        "kind": "ai",
+        "faction": "null-directive",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 5,
+        "kind": "script",
+        "faction": "null-directive",
+        "team": 2,
+        "colorOf": 4
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 3000,
+        "y": 800,
+        "r": 450
+      },
+      {
+        "id": "relay",
+        "x": 1987.1,
+        "y": 2611.2,
+        "r": 260
+      },
+      {
+        "id": "feedW",
+        "x": 592,
+        "y": 4478,
+        "r": 300
+      },
+      {
+        "id": "feedE",
+        "x": 5330,
+        "y": 4530,
+        "r": 300
+      },
+      {
+        "id": "core",
+        "x": 3000,
+        "y": 5500,
+        "r": 400
+      }
+    ],
+    "units": [
+      {
+        "team": "start",
+        "owner": 1,
+        "at": "home",
+        "units": [
+          {
+            "template": "u2050.Lancer",
+            "count": 4
+          },
+          {
+            "template": "u2050.Kite",
+            "count": 2
+          },
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "team": "relayCrew",
+        "owner": 5,
+        "at": "relay",
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 3
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "w1",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 3
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "w2",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 3
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "w3",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 4
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 2
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "w4",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 4
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "w5",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 5
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 1
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "w6",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 5
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 3
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "w7",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 6
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 1
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "w8",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 6
+          },
+          {
+            "template": "u2050.Mandate",
+            "count": 2
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "shed",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 5
+          },
+          {
+            "template": "u2050.Spindle",
+            "count": 3
+          },
+          {
+            "template": "u2050.Phalanx",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "restore",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "feeds",
+        "kind": "optional",
+        "start": "active"
+      },
+      {
+        "id": "relay",
+        "kind": "optional",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "lockStart",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "lock",
+            "seconds": {
+              "easy": 1920,
+              "normal": 1800,
+              "hard": 1560
+            }
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 10
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "openArgent",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 12
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "argentOpen"
+          }
+        ]
+      },
+      {
+        "id": "panFeedW",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "relayCall",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 75
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "relay"
+          }
+        ]
+      },
+      {
+        "id": "relayDone",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "relay",
+            "player": 1,
+            "count": 1
+          },
+          {
+            "type": "objective",
+            "id": "relay",
+            "is": "active"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "relay",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "relayDone"
+          },
+          {
+            "type": "say",
+            "line": "answer"
+          }
+        ]
+      },
+      {
+        "id": "feedFirst",
+        "when": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "feedW"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "feedE"
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "shed"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "shed"
+          },
+          {
+            "type": "startTimer",
+            "timer": "shed",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "shedWarn"
+          }
+        ]
+      },
+      {
+        "id": "feedsBoth",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 2,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "feedW"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "feedE"
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "feeds",
+            "state": "complete"
+          }
+        ]
+      },
+      {
+        "id": "shedLate_easy",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 840
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "shed"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "shed"
+          },
+          {
+            "type": "startTimer",
+            "timer": "shed",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "shedWarn"
+          }
+        ]
+      },
+      {
+        "id": "shedCut",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "shed"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "cut"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "cut"
+          },
+          {
+            "type": "powerCut",
+            "player": 1,
+            "seconds": {
+              "easy": 30,
+              "normal": 45,
+              "hard": 60
+            }
+          },
+          {
+            "type": "powerCut",
+            "player": 2,
+            "seconds": {
+              "easy": 30,
+              "normal": 45,
+              "hard": 60
+            }
+          },
+          {
+            "type": "powerCut",
+            "player": 3,
+            "seconds": {
+              "easy": 30,
+              "normal": 45,
+              "hard": 60
+            }
+          },
+          {
+            "type": "spawnTeam",
+            "team": "shed",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "shed",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "say",
+            "line": "shedNow"
+          }
+        ]
+      },
+      {
+        "id": "shedArgent",
+        "when": [
+          {
+            "type": "flag",
+            "name": "cut"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "shedArgent"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_1",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 600
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w1",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w1",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_2",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 840
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w2",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w2",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_3",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1080
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w3",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w3",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_4",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1320
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w4",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w4",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_5",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1560
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w5",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w5",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "wave_easy_6",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1800
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "w6",
+            "at": "core"
+          },
+          {
+            "type": "orderTeam",
+            "team": "w6",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "core"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "restore",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lockOut",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "lock"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lock"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "lock",
+        "shown": true
+      },
+      {
+        "id": "shed",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "feedW",
+        "owner": 5,
+        "template": "u2050.Reactor",
+        "at": [
+          592,
+          4478
+        ]
+      },
+      {
+        "team": "ringW",
+        "owner": 5,
+        "template": "u2050.Sentinel",
+        "at": [
+          700,
+          4560
+        ]
+      },
+      {
+        "team": "ringW",
+        "owner": 5,
+        "template": "u2050.Sentinel",
+        "at": [
+          600,
+          4300
+        ]
+      },
+      {
+        "team": "feedE",
+        "owner": 5,
+        "template": "u2050.Reactor",
+        "at": [
+          5330,
+          4530
+        ]
+      },
+      {
+        "team": "ringE",
+        "owner": 5,
+        "template": "u2050.Sentinel",
+        "at": [
+          5330,
+          4330
+        ]
+      },
+      {
+        "team": "ringE",
+        "owner": 5,
+        "template": "u2050.Sentinel",
+        "at": [
+          5250,
+          4560
+        ]
+      },
+      {
+        "team": "core",
+        "owner": 5,
+        "template": "u2050.Core",
+        "at": [
+          3000,
+          5600
+        ]
+      },
+      {
+        "team": "core",
+        "owner": 5,
+        "template": "u2050.Reactor",
+        "at": [
+          2680,
+          5600
+        ]
+      },
+      {
+        "team": "core",
+        "owner": 5,
+        "template": "u2050.Reactor",
+        "at": [
+          3320,
+          5600
+        ]
+      },
+      {
+        "team": "guard",
+        "owner": 5,
+        "template": "u2050.Veto",
+        "at": [
+          2900,
+          5450
+        ]
+      },
+      {
+        "team": "guard",
+        "owner": 5,
+        "template": "u2050.Veto",
+        "at": [
+          3100,
+          5450
+        ]
+      }
+    ],
+    "hash": 2347635524
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f7494dba",
+      "78281ce0",
+      "01e8948a",
+      "879be012",
+      "3826a1dc",
+      "48e310ba",
+      "7c77f8ff",
+      "0c210ad6",
+      "f580d096",
+      "06df7416",
+      "cbc8d899",
+      "3d9b3194",
+      "a00c97ee",
+      "6b48e38c",
+      "6d4c0f01",
+      "84714e27",
+      "31473ecb",
+      "8f0119a3",
+      "7f6e96d6",
+      "88ea9581",
+      "8089ed55",
+      "e3183d96",
+      "81a4c8fe",
+      "51e31ce9",
+      "9d368179",
+      "e38970ed",
+      "5c178591",
+      "3939ee7b",
+      "a3bc3d16",
+      "89952ea1",
+      "7ae7730b",
+      "c8f2a378",
+      "d8807738",
+      "8eec64c9",
+      "082be7d0",
+      "0304d0b5",
+      "3e299530",
+      "9aff7194",
+      "2fbe29d7",
+      "ca230554",
+      "b5b93061",
+      "9757169a",
+      "f5bd671d",
+      "ce30c8d2",
+      "15d80d49",
+      "bc45dd9e",
+      "55d0d972",
+      "d0ab0814",
+      "b2048ed3",
+      "74a8ddff",
+      "bdb38447",
+      "2525b6e7",
+      "bded8237",
+      "140cebb3",
+      "6b9f4ad7",
+      "e6d734b2",
+      "6537e7c9",
+      "23e0ee7e",
+      "3e3ba474",
+      "dcc3b81e",
+      "7db7dd54",
+      "1d055941",
+      "f084f3dc",
+      "92d50534",
+      "dc7976d0",
+      "1698aaea",
+      "1261a18d",
+      "5673b722",
+      "4f29022d",
+      "78aafc94",
+      "e3f76ed5",
+      "de6cdd37",
+      "d7b17ff1",
+      "6b9a2f9c",
+      "88c395f3",
+      "ee065afa",
+      "c9c2765b",
+      "4ec854f9",
+      "db9becc9",
+      "def9452b",
+      "09673a31",
+      "33bfcd03",
+      "e55d2af5",
+      "cc36265b",
+      "96e5423e",
+      "c5368468",
+      "caac6657",
+      "7822826c",
+      "69d10306",
+      "f4ec71ca"
+    ],
+    "controllers": [
+      "ef34c686",
+      "b42cdae6",
+      "c23a9637",
+      "526b5d0b",
+      "67371646",
+      "03fc0a4e",
+      "8b7a019a",
+      "56dc10e5",
+      "67d20b12",
+      "65160d11",
+      "51d9518e",
+      "33aa3ddc",
+      "57c8da63",
+      "4014b8e1",
+      "65b13a0e",
+      "fde9179f",
+      "44541e9a",
+      "f1575c94",
+      "8e92e86c",
+      "3ee73007",
+      "8704c148",
+      "5df04c85",
+      "54cfa9ab",
+      "fee358fd",
+      "df44e8da",
+      "be566d7c",
+      "f0f6fee9",
+      "36ba24a6",
+      "89da4dc6",
+      "8146853b",
+      "ba450500",
+      "53573b0a",
+      "e32e2086",
+      "d9e801a4",
+      "117d9a4e",
+      "2fe13203",
+      "9c4a2295",
+      "04fdc367",
+      "cbbd7224",
+      "f9d9a829",
+      "8f88a165",
+      "9c300258",
+      "b02e0f66",
+      "837ca2cc",
+      "217ee819",
+      "edfac361",
+      "a0352dde",
+      "34e62396",
+      "a949b2db",
+      "f5e57aab",
+      "3b128357",
+      "9694569f",
+      "5f22791b",
+      "0a209d6b",
+      "46a743ab",
+      "aea60938",
+      "e2dad0ec",
+      "1a7c8b17",
+      "c87cb1d1",
+      "b9e01f47",
+      "b96f2117",
+      "dce344d5",
+      "3a0b36a5",
+      "3dbac474",
+      "08a086e5",
+      "24bf9ddf",
+      "5cfeba31",
+      "3ac09152",
+      "8b647df2",
+      "554ab218",
+      "40cca3b6",
+      "a0ea06b2",
+      "1675bf86",
+      "71433ad7",
+      "feebd3f8",
+      "0855a849",
+      "620682ae",
+      "926c73d9",
+      "f6c617e9",
+      "d28601ee",
+      "808ed82e",
+      "ad45eac9",
+      "979924c5",
+      "49a39482",
+      "56c30bf7",
+      "eb501edc",
+      "4f5f5b1e",
+      "cc6c54b6",
+      "9d7d5e84",
+      "000c60c5"
+    ]
+  }
+}

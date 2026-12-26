@@ -1,0 +1,289 @@
+/*
+  The challenges' look (docs/plans/challenges.md, slice C): the medal mark and chip, the in-game panel and its pill, the result card, and the list screen's cards. Built from the
+  theme's own pieces (theme.css, shell.css): graphite plates parted by hairlines, the signal orange for the one strong action and keyboard focus, each faction's lamp and band only
+  as small marks and edges. The three metals are the one new colour family, and they appear only where a medal is meant; a medal's name is always written beside its colour.
+  Sizes are multiples of the screen unit --sh-u, with pixel floors so a phone keeps readable type.
+*/
+
+/* the metals, tuned against the plate (#1a1b1e): gold 9.7:1, silver 10.4:1, bronze 5.7:1, so each reads as text too */
+:root {
+  --ch-gold: #e8bd4a;
+  --ch-silver: #c3c9d1;
+  --ch-bronze: #c2875a;
+}
+[data-tier="gold"], [data-medal="gold"] { --medal: var(--ch-gold); }
+[data-tier="silver"], [data-medal="silver"] { --medal: var(--ch-silver); }
+[data-tier="bronze"], [data-medal="bronze"] { --medal: var(--ch-bronze); }
+
+/* ── the mark and the chip ─────────────────────────────────────────────────── */
+.ch-mark { display: block; flex: none; }
+.ch-mark--gold { color: var(--ch-gold); }
+.ch-mark--silver { color: var(--ch-silver); }
+.ch-mark--bronze { color: var(--ch-bronze); }
+.ch-mark--none { color: var(--ed-ink-3); }
+/* the ribbon a step back from the disc, so the disc (struck, or its outline) is what the eye takes */
+.ch-mark__ribbon { opacity: 0.6; }
+.ch-mark[data-state="open"] .ch-mark__ribbon { opacity: 0.5; }
+.ch-mark[data-state="lost"], .ch-mark[data-state="none"] { color: var(--ed-ink-3); opacity: 0.8; }
+
+/* a medal named in an outline tag (solar.io's status style): mark and word in the metal, a thin border of the same */
+.ch-chip {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 5); height: max(20px, calc(var(--sh-u) * 24)); padding: 0 calc(var(--sh-u) * 8) 0 calc(var(--sh-u) * 5);
+  border: 1px solid var(--medal, var(--sh-rule-3)); border-radius: var(--ed-radius); color: var(--medal, var(--ed-ink-3)); vertical-align: middle;
+  font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 12)); line-height: 1; font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+.ch-chip .ch-mark { width: max(14px, calc(var(--sh-u) * 16)); height: max(14px, calc(var(--sh-u) * 16)); }
+.ch-chip--md { height: max(24px, calc(var(--sh-u) * 28)); padding: 0 calc(var(--sh-u) * 10) 0 calc(var(--sh-u) * 6); font-size: max(12px, calc(var(--sh-u) * 13)); }
+.ch-chip--md .ch-mark { width: max(16px, calc(var(--sh-u) * 18)); height: max(16px, calc(var(--sh-u) * 18)); }
+.ch-chip--none { letter-spacing: 0.08em; }
+.ch-chip__prefix { color: var(--ed-ink-2); }
+/* the score screen's challenge line: the chip leads the line */
+.sh-score__note .ch-chip { margin-right: calc(var(--sh-u) * 10); vertical-align: -0.2em; }
+
+/* difficulty: three of the theme's lamp squares, the lit ones in the warm ink */
+.ch-pips { display: inline-flex; align-items: center; gap: max(3px, calc(var(--sh-u) * 4)); }
+.ch-pips__pip { display: block; width: max(7px, calc(var(--sh-u) * 8)); height: max(7px, calc(var(--sh-u) * 8)); border: 1px solid var(--sh-rule-3); }
+.ch-pips__pip[data-on="1"] { background: var(--ed-ink-2); border-color: var(--ed-ink-2); }
+
+.ch-grow { flex: 1 1 auto; }
+/* words for a screen reader only */
+.ch-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ── the panel in a game: the coach's place and plate ─────────────────────── */
+/*
+  The panel never reaches the bar at the foot of the screen (a tester on Landfall at 1280 x 800: the comms log's foot lay over the radar). It is capped to the room between its
+  top and the bar (--hud-h, which every bar layout sets), less a gap, and its plate is a column in which only the body gives way and scrolls: a challenge's readout and ladder,
+  a mission's objectives (campaign.css). The head with Hide and the foot stay in view. A result card that still does not fit scrolls whole.
+*/
+.ch-panel {
+  --ch-top: calc(var(--sh-u) * 96);
+  --ch-room: calc(100vw - var(--sh-side-left) - 16px);
+  position: absolute; left: var(--sh-side-left); top: var(--ch-top); z-index: 1; width: min(max(340px, calc(var(--sh-u) * 440)), var(--ch-room));
+  display: flex; flex-direction: column; max-height: max(120px, calc(100% - var(--ch-top) - var(--hud-h) - var(--sh-u) * 12));
+}
+.ch-panel[hidden] { display: none; }
+.ch-panel > .ch-panel__plate { display: flex; flex-direction: column; min-height: 0; }
+.ch-panel[data-view="result"] > .ch-panel__plate { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ed-line-2) transparent; }
+.ch-panel[data-view="pill"] { width: auto; max-width: var(--ch-room); }
+.ch-panel[data-view="result"] { width: min(max(360px, calc(var(--sh-u) * 480)), var(--ch-room)); }
+.ch-panel__plate, .ch-pill {
+  background: var(--ed-panel); border: 1px solid var(--ed-line-2); border-top: 2px solid var(--ed-accent); border-radius: var(--ed-radius); box-shadow: var(--ed-shadow);
+  animation: ch-in 200ms var(--sh-ease);
+}
+@keyframes ch-in { from { opacity: 0; transform: translateY(calc(var(--sh-u) * -6)); } }
+
+.ch-panel__head {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 10); min-height: max(38px, calc(var(--sh-u) * 44)); padding: 0 calc(var(--sh-u) * 6) 0 calc(var(--sh-u) * 16);
+  background: var(--ed-panel-2); border-bottom: 1px solid var(--ed-line);
+}
+.ch-panel__emblem { display: inline-flex; flex: none; color: var(--faction, var(--ed-ink-2)); }
+.ch-panel__emblem .sh-emblem { width: max(16px, calc(var(--sh-u) * 18)); height: max(16px, calc(var(--sh-u) * 18)); }
+.ch-panel__titles { flex: 1 1 auto; display: flex; align-items: baseline; gap: calc(var(--sh-u) * 10); min-width: 0; }
+.ch-panel__kicker {
+  flex: none; font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 12)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ed-ink-3);
+}
+.ch-panel__name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 800; font-size: max(15px, calc(var(--sh-u) * 18)); line-height: 1.1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ed-ink);
+}
+.ch-panel__head .ed-btn { flex: none; height: max(30px, calc(var(--sh-u) * 34)); padding: 0 calc(var(--sh-u) * 12); }
+.ch-panel__body {
+  display: grid; gap: calc(var(--sh-u) * 12); padding: calc(var(--sh-u) * 14) calc(var(--sh-u) * 18) calc(var(--sh-u) * 6);
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ed-line-2) transparent;
+}
+.ch-panel__goal { margin: 0; font-size: max(14px, calc(var(--sh-u) * 16)); line-height: 1.4; color: var(--ed-ink); text-wrap: pretty; }
+
+/* the readout: the one figure that matters now, large and light in the medal's metal, its label under it; what it plays for and the clock beside it */
+.ch-read { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: calc(var(--sh-u) * 16); }
+.ch-read__fig { display: grid; justify-items: start; gap: calc(var(--sh-u) * 4); min-width: max(64px, calc(var(--sh-u) * 84)); }
+.ch-read__big {
+  font-weight: 700; font-size: max(34px, calc(var(--sh-u) * 46)); line-height: 0.9; font-stretch: var(--sh-stretch-hero); letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
+  color: var(--ed-ink); text-transform: uppercase;
+}
+.ch-read__big[data-tone="gold"] { color: var(--ch-gold); }
+.ch-read__big[data-tone="silver"] { color: var(--ch-silver); }
+.ch-read__big[data-tone="bronze"] { color: var(--ch-bronze); }
+.ch-read__big[data-tone="failed"] { color: var(--sh-defeat); }
+.ch-read__label, .ch-rung__state {
+  font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3);
+}
+.ch-read__side { display: grid; gap: calc(var(--sh-u) * 4); align-content: center; min-height: 100%; padding-left: calc(var(--sh-u) * 16); border-left: 1px solid var(--ed-line); }
+.ch-read__target { font-weight: 650; font-size: max(14px, calc(var(--sh-u) * 16)); line-height: 1.3; color: var(--ed-ink); }
+.ch-read__clock { font-size: max(12px, calc(var(--sh-u) * 13)); color: var(--ed-ink-2); font-variant-numeric: tabular-nums; }
+
+/* the ladder, gold at the top: tight rows on hairlines; earned rungs struck in their metal, the one played for edged in it, lost ones struck through in the quiet ink */
+.ch-ladder { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ed-line); }
+.ch-ladder > .ch-rung[data-tier="gold"] { order: 1; }
+.ch-ladder > .ch-rung[data-tier="silver"] { order: 2; }
+.ch-ladder > .ch-rung[data-tier="bronze"] { order: 3; }
+.ch-rung {
+  position: relative; display: grid; grid-template-columns: auto max-content minmax(0, 1fr) auto; align-items: center; column-gap: calc(var(--sh-u) * 10);
+  min-height: max(32px, calc(var(--sh-u) * 36)); padding: calc(var(--sh-u) * 4) calc(var(--sh-u) * 8); border-bottom: 1px solid var(--ed-line);
+}
+.ch-rung__mark { display: inline-flex; }
+.ch-rung__mark .ch-mark { width: max(18px, calc(var(--sh-u) * 22)); height: max(18px, calc(var(--sh-u) * 22)); }
+.ch-rung__text { display: contents; }
+.ch-rung__name {
+  min-width: max(64px, calc(var(--sh-u) * 74)); font-weight: 750; font-size: max(12px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ed-ink);
+}
+.ch-rung__line { min-width: 0; font-size: max(13px, calc(var(--sh-u) * 14)); line-height: 1.3; color: var(--ed-ink-2); }
+/* the state word at the end of the row, written by CSS from the row's state (the row's accessible name says it too) */
+.ch-rung::after { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 11)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.ch-rung[data-state="reached"]::after { content: "Earned"; color: var(--medal); }
+.ch-rung[data-target]::after { content: "In reach"; color: var(--medal); }
+.ch-rung[data-state="lost"]::after { content: "Lost"; color: var(--ed-ink-3); }
+.ch-rung[data-state="reached"] { background: color-mix(in srgb, var(--medal) 9%, transparent); }
+.ch-rung[data-state="reached"] .ch-rung__name { color: var(--medal); }
+.ch-rung[data-state="reached"] .ch-rung__line { color: var(--ed-ink); }
+.ch-rung[data-target] { box-shadow: inset 3px 0 0 var(--medal); }
+.ch-rung[data-target] .ch-rung__name { color: var(--medal); }
+.ch-rung[data-target] .ch-rung__line { color: var(--ed-ink); }
+.ch-rung[data-state="lost"] .ch-rung__name { color: var(--ed-ink-3); }
+.ch-rung[data-state="lost"] .ch-rung__line { color: var(--ed-ink-3); text-decoration: line-through 1px; text-decoration-color: color-mix(in srgb, var(--ed-ink-3) 70%, transparent); }
+/* a medal just earned: the row lights once in its metal and settles */
+.ch-rung[data-just] { animation: ch-earned 900ms var(--sh-ease); }
+@keyframes ch-earned { from { background: color-mix(in srgb, var(--medal) 34%, transparent); } }
+
+.ch-panel__foot { display: flex; align-items: center; padding: calc(var(--sh-u) * 4) calc(var(--sh-u) * 8) calc(var(--sh-u) * 8); }
+.ch-panel__foot .ed-btn { height: max(32px, calc(var(--sh-u) * 36)); padding: 0 calc(var(--sh-u) * 10); }
+
+/* the pill: the medal in play, the name, the figure and Show */
+.ch-pill {
+  display: flex; align-items: center; gap: calc(var(--sh-u) * 10); max-width: 100%; min-height: max(38px, calc(var(--sh-u) * 44)); padding: 0 calc(var(--sh-u) * 14) 0 calc(var(--sh-u) * 12);
+  color: var(--ed-ink); font: inherit; text-align: left; cursor: pointer; transition: background var(--sh-fast) var(--sh-ease);
+}
+.ch-pill:hover { background: var(--ed-panel-2); }
+.ch-pill__mark { display: inline-flex; flex: none; }
+.ch-pill__mark .ch-mark { width: max(16px, calc(var(--sh-u) * 20)); height: max(16px, calc(var(--sh-u) * 20)); }
+.ch-pill__name {
+  flex: none; font-weight: 750; font-size: max(12px, calc(var(--sh-u) * 13)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+}
+.ch-pill__state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+.ch-pill__state[data-tone="gold"] { color: var(--ch-gold); }
+.ch-pill__state[data-tone="silver"] { color: var(--ch-silver); }
+.ch-pill__state[data-tone="bronze"] { color: var(--ch-bronze); }
+.ch-pill__state[data-tone="failed"] { color: var(--sh-defeat); }
+.ch-pill__open {
+  flex: none; margin-left: calc(var(--sh-u) * 4); font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sh-accent-hi);
+}
+
+/* ── the result card: the panel's plate with the medal's metal along its top ── */
+.ch-result { border-top: max(3px, calc(var(--sh-u) * 3)) solid var(--medal, var(--sh-defeat)); }
+.ch-result[data-medal="none"] { --medal: var(--sh-defeat); }
+.ch-result__hero { display: flex; align-items: center; gap: calc(var(--sh-u) * 16); padding: calc(var(--sh-u) * 18) calc(var(--sh-u) * 18) calc(var(--sh-u) * 8); }
+.ch-result__mark { display: inline-flex; flex: none; animation: ch-medal 420ms var(--sh-ease) both; }
+.ch-result__mark .ch-mark { width: max(52px, calc(var(--sh-u) * 64)); height: max(52px, calc(var(--sh-u) * 64)); }
+.ch-result[data-medal="none"] .ch-result__mark .ch-mark { color: var(--sh-defeat); opacity: 0.75; }
+@keyframes ch-medal { from { opacity: 0; transform: scale(0.86); } }
+.ch-result__words { display: grid; gap: calc(var(--sh-u) * 6); min-width: 0; }
+.ch-result__medal {
+  font-weight: 800; font-size: max(40px, calc(var(--sh-u) * 60)); line-height: 0.9; font-stretch: var(--sh-stretch-hero); text-transform: uppercase; color: var(--medal, var(--ed-ink));
+}
+.ch-result__line { margin: 0; font-size: max(14px, calc(var(--sh-u) * 16)); line-height: 1.4; color: var(--ed-ink); }
+.ch-result__best { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--sh-u) * 8); margin: 0; padding: calc(var(--sh-u) * 4) calc(var(--sh-u) * 18) calc(var(--sh-u) * 12); font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-2); }
+.ch-result__bestlabel { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); }
+.ch-result .ch-ladder { margin: 0 calc(var(--sh-u) * 18); }
+.ch-result__actions { display: grid; gap: calc(var(--sh-u) * 6); padding: calc(var(--sh-u) * 16) calc(var(--sh-u) * 18) calc(var(--sh-u) * 10); }
+.ch-result__main { display: flex; gap: calc(var(--sh-u) * 8); }
+.ch-result__main > .ed-btn { flex: 1 1 0; min-width: 0; height: max(38px, calc(var(--sh-u) * 44)); padding: 0 calc(var(--sh-u) * 14); }
+.ch-result__main > .ed-btn--primary { font-weight: 700; }
+.ch-result__quiet { display: flex; flex-wrap: wrap; gap: calc(var(--sh-u) * 4); margin-left: calc(var(--sh-u) * -10); }
+.ch-result__quiet:empty { display: none; }
+.ch-result__quiet .ed-btn { height: max(32px, calc(var(--sh-u) * 36)); padding: 0 calc(var(--sh-u) * 10); }
+
+/* ── the list screen's cards ───────────────────────────────────────────────── */
+.ch-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--sh-u) * 14); margin: 0; padding: 0; list-style: none; }
+.ch-list__item { display: flex; min-width: 0; }
+.ch-card {
+  position: relative; flex: 1 1 auto; display: grid; grid-template-rows: auto auto auto 1fr auto; row-gap: calc(var(--sh-u) * 6); min-width: 0;
+  padding: calc(var(--sh-u) * 18) calc(var(--sh-u) * 20) calc(var(--sh-u) * 16); background: var(--ed-panel); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius);
+  transition: background var(--sh-fast) var(--sh-ease), border-color var(--sh-fast) var(--sh-ease);
+}
+/* the faction's band along the top, as the bar and the promotion cards wear it */
+.ch-card::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: max(3px, calc(var(--sh-u) * 4)); background: var(--band, var(--ed-line-2)); opacity: 0.9; border-radius: var(--ed-radius) var(--ed-radius) 0 0; }
+.ch-card:hover, .ch-card:focus-within { background: var(--ed-panel-2); border-color: var(--sh-rule-3); }
+.ch-card__top { display: flex; align-items: center; gap: calc(var(--sh-u) * 12); min-width: 0; }
+.ch-card__faction {
+  display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 7); color: var(--ed-ink-2); white-space: nowrap;
+  font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.ch-card__faction .sh-emblem { width: max(14px, calc(var(--sh-u) * 16)); height: max(14px, calc(var(--sh-u) * 16)); color: var(--faction); }
+/* the best medal sits over the card's hit area, so its own tooltip can be read */
+.ch-card__top .ch-chip { position: relative; z-index: 1; }
+.ch-card__name {
+  margin: calc(var(--sh-u) * 4) 0 0; font-weight: 800; font-size: max(24px, calc(var(--sh-u) * 34)); line-height: 1; font-stretch: var(--sh-stretch-display); letter-spacing: 0.01em;
+  text-transform: uppercase; color: var(--ed-ink); transition: color var(--sh-fast) var(--sh-ease);
+}
+.ch-card:hover .ch-card__name, .ch-card:focus-within .ch-card__name { color: #fff; }
+.ch-card__brief { margin: 0; font-size: max(14px, calc(var(--sh-u) * 16)); line-height: 1.4; color: var(--ed-ink); }
+.ch-card__meta { display: flex; flex-wrap: wrap; gap: calc(var(--sh-u) * 4) calc(var(--sh-u) * 14); margin: 0; font-size: max(13px, calc(var(--sh-u) * 14)); color: var(--ed-ink-2); }
+.ch-card__map { font-weight: 650; color: var(--ed-ink-2); }
+.ch-card__setup:not(:empty)::before { content: "·" / ""; margin-right: calc(var(--sh-u) * 14); color: var(--ed-ink-3); }
+.ch-card__foot { display: flex; align-items: flex-end; gap: calc(var(--sh-u) * 12); margin-top: calc(var(--sh-u) * 8); padding-top: calc(var(--sh-u) * 12); border-top: 1px solid var(--ed-line); }
+.ch-card__tiers { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: calc(var(--sh-u) * 6) calc(var(--sh-u) * 18); min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ch-tier { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: calc(var(--sh-u) * 7); align-items: center; }
+.ch-tier .ch-mark { grid-row: 1 / 3; width: max(16px, calc(var(--sh-u) * 20)); height: max(16px, calc(var(--sh-u) * 20)); }
+.ch-tier__name { font-weight: 700; font-size: max(11px, calc(var(--sh-u) * 11)); line-height: 1.2; font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); }
+.ch-tier__line { font-size: max(12px, calc(var(--sh-u) * 13)); line-height: 1.25; color: var(--ed-ink-2); white-space: nowrap; }
+.ch-tier[data-state="reached"] .ch-tier__name { color: var(--medal); }
+.ch-tier[data-state="reached"] .ch-tier__line { color: var(--ed-ink); }
+
+/* Play: quiet until its card is pointed at or focused, then the signal; its hit area is the whole card */
+.ch-card__play {
+  flex: none; display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 8); height: max(36px, calc(var(--sh-u) * 42)); padding: 0 calc(var(--sh-u) * 16); cursor: pointer;
+  background: var(--ed-panel-2); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); color: var(--ed-ink);
+  font-weight: 750; font-size: max(12px, calc(var(--sh-u) * 14)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  transition: background var(--sh-fast) var(--sh-ease), border-color var(--sh-fast) var(--sh-ease), color var(--sh-fast) var(--sh-ease);
+}
+.ch-card__play::after { content: ""; position: absolute; inset: 0; border-radius: var(--ed-radius); }
+.ch-card__playarrow { width: calc(var(--sh-u) * 7); height: calc(var(--sh-u) * 7); min-width: 6px; min-height: 6px; border: 0 solid currentColor; border-right-width: 2px; border-top-width: 2px; transform: rotate(45deg); margin-left: calc(var(--sh-u) * -2); }
+.ch-card:hover .ch-card__play, .ch-card__play:focus-visible { background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-accent-ink); }
+.ch-card__play:focus-visible { outline: none; }
+.ch-card:has(.ch-card__play:focus-visible) { outline: 2px solid var(--ed-focus); outline-offset: 2px; }
+
+/* the header's medal count */
+.ch-tally { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--sh-u) * 6) calc(var(--sh-u) * 16); margin: 0; font-size: max(13px, calc(var(--sh-u) * 15)); color: var(--ed-ink-2); }
+.ch-tally__item { display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 7); }
+.ch-tally__item .ch-mark { width: max(16px, calc(var(--sh-u) * 18)); height: max(16px, calc(var(--sh-u) * 18)); }
+.ch-tally__word { font-weight: 650; font-size: max(11px, calc(var(--sh-u) * 12)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; }
+.ch-tally__item b { font-weight: 800; font-size: max(15px, calc(var(--sh-u) * 18)); color: var(--ed-ink); font-variant-numeric: tabular-nums; }
+.ch-tally__of, .ch-tally__none { color: var(--ed-ink-3); }
+
+/* the list's own width decides its columns: a sheet narrower than two cards' foots (tiers beside Play) is one column, whatever the view is */
+.sh-chlist__grid { container-type: inline-size; }
+/* eight cards are taller than any window: they scroll between the header and Back, which stay put */
+.sh-chlist__grid {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ed-line-2) transparent;
+  padding: calc(var(--sh-u) * 14) calc(var(--sh-u) * 20);
+}
+@container (max-width: 720px) {
+  .ch-list { grid-template-columns: minmax(0, 1fr); }
+  .ch-card__foot { flex-direction: column; align-items: stretch; }
+  .ch-card__play { align-self: flex-end; }
+}
+
+/* ── narrow screens ────────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .ch-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ch-card { padding: 16px 16px 14px; }
+  .ch-card__name { font-size: 26px; }
+  /* the map over its setup, so a long setup never starts its line with the separator */
+  .ch-card__meta { flex-direction: column; }
+  .ch-card__setup:not(:empty)::before { content: none; }
+  /* the tiers take the row, Play sits under them at the right of every card alike */
+  .ch-card__foot { flex-direction: column; align-items: stretch; }
+  .ch-card__play { align-self: flex-end; }
+}
+/* a phone held upright: the panel runs the width of the view, as the coach does */
+@media (max-width: 480px) {
+  .ch-panel, .ch-panel[data-view="result"] { right: calc(var(--sh-u) * 16); width: auto; }
+  .ch-panel[data-view="pill"] { right: auto; }
+  .ch-pill__name { display: none; }
+  .ch-result__actions .ed-btn--primary { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-panel__plate, .ch-pill, .ch-result__mark, .ch-rung[data-just] { animation: none; }
+  .ch-card, .ch-card__name, .ch-card__play, .ch-pill { transition: none; }
+}

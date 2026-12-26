@@ -1,0 +1,205 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.kiln.flint-rough-field-airstrip",
+  "description": "FI-6b-7 proof (the Flint's rough field, docs/components/rough-field.md). The same sortie as flint-rough-field, but an Airstrip stands 450 away (inside 1500): the Flint goes home and lands there as before, not in the open, and reloads in the Airstrip's normal time. Fails when the rough field takes over although a slot is in reach (the Flint stands in the open: altitude 0 away from the Airstrip). Pad flight (2026-12-14): the Flint reaches its pad column at about tick 362, turns on the spot to the pad's heading, comes down onto it and lands at 454 (parked at 455; it was 384 and 432 on the first airfield points of 2026-12-14), so the landing window (0..450) is now 0..520, the same 66 ticks of slack after the landing as before. The second sortie fires at ticks 738 to 762, inside the window 686..885 (the empty window before it still ends at 685).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "jet",
+      "template": "u2050.Flint",
+      "owner": "a",
+      "pos": [
+        800,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Hideout",
+      "owner": "b",
+      "pos": [
+        1700,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.Airstrip",
+      "owner": "a",
+      "pos": [
+        900,
+        1900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 400,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "jet",
+      "near": [
+        900,
+        1900
+      ],
+      "within": 150,
+      "byTick": 600
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "where": {
+        "aircraft": "jet"
+      },
+      "minTick": 0,
+      "maxTick": 520,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 0,
+      "maxTick": 300,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 301,
+      "maxTick": 685,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 686,
+      "maxTick": 885,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "53969f38",
+      "1610cf16",
+      "d3ad7a69",
+      "ee1ce5af",
+      "dd530c84",
+      "e61a3a53",
+      "c0eb626d",
+      "53a775af",
+      "75883d11",
+      "018220fd",
+      "94f22044",
+      "68f5549b",
+      "928c3ebf",
+      "c71c55b8",
+      "d95b4e30",
+      "e9e69d2c",
+      "f98db0ec",
+      "718c5f6d",
+      "aabf159f",
+      "d7425b8f",
+      "c040688b",
+      "c4716622",
+      "0df6bd34",
+      "df2ed42f",
+      "24a7db44",
+      "135529de",
+      "b2bba314",
+      "0d05ba1d",
+      "861dccdb",
+      "2547cf43",
+      "7563f2fd",
+      "5c89d5be",
+      "de022151",
+      "8388cc59",
+      "39393416",
+      "c72c7281",
+      "1b0890f0",
+      "96df3807",
+      "f5b77b71",
+      "cd46f2bb"
+    ]
+  }
+}

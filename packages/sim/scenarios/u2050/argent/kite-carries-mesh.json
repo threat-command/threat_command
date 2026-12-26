@@ -1,0 +1,203 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.argent.kite-carries-mesh",
+  "description": "Argent Kite, the Mesh one hop past a pylon. The Hub is at (600,500), a Relay Pylon at (980,500) (380 from the Hub, joined). Kite 1 at (1350,500) is 750 from the Hub but 370 from the pylon: it joins through the pylon, so the Longbow under it at (1350,620) has the Mesh range bonus (range 497.5 against a Depot at gap 461) and fires where it stands. Kite 2 at (1700,500) is 350 from Kite 1 and 720 from the pylon: a Kite does not join through a Kite, so the Longbow under it at (1700,620) has no bonus (range 397.5) and has to drive in before its first shot. At tick 200 the pylon dies: Kite 1 has nothing to join through, and the Longbow under it loses the bonus and drives in too. Fails when the Kite does not join through a pylon, when a Kite joins through a Kite, or when the bonus survives the pylon.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "pylon",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        980,
+        500
+      ]
+    },
+    {
+      "ref": "kite1",
+      "template": "u2050.Kite",
+      "owner": "a",
+      "pos": [
+        1350,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "kite2",
+      "template": "u2050.Kite",
+      "owner": "a",
+      "pos": [
+        1700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "longbow1",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        1350,
+        620
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "longbow2",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        1700,
+        620
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1350,
+        1153
+      ]
+    },
+    {
+      "ref": "depot2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1700,
+        1153
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow1"
+      ],
+      "target": "depot1"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow2"
+      ],
+      "target": "depot2"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "pylon"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow1"
+      },
+      "minTick": 0,
+      "maxTick": 40,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow2"
+      },
+      "minTick": 0,
+      "maxTick": 40,
+      "count": 0
+    },
+    {
+      "check": "travel",
+      "ref": "longbow2",
+      "fromTick": 0,
+      "toTick": 190,
+      "atLeast": 30
+    },
+    {
+      "check": "travel",
+      "ref": "longbow1",
+      "fromTick": 201,
+      "atLeast": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c8cff75c",
+      "41075b05",
+      "aafc482a",
+      "9841282a",
+      "f10c458c",
+      "194ead79",
+      "604937c8",
+      "a0be627f",
+      "dc787e79",
+      "6ea7c90f",
+      "fb3bec92",
+      "4cafdf7e",
+      "c214168e",
+      "a0d7d003",
+      "866c1ec7",
+      "e9fbffb7"
+    ]
+  }
+}

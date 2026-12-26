@@ -1,0 +1,119 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.hive-empty",
+  "description": "FI-6b-1 proof (the Hive is not built full): a Kiln Hive and a Kiln Levy stand together; at tick 5 the Levy is ordered into the Hive. BASIS (docs/plans/2050-faction-identity.md section 7): the Hive no longer starts with eight Levies inside, and is still a carrier. The Hive holds no one at tick 20 (before the Levy has walked to it) and exactly one occupant at tick 300. Fails when the Hive is built with its eight Levies again (it holds eight at tick 20).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 61,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hive",
+      "template": "u2050.Hive",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        540,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "lv"
+      ],
+      "target": "hive"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "hive",
+      "count": 0,
+      "atTick": 20
+    },
+    {
+      "check": "contained",
+      "ref": "lv",
+      "in": "hive",
+      "atTick": 300
+    },
+    {
+      "check": "garrison",
+      "ref": "hive",
+      "count": 1,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5f0b03f3",
+      "2998a99c",
+      "2177118e",
+      "0b2df8ae",
+      "b802409f",
+      "12a98cce",
+      "385dfe1b",
+      "b8e25669",
+      "1d2b53b4",
+      "8b3b9cb3"
+    ]
+  }
+}

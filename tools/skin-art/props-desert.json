@@ -1,0 +1,30 @@
+{
+  "note": "Desert plants for Brightmesa (docs/plans/hero-maps.md; map-props-art.md 2 and 7): a dry sage shrub built by the tree builder's 'dry' species from the same CC0 leaf scan as BushLow and BushTall (ambientCG LeafSet024, docs/licensing.md), graded to grey sage. Paths are relative to this file. Partial pack: merges over u2050-props in the release.",
+  "work": "../../.scratch/props/work-desert",
+  "build": "../../.scratch/props/build-desert",
+  "pack": "../../.scratch/props/candidates-desert/u2050-props-desert",
+  "pack_id": "u2050.props-desert",
+  "families": {
+    "desert": { "label": "desert plants", "max": 2048 }
+  },
+  "downloads": {
+    "acg_leafset024": { "url": "https://ambientcg.com/get?file=LeafSet024_1K-PNG.zip", "name": "LeafSet024_1K-PNG.zip", "source": "ambientcg:LeafSet024", "members": ["_Color.png", "_Opacity.png", "_NormalGL.png"] }
+  },
+  "props": [
+    {
+      "name": "BushDry",
+      "family": "desert",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "dry",
+      "class": "bush",
+      "bounds": [18, 18, 10],
+      "budget": [0, 1500],
+      "inputs": { "leaf": "acg_leafset024" },
+      "variants": [
+        { "seed": 6, "height": 9, "radius": 8.2, "cards": 95 },
+        { "seed": 16, "height": 8, "radius": 7.8, "cards": 85 }
+      ]
+    }
+  ]
+}

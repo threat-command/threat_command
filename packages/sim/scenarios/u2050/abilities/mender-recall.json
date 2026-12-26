@@ -1,0 +1,239 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.abilities.mender-recall",
+  "description": "FI-6a-8 proof (the Argent Mender's Recall, docs/components/recall-projector.md): two Wardens (w1, w2) climb into a Mender (m) at (700,500) and an own Muster Point (mp) stands at (200,500), 500 away. At tick 1400, after the 45 second reload, the Mender is told to Recall: both Wardens are put out of it and stand within 110 of the Muster Point's exit, two `teleported` events are told in ticks 1400..1405, and the Mender is left empty. BASIS: the Recall is a no-target special power (carries nobody, no Muster Point or no room is refused invalidTarget and starts no reload); the riders are released and placed at the exit by the same move the Wraith's Blink makes. Fails when the Mender has no recall component: the press does nothing and the Wardens stay aboard. A checkpoint taken at tick 1402, just after the move, conforms.",
+  "seed": 61,
+  "objects": [
+    {
+      "ref": "mp",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        200,
+        500
+      ]
+    },
+    {
+      "ref": "m",
+      "template": "u2050.Mender",
+      "owner": "a",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        480
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        492
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "w1"
+      ],
+      "target": "m"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "w2"
+      ],
+      "target": "m"
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "m"
+      ],
+      "power": "u2050.Ability_MenderRecall"
+    }
+  ],
+  "run": {
+    "maxTicks": 1700
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "w1",
+      "in": "m",
+      "is": true,
+      "atTick": 1390
+    },
+    {
+      "check": "contained",
+      "ref": "w2",
+      "in": "m",
+      "is": true,
+      "atTick": 1390
+    },
+    {
+      "check": "contained",
+      "ref": "w1",
+      "in": "m",
+      "is": false,
+      "atTick": 1405
+    },
+    {
+      "check": "contained",
+      "ref": "w2",
+      "in": "m",
+      "is": false,
+      "atTick": 1405
+    },
+    {
+      "check": "position",
+      "ref": "w1",
+      "near": [
+        200,
+        500
+      ],
+      "within": 110,
+      "byTick": 1405
+    },
+    {
+      "check": "position",
+      "ref": "w2",
+      "near": [
+        200,
+        500
+      ],
+      "within": 110,
+      "byTick": 1405
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 2,
+      "minTick": 1400,
+      "maxTick": 1405
+    },
+    {
+      "check": "event",
+      "type": "teleported",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b4fd2858",
+      "6a03e0ed",
+      "b313752e",
+      "b1a96f97",
+      "e5b75eaf",
+      "e33e490d",
+      "a0869268",
+      "621ea419",
+      "10db61b8",
+      "d6e46650",
+      "0d527e40",
+      "21c31e08",
+      "427e374a",
+      "3471f7da",
+      "102624c9",
+      "aeb490cd",
+      "5cad972c",
+      "b0035570",
+      "f0579f51",
+      "4b27ce3e",
+      "b98e3e13",
+      "7ae9ee74",
+      "93930b85",
+      "93ee391a",
+      "1ba45bdf",
+      "0a389109",
+      "af82fc7c",
+      "eb665cf7",
+      "152cd770",
+      "aa877faf",
+      "d1060b21",
+      "08321e84",
+      "edaf60d1",
+      "d4de4ea8",
+      "707339eb",
+      "283780f2",
+      "01e56366",
+      "6668cfd5",
+      "868be9cd",
+      "fca736c0",
+      "cd6fafb0",
+      "0e5bb603",
+      "83c13502",
+      "ec9d5e07",
+      "ce10856f",
+      "82c870c6",
+      "150a5d3d",
+      "b4e9060d",
+      "3d242907",
+      "2038e0a7",
+      "c40b75b3",
+      "06655726",
+      "a1385e21",
+      "8d2260e8",
+      "a2095201",
+      "ac0e5dca"
+    ]
+  }
+}

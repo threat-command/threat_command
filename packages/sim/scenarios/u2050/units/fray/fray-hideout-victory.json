@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-hideout-victory",
+  "description": "FI-6c-13b proof (a packed Hideout keeps its owner in the game, docs/components/pack-unpack.md and victory.md). Fray has one structure, a Hideout, and packs it at tick 5: from tick 185 the only thing Fray has that counts is the Caravan, and nothing ends the game while it stands (no gameOver before tick 600). A debug kill at tick 600 removes the Caravan and Fray is defeated then (playerDefeated). Fails when the Caravan does not count for victory: Fray is defeated as soon as the Hideout is gone.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 133,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Hideout",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0,
+      "maxTick": 599
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1,
+      "minTick": 600
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 0,
+      "maxTick": 599
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 1,
+      "minTick": 600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9024df54",
+      "07348050",
+      "83ef2f56",
+      "3bcf66a4",
+      "9799a7b2",
+      "9e60a930",
+      "4de9e5a8",
+      "07bddbc2",
+      "d518af4b",
+      "bbf1559f",
+      "87f5263b",
+      "30f83bb5",
+      "fa08bfb1",
+      "945e435d",
+      "67819441",
+      "c8e349d5",
+      "870a86ce",
+      "2990c060",
+      "af50de6b",
+      "50e50946",
+      "1da7fd0a",
+      "6956699a",
+      "699c69c2",
+      "d3592479",
+      "b886e813",
+      "e3dd3847",
+      "140e6bfd",
+      "ec244a83",
+      "5866d139",
+      "40523ce7"
+    ]
+  }
+}

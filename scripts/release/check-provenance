@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+// check-provenance: every binary asset in the tree has a provenance entry, none is "open"; "pending" warns.
+//
+//   scripts/release/check-provenance <dir>
+// Exit: 0 clean, 1 a hit, 2 could not run.
+
+import { checkProvenance } from './lib/provenance-gate.mjs';
+import { parseArgs } from './lib/args.mjs';
+import { errorResult, exitCodeFor, printResult } from './lib/report.mjs';
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help || opts.positional.length !== 1) {
+    process.stdout.write('usage: check-provenance <dir>\n');
+    return opts.help ? 0 : 2;
+  }
+  const result = await checkProvenance(opts.positional[0]);
+  printResult(result);
+  return exitCodeFor([result]);
+}
+
+main().then(
+  (code) => { process.exitCode = code; },
+  (err) => {
+    printResult(errorResult('provenance', err));
+    process.exitCode = 2;
+  },
+);

@@ -1,0 +1,1088 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.jack-witness-marrowdyke",
+  "description": "Five Fingers witness (campaign 2.1: the Jack's Override on the real Marrowdyke map, with the Null Directive and Kiln AIs running). Fray (a) is scripted, no AI. Four Jacks turn Null Directive machines in separate groups (a Stalker, a Ripper, a Stalker, an Auger and a Lien: two machine types each side of the kind split). Cycle 1 (1400): j1 takes m1 and orders it to a point and onto Kiln's wall kr; j2 takes m2 (Ripper) onto kr2; j3 takes m3, which is killed by debug.kill at 1800; j4 takes m4. At 2300 they revert: each is Null Directive's again, and Null orders each back to its post (not stuck). Cycle 2 (2800, after the 45 second reload): all four Jacks re-Jack, j3 taking a fresh Lien (m5) after its machine died. Cycle 3 (4300) repeats it. Kiln's Levies carry no `machine` kind, so a Jack cannot turn them, and Kiln's walls stand in for its targets, owned by a Kiln player without an AI (w) so the AIs' home defence does not send armies to kill the held machines: the Kiln machine question is in the report, not here. Fails when a turn is early or never ends, a held machine ignores its move or attack, a reverted machine ignores its owner's order, or a Jack refuses its reload or its next press.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 91,
+  "map": {
+    "ref": "u2050.marrowdyke",
+    "logicHash": "d2605455fa46c4a5052f53e66565c049c9727d60147b0e41103f67374919b733"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c",
+        "w"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 10000,
+      "enemies": [
+        "a",
+        "c",
+        "w"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "enemies": [
+        "a",
+        "b"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "w",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "g",
+      "faction": "u2050.FactionArgent",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fh",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "j1",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        1080,
+        880
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "j2",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        1080,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "j3",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        1080,
+        2100
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "j4",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        1080,
+        2400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bcore",
+      "template": "u2050.Core",
+      "owner": "b",
+      "pos": [
+        4000,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m1",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        1200,
+        900
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Ripper",
+      "owner": "b",
+      "pos": [
+        1200,
+        1600
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m3",
+      "template": "u2050.Stalker",
+      "owner": "b",
+      "pos": [
+        1200,
+        2100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m4",
+      "template": "u2050.Auger",
+      "owner": "b",
+      "pos": [
+        1200,
+        2400
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "m5",
+      "template": "u2050.Lien",
+      "owner": "b",
+      "pos": [
+        1160,
+        2230
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "kcb",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        800,
+        4000
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "kr",
+      "template": "u2050.KilnWall",
+      "owner": "w",
+      "pos": [
+        1420,
+        900
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "kr2",
+      "template": "u2050.KilnWall",
+      "owner": "w",
+      "pos": [
+        1420,
+        1500
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j1"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m1"
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j2"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m2"
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j3"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m3"
+    },
+    {
+      "tick": 1400,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j4"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m4"
+    },
+    {
+      "tick": 1500,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m1"
+      ],
+      "to": [
+        1150,
+        960
+      ]
+    },
+    {
+      "tick": 1500,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m2"
+      ],
+      "to": [
+        1150,
+        1660
+      ]
+    },
+    {
+      "tick": 1600,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "m1"
+      ],
+      "target": "kr"
+    },
+    {
+      "tick": 1800,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "m3"
+      ]
+    },
+    {
+      "tick": 2450,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m1"
+      ],
+      "to": [
+        1240,
+        960
+      ]
+    },
+    {
+      "tick": 2450,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m2"
+      ],
+      "to": [
+        1200,
+        1600
+      ]
+    },
+    {
+      "tick": 2450,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m4"
+      ],
+      "to": [
+        1200,
+        2400
+      ]
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j1"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m1"
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j2"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m2"
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j3"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m5"
+    },
+    {
+      "tick": 2800,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j4"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m4"
+    },
+    {
+      "tick": 2900,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "m1"
+      ],
+      "target": "kr"
+    },
+    {
+      "tick": 3800,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m1"
+      ],
+      "to": [
+        1200,
+        900
+      ]
+    },
+    {
+      "tick": 3800,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m2"
+      ],
+      "to": [
+        1200,
+        1600
+      ]
+    },
+    {
+      "tick": 3800,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m4"
+      ],
+      "to": [
+        1200,
+        2400
+      ]
+    },
+    {
+      "tick": 3800,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m5"
+      ],
+      "to": [
+        1160,
+        2230
+      ]
+    },
+    {
+      "tick": 4300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j1"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m1"
+    },
+    {
+      "tick": 4300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j2"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m2"
+    },
+    {
+      "tick": 4300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j3"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m5"
+    },
+    {
+      "tick": 4300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "j4"
+      ],
+      "power": "u2050.Ability_JackJackOverride",
+      "target": "m4"
+    },
+    {
+      "tick": 4400,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m1"
+      ],
+      "to": [
+        1100,
+        1000
+      ]
+    },
+    {
+      "tick": 4500,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "m1"
+      ],
+      "target": "kr"
+    }
+  ],
+  "run": {
+    "maxTicks": 5400
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "b",
+      "atTick": 1390
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "a",
+      "atTick": 1450
+    },
+    {
+      "check": "position",
+      "ref": "m1",
+      "near": [
+        1150,
+        960
+      ],
+      "within": 40,
+      "byTick": 1850
+    },
+    {
+      "check": "object",
+      "ref": "kr",
+      "field": "health",
+      "max": 1000000,
+      "atTick": 1850
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "a",
+      "atTick": 2290
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "b",
+      "atTick": 2400
+    },
+    {
+      "check": "position",
+      "ref": "m1",
+      "near": [
+        1240,
+        960
+      ],
+      "within": 40,
+      "byTick": 2700
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "a",
+      "atTick": 1450
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "b",
+      "atTick": 2400
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "a",
+      "atTick": 1450
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "b",
+      "atTick": 2400
+    },
+    {
+      "check": "owner",
+      "ref": "m3",
+      "is": "a",
+      "atTick": 1450
+    },
+    {
+      "check": "alive",
+      "ref": "m3",
+      "is": false,
+      "atTick": 1900
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "a",
+      "atTick": 2850
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "a",
+      "atTick": 2850
+    },
+    {
+      "check": "owner",
+      "ref": "m5",
+      "is": "a",
+      "atTick": 2850
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "a",
+      "atTick": 2850
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "b",
+      "atTick": 3800
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "b",
+      "atTick": 3800
+    },
+    {
+      "check": "owner",
+      "ref": "m5",
+      "is": "b",
+      "atTick": 3800
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "b",
+      "atTick": 3800
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "a",
+      "atTick": 4350
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "a",
+      "atTick": 4350
+    },
+    {
+      "check": "owner",
+      "ref": "m5",
+      "is": "a",
+      "atTick": 4350
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "a",
+      "atTick": 4350
+    },
+    {
+      "check": "position",
+      "ref": "m1",
+      "near": [
+        1100,
+        1000
+      ],
+      "within": 40,
+      "byTick": 4800
+    },
+    {
+      "check": "owner",
+      "ref": "m1",
+      "is": "b",
+      "atTick": 5300
+    },
+    {
+      "check": "owner",
+      "ref": "m2",
+      "is": "b",
+      "atTick": 5300
+    },
+    {
+      "check": "owner",
+      "ref": "m5",
+      "is": "b",
+      "atTick": 5300
+    },
+    {
+      "check": "owner",
+      "ref": "m4",
+      "is": "b",
+      "atTick": 5300
+    },
+    {
+      "check": "alive",
+      "ref": "j1"
+    },
+    {
+      "check": "alive",
+      "ref": "j2"
+    },
+    {
+      "check": "alive",
+      "ref": "j3"
+    },
+    {
+      "check": "alive",
+      "ref": "j4"
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 12,
+      "where": {
+        "power": "u2050.Ability_JackJackOverride"
+      }
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "m2",
+      "near": [
+        1150,
+        1660
+      ],
+      "within": 40,
+      "byTick": 1850
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fcf0eb5e",
+      "85e654d0",
+      "0df8e787",
+      "c9021e98",
+      "cef9ae4e",
+      "87e31610",
+      "4844ae24",
+      "e2eb8cb1",
+      "d3555268",
+      "9e57e66f",
+      "830853a3",
+      "6d4c2e21",
+      "fdaeffc0",
+      "63e06aaa",
+      "d410fbb3",
+      "6b9f6428",
+      "54b3f4ce",
+      "43eb49e9",
+      "185acd54",
+      "4c80fb52",
+      "c0052eb5",
+      "5dd15520",
+      "aa53c8e4",
+      "f335c297",
+      "81d79b7e",
+      "0089d1fc",
+      "5b6ef15b",
+      "154febc6",
+      "33763665",
+      "367def73",
+      "0555dbba",
+      "65df9b4d",
+      "ec3066e5",
+      "b7002677",
+      "cdbe34af",
+      "708fa0f9",
+      "ec50caad",
+      "72d3ef52",
+      "9f132110",
+      "81f463d3",
+      "179ef21a",
+      "cf57488a",
+      "5f6cba96",
+      "2fa2249b",
+      "820b30ff",
+      "100c05ef",
+      "d86c81ce",
+      "aa7b1b83",
+      "e58b8fc6",
+      "5aefe10e",
+      "57f2440a",
+      "8b9a553c",
+      "556d0ba6",
+      "ac60860e",
+      "a3f8ba68",
+      "ce9acfd9",
+      "fef47f1a",
+      "591bf6c6",
+      "e0f67b8d",
+      "aa4f2c44",
+      "e1b0bca2",
+      "855182e9",
+      "f0d18b80",
+      "3762e171",
+      "4355fb92",
+      "4e1207ec",
+      "1dc92e66",
+      "acfdb04f",
+      "209f0a6e",
+      "47e5778a",
+      "c5ffd63d",
+      "754042f7",
+      "e7280e48",
+      "390cc2d0",
+      "127dd104",
+      "425460a0",
+      "3237ecf5",
+      "2b196164",
+      "60474876",
+      "f24236d3",
+      "e5cb1142",
+      "76d9de61",
+      "802e1a70",
+      "37c7ec13",
+      "7e3b7cd4",
+      "3afc2a17",
+      "cffc377e",
+      "607ec44e",
+      "4ea8501e",
+      "701f28ae",
+      "54f574b1",
+      "324bd7e0",
+      "58613404",
+      "50b33242",
+      "439e66da",
+      "88ac5642",
+      "d403bca0",
+      "20049614",
+      "ec047c62",
+      "52052290",
+      "9a17d666",
+      "1e70c592",
+      "16a04b4f",
+      "17b4cf4a",
+      "1b1ec96a",
+      "b64becff",
+      "6a1faaca",
+      "46de766d",
+      "48d01c25",
+      "a273e8d7",
+      "7d3e768d",
+      "83871f7c",
+      "c0317655",
+      "64f31b0e",
+      "cb171ded",
+      "4c9adce2",
+      "dc3ef1b3",
+      "ce7c05ad",
+      "893958f0",
+      "b1ee9881",
+      "745b1a1d",
+      "824908e0",
+      "8578d45a",
+      "2f4bbaee",
+      "a28e9e0e",
+      "566bfb80",
+      "42e2163c",
+      "0fdc73ee",
+      "e332fed8",
+      "fb4f69e2",
+      "e5ed7452",
+      "117f6f49",
+      "18d2e34f",
+      "8bdf69a4",
+      "68c2990c",
+      "3e9ba444",
+      "fb330be7",
+      "08674d72",
+      "d5ee7572",
+      "f1acbd35",
+      "d2f5ccae",
+      "7257e897",
+      "80e5c747",
+      "48c6f271",
+      "0f3912df",
+      "b14ad6f4",
+      "85592823",
+      "f2611fd0",
+      "3909afb5",
+      "306a3c91",
+      "823d9874",
+      "a51e8891",
+      "a9880129",
+      "9b2d12dc",
+      "29fc045d",
+      "8a18d0f2",
+      "e8617afd",
+      "d09d5bf2",
+      "bf6d8bbb",
+      "dfe0dc24",
+      "4d3dba20",
+      "278f507b",
+      "8abb19ef",
+      "e51c3304",
+      "9ca9f84f",
+      "5265dab5",
+      "22ecb14d",
+      "81bb50cd",
+      "c1e16e29",
+      "0f32c6f5",
+      "c9382b60",
+      "5b3aac6a",
+      "b490c7ec",
+      "1c9560ec",
+      "291990b6",
+      "e5b6ec0b",
+      "3b2f6c97",
+      "1cbfa65f",
+      "2f77f178",
+      "12393d00"
+    ],
+    "controllers": [
+      "67166947",
+      "17c8fcaf",
+      "a695731a",
+      "687d8037",
+      "17f5e6a5",
+      "910a8828",
+      "2984f6cf",
+      "b474f4ad",
+      "be488bd9",
+      "bbda8244",
+      "475d7c6d",
+      "7a7c6105",
+      "07f52dd6",
+      "bcc709d8",
+      "e6f9c67a",
+      "a147c64f",
+      "665eff41",
+      "d16f8578",
+      "1c9bf205",
+      "16fac65b",
+      "a89e00e2",
+      "add2dace",
+      "3f72f510",
+      "66260338",
+      "523954a0",
+      "7e36cd02",
+      "015c9517",
+      "aafb2c6c",
+      "77c928e7",
+      "ece83813",
+      "1241c5ef",
+      "1bd2d1c5",
+      "2c9196a5",
+      "9d54874f",
+      "39aa9796",
+      "0966b805",
+      "955078bf",
+      "b8c58f3c",
+      "a09cb207",
+      "9cfb89b5",
+      "f7448534",
+      "ed1c290e",
+      "0d462b8b",
+      "4b353d60",
+      "f316bc4f",
+      "849a16ca",
+      "8b70b88b",
+      "5934986c",
+      "57f66c09",
+      "fee836d7",
+      "9fbdc80e",
+      "904aa280",
+      "2a4a487d",
+      "016364b5",
+      "67fdcab3",
+      "7456da03",
+      "238253a1",
+      "8f71d029",
+      "85e4a104",
+      "6fbab2c7",
+      "5d44808b",
+      "8a6ff4e1",
+      "882f0576",
+      "eef4e59a",
+      "824f0a7f",
+      "80f4e65f",
+      "429eb119",
+      "c0618e87",
+      "0bf23ad2",
+      "2a94b39e",
+      "232ecb7f",
+      "84ae6e89",
+      "200bf153",
+      "0eeb587e",
+      "023e4115",
+      "d40ca6dc",
+      "5aa8632a",
+      "cf0d55e1",
+      "f7564557",
+      "1e18f56a",
+      "20534890",
+      "c7222c08",
+      "f66dd4c0",
+      "06d54a94",
+      "f06114e9",
+      "e1ad05df",
+      "2ac7061b",
+      "ff663567",
+      "87395297",
+      "40bd4495",
+      "a8c1535e",
+      "f380b163",
+      "84966a30",
+      "4ac14a1e",
+      "f7183544",
+      "b25e4ade",
+      "2b2a3189",
+      "4a0146f3",
+      "27c63a3a",
+      "ba84d46c",
+      "68b13fd4",
+      "e7609b8d",
+      "58a003de",
+      "c1344137",
+      "7b630167",
+      "dafa5812",
+      "202cb424",
+      "8d353efe",
+      "b9fc8d5a",
+      "5b1415bf",
+      "d619da03",
+      "3e513c47",
+      "1042d682",
+      "14758c45",
+      "09dd082c",
+      "2131d546",
+      "070f9cfc",
+      "fbb16508",
+      "8f6b5197",
+      "dc91cfad",
+      "32c9b8b1",
+      "79af36bf",
+      "c781d149",
+      "3eada461",
+      "9210f357",
+      "003b4636",
+      "8f523128",
+      "2773c022",
+      "823b61df",
+      "407eb88f",
+      "01c59b7d",
+      "4d6b7ae6",
+      "fdd90a7d",
+      "c4e1e995",
+      "e05c7677",
+      "ae3d75cc",
+      "617f5e4d",
+      "09b71204",
+      "ad783aff",
+      "1f5c35ff",
+      "27ff3b62",
+      "327741c4",
+      "ac473652",
+      "e85c44f9",
+      "2acc55b8",
+      "c09abde2",
+      "317999d3",
+      "92a7620f",
+      "a637eb11",
+      "388e6d5e",
+      "da2f5106",
+      "51e8d073",
+      "d4289834",
+      "46e08720",
+      "69cc7bd6",
+      "c8230d41",
+      "d0be8d8c",
+      "1ec507aa",
+      "af94d3ef",
+      "a73d259f",
+      "9dd4b5b0",
+      "19d435c6",
+      "50413b56",
+      "cc9b42dc",
+      "fc16ac0f",
+      "5d0cedf5",
+      "c7148d08",
+      "6f515067",
+      "7f8fddf7",
+      "844be34e",
+      "fd27c506",
+      "83109cb1",
+      "74f52144",
+      "ba751455",
+      "77265528",
+      "547fa4d0",
+      "71489acf",
+      "c43c45b3",
+      "a1915f4d",
+      "858dd3ea"
+    ]
+  }
+}

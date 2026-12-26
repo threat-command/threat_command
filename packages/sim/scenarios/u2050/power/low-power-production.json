@@ -1,0 +1,297 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.low-power-production",
+  "description": "Low power proof (report 20261025-190334, production): two identical Argent bases, each a Foundry, Ops Center, Flight Deck, Muster Point and Depot (they draw 2+2+2+1+1 = 8 power). Base a has one Fusion Plant (6): supply ratio 0.75, so the production rate is 0.75 (EA Energy::getEnergySupplyRatio and ThingTemplate::calcTimeToBuild: rate = 1 - (1 - ratio) * LowEnergyPenaltyModifier, kept between MinLowEnergyProductionSpeed 0.5 and, while short of power, MaxLowEnergyProductionSpeed 0.8). Base b has a second plant (12 against 8) and builds at full speed. Both train a Sabre (420 ticks of build time) at tick 1: b's is made after 480 ticks (420 + the 60 ticks the unit takes to leave the factory), a's after 620 (420 / 0.75 = 560, +60): the underpowered base builds a third slower. Fails when the low-power penalty is not applied (a's Sabre comes out with b's).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 5000,
+      "enemies": []
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 5000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "afd",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        300,
+        200
+      ]
+    },
+    {
+      "ref": "aop",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        500,
+        200
+      ]
+    },
+    {
+      "ref": "afl",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        700,
+        200
+      ]
+    },
+    {
+      "ref": "amp",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        900,
+        200
+      ]
+    },
+    {
+      "ref": "adp",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        1100,
+        200
+      ]
+    },
+    {
+      "ref": "apw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        200
+      ]
+    },
+    {
+      "ref": "bfd",
+      "template": "u2050.Foundry",
+      "owner": "b",
+      "pos": [
+        300,
+        800
+      ]
+    },
+    {
+      "ref": "bop",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        500,
+        800
+      ]
+    },
+    {
+      "ref": "bfl",
+      "template": "u2050.FlightDeck",
+      "owner": "b",
+      "pos": [
+        700,
+        800
+      ]
+    },
+    {
+      "ref": "bmp",
+      "template": "u2050.MusterPoint",
+      "owner": "b",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "bdp",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1100,
+        800
+      ]
+    },
+    {
+      "ref": "bpw",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        100,
+        800
+      ]
+    },
+    {
+      "ref": "bp2",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        100,
+        950
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "afd"
+      ],
+      "template": "u2050.Sabre",
+      "as": "sa"
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "train",
+      "objects": [
+        "bfd"
+      ],
+      "template": "u2050.Sabre",
+      "as": "sb"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 10
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 10
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted",
+        "where": {
+          "producer": "bfd"
+        }
+      },
+      "to": {
+        "event": "unitProduced",
+        "where": {
+          "producer": "bfd"
+        }
+      },
+      "min": 480,
+      "max": 480
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted",
+        "where": {
+          "producer": "afd"
+        }
+      },
+      "to": {
+        "event": "unitProduced",
+        "where": {
+          "producer": "afd"
+        }
+      },
+      "min": 620,
+      "max": 620
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Sabre",
+      "min": 1,
+      "max": 1,
+      "atTick": 482
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Sabre",
+      "min": 0,
+      "max": 0,
+      "atTick": 620
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Sabre",
+      "min": 1,
+      "max": 1,
+      "atTick": 622
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "abbf757d",
+      "eac53bdc",
+      "940f02ac",
+      "d1a82f20",
+      "f942634f",
+      "02fe0a00",
+      "f7ee0a52",
+      "9440a11c",
+      "07e5a025",
+      "68e03f00",
+      "bb9b63db",
+      "460f4ef7",
+      "02869e76",
+      "e1b77052",
+      "a0cb3e19",
+      "ee906d4e",
+      "0aa937ee",
+      "2d3350ce",
+      "dca4a2ad",
+      "7a977e99",
+      "29372209",
+      "78f95a41",
+      "ea83f022",
+      "d17348d8",
+      "829c3288",
+      "f95d5ded",
+      "3f950faa",
+      "4715de05",
+      "e874d374",
+      "f3fab063",
+      "521594b6",
+      "4866c8c1",
+      "db359043",
+      "6933408a",
+      "e8ad90cc",
+      "ac567056",
+      "99b2d69b",
+      "89f756f9",
+      "44a9506e",
+      "a736e0d4"
+    ]
+  }
+}

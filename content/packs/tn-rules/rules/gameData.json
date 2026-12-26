@@ -1,0 +1,164 @@
+{
+  "schema": "gen.rules/6",
+  "kind": "gameData",
+  "entries": [
+    {
+      "id": "gameData",
+      "gravity": -64,
+      "unitDamagedThreshold": 0.7,
+      "unitReallyDamagedThreshold": 0.35,
+      "partitionCellSize": 40,
+      "movementPenaltyDamageState": "reallyDamaged",
+      "baseRegenHealthPercentPerSecond": 0.3,
+      "baseRegenDelayMs": 3000,
+      "defaultStartingCash": 10000,
+      "defaultStructureRubbleHeight": 8,
+      "healthBonusPercent": {
+        "regular": 100,
+        "veteran": 120,
+        "elite": 130,
+        "heroic": 150
+      },
+      "weaponBonuses": [
+        {
+          "condition": "horde",
+          "field": "rateOfFire",
+          "percent": 150
+        },
+        {
+          "condition": "nationalism",
+          "field": "rateOfFire",
+          "percent": 125
+        },
+        {
+          "condition": "enthusiastic",
+          "field": "rateOfFire",
+          "percent": 125
+        },
+        {
+          "condition": "subliminal",
+          "field": "rateOfFire",
+          "percent": 125
+        }
+      ],
+      "ai": {
+        "guardInnerModifierAi": 1.1,
+        "guardOuterModifierAi": 1.333,
+        "guardInnerModifierHuman": 1.8,
+        "guardOuterModifierHuman": 2.2,
+        "guardChaseUnitsDurationMs": 10000,
+        "guardEnemyScanRateMs": 500,
+        "guardEnemyReturnScanRateMs": 1000,
+        "alertRangeModifier": 0,
+        "aggressiveRangeModifier": 0,
+        "attackPriorityDistanceModifier": 0,
+        "forceIdleMs": 1000,
+        "attackUsesLineOfSight": false,
+        "attackIgnoreInsignificantBuildings": false,
+        "enableRepulsors": false,
+        "repulsedDistance": 0,
+        "wallHeight": 0,
+        "maxRetaliationDistance": 0,
+        "retaliationFriendsRadius": 0,
+        "infantryPathfindDiameter": 6,
+        "vehiclePathfindDiameter": 6,
+        "minInfantryForGroup": 0,
+        "minVehiclesForGroup": 0,
+        "minDistanceForGroup": 0,
+        "distanceRequiresGroup": 0
+      },
+      "valuePerSupplyBox": 75,
+      "buildSpeed": 1,
+      "minDistFromEdgeOfMapForBuild": 30,
+      "supplyBuildBorder": 20,
+      "allowedHeightVariationForBuilding": 10,
+      "minLowEnergyProductionSpeed": 0.5,
+      "maxLowEnergyProductionSpeed": 0.8,
+      "lowEnergyPenaltyModifier": 1,
+      "multipleFactory": 0.8,
+      "refundPercent": 50,
+      "sellPercentage": 50,
+      "ranks": [
+        {
+          "level": 1,
+          "skillPointsNeeded": 0,
+          "sciencesGranted": [
+            "tn.SCIENCE_Rank1"
+          ],
+          "sciencePurchasePointsGranted": 1
+        },
+        {
+          "level": 2,
+          "skillPointsNeeded": 800,
+          "sciencesGranted": [
+            "tn.SCIENCE_Rank2"
+          ],
+          "sciencePurchasePointsGranted": 1
+        },
+        {
+          "level": 3,
+          "skillPointsNeeded": 1500,
+          "sciencesGranted": [
+            "tn.SCIENCE_Rank3"
+          ],
+          "sciencePurchasePointsGranted": 1
+        },
+        {
+          "level": 4,
+          "skillPointsNeeded": 2500,
+          "sciencesGranted": [
+            "tn.SCIENCE_Rank4"
+          ],
+          "sciencePurchasePointsGranted": 1
+        },
+        {
+          "level": 5,
+          "skillPointsNeeded": 5000,
+          "sciencesGranted": [
+            "tn.SCIENCE_Rank5"
+          ],
+          "sciencePurchasePointsGranted": 3
+        }
+      ],
+      "aiData": {
+        "structureSeconds": 5,
+        "teamSeconds": 10,
+        "wealthy": 7000,
+        "poor": 2000,
+        "structuresWealthyRate": 2,
+        "structuresPoorRate": 0.6,
+        "teamsWealthyRate": 2,
+        "teamsPoorRate": 0.6,
+        "teamResourcesToStart": 0.1,
+        "maxRecruitRadius": 500,
+        "skirmishBaseDefenseExtraDistance": 150,
+        "rotateSkirmishBases": false,
+        "supplyCenterSafeRadius": 300,
+        "rebuildDelaySeconds": 30,
+        "dozerBoredRadiusModifier": 2,
+        "crushesInfantry": true
+      },
+      "vision": {
+        "unlookPersistDurationMs": 5000,
+        "fogAlpha": 127,
+        "shroudAlpha": 0,
+        "shroudColor": [
+          255,
+          255,
+          255
+        ]
+      },
+      "maxTunnelCapacity": 10,
+      "hooks": {
+        "veteranUpgrade": null,
+        "eliteUpgrade": null,
+        "heroicUpgrade": null,
+        "nationalismUpgrade": "tn.Upgrade_Nationalism",
+        "fanaticismUpgrade": null,
+        "workerSupplyBoostUpgrade": null,
+        "bridgeTemplate": null
+      },
+      "unmapped": []
+    }
+  ]
+}

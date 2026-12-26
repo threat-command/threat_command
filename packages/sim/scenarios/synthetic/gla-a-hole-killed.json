@@ -1,0 +1,179 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-hole-killed",
+  "description": "A hole destroyed before its worker spawns leaves nothing (RebuildHoleBehavior::onDie destroys the worker and the hole; no worker was made). BASIS: the Barracks dies at tick 10 and its hole (object 3, after the two scenario objects) is killed at tick 100, 500 ticks before the worker would come. With the hole gone GLA owns no counting structure and is defeated.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bar",
+      "template": "fxg.BarracksV",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foeBase",
+      "template": "fxg.RealBarracksA",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "bar"
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "#3"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxg.HoleBarracksV",
+      "player": "gla",
+      "count": 1,
+      "atTick": 50
+    },
+    {
+      "check": "exists",
+      "template": "fxg.HoleBarracksV",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "rebuildStarted",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "fxg.WorkerA",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "fxg.BarracksV",
+      "player": "gla",
+      "count": 0
+    },
+    {
+      "check": "victory",
+      "defeated": [
+        "gla"
+      ],
+      "minTick": 100,
+      "maxTick": 110
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e24a9be1",
+      "71826e0a",
+      "c9cdd686",
+      "bcd0c122",
+      "c00131a8",
+      "6ab71b73",
+      "3cf16825",
+      "2893f57f",
+      "e8606039",
+      "11ce67a3",
+      "d4d8122d",
+      "b73b5a77",
+      "a51e7d81",
+      "998538eb",
+      "019ceb35",
+      "9528d3ff",
+      "50d34ca9",
+      "e2119f06",
+      "73cfdbcc",
+      "aa9c304a",
+      "444734c0",
+      "08b3ff2e",
+      "0b085494",
+      "9c332892",
+      "854d93e8",
+      "a32d2111",
+      "48b38dff",
+      "97b41f45",
+      "03e24f13",
+      "22767ff9",
+      "aa838aa7",
+      "1eedf3ed",
+      "978ece1b",
+      "a498eec1",
+      "9c2fc856",
+      "8c9d4dd8",
+      "969b03f2",
+      "2cf56184",
+      "ae79c23e",
+      "d86e4ca0",
+      "5d30291a",
+      "dc5dcb6c",
+      "d13f2ae1",
+      "8d90014b",
+      "c76e564d",
+      "f6ace397",
+      "bd1ee109",
+      "605d21f3",
+      "eba1cb55",
+      "950bcb1f"
+    ]
+  }
+}

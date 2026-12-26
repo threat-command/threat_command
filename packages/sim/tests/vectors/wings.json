@@ -1,0 +1,49 @@
+{
+  "about": "Wings locomotor vectors (docs/components/wings.md). Typed by hand from Locomotor.cpp maintainCurrentPositionWings (2512-2548) and validate (388-398), not recorded from the sim. Angles in radians; aimDir = pi - pi/8 = 2.748893571891069, cos(aimDir) = -0.9238795325112867, sin(aimDir) = 0.3826834323650898.",
+  "circlingGoal": [
+    {
+      "name": "the far side of the held spot: bearing 0 (held 100 ahead), radius 90",
+      "held": { "x": 100, "y": 100 }, "from": { "x": 0, "y": 100, "yaw": 0 }, "circlingRadius": 90, "minTurnRadius": 28.6,
+      "goal": { "x": 16.85, "y": 134.44 }
+    },
+    {
+      "name": "a negative radius circles the other way: the aim direction is mirrored",
+      "held": { "x": 100, "y": 100 }, "from": { "x": 0, "y": 100, "yaw": 0 }, "circlingRadius": -90, "minTurnRadius": 28.6,
+      "goal": { "x": 16.85, "y": 65.56 }
+    },
+    {
+      "name": "no circling radius in the template: the minimum turn radius is used",
+      "held": { "x": 100, "y": 100 }, "from": { "x": 0, "y": 100, "yaw": 0 }, "circlingRadius": 0, "minTurnRadius": 30,
+      "goal": { "x": 72.28, "y": 111.48 }
+    },
+    {
+      "name": "exactly over the held spot there is no bearing, so the heading is used (yaw pi/2)",
+      "held": { "x": 50, "y": 50 }, "from": { "x": 50, "y": 50, "yaw": 1.5707963267948966 }, "circlingRadius": 100, "minTurnRadius": 28.6,
+      "goal": { "x": 11.73, "y": -42.39 },
+      "note": "bearing = yaw = pi/2; angle = pi/2 + 7pi/8 = 11pi/8: cos = -0.38268, sin = -0.92388; goal = (50 - 38.27, 50 - 92.39)"
+    },
+    {
+      "name": "bearing pi/2 (held straight above), radius 100",
+      "held": { "x": 50, "y": 150 }, "from": { "x": 50, "y": 50, "yaw": 0 }, "circlingRadius": 100, "minTurnRadius": 28.6,
+      "goal": { "x": 11.73, "y": 57.61 }
+    }
+  ],
+  "pose": [
+    { "name": "straight and level", "turning": 0, "speed": 6, "minTurnSpeed": 5, "vz": 0, "roll": 0, "pitch": 0 },
+    { "name": "turning left (yaw increasing) banks left: roll negative", "turning": 1, "speed": 6, "minTurnSpeed": 5, "vz": 0, "roll": -0.61, "pitch": 0 },
+    { "name": "turning right banks right: roll positive", "turning": -1, "speed": 6, "minTurnSpeed": 5, "vz": 0, "roll": 0.61, "pitch": 0 },
+    { "name": "slower than the minimum turn speed banks in proportion (2.5 of 5: half)", "turning": 1, "speed": 2.5, "minTurnSpeed": 5, "vz": 0, "roll": -0.305, "pitch": 0 },
+    { "name": "climbing at 1 per tick over 4 forward: pitch atan2(1, 4) = 0.2449786631268641", "turning": 0, "speed": 4, "minTurnSpeed": 5, "vz": 1, "roll": 0, "pitch": 0.2449786631268641 },
+    { "name": "falling straight down: pitch -pi/2", "turning": 0, "speed": 0, "minTurnSpeed": 5, "vz": -2, "roll": 0, "pitch": -1.5707963267948966 }
+  ],
+  "validate": [
+    { "name": "a wing with no minimum speed is repaired to 0.01 per tick (it would hover)", "minSpeedPerSec": 0, "minTurnSpeedPerSec": 0, "repairedMinSpeedPerTick": 0.01, "repairedMinTurnSpeedPerTick": 0.01 },
+    { "name": "a wing with both set is left alone (60 per second = 2 per tick, 150 = 5)", "minSpeedPerSec": 60, "minTurnSpeedPerSec": 150, "repairedMinSpeedPerTick": 2, "repairedMinTurnSpeedPerTick": 5 }
+  ],
+  "caps": [
+    { "name": "no cap: the template's lift", "template": 0.135, "cap": null, "result": 0.135 },
+    { "name": "a cap below the template wins (take-off with no lift)", "template": 0.135, "cap": 0, "result": 0 },
+    { "name": "a cap above the template changes nothing (EA BIGNUM)", "template": 0.135, "cap": 99999, "result": 0.135 },
+    { "name": "a half cap", "template": 0.135, "cap": 0.0675, "result": 0.0675 }
+  ]
+}

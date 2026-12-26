@@ -1,0 +1,394 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.air.comet-resortie",
+  "description": "Argent Comet sorties (review step 2, task A). One Comet from a Flight Deck (Ops Center built) is ordered four times, 1,200 ticks apart, to attack a Fray Hideout (1,600 health) 1,500 away, with a Fray Camp elsewhere so the game goes on. Each order is one sortie with one 400 explosion bomb, so 4 take-offs, 4 landings and 4 bombs, and the fourth bomb destroys the Hideout (a structure takes explosion at 100 percent: 4 x 400 = 1,600).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Hideout",
+      "owner": "b",
+      "pos": [
+        2000,
+        500
+      ]
+    },
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        2400,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Comet",
+      "count": 1,
+      "as": "jet"
+    },
+    {
+      "tick": 840,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 2040,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 3240,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 4440,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    }
+  ],
+  "run": {
+    "maxTicks": 6240,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tookOff",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "target",
+        "killer": "jet"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0dff6550",
+      "718c4a67",
+      "b5e1d9c7",
+      "cde7808d",
+      "69b4b3cb",
+      "36ef09e5",
+      "b8c8c6c6",
+      "0fd31fe3",
+      "b4e9d8c2",
+      "15447fa2",
+      "490e6102",
+      "2a8688c1",
+      "cbff4cdf",
+      "3fab745e",
+      "b12cbee0",
+      "b0398b1f",
+      "e356e4a9",
+      "a130bb89",
+      "eee2ce1f",
+      "38800210",
+      "579ccce5",
+      "baeb6a12",
+      "8cebb573",
+      "43430374",
+      "ecbe0df1",
+      "10b17a4f",
+      "64148b72",
+      "b1cd4120",
+      "b4f9ff72",
+      "f3f09dba",
+      "2d6b3006",
+      "dc4d6a0f",
+      "4bf2c68e",
+      "25832bf6",
+      "0ba3273f",
+      "48e4e30d",
+      "143098f7",
+      "b6741ce4",
+      "fa5a1751",
+      "bb7aa27d",
+      "67ba6078",
+      "c8e75145",
+      "655ef0c1",
+      "a9e47519",
+      "d4cbb7ce",
+      "c2bf062b",
+      "c5c0e531",
+      "7a8391b5",
+      "5eb30323",
+      "c5f35bc2",
+      "2fb9d42c",
+      "419e9357",
+      "93ce3c1d",
+      "e5e76eb4",
+      "118a43f2",
+      "0916c359",
+      "15303c7b",
+      "654dadc2",
+      "f39e5f20",
+      "9b5e6cd2",
+      "585820b4",
+      "f1c83141",
+      "a2d5f643",
+      "f2803928",
+      "f9cbf34e",
+      "5eb63d0c",
+      "c846fcb5",
+      "290682a5",
+      "74536927",
+      "4686e9ff",
+      "50a0d41e",
+      "cb827d30",
+      "2805e2b0",
+      "272aa716",
+      "0ae29f9a",
+      "b21939a7",
+      "99d5966e",
+      "17394611",
+      "8edfde41",
+      "979810de",
+      "010234a7",
+      "97df473e",
+      "75300ac8",
+      "23e362e8",
+      "abc67f1f",
+      "99048768",
+      "4799ce2c",
+      "0fbaaf54",
+      "7ea0dd25",
+      "2f714a18",
+      "0b84d59b",
+      "e5c923cd",
+      "e58e229b",
+      "3966d5ff",
+      "55249709",
+      "63ea9ceb",
+      "cdbec6ad",
+      "1ae93bc7",
+      "19165341",
+      "08b8b0d3",
+      "ef5781ed",
+      "4c8baf67",
+      "5044efcb",
+      "cbdc1fa5",
+      "7d5e0997",
+      "88682199",
+      "f2b09da8",
+      "18ec5211",
+      "b5184c3f",
+      "c22c1d98",
+      "095f16d9",
+      "f8e1cb60",
+      "b20863fc",
+      "af60df54",
+      "95b6235d",
+      "380ecaec",
+      "d3ddf49e",
+      "98a8c6fc",
+      "bfcecb9d",
+      "af9b32e7",
+      "4ef6e706",
+      "2cc8c8eb",
+      "24d082db",
+      "387f1f27",
+      "47af3a59",
+      "d3a0fda9",
+      "b23384eb",
+      "5521b17d",
+      "5456e4ae",
+      "c1745d25",
+      "f2498581",
+      "48ef9d24",
+      "dcc0fb49",
+      "1c5cbf3f",
+      "9e9fc935",
+      "11c07823",
+      "e968b214",
+      "a95b4459",
+      "34789b07",
+      "62eddc23",
+      "a25940b7",
+      "179e305b",
+      "e0a66897",
+      "a8105953",
+      "f3aee56f",
+      "fe5296d9",
+      "0b10703d",
+      "15528ee8",
+      "5d19bc50",
+      "09b4b360",
+      "9a787fea",
+      "521d1b13",
+      "98317094",
+      "317aff84",
+      "9643ac94",
+      "f7a788ef",
+      "72ce1a4a",
+      "1f556d67",
+      "88fdaa90",
+      "6ee9b31c",
+      "78108a7a",
+      "1cff29eb",
+      "275422c4",
+      "d983589c",
+      "8d2c3e9b",
+      "2586daea",
+      "6e831390",
+      "3f5d6c74",
+      "eb8acb15",
+      "4ba61304",
+      "d109395e",
+      "728e18d2",
+      "d7f61618",
+      "054eaa4e",
+      "d2c52654",
+      "ca4c1a7a",
+      "6a1fe9e0",
+      "fd020774",
+      "dfdd0b3a",
+      "741ab728",
+      "2c179afa",
+      "918d440c",
+      "29cccdde",
+      "96b4f360",
+      "ae71ac52",
+      "d6669124",
+      "b2041856",
+      "87de2973",
+      "fd99d241",
+      "216d7d97",
+      "ff7f3455",
+      "0d63fefb",
+      "f4af01e9",
+      "32cfb8df",
+      "0df142dd",
+      "117b52af",
+      "1f820ee8",
+      "6ccb710e",
+      "0e3f4714",
+      "8c643eea",
+      "31fb5e90",
+      "db9bad66",
+      "1d91423c",
+      "f408d182",
+      "cc50789f",
+      "a3a2ce41",
+      "f1eb62a3",
+      "ca2b23d5"
+    ]
+  }
+}

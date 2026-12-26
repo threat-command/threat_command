@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.netrunner-mesh",
+  "description": "Netrunner Mesh (S4): the Mesh reaches 25 percent further and gives a quarter more. Netrunner's Command Hub is at (600, 500) with a Relay Pylon 450 east of it (a Standard node joins only within 400 of the Hub), a Sabre 280 beyond the pylon (a Standard node covers 250) and an enemy Depot 303 beyond the Sabre, centre to centre. The Sabre has the Mesh and its larger bonus: its 180 range plus 31.25 percent reaches the Depot (about 306 centre to centre at most, measured by scanning) and it fires without moving. A Standard player's Sabre, 200 from a pylon 350 from its Hub (a Mesh node that does join) with a Depot 303 away, has the plain 25 percent, which stops short (about 297 at most), so it walks up. Fails when the node does not join at 450 (reach), when the Depot is out of the Sabre's Mesh range (bonus), and when Standard's Sabre is as strong.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hubA",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "pylonA",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        1050,
+        500
+      ]
+    },
+    {
+      "ref": "sabreA",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        1330,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1633,
+        500
+      ]
+    },
+    {
+      "ref": "hubC",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "pylonC",
+      "template": "u2050.RelayPylon",
+      "owner": "c",
+      "pos": [
+        950,
+        1500
+      ]
+    },
+    {
+      "ref": "sabreC",
+      "template": "u2050.Sabre",
+      "owner": "c",
+      "pos": [
+        1150,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotC",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1453,
+        1500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "sabreA"
+      ],
+      "target": "depotA"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "sabreC"
+      ],
+      "target": "depotC"
+    }
+  ],
+  "run": {
+    "maxTicks": 300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "sabreA",
+      "near": [
+        1330,
+        500
+      ],
+      "within": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sabreA"
+      },
+      "min": 1
+    },
+    {
+      "check": "travel",
+      "ref": "sabreC",
+      "atLeast": 5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d45e192d",
+      "858a5d05",
+      "804d0726",
+      "3258bec5",
+      "17a6269d",
+      "97d534db",
+      "34a0d563",
+      "56e8b05d",
+      "8604e629",
+      "a2a37ad3"
+    ]
+  }
+}

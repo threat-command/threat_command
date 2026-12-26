@@ -1,0 +1,88 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.overdrive-locked",
+  "description": "Kiln Overdrive, the upgrade lock (docs/components/exchange.md): a Kiln player without the Overdrive upgrade presses the furnace at tick 100 and nothing happens: no money and no heat at tick 400. Fails when the lock is not checked (the money would be 160 at tick 400).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 75,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "k",
+      "is": 0,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c4d17434",
+      "1304eb9a",
+      "d918dfd0",
+      "b069e526",
+      "081a4d9c",
+      "9458d222",
+      "3aab4d38",
+      "a388f24e",
+      "a0fad765",
+      "4100ddbb",
+      "1d8f2a91",
+      "79922e77",
+      "506f87ad"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_doc": "glb_turret.py: turret re-rig per model key (2026-12-12, art track 'turret nodes'). ring = the turret ring's centre in the model frame (glb_turret.py fit on the LOD1 model: a circle fitted to the turret's base); strays = HULL pieces sitting on the turret (minZ above the hull deck under the turret); mounts = a second named pivot on the turret. Brand: `fit` lands on the fuel tanks' pipes, so its ring is the drum (fit_ring on the turret band 1.8 to 2.1 m). Skitter has no ring: its rocket pods sit on one foot, and the ring is that foot's centre (turret points 1.78 to 1.9 m high under the pods). Pyre is left out on purpose: its gun tube is in the hull mesh, 2 to 7 m ahead of the turntable, and one height-and-outline rule cannot take it and the turntable's side boxes without also taking cab-roof pieces (turntable ring measured at [-2.224, 0.271]).",
+  "sabre": {
+    "ring": [-1.167, 0.0]
+  },
+  "crucible": {
+    "ring": [-1.476, 0.0]
+  },
+  "anvil": {
+    "ring": [-1.070, 0.0],
+    "strays": {"minZ": 3.6, "margin": 0.12}
+  },
+  "vigil": {
+    "ring": [-0.449, 0.0],
+    "strays": {"minZ": 3.9, "margin": 0.12},
+    "mounts": [{"name": "LASER", "at": [-1.55, 0.0, 5.5], "points": {"LASER01": [-0.97, 0.0, 5.95]}}]
+  },
+  "brand": {
+    "ring": [-0.07, 0.0],
+    "strays": {"minZ": 1.65, "margin": 0.12}
+  },
+  "skitter": {
+    "ring": [-1.43, 0.13]
+  },
+  "thresher": {
+    "ring": [-0.265, 0.0],
+    "strays": {"minZ": 2.05, "margin": 0.12}
+  },
+  "heap": {
+    "ring": [-0.95, 0.047]
+  },
+  "magpie": {
+    "ring": [-0.566, -0.035]
+  },
+  "lumen": {
+    "ring": [-0.276, 0.097],
+    "strays": {"minZ": 1.845, "margin": 0.12}
+  }
+}

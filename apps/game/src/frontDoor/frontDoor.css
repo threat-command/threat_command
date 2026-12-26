@@ -1,0 +1,206 @@
+/*
+  The front door: the "Landing" view of docs/skins/2050/ui (mockups.html, design-notes.md view 1), which solar.io approved. Two box covers side by side, our own key art filling each:
+  an anonymous commander, partly in shadow, over a battle, and the title set in plain type on the art's dark ground. The Zero Hour card is sized from its portrait art so the whole
+  cover stays in view; the 2050 card takes the rest of the row. On a phone, or a screen too short for the covers, the cards stack (or sit side by side) and the page scrolls.
+  Sizes are in the door's own unit (--fd-fs: 16px at 1920 wide, 14px at 1280 and below), so the game's root font size never moves the door.
+*/
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  /* SIL Open Font License 1.1 (../ui/theme2050/fonts/OFL.txt), self-hosted */
+  src: url('../ui/theme2050/fonts/archivo-latin.woff2') format('woff2');
+}
+
+.fd {
+  --fd-fs: clamp(14px, calc(14px + (100vw - 1280px) * 0.003125), 16px);
+  --fd-ground: #131417; --fd-plate: #1a1b1e; --fd-plate-2: #212226; --fd-plate-3: #2a2b30;
+  --fd-rule: #2f3136; --fd-rule-2: #46484e; --fd-rule-3: #5d6067;
+  --fd-ink: #eceae4; --fd-ink-2: #b6b2a9; --fd-ink-3: #958f86;
+  --fd-signal: #ff8a1f; --fd-signal-hi: #ffa24d; --fd-signal-ink: #1c1005;
+  --fd-warn: #e9b24c;
+  --fd-s2: calc(var(--fd-fs) * 0.5); --fd-s3: calc(var(--fd-fs) * 0.75); --fd-s4: var(--fd-fs); --fd-s5: calc(var(--fd-fs) * 1.5); --fd-s6: calc(var(--fd-fs) * 2);
+  --fd-t-xs: max(12px, calc(var(--fd-fs) * 0.75)); --fd-t-sm: max(13px, calc(var(--fd-fs) * 0.875));
+  --fd-foot-h: calc(var(--fd-fs) * 3.25);
+  --fd-cover-ar: 0.7556; /* the Zero Hour art, 1280 x 1694 */
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+  background: var(--fd-ground); color: var(--fd-ink); color-scheme: dark;
+  font-family: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: var(--fd-fs); line-height: 1.45;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+.fd *, .fd *::before, .fd *::after { box-sizing: border-box; }
+:where(.fd) :is(h1, h2, p, figure) { margin: 0; }
+:where(.fd) button { font: inherit; color: inherit; }
+.fd :focus-visible { outline: 2px solid var(--fd-signal); outline-offset: 3px; }
+.fd kbd {
+  font: 500 var(--fd-t-xs)/1.4 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; padding: 0 0.35em; border: 1px solid currentColor; border-radius: 2px;
+  opacity: 0.75; letter-spacing: 0; text-transform: none;
+}
+.fd-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* top line: the wordmark, and what this screen is for */
+.fd-top { display: flex; align-items: center; gap: var(--fd-s5); padding: var(--fd-s5) var(--fd-s6) var(--fd-s4); flex: none; }
+.fd-wordmark { display: inline-flex; align-items: center; gap: 0.6em; white-space: nowrap; }
+.fd-tile { display: block; width: calc(var(--fd-fs) * 2); height: calc(var(--fd-fs) * 2); flex: none; }
+.fd-wm-text { font-size: calc(var(--fd-fs) * 1.375); font-weight: 800; font-stretch: 72%; letter-spacing: 0.005em; line-height: 1; }
+.fd-wm-text b { font-weight: 800; color: var(--fd-signal); }
+.fd-top-note { margin-left: auto; color: var(--fd-ink-3); font-size: var(--fd-t-sm); text-align: right; }
+
+/* what a phone or a tablet is told before anything else: the game needs a mouse and keyboard (boot/needs.ts lacksMouse asks the same of the page) */
+.fd-needs { display: none; flex: none; margin: 0 var(--fd-s6) var(--fd-s4); padding: var(--fd-s3) var(--fd-s4); border: 1px solid var(--fd-warn); border-radius: 2px; color: var(--fd-ink); font-size: max(15px, var(--fd-fs)); line-height: 1.4; }
+@media (max-width: 600px), (pointer: coarse) { .fd .fd-needs { display: block; } }
+
+/* the page in place of the game when it cannot be played here (boot/stopPage.ts); over the boot splash, which is still up behind it */
+.fd-stop { z-index: 100001; align-items: center; overflow-y: auto; padding: var(--fd-s5) var(--fd-s4); }
+.fd-stop-box { display: flex; flex-direction: column; gap: var(--fd-s4); width: min(100%, calc(var(--fd-fs) * 38)); margin: auto; padding: calc(var(--fd-fs) * 1.75) var(--fd-s6) var(--fd-s6); background: var(--fd-plate); border: 1px solid var(--fd-rule-2); border-top: 2px solid var(--fd-signal); border-radius: 2px; }
+.fd-stop-title { margin: 0; font-size: calc(var(--fd-fs) * 2); font-weight: 800; font-stretch: 70%; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; }
+.fd-stop-line { font-size: max(16px, calc(var(--fd-fs) * 1.0625)); line-height: 1.5; color: var(--fd-ink); }
+.fd-stop-line + .fd-stop-line { color: var(--fd-ink-2); }
+.fd-stop .fd-actions { gap: var(--fd-s3); margin-top: var(--fd-s2); }
+
+/* the two covers */
+.fd-choices { flex: 1; min-height: 0; padding: 0 var(--fd-s6); container-type: size; }
+.fd-grid {
+  height: 100%; display: grid; gap: var(--fd-s4);
+  grid-template-columns: minmax(0, 1fr) min(calc((100cqh - var(--fd-foot-h)) * var(--fd-cover-ar) + 2px), 46cqw);
+}
+.fd-choice {
+  position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; cursor: pointer;
+  border: 1px solid var(--fd-rule); border-radius: 2px; background: var(--fd-cover-ground); transition: border-color 0.2s;
+}
+.fd-choice:hover, .fd-choice:focus-within { border-color: var(--fd-rule-3); }
+.fd-2050 { --fd-cover-ground: #0b0a09; }
+.fd-zh { --fd-cover-ground: #0c0a08; }
+.fd-cover { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.fd-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* the scrim under the title, in the cover's own ground colour */
+.fd-cover::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 36%; pointer-events: none;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--fd-cover-ground) 62%, transparent) 40%, color-mix(in srgb, var(--fd-cover-ground) 90%, transparent) 75%, var(--fd-cover-ground));
+}
+.fd-2050 .fd-cover::before { height: 42%; }
+/* corner ticks: two brackets at opposite corners frame the art */
+.fd-cover::after {
+  --tc: rgba(236, 234, 228, 0.7); --tk: calc(var(--fd-fs) * 0.7);
+  content: ''; position: absolute; inset: calc(var(--fd-fs) * 0.5); z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(var(--tc), var(--tc)) left top / var(--tk) 2px no-repeat, linear-gradient(var(--tc), var(--tc)) left top / 2px var(--tk) no-repeat,
+    linear-gradient(var(--tc), var(--tc)) right bottom / var(--tk) 2px no-repeat, linear-gradient(var(--tc), var(--tc)) right bottom / 2px var(--tk) no-repeat;
+}
+.fd-cover-body {
+  position: absolute; left: 0; right: 0; bottom: var(--fd-foot-h); z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: var(--fd-s3);
+  padding: var(--fd-s5) var(--fd-s6) var(--fd-s6);
+}
+.fd-title-2050, .fd-title-zh { font-weight: 800; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); }
+.fd-title-2050 { font-size: clamp(calc(var(--fd-fs) * 4), 10.5vh, calc(var(--fd-fs) * 7.5)); font-stretch: 62.5%; line-height: 0.82; letter-spacing: -0.01em; }
+.fd-title-zh { font-size: clamp(calc(var(--fd-fs) * 3), 7.6vh, calc(var(--fd-fs) * 5.25)); font-stretch: 62.5%; line-height: 0.9; text-transform: uppercase; }
+.fd-title-zh span { font-size: 0.36em; font-weight: 500; font-stretch: 87.5%; letter-spacing: 0.04em; text-transform: none; vertical-align: 0.55em; }
+.fd-lede { max-width: 40em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.fd-scope { max-width: 40em; margin: 0; color: var(--fd-warn); font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.fd-about { margin-top: 0.75em; max-width: 34rem; font-size: calc(var(--fd-fs) * 0.82); line-height: 1.45; color: var(--fd-ink-2); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.fd-actions { display: flex; align-items: center; gap: var(--fd-s3) var(--fd-s6); flex-wrap: wrap; }
+
+/* buttons: the game played last (2050 on a first visit) wears signal orange */
+.fd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; height: calc(var(--fd-fs) * 3.25); padding: 0 calc(var(--fd-fs) * 1.6);
+  border: 1px solid var(--fd-rule-2); border-radius: 2px; background: var(--fd-plate-2); cursor: pointer; white-space: nowrap;
+  font-size: var(--fd-fs); font-weight: 650; font-stretch: 87.5%; letter-spacing: 0.06em; text-transform: uppercase;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.fd-btn:hover { background: var(--fd-plate-3); border-color: var(--fd-rule-3); }
+.fd-btn:active { transform: translateY(1px); }
+.fd-btn-primary { background: var(--fd-signal); border-color: var(--fd-signal); color: var(--fd-signal-ink); font-weight: 750; }
+.fd-btn-primary:hover { background: var(--fd-signal-hi); border-color: var(--fd-signal-hi); }
+.fd-btn-primary:focus-visible { outline-color: var(--fd-ink); }
+
+/* the three 2050 factions, each with its own light as a small lamp */
+.fd-factions { display: flex; gap: 0.4em var(--fd-s5); flex-wrap: wrap; font-size: var(--fd-t-sm); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.fd-fac { display: inline-flex; align-items: center; gap: 0.5em; }
+.fd-fac b { font-weight: 700; font-stretch: 87.5%; letter-spacing: 0.08em; text-transform: uppercase; }
+.fd-fac-d { color: var(--fd-ink-2); }
+.fd-lamp { display: inline-block; width: 0.5em; height: 0.5em; flex: none; border-radius: 1px; background: var(--fac); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 6px color-mix(in srgb, var(--fac) 40%, transparent); }
+.fd-fac-argent { --fac: #6fd3ec; } .fd-fac-kiln { --fac: #f2c443; } .fd-fac-fray { --fac: #a9d05e; } .fd-fac-null-directive { --fac: #e2463c; }
+
+/* the card's footer: where the game comes from */
+.fd-foot {
+  position: relative; z-index: 3; display: flex; align-items: center; gap: 0.6em; height: var(--fd-foot-h); flex: none; min-width: 0; padding: 0 var(--fd-s6);
+  border-top: 1px solid var(--fd-rule); background: var(--fd-plate); font-size: var(--fd-t-sm); color: var(--fd-ink-3); white-space: nowrap; cursor: default;
+}
+.fd-ico { display: inline-flex; flex: none; }
+.fd-ico svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fd-label { flex: none; font-size: var(--fd-t-xs); font-weight: 650; font-stretch: 87.5%; letter-spacing: 0.1em; text-transform: uppercase; }
+.fd-foot-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--fd-ink-2); }
+.fd-status[data-state='unavailable'], .fd-status[data-state='incomplete'], .fd-status[data-state='needs-permission'] { color: var(--fd-warn); }
+.fd-link {
+  margin-left: auto; flex: none; padding: 0; border: 0; background: none; cursor: pointer; color: var(--fd-ink-2); font-size: var(--fd-t-sm);
+  text-decoration: underline; text-decoration-color: var(--fd-rule-3); text-underline-offset: 3px;
+}
+.fd-link:hover { color: var(--fd-ink); }
+/* the Zero Hour card's server-install controls (zhSource.ts): present only where the server has the data */
+.fd-btn-server[hidden], .fd-server-note[hidden], .fd-server-back[hidden] { display: none; }
+.fd-server-note { margin-top: 0.6em; max-width: 34rem; font-size: calc(var(--fd-fs) * 0.82); color: var(--fd-ink-2); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.fd-server-back { margin-left: 0.8em; }
+/* the server's copy is the primary button while it is the remembered choice; the own-install button beside it steps back to the plain style */
+.fd-btn-server.fd-btn-primary + .fd-btn-primary { background: var(--fd-plate-2); border-color: var(--fd-rule-2); color: inherit; font-weight: 650; }
+.fd-btn-server.fd-btn-primary + .fd-btn-primary:hover { background: var(--fd-plate-3); border-color: var(--fd-rule-3); }
+
+.fd-bot { flex: none; display: flex; justify-content: space-between; gap: var(--fd-s5); padding: var(--fd-s3) var(--fd-s6) var(--fd-s4); color: var(--fd-ink-3); font-size: var(--fd-t-xs); }
+.fd-bot kbd { opacity: 1; color: var(--fd-ink-2); border-color: var(--fd-rule-2); }
+
+@media (max-width: 1500px) { .fd-fac-d { display: none; } }
+/* short screens (1280 x 720 and laptops): tighter padding, and the long notes give their room to the art */
+@media (max-height: 820px) {
+  .fd-top { padding: var(--fd-s4) var(--fd-s5) var(--fd-s3); }
+  .fd-choices { padding: 0 var(--fd-s5); }
+  .fd-cover-body { padding: var(--fd-s4) var(--fd-s5) var(--fd-s5); gap: var(--fd-s2); }
+  .fd-cover::before { height: 40%; }
+  .fd-title-zh { font-size: clamp(calc(var(--fd-fs) * 2.5), 6.6vh, calc(var(--fd-fs) * 4.5)); }
+  .fd-title-2050 { font-size: clamp(calc(var(--fd-fs) * 3.5), 9vh, calc(var(--fd-fs) * 6.5)); }
+  .fd-foot { padding: 0 var(--fd-s5); }
+}
+@media (max-height: 760px) { .fd-about { display: none; } }
+
+/*
+  Phones and very short windows: the covers can no longer hold their text, so the page scrolls. Each cover keeps a portrait frame (the 2050 art is cropped to its centre: the
+  commander, the Sabre and the Wardens), and the text runs on below the art's dark ground instead of over it.
+*/
+@media (max-width: 760px), (max-height: 540px) {
+  .fd { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .fd-top { padding: var(--fd-s4) var(--fd-s4) var(--fd-s3); }
+  .fd-top-note { display: none; }
+  .fd-needs { margin: 0 var(--fd-s4) var(--fd-s3); }
+  .fd-stop { display: flex; }
+  .fd-stop-box { padding: var(--fd-s5) var(--fd-s4); }
+  .fd-stop .fd-btn { width: 100%; }
+  .fd-choices { flex: none; padding: 0 var(--fd-s4) var(--fd-s4); container-type: normal; }
+  .fd-grid { height: auto; grid-template-columns: 1fr; }
+  .fd-choice { min-height: auto; }
+  .fd-cover { flex: none; aspect-ratio: 3 / 4; max-height: 72vh; }
+  .fd-2050 .fd-cover img { object-position: 50% 0; }
+  .fd-cover::before, .fd-2050 .fd-cover::before { height: 34%; }
+  .fd-cover-body { position: relative; bottom: auto; margin-top: calc(var(--fd-fs) * -5.5); padding: 0 var(--fd-s4) var(--fd-s5); gap: var(--fd-s3); }
+  .fd-title-2050 { font-size: calc(var(--fd-fs) * 4.25); }
+  .fd-title-zh { font-size: calc(var(--fd-fs) * 3); }
+  .fd-about { display: block; }
+  .fd-fac-d { display: none; }
+  .fd-btn { min-height: 44px; }
+  .fd-cover::after, .fd-btn kbd { display: none; }
+  .fd-foot { margin-top: auto; height: auto; min-height: var(--fd-foot-h); flex-wrap: wrap; padding: var(--fd-s3) var(--fd-s4); white-space: normal; }
+  .fd-foot-text { overflow: visible; }
+  .fd-bot { display: none; }
+}
+/* a phone held sideways: the two covers side by side, still scrolling */
+@media (max-height: 540px) and (min-width: 600px) {
+  .fd-grid { grid-template-columns: 1fr 1fr; }
+  .fd-cover { max-height: none; }
+}
+
+/* "Change game": a small corner control over any main menu (the HTML start screen and the .wnd shell alike) */
+.fd-change {
+  position: fixed; left: 12px; top: 12px; z-index: 60; padding: 4px 12px; border-radius: 4px; cursor: pointer;
+  background: rgba(15, 18, 24, 0.82); color: #dfe5ee; border: 1px solid #3a4454; font: 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+.fd-change:hover, .fd-change:focus-visible { background: #2d3644; outline: none; }
+.fd-change[hidden] { display: none; }

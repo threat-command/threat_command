@@ -1,0 +1,647 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.objectives.drone-tower",
+  "description": "O4, the Drone Tower on the real 2050 rules (docs/plans/2050-objectives-build.md section 2, and solar.io, 2026-12-12: \"The tower should always attack everyone except for whoever captured it. Once captured it will still attack other factions, but also heal the faction that captured it.\"). The neutral player owns no scenario object, so the tower starts with a third player (n) whose only structure (nh) is killed at tick 5: n is defeated and the tower reverts to player 0. Unheld, it shoots every player's units in reach (36 a second, the nearest first): b's Wardens bf and bf2 and then a's wa1 are hit before anyone captures it. Four of a's Wardens (wa1 to wa4) walk in at tick 190 (the ability is ready at 180); the tower is shooting wa1 all the way in (wa1 is hit down to a few points by the capture, at tick 499, and the holder's heal brings it back). Held by a, it spares a's Wardens, still shoots b's third Warden (bf3, put out at 175 from the tower, past a's Wardens' reach), and heals: wa2, hurt by 60 at tick 800, climbs back to full at 6 a second. Fourteen of b's Wardens (the capture footprint is the 14 by 14 mast, so b needs more bodies than it did on the old box to get through the fire) then take it back at tick 1200 (owner change at 1748). At tick 1250 a pulls its Wardens into separate rings on the far side of the mast, so the b Wardens' rifles reach only wa1: wa1 at 90 from the mast (its first target), wa2 at 150 (the check subject), wa3 and wa4 at about 170; only the mast damages wa2. The full-health checks of wa3 and wa4 sit at tick 1650, before b's Wardens are in reach. After the retake the tower kills wa1 at 1884 and turns on its former holder: wa2 takes its first mast hit at 1940 and reads 121 at tick 1950, then dies at 2060; wa3 and wa4 follow at 2237 and 2416. Fails when the tower has no objective component (no one is hit), when it cannot be captured, when it stops attacking once held (bf3 is untouched) and when it has no autoHeal (wa2 stays hurt). A fourth player (c), related to nobody, walks a Warden (cw) in at tick 2500, after b has retaken the tower and a's Wardens are dead: it is shot (the held rule is everyone but the holder's side, not just the holder's enemies; fails when it is untouched).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nh",
+      "template": "u2050.Hideout",
+      "owner": "n",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ma",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        200,
+        1400
+      ]
+    },
+    {
+      "ref": "mb",
+      "template": "u2050.MusterPoint",
+      "owner": "b",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "tower",
+      "template": "u2050.obj.DroneTower",
+      "owner": "n",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "bf",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        800,
+        870
+      ]
+    },
+    {
+      "ref": "bf2",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        880,
+        800
+      ]
+    },
+    {
+      "ref": "bf3",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        800,
+        975
+      ]
+    },
+    {
+      "ref": "wa2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        800
+      ]
+    },
+    {
+      "ref": "wa1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        790
+      ]
+    },
+    {
+      "ref": "wa3",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        810
+      ]
+    },
+    {
+      "ref": "wa4",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        690,
+        820
+      ]
+    },
+    {
+      "ref": "br1",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        780
+      ]
+    },
+    {
+      "ref": "br2",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        790
+      ]
+    },
+    {
+      "ref": "br3",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        800
+      ]
+    },
+    {
+      "ref": "br4",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        810
+      ]
+    },
+    {
+      "ref": "br5",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        820
+      ]
+    },
+    {
+      "ref": "br6",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        830
+      ]
+    },
+    {
+      "ref": "br7",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        840
+      ]
+    },
+    {
+      "ref": "br8",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        850
+      ]
+    },
+    {
+      "ref": "br9",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        860
+      ]
+    },
+    {
+      "ref": "br10",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        870
+      ]
+    },
+    {
+      "ref": "br11",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        880
+      ]
+    },
+    {
+      "ref": "br12",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        890
+      ]
+    },
+    {
+      "ref": "br13",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        900
+      ]
+    },
+    {
+      "ref": "br14",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1030,
+        910
+      ]
+    },
+    {
+      "ref": "mc",
+      "template": "u2050.MusterPoint",
+      "owner": "c",
+      "pos": [
+        200,
+        600
+      ]
+    },
+    {
+      "ref": "cw",
+      "template": "u2050.Warden",
+      "owner": "c",
+      "pos": [
+        800,
+        450
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "nh"
+      ]
+    },
+    {
+      "tick": 190,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "wa1",
+        "wa2",
+        "wa3",
+        "wa4"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "tower"
+    },
+    {
+      "tick": 800,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "wa2"
+      ],
+      "amount": 60
+    },
+    {
+      "tick": 1200,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "br1",
+        "br2",
+        "br3",
+        "br4",
+        "br5",
+        "br6",
+        "br7",
+        "br8",
+        "br9",
+        "br10",
+        "br11",
+        "br12",
+        "br13",
+        "br14"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "tower"
+    },
+    {
+      "tick": 1250,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wa1"
+      ],
+      "to": [
+        710,
+        800
+      ]
+    },
+    {
+      "tick": 1250,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wa2"
+      ],
+      "to": [
+        650,
+        800
+      ]
+    },
+    {
+      "tick": 1250,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wa3"
+      ],
+      "to": [
+        630,
+        790
+      ]
+    },
+    {
+      "tick": 1250,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "wa4"
+      ],
+      "to": [
+        630,
+        820
+      ]
+    },
+    {
+      "tick": 2500,
+      "player": "c",
+      "type": "move",
+      "objects": [
+        "cw"
+      ],
+      "to": [
+        800,
+        700
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 3200
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "tower",
+      "is": "neutral",
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "bf",
+      "field": "health",
+      "min": 1,
+      "max": 100,
+      "atTick": 120
+    },
+    {
+      "check": "object",
+      "ref": "wa1",
+      "field": "health",
+      "min": 1,
+      "max": 100,
+      "atTick": 500
+    },
+    {
+      "check": "owner",
+      "ref": "tower",
+      "is": "a",
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "bf3",
+      "field": "health",
+      "min": 1,
+      "max": 100,
+      "atTick": 630
+    },
+    {
+      "check": "object",
+      "ref": "wa2",
+      "field": "health",
+      "min": 80,
+      "max": 90,
+      "atTick": 810
+    },
+    {
+      "check": "object",
+      "ref": "wa2",
+      "field": "health",
+      "min": 110,
+      "max": 120,
+      "atTick": 960
+    },
+    {
+      "check": "object",
+      "ref": "wa2",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 1200
+    },
+    {
+      "check": "object",
+      "ref": "wa3",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 1650
+    },
+    {
+      "check": "object",
+      "ref": "wa4",
+      "field": "health",
+      "min": 145,
+      "max": 145,
+      "atTick": 1650
+    },
+    {
+      "check": "owner",
+      "ref": "tower",
+      "is": "b",
+      "atTick": 1800
+    },
+    {
+      "check": "object",
+      "ref": "wa2",
+      "field": "health",
+      "min": 1,
+      "max": 130,
+      "atTick": 1950
+    },
+    {
+      "check": "object",
+      "ref": "cw",
+      "field": "health",
+      "min": 1,
+      "max": 100,
+      "atTick": 2760
+    },
+    {
+      "check": "alive",
+      "ref": "wa2",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "wa3",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "wa4",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "cw",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "997c0d61",
+      "eab376df",
+      "ad642769",
+      "797c3290",
+      "c5c8c277",
+      "9ec376d2",
+      "781bf372",
+      "2eaa1813",
+      "2c274f31",
+      "1c541725",
+      "240d5337",
+      "314c020f",
+      "47c04a2e",
+      "0d38ddc5",
+      "4c5e374f",
+      "a04f490e",
+      "e3c21adf",
+      "0bff6c60",
+      "604a3c2a",
+      "99054296",
+      "30b64d46",
+      "9c58274b",
+      "15a48975",
+      "040f1720",
+      "33499095",
+      "aa77b9f1",
+      "cb156f52",
+      "21897f41",
+      "8150442c",
+      "8a6c3d8a",
+      "c96c073c",
+      "74c6e2ff",
+      "ec680320",
+      "06191329",
+      "5cb5e808",
+      "4aeb1217",
+      "3e4ee35a",
+      "e075f7c9",
+      "49888c57",
+      "d8e283b2",
+      "cb091515",
+      "7b17e09d",
+      "6c9e860f",
+      "f87524ca",
+      "e777479b",
+      "c608ec6f",
+      "24069568",
+      "8e081b03",
+      "ad4b1415",
+      "1aa69896",
+      "e84cda47",
+      "9a831c26",
+      "47c1e044",
+      "dcf8de59",
+      "12dc4549",
+      "0e0ebf7b",
+      "a526815d",
+      "5a258b56",
+      "3acacb50",
+      "aa20acf1",
+      "69784597",
+      "271a5c6f",
+      "8306e273",
+      "86dbea0a",
+      "506a424b",
+      "228171cb",
+      "4ce62b31",
+      "06243c43",
+      "d1ed6e3b",
+      "0b993b8c",
+      "0a54e547",
+      "7039fd3a",
+      "506636b7",
+      "172fa0ca",
+      "a1958f75",
+      "9194102c",
+      "7f2dc2ae",
+      "3d6e3e40",
+      "70e3f445",
+      "50fbfe72",
+      "3a6506d6",
+      "5802bc7a",
+      "ac7dbec9",
+      "db0ea23e",
+      "39dbcd71",
+      "c2c4cde8",
+      "0eece97b",
+      "fcf36c1c",
+      "c76470f0",
+      "8d26d52a",
+      "7b0787e5",
+      "499250c8",
+      "6985fbb1",
+      "a8e3d6d7",
+      "ba98dcd3",
+      "8c5373d1",
+      "9dd8a24b",
+      "1d734b60",
+      "ac2e7507",
+      "3b3ef7d5",
+      "8002fc23",
+      "629835b3",
+      "d154a6f0",
+      "72b006ea",
+      "6d512234",
+      "777fa02e"
+    ]
+  }
+}

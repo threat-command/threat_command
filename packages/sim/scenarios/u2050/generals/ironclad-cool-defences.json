@@ -1,0 +1,387 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.ironclad-cool-defences",
+  "description": "Cool defences (Ironclad, Kiln; replaced Smog): the Rotary Turret and the Blockhouse of an Ironclad Kiln scorch every enemy beside them (flame, 10 a dose every half second within 60). Player a (Kiln, Ironclad) has a Rotary Turret at (600, 500), set to shoot a far Depot so it never picks the neighbours, with an Argent Warden (infantry), a Null Directive Stalker (machine infantry), an Argent Ark (vehicle) and a Null Directive Assembler (machine vehicle) all within 60 of it, and a Blockhouse at (600, 1100) with an Ark and an Assembler beside it. Player c (Standard Kiln) has the identical layout 2000 to the east: nothing there is hurt. Over the 120 ticks (4 s) the scorch (10 flame a dose, two doses a second) takes the infantry (flame 160 percent, 32 a second) from 145 to 13.8, and the vehicle (flame 40 percent, 8 a second) from 400 to 367.2 and the machine vehicle from 240 to 207.2, beside the turret and the Blockhouse alike (the Standard twin loses nothing). Fails when the defences carry no scorch, when the scorch waits for the Ironclad grant, and when the vehicle armour takes no flame.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "d"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralIronclad"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "furnaceA",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "turretA",
+      "template": "u2050.RotaryTurret",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        750,
+        500
+      ]
+    },
+    {
+      "ref": "wardenA",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        640,
+        540
+      ]
+    },
+    {
+      "ref": "stalkerA",
+      "template": "u2050.Stalker",
+      "owner": "d",
+      "pos": [
+        570,
+        540
+      ]
+    },
+    {
+      "ref": "arkA",
+      "template": "u2050.Ark",
+      "owner": "b",
+      "pos": [
+        600,
+        455
+      ]
+    },
+    {
+      "ref": "assemblerA",
+      "template": "u2050.Assembler",
+      "owner": "d",
+      "pos": [
+        555,
+        500
+      ]
+    },
+    {
+      "ref": "houseA",
+      "template": "u2050.Blockhouse",
+      "owner": "a",
+      "pos": [
+        600,
+        1100
+      ]
+    },
+    {
+      "ref": "depotHA",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        790,
+        1100
+      ]
+    },
+    {
+      "ref": "arkHA",
+      "template": "u2050.Ark",
+      "owner": "b",
+      "pos": [
+        655,
+        1100
+      ]
+    },
+    {
+      "ref": "assemblerHA",
+      "template": "u2050.Assembler",
+      "owner": "d",
+      "pos": [
+        545,
+        1100
+      ]
+    },
+    {
+      "ref": "furnaceC",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        2300,
+        900
+      ]
+    },
+    {
+      "ref": "turretC",
+      "template": "u2050.RotaryTurret",
+      "owner": "c",
+      "pos": [
+        2600,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depotC",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2750,
+        500
+      ]
+    },
+    {
+      "ref": "wardenC",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        2640,
+        540
+      ]
+    },
+    {
+      "ref": "stalkerC",
+      "template": "u2050.Stalker",
+      "owner": "d",
+      "pos": [
+        2570,
+        540
+      ]
+    },
+    {
+      "ref": "arkC",
+      "template": "u2050.Ark",
+      "owner": "b",
+      "pos": [
+        2600,
+        455
+      ]
+    },
+    {
+      "ref": "assemblerC",
+      "template": "u2050.Assembler",
+      "owner": "d",
+      "pos": [
+        2555,
+        500
+      ]
+    },
+    {
+      "ref": "houseC",
+      "template": "u2050.Blockhouse",
+      "owner": "c",
+      "pos": [
+        2600,
+        1100
+      ]
+    },
+    {
+      "ref": "depotHC",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2790,
+        1100
+      ]
+    },
+    {
+      "ref": "arkHC",
+      "template": "u2050.Ark",
+      "owner": "b",
+      "pos": [
+        2655,
+        1100
+      ]
+    },
+    {
+      "ref": "assemblerHC",
+      "template": "u2050.Assembler",
+      "owner": "d",
+      "pos": [
+        2545,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "turretA"
+      ],
+      "target": "depotA"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "houseA"
+      ],
+      "target": "depotHA"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "turretC"
+      ],
+      "target": "depotC"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "attackObject",
+      "objects": [
+        "houseC"
+      ],
+      "target": "depotHC"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "wardenA",
+      "min": 13.79,
+      "max": 13.81
+    },
+    {
+      "check": "health",
+      "ref": "stalkerA",
+      "min": 13.79,
+      "max": 13.81
+    },
+    {
+      "check": "health",
+      "ref": "arkA",
+      "min": 367.19,
+      "max": 367.21
+    },
+    {
+      "check": "health",
+      "ref": "assemblerA",
+      "min": 207.19,
+      "max": 207.21
+    },
+    {
+      "check": "health",
+      "ref": "arkHA",
+      "min": 367.19,
+      "max": 367.21
+    },
+    {
+      "check": "health",
+      "ref": "assemblerHA",
+      "min": 207.19,
+      "max": 207.21
+    },
+    {
+      "check": "health",
+      "ref": "wardenC",
+      "min": 144.99,
+      "max": 145.01
+    },
+    {
+      "check": "health",
+      "ref": "stalkerC",
+      "min": 144.99,
+      "max": 145.01
+    },
+    {
+      "check": "health",
+      "ref": "arkC",
+      "min": 399.99,
+      "max": 400.01
+    },
+    {
+      "check": "health",
+      "ref": "assemblerC",
+      "min": 239.99,
+      "max": 240.01
+    },
+    {
+      "check": "health",
+      "ref": "arkHC",
+      "min": 399.99,
+      "max": 400.01
+    },
+    {
+      "check": "health",
+      "ref": "assemblerHC",
+      "min": 239.99,
+      "max": 240.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4ff6dd7f",
+      "0b57f279",
+      "f265a254",
+      "b072c285"
+    ]
+  }
+}

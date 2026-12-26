@@ -1,0 +1,150 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.buy-plasma-injectors",
+  "description": "Bought through the button, not given: Plasma Injectors is researched on the Fusion Plant with the `upgrade` command (what its button sends), which needs a production queue on the plant (before, the command was refused invalidTarget and nobody could buy it). The plant's 6 power becomes 10 once the research completes. Fails when the plant's production queue is removed.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 3000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fq",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        400,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "upgrade",
+      "objects": [
+        "fp"
+      ],
+      "upgrade": "u2050.Upgrade_PlasmaInjectors"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "atTick": 3,
+      "is": 6
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "atTick": 1490,
+      "is": 10
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "atTick": 1490,
+      "is": 6
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "dace9a2d",
+      "923c2974",
+      "b9f92da2",
+      "14a16078",
+      "a6ada038",
+      "372c6b9a",
+      "053a60ad",
+      "f54b428b",
+      "d12500b8",
+      "e6a0128c",
+      "9a68a5f0",
+      "ee9115c7",
+      "8b9c3654",
+      "91e1ff37",
+      "f1004797",
+      "c7889bf7",
+      "189d4d88",
+      "2c8747ec",
+      "8e03f32b",
+      "fe1324aa",
+      "6b6968ff",
+      "a131dbed",
+      "d041d2fd",
+      "77ce04da",
+      "86be50af",
+      "0cad727f",
+      "b048d99b",
+      "0da59afd",
+      "cf89ab47",
+      "ee78d564",
+      "4b4e8cf5",
+      "864cf608",
+      "bb8a1110",
+      "78c6afbe",
+      "15a09ba8",
+      "09ab367b",
+      "974bd98b",
+      "3a68efb0",
+      "eb5dcbc0",
+      "4257ea46",
+      "b9fb3982",
+      "a2aed270",
+      "562870f1",
+      "1d0a259f",
+      "2a5bd18b",
+      "805034b1",
+      "d958ca01",
+      "3cc9952f",
+      "7ba66a75",
+      "ed21ea1d"
+    ]
+  }
+}

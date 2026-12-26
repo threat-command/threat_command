@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map-src/0: the source document of a map (map.json of a source folder)",
+  "type": "object",
+  "required": [
+    "schema",
+    "meta",
+    "grid",
+    "textures",
+    "players",
+    "objects",
+    "water",
+    "roads",
+    "bridges",
+    "ai",
+    "lighting"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map-src/0"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "author",
+        "description",
+        "game",
+        "requires",
+        "sizeClass",
+        "biome",
+        "timeOfDay",
+        "weather",
+        "lineage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "game": {
+          "type": "string"
+        },
+        "requires": {
+          "type": "object",
+          "required": [
+            "palette",
+            "world"
+          ],
+          "properties": {
+            "palette": {
+              "type": "string"
+            },
+            "world": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "sizeClass": {
+          "enum": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "custom"
+          ]
+        },
+        "biome": {
+          "type": "string"
+        },
+        "timeOfDay": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "night"
+          ]
+        },
+        "weather": {
+          "enum": [
+            "normal",
+            "snowy"
+          ]
+        },
+        "lineage": {
+          "type": "object",
+          "required": [
+            "generator",
+            "from"
+          ],
+          "properties": {
+            "generator": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "generator",
+                    "version",
+                    "settings"
+                  ],
+                  "properties": {
+                    "generator": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "settings": {},
+                    "objectiveRoutes": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "uid",
+                              "role",
+                              "status",
+                              "from",
+                              "to",
+                              "floor",
+                              "coverage",
+                              "roadCoverage"
+                            ],
+                            "properties": {
+                              "uid": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "role": {
+                                "enum": [
+                                  "cannon",
+                                  "droneTower"
+                                ]
+                              },
+                              "status": {
+                                "const": "routeSite"
+                              },
+                              "from": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 8
+                              },
+                              "to": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 8
+                              },
+                              "floor": {
+                                "type": "number"
+                              },
+                              "coverage": {
+                                "type": "number"
+                              },
+                              "roadCoverage": {
+                                "type": "number"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "uid",
+                              "role",
+                              "status",
+                              "reason"
+                            ],
+                            "properties": {
+                              "uid": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "role": {
+                                "enum": [
+                                  "cannon",
+                                  "droneTower"
+                                ]
+                              },
+                              "status": {
+                                "const": "noRouteSite"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 16
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "logicHash"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "logicHash": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "grid": {
+      "type": "object",
+      "required": [
+        "samplesX",
+        "samplesY",
+        "border"
+      ],
+      "properties": {
+        "samplesX": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "samplesY": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "border": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "textures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "tilesAcross"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tilesAcross": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 254
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "team"
+        ],
+        "properties": {
+          "start": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "team": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "template",
+          "pos",
+          "z",
+          "angle",
+          "owner",
+          "name"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pos": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "z": {
+            "type": "number"
+          },
+          "angle": {
+            "type": "number"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "waterLocked": {
+            "type": "boolean"
+          },
+          "scale": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "water": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "kind",
+          "height",
+          "points"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "standing",
+              "river"
+            ]
+          },
+          "height": {
+            "type": "number"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 3
+          },
+          "riverStart": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flow": {
+            "type": "object",
+            "required": [
+              "centerline",
+              "width",
+              "closed"
+            ],
+            "properties": {
+              "centerline": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2
+              },
+              "width": {
+                "type": "number"
+              },
+              "closed": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "type",
+          "points",
+          "tight"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "tight": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bridges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "template",
+          "from",
+          "to",
+          "name"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "to": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "overpass": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "auto",
+        "paths",
+        "areas",
+        "lanes"
+      ],
+      "properties": {
+        "auto": {
+          "type": "boolean"
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "target",
+              "points",
+              "locked"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "target": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2
+              },
+              "locked": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "points",
+              "locked"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 3
+              },
+              "locked": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "lanes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "target",
+              "points"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "target": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lighting": {
+      "type": "null"
+    },
+    "decals": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "uid",
+              "kind",
+              "pos",
+              "angle",
+              "size",
+              "alpha"
+            ],
+            "properties": {
+              "uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pos": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "angle": {
+                "type": "number"
+              },
+              "size": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "alpha": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "uid",
+              "kind",
+              "points",
+              "width",
+              "alpha"
+            ],
+            "properties": {
+              "uid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number"
+              },
+              "alpha": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 2000
+    },
+    "decor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "template",
+          "pos",
+          "angle"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pos": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "angle": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    }
+  },
+  "additionalProperties": false
+}

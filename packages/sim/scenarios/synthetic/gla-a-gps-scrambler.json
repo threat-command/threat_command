@@ -1,0 +1,196 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-gps-scrambler",
+  "description": "GrantStealthBehavior (EA): the marker scans StartRadius 20 + RadiusGrowRate 10 PER UPDATE (the stock GPSScrambler_InvisibleMarker: 20, 100, 10, KindOf VEHICLE INFANTRY), so the radius is 30 on the tick it is made (tick 100) and 10 more each tick: it covers a unit 25 away at once, 55 away at tick 103 (radius 60 > 55, 50 is not), 85 away at tick 106 (90 > 85), and a unit 105 away never; an enemy in the circle is not an ally and is not granted. The plan's \"10 per second\" is not in the source.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_GPSScrambler"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.GpsCCReal",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "a",
+      "template": "fxg.Ghost",
+      "owner": "gla",
+      "pos": [
+        525,
+        500
+      ]
+    },
+    {
+      "ref": "b",
+      "template": "fxg.Ghost",
+      "owner": "gla",
+      "pos": [
+        555,
+        500
+      ]
+    },
+    {
+      "ref": "c",
+      "template": "fxg.Ghost",
+      "owner": "gla",
+      "pos": [
+        585,
+        500
+      ]
+    },
+    {
+      "ref": "d",
+      "template": "fxg.Ghost",
+      "owner": "gla",
+      "pos": [
+        605,
+        500
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fxg.Ghost",
+      "owner": "usa",
+      "pos": [
+        500,
+        540
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerGpsReal",
+      "pos": [
+        500,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "a",
+      "is": "visible",
+      "atTick": 99
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "a",
+      "is": "stealthed",
+      "atTick": 100
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "b",
+      "is": "visible",
+      "atTick": 102
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "b",
+      "is": "stealthed",
+      "atTick": 103
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "c",
+      "is": "visible",
+      "atTick": 105
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "c",
+      "is": "stealthed",
+      "atTick": 106
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "d",
+      "is": "visible",
+      "atTick": 150
+    },
+    {
+      "check": "stealth",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "visible",
+      "atTick": 150
+    },
+    {
+      "check": "stealth",
+      "viewer": "usa",
+      "ref": "a",
+      "is": "stealthed",
+      "atTick": 199
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f99a2a46",
+      "38180d2c",
+      "b14f14c2",
+      "d3b51778",
+      "9a2aaffa",
+      "f7bb5ce4"
+    ]
+  }
+}

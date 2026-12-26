@@ -1,0 +1,245 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.upgrade-supply-boost",
+  "description": "Phase F proof (upgrade effect supply rate): Logistics AI patches the Ferry's ai.chinook (upgradedSupplyBoost 150, upgradedSupplyBoostUpgrade the upgrade). Two Ferries (8 boxes of 75 a trip) each shuttle between a Depot and a supply dock; the first one's player owns the upgrade from the start. Every trip of the first Ferry delivers 750, every trip of the control 600. Fails when the patch is removed: both deliver 600.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_LogisticsAI"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": []
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "da",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "db",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        200,
+        900
+      ]
+    },
+    {
+      "ref": "sa",
+      "template": "u2050.SupplyDock",
+      "owner": "d",
+      "pos": [
+        700,
+        300
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.SupplyDock",
+      "owner": "d",
+      "pos": [
+        700,
+        900
+      ]
+    },
+    {
+      "ref": "fa",
+      "template": "u2050.Ferry",
+      "owner": "a",
+      "pos": [
+        260,
+        300
+      ]
+    },
+    {
+      "ref": "fb",
+      "template": "u2050.Ferry",
+      "owner": "b",
+      "pos": [
+        260,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "fa"
+      ],
+      "target": "sa"
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "dock",
+      "objects": [
+        "fb"
+      ],
+      "target": "sb"
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fa",
+        "amount": 750
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fa",
+        "amount": 600
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fb",
+        "amount": 600
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fb",
+        "amount": 750
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "52853395",
+      "af3c504d",
+      "e4d639fb",
+      "9b90ecfe",
+      "f5d83af9",
+      "78b41d1f",
+      "dd46ef97",
+      "82d7d8a0",
+      "7398b65e",
+      "d0162e58",
+      "5d16d1ec",
+      "cdcc30ba",
+      "acde8c6f",
+      "0e74d9a7",
+      "0b67846d",
+      "dd704a1f",
+      "d9bb76f9",
+      "67c95ba8",
+      "f8e1fed4",
+      "b6551307",
+      "7533edff",
+      "291f3d7f",
+      "3f2bc416",
+      "fe334bf1",
+      "78cd5eab",
+      "d8db32fa",
+      "373efcfb",
+      "514c5764",
+      "69c27d28",
+      "210d5489",
+      "5bf9fc47",
+      "01d0dfce",
+      "c67244ef",
+      "27e3e940",
+      "c4731ecc",
+      "e15b3c3e",
+      "8f74779f",
+      "03cdad54",
+      "bf50794a",
+      "8b03d301",
+      "6c17b2a3",
+      "06aeb754",
+      "01f7c2f4",
+      "ddc2b52d",
+      "aaf48455",
+      "d339a3bd",
+      "983ae232",
+      "f7638b54",
+      "8579ad58",
+      "6773f9e6",
+      "d7107153",
+      "caaefcc5",
+      "a9721011",
+      "65263cf4",
+      "72f35141",
+      "9d9f1da0",
+      "dab98fa3",
+      "2296968f",
+      "1d5939e4",
+      "3b689a8b",
+      "dc1bdeca",
+      "0913f6f3",
+      "e514a1cf",
+      "eb248ab5",
+      "a98de515",
+      "48f42d2b",
+      "5b90fde9",
+      "e82f297b",
+      "a7eb13a6",
+      "21903220",
+      "e90354a4",
+      "901b1f68",
+      "fe5098ad",
+      "ddd0e15f",
+      "bbd49750",
+      "31fd42fb",
+      "10ad4810",
+      "d3089971",
+      "721c1ed4",
+      "e73db686"
+    ]
+  }
+}

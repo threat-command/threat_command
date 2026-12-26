@@ -1,0 +1,555 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.deep-bore",
+  "description": "FI-7 S2 proof (the Deep Bore, docs/components/bore.md): a Kiln Fusion Silo (fs) fires the power at tick 9010, a line from (800,700) to (1400,700), 600 long. The charge drills in for 3 s, then bores at 60 a second, so it reaches B at about tick 9400. Three Argent Depots (1100 hit points, the collapse hit clipped to what is left) stand on the line at x 900, 1100 and 1300 and each takes one 2500 collapse hit (they are gone). A fourth Depot 120 off the line at (1100,820) is untouched. An Argent Sabre stands on the line at (1000,700) and a Kiln Jack (an unarmed soldier of the silo's own) at (1200,700): each loses a fifth of its maximum health, once (the Sabre 48 of 240, 192 left; the Jack 18 of 90, 72 left). The unit hit is unresistable. A Kiln Furnace powers the silo. Fails when the bore component is removed (nothing is fired) when the collapse damage is zeroed (the Depots stand), or when the unit share is zeroed (the Sabres keep full health).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fs",
+      "template": "u2050.FusionSilo",
+      "owner": "c",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        100,
+        260
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        900,
+        700
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        1100,
+        700
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        1300,
+        700
+      ]
+    },
+    {
+      "ref": "off",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        1100,
+        820
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        1000,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "own",
+      "template": "u2050.Jack",
+      "owner": "c",
+      "pos": [
+        1200,
+        700
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 9010,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "fs"
+      ],
+      "power": "u2050.Power_DeepBore",
+      "pos": [
+        800,
+        700
+      ],
+      "to": [
+        1400,
+        700
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 9500
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "s1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "s2",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "s3",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "off",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "sab",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "own",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "sab",
+      "min": 191.99,
+      "max": 192.01
+    },
+    {
+      "check": "health",
+      "ref": "own",
+      "min": 71.99,
+      "max": 72.01
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_DeepBore"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "source": "fs",
+        "damageType": "unresistable"
+      },
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "off"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "s2"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "sab"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "own"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "33543cf2",
+      "4fd2bd8a",
+      "988a1099",
+      "89e40873",
+      "04f49ca9",
+      "61c09013",
+      "4b9e9822",
+      "d817a664",
+      "20492f60",
+      "241669ce",
+      "cfa212f3",
+      "4448bed5",
+      "0fc056f7",
+      "960258f1",
+      "99840543",
+      "fcb7dab9",
+      "0e9949d4",
+      "8510c901",
+      "79530c7a",
+      "e01837a6",
+      "dcd7f0a6",
+      "7f52b45e",
+      "1d223cbe",
+      "fe49ba8e",
+      "611a27a2",
+      "f3a94eaf",
+      "630e8ddb",
+      "bf2457b3",
+      "e3d1fd33",
+      "8129a1af",
+      "52b1b06b",
+      "4967b0bb",
+      "82f278fe",
+      "68dcbebc",
+      "390b6cc2",
+      "1aecf71c",
+      "afcbd408",
+      "9ef17592",
+      "d8366686",
+      "0acd5668",
+      "eb268bf8",
+      "d55b23e2",
+      "08adcd83",
+      "a91452cd",
+      "828e3e65",
+      "ef50fb47",
+      "cb2cc3c3",
+      "0b3a869d",
+      "baf27f58",
+      "f311e46b",
+      "83262a41",
+      "c609739a",
+      "c546a0a8",
+      "cb4dc8e0",
+      "b74d946e",
+      "daf0b91e",
+      "92a0a3c4",
+      "3ba75d20",
+      "63e6de7e",
+      "c7112aab",
+      "a1ce5279",
+      "df549c4d",
+      "f32e4da3",
+      "dcaab35b",
+      "8149ed89",
+      "ef9874dc",
+      "7beffdb3",
+      "53778f19",
+      "00045a1a",
+      "7a4e3094",
+      "0056ff0a",
+      "0ed9945c",
+      "17fecb98",
+      "b1608eba",
+      "b5cb73e0",
+      "1e1e453a",
+      "8c2906af",
+      "cc7cb3a1",
+      "d38f016f",
+      "de4075c9",
+      "b2346b20",
+      "ee1369d7",
+      "838788f5",
+      "c11e334f",
+      "f30d7771",
+      "76d5bf5a",
+      "868b6468",
+      "26cb4e7a",
+      "edde5c50",
+      "6e448448",
+      "3ac1403e",
+      "1ec321b0",
+      "7f6c144e",
+      "536d0b57",
+      "0029ea9d",
+      "630e4157",
+      "a6165095",
+      "35247ea8",
+      "6faad7d3",
+      "7cb7505d",
+      "2db8f07b",
+      "c8eab459",
+      "69d36742",
+      "e63eb1bc",
+      "ae9c160a",
+      "2cf7aabc",
+      "f0c72ca0",
+      "39c043b2",
+      "3140ba10",
+      "b3d66aea",
+      "b0246dc7",
+      "0af09979",
+      "7726ac4f",
+      "bda01639",
+      "5a98cb17",
+      "7c7900bf",
+      "1d6ab605",
+      "7eeb46ff",
+      "f51cabb9",
+      "2f9e7372",
+      "36d23a68",
+      "73d0b2aa",
+      "36c29d38",
+      "a5b57840",
+      "fa654f2e",
+      "cf84a9d0",
+      "d58b9f86",
+      "1b9923cf",
+      "4fd3616d",
+      "17259237",
+      "dde113ad",
+      "81808a4f",
+      "6ddf6373",
+      "da4d5f19",
+      "42e22e1b",
+      "76c12825",
+      "072745bc",
+      "a251059a",
+      "13b74668",
+      "c103a106",
+      "ad39bf94",
+      "ee746bc2",
+      "45cdf18c",
+      "5761931a",
+      "2bd4fa2f",
+      "0b8edc09",
+      "955ae457",
+      "5882f335",
+      "afd4fa83",
+      "4e7fd4c1",
+      "c9a6102f",
+      "3ab25941",
+      "6abfce27",
+      "87e80208",
+      "fe28641a",
+      "57aaeeec",
+      "e3447c7e",
+      "53d43670",
+      "3168f162",
+      "7164e9f8",
+      "dad6faba",
+      "783f2407",
+      "1bb50881",
+      "b8b65de3",
+      "f9de2f25",
+      "b552e827",
+      "2848c689",
+      "7ea4451b",
+      "943410a1",
+      "8df4f6bb",
+      "8ab541dc",
+      "a097affa",
+      "111e10f0",
+      "24bb652e",
+      "087dcd04",
+      "4a3fa792",
+      "e6221674",
+      "130ff192",
+      "54bc1f1c",
+      "541f4321",
+      "f839a707",
+      "d18d5f15",
+      "b3c310db",
+      "5f3a5439",
+      "4b1fd7df",
+      "23f2dc11",
+      "7d0cccbf",
+      "afeffb70",
+      "7f13e0fa",
+      "1e2dc1ac",
+      "7c041536",
+      "4e1b6e18",
+      "7dadeac2",
+      "3d3d3d08",
+      "e2d50c22",
+      "978335b0",
+      "294025e9",
+      "1fb3af4b",
+      "b17bbd45",
+      "1d8993a7",
+      "a97be1e1",
+      "102a06b3",
+      "106b7901",
+      "1b425d8b",
+      "9b85591c",
+      "7ed7eefa",
+      "19fcafb8",
+      "29371456",
+      "0f465884",
+      "451eca52",
+      "2e99688c",
+      "14e530ea",
+      "a8bd35ec",
+      "aa3d2429",
+      "13031b27",
+      "049f0c05",
+      "3ef1f993",
+      "0087c991",
+      "ed787b4f",
+      "deb13ec1",
+      "a2336467",
+      "6d7e1718",
+      "ba116e7a",
+      "4dbdb8ac",
+      "f4f051be",
+      "c3032b10",
+      "0f3dd792",
+      "cf9397b8",
+      "5f087dda",
+      "313670dc",
+      "a41b2781",
+      "ca1172a3",
+      "a28e36e5",
+      "76be4d07",
+      "78716339",
+      "e3df298b",
+      "c76a7b21",
+      "17e27d8b",
+      "2c66f1bc",
+      "d1eef21a",
+      "c080f6d0",
+      "0881540e",
+      "267476b4",
+      "68f5d142",
+      "7018d004",
+      "95efdf12",
+      "82200ac8",
+      "fbf96a31",
+      "51d16a77",
+      "43fd5ba5",
+      "f8a55e7b",
+      "d07210d9",
+      "d26ab4ff",
+      "444d38d1",
+      "2b6b5b2f",
+      "73b8dbf0",
+      "3c2249fa",
+      "dc06a20c",
+      "ecc68e66",
+      "7e27bc88",
+      "24b6c692",
+      "f5f1e2c4",
+      "e6ac7972",
+      "a0775034",
+      "8955fc39",
+      "03150ffb",
+      "3c3d8745",
+      "9295b887",
+      "82724b81",
+      "43f5fc93",
+      "7416c499",
+      "c316ef3f",
+      "9300612a",
+      "4c15c99a",
+      "95cb756a",
+      "ab111482",
+      "2b3ff92e",
+      "8815818a",
+      "68fc41ca",
+      "efd173ba",
+      "0ceb6dae",
+      "b60863ff",
+      "f7a35bd7",
+      "f2bc396b",
+      "22949cc7",
+      "ecfc3c57",
+      "4fe193df",
+      "5e12ef7f",
+      "65407f8b",
+      "760b37e0",
+      "6159519e",
+      "75be1cce",
+      "a1466126",
+      "0e379672",
+      "e74ff19e",
+      "826610ee",
+      "39abe24e",
+      "13865592",
+      "d6adf2cf",
+      "e3a35363",
+      "88672c41",
+      "69b18cea",
+      "56717c6f",
+      "e1bf9bd3",
+      "e1593a2b",
+      "463c69e9",
+      "122e1257",
+      "6c2004fe",
+      "33807ad9",
+      "9a50aec2",
+      "709e96a6",
+      "90b01ef6",
+      "64ff7206",
+      "5a03eec6",
+      "fb2531f8",
+      "ee464b9f"
+    ]
+  }
+}

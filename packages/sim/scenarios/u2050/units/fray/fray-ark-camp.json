@@ -1,0 +1,277 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-ark-camp",
+  "description": "FI-6c-13a proof (Ark and Camp, docs/components/pack-unpack.md): an Argent Sabre hurts a Fray Ark until it is killed at tick 60. The Hive scenario (hive-deploy) measures 60 points of damage from the same Sabre at the same range; the Ark has the same vehicle armour, so the Ark is at 340 of 400 (ratio 0.85). The Ark is told to unpack at tick 62: it stands as a Camp 6 s later with the same ratio (650 x 0.85 = 552.5). The Camp trains a Partisan at tick 300 and is told to pack back at tick 700: an Ark 6 s later at 340 health. A Camp built in the base (not made by an unpack) is refused the pack at tick 70. Fails when the Camp has no pack component: no Ark at tick 900.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 92,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 3000,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ar",
+      "template": "u2050.Ark",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        700
+      ]
+    },
+    {
+      "ref": "camp2",
+      "template": "u2050.Camp",
+      "owner": "f",
+      "pos": [
+        1000,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "sab"
+      ],
+      "target": "ar"
+    },
+    {
+      "tick": 60,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "sab"
+      ]
+    },
+    {
+      "tick": 62,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ar"
+      ],
+      "power": "u2050.Ability_ArkUnpack"
+    },
+    {
+      "tick": 70,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "camp2"
+      ],
+      "power": "u2050.Ability_CampPack"
+    },
+    {
+      "tick": 300,
+      "player": "f",
+      "type": "train",
+      "objects": [
+        "ar"
+      ],
+      "template": "u2050.Partisan",
+      "as": "pt"
+    },
+    {
+      "tick": 700,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ar"
+      ],
+      "power": "u2050.Ability_CampPack"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ark",
+      "min": 1,
+      "max": 1,
+      "atTick": 30
+    },
+    {
+      "check": "object",
+      "ref": "ar",
+      "field": "health",
+      "min": 339.5,
+      "max": 340.5,
+      "atTick": 61
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ark",
+      "min": 1,
+      "max": 1,
+      "atTick": 230
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Camp",
+      "min": 1,
+      "max": 1,
+      "atTick": 230
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ark",
+      "min": 0,
+      "max": 0,
+      "atTick": 250
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Camp",
+      "min": 2,
+      "max": 2,
+      "atTick": 250
+    },
+    {
+      "check": "object",
+      "ref": "ar",
+      "field": "health",
+      "min": 552,
+      "max": 553,
+      "atTick": 250
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Partisan",
+      "min": 1,
+      "max": 1,
+      "atTick": 600
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ark",
+      "min": 0,
+      "max": 0,
+      "atTick": 870
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Camp",
+      "min": 2,
+      "max": 2,
+      "atTick": 870
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Ark",
+      "min": 1,
+      "max": 1,
+      "atTick": 900
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Camp",
+      "min": 1,
+      "max": 1,
+      "atTick": 900
+    },
+    {
+      "check": "health",
+      "ref": "ar",
+      "min": 339.5,
+      "max": 340.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "12ed4787",
+      "38a52825",
+      "ae04e384",
+      "503946f0",
+      "cbd589de",
+      "356f527c",
+      "0a72c23e",
+      "f8687473",
+      "0a3158dc",
+      "58a85292",
+      "b807bd15",
+      "0c42bc1d",
+      "883d3de8",
+      "3312fb06",
+      "85075e86",
+      "1ad2ede4",
+      "55b409d7",
+      "d86379a3",
+      "7761df56",
+      "c2fc9f55",
+      "442adcd0",
+      "d8854c93",
+      "d20e77d2",
+      "001e7dc1",
+      "20de3c6f",
+      "899db3c4",
+      "206d1b1a",
+      "f48bad84",
+      "b5bb91fa",
+      "f70234d9",
+      "f2a47661",
+      "8fb7c1c1",
+      "192be497"
+    ]
+  }
+}

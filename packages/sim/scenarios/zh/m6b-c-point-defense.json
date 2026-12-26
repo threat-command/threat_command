@@ -1,0 +1,145 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-point-defense",
+  "description": "A real America Avenger (pointDefenseLaser: AvengerPointDefenseLaserOne and Two, 100 laser damage every 500 ms, PrimaryTargetTypes SMALL_MISSILE and BALLISTIC_MISSILE, scan every tick) is attacked by two China Tank Hunters 160 away (TankHunterMissileLauncher: a missile every 1,000 ms = 30 ticks, 40 damage, range 175). INDEPENDENT BASIS (PointDefenseLaserUpdate.cpp): the laser shoots down each missile that comes within its scan range, killing it with deathType lasered before it lands: the first two launched at tick 16 die at 27 and 30, none reaches the Avenger (300 health, untouched), and at least four missiles are launched in the 300 ticks.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "av",
+      "template": "zh.AmericaTankAvenger",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "th1",
+      "template": "zh.ChinaInfantryTankHunter",
+      "owner": "china",
+      "pos": [
+        560,
+        400
+      ]
+    },
+    {
+      "ref": "th2",
+      "template": "zh.ChinaInfantryTankHunter",
+      "owner": "china",
+      "pos": [
+        560,
+        430
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "th1"
+      ],
+      "target": "av"
+    },
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "th2"
+      ],
+      "target": "av"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "min": 4
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "deathType": "lasered",
+        "tick": 27
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "deathType": "lasered",
+        "tick": 30
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "av",
+        "damageType": "infantryMissile"
+      },
+      "count": 0
+    },
+    {
+      "check": "health",
+      "ref": "av",
+      "min": 300,
+      "max": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5e05dcf4",
+      "3ab3c0e6",
+      "ad6dacfc",
+      "b892535d",
+      "2933cf49",
+      "68cb6290",
+      "503e8cd3",
+      "c58d8b1f",
+      "72a2f265",
+      "f16f5849"
+    ]
+  }
+}

@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>threat_command UI mockups</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23ff8a1f'/%3E%3Cpath d='M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2' stroke='%231c1005' stroke-width='3.4' fill='none'/%3E%3Crect x='19.4' y='21.7' width='6.6' height='3.4' fill='%231c1005'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   threat_command front end: UI mockups for Skin 2050 and the Zero Hour (original) path.
+   Self-contained: inline CSS and JS. Images are the draft Skin 2050 renders, by relative path.
+   Tokens here are mirrored in design-notes.md.
+   ========================================================================== */
+:root{
+  color-scheme: dark;
+  /* ground and plates: neutral graphite that matches the render backdrops (#16171b to #252429) */
+  --ground:#131417; --well:#0d0e10; --plate:#1a1b1e; --plate-2:#212226; --plate-3:#2a2b30;
+  --rule:#2f3136; --rule-2:#46484e; --rule-3:#5d6067;
+  /* ink: warm off-white, so the dark theme is not cold */
+  --ink:#eceae4; --ink-2:#b6b2a9; --ink-3:#958f86;
+  /* the one accent: signal orange, the team-paint colour every faction shares */
+  --signal:#ff8a1f; --signal-hi:#ffa24d; --signal-ink:#1c1005; --signal-wash:rgba(255,138,31,.12);
+  /* status, only where it means something */
+  --ok:#7fc683; --warn:#e9b24c; --bad:#f06f55;
+  /* faction lights, used as small lamps and edges, never as fills */
+  --argent:#6fd3ec; --kiln:#f2c443; --fray:#a9d05e;
+  --fac:var(--signal);
+  --r:2px;
+  --font:'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --t-xs:max(12px,.75rem); --t-sm:max(13px,.875rem); --t-md:1rem; --t-lg:1.25rem; --t-xl:1.75rem; --t-2xl:2.5rem;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem;
+  --mk-h:2.5rem;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+[data-faction="argent"]{--fac:var(--argent)}
+[data-faction="kiln"]{--fac:var(--kiln)}
+[data-faction="fray"]{--fac:var(--fray)}
+[data-faction="random"]{--fac:var(--ink-2)}
+
+/* 16px at 1920 wide, 14px at 1280 wide and below */
+html{font-size:clamp(14px, calc(14px + (100vw - 1280px) * .003125), 16px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:var(--t-md);line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+code,.mono{font-family:var(--mono);font-size:.9em}
+code{color:var(--ink);background:var(--well);padding:.05em .4em;border:1px solid var(--rule);border-radius:var(--r)}
+kbd{font-family:var(--mono);font-size:var(--t-xs);font-weight:500;line-height:1.4;padding:0 .35em;border:1px solid currentColor;border-radius:2px;opacity:.75;letter-spacing:0;text-transform:none}
+.ico{width:1.25rem;height:1.25rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- shared components ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;height:2.75rem;padding:0 1.1rem;border:1px solid var(--rule-2);background:var(--plate-2);border-radius:var(--r);font-size:var(--t-sm);font-weight:650;font-stretch:87.5%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:var(--plate-3);border-color:var(--rule-3)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--signal);border-color:var(--signal);color:var(--signal-ink);font-weight:750}
+.btn-primary:hover{background:var(--signal-hi);border-color:var(--signal-hi)}
+.btn-primary:focus-visible{outline-color:var(--ink)}
+.btn-primary[disabled],.btn-primary[disabled]:hover{background:var(--plate-2);border-color:var(--rule-2);color:var(--ink-3);opacity:1}
+.btn-lg{height:3.25rem;padding:0 1.6rem;font-size:var(--t-md)}
+.btn-sm{height:2.25rem;padding:0 .8rem;font-size:var(--t-xs)}
+.btn-sm .ico{width:1rem;height:1rem}
+.btn-ghost{background:transparent;border-color:transparent}
+.btn-ghost:hover{background:var(--plate-2);border-color:var(--rule)}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule-3);text-underline-offset:3px;cursor:pointer;font-size:var(--t-sm)}
+.linkbtn:hover{color:var(--ink)}
+
+.tag{display:inline-flex;align-items:center;gap:.4em;height:1.5rem;padding:0 .5rem;border:1px solid currentColor;border-radius:var(--r);font-size:var(--t-xs);font-weight:700;font-stretch:87.5%;letter-spacing:.09em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.tag.ok{color:var(--ok)} .tag.warn{color:var(--warn)} .tag.bad{color:var(--bad)} .tag.neutral{color:var(--ink-2)} .tag.sig{color:var(--signal)}
+
+.label{font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.h1{font-size:var(--t-2xl);font-weight:800;font-stretch:72%;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.plate{position:relative;background:var(--plate);border:1px solid var(--rule);border-radius:var(--r)}
+/* corner ticks: the hardware-bracket motif on framed things (maps, art, radar) */
+.ticks{--tc:var(--ink-3);--tk:.7rem}
+.ticks::after{content:"";position:absolute;inset:-1px;pointer-events:none;z-index:2;background:
+  linear-gradient(var(--tc),var(--tc)) left top/var(--tk) 2px no-repeat,
+  linear-gradient(var(--tc),var(--tc)) left top/2px var(--tk) no-repeat,
+  linear-gradient(var(--tc),var(--tc)) right bottom/var(--tk) 2px no-repeat,
+  linear-gradient(var(--tc),var(--tc)) right bottom/2px var(--tk) no-repeat}
+.lamp{display:inline-block;width:.5rem;height:.5rem;flex:none;background:var(--fac);border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 6px color-mix(in srgb,var(--fac) 40%,transparent)}
+.sel{appearance:none;-webkit-appearance:none;height:2.25rem;width:100%;min-width:0;padding:0 2rem 0 .65rem;background:var(--plate-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b6b2a9' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .65rem center/.7rem;border:1px solid var(--rule-2);border-radius:var(--r);font-size:var(--t-sm);cursor:pointer;text-overflow:ellipsis}
+.sel:hover{border-color:var(--rule-3)}
+.sel option,.sel optgroup{background:#1a1b1e;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:var(--r);overflow:hidden;background:var(--plate-2)}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:block;height:2.25rem;line-height:2.25rem;padding:0 .75rem;text-align:center;font-size:var(--t-sm);font-weight:600;white-space:nowrap;border-left:1px solid var(--rule);cursor:pointer;transition:background .15s,color .15s}
+.seg label:first-child span{border-left:0}
+.seg label:hover span{background:var(--plate-3)}
+.seg input:checked+span{background:var(--signal-wash);color:var(--signal-hi);box-shadow:inset 0 -2px 0 var(--signal)}
+.seg input:focus-visible+span{outline:2px solid var(--signal);outline-offset:-2px}
+.bar{height:.375rem;background:var(--well);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.bar>i{display:block;height:100%;width:var(--p,0%);background:var(--signal);transition:width .3s linear}
+
+/* ---------- wordmark: "threat_command", underscore in signal orange; glyph tile per the logo rule ---------- */
+.wordmark{display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap}
+.wm-tile{display:block;width:2rem;height:2rem;flex:none}
+.wm-text{font-size:1.375rem;font-weight:800;font-stretch:72%;letter-spacing:.005em;line-height:1}
+.wm-text b{font-weight:800;color:var(--signal)}
+
+/* ---------- mockup chrome (not part of the game) ---------- */
+.mk{position:fixed;top:0;left:0;right:0;height:var(--mk-h);z-index:60;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s4);background:#0a0b0c;border-bottom:1px dashed #3d3f45;font-size:var(--t-xs)}
+.mk-title{color:var(--ink-3);font-weight:600;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.mk-tabs{display:flex;gap:2px}
+.mk-tabs button{height:1.75rem;padding:0 .6rem;background:transparent;border:1px solid transparent;border-radius:2px;color:var(--ink-2);font-size:var(--t-xs);cursor:pointer;white-space:nowrap}
+.mk-tabs button:hover{color:var(--ink);background:var(--plate)}
+.mk-tabs button[aria-current="page"]{color:var(--ink);background:var(--plate-2);border-color:var(--rule-2)}
+.mk-extra{display:flex;align-items:center;gap:.5rem;min-width:0;overflow:hidden;color:var(--ink-3);white-space:nowrap}
+.mk-note{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1800px){.mk-note{display:none}}
+.mk-extra .sel{height:1.75rem;width:auto;font-size:var(--t-xs)}
+.mk-extra .seg span{height:1.75rem;line-height:1.75rem;font-size:var(--t-xs);padding:0 .55rem}
+.mk-btn,.mk-hide{height:1.75rem;padding:0 .6rem;background:transparent;border:1px solid var(--rule);border-radius:2px;color:var(--ink-3);font-size:var(--t-xs);cursor:pointer;white-space:nowrap}
+.mk-btn:hover,.mk-hide:hover{color:var(--ink)}
+.mk-hide{margin-left:auto}
+body.no-mk{--mk-h:0px}
+body.no-mk .mk{display:none}
+@media (max-width:1560px){.mk-title{display:none}}
+
+.stage{position:fixed;left:0;right:0;bottom:0;top:var(--mk-h)}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.view[hidden]{display:none}
+.view:focus{outline:none}
+.topline{display:flex;align-items:center;gap:var(--s5);padding:var(--s5) var(--s6) var(--s4)}
+.topline-note{margin-left:auto;color:var(--ink-3);font-size:var(--t-sm)}
+.actionbar{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s6);border-top:1px solid var(--rule);background:#101113}
+.actionbar .grow{flex:1}
+
+/* ==========================================================================
+   1. LANDING
+   ========================================================================== */
+.v-landing{background:var(--ground);--card-foot:3.25rem;--cover-ar:.7556}
+/* Both choices are box covers: original key art fills the card, the title is set in plain type over the
+   art's own dark ground, and a quiet footer row says where the game comes from. The Zero Hour card is sized
+   from its portrait art, so the whole cover (mouth at the top edge, battle, dark ground for the title) is
+   always in view. The 2050 card takes the rest of the row; its art is landscape (4:3) and only loses a
+   little at the sides as the row narrows. */
+.choices{flex:1;min-height:0;padding:0 var(--s6);container-type:size}
+.choices-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) min(calc((100cqh - var(--card-foot)) * var(--cover-ar) + 2px),46cqw);gap:var(--s4)}
+.choice{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid var(--rule);border-radius:var(--r);background:var(--cover-ground,var(--plate));cursor:pointer;transition:border-color .2s}
+.choice:hover,.choice:focus-within{border-color:var(--rule-3)}
+.choice-2050{--cover-ground:#0b0a09}
+.choice-orig{--cover-ground:#0c0a08}
+/* the faint reflective grid floor the renders stand on (menu spotlight, loading, progress) */
+.floor{position:absolute;left:-30%;right:-30%;top:34%;height:80%;pointer-events:none;background-image:linear-gradient(rgba(150,205,225,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(150,205,225,.075) 1px,transparent 1px);background-size:72px 72px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 50%,transparent 85%);mask-image:linear-gradient(transparent,#000 22%,#000 50%,transparent 85%)}
+.choice-title{font-size:clamp(4rem,10.5vh,7.5rem);font-weight:800;font-stretch:62.5%;line-height:.82;letter-spacing:-.01em;margin:-.05em 0 -.02em}
+.choice-title-sm{font-size:clamp(3rem,7.6vh,5.25rem);text-transform:uppercase;line-height:.9}
+.choice-title-sm span{font-size:.36em;font-weight:500;font-stretch:87.5%;color:var(--ink-2);letter-spacing:.04em;text-transform:none;vertical-align:.55em;margin-left:.25em}
+.lede{color:var(--ink-2);max-width:40rem}
+/* faction names with their lamps, beside the Play 2050 button on the cover's dark ground;
+   the descriptions drop out on narrower screens */
+.cover-actions{display:flex;align-items:center;gap:var(--s3) var(--s6);flex-wrap:wrap}
+.factions-row{display:flex;gap:.4rem var(--s5);flex-wrap:wrap;color:var(--ink);font-size:var(--t-sm)}
+.factions-row span{display:inline-flex;align-items:center;gap:.5rem}
+.factions-row b{font-weight:700;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:1500px){.fac-d{display:none!important}}
+.cover{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* scrim under the title (::after is taken by the corner ticks), in the cover's own ground colour */
+.cover::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:36%;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--cover-ground) 0%,transparent),color-mix(in srgb,var(--cover-ground) 62%,transparent) 40%,color-mix(in srgb,var(--cover-ground) 90%,transparent) 75%,var(--cover-ground))}
+/* the 2050 battle runs lower in its frame, so its scrim starts a little higher */
+.choice-2050 .cover::before{height:42%}
+.cover.ticks{--tc:rgba(236,234,228,.7)}
+.cover.ticks::after,.work-art.ticks::after{inset:.5rem}
+.cover-body{position:absolute;left:0;right:0;bottom:var(--card-foot);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);padding:var(--s5) var(--s6) var(--s6)}
+.cover-body .choice-title{margin:0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.cover-body .choice-title-sm span{color:var(--ink)}
+.cover-body .lede,.cover-body .factions-row{color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.cover-body .about-note{margin-top:.75rem;max-width:34rem;font-size:.82rem;line-height:1.45;color:var(--ink-2);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.cover-body .fac-d{color:var(--ink-2)}
+.card-foot{position:relative;z-index:3;display:flex;align-items:center;gap:.6rem;height:var(--card-foot);flex:none;padding:0 var(--s6);border-top:1px solid var(--rule);background:var(--plate);font-size:var(--t-sm);color:var(--ink-3);white-space:nowrap;min-width:0}
+.card-foot .ico{width:1rem;height:1rem;flex:none}
+.card-foot .path{min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:var(--t-xs);color:var(--ink-2)}
+.card-foot .linkbtn{margin-left:auto;flex:none}
+.botline{display:flex;justify-content:space-between;gap:var(--s5);padding:var(--s3) var(--s6) var(--s4);color:var(--ink-3);font-size:var(--t-xs)}
+.botline kbd{opacity:1;color:var(--ink-2);border-color:var(--rule-2)}
+
+/* ==========================================================================
+   2. ZERO HOUR (ORIGINAL): GAME FOLDER
+   ========================================================================== */
+.crumbs{display:flex;align-items:center;gap:.6rem;color:var(--ink-3);font-size:var(--t-sm)}
+.crumbs [aria-current]{color:var(--ink)}
+.folder-wrap{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:minmax(0,42rem) minmax(0,27rem);justify-content:center;align-content:safe center;gap:var(--s5);padding:var(--s4) var(--s6) var(--s5)}
+.folder-main{display:flex;flex-direction:column;padding:var(--s6)}
+.folder-privacy{display:flex;gap:var(--s3);align-items:flex-start;margin-top:auto;padding-top:var(--s4);border-top:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-sm)}
+.folder-privacy .ico{width:1.1rem;height:1.1rem;margin-top:.1rem;color:var(--ink-3)}
+.folder-privacy b{color:var(--ink);font-weight:650}
+.folder-main .state{margin-bottom:var(--s5)}
+.folder-main .lede{margin:.6rem 0 var(--s5)}
+.pathfield{display:flex;align-items:center;gap:var(--s3);padding:.4rem .4rem .4rem var(--s4);background:var(--well);border:1px solid var(--rule-2);border-radius:var(--r);transition:border-color .2s}
+.pathfield .path{flex:1;min-width:0;font-family:var(--mono);font-size:var(--t-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pathfield.is-empty .path{font-family:var(--font);color:var(--ink-3)}
+.pathfield .ico{color:var(--ink-3)}
+.pathfield[data-tone="ok"]{border-color:color-mix(in srgb,var(--ok) 50%,var(--rule-2))}
+.pathfield[data-tone="bad"]{border-color:color-mix(in srgb,var(--bad) 55%,var(--rule-2))}
+.pathfield[data-tone="warn"]{border-color:color-mix(in srgb,var(--warn) 50%,var(--rule-2))}
+.state{margin-top:var(--s5)}
+.state-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+.state-head p{font-weight:600}
+.state-empty{padding:var(--s4) 0;color:var(--ink-2);border-top:1px solid var(--rule)}
+.state-head p{font-size:var(--t-lg);line-height:1.3}
+.state-sub{color:var(--ink-2);margin:-.4rem 0 var(--s4)}
+.state-next{display:flex;align-items:center;gap:.5rem;margin-top:var(--s4);color:var(--ink-2);font-size:var(--t-sm)}
+.state-next .ico{width:1rem;height:1rem;color:var(--ink-3)}
+.ck-i{display:grid;place-items:center}
+.ck-i .ico{width:1.1rem;height:1.1rem}
+.ck-done .ck-i{color:var(--ok)} .ck-fail .ck-i{color:var(--bad)} .ck-warn .ck-i{color:var(--warn)} .ck-wait .ck-i{color:var(--ink-3)} .ck-info .ck-i{color:var(--ink-2)}
+.ck-active .ck-i{color:var(--signal)}
+.ck-active .ck-i .ico{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress-line{display:flex;justify-content:space-between;font-size:var(--t-sm);color:var(--ink-2);margin-bottom:.4rem}
+.notice{display:flex;gap:var(--s3);align-items:flex-start;margin-top:var(--s4);padding:var(--s4);background:var(--plate-2);border:1px solid var(--rule);border-left:2px solid var(--warn);font-size:var(--t-sm)}
+.notice.bad{border-left-color:var(--bad)}
+.notice.neutral{border-left-color:var(--ink-3)}
+.notice .ico{margin-top:.1rem;color:var(--warn)}
+.notice.bad .ico{color:var(--bad)}
+.notice.neutral .ico{color:var(--ink-2)}
+.notice p+p,.notice p+.seg{margin-top:.6rem}
+.notice-actions{display:flex;gap:var(--s3);flex-wrap:wrap}
+.notice .seg{max-width:24rem}
+.folder-help{padding:var(--s5)}
+.folder-help h2{margin-top:var(--s5)}
+.folder-help h2:first-child{margin-top:0}
+.help-list{list-style:none;margin:.35rem 0 0;padding:0}
+.help-list li{display:grid;grid-template-columns:7.75rem minmax(0,1fr);gap:var(--s3);padding:.5rem 0;border-bottom:1px solid var(--rule);color:var(--ink-2);font-size:var(--t-sm)}
+.help-list li b{color:var(--ink);font-weight:650}
+.help-list code{font-size:.85em;white-space:nowrap}
+.folder-help p{color:var(--ink-2);font-size:var(--t-sm);margin-top:.4rem}
+.folder-help p b{color:var(--ink);font-weight:650}
+/* an indeterminate bar for short checks whose length is unknown */
+.bar.indet>i{width:32%;animation:indet 1.25s var(--ease) infinite}
+@keyframes indet{from{transform:translateX(-105%)}to{transform:translateX(320%)}}
+
+/* ==========================================================================
+   7. PROGRESS: one screen for every long job (preparing your copy, downloading 2050)
+      plus a short version for returning players (checks and small updates)
+   ========================================================================== */
+.v-work{background:var(--ground)}
+.work-wrap{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:auto minmax(0,44rem);justify-content:center;align-content:safe center;gap:var(--s5);padding:var(--s4) var(--s6) var(--s5)}
+.work-art{position:relative;margin:0;height:min(44rem,calc(100vh - var(--mk-h) - 11.5rem));aspect-ratio:var(--cover-ar,.7556);overflow:hidden;background:#0c0a08;border:1px solid var(--rule);border-radius:var(--r)}
+.work-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* the 2050 cover is landscape; the portrait frame shows its centre (commander, Sabre, infantry) */
+.work-art[data-game="2050"]{background:#0b0a09}
+.work-art::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:1;height:30%;pointer-events:none;background:linear-gradient(rgba(12,10,8,0),rgba(12,10,8,.9) 70%,#0c0a08)}
+.work-art figcaption{position:absolute;left:var(--s5);right:var(--s5);bottom:var(--s4);z-index:3;font-size:clamp(2rem,5vh,3.25rem);font-weight:800;font-stretch:62.5%;line-height:.9;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.work-art figcaption span{font-size:.42em;font-weight:500;font-stretch:87.5%;color:var(--ink-2);text-transform:none;letter-spacing:.03em;vertical-align:.5em;margin-left:.3em}
+.work-panel{display:flex;flex-direction:column;min-width:0;padding:var(--s6)}
+.work-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin:.4rem 0 .45rem}
+.work-panel .lede{margin-bottom:var(--s5)}
+.overall-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);margin-bottom:.55rem}
+.pct{font-size:var(--t-2xl);font-weight:800;font-stretch:72%;line-height:1;letter-spacing:.01em}
+.eta{font-size:var(--t-lg);font-weight:600;text-align:right}
+.bar-lg{height:.75rem}
+.bar.paused>i{background:var(--ink-3)}
+.bar.failed>i{background:var(--bad)}
+.bar.done>i{background:var(--ok)}
+.overall-sub{display:flex;justify-content:space-between;gap:var(--s4);margin-top:.55rem;color:var(--ink-2);font-size:var(--t-sm)}
+.stages{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:1px solid var(--rule)}
+.stages li{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);padding:.6rem 0;border-bottom:1px solid var(--rule);font-size:var(--t-sm)}
+.st-name{font-weight:650}
+.st-meta{color:var(--ink-2);text-align:right;white-space:nowrap}
+.ck-wait .st-name{font-weight:500;color:var(--ink-2)}
+.ck-wait .st-meta{color:var(--ink-3)}
+.ck-fail .st-meta{color:var(--bad)}
+.ck-paused .ck-i{color:var(--ink-2)}
+.ck-paused .ck-i .ico{animation:none}
+.st-bar{grid-column:2/4;margin-top:.5rem}
+.work-panel .stages{margin-bottom:var(--s5)}
+.work-panel .notice{margin-top:auto}
+.work-spacer{flex:1}
+/* short version: a returning player's quick check or small update */
+.v-work[data-size="short"] .work-wrap{grid-template-columns:minmax(0,auto)}
+.work-short{display:flex;flex-direction:column;align-items:center;gap:var(--s5)}
+.work-short .work-art{height:min(38rem,calc(100vh - var(--mk-h) - 15rem))}
+.short-status{width:min(28rem,100%);display:flex;flex-direction:column;gap:.55rem}
+.short-line{display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--t-md)}
+.short-line b{font-weight:650}
+.short-line span{color:var(--ink-2)}
+.short-meta{color:var(--ink-3);font-size:var(--t-sm);text-align:center}
+
+/* ==========================================================================
+   3. 2050 MAIN MENU
+   ========================================================================== */
+.v-menu{background:radial-gradient(90% 90% at 70% 45%,#222429 0%,#18191c 45%,var(--ground) 100%)}
+.spotlight{position:absolute;top:0;bottom:0;left:28%;right:0;pointer-events:none}
+.spotlight .floor{top:46%;left:-10%;right:-10%}
+.spot{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.spot.on{opacity:1}
+.spot img{position:absolute;aspect-ratio:1;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.spot .s-bld{height:66%;right:-3%;top:1%;opacity:.5;filter:brightness(.8)}
+.spot .s-inf{height:94%;right:17%;bottom:-6%}
+.v-menu::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--ground) 0%,var(--ground) 26%,rgba(19,20,23,.86) 38%,rgba(19,20,23,0) 58%)}
+.v-menu::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;z-index:1;pointer-events:none;background:linear-gradient(rgba(19,20,23,0),rgba(19,20,23,.85))}
+.menu-col{position:relative;z-index:2;width:min(36rem,46%);height:100%;display:flex;flex-direction:column;padding:var(--s6) var(--s6) var(--s5)}
+.mode-line{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4)}
+.menu{margin-top:auto;margin-bottom:auto;padding:var(--s5) 0}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.mi{display:grid;grid-template-columns:2.75rem 1fr;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-left:2px solid transparent;border-radius:0;padding:.55rem var(--s4) .6rem var(--s3);cursor:pointer;transition:background .15s,border-color .15s}
+.mi-n{grid-row:1/3;font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.1em;color:var(--ink-3)}
+.mi-t{font-size:var(--t-xl);font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.mi-d{grid-column:2;font-size:var(--t-sm);color:var(--ink-3);margin-top:.15rem}
+.mi:hover,.mi:focus-visible{background:linear-gradient(90deg,var(--signal-wash),rgba(255,138,31,0) 85%);border-left-color:var(--signal)}
+.mi:focus-visible{outline:1px solid var(--rule-2);outline-offset:0}
+.mi:hover .mi-d,.mi:focus-visible .mi-d{color:var(--ink-2)}
+.mi-primary .mi-t{font-size:clamp(2.75rem,6.4vh,4rem);font-stretch:62.5%}
+.mi-primary .mi-n{color:var(--signal)}
+.mi-primary{padding-top:.4rem;padding-bottom:.7rem;margin-bottom:.35rem}
+.menu-foot{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;color:var(--ink-3);font-size:var(--t-xs)}
+.spot-cap{position:absolute;right:var(--s6);bottom:var(--s5);z-index:2;width:min(30rem,38%);display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;text-align:right}
+.spot-name{display:flex;align-items:center;gap:.6rem;font-size:var(--t-xl);font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.spot-id{color:var(--ink-2);font-size:var(--t-sm)}
+.spot-cmds{color:var(--ink-3);font-size:var(--t-xs)}
+.spot-nav{display:flex;gap:.35rem;margin-top:.35rem}
+.spot-nav button{display:inline-flex;align-items:center;gap:.45rem;height:2rem;padding:0 .65rem;background:rgba(26,27,30,.85);border:1px solid var(--rule);border-radius:var(--r);font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);cursor:pointer}
+.spot-nav button[aria-pressed="true"]{color:var(--ink);border-color:var(--fac)}
+.sheet{position:absolute;top:0;right:0;bottom:0;z-index:5;width:min(32rem,42%);display:flex;flex-direction:column;background:var(--plate);border-left:1px solid var(--rule-2);box-shadow:-24px 0 48px rgba(0,0,0,.5)}
+.sheet[hidden]{display:none}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s5) var(--s6) var(--s4);border-bottom:1px solid var(--rule)}
+.sheet-body{flex:1;min-height:0;overflow:auto;padding:var(--s4) var(--s6) var(--s5)}
+.opt-group{margin-bottom:var(--s5)}
+.opt-group>.label{display:block;margin-bottom:.25rem}
+.opt-row{display:grid;grid-template-columns:8.5rem 1fr 3rem;align-items:center;gap:var(--s3);min-height:2.9rem;padding:.3rem 0;border-bottom:1px solid var(--rule);font-size:var(--t-sm)}
+.opt-row.wide{grid-template-columns:8.5rem 1fr}
+.opt-row output{text-align:right;color:var(--ink-2)}
+input[type="range"]{width:100%;accent-color:var(--signal);cursor:pointer}
+.switch{appearance:none;-webkit-appearance:none;width:2.6rem;height:1.4rem;border-radius:1rem;background:var(--plate-3);border:1px solid var(--rule-2);position:relative;cursor:pointer;margin:0;justify-self:start;transition:background .15s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:calc(1.4rem - 6px);height:calc(1.4rem - 6px);border-radius:50%;background:var(--ink-2);transition:transform .15s}
+.switch:checked{background:var(--signal);border-color:var(--signal)}
+.switch:checked::after{transform:translateX(1.2rem);background:var(--signal-ink)}
+.credits p{color:var(--ink-2);font-size:var(--t-sm);margin-bottom:.8rem}
+.credits h3{font-size:var(--t-sm);font-weight:700;margin:var(--s4) 0 .3rem;color:var(--ink)}
+
+/* ==========================================================================
+   4. 2050 SKIRMISH SETUP
+   ========================================================================== */
+.setup-head{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s6);border-bottom:1px solid var(--rule)}
+.setup-sub{margin-left:auto;color:var(--ink-3);font-size:var(--t-sm)}
+.setup-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(21rem,26rem) minmax(0,1fr) minmax(19rem,23rem);gap:var(--s4);padding:var(--s4) var(--s6)}
+.setup-grid>.plate{min-height:0;display:flex;flex-direction:column;padding:var(--s4)}
+.col-head{display:flex;align-items:center;gap:var(--s3);min-height:2.25rem;margin-bottom:var(--s3)}
+.col-head .count{margin-left:auto;color:var(--ink-2);font-size:var(--t-sm)}
+/* you */
+.fac-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 3.4rem;gap:.375rem;border:0;margin:0;padding:0;min-width:0}
+.fac-tab{position:relative;min-width:0}
+.fac-tab input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.fac-tab>span{display:flex;flex-direction:column;align-items:center;gap:.3rem;height:100%;padding:.45rem .25rem .5rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--plate-2);cursor:pointer;transition:border-color .15s,background .15s}
+.fac-tab img{width:3rem;height:3rem;object-fit:cover}
+.fac-tab .rnd{display:grid;place-items:center;width:3rem;height:3rem;color:var(--ink-2)}
+.fac-tab .nm{display:flex;align-items:center;gap:.35rem;font-size:var(--t-xs);font-weight:750;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase}
+.fac-tab:hover>span{border-color:var(--rule-3)}
+.fac-tab input:checked+span{border-color:var(--fac);background:color-mix(in srgb,var(--fac) 9%,var(--plate-2));box-shadow:inset 0 2px 0 var(--fac)}
+.fac-tab input:focus-visible+span{outline:2px solid var(--signal);outline-offset:2px}
+.hero{position:relative;flex:1 1 auto;min-height:7.5rem;max-height:17rem;margin:var(--s3) 0 0;overflow:hidden;border:1px solid var(--rule);background:radial-gradient(100% 120% at 50% 35%,#272a2f,#16171a 75%)}
+.hero img{position:absolute;left:50%;top:50%;height:124%;aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:var(--s5) var(--s4) var(--s3);background:linear-gradient(rgba(14,15,17,0),rgba(14,15,17,.92) 55%)}
+.hero-name{display:flex;align-items:center;gap:.55rem;font-size:var(--t-xl);font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.hero-sub{display:block;margin-top:.2rem;font-size:var(--t-xs);color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;font-stretch:87.5%;font-weight:600}
+.gens{border:0;margin:var(--s3) 0 0;padding:0;min-width:0}
+.gens legend{padding:0;margin-bottom:.35rem}
+.gen{position:relative;display:block}
+.gen input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.gen span.row{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.65rem;align-items:center;padding:.3rem .5rem;border-left:2px solid transparent;cursor:pointer;transition:background .15s}
+.gen img{width:2.4rem;height:2.4rem;object-fit:cover;border:1px solid var(--rule)}
+.gen .g-n{display:block;font-size:var(--t-sm);font-weight:750;font-stretch:80%;letter-spacing:.07em;text-transform:uppercase;line-height:1.2}
+.gen .g-d{display:block;font-size:var(--t-xs);color:var(--ink-3);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen:hover span.row{background:var(--plate-2)}
+.gen input:checked+span.row{background:var(--plate-2);border-left-color:var(--fac)}
+.gen input:checked+span.row .g-d{color:var(--ink-2)}
+.gen input:focus-visible+span.row{outline:2px solid var(--signal);outline-offset:-2px}
+.you-row{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule)}
+.fld{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+/* players */
+.slot-grid{display:grid;grid-template-columns:1.6rem 9rem 2.25rem minmax(8rem,1fr) 7.25rem 3.25rem;gap:.5rem;align-items:center}
+.slot-head{padding:0 .5rem .4rem .6rem;border-bottom:1px solid var(--rule)}
+.slot-head span{font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.slot-head span:last-child,.slot .sw{justify-self:end}
+.slots{list-style:none;margin:0;padding:0;overflow:auto;flex:0 1 auto;min-height:0}
+.slot{position:relative;padding:.4rem .5rem .4rem .6rem;border-bottom:1px solid var(--rule);box-shadow:inset 2px 0 0 var(--pc,transparent)}
+.slot.you{background:color-mix(in srgb,var(--signal) 5%,transparent)}
+.slot .n{font-size:var(--t-sm);font-weight:700;color:var(--ink-3);text-align:center}
+.slot .who{font-size:var(--t-sm);font-weight:700;padding-left:.65rem}
+.slot .fi{width:2.25rem;height:2.25rem;object-fit:cover;border:1px solid var(--rule)}
+.slot .fi-rnd{display:grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid var(--rule);background:var(--well);color:var(--ink-3)}
+.slot .fi-rnd .ico{width:1rem;height:1rem}
+.slot .static{font-size:var(--t-sm);color:var(--ink-2);padding-left:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.closed{box-shadow:none}
+.slot.closed .n{opacity:.6}
+.slot .closed-note{grid-column:3/-1;color:var(--ink-3);font-size:var(--t-sm)}
+.sw{display:grid;place-items:center;width:2.75rem;height:2.25rem;padding:0;border:1px solid var(--rule-2);border-radius:var(--r);background:var(--plate-2);cursor:pointer}
+.sw:hover{border-color:var(--rule-3)}
+.sw i{display:block;width:1.25rem;height:1.25rem;background:var(--pc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+/* sides: the match as it will be played, grouped by team */
+.teams{margin-top:auto;padding-top:var(--s4);border-top:1px solid var(--rule)}
+.teams-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:.6rem}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:var(--s3)}
+.side{padding:.6rem .75rem;background:var(--plate-2);border:1px solid var(--rule);border-radius:var(--r)}
+.side .label{display:block;margin-bottom:.35rem}
+.side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.side li{display:flex;align-items:center;gap:.5rem;font-size:var(--t-sm);min-width:0}
+.side li b{font-weight:650;white-space:nowrap}
+.side li span{color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side li i.sq{width:.6rem;height:.6rem;flex:none;background:var(--pc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.side li img{width:1.6rem;height:1.6rem;object-fit:cover;border:1px solid var(--rule);flex:none}
+.side .fi-rnd{display:grid;place-items:center;width:1.6rem;height:1.6rem;flex:none;border:1px solid var(--rule);background:var(--well);color:var(--ink-3)}
+.side .fi-rnd .ico{width:.85rem;height:.85rem}
+@media (min-height:900px){
+  .slot{padding-top:.55rem;padding-bottom:.55rem}
+  .hero{max-height:22rem}
+}
+.verdict{display:flex;align-items:center;gap:.5rem;margin-left:auto;font-size:var(--t-sm);font-weight:600}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.verdict .ico{width:1rem;height:1rem}
+.add-row{display:flex;gap:var(--s3);margin-top:var(--s3)}
+.add-row:empty{display:none}
+/* map */
+.map-preview{position:relative;height:min(19rem,31vh);aspect-ratio:1;margin:0 auto;background:var(--well);border:1px solid var(--rule)}
+.map-preview canvas{width:100%;height:100%;display:block}
+.map-facts{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);margin-top:var(--s3)}
+.map-facts h3{font-size:var(--t-xl);font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.map-facts p{color:var(--ink-2);font-size:var(--t-sm);white-space:nowrap}
+.map-filter{margin-top:var(--s3)}
+.map-filter span{height:2rem;line-height:2rem;padding:0 .4rem;font-size:var(--t-xs)}
+.map-list{list-style:none;margin:var(--s2) 0 0;padding:0;overflow:auto;flex:1 1 0;min-height:4.5rem;border-top:1px solid var(--rule)}
+.map-row{display:flex;align-items:center;gap:.6rem;width:100%;padding:.45rem .5rem;background:transparent;border:0;border-bottom:1px solid var(--rule);text-align:left;font-size:var(--t-sm);cursor:pointer}
+.map-row:hover{background:var(--plate-2)}
+.map-row[aria-pressed="true"]{background:var(--plate-2);box-shadow:inset 2px 0 0 var(--signal)}
+.map-row .mn{font-weight:650}
+.map-row .ms{margin-left:auto;color:var(--ink-3);font-size:var(--t-xs)}
+.map-row .tag{height:1.35rem}
+.setup-foot .fld{flex-direction:row;align-items:center;gap:.6rem}
+.setup-foot .seg span{padding:0 .8rem}
+.setup-msg{font-size:var(--t-sm);color:var(--ink-3);text-align:right}
+
+/* swatch popover */
+.pop{position:fixed;z-index:70;width:15rem;padding:.6rem;background:var(--plate);border:1px solid var(--rule-2);border-radius:var(--r);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.pop[hidden]{display:none}
+.pop .label{display:block;margin:0 0 .5rem .1rem}
+.pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+.pop-sw{position:relative}
+.pop-sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pop-sw span{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.35rem 0;border:1px solid var(--rule);border-radius:var(--r);font-size:var(--t-xs);color:var(--ink-2);cursor:pointer}
+.pop-sw i{width:1.5rem;height:1.5rem;background:var(--pc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.pop-sw input:checked+span{border-color:var(--ink);color:var(--ink)}
+.pop-sw input:disabled+span{opacity:.35;cursor:not-allowed}
+.pop-sw input:disabled+span i{background:repeating-linear-gradient(-45deg,var(--pc) 0 3px,transparent 3px 6px)}
+.pop-sw input:focus-visible+span{outline:2px solid var(--signal);outline-offset:1px}
+
+/* ==========================================================================
+   5. LOADING
+   ========================================================================== */
+.v-loading{background:radial-gradient(90% 70% at 50% 45%,#202227 0%,#16171a 50%,var(--ground) 100%)}
+.v-loading .floor{top:56%;opacity:.55}
+.ld-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s6);padding:var(--s6) var(--s7) 0}
+.ld-map{display:flex;align-items:center;gap:var(--s5)}
+.ld-mini{position:relative;width:clamp(5.5rem,11vh,8rem);aspect-ratio:1;border:1px solid var(--rule-2);background:var(--well)}
+.ld-mini canvas{width:100%;height:100%;display:block}
+.ld-title{font-size:clamp(2.5rem,6.5vh,4.25rem);font-weight:800;font-stretch:62.5%;text-transform:uppercase;line-height:.9;letter-spacing:.01em;margin:.2rem 0 .35rem}
+.ld-facts{color:var(--ink-2);font-size:var(--t-sm)}
+.ld-teams{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s5);padding:var(--s4) var(--s7)}
+.ld-team{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.ld-team.left{align-items:flex-end}
+.ld-cards{display:flex;gap:var(--s3)}
+.ld-vs{font-size:var(--t-2xl);font-weight:800;font-stretch:62.5%;color:var(--ink-3);text-transform:uppercase}
+.pcard{--w:clamp(8.25rem,calc((100vw - 16rem) / (2 * var(--per,3)) - .75rem),18rem);width:var(--w);display:flex;flex-direction:column;background:var(--plate);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.pcard .art{position:relative;aspect-ratio:1;overflow:hidden;background:radial-gradient(100% 100% at 50% 40%,#2a2c31,#17181b 75%)}
+.pcard .art img{position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.pcard .strip{height:3px;background:var(--pc)}
+.pcard .meta{padding:.55rem .7rem .65rem}
+.pcard .who{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:750;font-size:var(--t-sm)}
+.pcard .who .lvl{font-size:var(--t-xs);color:var(--ink-3);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-stretch:87.5%}
+.pcard .what{display:flex;align-items:center;gap:.4rem;margin-top:.2rem;font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard.me{border-color:color-mix(in srgb,var(--signal) 55%,var(--rule))}
+.ld-bottom{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(20rem,34rem);gap:var(--s6);align-items:end;padding:0 var(--s7) var(--s6)}
+.tip{display:flex;gap:var(--s3);align-items:baseline;color:var(--ink-2);font-size:var(--t-sm);max-width:44rem}
+.ld-progress .progress-line{color:var(--ink)}
+.ld-progress .bar{height:.5rem}
+.ld-progress .bar>i{transition:none}
+
+/* ==========================================================================
+   6. IN-GAME CONTROL BAR
+   ========================================================================== */
+.v-hud{background:#0b0c0e;--H:min(14rem,27vh);--g:.3rem;--cam:calc((var(--H) - 1.5rem - 2.25rem - 2 * var(--g) - 4px) / 2)}
+.v-hud[data-faction="argent"]{--band:linear-gradient(#e4e8ec,#a5afb8)}
+.v-hud[data-faction="kiln"]{--band:repeating-linear-gradient(-45deg,#d7aa35 0 9px,#23241f 9px 18px)}
+.v-hud[data-faction="fray"]{--band:linear-gradient(90deg,#6c4a30,#8d6b45 22%,#5d4330 41%,#9a7b52 63%,#6a4b31 82%,#8a6a46)}
+.field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.field-ui{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--H));pointer-events:none}
+.hud-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:var(--s3) var(--s4)}
+.hud-left{display:flex;gap:.4rem}
+.hud-btn{display:inline-flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .75rem;background:rgba(20,21,24,.92);border:1px solid var(--rule-2);border-radius:var(--r);font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hud-btn:hover{border-color:var(--rule-3)}
+.hud-btn .ico{width:1rem;height:1rem}
+.readouts{display:flex;gap:2px}
+.ro{display:flex;flex-direction:column;justify-content:center;gap:.15rem;min-width:9.5rem;padding:.4rem .85rem .45rem;background:rgba(20,21,24,.92);border:1px solid var(--rule);border-top:2px solid var(--fac)}
+.ro[hidden]{display:none}
+.ro b{font-size:var(--t-xl);font-weight:750;font-stretch:78%;line-height:1;letter-spacing:.01em}
+.ro small{color:var(--ink-3);font-size:var(--t-xs)}
+.ro .bar{height:.3rem;margin-top:.2rem}
+.ro .bar>i{background:var(--ok)}
+.toast{position:absolute;top:var(--s3);left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:rgba(20,21,24,.92);border:1px solid var(--rule);border-left:2px solid var(--fac);font-size:var(--t-sm)}
+.cbar{position:absolute;left:0;right:0;bottom:0;height:var(--H);z-index:3;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.375rem;padding:.375rem;background:linear-gradient(#1a1b1e,#111214);border-top:1px solid var(--rule-2)}
+.cbar::before{content:"";position:absolute;left:0;right:0;top:-5px;height:4px;background:var(--band);box-shadow:0 -1px 0 rgba(0,0,0,.6)}
+.cb-plate{position:relative;min-height:0;background:var(--plate);border:1px solid var(--rule);border-radius:var(--r)}
+.cb-radar{display:flex;gap:.375rem;padding:.375rem}
+.cb-power{position:relative;width:.7rem;background:var(--well);border:1px solid var(--rule);display:flex;flex-direction:column-reverse;overflow:hidden}
+.cb-power i{display:block;height:var(--p);background:linear-gradient(var(--ok),color-mix(in srgb,var(--ok) 60%,#000))}
+.cb-power[hidden]{display:none}
+.radar{position:relative;height:100%;aspect-ratio:1;background:var(--well);border:1px solid var(--rule-2)}
+.radar canvas{width:100%;height:100%;display:block}
+.cb-sel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s4);padding:.5rem}
+.cb-groups{display:none;grid-template-columns:repeat(5,4.25rem);grid-template-rows:auto 1fr 1fr;gap:.3rem;min-height:0;padding-top:.15rem}
+.cb-groups .label{grid-column:1/-1;line-height:1.2}
+.grp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:0;padding:.15rem;background:var(--well);border:1px solid var(--rule);border-radius:1px;cursor:pointer;overflow:hidden}
+.grp img{width:2.3rem;height:2.3rem;object-fit:cover}
+.grp .gn{position:absolute;top:1px;left:4px;font-family:var(--mono);font-size:var(--t-xs);font-weight:700;color:var(--ink-2)}
+.grp .gc{font-size:var(--t-xs);font-weight:650;color:var(--ink)}
+.grp:hover{border-color:var(--fac)}
+.grp.empty{cursor:default;background:transparent;border-style:dashed}
+.grp.empty .gn{color:var(--ink-3)}
+@media (min-width:1500px){.cb-groups{display:grid}}
+.cb-portrait{position:relative;height:100%;aspect-ratio:1;overflow:hidden;border:1px solid var(--rule-2);background:var(--well)}
+.cb-portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.cb-facts{min-width:0;display:flex;flex-direction:column;gap:.3rem;padding-top:.15rem}
+.cb-facts h3{display:flex;align-items:center;gap:.55rem;font-size:var(--t-xl);font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.hp{height:.4rem;max-width:20rem;background:var(--well);border:1px solid var(--rule)}
+.hp i{display:block;height:100%;width:100%;background:var(--ok)}
+.cb-line{font-size:var(--t-sm);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-line b{color:var(--ink);font-weight:650}
+.cb-cmd{display:grid;grid-template-rows:2.25rem var(--cam) var(--cam);gap:var(--g);padding:.375rem}
+.cb-queue{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--g)}
+.q{position:relative;overflow:hidden;background:var(--well);border:1px solid var(--rule);border-radius:1px;padding:0;cursor:pointer}
+.q img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.q.empty{cursor:default;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(255,255,255,.025) 5px 10px),var(--well)}
+.q .qp{position:absolute;left:0;bottom:0;height:3px;width:var(--p);background:var(--signal)}
+.cb-grid{grid-row:2/4;display:grid;grid-template-columns:repeat(7,var(--cam));grid-template-rows:repeat(2,var(--cam));gap:var(--g)}
+.cam{position:relative;width:var(--cam);height:var(--cam);padding:0;overflow:hidden;background:var(--well);border:1px solid var(--rule-2);border-radius:1px;cursor:pointer;transition:border-color .12s,transform .08s}
+.cam img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+.cam .k{position:absolute;top:2px;left:4px;font-family:var(--mono);font-size:var(--t-xs);font-weight:700;color:var(--ink);text-shadow:0 1px 2px #000,0 0 4px #000}
+.cam:hover{border-color:var(--fac)}
+.cam:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+.cam.pressed{transform:scale(.94);border-color:var(--signal)}
+.cam.locked img{filter:grayscale(1) brightness(.42)}
+.cam .lock{position:absolute;right:4px;bottom:4px;width:1rem;height:1rem;color:var(--ink-2)}
+.cam .cost{position:absolute;left:0;right:0;bottom:0;padding:1px 0;background:rgba(8,9,10,.82);color:var(--bad);font-size:var(--t-xs);font-weight:700;text-align:center}
+.cam .sweep{position:absolute;inset:0;background:conic-gradient(rgba(0,0,0,0) 0 var(--deg),rgba(8,9,11,.66) var(--deg) 360deg)}
+.cam .cnt{position:absolute;top:3px;right:3px;min-width:1.1rem;padding:0 .25rem;background:var(--signal);color:var(--signal-ink);font-size:var(--t-xs);font-weight:800;text-align:center;border-radius:1px}
+.cam.empty{cursor:default;border-color:var(--rule);background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(255,255,255,.022) 6px 12px),var(--well)}
+.cam.up::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 1.1rem 1.1rem 0;border-color:transparent var(--fac) transparent transparent}
+.cam.up .upi{position:absolute;right:1px;top:0;width:.7rem;height:.7rem;z-index:1;color:var(--well);stroke-width:3.2}
+.cam.cmd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;color:var(--ink-2);background:var(--plate-2)}
+.cam.cmd .ico{width:1.4rem;height:1.4rem}
+.cam.cmd .cl{font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.06em;text-transform:uppercase}
+.cb-tip{position:absolute;right:.375rem;bottom:calc(100% + .6rem);width:21rem;z-index:4;padding:var(--s3) var(--s4) var(--s4);background:var(--plate);border:1px solid var(--rule-2);border-top:2px solid var(--fac);border-radius:var(--r);box-shadow:0 14px 36px rgba(0,0,0,.55);font-size:var(--t-sm)}
+.cb-tip[hidden]{display:none}
+.tip-head{display:flex;align-items:baseline;gap:.6rem}
+.tip-head h4{font-size:var(--t-lg);font-weight:800;font-stretch:72%;text-transform:uppercase;letter-spacing:.03em}
+.tip-head .price{margin-left:auto;font-weight:700}
+.tip-head .price.poor{color:var(--bad)}
+.tip-role{color:var(--ink-2);margin:.15rem 0 .5rem}
+.tip-dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:0}
+.tip-dl dt{font-size:var(--t-xs);font-weight:650;font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:.1rem}
+.tip-dl dd{margin:0}
+.tip-need{margin-top:.55rem;display:flex;align-items:center;gap:.45rem;color:var(--warn)}
+.tip-need .ico{width:1rem;height:1rem}
+
+/* ---------- short screens (1280x720 and similar) ---------- */
+@media (max-height:820px){
+  .topline{padding:var(--s4) var(--s5) var(--s3)}
+  .choices{padding:0 var(--s5)}
+  .folder-help{padding:var(--s4) var(--s5)}
+  .folder-help h2{margin-top:var(--s4)}
+  .help-list li{padding:.4rem 0}
+  .folder-wrap{padding-top:var(--s2);padding-bottom:var(--s3)}
+  .cover-body{padding:var(--s4) var(--s5) var(--s5);gap:var(--s2)}
+  .cover::before{height:40%}
+  .cover-body .choice-title-sm{font-size:clamp(2.5rem,6.6vh,4.5rem)}
+  .choice-2050 .choice-title{font-size:clamp(3.5rem,9vh,6.5rem)}
+  .card-foot{padding:0 var(--s5)}
+  .work-wrap{padding:var(--s3) var(--s5) var(--s4);gap:var(--s4)}
+  .work-panel{padding:var(--s5)}
+  .work-panel .lede{margin-bottom:var(--s4)}
+  .stages{margin-top:var(--s4)}
+  .stages li{padding:.45rem 0}
+  .work-panel .stages{margin-bottom:var(--s4)}
+  .work-panel .notice{padding:var(--s3)}
+  .botline{padding:var(--s2) var(--s5) var(--s3)}
+  .menu-col{padding:var(--s5)}
+  .mi{padding-top:.4rem;padding-bottom:.45rem}
+  .setup-grid{padding:var(--s3) var(--s5);gap:var(--s3)}
+  .setup-head,.actionbar{padding-left:var(--s5);padding-right:var(--s5)}
+  .actionbar{padding-top:var(--s3);padding-bottom:var(--s3)}
+  .setup-grid>.plate{padding:var(--s3)}
+  .fac-tab img,.fac-tab .rnd{width:2.4rem;height:2.4rem}
+  .gen span.row{padding-top:.2rem;padding-bottom:.2rem;grid-template-columns:2.15rem minmax(0,1fr)}
+  .gen img{width:2.15rem;height:2.15rem}
+  .folder-main{padding:var(--s5)}
+  .teams{padding-top:var(--s3)}
+  .teams-head{margin-bottom:.4rem}
+  .sides{gap:var(--s2)}
+  .side{padding:.4rem .6rem}
+  .side .label{display:inline;margin:0 .5rem 0 0}
+  .side ul{display:inline-flex;flex-direction:row;flex-wrap:wrap;gap:.2rem .7rem;vertical-align:middle}
+  .side li span,.side li img,.side .fi-rnd{display:none}
+  .ld-top{padding:var(--s5) var(--s6) 0}
+  .ld-teams{padding:var(--s3) var(--s6)}
+  .ld-bottom{padding:0 var(--s6) var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
+  .bar.indet>i{animation:none;width:100%;opacity:.45}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 16 7-7 7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  </defs>
+</svg>
+
+<!-- =================== mockup chrome (not part of the game) =================== -->
+<header class="mk" id="mk" aria-label="Mockup controls">
+  <span class="mk-title">threat_command · UI mockups · Skin 2050 draft</span>
+  <nav class="mk-tabs" aria-label="Mockup views">
+    <button type="button" data-tab="landing">1 Landing</button>
+    <button type="button" data-tab="folder">2 Game folder</button>
+    <button type="button" data-tab="menu">3 Main menu</button>
+    <button type="button" data-tab="setup">4 Skirmish setup</button>
+    <button type="button" data-tab="loading">5 Loading</button>
+    <button type="button" data-tab="hud">6 In-game bar</button>
+    <button type="button" data-tab="work">7 Progress</button>
+  </nav>
+  <div class="mk-extra" id="mk-extra"></div>
+  <button type="button" class="mk-hide" id="mk-hide">Hide these controls <kbd>`</kbd></button>
+</header>
+
+<main class="stage">
+
+<!-- =================== 1. LANDING =================== -->
+<section class="view v-landing" id="v-landing" data-view="landing" tabindex="-1" hidden aria-labelledby="landing-h">
+  <header class="topline">
+    <div class="wordmark"><svg class="wm-tile" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#ff8a1f"/><path d="M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2" stroke="#1c1005" stroke-width="3.4" fill="none"/><rect x="19.4" y="21.7" width="6.6" height="3.4" fill="#1c1005"/></svg><span class="wm-text">threat<b>_</b>command</span></div>
+    <p class="topline-note">Choose what to play. You can switch later from the main menu.</p>
+  </header>
+  <h1 id="landing-h" class="sr-only">Choose a game</h1>
+  <div class="choices">
+   <div class="choices-grid">
+    <article class="choice choice-2050" data-choice="2050" aria-labelledby="c2050-h">
+      <figure class="cover ticks" aria-hidden="true"><img src="art/2050-commander.webp" alt=""></figure>
+      <div class="cover-body">
+        <h2 class="choice-title" id="c2050-h">2050</h2>
+        <p class="lede">A near-future war of drones, exoframes and directed energy. Runs in this browser.</p>
+        <div class="cover-actions">
+          <button type="button" class="btn btn-lg" id="play-2050" data-landing="2050">Play 2050 <kbd>1</kbd></button>
+          <p class="factions-row">
+            <span data-faction="argent"><i class="lamp"></i><b>Argent</b><span class="fac-d">high-tech coalition</span></span>
+            <span data-faction="kiln"><i class="lamp"></i><b>Kiln</b><span class="fac-d">industrial bloc</span></span>
+            <span data-faction="fray"><i class="lamp"></i><b>Fray</b><span class="fac-d">scavenger insurgency</span></span>
+          </p>
+          <p class="about-note">An original game on the same new engine: our own factions, units, maps, art and sound, inspired by classic base-building RTS. Free and open source. No other game needed.</p>
+        </div>
+      </div>
+      <p class="card-foot" id="foot-2050"></p>
+    </article>
+
+    <article class="choice choice-orig" data-choice="zh" aria-labelledby="corig-h">
+      <figure class="cover ticks" aria-hidden="true"><img src="art/original-commander.webp" alt=""></figure>
+      <div class="cover-body">
+        <h2 class="choice-title choice-title-sm" id="corig-h">Zero Hour<span>(original)</span></h2>
+        <p class="lede">Uses your own copy of the original game.</p>
+        <button type="button" class="btn btn-lg" id="play-zh" data-landing="zh">Play Zero Hour <kbd>2</kbd></button>
+        <p class="about-note">A new engine built for the web, not the original program. It plays Zero Hour with the maps, units, art and sound from your copy. Fan project, not affiliated with EA.</p>
+      </div>
+      <p class="card-foot" id="foot-zh"></p>
+    </article>
+   </div>
+  </div>
+  <footer class="botline">
+    <span>Press <kbd>1</kbd> or <kbd>2</kbd> to choose, <kbd>Tab</kbd> to move, <kbd>Enter</kbd> to confirm.</span>
+    <span>Engine build 0.6 · development</span>
+  </footer>
+</section>
+
+<!-- =================== 2. GAME FOLDER =================== -->
+<section class="view v-folder" id="v-folder" data-view="folder" tabindex="-1" hidden aria-labelledby="folder-h">
+  <header class="topline">
+    <div class="wordmark"><svg class="wm-tile" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#ff8a1f"/><path d="M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2" stroke="#1c1005" stroke-width="3.4" fill="none"/><rect x="19.4" y="21.7" width="6.6" height="3.4" fill="#1c1005"/></svg><span class="wm-text">threat<b>_</b>command</span></div>
+    <nav class="crumbs" aria-label="Where you are"><button type="button" class="linkbtn" data-go="landing">Start</button><span aria-hidden="true">/</span><span aria-current="page">Zero Hour (original)</span></nav>
+  </header>
+  <div class="folder-wrap">
+    <section class="plate folder-main">
+      <h1 class="h1" id="folder-h">Choose your game folder</h1>
+      <p class="lede">Point at the folder you installed the original game to. That is all it needs; it finds everything else itself.</p>
+      <div class="pathfield is-empty" id="pathfield">
+        <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span class="path" id="path-text">No folder chosen</span>
+        <button type="button" class="btn" id="choose-btn">Choose folder…</button>
+      </div>
+      <div class="state" id="state-panel" aria-live="polite"></div>
+      <div class="folder-privacy"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><p><b>Your files stay on this computer.</b> The game is read in this browser. Nothing is uploaded, and nothing in the folder is changed.</p></div>
+    </section>
+    <aside class="plate folder-help" aria-labelledby="help-h">
+      <h2 class="label" id="help-h">Pick the folder that contains the game</h2>
+      <p>The one you installed to. Not a folder inside it, and not your saved games in Documents.</p>
+      <h2 class="label">Where it usually is</h2>
+      <ul class="help-list">
+        <li><b>Disc or download</b><span><code>C:\Program Files\EA Games\</code>, the folder with Zero Hour in its name.</span></li>
+        <li><b>The First Decade</b><span>Inside the First Decade folder in <code>…\EA Games\</code>.</span></li>
+        <li><b>Steam</b><span>Right-click the game, then Manage, Browse local files.</span></li>
+        <li><b>EA app</b><span>In Library, the game's three-dot menu, then View properties, Browse.</span></li>
+        <li><b>Mac</b><span>Wine or CrossOver: the same places, inside the bottle's <code>drive_c</code>.</span></li>
+      </ul>
+      <p>On 64-bit Windows, also look in <code>Program Files (x86)</code>.</p>
+      <h2 class="label">Your browser</h2>
+      <p>After the first time, you only need the folder when an update has to read it again. Chrome and Edge remember it; Safari and Firefox ask you to pick it.</p>
+    </aside>
+  </div>
+  <footer class="actionbar">
+    <button type="button" class="btn" data-go="landing"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Back <kbd>Esc</kbd></button>
+    <span class="grow"></span>
+    <span class="setup-msg" id="folder-note"></span>
+    <button type="button" class="btn btn-primary" id="folder-continue" disabled>Continue <kbd>Enter</kbd></button>
+  </footer>
+</section>
+
+<!-- =================== 3. MAIN MENU (2050) =================== -->
+<section class="view v-menu" id="v-menu" data-view="menu" tabindex="-1" hidden aria-labelledby="menu-h" data-faction="argent">
+  <div class="spotlight" aria-hidden="true">
+    <div class="floor"></div>
+    <div class="spot" data-f="argent"><img class="s-bld" src="../argent/art/command-hub.webp" alt=""><img class="s-inf" src="../argent/art/warden.webp" alt=""></div>
+    <div class="spot" data-f="kiln"><img class="s-bld" src="../kiln/art/command-bunker.webp" alt=""><img class="s-inf" src="../kiln/art/levy.webp" alt=""></div>
+    <div class="spot" data-f="fray"><img class="s-bld" src="../fray/art/compound.webp" alt=""><img class="s-inf" src="../fray/art/partisan.webp" alt=""></div>
+  </div>
+  <div class="menu-col">
+    <div class="wordmark"><svg class="wm-tile" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#ff8a1f"/><path d="M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2" stroke="#1c1005" stroke-width="3.4" fill="none"/><rect x="19.4" y="21.7" width="6.6" height="3.4" fill="#1c1005"/></svg><span class="wm-text">threat<b>_</b>command</span></div>
+    <p class="mode-line"><span class="tag sig">2050</span><span class="label">Skin 2050 · draft art</span></p>
+    <h1 class="sr-only" id="menu-h">Main menu</h1>
+    <nav class="menu" aria-label="Main menu">
+      <ul id="menu-list">
+        <li><button type="button" class="mi mi-primary" data-go="setup"><span class="mi-n">01</span><span class="mi-t">Skirmish</span><span class="mi-d">You against up to 7 AI players on one map.</span></button></li>
+        <li><button type="button" class="mi" data-go="loading"><span class="mi-n">02</span><span class="mi-t">Play last setup</span><span class="mi-d">Argent Skyward with 5 AI on Meridian, $10,000.</span></button></li>
+        <li><button type="button" class="mi" data-sheet="options"><span class="mi-n">03</span><span class="mi-t">Options</span><span class="mi-d">Display, sound and controls.</span></button></li>
+        <li><button type="button" class="mi" data-sheet="credits"><span class="mi-n">04</span><span class="mi-t">Credits</span><span class="mi-d">Who made what, and the licences.</span></button></li>
+        <li><button type="button" class="mi" data-act="fullscreen"><span class="mi-n">05</span><span class="mi-t">Full screen</span><span class="mi-d">Fill the screen. Press Alt+Enter any time.</span></button></li>
+        <li><button type="button" class="mi" data-go="landing"><span class="mi-n">06</span><span class="mi-t">Change game</span><span class="mi-d">Back to the choice of 2050 or Zero Hour (original).</span></button></li>
+      </ul>
+    </nav>
+    <p class="menu-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to choose</span><span>Engine build 0.6 · development</span></p>
+  </div>
+  <div class="spot-cap" id="spot-cap">
+    <p class="spot-name"><i class="lamp"></i><span id="spot-name">Argent</span></p>
+    <p class="spot-id" id="spot-id"></p>
+    <p class="spot-cmds" id="spot-cmds"></p>
+    <div class="spot-nav" role="group" aria-label="Show a faction">
+      <button type="button" data-spot="argent" data-faction="argent" aria-pressed="true"><i class="lamp"></i>Argent</button>
+      <button type="button" data-spot="kiln" data-faction="kiln" aria-pressed="false"><i class="lamp"></i>Kiln</button>
+      <button type="button" data-spot="fray" data-faction="fray" aria-pressed="false"><i class="lamp"></i>Fray</button>
+    </div>
+  </div>
+
+  <aside class="sheet" id="sheet-options" hidden aria-labelledby="opt-h">
+    <div class="sheet-head"><h2 class="h1" id="opt-h" style="font-size:var(--t-xl)">Options</h2><button type="button" class="btn btn-sm btn-ghost" data-close-sheet>Done <kbd>Esc</kbd></button></div>
+    <div class="sheet-body">
+      <div class="opt-group"><span class="label">Display</span>
+        <div class="opt-row wide"><span>Interface size</span><div class="seg" role="radiogroup" aria-label="Interface size"><label><input type="radio" name="ui-size"><span>90%</span></label><label><input type="radio" name="ui-size" checked><span>100%</span></label><label><input type="radio" name="ui-size"><span>115%</span></label></div></div>
+        <div class="opt-row wide"><label for="o-fs">Full screen</label><input id="o-fs" class="switch" type="checkbox" role="switch"></div>
+        <div class="opt-row wide"><label for="o-hp">Health bars</label><select id="o-hp" class="sel"><option>When selected or damaged</option><option>Always</option><option>When selected</option></select></div>
+      </div>
+      <div class="opt-group"><span class="label">Sound</span>
+        <div class="opt-row"><label for="o-m">Master</label><input id="o-m" type="range" min="0" max="100" value="80"><output for="o-m">80</output></div>
+        <div class="opt-row"><label for="o-mu">Music</label><input id="o-mu" type="range" min="0" max="100" value="55"><output for="o-mu">55</output></div>
+        <div class="opt-row"><label for="o-v">Unit voices</label><input id="o-v" type="range" min="0" max="100" value="90"><output for="o-v">90</output></div>
+        <div class="opt-row"><label for="o-fx">Effects</label><input id="o-fx" type="range" min="0" max="100" value="75"><output for="o-fx">75</output></div>
+      </div>
+      <div class="opt-group"><span class="label">Controls</span>
+        <div class="opt-row"><label for="o-sc">Scroll speed</label><input id="o-sc" type="range" min="1" max="10" value="6"><output for="o-sc">6</output></div>
+        <div class="opt-row wide"><label for="o-edge">Edge scrolling</label><input id="o-edge" class="switch" type="checkbox" role="switch" checked></div>
+        <div class="opt-row wide"><span>Give orders with</span><div class="seg" role="radiogroup" aria-label="Give orders with"><label><input type="radio" name="click" checked><span>Right click</span></label><label><input type="radio" name="click"><span>Left click</span></label></div></div>
+      </div>
+      <div class="opt-group"><span class="label">Start</span>
+        <div class="opt-row wide"><label for="o-rem">Skip the game choice next time</label><input id="o-rem" class="switch" type="checkbox" role="switch"></div>
+      </div>
+    </div>
+  </aside>
+  <aside class="sheet" id="sheet-credits" hidden aria-labelledby="cr-h">
+    <div class="sheet-head"><h2 class="h1" id="cr-h" style="font-size:var(--t-xl)">Credits</h2><button type="button" class="btn btn-sm btn-ghost" data-close-sheet>Done <kbd>Esc</kbd></button></div>
+    <div class="sheet-body credits">
+      <h3>threat_command</h3>
+      <p>A browser-native real-time strategy engine. The name is a working title.</p>
+      <h3>Skin 2050</h3>
+      <p>Argent, Kiln and Fray, their units, buildings and concept renders were made for this project. The renders are draft art that sets direction; the final game art comes later.</p>
+      <h3>Type</h3>
+      <p>Archivo and JetBrains Mono, both under the SIL Open Font License 1.1.</p>
+      <h3>Zero Hour (original)</h3>
+      <p>Its units, maps and sounds are read from your own copy of the game. None of it is included with this engine or uploaded anywhere. This project is not affiliated with or endorsed by the original game's publisher.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- =================== 4. SKIRMISH SETUP (2050) =================== -->
+<section class="view v-setup" id="v-setup" data-view="setup" tabindex="-1" hidden aria-labelledby="setup-h">
+  <header class="setup-head">
+    <button type="button" class="btn btn-sm btn-ghost" data-go="menu"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Main menu</button>
+    <h1 class="h1" id="setup-h">Skirmish</h1>
+    <span class="tag sig">2050</span>
+    <p class="setup-sub">Pick your side, who plays with you and against you, and where.</p>
+  </header>
+  <div class="setup-grid">
+    <section class="plate you" id="you" aria-labelledby="you-h" data-faction="argent">
+      <div class="col-head"><h2 class="label" id="you-h">You</h2></div>
+      <fieldset class="fac-tabs" id="fac-tabs"><legend class="sr-only">Faction</legend></fieldset>
+      <figure class="hero ticks" id="hero"><img id="hero-img" src="../argent/art/kestrel.webp" alt=""><figcaption><span class="hero-name"><i class="lamp"></i><span id="hero-name"></span></span><span class="hero-sub" id="hero-sub"></span></figcaption></figure>
+      <fieldset class="gens" id="gens"><legend class="label">Command</legend></fieldset>
+      <div class="you-row">
+        <div class="fld"><span class="label" id="you-col-l">Colour</span><button type="button" class="sw" id="you-color" aria-haspopup="dialog" aria-labelledby="you-col-l you-col-v"><i></i><span class="sr-only" id="you-col-v"></span></button></div>
+        <div class="fld"><label class="label" for="you-team">Team</label><select class="sel" id="you-team"></select></div>
+      </div>
+    </section>
+
+    <section class="plate others" aria-labelledby="others-h">
+      <div class="col-head"><h2 class="label" id="others-h">Players</h2><span class="count" id="player-count"></span></div>
+      <div class="slot-head slot-grid" aria-hidden="true"><span>#</span><span>Player</span><span></span><span>Faction</span><span>Team</span><span>Colour</span></div>
+      <ol class="slots" id="slots"></ol>
+      <div class="add-row" id="add-row"></div>
+      <div class="teams" id="teams"></div>
+    </section>
+
+    <section class="plate map" aria-labelledby="map-h">
+      <div class="col-head"><h2 class="label" id="map-h">Map</h2></div>
+      <div class="map-preview ticks"><canvas id="map-canvas" width="320" height="320" role="img" aria-label="Map preview with start positions"></canvas></div>
+      <div class="map-facts"><h3 id="map-name"></h3><p id="map-meta"></p></div>
+      <div class="seg map-filter" role="radiogroup" aria-label="Show maps for" id="map-filter"></div>
+      <ul class="map-list" id="map-list" aria-label="Maps"></ul>
+    </section>
+  </div>
+  <footer class="actionbar setup-foot">
+    <button type="button" class="btn" data-go="menu"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Back <kbd>Esc</kbd></button>
+    <div class="fld"><span class="label" id="cash-l">Starting cash</span><div class="seg" role="radiogroup" aria-labelledby="cash-l" id="cash-seg"></div></div>
+    <div class="fld"><span class="label" id="speed-l">Game speed</span><div class="seg" role="radiogroup" aria-labelledby="speed-l" id="speed-seg"></div></div>
+    <span class="grow"></span>
+    <button type="button" class="btn btn-primary btn-lg" id="start-btn">Start skirmish <kbd>Enter</kbd></button>
+  </footer>
+</section>
+
+<!-- =================== 5. LOADING =================== -->
+<section class="view v-loading" id="v-loading" data-view="loading" tabindex="-1" hidden aria-labelledby="ld-h">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="ld-top">
+    <div class="ld-map">
+      <div class="ld-mini ticks"><canvas id="ld-canvas" width="200" height="200" aria-hidden="true"></canvas></div>
+      <div><p class="label">Skirmish · 2050</p><h1 class="ld-title" id="ld-h">Meridian</h1><p class="ld-facts" id="ld-facts"></p></div>
+    </div>
+    <div class="wordmark"><svg class="wm-tile" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#ff8a1f"/><path d="M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2" stroke="#1c1005" stroke-width="3.4" fill="none"/><rect x="19.4" y="21.7" width="6.6" height="3.4" fill="#1c1005"/></svg><span class="wm-text">threat<b>_</b>command</span></div>
+  </div>
+  <div class="ld-teams" id="ld-teams"></div>
+  <div class="ld-bottom">
+    <p class="tip"><span class="label">Tip</span><span id="ld-tip"></span></p>
+    <div class="ld-progress" role="progressbar" aria-labelledby="ld-stage" aria-valuemin="0" aria-valuemax="100" id="ld-bar">
+      <div class="progress-line"><span id="ld-stage">Building terrain</span><span id="ld-pct">0%</span></div>
+      <div class="bar"><i id="ld-fill"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 6. IN-GAME CONTROL BAR =================== -->
+<section class="view v-hud" id="v-hud" data-view="hud" tabindex="-1" hidden aria-label="In-game interface sample" data-faction="argent">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <svg class="field-ui" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <!-- drag-select marquee -->
+    <rect x="250" y="400" width="250" height="150" fill="rgba(236,234,228,.05)" stroke="rgba(236,234,228,.75)" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <!-- rally line and flag -->
+    <path d="M760 300 C 700 380, 640 420, 600 500" fill="none" stroke="#ff8a1f" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <circle cx="600" cy="500" r="14" fill="none" stroke="#ff8a1f" stroke-width="1.5" opacity=".7"/>
+    <g transform="translate(600 500)"><path d="M0 0 V-34" stroke="#eceae4" stroke-width="2"/><path d="M0 -34 h18 l-5 6 5 6 h-18z" fill="#ff8a1f"/></g>
+    <!-- placement ghost: Fusion Plant footprint -->
+    <g transform="translate(1040 250)">
+      <rect width="168" height="168" fill="rgba(127,198,131,.14)" stroke="#7fc683" stroke-width="1.5"/>
+      <path d="M42 0V168M84 0V168M126 0V168M0 42H168M0 84H168M0 126H168" stroke="rgba(127,198,131,.45)" stroke-width="1"/>
+      <g transform="translate(0 -40)"><rect width="196" height="30" fill="rgba(20,21,24,.92)" stroke="#46484e"/><text x="10" y="21" fill="#eceae4" font-family="Archivo, sans-serif" font-size="16" font-weight="600" id="ghost-label">Fusion Plant · $800</text></g>
+    </g>
+  </svg>
+  <div class="hud-top">
+    <div class="hud-left">
+      <button type="button" class="hud-btn" data-go="menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Menu <kbd>F10</kbd></button>
+      <span class="hud-btn" style="cursor:default">Meridian · 14:32</span>
+    </div>
+    <div class="readouts">
+      <div class="ro" id="ro-power"><span class="label">Power used</span><b id="power-val">95 / 140</b><div class="bar"><i id="power-bar" style="--p:68%"></i></div></div>
+      <div class="ro"><span class="label">Cash</span><b id="cash-val">$1,850</b><small>+$75 every 9 s</small></div>
+    </div>
+  </div>
+  <div class="toast" role="status"><i class="lamp"></i><span id="toast-text">Sabre ready.</span></div>
+  <div class="cbar" id="cbar">
+    <div class="cb-plate cb-radar">
+      <div class="cb-power" id="cb-power" role="img" aria-label="Power: 95 of 140 used"><i style="--p:68%"></i></div>
+      <div class="radar ticks"><canvas id="radar" width="256" height="256" aria-label="Radar" role="img"></canvas></div>
+    </div>
+    <div class="cb-plate cb-sel">
+      <div class="cb-portrait"><img id="cb-portrait" src="../argent/icon512/foundry.webp" alt=""></div>
+      <div class="cb-facts">
+        <h3><i class="lamp"></i><span id="sel-name">Foundry</span></h3>
+        <div class="hp" role="img" aria-label="Full health"><i></i></div>
+        <p class="cb-line" id="sel-l1"></p>
+        <p class="cb-line" id="sel-l2"></p>
+        <p class="cb-line" id="sel-l3"></p>
+      </div>
+      <div class="cb-groups" id="cb-groups" role="group" aria-label="Control groups"></div>
+    </div>
+    <div class="cb-plate cb-cmd" id="cb-cmd">
+      <div class="cb-queue" id="cb-queue" aria-label="Production queue"></div>
+      <div class="cb-grid" id="cb-grid" aria-label="Build"></div>
+      <div class="cb-tip" id="cb-tip" role="tooltip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 7. PROGRESS (long jobs and quick checks) =================== -->
+<section class="view v-work" id="v-work" data-view="work" tabindex="-1" hidden aria-labelledby="work-h">
+  <header class="topline">
+    <div class="wordmark"><svg class="wm-tile" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#ff8a1f"/><path d="M12 6.5v14.8c0 2.3 1.1 3.4 3.4 3.4h1.4M7.6 12h9.2" stroke="#1c1005" stroke-width="3.4" fill="none"/><rect x="19.4" y="21.7" width="6.6" height="3.4" fill="#1c1005"/></svg><span class="wm-text">threat<b>_</b>command</span></div>
+    <nav class="crumbs" aria-label="Where you are"><button type="button" class="linkbtn" data-go="landing">Start</button><span aria-hidden="true">/</span><span aria-current="page" id="work-crumb">Zero Hour (original)</span></nav>
+  </header>
+  <div class="work-wrap" id="work-wrap"></div>
+  <p class="sr-only" role="status" aria-atomic="true" id="work-live"></p>
+  <footer class="actionbar" id="work-actions">
+    <button type="button" class="btn" id="work-cancel"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg>Cancel <kbd>Esc</kbd></button>
+    <span class="grow"></span>
+    <span class="setup-msg" id="work-note"></span>
+    <button type="button" class="btn" id="work-second" hidden></button>
+    <button type="button" class="btn btn-primary" id="work-primary">Play</button>
+  </footer>
+</section>
+</main>
+
+<!-- swatch popover (shared by every colour button) -->
+<div class="pop" id="pop" role="dialog" aria-label="Choose a colour" hidden>
+  <span class="label">Colour</span>
+  <div class="pop-grid" id="pop-grid" role="radiogroup" aria-label="Colours"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const artUrl = (f, slug) => `../${f}/art/${slug}.webp`;
+const iconUrl = (f, slug) => `../${f}/icon512/${slug}.webp`;
+const money = (n) => '$' + n.toLocaleString('en-US');
+const svgIcon = (id, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+/* ---------------- content (from docs/skins/2050/*.json and the game's skirmish model) ---------------- */
+const PLAYER_COLORS = [
+  { name: 'Gold', hex: '#ffc21f' }, { name: 'Red', hex: '#e0382c' }, { name: 'Blue', hex: '#2f6de0' }, { name: 'Green', hex: '#2fb34c' },
+  { name: 'Orange', hex: '#f08a22' }, { name: 'Cyan', hex: '#29c4d6' }, { name: 'Purple', hex: '#8a45c8' }, { name: 'Pink', hex: '#ec6fb1' },
+];
+const FACTIONS = {
+  argent: {
+    name: 'Argent',
+    identity: 'A wealthy high-tech coalition. Few, expensive, precise units, drones everywhere and the best air power in the game.',
+    gens: [
+      { id: 'argent', name: 'Argent', sub: 'Standard command', line: 'The full roster: precise, expensive units and the best air power.', icon: 'sabre', art: 'conductor' },
+      { id: 'overwatch', name: 'Overwatch', sub: 'Superweapon command', line: 'Orbital Lance and powers charge faster; defences pulse.', icon: 'nova', art: 'nova' },
+      { id: 'lightline', name: 'Lightline', sub: 'Directed-energy command', line: 'Lasers that never run dry, but draw heavily on power.', icon: 'glare', art: 'glare' },
+      { id: 'skyward', name: 'Skyward', sub: 'Air command', line: 'Better aircraft and armed transports; weaker ground armour.', icon: 'kestrel', art: 'kestrel' },
+    ],
+  },
+  kiln: {
+    name: 'Kiln',
+    identity: 'An industrial bloc that wins by mass: heavy machines, conscripts that fight harder in groups, fire and fusion.',
+    gens: [
+      { id: 'kiln', name: 'Kiln', sub: 'Standard command', line: 'Heavy machines and conscripts that fight harder in groups.', icon: 'ram', art: 'anvil' },
+      { id: 'hammer', name: 'Hammer', sub: 'Armoured command', line: 'Faster-firing tanks, a tank airdrop and the Bastion.', icon: 'bastion', art: 'bastion' },
+      { id: 'legion', name: 'Legion', sub: 'Infantry command', line: 'Rotary-gun infantry, armoured carriers, fortified blockhouses.', icon: 'rotor', art: 'rotor' },
+      { id: 'crucible', name: 'Crucible', sub: 'Fusion command', line: 'Stronger furnaces and fusion bombs on its aircraft.', icon: 'advanced-furnace', art: 'advanced-furnace' },
+    ],
+  },
+  fray: {
+    name: 'Fray',
+    identity: 'A decentralised insurgency that fights with whatever it can scavenge, print or steal. No aircraft, no power grid.',
+    gens: [
+      { id: 'fray', name: 'Fray', sub: 'Standard command', line: 'Cheap fast units, hacked machines, tunnels and stealth.', icon: 'magpie', art: 'magpie' },
+      { id: 'venom', name: 'Venom', sub: 'Chemical command', line: 'Every weapon is corrosive, even its infantry and tunnels.', icon: 'venom-partisan', art: 'venom-partisan' },
+      { id: 'rubble', name: 'Rubble', sub: 'Demolition command', line: 'Every unit can blow itself up, and its traps hit harder.', icon: 'trojan', art: 'trojan' },
+      { id: 'veil', name: 'Veil', sub: 'Stealth command', line: 'Partisans and defences start camouflaged; no heavy vehicles.', icon: 'partisan', art: 'partisan' },
+    ],
+  },
+};
+const FKEYS = ['argent', 'kiln', 'fray'];
+const genOf = (fac) => { const [f, g] = fac.split('/'); return FACTIONS[f].gens.find((x) => x.id === g); };
+const facLabel = (fac) => { if (fac === 'random') return 'Random'; const [f, g] = fac.split('/'); return f === g ? `${FACTIONS[f].name} · Standard` : `${FACTIONS[f].name} · ${genOf(fac).name}`; };
+
+/* Draft names for original 2050 maps (2050 ships no Zero Hour maps). */
+const MAPS = [
+  { id: 'salt-flats', name: 'Salt Flats', players: 2, size: 'Small', biome: 'desert', seed: 11 },
+  { id: 'dry-dock', name: 'Dry Dock', players: 2, size: 'Small', biome: 'coast', seed: 23 },
+  { id: 'ridgeback', name: 'Ridgeback', players: 4, size: 'Medium', biome: 'steppe', seed: 37 },
+  { id: 'glass-canyon', name: 'Glass Canyon', players: 4, size: 'Medium', biome: 'desert', seed: 41 },
+  { id: 'spillway', name: 'Spillway', players: 4, size: 'Medium', biome: 'coast', seed: 53 },
+  { id: 'ash-basin', name: 'Ash Basin', players: 6, size: 'Large', biome: 'steppe', seed: 67 },
+  { id: 'twin-rivers', name: 'Twin Rivers', players: 6, size: 'Large', biome: 'coast', seed: 71 },
+  { id: 'long-shore', name: 'Long Shore', players: 8, size: 'Huge', biome: 'coast', seed: 83 },
+  { id: 'meridian', name: 'Meridian', players: 8, size: 'Huge', biome: 'desert', seed: 97 },
+];
+const BIOME_LABEL = { desert: 'Desert', steppe: 'Steppe', coast: 'Coast' };
+const AI_TYPES = [{ v: 'easy', l: 'Easy AI' }, { v: 'medium', l: 'Medium AI' }, { v: 'hard', l: 'Hard AI' }, { v: 'closed', l: 'Closed' }];
+const CASH = [5000, 10000, 20000, 50000];
+const SPEEDS = [{ v: 'slow', l: 'Slow' }, { v: 'normal', l: 'Normal' }, { v: 'fast', l: 'Fast' }];
+
+const state = {
+  view: null, landing: 'returning', folder: 'empty', spot: 'argent', job: 'prepare',
+  you: { faction: 'argent', gen: 'skyward', color: 0, team: 1 },
+  slots: [
+    { type: 'hard', fac: 'kiln/hammer', team: 2, color: 1 },
+    { type: 'medium', fac: 'fray/venom', team: 2, color: 3 },
+    { type: 'medium', fac: 'argent/lightline', team: 1, color: 2 },
+    { type: 'easy', fac: 'random', team: 2, color: 6 },
+    { type: 'hard', fac: 'kiln/legion', team: 1, color: 5 },
+    { type: 'closed', fac: 'random', team: 0, color: 4 },
+    { type: 'closed', fac: 'random', team: 0, color: 7 },
+  ],
+  map: 'meridian', filter: 'all', cash: 10000, speed: 'normal', hud: 'argent',
+};
+const mapById = (id) => MAPS.find((m) => m.id === id);
+
+/* ---------------- terrain: seeded value noise, symmetric per player count ---------------- */
+function hash(x, y, s) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function vnoise(x, y, s) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash(xi, yi, s), b = hash(xi + 1, yi, s), c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, s, oct) { let t = 0, amp = 0.5, f = 1, n = 0; for (let i = 0; i < oct; i++) { t += amp * vnoise(x * f, y * f, s + i * 17); n += amp; amp *= 0.5; f *= 2.03; } return t / n; }
+function starts(map) {
+  const n = map.players, out = [];
+  const rot = n <= 4 ? -3 * Math.PI / 4 : -Math.PI / 2;
+  for (let i = 0; i < n; i++) { const a = rot + i * 2 * Math.PI / n; out.push([0.5 + 0.36 * Math.cos(a), 0.5 + 0.36 * Math.sin(a)]); }
+  return out;
+}
+const RAMPS = {
+  desert: [[0, [58, 86, 94]], [0.16, [70, 98, 102]], [0.2, [150, 132, 98]], [0.42, [176, 154, 114]], [0.6, [160, 136, 101]], [0.76, [124, 108, 88]], [0.9, [150, 142, 128]], [1, [170, 164, 152]]],
+  steppe: [[0, [44, 72, 82]], [0.2, [56, 86, 92]], [0.24, [120, 118, 86]], [0.45, [104, 116, 74]], [0.62, [128, 122, 88]], [0.78, [104, 100, 90]], [0.9, [142, 138, 128]], [1, [168, 164, 156]]],
+  coast: [[0, [32, 60, 74]], [0.32, [46, 82, 94]], [0.36, [168, 152, 116]], [0.42, [112, 124, 78]], [0.62, [94, 106, 66]], [0.8, [110, 106, 94]], [1, [150, 146, 136]]],
+};
+const WATER = { desert: 0.18, steppe: 0.22, coast: 0.345 };
+function ramp(stops, t) {
+  if (t <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i][0]) { const [t0, c0] = stops[i - 1], [t1, c1] = stops[i]; const k = (t - t0) / (t1 - t0); return [c0[0] + (c1[0] - c0[0]) * k, c0[1] + (c1[1] - c0[1]) * k, c0[2] + (c1[2] - c0[2]) * k]; }
+  }
+  return stops[stops.length - 1][1];
+}
+/** Height field for region [u0,v0,u1,v1] of the map at w x h. */
+function heights(map, w, h, region, oct) {
+  const k = map.players === 2 || map.players === 6 ? 2 : 4;
+  const scale = map.size === 'Small' ? 3 : map.size === 'Medium' ? 3.6 : map.size === 'Large' ? 4.2 : 4.8;
+  const st = starts(map);
+  const H = new Float32Array(w * h);
+  const [u0, v0, u1, v1] = region;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const u = u0 + (u1 - u0) * (x + 0.5) / w, v = v0 + (v1 - v0) * (y + 0.5) / h;
+    let t = 0;
+    for (let i = 0; i < k; i++) {
+      const a = i * 2 * Math.PI / k, cx = u - 0.5, cy = v - 0.5;
+      t += fbm((cx * Math.cos(a) - cy * Math.sin(a) + 0.5) * scale, (cx * Math.sin(a) + cy * Math.cos(a) + 0.5) * scale, map.seed, oct);
+    }
+    t /= k;
+    t = (t - 0.5) * (k === 4 ? 2.4 : 1.9) + 0.5; // restore the contrast lost by averaging
+    if (map.biome === 'coast') t -= 0.42 * Math.max(0, Math.hypot(u - 0.5, v - 0.5) - 0.3); // land falls to sea at the edges
+    for (const [sx, sy] of st) { const d = Math.hypot(u - sx, v - sy); if (d < 0.11) { const m = d < 0.06 ? 1 : 1 - (d - 0.06) / 0.05; t = t * (1 - m) + 0.5 * m; } } // flat ground for each base
+    H[y * w + x] = Math.min(1, Math.max(0, t));
+  }
+  return H;
+}
+function paintTerrain(ctx, map, w, h, region, oct, detail) {
+  const H = heights(map, w, h, region, oct);
+  const img = ctx.createImageData(w, h), d = img.data;
+  const stops = RAMPS[map.biome], water = WATER[map.biome];
+  const zoom = 1 / (region[2] - region[0]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, t = H[i];
+    let [r, g, b] = ramp(stops, t);
+    if (t > water) {
+      const hx = H[y * w + Math.min(w - 1, x + 1)] - H[y * w + Math.max(0, x - 1)];
+      const hy = H[Math.min(h - 1, y + 1) * w + x] - H[Math.max(0, y - 1) * w + x];
+      const s = Math.max(0.55, Math.min(1.35, 1 + (-hx - hy) * 22 * Math.sqrt(w / 256) / zoom * (detail ? 2.6 : 1)));
+      r *= s; g *= s; b *= s;
+      if (detail) { // ground texture: patches, grain and scattered scrub
+        const n = vnoise(x * 0.06, y * 0.06, 3) * 0.16 + vnoise(x * 0.35, y * 0.35, 5) * 0.12 + vnoise(x * 1.7, y * 1.7, 9) * 0.07;
+        const scrub = vnoise(x * 0.9, y * 0.9, 13) > 0.86 ? 0.82 : 1;
+        r *= (0.88 + n) * scrub; g *= (0.88 + n) * scrub; b *= (0.88 + n) * scrub;
+      }
+    } else {
+      const depth = (water - t) / water; r *= 1 - depth * 0.35; g *= 1 - depth * 0.3; b *= 1 - depth * 0.2;
+    }
+    const l = 0.3 * r + 0.59 * g + 0.11 * b; // pull saturation down so the map never out-shouts the interface
+    r = r * 0.78 + l * 0.22; g = g * 0.78 + l * 0.22; b = b * 0.78 + l * 0.22;
+    d[i * 4] = r * 0.9 + 8; d[i * 4 + 1] = g * 0.9 + 8; d[i * 4 + 2] = b * 0.9 + 8; d[i * 4 + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function drawRoads(ctx, map, w, h, widths = [0.016, 0.005]) {
+  const st = starts(map);
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [lw, col] of [[w * widths[0], 'rgba(48,42,34,.55)'], [w * widths[1], 'rgba(176,160,128,.35)']]) {
+    ctx.lineWidth = lw; ctx.strokeStyle = col;
+    st.forEach(([sx, sy], i) => {
+      ctx.beginPath(); ctx.moveTo(sx * w, sy * h);
+      const mx = (sx + 0.5) / 2 + (i % 2 ? 0.06 : -0.06), my = (sy + 0.5) / 2 + (i % 2 ? -0.05 : 0.05);
+      ctx.quadraticCurveTo(mx * w, my * h, 0.5 * w, 0.5 * h); ctx.stroke();
+    });
+  }
+  ctx.restore();
+}
+function drawStarts(ctx, map, w, h, owners) {
+  const st = starts(map), r = Math.max(7, w * 0.034);
+  st.forEach(([sx, sy], i) => {
+    const o = owners[i];
+    ctx.beginPath(); ctx.arc(sx * w, sy * h, r, 0, Math.PI * 2);
+    ctx.fillStyle = o ? o.hex : '#4f5157'; ctx.fill();
+    ctx.lineWidth = Math.max(2, w * 0.007); ctx.strokeStyle = '#0b0c0e'; ctx.stroke();
+    ctx.fillStyle = o ? '#0b0c0e' : '#b6b2a9';
+    ctx.font = `700 ${Math.round(r * 1.1)}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(i + 1), sx * w, sy * h + 1);
+  });
+}
+const terrainCache = new Map();
+function minimap(canvas, map, owners, withStarts = true) {
+  const w = canvas.width, h = canvas.height, key = `${map.id}:${w}`;
+  const ctx = canvas.getContext('2d');
+  if (!terrainCache.has(key)) {
+    const off = document.createElement('canvas'); off.width = w; off.height = h;
+    const octx = off.getContext('2d'); paintTerrain(octx, map, w, h, [0, 0, 1, 1], 5, 0); drawRoads(octx, map, w, h);
+    terrainCache.set(key, off);
+  }
+  ctx.clearRect(0, 0, w, h); ctx.drawImage(terrainCache.get(key), 0, 0);
+  if (withStarts) drawStarts(ctx, map, w, h, owners);
+}
+
+/* ---------------- views and routing ---------------- */
+const VIEWS = ['landing', 'folder', 'menu', 'setup', 'loading', 'hud', 'work'];
+const BACK = { folder: 'landing', menu: 'landing', setup: 'menu', work: 'landing' };
+function go(view, arg, arg2) {
+  const h = '#' + view + (arg ? '/' + arg : '') + (arg && arg2 !== undefined ? '/' + arg2 : '');
+  if (location.hash !== h) history.replaceState(null, '', h);
+  apply(view, arg, arg2);
+}
+function apply(view, arg, arg2) {
+  if (!VIEWS.includes(view)) view = 'landing';
+  const changed = state.view !== view;
+  state.view = view;
+  for (const v of VIEWS) $('#v-' + v).hidden = v !== view;
+  $$('.mk-tabs button').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === view ? 'page' : 'false'));
+  closePopover(false);
+  if (view === 'landing') { if (arg === 'new' || arg === 'returning') state.landing = arg; renderLanding(); }
+  if (view === 'folder') { if (arg && FOLDER[arg]) state.folder = arg; renderFolder(); }
+  if (view === 'work') { if (arg && JOBS[arg]) state.job = arg; startJob(arg2 !== undefined && arg2 !== '' ? Number(arg2) : null); } else stopJob();
+  if (view === 'menu') { $$('.sheet').forEach((s) => (s.hidden = true)); if (arg === 'options' || arg === 'credits') openSheet(arg); else startSpot(); } else stopSpot();
+  if (view === 'setup') renderSetup();
+  if (view === 'loading') startLoading(arg !== undefined && arg !== '' ? Number(arg) : null); else stopLoading();
+  if (view === 'hud') { if (arg && FACTIONS[arg]) state.hud = arg; renderHud(true); }
+  renderMkExtra();
+  if (changed) $('#v-' + view).focus({ preventScroll: true });
+}
+function fromHash() { const [v, a, b] = location.hash.slice(1).split('/'); apply(v || 'landing', a, b); }
+
+/* mockup chrome */
+function renderMkExtra() {
+  const box = $('#mk-extra');
+  if (state.view === 'landing') {
+    const opts = [['returning', 'Returning (folder remembered)'], ['new', 'First visit (no folder yet)']];
+    box.innerHTML = `<label for="mk-landing">Player</label><select class="sel" id="mk-landing">${opts.map(([v, l]) => `<option value="${v}"${v === state.landing ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    $('#mk-landing').addEventListener('change', (e) => go('landing', e.target.value));
+  } else if (state.view === 'work') {
+    box.innerHTML = `<label for="mk-job">Job</label><select class="sel" id="mk-job">${Object.entries(JOBS).map(([v, j]) => `<option value="${v}"${v === state.job ? ' selected' : ''}>${j.mk}</option>`).join('')}</select><button type="button" class="mk-btn" id="mk-replay-job">Replay</button>${JOBS[state.job].game === 'zh' ? '<span class="mk-note">Zero Hour\'s own menu is not mocked up; the skirmish setup stands in for it next.</span>' : ''}`;
+    $('#mk-job').addEventListener('change', (e) => go('work', e.target.value));
+    $('#mk-replay-job').addEventListener('click', () => go('work', state.job));
+  } else if (state.view === 'folder') {
+    const states = [['empty', 'Not chosen'], ['checking', 'Checking'], ['ready', 'Found Zero Hour'], ['wrong', 'Wrong folder'], ['base', 'Generals missing'], ['remembered', 'Current folder (from Change game folder)'], ['permission', 'Needs permission']];
+    box.innerHTML = `<label for="mk-state">Folder state</label><select class="sel" id="mk-state">${states.map(([v, l]) => `<option value="${v}"${v === state.folder ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+    $('#mk-state').addEventListener('change', (e) => go('folder', e.target.value));
+  } else if (state.view === 'hud') {
+    box.innerHTML = `<span>Faction</span><div class="seg" role="radiogroup" aria-label="Faction">${FKEYS.map((f) => `<label><input type="radio" name="mk-hud" value="${f}"${f === state.hud ? ' checked' : ''}><span>${FACTIONS[f].name}</span></label>`).join('')}</div><span>Battlefield is placeholder terrain</span>`;
+    $$('input[name=mk-hud]', box).forEach((i) => i.addEventListener('change', () => go('hud', i.value)));
+  } else if (state.view === 'menu') {
+    box.innerHTML = `<button type="button" class="mk-btn" data-mk-sheet="options">Show Options</button><button type="button" class="mk-btn" data-mk-sheet="credits">Show Credits</button>`;
+    $$('[data-mk-sheet]', box).forEach((b) => b.addEventListener('click', () => go('menu', b.dataset.mkSheet)));
+  } else if (state.view === 'loading') {
+    box.innerHTML = `<button type="button" class="mk-btn" id="mk-replay">Replay loading</button><button type="button" class="mk-btn" id="mk-tohud">Go to the in-game bar</button>`;
+    $('#mk-replay').addEventListener('click', () => go('loading'));
+    $('#mk-tohud').addEventListener('click', () => go('hud'));
+  } else box.innerHTML = '';
+}
+function toggleChrome(force) {
+  const off = force ?? !document.body.classList.contains('no-mk');
+  document.body.classList.toggle('no-mk', off);
+  if (state.view === 'hud') renderHud(true);
+}
+
+/* ---------------- 1. landing ---------------- */
+/* The last game played gets the primary (orange) button; Enter starts it. A returning Zero Hour player
+   plays straight in, and changing the folder is a quiet link in the card's footer. */
+function renderLanding() {
+  const back = state.landing === 'returning';
+  const zh = $('#play-zh'), b50 = $('#play-2050');
+  zh.innerHTML = back ? 'Play Zero Hour <kbd>2</kbd>' : 'Choose your game folder <kbd>2</kbd>';
+  zh.classList.toggle('btn-primary', back);
+  b50.classList.toggle('btn-primary', !back);
+  $("#foot-zh").innerHTML = back
+    ? `${svgIcon('folder')}<span class="label">Game folder</span><span class="path">${PATH}</span><button type="button" class="linkbtn" id="change-folder">Change game folder</button>`
+    : `${svgIcon('folder')}<span class="label">Game folder</span><span>Not chosen yet</span>`;
+  $('#foot-2050').innerHTML = back
+    ? `${svgIcon('check')}<span class="label">Game files</span><span>In this browser, 1.9 GB</span>`
+    : `${svgIcon('download')}<span class="label">Game files</span><span>Downloaded on first start, 1.9 GB</span>`;
+  const ch = $('#change-folder');
+  if (ch) ch.addEventListener('click', (e) => { e.stopPropagation(); go('folder', 'remembered'); });
+}
+function playFromLanding(game) {
+  const back = state.landing === 'returning';
+  if (game === 'zh') { if (back) go('work', 'check'); else go('folder', 'empty'); } else go('work', back ? 'update' : 'download');
+}
+
+/* ---------------- 2. folder states ---------------- */
+const PATH = '~/Games/Zero Hour';
+/* Results in plain words: what was found and what to do next. No file names, no checklist. */
+const FOLDER = {
+  empty: { path: null, tone: '', cont: false, note: 'Choose a folder to continue.', html: () => `<p class="state-empty">No folder chosen yet. Nothing is read until you pick one.</p>` },
+  checking: {
+    path: PATH, tone: '', cont: false, note: 'Checking the folder…',
+    html: () => `<div class="state-head"><span class="tag sig">Checking</span><p>Looking at this folder.</p></div>
+      <p class="state-sub">This takes a few seconds.</p>
+      <div class="bar indet" role="progressbar" aria-label="Checking the folder"><i></i></div>`,
+  },
+  ready: {
+    path: PATH, tone: 'ok', cont: true, next: 'prepare', note: '',
+    html: () => `<div class="state-head"><span class="tag ok">Found Zero Hour</span><p>Zero Hour and the original Generals it builds on are both here.</p></div>
+      <div class="notice neutral">${svgIcon('info')}<div><p><b>This copy has mods installed.</b> Play with them, or play the game as it first shipped.</p>
+      <div class="seg" role="radiogroup" aria-label="Play with"><label><input type="radio" name="ini" checked><span>Play with mods</span></label><label><input type="radio" name="ini"><span>Play without mods</span></label></div></div></div>
+      <p class="state-next">${svgIcon('right')}Next, a one-time setup prepares the game for this browser. It takes a few minutes.</p>`,
+  },
+  wrong: {
+    path: PATH + '/Data', tone: 'bad', cont: false, note: 'Choose a different folder to continue.',
+    html: () => `<div class="state-head"><span class="tag bad">Not Zero Hour</span><p>This folder doesn't look like Zero Hour.</p></div>
+      <div class="notice bad">${svgIcon('alert')}<div><p><b>Pick the folder that has the game in it.</b> This looks like a folder inside the game; try the one above it.</p><p class="notice-actions"><button type="button" class="btn btn-sm" data-pick>Choose another folder…</button></p></div></div>`,
+  },
+  base: {
+    path: PATH, tone: 'warn', cont: false, note: 'Find the original Generals to continue.',
+    html: () => `<div class="state-head"><span class="tag warn">Generals missing</span><p>Zero Hour is here, but not the original Generals it builds on.</p></div>
+      <div class="notice">${svgIcon('alert')}<div><p>Zero Hour needs the original Generals installed as well. If it is in a different folder, point to that one too.</p><p class="notice-actions"><button type="button" class="btn btn-sm" data-pick>Choose the Generals folder…</button></p></div></div>`,
+  },
+  remembered: {
+    path: PATH, tone: '', cont: true, next: 'check', contLabel: 'Use this folder', note: '',
+    html: () => `<div class="state-head"><span class="tag neutral">Current folder</span><p>You have played from this folder since 18 October.</p></div>
+      <p class="state-sub">Keep it, or choose a different one. A different copy is prepared once, the same as the first time.</p>`,
+  },
+  permission: {
+    path: PATH, tone: 'warn', cont: false, note: 'Allow access to continue.',
+    html: () => `<div class="state-head"><span class="tag warn">Needs your OK</span><p>Your browser asks again after it restarts.</p></div>
+      <div class="notice">${svgIcon('key')}<div><p>Allow this page to read <code>${PATH}</code>. It only reads; nothing in the folder is ever changed.</p><p class="notice-actions"><button type="button" class="btn btn-sm btn-primary" id="allow-btn">Allow access</button><button type="button" class="btn btn-sm" data-pick>Choose a different folder…</button></p></div></div>`,
+  },
+};
+let checkTimer = null;
+function renderFolder() {
+  const s = FOLDER[state.folder] || FOLDER.empty;
+  const pf = $('#pathfield');
+  pf.classList.toggle('is-empty', !s.path);
+  pf.dataset.tone = s.tone;
+  $('#path-text').textContent = s.path || 'No folder chosen';
+  $('#choose-btn').textContent = s.path ? 'Change folder…' : 'Choose folder…';
+  $('#choose-btn').classList.toggle('btn-primary', !s.path); // with no folder yet, picking one is the only thing to do
+  $('#state-panel').innerHTML = s.html();
+  $('#folder-continue').disabled = !s.cont;
+  $('#folder-continue').innerHTML = `${s.contLabel || 'Continue'} <kbd>Enter</kbd>`;
+  $('#folder-note').textContent = s.note;
+  $$('[data-pick]', $('#state-panel')).forEach((b) => b.addEventListener('click', simulatePick));
+  const allow = $('#allow-btn'); if (allow) allow.addEventListener('click', simulatePick);
+}
+function simulatePick() {
+  go('folder', 'checking');
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(() => { if (state.view === 'folder' && state.folder === 'checking') go('folder', 'ready'); }, 2200);
+}
+$('#choose-btn').addEventListener('click', simulatePick);
+$('#folder-continue').addEventListener('click', () => { const s = FOLDER[state.folder]; if (s && s.cont) go('work', s.next); });
+
+/* ---------------- 3. menu spotlight and sheets ---------------- */
+let spotTimer = null;
+function setSpot(f) {
+  state.spot = f;
+  $('#v-menu').dataset.faction = f;
+  $$('.spot').forEach((s) => s.classList.toggle('on', s.dataset.f === f));
+  $$('[data-spot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === f)));
+  $('#spot-name').textContent = FACTIONS[f].name;
+  $('#spot-id').textContent = FACTIONS[f].identity;
+  $('#spot-cmds').textContent = 'Commands: ' + FACTIONS[f].gens.slice(1).map((g) => g.name).join(', ');
+}
+function startSpot() { setSpot(state.spot); stopSpot(); if (!reduceMotion) spotTimer = setInterval(() => setSpot(FKEYS[(FKEYS.indexOf(state.spot) + 1) % 3]), 8000); }
+function stopSpot() { if (spotTimer) clearInterval(spotTimer); spotTimer = null; }
+$$('[data-spot]').forEach((b) => b.addEventListener('click', () => { setSpot(b.dataset.spot); stopSpot(); }));
+let sheetReturn = null;
+function openSheet(id) { sheetReturn = document.activeElement; setSpot(state.spot); stopSpot(); $$('.sheet').forEach((s) => (s.hidden = s.id !== 'sheet-' + id)); $('#sheet-' + id + ' [data-close-sheet]').focus(); }
+function closeSheet() {
+  const open = $$('.sheet').some((s) => !s.hidden);
+  $$('.sheet').forEach((s) => (s.hidden = true));
+  if (open) { history.replaceState(null, '', '#menu'); if (sheetReturn && sheetReturn.isConnected && sheetReturn.closest('#v-menu')) sheetReturn.focus(); startSpot(); }
+  return open;
+}
+$$('[data-sheet]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.sheet)));
+$$('[data-close-sheet]').forEach((b) => b.addEventListener('click', closeSheet));
+$$('.sheet input[type=range]').forEach((r) => r.addEventListener('input', () => { const o = r.parentElement.querySelector('output'); if (o) o.textContent = r.value; }));
+function fullscreen() { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); }
+$$('[data-act=fullscreen]').forEach((b) => b.addEventListener('click', fullscreen));
+
+/* ---------------- 4. setup ---------------- */
+function teamOptions(sel) { return [0, 1, 2, 3, 4].map((t) => `<option value="${t}"${t === sel ? ' selected' : ''}>${t ? 'Team ' + t : 'No team'}</option>`).join(''); }
+function factionOptions(sel) {
+  let h = `<option value="random"${sel === 'random' ? ' selected' : ''}>Random</option>`;
+  for (const f of FKEYS) {
+    h += `<optgroup label="${FACTIONS[f].name}">`;
+    for (const g of FACTIONS[f].gens) { const v = f + '/' + g.id; h += `<option value="${v}"${v === sel ? ' selected' : ''}>${facLabel(v)}</option>`; }
+    h += '</optgroup>';
+  }
+  return h;
+}
+function activeSlots() { return state.slots.slice(0, mapById(state.map).players - 1); }
+function renderYou() {
+  const f = state.you.faction;
+  $('#you').dataset.faction = f;
+  const tabs = $('#fac-tabs');
+  tabs.innerHTML = '<legend class="sr-only">Faction</legend>' + FKEYS.map((k) => `<label class="fac-tab" data-faction="${k}"><input type="radio" name="you-fac" value="${k}"${k === f ? ' checked' : ''}><span><img src="${iconUrl(k, FACTIONS[k].gens[0].icon)}" alt=""><span class="nm"><i class="lamp"></i>${FACTIONS[k].name}</span></span></label>`).join('')
+    + `<label class="fac-tab" data-faction="random"><input type="radio" name="you-fac" value="random"${f === 'random' ? ' checked' : ''}><span><span class="rnd">${svgIcon('shuffle')}</span><span class="nm">Any</span></span></label>`;
+  $$('input[name=you-fac]', tabs).forEach((i) => i.addEventListener('change', () => {
+    state.you.faction = i.value; state.you.gen = i.value === 'random' ? null : i.value; renderYou(); renderSetupRest(); $(`input[name=you-fac][value="${i.value}"]`).focus();
+  }));
+  const gens = $('#gens'), heroImg = $('#hero-img');
+  if (f === 'random') {
+    gens.innerHTML = '<legend class="label">Command</legend><p class="cb-line" style="padding:.4rem .5rem;white-space:normal">A random faction and command, shown when the match loads.</p>';
+    heroImg.src = artUrl('argent', 'conductor'); heroImg.style.filter = 'grayscale(1) brightness(.45)';
+    $('#hero-name').textContent = 'Random'; $('#hero-sub').textContent = 'Any faction, any command';
+  } else {
+    const g = FACTIONS[f].gens.find((x) => x.id === state.you.gen) || FACTIONS[f].gens[0];
+    state.you.gen = g.id;
+    gens.innerHTML = '<legend class="label">Command</legend>' + FACTIONS[f].gens.map((x) => `<label class="gen"><input type="radio" name="you-gen" value="${x.id}"${x.id === g.id ? ' checked' : ''}><span class="row"><img src="${iconUrl(f, x.icon)}" alt=""><span><span class="g-n">${x.name}</span><span class="g-d">${x.id === f ? 'Standard. ' : ''}${x.line}</span></span></span></label>`).join('');
+    $$('input[name=you-gen]', gens).forEach((i) => i.addEventListener('change', () => { state.you.gen = i.value; renderYou(); renderSetupRest(); $(`input[name=you-gen][value="${i.value}"]`).focus(); }));
+    heroImg.src = artUrl(f, g.art); heroImg.style.filter = '';
+    $('#hero-name').textContent = g.name; $('#hero-sub').textContent = `${FACTIONS[f].name} · ${g.sub}`;
+  }
+  const c = PLAYER_COLORS[state.you.color];
+  $('#you-color').style.setProperty('--pc', c.hex); $('#you-col-v').textContent = c.name;
+  $('#you-team').innerHTML = teamOptions(state.you.team);
+}
+$('#you-team').addEventListener('change', (e) => { state.you.team = Number(e.target.value); renderSetupRest(); });
+$('#you-color').addEventListener('click', (e) => openPopover(e.currentTarget, 'you'));
+
+function facIcon(fac) {
+  if (fac === 'random') return `<span class="fi-rnd" title="Random">${svgIcon('shuffle')}</span>`;
+  const [f] = fac.split('/');
+  return `<img class="fi" src="${iconUrl(f, genOf(fac).icon)}" alt="">`;
+}
+function renderSlots() {
+  const list = $('#slots'), m = mapById(state.map);
+  const yourFac = state.you.faction === 'random' ? 'random' : `${state.you.faction}/${state.you.gen}`;
+  const yc = PLAYER_COLORS[state.you.color].hex;
+  let html = `<li class="slot slot-grid you" style="--pc:${yc}"><span class="n">1</span><span class="who">You</span>${facIcon(yourFac)}<span class="static">${facLabel(yourFac)}</span><span class="static">${state.you.team ? 'Team ' + state.you.team : 'No team'}</span><span class="sw" style="--pc:${yc};cursor:default" aria-hidden="true"><i></i></span></li>`;
+  activeSlots().forEach((s, i) => {
+    const n = i + 2, id = `s${i}`;
+    const typeSel = `<select class="sel" id="${id}-type" data-i="${i}" data-k="type" aria-label="Player ${n}">${AI_TYPES.map((t) => `<option value="${t.v}"${t.v === s.type ? ' selected' : ''}>${t.l}</option>`).join('')}</select>`;
+    if (s.type === 'closed') {
+      html += `<li class="slot slot-grid closed"><span class="n">${n}</span>${typeSel}<span class="closed-note">Open slot. Pick an AI level to add a player here.</span></li>`;
+    } else {
+      const c = PLAYER_COLORS[s.color];
+      html += `<li class="slot slot-grid" style="--pc:${c.hex}"><span class="n">${n}</span>${typeSel}${facIcon(s.fac)}<select class="sel" id="${id}-fac" data-i="${i}" data-k="fac" aria-label="Player ${n} faction and command">${factionOptions(s.fac)}</select><select class="sel" id="${id}-team" data-i="${i}" data-k="team" aria-label="Player ${n} team">${teamOptions(s.team)}</select><button type="button" class="sw" id="${id}-color" data-slot="${i}" style="--pc:${c.hex}" aria-haspopup="dialog" aria-label="Player ${n} colour: ${c.name}"><i></i></button></li>`;
+    }
+  });
+  list.innerHTML = html;
+  $$('select[data-k]', list).forEach((sel) => sel.addEventListener('change', () => {
+    const i = Number(sel.dataset.i), s = state.slots[i], k = sel.dataset.k;
+    if (k === 'type') { if (s.type === 'closed' && sel.value !== 'closed') { s.color = freeColor(i); if (!s.team) s.team = 2; } s.type = sel.value; }
+    else if (k === 'team') s.team = Number(sel.value); else s.fac = sel.value;
+    const focusId = sel.id; renderSetupRest(); const again = document.getElementById(focusId); if (again) again.focus();
+  }));
+  $$('button.sw[data-slot]', list).forEach((b) => b.addEventListener('click', () => openPopover(b, Number(b.dataset.slot))));
+  const playing = activeSlots().filter((s) => s.type !== 'closed').length + 1;
+  $('#player-count').textContent = `${playing} of ${m.players} · ${m.name} holds ${m.players}`;
+  const add = $('#add-row'), anyClosed = activeSlots().some((s) => s.type === 'closed');
+  add.innerHTML = anyClosed ? `<button type="button" class="btn btn-sm" id="fill-ai">${svgIcon('plus')}Fill open slots with Medium AI</button>` : '';
+  if (anyClosed) $('#fill-ai').addEventListener('click', () => { activeSlots().forEach((s, i) => { if (s.type === 'closed') { s.type = 'medium'; s.color = freeColor(i); s.team = 2; } }); renderSetupRest(); });
+}
+function usedColors(except) {
+  const used = new Map();
+  if (except !== 'you') used.set(state.you.color, 'You');
+  activeSlots().forEach((s, i) => { if (s.type !== 'closed' && i !== except) used.set(s.color, 'Player ' + (i + 2)); });
+  return used;
+}
+function freeColor(i) { const used = usedColors(i); for (let c = 0; c < PLAYER_COLORS.length; c++) if (!used.has(c)) return c; return 0; }
+function renderTeams() {
+  const yourFac = state.you.faction === 'random' ? 'random' : `${state.you.faction}/${state.you.gen}`;
+  const players = [{ who: 'You', fac: yourFac, team: state.you.team, color: state.you.color },
+    ...activeSlots().filter((s) => s.type !== 'closed').map((s) => ({ who: AI_TYPES.find((t) => t.v === s.type).l, fac: s.fac, team: s.team, color: s.color }))];
+  const groups = new Map(); let solo = 0;
+  for (const p of players) { const key = p.team ? 'Team ' + p.team : 'No team ' + (++solo); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(p); }
+  const sides = [...groups.values()];
+  let verdict;
+  if (players.length < 2) verdict = { ok: false, text: 'Add at least one AI player.' };
+  else if (sides.length < 2) verdict = { ok: false, text: 'Everyone is on one team, so nobody can win.' };
+  else verdict = { ok: true, text: sides.every((g) => g.length === 1) ? `Free for all, ${players.length} players. Ready.` : sides.map((g) => g.length).join(' vs ') + '. Ready to start.' };
+  const member = (p) => `<li><i class="sq" style="--pc:${PLAYER_COLORS[p.color].hex}"></i>${facIcon(p.fac).replace(' class="fi"', '')}<b>${p.who}</b><span>${facLabel(p.fac)}</span></li>`;
+  const sideHtml = [...groups.entries()].map(([k, g]) => `<div class="side"><span class="label">${k.startsWith('No team') ? 'On their own' : k}</span><ul>${g.map(member).join('')}</ul></div>`).join('');
+  $('#teams').innerHTML = `<div class="teams-head"><span class="label">Sides</span><span class="verdict ${verdict.ok ? 'ok' : 'bad'}">${svgIcon(verdict.ok ? 'check' : 'alert')}${verdict.text}</span></div><div class="sides">${sideHtml}</div>`;
+  $('#start-btn').disabled = !verdict.ok;
+}
+function owners() {
+  const m = mapById(state.map), out = new Array(m.players).fill(null);
+  out[0] = PLAYER_COLORS[state.you.color];
+  let pos = 1; activeSlots().forEach((s) => { if (s.type !== 'closed' && pos < m.players) out[pos++] = PLAYER_COLORS[s.color]; });
+  return out;
+}
+function renderMap() {
+  const m = mapById(state.map);
+  minimap($('#map-canvas'), m, owners());
+  $('#map-name').textContent = m.name;
+  $('#map-meta').textContent = `${m.players} players · ${m.size} · ${BIOME_LABEL[m.biome]}`;
+  $('#map-filter').innerHTML = ['all', '2', '4', '6', '8'].map((f) => `<label><input type="radio" name="map-f" value="${f}"${f === String(state.filter) ? ' checked' : ''}><span>${f === 'all' ? 'All' : f + ' players'}</span></label>`).join('');
+  $$('input[name=map-f]').forEach((i) => i.addEventListener('change', () => { state.filter = i.value; renderMap(); $(`input[name=map-f][value="${i.value}"]`).focus(); }));
+  const list = MAPS.filter((x) => state.filter === 'all' || String(x.players) === String(state.filter));
+  $('#map-list').innerHTML = list.map((x) => `<li><button type="button" class="map-row" data-map="${x.id}" aria-pressed="${x.id === m.id}"><span class="mn">${x.name}</span><span class="ms">${x.size} · ${BIOME_LABEL[x.biome]}</span><span class="tag neutral">${x.players}P</span></button></li>`).join('');
+  $$('.map-row').forEach((b) => b.addEventListener('click', () => { state.map = b.dataset.map; renderSetupRest(); const again = $(`.map-row[data-map="${b.dataset.map}"]`); if (again) again.focus(); }));
+}
+function renderFooter() {
+  $('#cash-seg').innerHTML = CASH.map((c) => `<label><input type="radio" name="cash" value="${c}"${c === state.cash ? ' checked' : ''}><span>${money(c)}</span></label>`).join('');
+  $('#speed-seg').innerHTML = SPEEDS.map((s) => `<label><input type="radio" name="speed" value="${s.v}"${s.v === state.speed ? ' checked' : ''}><span>${s.l}</span></label>`).join('');
+  $$('input[name=cash]').forEach((i) => i.addEventListener('change', () => (state.cash = Number(i.value))));
+  $$('input[name=speed]').forEach((i) => i.addEventListener('change', () => (state.speed = i.value)));
+}
+function renderSetupRest() { renderSlots(); renderTeams(); renderMap(); }
+function renderSetup() { renderYou(); renderSetupRest(); renderFooter(); }
+$('#start-btn').addEventListener('click', () => { if (!$('#start-btn').disabled) go('loading'); });
+
+/* swatch popover */
+let popFor = null, popReturn = null;
+function openPopover(btn, slot) {
+  const pop = $('#pop'), used = usedColors(slot);
+  const current = slot === 'you' ? state.you.color : state.slots[slot].color;
+  $('#pop-grid').innerHTML = PLAYER_COLORS.map((c, i) => {
+    const taken = used.has(i) && i !== current;
+    return `<label class="pop-sw" title="${taken ? 'Taken by ' + used.get(i) : c.name}"><input type="radio" name="pop-c" value="${i}"${i === current ? ' checked' : ''}${taken ? ' disabled' : ''} aria-label="${c.name}${taken ? ', taken by ' + used.get(i) : ''}"><span style="--pc:${c.hex}"><i></i>${c.name}</span></label>`;
+  }).join('');
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.min(window.innerWidth - pw - 8, Math.max(8, r.right - pw));
+  let top = r.bottom + 6; if (top + ph > window.innerHeight - 8) top = r.top - ph - 6;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  popFor = slot; popReturn = btn.id;
+  btn.setAttribute('aria-expanded', 'true');
+  ($('input[name=pop-c]:checked', pop) || $('input[name=pop-c]:not(:disabled)', pop)).focus();
+  $$('input[name=pop-c]', pop).forEach((i) => {
+    // Arrow keys move the checked radio and fire a click with detail 0; only a real pointer click commits.
+    i.addEventListener('click', (e) => { if (e.detail > 0) choose(Number(i.value)); });
+    i.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(Number(i.value)); } });
+  });
+}
+function choose(c) {
+  if (popFor === 'you') state.you.color = c; else if (popFor !== null) state.slots[popFor].color = c;
+  const ret = popReturn; closePopover(false); renderYou(); renderSetupRest();
+  const again = document.getElementById(ret); if (again) again.focus();
+}
+function closePopover(refocus = true) {
+  const pop = $('#pop'); if (pop.hidden) return false;
+  pop.hidden = true; const ret = popReturn ? document.getElementById(popReturn) : null;
+  if (ret) ret.setAttribute('aria-expanded', 'false');
+  popFor = null; if (refocus && ret) ret.focus(); return true;
+}
+document.addEventListener('pointerdown', (e) => { if (!$('#pop').hidden && !e.target.closest('#pop') && !e.target.closest('.sw')) closePopover(false); });
+
+/* ---------------- 5. loading ---------------- */
+const STAGES = [[0, 'Reading the map'], [18, 'Building terrain'], [46, 'Loading units and buildings'], [72, 'Loading sounds'], [90, 'Placing start positions'], [100, 'Ready. The match starts in a moment.']];
+const TIPS = [
+  'A destroyed Fray building leaves a hole that grows the building back. Destroy the hole too.',
+  'Kiln units fight harder in groups. Catch them spread out.',
+  'Argent loses badly when it trades evenly. Make every fight an even trade.',
+];
+let ldTimer = null;
+function resolveFac(fac, seed) { if (fac !== 'random') return fac; const f = FKEYS[seed % 3]; return f + '/' + FACTIONS[f].gens[(seed * 7) % 4].id; }
+function renderLoadingCards() {
+  const m = mapById(state.map);
+  const yourFac = state.you.faction === 'random' ? resolveFac('random', 5) : `${state.you.faction}/${state.you.gen}`;
+  const players = [{ who: 'You', fac: yourFac, team: state.you.team, color: state.you.color, me: true, wasRandom: state.you.faction === 'random' }];
+  activeSlots().forEach((s, i) => { if (s.type !== 'closed') players.push({ who: AI_TYPES.find((t) => t.v === s.type).l, fac: resolveFac(s.fac, i + 2), team: s.team, color: s.color, wasRandom: s.fac === 'random' }); });
+  const mine = players.filter((p) => p.me || (state.you.team && p.team === state.you.team));
+  const rest = players.filter((p) => !mine.includes(p));
+  const card = (p) => {
+    const [f] = p.fac.split('/'), g = genOf(p.fac);
+    return `<article class="pcard${p.me ? ' me' : ''}" data-faction="${f}" style="--pc:${PLAYER_COLORS[p.color].hex}"><div class="art"><img src="${artUrl(f, g.art)}" alt=""></div><div class="strip"></div><div class="meta"><p class="who"><span>${p.who}</span><span class="lvl">${PLAYER_COLORS[p.color].name}</span></p><p class="what"><i class="lamp"></i>${FACTIONS[f].name} · ${g.id === f ? 'Standard' : g.name}${p.wasRandom ? ' (random)' : ''}</p></div></article>`;
+  };
+  const teamName = (list) => { const t = list[0] && list[0].team; return t && list.every((p) => p.team === t) ? 'Team ' + t : 'Opponents'; };
+  const box = $('#ld-teams');
+  box.style.setProperty('--per', Math.max(mine.length, rest.length));
+  box.innerHTML = `<div class="ld-team left"><p class="label">${teamName(mine)}${mine.length > 1 ? ' · your side' : ''}</p><div class="ld-cards">${mine.map(card).join('')}</div></div><div class="ld-vs" aria-hidden="true">vs</div><div class="ld-team"><p class="label">${teamName(rest)}</p><div class="ld-cards">${rest.map(card).join('')}</div></div>`;
+  $('#ld-h').textContent = m.name;
+  $('#ld-facts').textContent = `${mine.length} vs ${rest.length} · ${m.size} · ${BIOME_LABEL[m.biome]} · ${money(state.cash)} · ${SPEEDS.find((s) => s.v === state.speed).l} speed`;
+  minimap($('#ld-canvas'), m, owners());
+  $('#ld-tip').textContent = TIPS[0];
+}
+function setPct(p) {
+  const stage = [...STAGES].reverse().find(([at]) => p >= at)[1];
+  $('#ld-stage').textContent = stage; $('#ld-pct').textContent = Math.round(p) + '%';
+  $('#ld-fill').style.setProperty('--p', p + '%'); $('#ld-bar').setAttribute('aria-valuenow', String(Math.round(p)));
+}
+function startLoading(fixed) {
+  stopLoading(); renderLoadingCards();
+  if (fixed !== null && !Number.isNaN(fixed)) { setPct(Math.max(0, Math.min(100, fixed))); return; }
+  let p = 0; setPct(0);
+  ldTimer = setInterval(() => { p = Math.min(100, p + (p < 40 ? 1.6 : p < 80 ? 1.1 : 0.7)); setPct(p); if (p >= 100) stopLoading(); }, 60);
+}
+function stopLoading() { if (ldTimer) clearInterval(ldTimer); ldTimer = null; }
+
+/* ---------------- 6. in-game bar ---------------- */
+const UNITS = {
+  sabre: ['Main battle tank', 900, 'Vehicles', 'Massed anti-vehicle infantry, aircraft'], longbow: ['Long-range missile artillery', 1200, 'Structures, static defences, slow groups', 'Anything that closes the distance'],
+  dart: ['Fast scout and light transport', 700, 'Infantry, scouting', 'Tanks'], mender: ['Field medic and decontamination', 600, 'Support', 'Everything; unarmed'],
+  vigil: ['Heavy tank with point-defence', 1100, 'Vehicles, missile-heavy armies', 'Aircraft, cost'], kite: ['Sensor drone', 800, 'Stealth units, scouting', 'Any direct fire'],
+  lumen: ['Anti-air laser tank and target designator', 2000, 'Aircraft', 'Ground vehicles in direct combat'], hush: ['Garrison clearer and building disabler', 800, 'Garrisons, structures', 'Vehicles or infantry in the open'],
+  ram: ['Mass-produced battle tank', 800, 'Vehicles in numbers', 'Aircraft, focused anti-tank'], anvil: ['Super-heavy tank', 2000, 'Vehicles, structures', 'Aircraft, cost'],
+  hive: ['Armoured troop carrier', 1400, 'Delivering infantry, stealth detection', 'Anti-vehicle fire; unarmed'], hark: ['Stealth detector and scout', 800, 'Stealth units, scouting', 'Any direct fire; unarmed'],
+  thresher: ['Anti-infantry and anti-air tank', 800, 'Infantry, aircraft', 'Tanks'], brand: ['Flame tank', 800, 'Infantry, garrisons', 'Tanks, range'],
+  ember: ['Incendiary artillery', 900, 'Infantry, groups, light structures', 'Close combat, aircraft'], pyre: ['Fusion artillery', 1600, 'Structures, groups', 'Anything that reaches it, set-up time'],
+  static: ['Electronic warfare tank', 800, 'Missile units, single vehicles', 'Infantry, cannons'],
+  rattler: ['Light tank', 600, 'Light vehicles, infantry', 'Main battle tanks'], bandit: ['Armed pickup', 500, 'Infantry, light vehicles', 'Tanks'],
+  snoop: ['Scout and radar', 500, 'Stealth units, scouting', 'Everything; unarmed'], hail: ['Anti-air and anti-infantry gun truck', 700, 'Aircraft, infantry', 'Tanks'],
+  mire: ['Corrosive sprayer', 600, 'Infantry, garrisons', 'Vehicles'], skitter: ['Fast rocket raider', 900, 'Vehicles, structures', 'Anything that catches it'],
+  magpie: ['Scrap battle tank', 800, 'Vehicles', 'Aircraft, focused anti-tank'], trojan: ['Disguised truck bomb', 1200, 'Structures, groups', 'Detection, any fire'],
+  sling: ['Missile artillery', 1200, 'Structures, groups', 'Close combat, interceptors'], razor: ['Fast assault bike', 500, 'Raiding, scouting', 'Everything in a straight fight'],
+  ark: ['Armoured troop bus', 1000, 'Delivering infantry', 'Tanks'],
+};
+/* Factory upgrades from <faction>.json; costs start at the values of the upgrades they replace. */
+const UPGRADES = {
+  'kite-gun': { name: 'Kite Gun', icon: 'kite', cost: 1000, desc: 'Kite gets a machine gun' },
+  'spike-missiles': { name: 'Spike Missiles', icon: 'dart', cost: 800, desc: 'Dart gets an anti-vehicle missile' },
+  'rail-rotors': { name: 'Rail Rotors', icon: 'thresher', cost: 1600, desc: 'More rotary gun damage' },
+  'white-thermite': { name: 'White Thermite', icon: 'brand', cost: 2000, desc: 'More fire damage' },
+};
+const RANK1 = 'Unlocks at general rank 1';
+const HUD = {
+  argent: { factory: ['foundry', 'Foundry'], power: [95, 140], cash: 1850, ghost: 'Fusion Plant · $800',
+    grid: [['sabre', 'S'], ['longbow', 'L'], ['dart', 'D'], ['mender', 'M'], ['vigil', 'V', RANK1], ['kite', 'K'], ['lumen', 'U'], ['hush', 'H'], ['up:kite-gun', 'G'], ['up:spike-missiles', 'P']],
+    queue: ['sabre', 'sabre', 'kite'], prog: 42, tip: 'lumen', toast: 'Sabre ready.',
+    groups: [['sabre', 6], ['longbow', 3], ['lumen', 2], ['shrike', 4], ['warden', 10], ['foundry', 1]] },
+  kiln: { factory: ['assembly-plant', 'Assembly Plant'], power: [120, 150], cash: 1850, ghost: 'Fusion Furnace · $1,000',
+    grid: [['ram', 'R'], ['anvil', 'A'], ['hive', 'H'], ['hark', 'K'], ['thresher', 'T'], ['brand', 'B'], ['ember', 'E'], ['pyre', 'P', RANK1], ['static', 'S'], ['up:rail-rotors', 'O'], ['up:white-thermite', 'W']],
+    queue: ['ram', 'ram', 'ram', 'thresher'], prog: 66, tip: 'anvil', toast: 'Ram ready.',
+    groups: [['ram', 9], ['anvil', 2], ['thresher', 4], ['levy', 14], ['ember', 3], ['assembly-plant', 1]] },
+  fray: { factory: ['chop-shop', 'Chop Shop'], power: null, cash: 1850, ghost: 'Warren · $800',
+    grid: [['rattler', 'R'], ['bandit', 'B'], ['snoop', 'N'], ['hail', 'H'], ['mire', 'M'], ['skitter', 'K'], ['magpie', 'G', RANK1], ['trojan', 'T'], ['sling', 'S', RANK1], ['razor', 'Z'], ['ark', 'A']],
+    queue: ['rattler', 'skitter'], prog: 20, tip: 'sling', toast: 'Rattler ready.',
+    groups: [['rattler', 7], ['skitter', 5], ['partisan', 12], ['hail', 3], ['tinker', 4], ['chop-shop', 1]] },
+};
+const nameOf = (slug) => slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+/** name, role/description, cost, strong, weak for a grid entry (unit or upgrade) */
+function entryInfo(slug) {
+  if (slug.startsWith('up:')) { const u = UPGRADES[slug.slice(3)]; return { name: u.name, role: 'Upgrade. ' + u.desc + '.', cost: u.cost, icon: u.icon, up: true }; }
+  const [role, cost, strong, weak] = UNITS[slug];
+  return { name: nameOf(slug), role, cost, strong, weak, icon: slug, up: false };
+}
+let fieldKey = '';
+const FIELD = [0.3, 0.22]; // top-left (map units) of the slice of Meridian the battlefield shows
+function renderHud(redrawField) {
+  const f = state.hud, d = HUD[f];
+  $('#v-hud').dataset.faction = f;
+  $('#cb-portrait').src = iconUrl(f, d.factory[0]);
+  $('#sel-name').textContent = d.factory[1];
+  $('#sel-l1').innerHTML = `Building <b>${nameOf(d.queue[0])}</b>, ${d.prog}% · ${d.queue.length} of 9 in the queue`;
+  $('#sel-l2').textContent = 'Full health · Rally point set';
+  $('#sel-l3').textContent = f === 'fray' ? 'Fray has no power grid. Its buildings regrow from their holes.' : `Uses ${f === 'argent' ? 20 : 25} power`;
+  $('#ghost-label').textContent = d.ghost;
+  const pw = $('#ro-power'), cbp = $('#cb-power');
+  pw.hidden = !d.power; cbp.hidden = !d.power;
+  if (d.power) {
+    const pct = Math.round(d.power[0] / d.power[1] * 100);
+    $('#power-val').textContent = `${d.power[0]} / ${d.power[1]}`;
+    $('#power-bar').style.setProperty('--p', pct + '%'); cbp.querySelector('i').style.setProperty('--p', pct + '%');
+    cbp.setAttribute('aria-label', `Power: ${d.power[0]} of ${d.power[1]} used`);
+  }
+  countUp($('#cash-val'), d.cash);
+  $('#toast-text').textContent = d.toast;
+  let qh = '';
+  for (let i = 0; i < 9; i++) { const s = d.queue[i]; qh += s ? `<button type="button" class="q" aria-label="${nameOf(s)} in the queue${i === 0 ? ', ' + d.prog + '% built' : ''}. Click to cancel."><img src="${iconUrl(f, s)}" alt="">${i === 0 ? `<span class="qp" style="--p:${d.prog}%"></span>` : ''}</button>` : '<span class="q empty" aria-hidden="true"></span>'; }
+  $('#cb-queue').innerHTML = qh;
+  const cells = d.grid.map(([slug, key, lock]) => ({ slug, key, lock }));
+  while (cells.length < 12) cells.push(null);
+  cells.push({ cmd: 'flag', label: 'Rally', key: 'Q' }, { cmd: 'dollar', label: 'Sell', key: 'X' });
+  const counts = {}; d.queue.forEach((s) => (counts[s] = (counts[s] || 0) + 1));
+  $('#cb-grid').innerHTML = cells.map((c) => {
+    if (!c) return '<span class="cam empty" aria-hidden="true"></span>';
+    if (c.cmd) return `<button type="button" class="cam cmd" data-key="${c.key}" aria-label="${c.label} (${c.key})"><span class="k">${c.key}</span>${svgIcon(c.cmd)}<span class="cl">${c.label}</span></button>`;
+    const e = entryInfo(c.slug), poor = e.cost > d.cash, building = c.slug === d.queue[0];
+    return `<button type="button" class="cam${e.up ? ' up' : ''}${c.lock ? ' locked' : ''}${poor ? ' poor' : ''}" data-key="${c.key}" data-slug="${c.slug}" aria-label="${e.name}, ${money(e.cost)}, ${e.role}${c.lock ? ' ' + c.lock + '.' : ''}${poor && !c.lock ? ' Not enough money.' : ''}"><img src="${iconUrl(f, e.icon)}" alt="">${e.up ? svgIcon('up', 'ico upi') : ''}${building ? `<span class="sweep" style="--deg:${d.prog * 3.6}deg"></span>` : ''}${counts[c.slug] ? `<span class="cnt">${counts[c.slug]}</span>` : ''}<span class="k">${c.key}</span>${c.lock ? svgIcon('lock', 'ico lock') : ''}${poor && !c.lock ? `<span class="cost">${money(e.cost)}</span>` : ''}</button>`;
+  }).join('');
+  $('#cb-groups').innerHTML = '<span class="label">Groups</span>' + Array.from({ length: 10 }, (_, i) => {
+    const g = d.groups[i], n = (i + 1) % 10;
+    return g ? `<button type="button" class="grp" aria-label="Group ${n}: ${g[1]} ${nameOf(g[0])}"><span class="gn">${n}</span><img src="${iconUrl(f, g[0])}" alt=""><span class="gc">${g[1] > 1 ? '×' + g[1] : nameOf(g[0])}</span></button>` : `<span class="grp empty" aria-hidden="true"><span class="gn">${n}</span></span>`;
+  }).join('');
+  $$('#cb-grid .cam[data-slug]').forEach((b) => { b.addEventListener('mouseenter', () => showTip(b.dataset.slug)); b.addEventListener('focus', () => showTip(b.dataset.slug)); });
+  $$('#cb-grid .cam[data-key]').forEach((b) => b.addEventListener('click', () => press(b)));
+  showTip(d.tip);
+  const m = mapById('meridian'), rc = $('#radar');
+  minimap(rc, m, [], false);
+  drawRadarOverlay(rc.getContext('2d'), rc.width, rc.height, m);
+  const fc = $('#field'), w = Math.round(fc.clientWidth / 2), h = Math.round(fc.clientHeight / 2), key = `${w}x${h}`;
+  if (w > 0 && h > 0 && key !== fieldKey) {
+    fieldKey = key; fc.width = w; fc.height = h;
+    const span = 0.3, u0 = FIELD[0], v0 = FIELD[1], ctx = fc.getContext('2d');
+    paintTerrain(ctx, m, w, h, [u0, v0, u0 + span, v0 + span * h / w], 7, 1);
+    const s = w / span; ctx.save(); ctx.setTransform(s, 0, 0, s, -u0 * s, -v0 * s); drawRoads(ctx, m, 1, 1, [0.007, 0.0022]); ctx.restore();
+  }
+}
+function drawRadarOverlay(ctx, w, h, m) {
+  const st = starts(m), cols = [0, 1, 3, 2, 6, 5].map((i) => PLAYER_COLORS[i].hex);
+  st.slice(0, 6).forEach(([sx, sy], i) => {
+    ctx.fillStyle = cols[i];
+    for (let k = 0; k < 9; k++) { const a = hash(i, k, 3) * Math.PI * 2, r = 0.012 + hash(k, i, 4) * 0.04, s = k < 3 ? 6 : 4; ctx.fillRect((sx + Math.cos(a) * r) * w - s / 2, (sy + Math.sin(a) * r) * h - s / 2, s, s); }
+  });
+  ctx.strokeStyle = 'rgba(236,234,228,.9)'; ctx.lineWidth = 1.5; // camera view: the slice the battlefield shows
+  const [u0, v0] = FIELD, u1 = u0 + 0.3, v1 = v0 + 0.17;
+  ctx.beginPath(); ctx.moveTo(u0 * w, v0 * h); ctx.lineTo(u1 * w, v0 * h); ctx.lineTo((u1 + 0.02) * w, v1 * h); ctx.lineTo((u0 - 0.02) * w, v1 * h); ctx.closePath(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,138,31,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0.62 * w, 0.42 * h, 10, 0, Math.PI * 2); ctx.stroke(); // radar event
+  ctx.strokeStyle = 'rgba(255,138,31,.45)'; ctx.beginPath(); ctx.arc(0.62 * w, 0.42 * h, 18, 0, Math.PI * 2); ctx.stroke();
+}
+function showTip(slug) {
+  const d = HUD[state.hud], tip = $('#cb-tip'), cell = d.grid.find((c) => c[0] === slug);
+  if (!cell) { tip.hidden = true; return; }
+  const e = entryInfo(slug), poor = e.cost > d.cash;
+  tip.hidden = false;
+  tip.innerHTML = `<div class="tip-head"><h4>${e.name}</h4><kbd>${cell[1]}</kbd><span class="price${poor ? ' poor' : ''}">${money(e.cost)}</span></div><p class="tip-role">${e.role}</p>${e.up ? '' : `<dl class="tip-dl"><dt>Strong vs</dt><dd>${e.strong}</dd><dt>Weak vs</dt><dd>${e.weak}</dd></dl>`}${cell[2] ? `<p class="tip-need">${svgIcon('lock')}${cell[2]}</p>` : poor ? `<p class="tip-need" style="color:var(--bad)">${svgIcon('alert')}Needs ${money(e.cost - d.cash)} more</p>` : ''}`;
+}
+function press(b) { b.classList.add('pressed'); setTimeout(() => b.classList.remove('pressed'), 140); if (b.dataset.slug) showTip(b.dataset.slug); }
+function countUp(el, to) {
+  if (reduceMotion) { el.textContent = money(to); return; }
+  const from = Math.max(0, to - 420), t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 700); el.textContent = money(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------------- 7. progress: one component for every long job ----------------
+   A job is a list of stages with an estimated duration each. The overall bar is time-weighted, so the
+   percentage and the time left agree. The mockup runs a job in about 16 s, but every time shown is the
+   job's own estimate (Zero Hour about 3 min, from docs/plans/two-paths.md 2.3; 2050 at 8.4 MB/s). */
+const MB = 1e6, GB = 1e9;
+const JOBS = {
+  prepare: {
+    mk: 'Preparing your game (Zero Hour, first start)', game: 'zh', size: 'full', crumb: 'Zero Hour (original)',
+    kicker: 'Zero Hour (original) · first start', title: 'Preparing your game', doneTitle: 'Your game is ready',
+    lede: 'Your copy is being converted so it plays in this browser.',
+    doneLede: 'It is kept in this browser, so from now on it starts in a few seconds.',
+    stages: [
+      { name: 'Reading game files', secs: 6, n: 38, unit: 'archives' },
+      { name: 'Converting maps', secs: 25, n: 64, unit: 'maps' },
+      { name: 'Converting units', secs: 110, n: 512, unit: 'units and buildings' },
+      { name: 'Preparing sounds', secs: 40, n: 1900, unit: 'sounds' },
+      { name: 'Ready', secs: 0, doneMeta: 'Kept in this browser' },
+    ],
+    note: 'This only happens once. Keep this tab open; you can use other tabs while it works. If it is interrupted, it picks up where it left off.',
+    at: 46, play: { label: 'Play Zero Hour', go: 'setup' }, waitNote: 'Play unlocks when this finishes.',
+  },
+  'prepare-error': {
+    base: 'prepare', mk: 'Couldn\'t finish preparing (error)',
+    fail: { stage: 1, frac: 18 / 64 }, failTitle: 'Couldn\'t finish preparing', failTag: 'Stopped',
+    failLede: 'It stopped while converting maps. Everything done so far is kept.',
+    failMsg: '<b>One of the game\'s map files could not be read.</b> It may be damaged, or your game launcher may be updating it. Close the launcher and try again, or point at another copy.',
+    second: { label: 'Choose a different folder…', go: ['folder', 'empty'] },
+  },
+  download: {
+    mk: 'Downloading 2050 (first start)', game: '2050', size: 'full', crumb: '2050',
+    kicker: '2050 · first start', title: 'Downloading 2050', doneTitle: '2050 is ready',
+    lede: '1.9 GB, once. It stays in this browser, so next time 2050 starts right away.',
+    doneLede: 'It is kept in this browser, so from now on it starts in a few seconds.',
+    stages: [
+      { name: 'Making room in this browser', secs: 2, doneMeta: '1.9 GB set aside' },
+      { name: 'Downloading game files', secs: 226, bytes: 1.9 * GB },
+      { name: 'Checking the files', secs: 9, n: 2140, unit: 'files' },
+      { name: 'Ready', secs: 0, doneMeta: 'Kept in this browser' },
+    ],
+    rate: 8.4 * MB, pausable: true,
+    note: 'If your connection drops or you close this tab, the download picks up where it stopped. Nothing is downloaded twice.',
+    at: 56, play: { label: 'Play 2050', go: 'menu' }, waitNote: 'Play unlocks when this finishes.',
+  },
+  'download-error': {
+    base: 'download', mk: 'Download stopped (error)',
+    fail: { stage: 1, frac: 1.12 / 1.9 }, failTitle: 'The download stopped', failTag: 'Connection lost',
+    failLede: 'Your connection dropped. What has downloaded so far is kept.',
+    failMsg: '<b>Check your connection, then try again.</b> It picks up from 1.12 GB, so nothing is downloaded twice.',
+  },
+  check: {
+    mk: 'Returning player: Zero Hour quick check', game: 'zh', size: 'short', crumb: 'Zero Hour (original)', title: 'Starting Zero Hour (original)',
+    steps: [[0, 'Checking for updates'], [70, 'Up to date. Starting…']],
+    meta: 'Your copy from ~/Games/Zero Hour, prepared on 18 October', secs: 2.4, at: 40, then: 'setup',
+  },
+  update: {
+    mk: 'Returning player: 2050 with a small update', game: '2050', size: 'short', crumb: '2050', title: 'Starting 2050',
+    steps: [[0, 'Checking for updates'], [12, 'Downloading an update'], [96, 'Starting…']],
+    bytes: 42 * MB, rate: 9.6 * MB, meta: 'Update 0.6.3, 42 MB', secs: 6, at: 55, then: 'menu',
+  },
+};
+for (const [k, j] of Object.entries(JOBS)) if (j.base) JOBS[k] = { ...JOBS[j.base], ...j };
+
+const clamp100 = (p) => Math.max(0, Math.min(100, p));
+const num = (n) => Math.round(n).toLocaleString('en-US');
+function fmtDur(s) { s = Math.round(s); if (s < 60) return `${s} s`; const m = Math.floor(s / 60), r = s % 60; return r ? `${m} min ${r} s` : `${m} min`; }
+function fmtLeft(s) { if (s < 8) return 'Almost done'; const r = s < 60 ? Math.round(s / 5) * 5 : Math.round(s / 10) * 10; return `About ${fmtDur(r)} left`; }
+function fmtSpoken(s) { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return (m ? `${m} minute${m > 1 ? 's' : ''} ` : '') + (r ? `${r} seconds` : ''); }
+function fmtBytes(b, dp = 2) { return b < GB ? `${num(b / MB)} MB` : `${(b / GB).toFixed(dp)} GB`; }
+const jobTotal = (j) => j.stages.reduce((t, s) => t + s.secs, 0);
+function failPct(j) { const before = j.stages.slice(0, j.fail.stage).reduce((t, s) => t + s.secs, 0); return (before + j.fail.frac * j.stages[j.fail.stage].secs) / jobTotal(j) * 100; }
+/* each stage: done, active, wait or fail, and how far along it is */
+function jobRows(j, p) {
+  if (j.fail) return j.stages.map((s, i) => ({ s, st: i < j.fail.stage ? 'done' : i === j.fail.stage ? 'fail' : 'wait', frac: i < j.fail.stage ? 1 : i === j.fail.stage ? j.fail.frac : 0 }));
+  let t = p / 100 * jobTotal(j), active = false;
+  return j.stages.map((s) => {
+    if (p >= 100) return { s, st: 'done', frac: 1 };
+    if (!active && s.secs && t >= s.secs) { t -= s.secs; return { s, st: 'done', frac: 1 }; }
+    if (!active) { active = true; return { s, st: 'active', frac: s.secs ? t / s.secs : 0 }; }
+    return { s, st: 'wait', frac: 0 };
+  });
+}
+function stageMeta(r) {
+  const { s, st, frac } = r;
+  if (st === 'done') return s.doneMeta || (s.bytes ? `${fmtBytes(s.bytes, 1)} · ${fmtDur(s.secs)}` : `${num(s.n)} ${s.unit} · ${fmtDur(s.secs)}`);
+  if (st === 'wait') return s.secs ? 'Waiting' : '';
+  const sofar = s.bytes ? `${(s.bytes * frac / GB).toFixed(2)} of ${fmtBytes(s.bytes, 1)}` : s.n ? `${num(s.n * frac)} of ${num(s.n)} ${s.unit}` : '';
+  return st === 'fail' ? `Stopped at ${sofar}` : sofar;
+}
+const ICON = { done: 'check', active: 'loader', wait: 'circle', fail: 'x' };
+const CK = { done: 'done', active: 'active', wait: 'wait', fail: 'fail' };
+const SPOKEN = { done: 'done', active: 'in progress', wait: 'waiting', fail: 'stopped' };
+
+function artHtml(j) {
+  return j.game === 'zh'
+    ? `<figure class="work-art ticks" data-game="zh" aria-hidden="true"><img src="art/original-commander.webp" alt=""><figcaption>Zero Hour<span>(original)</span></figcaption></figure>`
+    : `<figure class="work-art ticks" data-game="2050" aria-hidden="true"><img src="art/2050-commander.webp" alt=""><figcaption>2050</figcaption></figure>`;
+}
+function renderJobFull(j) {
+  $('#work-wrap').innerHTML = `${artHtml(j)}
+    <section class="plate work-panel">
+      <p class="label">${j.kicker}</p>
+      <div class="work-head"><h1 class="h1" id="work-h"></h1><span class="tag" id="work-tag" hidden></span></div>
+      <p class="lede" id="work-lede"></p>
+      <div id="work-overall" role="progressbar" aria-labelledby="work-h" aria-valuemin="0" aria-valuemax="100">
+        <div class="overall-top"><span class="pct" id="work-pct"></span><span class="eta" id="work-eta"></span></div>
+        <div class="bar bar-lg" id="work-bar"><i></i></div>
+        <div class="overall-sub"><span id="work-sub-l"></span><span id="work-sub-r"></span></div>
+      </div>
+      <ol class="stages" id="work-stages" aria-label="Steps">${j.stages.map((s, i) => `<li data-i="${i}"><span class="ck-i"></span><span class="st-name">${s.name}<span class="sr-only st-spoken"></span></span><span class="st-meta"></span></li>`).join('')}</ol>
+      <div class="notice neutral" id="work-notice"></div>
+    </section>`;
+}
+function renderJobShort(j) {
+  $('#work-wrap').innerHTML = `<div class="work-short">${artHtml(j)}
+    <div class="short-status"><h1 class="sr-only" id="work-h">${j.title}</h1>
+      <div class="short-line"><b id="short-step"></b><span id="short-num"></span></div>
+      <div class="bar" id="short-bar" role="progressbar" aria-labelledby="short-step" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p class="short-meta">${j.meta}</p>
+    </div></div>`;
+}
+let jobTimer = null, lastAnnounced = '';
+function announce(msg) { if (msg && msg !== lastAnnounced) { lastAnnounced = msg; $('#work-live').textContent = msg; } }
+function updateShort(j, p) {
+  const step = [...j.steps].reverse().find(([at]) => p >= at)[1];
+  $('#short-step').textContent = step;
+  let extra = '';
+  if (j.bytes && step === 'Downloading an update') { const f = Math.max(0, Math.min(1, (p - j.steps[1][0]) / (j.steps[2][0] - j.steps[1][0]))); extra = `${fmtBytes(j.bytes * f)} of ${fmtBytes(j.bytes)} · ${(j.rate / MB).toFixed(1)} MB/s`; }
+  $('#short-num').textContent = extra;
+  const bar = $('#short-bar');
+  bar.querySelector('i').style.setProperty('--p', p + '%');
+  bar.setAttribute('aria-valuenow', String(Math.round(p)));
+  announce(step);
+}
+function updateJob(p) {
+  const j = JOBS[state.job];
+  if (j.size === 'short') return updateShort(j, p);
+  const failed = !!j.fail;
+  if (failed) p = failPct(j);
+  const done = !failed && p >= 100, paused = !!state.paused && !done && !failed;
+  const rows = jobRows(j, p), total = jobTotal(j), elapsed = p / 100 * total, left = total - elapsed;
+  const activeI = rows.findIndex((r) => r.st === 'active' || r.st === 'fail');
+  $('#work-h').textContent = failed ? j.failTitle : done ? j.doneTitle : j.title;
+  $('#work-lede').textContent = failed ? j.failLede : done ? j.doneLede : j.lede;
+  const tag = $('#work-tag');
+  tag.hidden = !(failed || paused);
+  tag.className = 'tag ' + (failed ? 'bad' : 'neutral');
+  tag.textContent = failed ? j.failTag : 'Paused';
+  $('#work-cancel').innerHTML = `${svgIcon('left')}${done ? 'Back' : 'Cancel'} <kbd>Esc</kbd>`;
+  $('#work-pct').textContent = Math.floor(p) + '%';
+  const eta = failed ? 'Stopped' : done ? 'Done' : paused ? 'Paused' : fmtLeft(left);
+  $('#work-eta').textContent = eta;
+  const bar = $('#work-bar');
+  bar.querySelector('i').style.setProperty('--p', p + '%');
+  bar.classList.toggle('failed', failed); bar.classList.toggle('paused', paused); bar.classList.toggle('done', done);
+  const ov = $('#work-overall');
+  ov.setAttribute('aria-valuenow', String(Math.floor(p)));
+  ov.setAttribute('aria-valuetext', `${Math.floor(p)}%, ${failed ? 'stopped' : done ? 'done' : paused ? 'paused' : (left < 8 ? 'almost done' : 'about ' + fmtSpoken(left) + ' left')}`);
+  const dl = j.stages.find((s) => s.bytes);
+  let subL;
+  if (dl) {
+    const dlRow = rows.find((r) => r.s === dl), got = dl.bytes * dlRow.frac;
+    subL = `${(got / GB).toFixed(2)} GB of ${fmtBytes(dl.bytes, 1)}${dlRow.st === 'active' && !paused ? ` · ${(j.rate / MB).toFixed(1)} MB/s` : ''}`;
+  } else subL = done ? `All ${j.stages.length} steps done` : `Step ${activeI + 1} of ${j.stages.length} · ${j.stages[activeI].name}`;
+  $('#work-sub-l').textContent = subL;
+  $('#work-sub-r').textContent = done ? `Took ${fmtDur(total)}` : failed ? `Ran for ${fmtDur(elapsed)}` : `${fmtDur(elapsed)} so far`;
+  $$('#work-stages li').forEach((li, i) => {
+    const r = rows[i], k = r.st, held = paused && k === 'active';
+    li.className = held ? 'ck-active ck-paused' : 'ck-' + CK[k];
+    li.querySelector('.ck-i').innerHTML = svgIcon(held ? 'pause' : ICON[k]);
+    li.querySelector('.st-spoken').textContent = `, ${held ? 'paused' : SPOKEN[k]}`;
+    li.querySelector('.st-meta').textContent = stageMeta(r);
+    let sb = li.querySelector('.st-bar');
+    if ((k === 'active' && r.s.secs) || k === 'fail') {
+      if (!sb) { sb = document.createElement('div'); sb.className = 'bar st-bar'; sb.setAttribute('aria-hidden', 'true'); sb.innerHTML = '<i></i>'; li.appendChild(sb); }
+      sb.querySelector('i').style.setProperty('--p', r.frac * 100 + '%');
+      sb.classList.toggle('failed', k === 'fail'); sb.classList.toggle('paused', paused);
+    } else if (sb) sb.remove();
+  });
+  const notice = $('#work-notice');
+  notice.hidden = done;
+  notice.className = 'notice ' + (failed ? 'bad' : 'neutral');
+  notice.setAttribute('role', failed ? 'alert' : 'note');
+  const nHtml = failed ? `${svgIcon('alert')}<div><p>${j.failMsg}</p></div>` : `${svgIcon('info')}<div><p>${j.note}</p></div>`;
+  if (notice.dataset.html !== nHtml) { notice.innerHTML = nHtml; notice.dataset.html = nHtml; }
+  /* action bar */
+  const prim = $('#work-primary'), sec = $('#work-second');
+  if (failed) { prim.disabled = false; prim.innerHTML = `${svgIcon('retry')}Try again <kbd>Enter</kbd>`; }
+  else { prim.disabled = !done; prim.innerHTML = `${j.play.label} <kbd>Enter</kbd>`; }
+  if (j.pausable && !done && !failed) { sec.hidden = false; sec.innerHTML = paused ? `${svgIcon('play')}Resume` : `${svgIcon('pause')}Pause`; }
+  else if (failed && j.second) { sec.hidden = false; sec.textContent = j.second.label; }
+  else sec.hidden = true;
+  $('#work-note').textContent = !done && !failed ? j.waitNote : '';
+  announce(failed ? '' : done ? `${j.doneTitle}.` : paused ? 'Paused.' : `${j.stages[activeI].name}. Step ${activeI + 1} of ${j.stages.length}.`);
+}
+function stopJob() { if (jobTimer) clearInterval(jobTimer); jobTimer = null; }
+function startJob(fixed, from) {
+  stopJob();
+  const j = JOBS[state.job];
+  state.paused = false; lastAnnounced = '';
+  $('#work-live').textContent = '';
+  $('#work-crumb').textContent = j.crumb;
+  $('#work-actions').hidden = j.size === 'short';
+  $('#v-work').dataset.size = j.size;
+  if (j.size === 'short') renderJobShort(j); else renderJobFull(j);
+  if (j.fail) { updateJob(0); return; }
+  if (fixed !== null && fixed !== undefined && !Number.isNaN(fixed)) { state.jobP = clamp100(fixed); updateJob(state.jobP); return; }
+  state.jobP = from || 0; updateJob(state.jobP);
+  const job = state.job, dur = j.size === 'short' ? j.secs * 1000 : 16000, step = 100 * 100 / dur;
+  jobTimer = setInterval(() => {
+    if (state.paused) return;
+    state.jobP = Math.min(100, state.jobP + step); updateJob(state.jobP);
+    if (state.jobP >= 100) { stopJob(); if (j.then) setTimeout(() => { if (state.view === 'work' && state.job === job) go(j.then); }, 600); }
+  }, 100);
+}
+$('#work-cancel').addEventListener('click', () => go('landing'));
+$('#work-primary').addEventListener('click', () => {
+  const j = JOBS[state.job];
+  if (j.fail) { const p = failPct(j); state.job = j.base; history.replaceState(null, '', '#work/' + j.base); renderMkExtra(); startJob(null, p); return; }
+  if (state.jobP >= 100) go(j.play.go);
+});
+$('#work-second').addEventListener('click', () => {
+  const j = JOBS[state.job];
+  if (j.fail && j.second) { go(...j.second.go); return; }
+  if (j.pausable) { state.paused = !state.paused; updateJob(state.jobP); }
+});
+
+/* ---------------- global wiring ---------------- */
+$$('[data-go]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); go(b.dataset.go); }));
+$$('[data-choice]').forEach((c) => c.addEventListener('click', () => playFromLanding(c.dataset.choice)));
+$$('[data-landing]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); playFromLanding(b.dataset.landing); }));
+$$('.mk-tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
+$('#mk-hide').addEventListener('click', () => toggleChrome(true));
+document.addEventListener('keydown', (e) => {
+  const t = e.target, typing = !!(t.matches && t.matches('select, input[type=range], input[type=text], textarea'));
+  if (e.key === '`') { e.preventDefault(); toggleChrome(); return; }
+  if (e.key === 'Escape') { if (closePopover()) return; if (state.view === 'menu' && closeSheet()) return; const back = BACK[state.view]; if (back) go(back); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const onBody = t === document.body || (t.classList && t.classList.contains('view'));
+  if (state.view === 'landing' && !typing) { if (e.key === '1') playFromLanding('2050'); if (e.key === '2') playFromLanding('zh'); }
+  if (e.key === 'Enter' && onBody) {
+    if (state.view === 'landing') playFromLanding(state.landing === 'returning' ? 'zh' : '2050');
+    else if (state.view === 'folder' && !$('#folder-continue').disabled) $('#folder-continue').click();
+    else if (state.view === 'work' && !$('#work-actions').hidden && !$('#work-primary').disabled) $('#work-primary').click();
+    else if (state.view === 'menu') go('setup');
+    else if (state.view === 'setup' && !$('#start-btn').disabled) go('loading');
+  }
+  if (state.view === 'menu' && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !typing && $$('.sheet').every((s) => s.hidden)) {
+    e.preventDefault(); const items = $$('#menu-list .mi'); const i = items.indexOf(document.activeElement);
+    items[i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+  }
+  if (state.view === 'menu' && (e.key === 'f' || e.key === 'F') && !typing && $$('.sheet').every((s) => s.hidden)) fullscreen();
+  if (state.view === 'hud' && e.key === 'F10') { e.preventDefault(); go('menu'); }
+  if (state.view === 'hud' && !typing && /^[a-z]$/i.test(e.key)) { const b = $(`#cb-grid .cam[data-key="${e.key.toUpperCase()}"]`); if (b) { e.preventDefault(); b.focus(); press(b); } }
+});
+window.addEventListener('hashchange', fromHash);
+window.addEventListener('resize', () => { if (state.view === 'hud') renderHud(false); closePopover(false); });
+if (new URLSearchParams(location.search).get('chrome') === '0') document.body.classList.add('no-mk');
+fromHash();
+})();
+</script>
+</body>
+</html>

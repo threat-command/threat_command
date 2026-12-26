@@ -1,0 +1,157 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-stash-free-worker",
+  "description": "A new Supply Stash spawns one free worker and forces it into \"wanting\" (EA SupplyCenterProductionExitUpdate.cpp:135): it gathers with no order. BASIS: one-shot spawn of one worker; the source is 300 from the stash, in reach (scan 700).",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "source",
+      "template": "fx.SupplyDock",
+      "owner": "wild",
+      "pos": [
+        500,
+        200
+      ]
+    },
+    {
+      "ref": "stash",
+      "template": "fxg.StashA",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.WorkerA",
+      "min": 1,
+      "max": 1,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.WorkerA",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "boxGained",
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 1,
+      "where": {
+        "amount": 75
+      }
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "min": 75
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "164feea6",
+      "74aac8bd",
+      "163a797a",
+      "4a3e5c6d",
+      "9c21a42f",
+      "4a9a1c19",
+      "bbdedad0",
+      "e2f1b61c",
+      "96cdbd92",
+      "edc8238c",
+      "f970cecf",
+      "ba32afc0",
+      "4594bc18",
+      "6af9cc71",
+      "475448eb",
+      "54eb17b9",
+      "be073512",
+      "d150a12a",
+      "b56712fe",
+      "67c73809",
+      "87ca2183",
+      "ef5ef485",
+      "8b88bc39",
+      "b8794cf7",
+      "cd85514d",
+      "9f2413b6",
+      "c002bbda",
+      "92bccbe9",
+      "0fe9adb5",
+      "6f4248fb",
+      "7d4f3a50",
+      "8533cb11",
+      "5cd158e8",
+      "44630a2b",
+      "697576b7",
+      "d9344c8d",
+      "b21148db",
+      "6b3061be",
+      "021c8ca0",
+      "498c9bbf",
+      "17ff7959",
+      "df648e45",
+      "7aa7c333",
+      "5b9217c0",
+      "0ffae79a",
+      "8e165b1d",
+      "4af1fd2d",
+      "44685b36",
+      "6b98769d",
+      "9d2eea29"
+    ]
+  }
+}

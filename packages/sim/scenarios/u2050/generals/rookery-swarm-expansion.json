@@ -1,0 +1,128 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.rookery-swarm-expansion",
+  "description": "QA (generals track, solar.io 2026-12-12): Swarm Expansion (add 2 to the Conductor's drones) does not apply to the Rookery. The same Rookery as rookery-launch (400,300) owned by a, which holds Upgrade_SwarmExpansion from tick 2 (debug.setUpgrade). The Rookery's spawn module has spawnCountUpgrades [] in the built rules, so its launch stays at four drones at tick 20 and at tick 300 (the Conductor-side check, argent/conductor-swarm-expansion, gives six). Fails when a six-drone Rookery is built from the upgrade.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ro",
+      "template": "u2050.Rookery",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "ca",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        480,
+        300
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "ro"
+      ],
+      "upgrade": "u2050.Upgrade_SwarmExpansion",
+      "on": true
+    },
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "ro"
+      ],
+      "target": "ca"
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.SwarmDrone",
+      "min": 4,
+      "max": 4,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "320db7b4",
+      "5f74465a",
+      "92250b2c",
+      "b8334de4",
+      "dd15e488",
+      "738cd55b",
+      "98139441",
+      "3bdb5113",
+      "77d2bfbe",
+      "52b98653",
+      "9aad4e90",
+      "f6748ac3",
+      "08926aa3",
+      "c70b9e97"
+    ]
+  }
+}

@@ -1,0 +1,586 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.fray.contagion",
+  "description": "Superweapons v2 proof (Contagion, a computer virus that hits machines and not people, docs/components/contagion.md): the Fray (f) fires the Hailstorm's Contagion at (800, 800) at tick 6330. A Kiln (k) crowd of 4 Razors (vehicles, 105 health) inside the cast radius of 120 is infected, shut down for 3 s (tick 6390 on, tick 6440 off) and dead within 15 s (tick 6780): 20 damage a second. A second group of 4 Razors from 160 to 250 east of the target (outside the cast radius) is reached by the spread (80 a jump, one jump a second) and dead within 16 s. A Kiln Ram (415 health) takes exactly 12 hits of 20 and ends on 175; the Null Directive Stalker (a robot, 145 health) dies; three Kiln Levy soldiers inside the radius keep every health point. Fails, on the named checks, when the spread distance is 0 ('second group infected'), when the shutdown is 0 ('Ram shut down'), and when the Ram counts as a soldier ('Ram burned').",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 53,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k",
+        "n"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ],
+      "allies": [
+        "n"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "f"
+      ],
+      "allies": [
+        "k"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hs",
+      "template": "u2050.Hailstorm",
+      "owner": "f",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "first0",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "first1",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        830,
+        800
+      ]
+    },
+    {
+      "ref": "first2",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        860,
+        800
+      ]
+    },
+    {
+      "ref": "first3",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        890,
+        800
+      ]
+    },
+    {
+      "ref": "second0",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        960,
+        800
+      ]
+    },
+    {
+      "ref": "second1",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        990,
+        800
+      ]
+    },
+    {
+      "ref": "second2",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        1020,
+        800
+      ]
+    },
+    {
+      "ref": "second3",
+      "template": "u2050.Razor",
+      "owner": "k",
+      "pos": [
+        1050,
+        800
+      ]
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        800,
+        830
+      ]
+    },
+    {
+      "ref": "stalker",
+      "template": "u2050.Stalker",
+      "owner": "n",
+      "pos": [
+        800,
+        770
+      ]
+    },
+    {
+      "ref": "levy0",
+      "template": "u2050.Levy",
+      "owner": "k",
+      "pos": [
+        830,
+        740
+      ]
+    },
+    {
+      "ref": "levy1",
+      "template": "u2050.Levy",
+      "owner": "k",
+      "pos": [
+        860,
+        740
+      ]
+    },
+    {
+      "ref": "levy2",
+      "template": "u2050.Levy",
+      "owner": "k",
+      "pos": [
+        890,
+        740
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 6330,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hs"
+      ],
+      "power": "u2050.Power_Contagion",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 6850
+  },
+  "expect": [
+    {
+      "check": "object",
+      "field": "health",
+      "is": 105,
+      "ref": "first0",
+      "atTick": 6329
+    },
+    {
+      "check": "object",
+      "field": "health",
+      "is": 105,
+      "ref": "second0",
+      "atTick": 6340
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "first0"
+      },
+      "minTick": 6330,
+      "maxTick": 6780,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "first1"
+      },
+      "minTick": 6330,
+      "maxTick": 6780,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "first2"
+      },
+      "minTick": 6330,
+      "maxTick": 6780,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "first3"
+      },
+      "minTick": 6330,
+      "maxTick": 6780,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "second0"
+      },
+      "minTick": 6330,
+      "maxTick": 6810,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "second1"
+      },
+      "minTick": 6330,
+      "maxTick": 6810,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "second2"
+      },
+      "minTick": 6330,
+      "maxTick": 6810,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "second3"
+      },
+      "minTick": 6330,
+      "maxTick": 6810,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "stalker"
+      },
+      "minTick": 6330,
+      "maxTick": 6780,
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 6390
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 6440
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "health",
+      "is": 175
+    },
+    {
+      "check": "object",
+      "ref": "levy0",
+      "field": "health",
+      "is": 140
+    },
+    {
+      "check": "object",
+      "ref": "levy1",
+      "field": "health",
+      "is": 140
+    },
+    {
+      "check": "object",
+      "ref": "levy2",
+      "field": "health",
+      "is": 140
+    },
+    {
+      "check": "event",
+      "type": "specialPowerCompleted",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e15b6886",
+      "4db2b7dc",
+      "fbad8916",
+      "316abdec",
+      "766e495e",
+      "7ab38513",
+      "1416f374",
+      "440105fe",
+      "b74b0272",
+      "cc68312f",
+      "9f568ad0",
+      "00c85757",
+      "2ec7bf16",
+      "598cf51e",
+      "e464713c",
+      "c3db3602",
+      "8e6cb62d",
+      "8c607869",
+      "e6d47888",
+      "02336c4d",
+      "a9f40d0a",
+      "7428ec5b",
+      "00ce4865",
+      "d321bac7",
+      "bdd54ecd",
+      "79318546",
+      "52e56f04",
+      "ecca8f16",
+      "2d548e68",
+      "6e0b5307",
+      "c49d0b7b",
+      "79a59c03",
+      "d50f23cd",
+      "d069e162",
+      "bc196c10",
+      "a14ae27f",
+      "e0a30d66",
+      "cf16ac69",
+      "6d9033b4",
+      "4c312a21",
+      "5e6223ce",
+      "0f8f09db",
+      "55a3bc6b",
+      "0cd46d58",
+      "c21dc9ad",
+      "5813897f",
+      "8aede0e3",
+      "837c3cf5",
+      "bce5d1db",
+      "d0b89053",
+      "917bdfd9",
+      "7a84f2b8",
+      "eea15de4",
+      "d1a78bce",
+      "664df845",
+      "054b3a2c",
+      "6e6a871d",
+      "19e7e7d6",
+      "e26847af",
+      "7c5f2fb3",
+      "bf89b514",
+      "8082c245",
+      "8e32ebdb",
+      "b812341b",
+      "2f220431",
+      "09a916f2",
+      "2b40524f",
+      "15ba18c2",
+      "697c494a",
+      "700f1cc0",
+      "8dd742be",
+      "e98102b7",
+      "58aca880",
+      "8267fc4e",
+      "60c04f14",
+      "61bda339",
+      "78597e4d",
+      "f1e90ba3",
+      "574794e1",
+      "fb339307",
+      "44235eb9",
+      "29cd9321",
+      "346c5737",
+      "c5ec7ba5",
+      "c51c0e8d",
+      "9fb775a2",
+      "ae7aa14c",
+      "93f06ef6",
+      "9dd41173",
+      "dce1d910",
+      "25846832",
+      "23ff4744",
+      "4973ed0d",
+      "d5b90155",
+      "79969d4f",
+      "727eccf9",
+      "e541b433",
+      "c3ec19b8",
+      "393c9e95",
+      "b6c7f367",
+      "0f3dd979",
+      "97669ff2",
+      "0d8d23c2",
+      "24b33d78",
+      "39d4095e",
+      "08edf38d",
+      "fc60e9e8",
+      "c6a3cd66",
+      "603639f4",
+      "242dd062",
+      "96a7ff05",
+      "0e81e6bb",
+      "2e216621",
+      "c9b74bc7",
+      "6f8ef299",
+      "1ab55599",
+      "0662fb67",
+      "605f0195",
+      "825e3f22",
+      "dd4bd8da",
+      "22b15e4c",
+      "22f22ab6",
+      "856b1501",
+      "8e6370e8",
+      "79b4fab2",
+      "9e328094",
+      "62c9699e",
+      "321e886d",
+      "67fd6d2f",
+      "353e32b9",
+      "ef709acb",
+      "4d980b90",
+      "2a685d35",
+      "29ed60a7",
+      "18cb4581",
+      "8db76fbc",
+      "d9cf0fb7",
+      "731cf25d",
+      "ff8d38db",
+      "7d283231",
+      "fafcf94f",
+      "9dfbfd25",
+      "e08047d3",
+      "1f59b999",
+      "0c07cc27",
+      "3c7b42dc",
+      "d9eaafea",
+      "2f25afe8",
+      "44859536",
+      "337c69d4",
+      "9cd56f52",
+      "937b8b80",
+      "526e264f",
+      "ee25b1ef",
+      "7b95b099",
+      "5d3cd1d3",
+      "f5df9f2d",
+      "5e524267",
+      "7288b011",
+      "752eb6eb",
+      "f5842fa5",
+      "0e89be2a",
+      "0fb083a0",
+      "fb75515a",
+      "cba09f6c",
+      "68732376",
+      "7dbeca48",
+      "45d330f2",
+      "fe1609d4",
+      "cdd29ab5",
+      "dad25017",
+      "5e67bbdd",
+      "b9eb8f73",
+      "7e796c49",
+      "943d9eaf",
+      "e6e9c9c5",
+      "8e07a00b",
+      "4ac09951",
+      "510d45f3",
+      "1cfc0094",
+      "afa0f8da",
+      "b7e5e138",
+      "93a2846e",
+      "1421b74c",
+      "b3bcfce2",
+      "f3519c70",
+      "a1743ce9",
+      "053a935f",
+      "2646d3d1",
+      "1e83b33b",
+      "d46eb3bd",
+      "b26b2957",
+      "41effb09",
+      "ccba0793",
+      "670a5db5",
+      "b651a4be",
+      "11e24c40",
+      "3f81ff0a",
+      "b981b3c4",
+      "a6f8d12e",
+      "66fb74c8",
+      "93f94122",
+      "db2cfcec",
+      "55d6a321",
+      "d1970577",
+      "a7ce463d",
+      "59be9c7b",
+      "7a459111",
+      "4ea4241f",
+      "33d5cfd5",
+      "d8f914b3",
+      "52e98c93",
+      "065dafe9",
+      "b3bd9962",
+      "83461fa9",
+      "dae07ade",
+      "1f065779",
+      "33950cd1",
+      "2c5a0008",
+      "98769975",
+      "0e78e7d0",
+      "600a573e",
+      "c3653000",
+      "b4a66c17",
+      "6806d266",
+      "22c14fb7",
+      "9460b2b1",
+      "cf7d5e2b"
+    ]
+  }
+}

@@ -1,0 +1,1323 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-ai-hard-vs-easy",
+  "description": "A Hard China AI against an Easy USA AI, 12,000 ticks. BEHAVIOURAL bounds (plan 8, measured once with a reason: the Hard AI launches a wave every 90 ticks from the first minute while the Easy one waits for escalation 5 at about tick 2,400 and launches every 630, so Hard has launched far more waves by the end): Hard launches at least 20 waves by tick 12,000, Easy no more than 16. The fixture's weapons are literal numbers; the real outcome (China wins before tick 54,000) is the real-data twin's at integration.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 61,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.AiUsa",
+      "money": 10000,
+      "enemies": [
+        "b"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "b",
+      "faction": "fx.AiChina",
+      "money": 10000,
+      "ai": {
+        "difficulty": "hard"
+      }
+    },
+    {
+      "id": "g",
+      "faction": "fx.AiUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "ad1",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ad2",
+      "template": "fx.Dozer",
+      "owner": "a",
+      "pos": [
+        212,
+        200
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.ChinaCommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bd1",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "bd2",
+      "template": "fx.Dozer",
+      "owner": "b",
+      "pos": [
+        1012,
+        1000
+      ]
+    },
+    {
+      "ref": "dockA",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        300,
+        260
+      ]
+    },
+    {
+      "ref": "dockB",
+      "template": "fx.SupplyDock",
+      "owner": "g",
+      "pos": [
+        880,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 12000
+  },
+  "expect": [
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiFlag",
+      "where": {
+        "name": "_LAUNCH_ATTACK",
+        "value": true
+      },
+      "nth": 20,
+      "minTick": 1,
+      "maxTick": 12000
+    },
+    {
+      "check": "event",
+      "type": "aiFlag",
+      "where": {
+        "player": 1,
+        "name": "_LAUNCH_ATTACK",
+        "value": true
+      },
+      "max": 16
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3bc7edf7",
+      "a675c5ef",
+      "225808ce",
+      "ea2e9a56",
+      "41beb71d",
+      "1775900f",
+      "9eec54b5",
+      "1aec5eab",
+      "77549c15",
+      "77393eba",
+      "7b7a2f80",
+      "c8b0afcd",
+      "9f3e032d",
+      "fd8a2a8e",
+      "03886511",
+      "97372f83",
+      "e11d1709",
+      "4a38aeae",
+      "b936823a",
+      "faeaa190",
+      "79c0d7ea",
+      "0bf3f015",
+      "c5e0c532",
+      "b8c64ccc",
+      "c6fa77a2",
+      "c8414385",
+      "8d537732",
+      "aea61032",
+      "37e6c29c",
+      "0b3da2b9",
+      "64fecec6",
+      "a1871b6b",
+      "cab5aece",
+      "bd50190f",
+      "062b9198",
+      "55164ed8",
+      "443b768b",
+      "2a57a08c",
+      "8cfd6341",
+      "fd43bcdf",
+      "0b9baae0",
+      "56d80e8e",
+      "23ad9984",
+      "cb69dc26",
+      "e51652be",
+      "f39d0ac8",
+      "eba92157",
+      "81bf48cb",
+      "ad7e8770",
+      "e81abdf4",
+      "f33847ed",
+      "a84a40bf",
+      "5ece7e6e",
+      "e24a54d4",
+      "2d751d82",
+      "731ae8ea",
+      "d98dd87e",
+      "1eee6a96",
+      "fc308609",
+      "1e09bef5",
+      "c82b8812",
+      "32afb486",
+      "488083cf",
+      "c8747bef",
+      "88a97ff5",
+      "4c91e347",
+      "ff90bcca",
+      "7efcd545",
+      "77c5d4de",
+      "cdb09cce",
+      "d71c14a6",
+      "f59174f2",
+      "48c5798c",
+      "4356bc73",
+      "f05348e6",
+      "89e25ee6",
+      "b66e9058",
+      "e61c76c5",
+      "ea3beb5b",
+      "26826572",
+      "daaa3c9f",
+      "173eda22",
+      "fcd68dc1",
+      "87def2d2",
+      "318f96a7",
+      "af330a46",
+      "0c3cfbbf",
+      "926d4a2c",
+      "33a90b93",
+      "0ea21102",
+      "999705e0",
+      "c45c210d",
+      "7d12b57a",
+      "35036449",
+      "a78bcfeb",
+      "4d11d4ce",
+      "2f469e89",
+      "5c4054eb",
+      "828bca70",
+      "d4d0a4de",
+      "9e6b4a93",
+      "121f9be7",
+      "0a557564",
+      "68a8950a",
+      "4691cc41",
+      "30a4ed01",
+      "cf4fb248",
+      "233d5e3e",
+      "81d7d727",
+      "44642b82",
+      "d1a514fc",
+      "aa02e0b3",
+      "0691df9c",
+      "ec56b4c6",
+      "a6131a24",
+      "4b0da21f",
+      "c35768a4",
+      "a07cf7ca",
+      "8a75e4b0",
+      "0651007c",
+      "7a4c6640",
+      "c50ee5cc",
+      "5f3fef4d",
+      "e3025b9e",
+      "a7392847",
+      "f3499c90",
+      "e09252ff",
+      "2e435b01",
+      "0d96b4b1",
+      "0f8dadae",
+      "cfb036aa",
+      "781fd10d",
+      "ce3991ea",
+      "ce887a68",
+      "15d6946c",
+      "eae46c11",
+      "f32148cc",
+      "c0629862",
+      "486949d0",
+      "bd6b21e2",
+      "4166719f",
+      "df76caf1",
+      "a758d813",
+      "cf8e2035",
+      "6f1a7d30",
+      "847402ed",
+      "bbdd43c7",
+      "067b011c",
+      "ee45efa4",
+      "e92d6a04",
+      "175530fa",
+      "66f125c3",
+      "b5d2c1ad",
+      "3381a856",
+      "49a63664",
+      "53b82510",
+      "f30d684d",
+      "904d07f9",
+      "c0ad143e",
+      "846ee3c7",
+      "867c773f",
+      "8771b6ce",
+      "c46fa7c3",
+      "920659fa",
+      "305e57f5",
+      "b25b5d84",
+      "e2468c70",
+      "2655bfff",
+      "08fe0487",
+      "2f43eabf",
+      "3b48585a",
+      "a6de4777",
+      "e12b1ec0",
+      "0995477c",
+      "149dc2ba",
+      "974d6e56",
+      "f273348c",
+      "2764c78c",
+      "da89c69c",
+      "5cea9f4c",
+      "f7c08209",
+      "8ed93aa4",
+      "7e59e64f",
+      "5545de1c",
+      "d9271be5",
+      "e43479b9",
+      "5e6b4da6",
+      "6e7b276e",
+      "e4cd55af",
+      "a2d9eb39",
+      "5db78b61",
+      "83b27f01",
+      "70bcd30e",
+      "6cf7f8ad",
+      "9608caa3",
+      "9afa5114",
+      "bb8613eb",
+      "2179dd32",
+      "fc5c3182",
+      "d74714a3",
+      "46a1c3f4",
+      "008e06d9",
+      "081cf995",
+      "e3872da2",
+      "79ac2f44",
+      "e83f483f",
+      "45c2e8bf",
+      "99967752",
+      "fe4ea16a",
+      "e46b8431",
+      "17e28785",
+      "74627e7f",
+      "1a1bc78b",
+      "b0f08819",
+      "6e2bdd51",
+      "c8a464a8",
+      "f04b0522",
+      "79df3155",
+      "95858fda",
+      "40fec986",
+      "81a4595d",
+      "72cef884",
+      "aab2ea83",
+      "9349ec9c",
+      "db589a1a",
+      "e39409d5",
+      "0e544555",
+      "89bd4b61",
+      "87b7d7b4",
+      "dcd2cb56",
+      "fb028e27",
+      "5deca4c2",
+      "3ed4e483",
+      "a0fa518e",
+      "3e733b86",
+      "adf98267",
+      "c06975c1",
+      "c1d668df",
+      "0e988596",
+      "7bea145f",
+      "d5773fff",
+      "ff71a535",
+      "a360bd7f",
+      "b7ddfc7a",
+      "24b96a50",
+      "8cc57ea2",
+      "c89d39af",
+      "cba25836",
+      "f7fe15d6",
+      "24d1b283",
+      "14984509",
+      "38de2d33",
+      "bdda3b8d",
+      "01f1a464",
+      "364a37f8",
+      "e6d5da6b",
+      "38ecea11",
+      "b5e91a06",
+      "7b3f605c",
+      "90472866",
+      "efa127b3",
+      "b3aa00fa",
+      "cdfa75fe",
+      "71c550d9",
+      "b0864286",
+      "d8d4644b",
+      "8839a205",
+      "27930b55",
+      "b1688979",
+      "1e5edd64",
+      "9723366e",
+      "8bafbaa5",
+      "1f9f46b6",
+      "fcb04e2d",
+      "0351751e",
+      "d2e5ea80",
+      "acab2daf",
+      "9aedc3f7",
+      "ef7d4a09",
+      "b30e9436",
+      "3e594565",
+      "afe27b22",
+      "659af53d",
+      "f346a193",
+      "183944cc",
+      "24452e91",
+      "c18a1dd9",
+      "bed0e57d",
+      "6436993d",
+      "d0c489ee",
+      "ae0e6c1f",
+      "83fe31a7",
+      "08e0ae70",
+      "aa25ea33",
+      "285b85b7",
+      "41776ad6",
+      "c6d0a247",
+      "49d94125",
+      "e58cb8c7",
+      "373d87f1",
+      "f77e66ea",
+      "c3770fe1",
+      "b4f6d487",
+      "2e263bca",
+      "2ed109da",
+      "6f810842",
+      "14bb07ee",
+      "52b46897",
+      "d808dfeb",
+      "60246331",
+      "05e63759",
+      "7ac90c40",
+      "c1927543",
+      "ae297e2e",
+      "0b6c3be6",
+      "c5d59d17",
+      "c5a83a6b",
+      "cfa18ce7",
+      "03a16104",
+      "08c1c0ba",
+      "3ceb70cc",
+      "a4a390a2",
+      "92db9988",
+      "fa7c45e7",
+      "38aeb64e",
+      "fe1207b6",
+      "e4dc8444",
+      "42538c8f",
+      "8fc0c711",
+      "161063fe",
+      "96b9b2b2",
+      "4509503d",
+      "c1ecf6b0",
+      "93ddae98",
+      "ae35107d",
+      "e4711086",
+      "f355b36d",
+      "4e51d0f6",
+      "3af5b648",
+      "8c95cebd",
+      "31a404f7",
+      "fe9c15b6",
+      "35c2b54d",
+      "6560ab26",
+      "6edeeed5",
+      "18d9ab4e",
+      "e1b942da",
+      "6bb8ce49",
+      "7fe82b68",
+      "075dc0f1",
+      "db47cb5b",
+      "7a765da6",
+      "d4e77746",
+      "96b1c1fc",
+      "67e1d954",
+      "27757cb5",
+      "4f1abdec",
+      "8ef4423e",
+      "7b10ba32",
+      "4d0c3fd4",
+      "b69156ff",
+      "28d7fe1a",
+      "bffb71b6",
+      "e35eeef7",
+      "863fc59b",
+      "3fc775e8",
+      "61835f42",
+      "ec4ef7b3",
+      "cf24a16f",
+      "86e212fb",
+      "3241ccd4",
+      "b4e26105",
+      "28d24288",
+      "58216376",
+      "d49c3b06",
+      "490f6465",
+      "abdb69ac",
+      "51556b82",
+      "381b9522",
+      "2648869b",
+      "a402c5cd",
+      "10dda24c",
+      "0449ceb3",
+      "7c5ea87e",
+      "17291242",
+      "cc336aa7",
+      "9de258df",
+      "c6df878a",
+      "85e8cc6c",
+      "696da405",
+      "ce28a43a",
+      "75d0b65a",
+      "0104cefa",
+      "d478650b",
+      "a554cbd0",
+      "c73666e0",
+      "a9ce2eb9",
+      "b05202e4",
+      "7d6a671d",
+      "7cfa4c02"
+    ],
+    "controllers": [
+      "fc2effae",
+      "aff60abb",
+      "d440fc45",
+      "b6ba8b76",
+      "f34801fd",
+      "080d2580",
+      "39e2254a",
+      "7d94ef43",
+      "c3d53d9f",
+      "799c9673",
+      "31054d2a",
+      "8487a5fe",
+      "c0d9d187",
+      "c2f4cab9",
+      "f236864d",
+      "91dd6638",
+      "a09dca26",
+      "84df4758",
+      "930371b4",
+      "3fdf069d",
+      "3aafaeee",
+      "3c3cc642",
+      "a3bb2ed1",
+      "7c65b00c",
+      "9146d199",
+      "b79fbaf5",
+      "bbb77b25",
+      "1633835c",
+      "a98428af",
+      "2585fcc7",
+      "f105279d",
+      "2ff0657e",
+      "6f228d3f",
+      "fe2a247b",
+      "0b03c14f",
+      "d9c5651c",
+      "7ef238cf",
+      "7bc5b4eb",
+      "ed6ce2f7",
+      "94387790",
+      "ca52b45c",
+      "c934c291",
+      "a31a11f0",
+      "26f2386f",
+      "14b71ee5",
+      "00c09e89",
+      "797e8e09",
+      "39a1bf30",
+      "068732c6",
+      "75879a5f",
+      "585f8fb1",
+      "d67e62e0",
+      "e48a118f",
+      "04275f04",
+      "a8875686",
+      "f3b395e2",
+      "e27ba6bd",
+      "04734608",
+      "b2403828",
+      "9ccc6059",
+      "483c211a",
+      "801b5e20",
+      "b37defad",
+      "739c1bd9",
+      "fc46895d",
+      "b7a6a28e",
+      "104999b1",
+      "dd34fa92",
+      "7e235b7d",
+      "172a058e",
+      "16dbcb15",
+      "3d45645a",
+      "d85f098b",
+      "efbaf99f",
+      "90621a42",
+      "a96e5953",
+      "727f0f4b",
+      "26c2d5dd",
+      "f3778dca",
+      "33bdd2e5",
+      "ef1a34fd",
+      "5cf35727",
+      "3cc2d9cf",
+      "78c3d7c7",
+      "8fd430b3",
+      "7f8b3831",
+      "40dc7337",
+      "80cfc35e",
+      "1e1854f8",
+      "5ed6a7af",
+      "8aa14143",
+      "2df0d44a",
+      "80670d91",
+      "06664dc7",
+      "4838b019",
+      "282ea48e",
+      "df236360",
+      "1fdfe423",
+      "bf79498a",
+      "8405d6ba",
+      "4a7fdb39",
+      "694bbda3",
+      "c49e3016",
+      "82a5cc34",
+      "da2c6ed0",
+      "cdf644e4",
+      "2277be19",
+      "fdc0e686",
+      "10f7e2d9",
+      "0743e840",
+      "2e62897a",
+      "29e46725",
+      "bb5c059f",
+      "5ab1e1d4",
+      "2c118ccc",
+      "d99ae7a0",
+      "be1b0c40",
+      "e05dac12",
+      "29866c6a",
+      "ae7b5603",
+      "cc4a98cf",
+      "677cf296",
+      "c832caef",
+      "7d169dbc",
+      "8215472c",
+      "5edcae11",
+      "7a5fb7a6",
+      "89c2961f",
+      "8340c2a0",
+      "7e837542",
+      "1979bc18",
+      "f9a855c6",
+      "ec33136b",
+      "ce94b8ab",
+      "6c80c5c2",
+      "b1bfed03",
+      "a100f98d",
+      "e5d11806",
+      "7f0cfaab",
+      "912838eb",
+      "07f9b8f5",
+      "28a14cb9",
+      "09147db0",
+      "d8019974",
+      "5204aab1",
+      "229a3df2",
+      "5d5dd43a",
+      "65666f19",
+      "c2851beb",
+      "852bc195",
+      "74ed3c35",
+      "84b17c54",
+      "7cabddf6",
+      "0a2858b9",
+      "bf71ba31",
+      "4b575b47",
+      "d3bd3eb4",
+      "16cd47b6",
+      "ff64ebac",
+      "525bfb51",
+      "abd4caed",
+      "9dba44ec",
+      "b229ead6",
+      "c31656b4",
+      "494fbf3a",
+      "8e58b284",
+      "335c03a2",
+      "12b17e82",
+      "927dc463",
+      "be45dc9a",
+      "076d2a08",
+      "7bdd2dd3",
+      "76087d1b",
+      "18559178",
+      "c9e2bee6",
+      "a0116e87",
+      "39a700ee",
+      "5122907d",
+      "a13e2ed2",
+      "9f1be57b",
+      "04d6b285",
+      "f8829b58",
+      "41b0e5e2",
+      "03b1605f",
+      "1ee49fbe",
+      "3f24ae0c",
+      "953e8177",
+      "acd5fc87",
+      "28ae6eb8",
+      "3875b2a4",
+      "7a75dd60",
+      "c0452ec1",
+      "30cc827e",
+      "9e43c593",
+      "cb5bcb45",
+      "9c1a729d",
+      "21675046",
+      "5c0ee026",
+      "fb5c673c",
+      "87ebc1f1",
+      "bc7e8de9",
+      "5db15644",
+      "910befe6",
+      "431654ba",
+      "2b18f28f",
+      "9353e871",
+      "ee1e3d34",
+      "9a8ada8e",
+      "db8042f2",
+      "7b8f14ce",
+      "7f72d7d8",
+      "d87cd4fb",
+      "cf8e36ac",
+      "ecfb1195",
+      "10dde4c8",
+      "51889236",
+      "8705d7df",
+      "692dec05",
+      "a5f3aef2",
+      "34486c57",
+      "505b3acd",
+      "e9ff64a3",
+      "0faea25e",
+      "bc43daea",
+      "5eceab29",
+      "4b3373b5",
+      "2f7dbca9",
+      "cfb4cb3c",
+      "dc6e25cc",
+      "427705b1",
+      "fc49810d",
+      "39af8def",
+      "11bf86b7",
+      "2a16a3d4",
+      "df9eca08",
+      "64101b6a",
+      "b3d2681b",
+      "c01f1bbd",
+      "60693ce0",
+      "267bee0f",
+      "9bbb27af",
+      "e341ea61",
+      "9e94c3e0",
+      "186dda9f",
+      "e6e9a1f1",
+      "6a989fa8",
+      "af49dac1",
+      "b7983590",
+      "ae782460",
+      "449c3dd2",
+      "0921b512",
+      "613a5570",
+      "431c2aa2",
+      "761927f5",
+      "9b581210",
+      "ed4a1d01",
+      "73fdba2e",
+      "2171ea87",
+      "f0dbed5e",
+      "29f831d9",
+      "d4388d4c",
+      "c39ec557",
+      "ec1d9aa5",
+      "67f97aff",
+      "f9b80384",
+      "b0e0fcc7",
+      "6b3ce9bf",
+      "e24d1970",
+      "a82e707e",
+      "6d1d4b73",
+      "edd38047",
+      "08823dd9",
+      "5f5dc7f7",
+      "3798f984",
+      "bb09d07f",
+      "fa64b7a9",
+      "2ee0b9f8",
+      "04f4cc8c",
+      "d0a89354",
+      "15693152",
+      "420b42d4",
+      "a309ac89",
+      "4e280aef",
+      "aea4822d",
+      "234485a5",
+      "fa3ef831",
+      "4b160131",
+      "8ed461b8",
+      "51dae3f4",
+      "d2e51723",
+      "0e7a5fc4",
+      "65b35e28",
+      "68b03874",
+      "369666ab",
+      "3b75cae5",
+      "b920661f",
+      "f46b8287",
+      "3eb704f4",
+      "4ad8d7de",
+      "c1ff3c78",
+      "6480175c",
+      "00985e65",
+      "8d56338e",
+      "6e347337",
+      "61d494c1",
+      "167de1ae",
+      "b21e804b",
+      "3b602a26",
+      "8597d649",
+      "4a546f48",
+      "cc0afcf8",
+      "7a3431f5",
+      "adf05af4",
+      "98372315",
+      "04bfa811",
+      "8bddd5c2",
+      "e3465b84",
+      "91fe6bfd",
+      "7d7e7e6a",
+      "036b4362",
+      "ecf0ee29",
+      "bbbc1a1b",
+      "d264f1a0",
+      "2be96a0d",
+      "b0156c4a",
+      "d352f141",
+      "9c7e2422",
+      "91828ac0",
+      "10f6e149",
+      "0dbf1f44",
+      "272f5b42",
+      "abe28480",
+      "81bf6256",
+      "d450374e",
+      "b3d3588a",
+      "c9c518bc",
+      "205e2151",
+      "435c3819",
+      "02e1642a",
+      "1a6ed927",
+      "808a2bee",
+      "42bb2433",
+      "2593b12e",
+      "aa89ffd6",
+      "0ebfc829",
+      "dc4db934",
+      "3bb22b00",
+      "62756cb7",
+      "d2168b5d",
+      "0d54d76a",
+      "23a6a3ca",
+      "20508b85",
+      "d5c4aa78",
+      "6ea7ab9c",
+      "dfa45b2c",
+      "32aca714",
+      "7327d574",
+      "1090d25b",
+      "623ef841",
+      "811535e5",
+      "b5b08a50",
+      "d90e4d17",
+      "2ff58b97",
+      "895b085a",
+      "22778331",
+      "e9f60329",
+      "0f442654",
+      "dc7a96af",
+      "e4bfa2bf",
+      "ebeb3c46",
+      "8fe512c9",
+      "41e5e7e1",
+      "e5ba1adc",
+      "533d9e3d",
+      "09e0ae7f",
+      "5f5cf85f",
+      "324b57cc",
+      "b08b4984",
+      "e2d6e777",
+      "a1e083fb",
+      "bcf5f662",
+      "65cbc6cb",
+      "d3ca711c",
+      "5dfa5eec",
+      "d80ac705",
+      "8571adaa",
+      "6c56be7e",
+      "b96587ff",
+      "e129d784",
+      "c5088d00",
+      "278170b0",
+      "0395d8f1",
+      "bff54569",
+      "e458e5c4",
+      "7b61f053",
+      "221f614f",
+      "66ea9b36",
+      "706156a5",
+      "44744c39",
+      "ec0b4ac8"
+    ]
+  }
+}

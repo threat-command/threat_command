@@ -1,0 +1,188 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.static-faraday",
+  "description": "FI-6b-6 proof (the Static's Faraday field, docs/components/aura.md), kept after FI-7 F0 removed the Null Directive Surge: the subdual a Surge-like disable gives is dealt by a debug.damage of the subdualVehicle type to two Kiln Rams and the Static at tick 10. The Ram 86 from the Static (r1) and the Static itself are inside its 150 field and are not disabled; the Ram 205 away (r2) is subdued (a Ram's subdual heals in about a second, so the checks read it at tick 15). All three are ordered east at tick 60 and arrive. Fails when the Static has no Faraday aura: r1 is disabled with r2 at tick 15.",
+  "seed": 61,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Static",
+      "owner": "b",
+      "pos": [
+        730,
+        760
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        880,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "st",
+        "r1",
+        "r2"
+      ],
+      "amount": 100000,
+      "damageType": "subdualVehicle"
+    },
+    {
+      "tick": 60,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "st",
+        "r1",
+        "r2"
+      ],
+      "to": [
+        1100,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 5
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "disabled",
+      "is": false,
+      "atTick": 15
+    },
+    {
+      "check": "object",
+      "ref": "st",
+      "field": "disabled",
+      "is": false,
+      "atTick": 15
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "disabled",
+      "is": true,
+      "atTick": 15
+    },
+    {
+      "check": "position",
+      "ref": "r1",
+      "near": [
+        1100,
+        800
+      ],
+      "within": 60,
+      "byTick": 250
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "disabled",
+      "is": false,
+      "atTick": 400
+    },
+    {
+      "check": "position",
+      "ref": "r2",
+      "near": [
+        1100,
+        800
+      ],
+      "within": 17
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bfd4c782",
+      "6f699ddd",
+      "22bfc34b",
+      "b34b9166",
+      "aafd2ef9",
+      "e55417ac",
+      "776760de",
+      "a58eabcb",
+      "cfb8ea58",
+      "c89d2ee6",
+      "cf6f33b1",
+      "e4fddcf6",
+      "7f621b8c",
+      "68e0a4ee",
+      "01d16f33",
+      "452d6d9a",
+      "6c455f41",
+      "fffa6a23",
+      "4710fd57",
+      "ff6d1fe6"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-pilot-eject",
+  "description": "A vehicle with death.ejectPilot (fxc.PilotTank, GroundCreationList fxc.OclPilot) is destroyed on the ground at tick 10. BASIS (EjectPilotDie.cpp:104-112): the ground list runs: one pilot of the same owner appears where it died; an object more than 9 gravity-ticks above the ground would have used the air list (none here).",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fxc.PilotTank",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "tank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 40
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Pilot",
+      "min": 0,
+      "max": 0,
+      "atTick": 9
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxc.Pilot",
+      "min": 1,
+      "max": 1,
+      "atTick": 12
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "777076a8"
+    ]
+  }
+}

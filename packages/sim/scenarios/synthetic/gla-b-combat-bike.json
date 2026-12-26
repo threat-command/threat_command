@@ -1,0 +1,232 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-combat-bike",
+  "description": "container.riderChange (EA RiderChangeContain): the Combat Bike. BASIS: fxgb.Bike starts with a Rebel (RIDER2, weapon flag weaponRider2). A Kell walking into it replaces the Rebel (RIDER3, weaponRider3 on, weaponRider2 off, the Rebel stands beside it). A Terrorist replaces Kell (it walks about 45 units at 1 a tick, so it is aboard by tick 90) and puts the bike on its sluggish locomotor (15 per second = 0.5 a tick, against 90 = 3 a tick): ordered 300 units east at tick 100 it has covered 45 by tick 190 plus the start-up lurch the locomotor makes in its first ticks (about 20), so it is within 20 of (365,300) and never more than 90 from where it started; the normal set would be 270 away. Separately a second bike has its rider ordered out at tick 100: the empty bike scuttles (1,500 ms = 45 ticks) and is gone by tick 150, still there at 143. Five riderChanged events: two payloads, Kell, the Terrorist (a replaced rider leaves without one), and the second bike emptied.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bike",
+      "template": "fxgb.Bike",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "kell",
+      "template": "fxgb.Kell",
+      "owner": "gla",
+      "pos": [
+        330,
+        300
+      ]
+    },
+    {
+      "ref": "terr",
+      "template": "fxgb.Terrorist",
+      "owner": "gla",
+      "pos": [
+        330,
+        340
+      ]
+    },
+    {
+      "ref": "bike2",
+      "template": "fxgb.Bike",
+      "owner": "gla",
+      "pos": [
+        300,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "kell"
+      ],
+      "target": "bike"
+    },
+    {
+      "tick": 30,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "terr"
+      ],
+      "target": "bike"
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "bike"
+      ],
+      "to": [
+        600,
+        300
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "evacuate",
+      "objects": [
+        "bike2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 190
+  },
+  "expect": [
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "fxgb.Rebel",
+      "atTick": 1
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider2",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "fxgb.Kell",
+      "atTick": 25
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider3",
+      "is": true,
+      "atTick": 25
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider2",
+      "is": false,
+      "atTick": 25
+    },
+    {
+      "check": "rider",
+      "ref": "bike",
+      "template": "fxgb.Terrorist",
+      "atTick": 90
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider5",
+      "is": true,
+      "atTick": 90
+    },
+    {
+      "check": "setFlag",
+      "ref": "bike",
+      "set": "weapon",
+      "flag": "weaponRider3",
+      "is": false,
+      "atTick": 90
+    },
+    {
+      "check": "event",
+      "type": "riderChanged",
+      "count": 5
+    },
+    {
+      "check": "position",
+      "ref": "bike",
+      "near": [
+        365,
+        300
+      ],
+      "within": 20
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "bike",
+      "from": [
+        300,
+        300
+      ],
+      "atMost": 90
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Bike",
+      "player": "gla",
+      "count": 2,
+      "atTick": 143
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Bike",
+      "player": "gla",
+      "count": 1,
+      "atTick": 150
+    },
+    {
+      "check": "alive",
+      "ref": "bike2",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2819410c",
+      "c586ac53",
+      "a01b6ec8",
+      "b110e3c9",
+      "468d626d",
+      "15dd6c2a"
+    ]
+  }
+}

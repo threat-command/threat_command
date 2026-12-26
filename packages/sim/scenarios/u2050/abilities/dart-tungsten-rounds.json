@@ -1,0 +1,214 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.dart-tungsten-rounds",
+  "description": "Tungsten Rounds (the Dart's gun upgrade, Foundry, player upgrade) proof: two identical fights on one map, three Darts against one Ram (Kiln's 630 main battle tank, 415 health), 450 apart. Player a has Tungsten Rounds (debug.setUpgrade at tick 2), player b does not (the upgrade is the player's). The upgraded three kill their Ram inside the run; the plain three, whose gun does about 1 damage a shot to a vehicle, do not: the Ram is still alive when the run ends. Fails when the upgrade changes nothing: Ram C then lives.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "d"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "da0",
+      "template": "u2050.Dart",
+      "owner": "a",
+      "pos": [
+        300,
+        270
+      ]
+    },
+    {
+      "ref": "da1",
+      "template": "u2050.Dart",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "da2",
+      "template": "u2050.Dart",
+      "owner": "a",
+      "pos": [
+        300,
+        330
+      ]
+    },
+    {
+      "ref": "db0",
+      "template": "u2050.Dart",
+      "owner": "b",
+      "pos": [
+        300,
+        870
+      ]
+    },
+    {
+      "ref": "db1",
+      "template": "u2050.Dart",
+      "owner": "b",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "db2",
+      "template": "u2050.Dart",
+      "owner": "b",
+      "pos": [
+        300,
+        930
+      ]
+    },
+    {
+      "ref": "ramC",
+      "template": "u2050.Ram",
+      "owner": "c",
+      "pos": [
+        750,
+        300
+      ]
+    },
+    {
+      "ref": "ramD",
+      "template": "u2050.Ram",
+      "owner": "d",
+      "pos": [
+        750,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "da0",
+        "da1",
+        "da2"
+      ],
+      "upgrade": "u2050.Upgrade_TungstenRounds",
+      "on": true
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "da0",
+        "da1",
+        "da2"
+      ],
+      "target": "ramC"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "db0",
+        "db1",
+        "db2"
+      ],
+      "target": "ramD"
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "ramC",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "ramD",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "19ef47a6",
+      "98a49d0d",
+      "a20add2d",
+      "8ceee1ee",
+      "cb166d16",
+      "90d00762",
+      "e2dc0d51",
+      "5f3f93bb",
+      "9dfddadc",
+      "1ad08a3a",
+      "47e34fe4",
+      "e274be1f",
+      "ce25814d",
+      "3ff075fe",
+      "d5bc2c0b",
+      "fb463d77",
+      "10f98257",
+      "69056b9c",
+      "4c1f2a0c",
+      "ed4817bc",
+      "2f947c47",
+      "79eb72ca",
+      "67c09397",
+      "179276ac",
+      "e2043257",
+      "256a2c02",
+      "9a19cb58",
+      "beb50883",
+      "595b9c7f",
+      "a3c6d45b"
+    ]
+  }
+}

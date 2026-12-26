@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist-types", "noEmit": false, "types": ["vite/client"] },
+  "include": ["src"],
+  "exclude": ["src/dev/devDataPlugin.ts", "src/dev/overlayStorePlugin.ts", "src/dev/reportStorePlugin.ts", "src/dev/importerBuildPlugin.ts", "src/dev/simVersionPlugin.ts", "src/dev/qaLibraryPlugin.ts", "src/dev/decodersPlugin.ts", "src/dev/contentServePlugin.ts"],
+  "references": [
+    { "path": "../formats" },
+    { "path": "../packs" },
+    { "path": "../importer" },
+    { "path": "../mapkit" },
+    { "path": "../sim" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

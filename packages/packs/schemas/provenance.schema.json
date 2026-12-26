@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.provenance/0",
+  "type": "object",
+  "required": [
+    "schema",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.provenance/0"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenanceEntry"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "x-shape": "provenanceFile",
+  "$defs": {
+    "provenanceEntry": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "file",
+        "line",
+        "endLine",
+        "copiedFrom",
+        "redefinedAt",
+        "components"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "objects",
+            "weapons",
+            "armors",
+            "locomotors",
+            "upgrades",
+            "sciences",
+            "specialPowers",
+            "commandSets",
+            "commands",
+            "objectCreationLists",
+            "factions",
+            "gameData",
+            "crates",
+            "skirmishAi"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "copiedFrom": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redefinedAt": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenanceSite"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenanceComponent"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "provenanceEntry"
+    },
+    "provenanceSite": {
+      "type": "object",
+      "required": [
+        "file",
+        "line"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "provenanceSite"
+    },
+    "provenanceComponent": {
+      "type": "object",
+      "required": [
+        "key",
+        "file",
+        "line",
+        "sourceType"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sourceType": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "x-shape": "provenanceComponent"
+    }
+  }
+}

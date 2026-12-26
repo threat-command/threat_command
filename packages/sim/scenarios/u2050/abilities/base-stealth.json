@@ -1,0 +1,209 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.base-stealth",
+  "description": "Base Stealth (docs/plans/base-shield.md): Kiln buys it at the Command Bunker ($1,000, 20 s = 600 ticks). On the open 2050 map Argent sees the bunker and the Sabre beside it from the start (visible at tick 100); once the purchase completes both are obscured (tick 700) and the Kiln player's own view is untouched. An Argent Longbow that walks to 400 from the Sabre (inside its own 450 hole) then sees the Sabre again: the hole a unit opens round itself. Fails when the upgrade effect is removed: nothing is ever obscured.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 1000,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1150,
+        1150
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "k",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sabre",
+      "owner": "k",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "lb",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        880,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "k",
+      "type": "upgrade",
+      "objects": [
+        "kb"
+      ],
+      "upgrade": "u2050.Upgrade_BaseStealth"
+    },
+    {
+      "tick": 800,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "lb"
+      ],
+      "to": [
+        700,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "kb",
+      "is": "visible",
+      "atTick": 100
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "sb",
+      "is": "visible",
+      "atTick": 100
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "kb",
+      "is": "obscured",
+      "atTick": 700
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "sb",
+      "is": "obscured",
+      "atTick": 700
+    },
+    {
+      "check": "sight",
+      "viewer": "k",
+      "ref": "kb",
+      "is": "visible",
+      "atTick": 700
+    },
+    {
+      "check": "sight",
+      "viewer": "a",
+      "ref": "sb",
+      "is": "visible",
+      "atTick": 1400
+    },
+    {
+      "check": "event",
+      "type": "upgradeCompleted",
+      "where": {
+        "upgrade": "u2050.Upgrade_BaseStealth"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ee4667d4",
+      "a8bfe15e",
+      "cc3eb595",
+      "b41584a9",
+      "961221e0",
+      "0c0af6ca",
+      "c703b3eb",
+      "634a6251",
+      "982b768b",
+      "69533dbb",
+      "8e553c0f",
+      "258339d3",
+      "d163d354",
+      "2c2b3072",
+      "f94bfc8d",
+      "58709104",
+      "a04c01ab",
+      "8312f72d",
+      "78e6396a",
+      "557b4116",
+      "2884e6f9",
+      "71e5603d",
+      "e3b19cb2",
+      "09b23407",
+      "22b50ac8",
+      "96341e64",
+      "2fc6fdba",
+      "97ac2f39",
+      "f076f590",
+      "38417175",
+      "9cdcc8ed",
+      "e96167ef",
+      "cb5dd3c2",
+      "18d73d72",
+      "6b5cda40",
+      "702e8414",
+      "8bce6aae",
+      "baf4d9e9",
+      "c271e641",
+      "0ab29020",
+      "25a72c74",
+      "04bc995b",
+      "9907ed12",
+      "e023ebc3",
+      "4eb41a77",
+      "f4fee718",
+      "7bca15d0",
+      "05c46b9e",
+      "fbf8c7d8",
+      "ed315f4b"
+    ]
+  }
+}

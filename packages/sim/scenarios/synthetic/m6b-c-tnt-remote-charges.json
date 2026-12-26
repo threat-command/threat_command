@@ -1,0 +1,183 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-tnt-remote-charges",
+  "description": "Burton's remote charges (UnpackTime 165 ticks, SkipPackingWithNoTarget, MaxSpecialObjects 8, UniqueSpecialObjectTargets) are planted on two USA tanks and then detonated with the no-target use of the same power. BASIS (SpecialAbilityUpdate.cpp:1530-1594, StickyBombUpdate::detonate:231-286): the first charge appears at tick 176 (the always-validating remote module also updates in the step that takes the order, so it is one tick ahead of the timed one); the second order at tick 250 sends him to the second tank (touching range) and the second charge appears later; a no-target order at tick 600 detonates every charge at once (skipped packing): both tanks, 74 apart (farther than the blast reach of 34.4 round a tank), take the geometry weapon (100 inside the primary radius 20 plus the tank's circle) from their own charge only, 400 to 300, and the charges are gone.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "burton",
+      "template": "fxc.Burton",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "a",
+      "template": "fxc.Tank",
+      "owner": "usa",
+      "pos": [
+        414,
+        400
+      ]
+    },
+    {
+      "ref": "b",
+      "template": "fxc.Tank",
+      "owner": "usa",
+      "pos": [
+        340,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "burton"
+      ],
+      "power": "fxc.PowerRemote",
+      "target": "a"
+    },
+    {
+      "tick": 250,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "burton"
+      ],
+      "power": "fxc.PowerRemote",
+      "target": "b"
+    },
+    {
+      "tick": 600,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "burton"
+      ],
+      "power": "fxc.PowerRemote"
+    }
+  ],
+  "run": {
+    "maxTicks": 650
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fxc.RemoteCharge",
+      "min": 0,
+      "max": 0,
+      "atTick": 175
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fxc.RemoteCharge",
+      "min": 1,
+      "max": 1,
+      "atTick": 176
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fxc.RemoteCharge",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fxc.RemoteCharge",
+      "min": 2,
+      "max": 2,
+      "atTick": 599
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fxc.RemoteCharge",
+      "min": 0,
+      "max": 0,
+      "atTick": 610
+    },
+    {
+      "check": "object",
+      "ref": "a",
+      "field": "health",
+      "is": 300,
+      "atTick": 620
+    },
+    {
+      "check": "object",
+      "ref": "b",
+      "field": "health",
+      "is": 300,
+      "atTick": 620
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f1edb719",
+      "2968331f",
+      "efec7dc7",
+      "4aedebdf",
+      "8c656cdf",
+      "adb59056",
+      "792b38ad",
+      "5f057f28",
+      "68955065",
+      "ea392d66",
+      "48c5d9b8",
+      "b5f0032a",
+      "5757971c",
+      "d915230e",
+      "8ede392c",
+      "0a852939",
+      "ba91b3f5",
+      "ef194d9c",
+      "b3c6022d",
+      "a76168f6",
+      "2a670001"
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.power.blackout-null-directive-victim",
+  "description": "WP7 Blackout against a Null Directive player (e): its power is cut for 300 ticks (10 s), so it goes to brown-out tier 3 (defences offline, radar dark) at tick 4600 and back to tier 0 on tick 4900; its Sentinel and Fabricator are off the same window. The launcher (a) stays at tier 0.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bo",
+      "template": "u2050.Blackout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "rx",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "ref": "rx2",
+      "template": "u2050.Reactor",
+      "owner": "e",
+      "pos": [
+        1300,
+        1200
+      ]
+    },
+    {
+      "ref": "sn",
+      "template": "u2050.Sentinel",
+      "owner": "e",
+      "pos": [
+        1200,
+        1300
+      ]
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "e",
+      "pos": [
+        1300,
+        1300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 4600,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "bo"
+      ],
+      "power": "u2050.Power_Blackout"
+    }
+  ],
+  "run": {
+    "maxTicks": 5000
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "e",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "brownoutTier",
+      "is": 3,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "brownoutTier",
+      "is": 3,
+      "atTick": 4899
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "object",
+      "ref": "fab",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4599
+    },
+    {
+      "check": "object",
+      "ref": "fab",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4600
+    },
+    {
+      "check": "object",
+      "ref": "fab",
+      "field": "disabled",
+      "is": true,
+      "atTick": 4899
+    },
+    {
+      "check": "object",
+      "ref": "fab",
+      "field": "disabled",
+      "is": false,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "radar",
+      "is": true,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "radar",
+      "is": false,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "radar",
+      "is": true,
+      "atTick": 4900
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 4599
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 4600
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 4700
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": false,
+      "atTick": 4700
+    },
+    {
+      "check": "event",
+      "type": "blackoutEnded",
+      "count": 1,
+      "where": {
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 4900,
+      "maxTick": 4900
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "abedea17",
+      "5fdffa57",
+      "72a3889a",
+      "ecd130b0",
+      "8f6266d2",
+      "cba8297c",
+      "624866a3",
+      "80af6c1d",
+      "caaba129",
+      "2253daa1",
+      "a03e4604",
+      "86f6918c",
+      "8e5771bc",
+      "2a2b5f84",
+      "a5a659a4",
+      "52b9429c",
+      "f61a509e",
+      "9437181c",
+      "67f9c770",
+      "33aed583",
+      "32cae94e",
+      "5db09ce5",
+      "61006f04",
+      "0a81f547",
+      "55b591aa",
+      "f673cae4",
+      "dbb36eb9",
+      "65e7ed22",
+      "33f7b5a3",
+      "5bc68b30",
+      "4bc3bc75",
+      "0e3e2046",
+      "9bbcc755",
+      "cd38beaa",
+      "b582243d",
+      "9210b6c7",
+      "622e70f2",
+      "348b403c",
+      "cb4d7ab3",
+      "5c3b9861",
+      "db621080",
+      "3825169e",
+      "7fc87314",
+      "11b58e46",
+      "c624841f",
+      "a80ae191",
+      "769a2e46",
+      "0c6bd7d4",
+      "b0dd24cf",
+      "23eee617",
+      "d9218cdd",
+      "6f7ad0f5",
+      "efc1aa2b",
+      "7438ee5a",
+      "701de950",
+      "e4d932cb",
+      "56cea615",
+      "0f01bd08",
+      "a0004072",
+      "c7378cec",
+      "5bc30972",
+      "520efc17",
+      "e1d1621d",
+      "7147a64e",
+      "8f16ceb0",
+      "b83ea307",
+      "048706b3",
+      "23e4be45",
+      "5b4aa6d7",
+      "00975ea1",
+      "4a863173",
+      "c4537c45",
+      "46bbf1b4",
+      "935ddfe6",
+      "1892d280",
+      "e1d46fda",
+      "461f1860",
+      "16ba4de6",
+      "a3a3d44c",
+      "bc391fea",
+      "c93b3d6d",
+      "e4cf2f91",
+      "c5a31f47",
+      "a5ca3c25",
+      "405461b3",
+      "b83a0df7",
+      "1969be6d",
+      "56e4dec3",
+      "6c901181",
+      "eed51a24",
+      "15eaea6a",
+      "cf33a9f0",
+      "9b9454be",
+      "0fb45720",
+      "9c97e25a",
+      "18e7340c",
+      "3a01929e",
+      "b22f31c5",
+      "70ebd5f5",
+      "cd0c928f",
+      "d057cae9",
+      "9b776c9b",
+      "bf8f95cf",
+      "9fc29c19",
+      "dc3f6cc3",
+      "04b0d205",
+      "7911c94c",
+      "214f09fe",
+      "1d7c6410",
+      "09c80f0a",
+      "d3d25c28",
+      "a8e6b3fe",
+      "6bf5c24c",
+      "68d48c5a",
+      "5b5649e0",
+      "466b59a9",
+      "b84ec987",
+      "44bcf975",
+      "f99926cb",
+      "6a2094df",
+      "db09b90d",
+      "07639ba3",
+      "f22f00f9",
+      "8433676c",
+      "02954d6a",
+      "32a1eaf0",
+      "5375d486",
+      "ae117558",
+      "cb1dc17a",
+      "82c3e5fc",
+      "5a7097a6",
+      "870e5af0",
+      "d953fdb5",
+      "60d49b8f",
+      "0b35aad1",
+      "6feda3b3",
+      "8bb7fe5a",
+      "a736d742",
+      "1741764a",
+      "b5fc76f2",
+      "b944fc7a",
+      "e07df3d2",
+      "26860b6a",
+      "5abd2b02",
+      "bd7601f7",
+      "abf3e354",
+      "9718b7a0",
+      "7394c694",
+      "0060c818",
+      "bcc12004",
+      "de899230",
+      "122189a4",
+      "92c51cb8",
+      "9305d65c",
+      "5087e2d4",
+      "790f697c",
+      "0d1684f4",
+      "3069422c",
+      "576958b4",
+      "12ff7dac",
+      "ac78ec74",
+      "3b4f5e5c",
+      "5d45d22c",
+      "222858be",
+      "0b0d4006",
+      "9e16966e"
+    ]
+  }
+}

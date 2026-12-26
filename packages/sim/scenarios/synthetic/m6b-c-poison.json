@@ -1,0 +1,111 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-poison",
+  "description": "A China unit with PoisonedBehavior (fxc.Poisonable: PoisonDamageInterval 100 ms = 3 ticks, PoisonDuration 3000 ms = 90) takes one poison hit of 2 from a USA sprayer 70 away (the sprayer dies at tick 20, after its first shot and before its second, 30 ticks later). BASIS (PoisonedBehavior.cpp:91-195): the hit does 2 at once and starts the poison; it deals the same 2 every 3 ticks for 90 ticks (30 more doses, 60) and stops: 100 - 2 - 60 = 38 for good.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sprayer",
+      "template": "fxc.Sprayer",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "p",
+      "template": "fxc.Poisonable",
+      "owner": "china",
+      "pos": [
+        470,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "sprayer"
+      ],
+      "target": "p"
+    },
+    {
+      "tick": 20,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "sprayer"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 320
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "p",
+      "field": "health",
+      "is": 38,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "p",
+      "field": "health",
+      "is": 38,
+      "atTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cdf01772",
+      "04fbcd65",
+      "2fa4ab1f",
+      "d3f5d8fe",
+      "fd3b4918",
+      "80ff3e39",
+      "7efd00b7",
+      "44fb1ec5",
+      "d3611296",
+      "49fed1c4"
+    ]
+  }
+}

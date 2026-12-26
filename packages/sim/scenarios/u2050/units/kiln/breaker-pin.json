@@ -1,0 +1,213 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.breaker-pin",
+  "description": "FI-6b-3 proof (the Breaker's harpoon, docs/components/tether.md): two Breakers press the harpoon at tick 770, each on an Argent Ram 145 away (inside the 175 reach, outside the 140 of both weapons, so nobody shoots). Both Rams are ordered 200 away at tick 772. (1) Pair 1 (bk1, r1): the Breaker stands, so r1 does not move for the 8 s of the tether (the run ends at tick 1000, before it runs out at about 1010). (2) Pair 2 (bk2, r2): the Breaker is ordered away at tick 790 and is more than 250 from r2 some seconds later, so the tether breaks early and r2 drives off long before 8 s have passed. Fails when the Breaker has no tether: r1 drives off at tick 772.",
+  "seed": 71,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bk1",
+      "template": "u2050.Breaker",
+      "owner": "b",
+      "pos": [
+        200,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        345,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "bk2",
+      "template": "u2050.Breaker",
+      "owner": "b",
+      "pos": [
+        200,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "a",
+      "pos": [
+        345,
+        900
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 770,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "bk1"
+      ],
+      "power": "u2050.Ability_BreakerHarpoon",
+      "target": "r1"
+    },
+    {
+      "tick": 770,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "bk2"
+      ],
+      "power": "u2050.Ability_BreakerHarpoon",
+      "target": "r2"
+    },
+    {
+      "tick": 772,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "r1"
+      ],
+      "to": [
+        345,
+        100
+      ]
+    },
+    {
+      "tick": 772,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "r2"
+      ],
+      "to": [
+        345,
+        700
+      ]
+    },
+    {
+      "tick": 790,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "bk2"
+      ],
+      "to": [
+        40,
+        900
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "r1",
+      "from": [
+        345,
+        300
+      ],
+      "atMost": 3,
+      "fromTick": 775
+    },
+    {
+      "check": "alive",
+      "ref": "bk1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "r1",
+      "is": true
+    },
+    {
+      "check": "travel",
+      "ref": "r2",
+      "atLeast": 60,
+      "fromTick": 920,
+      "toTick": 1000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "842cdedc",
+      "84c99b6f",
+      "29caa80c",
+      "00bbc74b",
+      "f1593d21",
+      "46a2f2af",
+      "a5c2f068",
+      "ec013485",
+      "34848e06",
+      "4a1ba1c8",
+      "1a185bca",
+      "9d961e2c",
+      "b0e4fe56",
+      "e01fed74",
+      "96f83127",
+      "44cf8eb1",
+      "29d91a55",
+      "d5c4aaaa",
+      "e42a7ffa",
+      "072eb85e",
+      "f7e9d162",
+      "c12d5a52",
+      "670cf2ce",
+      "835a235a",
+      "678d01ea",
+      "71f5e876",
+      "c91507d1",
+      "1ad038b2",
+      "a6b04641",
+      "7f34fb04",
+      "7f9d5ebf",
+      "00b26562",
+      "98d18592"
+    ]
+  }
+}

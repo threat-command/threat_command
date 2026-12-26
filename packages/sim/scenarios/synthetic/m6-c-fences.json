@@ -1,0 +1,115 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-c-fences",
+  "description": "A fence (fx.zC6.Fence, 60 long, FenceXOffset 0; a map placement is registered the same way) at (400, 400) facing east makes the cells x 40..45 of row y = 40 obstacles (AIPathfind.cpp:4007 classifyFence: points 400, 405 ... 455 on y = 401). A China tank at (415, 340) is ordered to (415, 470), straight through the fence. INDEPENDENT BASIS: the straight line crosses row 40 at x = 415, inside the fence, so the tank has to leave the fence's x range [400, 460) to get across: it is closest to the west end, so it passes the cell just west of the fence (39, 40), and it ends within 20 of (415, 470). Without the obstacle (mutation 24) it would drive straight and never visit cell (39, 40).",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fence",
+      "template": "fx.zC6.Fence",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fx.zC6.Light",
+      "owner": "china",
+      "pos": [
+        415,
+        340
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        415,
+        470
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "pathVia",
+      "ref": "tank",
+      "cells": [
+        [
+          39,
+          40
+        ]
+      ]
+    },
+    {
+      "check": "position",
+      "ref": "tank",
+      "near": [
+        415,
+        470
+      ],
+      "within": 20,
+      "byTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "75508c44",
+      "3d255c24",
+      "086a6623",
+      "db5a5d7f",
+      "d23e1b19",
+      "c7977a27",
+      "ce5e373b",
+      "d76b5da1",
+      "7907cc44",
+      "1f940740",
+      "f69a6a64",
+      "db176028",
+      "7f015603"
+    ]
+  }
+}

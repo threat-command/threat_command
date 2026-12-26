@@ -1,0 +1,345 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.air.comet-ablative-cover",
+  "description": "QA (generals track, solar.io 2026-12-12): an Argent Comet holding Ablative Airframes (layer 20% of 300 = 60) through a covered sortie. Same run as u2050.air.comet-cover (Lumen on the outbound path, the Comet ordered to bomb a Depot at tick 840 and again at 2037 (2037, not 2040: the Lumen looks for targets on a beat, and with an order at 2040 the run without dropCover no longer has it shoot at the second sortie)), with the upgrade set at tick 800. Covered take-off to drop (997..1140): the Lumen fires nothing, the Comet stays at 300 and the layer is not touched. After the drop the Lumen fires 4 shots that total 56 after armour (without the layer the Comet is at 244 at tick 1400); the layer must soak all 56, so the Comet is at 300 at tick 1400. A layer that lost more than 4 points during the covered phase would show as health below 300 at tick 1400. Fails when the covered phase eats the layer or the layer does not soak the return fire.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        250,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2000,
+        500
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2000,
+        800
+      ]
+    },
+    {
+      "ref": "camp",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        2400,
+        900
+      ]
+    },
+    {
+      "ref": "aa",
+      "template": "u2050.Lumen",
+      "owner": "b",
+      "pos": [
+        1500,
+        560
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Comet",
+      "count": 1,
+      "as": "jet"
+    },
+    {
+      "tick": 800,
+      "player": "a",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "jet"
+      ],
+      "upgrade": "u2050.Upgrade_AblativeAirframes",
+      "on": true
+    },
+    {
+      "tick": 840,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "t1"
+    },
+    {
+      "tick": 2037,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "t2"
+    }
+  ],
+  "run": {
+    "maxTicks": 3200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tookOff",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "aa"
+      },
+      "minTick": 997,
+      "maxTick": 1140,
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "min": 300,
+      "atTick": 1140
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "aa"
+      },
+      "minTick": 1142,
+      "maxTick": 1510,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "aa"
+      },
+      "minTick": 2196,
+      "maxTick": 2339,
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "min": 300,
+      "atTick": 2339
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "atTick": 1400,
+      "min": 300,
+      "max": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d52765b1",
+      "7ddaf6f2",
+      "bf089398",
+      "3a647ddf",
+      "4935b6a9",
+      "73566099",
+      "a8366e9c",
+      "e739c7c2",
+      "176fc319",
+      "3436b36c",
+      "7b33c74c",
+      "6b4dc230",
+      "fc29d306",
+      "3ea7d8d4",
+      "607ba61f",
+      "65e09512",
+      "0de84eff",
+      "3737e5a2",
+      "7b561d58",
+      "756aa141",
+      "560008ab",
+      "e64f32bf",
+      "6569eb58",
+      "ab09e491",
+      "7f7f39e6",
+      "9a2b55e4",
+      "d958d5b1",
+      "8b8631f6",
+      "b48fa16a",
+      "e869ddba",
+      "6767a04a",
+      "2e350021",
+      "0fa8b106",
+      "4b71814d",
+      "1256d069",
+      "a0505533",
+      "f709823c",
+      "586b2770",
+      "044033d9",
+      "5f8365ae",
+      "a17a09d6",
+      "4642fe6f",
+      "14a69176",
+      "26c05288",
+      "76e80818",
+      "68c2bdc0",
+      "1fe5d7d5",
+      "13f9555d",
+      "24dad33a",
+      "e9d60442",
+      "4a8f4ffa",
+      "4fd19559",
+      "6042d0da",
+      "0153082f",
+      "a3b54479",
+      "861b3636",
+      "93ed3e1f",
+      "5f251cf7",
+      "410e9775",
+      "1cdcef11",
+      "7ebf31c7",
+      "5d3ad534",
+      "cbe9a7a7",
+      "19cedcab",
+      "7d4b54b5",
+      "0d7e1bd3",
+      "c4b546b8",
+      "b7c3959c",
+      "acc32724",
+      "71cbd75f",
+      "98ce39ce",
+      "d270f71b",
+      "1612fcb1",
+      "442bd331",
+      "814e5ac8",
+      "6ba6200b",
+      "31a67415",
+      "eab4b07d",
+      "1340e207",
+      "b02096dd",
+      "5365a61f",
+      "94beed2c",
+      "751f5ae7",
+      "7596da12",
+      "db69d1c5",
+      "e4ffbfe5",
+      "96faeab9",
+      "879229cb",
+      "91aa6a89",
+      "4b7d2f25",
+      "466dde22",
+      "c10e44cb",
+      "84a0de7d",
+      "300ff357",
+      "061e892b",
+      "0e18498d",
+      "10d1b01b",
+      "d48bc60d",
+      "79e82fcb",
+      "d0708405",
+      "0d2061c7",
+      "2fec072e",
+      "57a17eed",
+      "d602a803",
+      "05a8cf02",
+      "e9750969"
+    ]
+  }
+}

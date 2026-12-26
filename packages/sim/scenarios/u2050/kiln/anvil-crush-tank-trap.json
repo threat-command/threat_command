@@ -1,0 +1,129 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.anvil-crush-tank-trap",
+  "description": "FI-6b-1 proof (the Anvil's dozer blade): a Kiln Anvil at (500, 500) is ordered at tick 5 to the place of an Argent Tank Trap at (700, 500). The tank trap is dead by tick 400. Fails when the blade is gone (the trap stands). The order is a move to (900, 500), 200 beyond the tt at (700, 500), so the path runs through it (until the turret slot of 2026-12-12 an order to the tt own place passed only because the hull swung over it while aiming at it). The kill must be the blade: a crush damage event on it, and not one shot fired by the Anvil.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 70,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tt",
+      "template": "u2050.TankTrap",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "an"
+      ],
+      "to": [
+        900,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "tt",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tt",
+        "damageType": "crush"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "an"
+      },
+      "max": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "96ada84f",
+      "a067d50c",
+      "186b2ea6",
+      "d7e9a047",
+      "69455654",
+      "8101e066",
+      "d4de7249",
+      "7c182d52",
+      "0205414d",
+      "33a49f3b",
+      "ffeb8bc1",
+      "ef6c524c",
+      "11385d11"
+    ]
+  }
+}

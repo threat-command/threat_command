@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.ui-fonts/0: the fonts the layouts use, with CSS stacks",
+  "type": "object",
+  "required": [
+    "schema",
+    "fonts",
+    "resolutionFontAdjustment",
+    "unicodeFont"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.ui-fonts/0"
+    },
+    "fonts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "face",
+          "size",
+          "bold",
+          "css"
+        ],
+        "properties": {
+          "face": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size": {
+            "type": "number"
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "css": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "resolutionFontAdjustment": {
+      "type": "number"
+    },
+    "unicodeFont": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

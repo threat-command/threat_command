@@ -1,0 +1,3698 @@
+{
+  "note": "Phase 1 of the 2050 map props (docs/plans/map-props-art.md): one prop per class, built by build_props.py. Paths are relative to this file. Sources and licences: docs/licensing.md (Poly Haven, ambientCG, Tripo).",
+  "work": "../../.scratch/props/work",
+  "build": "../../.scratch/props/build",
+  "pack": "../../.scratch/props/candidates/u2050-props",
+  "pack_id": "u2050.props",
+  "families": {
+    "trees": {
+      "label": "trees+bushes",
+      "max": 2048
+    },
+    "rocks": {
+      "label": "rocks",
+      "max": 2048
+    },
+    "village": {
+      "label": "village",
+      "max": 2048
+    },
+    "vehicles": {
+      "label": "vehicles",
+      "max": 2048
+    },
+    "bridge": {
+      "label": "bridge",
+      "max": 2048
+    },
+    "fences": {
+      "label": "fences",
+      "max": 2048
+    }
+  },
+  "downloads": {
+    "fir_twig_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_twig_diff_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "fir_twig_alpha": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_twig_alpha_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "fir_twig_nor": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_twig_nor_gl_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "fir_bark_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_bark_diff_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "fir_bark_nor": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_bark_nor_gl_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "fir_bark_rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fir_tree_01/fir_tree_01_bark_rough_2k.png",
+      "source": "polyhaven:fir_tree_01"
+    },
+    "rock_moss_set_02": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rock_moss_set_02/rock_moss_set_02_4k.gltf",
+      "source": "polyhaven:rock_moss_set_02",
+      "include": {
+        "rock_moss_set_02.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_02/rock_moss_set_02.bin",
+        "textures/rock_moss_set_02_diff_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_02/rock_moss_set_02_diff_4k.jpg",
+        "textures/rock_moss_set_02_nor_gl_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_02/rock_moss_set_02_nor_gl_4k.jpg",
+        "textures/rock_moss_set_02_rough_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_02/rock_moss_set_02_rough_4k.jpg"
+      }
+    },
+    "acg_concrete": {
+      "url": "https://ambientcg.com/get?file=Concrete034_1K-PNG.zip",
+      "name": "Concrete034_1K-PNG.zip",
+      "source": "ambientcg:Concrete034"
+    },
+    "acg_concrete_old": {
+      "url": "https://ambientcg.com/get?file=Concrete036_1K-PNG.zip",
+      "name": "Concrete036_1K-PNG.zip",
+      "source": "ambientcg:Concrete036"
+    },
+    "acg_asphalt": {
+      "url": "https://ambientcg.com/get?file=Asphalt031_1K-PNG.zip",
+      "name": "Asphalt031_1K-PNG.zip",
+      "source": "ambientcg:Asphalt031"
+    },
+    "acg_metal": {
+      "url": "https://ambientcg.com/get?file=Metal032_1K-PNG.zip",
+      "name": "Metal032_1K-PNG.zip",
+      "source": "ambientcg:Metal032"
+    },
+    "jolcham_oak_bark_01_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.png",
+      "source": "polyhaven:jolcham_oak_bark_01"
+    },
+    "jolcham_oak_bark_01_nor_gl": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.png",
+      "source": "polyhaven:jolcham_oak_bark_01"
+    },
+    "jolcham_oak_bark_01_rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_rough_1k.png",
+      "source": "polyhaven:jolcham_oak_bark_01"
+    },
+    "bark_willow_02_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_diff_1k.png",
+      "source": "polyhaven:bark_willow_02"
+    },
+    "bark_willow_02_nor_gl": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_nor_gl_1k.png",
+      "source": "polyhaven:bark_willow_02"
+    },
+    "bark_willow_02_rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_willow_02/bark_willow_02_rough_1k.png",
+      "source": "polyhaven:bark_willow_02"
+    },
+    "bark_platanus_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_platanus/bark_platanus_diff_1k.png",
+      "source": "polyhaven:bark_platanus"
+    },
+    "bark_platanus_nor_gl": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_platanus/bark_platanus_nor_gl_1k.png",
+      "source": "polyhaven:bark_platanus"
+    },
+    "bark_platanus_rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_platanus/bark_platanus_rough_1k.png",
+      "source": "polyhaven:bark_platanus"
+    },
+    "acg_leafset016": {
+      "url": "https://ambientcg.com/get?file=LeafSet016_1K-PNG.zip",
+      "name": "LeafSet016_1K-PNG.zip",
+      "source": "ambientcg:LeafSet016",
+      "members": [
+        "_Color.png",
+        "_Opacity.png",
+        "_NormalGL.png"
+      ]
+    },
+    "acg_leafset004": {
+      "url": "https://ambientcg.com/get?file=LeafSet004_1K-PNG.zip",
+      "name": "LeafSet004_1K-PNG.zip",
+      "source": "ambientcg:LeafSet004",
+      "members": [
+        "_Color.png",
+        "_Opacity.png",
+        "_NormalGL.png"
+      ]
+    },
+    "acg_leafset024": {
+      "url": "https://ambientcg.com/get?file=LeafSet024_1K-PNG.zip",
+      "name": "LeafSet024_1K-PNG.zip",
+      "source": "ambientcg:LeafSet024",
+      "members": [
+        "_Color.png",
+        "_Opacity.png",
+        "_NormalGL.png"
+      ]
+    },
+    "rock_moss_set_01": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/rock_moss_set_01/rock_moss_set_01_4k.gltf",
+      "source": "polyhaven:rock_moss_set_01",
+      "include": {
+        "rock_moss_set_01.bin": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_01/rock_moss_set_01.bin",
+        "textures/rock_moss_set_01_diff_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_01/rock_moss_set_01_diff_4k.jpg",
+        "textures/rock_moss_set_01_nor_gl_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_01/rock_moss_set_01_nor_gl_4k.jpg",
+        "textures/rock_moss_set_01_rough_4k.jpg": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/4k/rock_moss_set_01/rock_moss_set_01_rough_4k.jpg"
+      }
+    },
+    "rough_wood_diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_wood/rough_wood_diff_1k.png",
+      "source": "polyhaven:rough_wood"
+    },
+    "rough_wood_nor_gl": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_wood/rough_wood_nor_gl_1k.png",
+      "source": "polyhaven:rough_wood"
+    },
+    "rough_wood_rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_wood/rough_wood_rough_1k.png",
+      "source": "polyhaven:rough_wood"
+    }
+  },
+  "props": [
+    {
+      "name": "TreePine",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "class": "tree",
+      "footprint": {
+        "r": 5
+      },
+      "bounds": [
+        28,
+        28,
+        44
+      ],
+      "budget": [
+        3000,
+        6000
+      ],
+      "far": {
+        "budget": 320
+      },
+      "inputs": {
+        "leaf": [
+          "fir_twig_diff",
+          "fir_twig_alpha",
+          "fir_twig_nor"
+        ],
+        "bark": [
+          "fir_bark_diff",
+          "fir_bark_nor",
+          "fir_bark_rough"
+        ]
+      },
+      "variants": [
+        {
+          "seed": 11,
+          "height": 44,
+          "radius": 13.5
+        },
+        {
+          "seed": 23,
+          "height": 40.5,
+          "radius": 12.5
+        },
+        {
+          "seed": 37,
+          "height": 47.5,
+          "radius": 13.8
+        }
+      ],
+      "species": "conifer"
+    },
+    {
+      "name": "TreeOak",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "oak",
+      "class": "tree",
+      "footprint": {
+        "r": 6
+      },
+      "bounds": [
+        40,
+        40,
+        44
+      ],
+      "budget": [
+        3000,
+        6000
+      ],
+      "far": {
+        "budget": 320
+      },
+      "inputs": {
+        "leaf": "acg_leafset016",
+        "bark": [
+          "jolcham_oak_bark_01_diff",
+          "jolcham_oak_bark_01_nor_gl",
+          "jolcham_oak_bark_01_rough"
+        ]
+      },
+      "variants": [
+        {
+          "seed": 5,
+          "height": 38,
+          "radius": 19
+        },
+        {
+          "seed": 17,
+          "height": 35,
+          "radius": 18
+        },
+        {
+          "seed": 29,
+          "height": 41,
+          "radius": 19.5
+        }
+      ]
+    },
+    {
+      "name": "TreeBirch",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "birch",
+      "class": "tree",
+      "footprint": {
+        "r": 4
+      },
+      "bounds": [
+        24,
+        24,
+        38
+      ],
+      "budget": [
+        3000,
+        6000
+      ],
+      "far": {
+        "budget": 320
+      },
+      "inputs": {
+        "leaf": "acg_leafset004",
+        "bark": {
+          "birch": [
+            "bark_platanus_diff",
+            "bark_platanus_nor_gl",
+            "bark_platanus_rough"
+          ]
+        }
+      },
+      "variants": [
+        {
+          "seed": 7,
+          "height": 34,
+          "radius": 11
+        },
+        {
+          "seed": 19,
+          "height": 31,
+          "radius": 10.5
+        }
+      ]
+    },
+    {
+      "name": "TreeDead",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "dead",
+      "class": "tree",
+      "footprint": {
+        "r": 3
+      },
+      "bounds": [
+        18,
+        18,
+        34
+      ],
+      "budget": [
+        3000,
+        6000
+      ],
+      "inputs": {
+        "bark": {
+          "grey": [
+            "bark_willow_02_diff",
+            "bark_willow_02_nor_gl",
+            "bark_willow_02_rough"
+          ]
+        }
+      },
+      "variants": [
+        {
+          "seed": 3,
+          "height": 28
+        },
+        {
+          "seed": 13,
+          "height": 25.5
+        }
+      ]
+    },
+    {
+      "name": "BushLow",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "bush",
+      "class": "bush",
+      "bounds": [
+        16,
+        16,
+        8
+      ],
+      "budget": [
+        0,
+        1500
+      ],
+      "inputs": {
+        "leaf": "acg_leafset024"
+      },
+      "variants": [
+        {
+          "seed": 2,
+          "height": 6,
+          "radius": 7.5,
+          "cards": 120
+        },
+        {
+          "seed": 9,
+          "height": 5.5,
+          "radius": 7.2,
+          "cards": 110
+        },
+        {
+          "seed": 14,
+          "height": 6.5,
+          "radius": 7.8,
+          "cards": 125
+        }
+      ]
+    },
+    {
+      "name": "BushTall",
+      "family": "trees",
+      "source": "procedural",
+      "builder": "tree",
+      "species": "bush",
+      "class": "bush",
+      "bounds": [
+        20,
+        20,
+        14
+      ],
+      "budget": [
+        0,
+        1500
+      ],
+      "inputs": {
+        "leaf": "acg_leafset024"
+      },
+      "variants": [
+        {
+          "seed": 4,
+          "height": 12,
+          "radius": 9.5,
+          "cards": 150
+        },
+        {
+          "seed": 11,
+          "height": 11,
+          "radius": 9.2,
+          "cards": 140
+        }
+      ]
+    },
+    {
+      "name": "RockMedium",
+      "family": "rocks",
+      "source": "polyhaven",
+      "builder": "scan",
+      "class": "boulder",
+      "footprint": {
+        "r": 12
+      },
+      "bounds": [
+        26,
+        26,
+        14
+      ],
+      "budget": [
+        500,
+        3000
+      ],
+      "target": 2400,
+      "inputs": [
+        "rock_moss_set_02"
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "variants": [
+        {
+          "pick": 0,
+          "height": 14
+        },
+        {
+          "pick": 1,
+          "height": 15
+        },
+        {
+          "pick": 2,
+          "height": 13
+        }
+      ]
+    },
+    {
+      "name": "RockSmall",
+      "family": "rocks",
+      "source": "polyhaven",
+      "builder": "scan",
+      "class": "rock",
+      "bounds": [
+        14,
+        14,
+        9
+      ],
+      "budget": [
+        500,
+        3000
+      ],
+      "target": 900,
+      "inputs": [
+        "rock_moss_set_01"
+      ],
+      "select": [
+        0.0,
+        1.0
+      ],
+      "region": [
+        256,
+        256
+      ],
+      "variants": [
+        {
+          "pick": 2,
+          "height": 7
+        },
+        {
+          "pick": 3,
+          "height": 6
+        },
+        {
+          "pick": 4,
+          "height": 7.5
+        }
+      ],
+      "grade": {
+        "value": 0.92,
+        "sat": 0.45,
+        "tint": [
+          0.97,
+          1.0,
+          1.03
+        ]
+      }
+    },
+    {
+      "name": "Boulder",
+      "family": "rocks",
+      "source": "polyhaven",
+      "builder": "scan",
+      "class": "boulder",
+      "footprint": {
+        "r": 22
+      },
+      "bounds": [
+        50,
+        50,
+        32
+      ],
+      "budget": [
+        500,
+        3000
+      ],
+      "target": 3000,
+      "inputs": [
+        "rock_moss_set_01"
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "variants": [
+        {
+          "pick": 0,
+          "height": 27
+        },
+        {
+          "pick": 1,
+          "height": 25
+        }
+      ],
+      "grade": {
+        "value": 0.92,
+        "sat": 0.45,
+        "tint": [
+          0.97,
+          1.0,
+          1.03
+        ]
+      }
+    },
+    {
+      "name": "CivHouse",
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "footprint": {
+        "half": [
+          17,
+          23
+        ]
+      },
+      "bounds": [
+        34,
+        46,
+        31
+      ],
+      "budget": [
+        6000,
+        15000
+      ],
+      "target": 12000,
+      "region": [
+        1024,
+        1024
+      ],
+      "concept": "A detached two-storey family house of the year 2050 in temperate European countryside: a simple long rectangular plan, about 14 m long and 10 m wide, under one steep pitched gable roof whose ridge runs along the long side. Light off-white render walls with a timber-clad upper gable, a dark grey standing-seam metal roof with a band of matte black solar tiles, deep-set dark windows with slim grey frames, a front door with a small flat canopy in the middle of a long side, a chimney, rain gutters and downpipes. Lived-in and slightly weathered: rain streaks under the sills, a green tinge of algae low on the walls, dust on the plinth. The house stands on its own on a plain floor, nothing around it.",
+      "variants": [
+        {}
+      ],
+      "fill": 1.35
+    },
+    {
+      "name": "CivHouseWreck",
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "footprint": {
+        "half": [
+          17,
+          23
+        ]
+      },
+      "bounds": [
+        34,
+        46,
+        8
+      ],
+      "budget": [
+        2000,
+        15000
+      ],
+      "target": 8000,
+      "region": [
+        512,
+        512
+      ],
+      "concept_from": "CivHouse",
+      "concept": "The same house as in the reference image after it was destroyed in a battle: collapsed into a low, wide heap of rubble on the same rectangular footprint, only stubs of the walls about a metre high are left standing, broken off-white render and bricks, splintered timber beams, crumpled sheets of the dark grey metal roof and broken black solar tiles lying on top, scorch marks and dust. Same materials, colours and realistic render style as the reference. The heap stands on its own on a plain floor, nothing around it, the whole heap visible.",
+      "variants": [
+        {}
+      ],
+      "fill": 1.35
+    },
+    {
+      "name": "CarSedan",
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "footprint": {
+        "half": [
+          5,
+          11
+        ]
+      },
+      "bounds": [
+        11.4,
+        22,
+        10
+      ],
+      "budget": [
+        4000,
+        8000
+      ],
+      "target": 7000,
+      "region": [
+        512,
+        512
+      ],
+      "concept": "A four-door civilian electric family saloon car of the year 2050, an original generic design that does not resemble any real manufacturer's model: a practical, slightly boxy body with a short sloping bonnet, an upright windscreen, a flat roofline and a short squared-off boot, wide black plastic wheel-arch trims and lower door cladding, a full-width slim LED light bar front and back (not lit), dark tinted glass, black tyres on simple grey aerodynamic wheels. The body paint is plain solid white everywhere, so the shape reads clearly. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "FenceSegment",
+      "family": "fences",
+      "source": "procedural",
+      "builder": "fence",
+      "class": "fence",
+      "bounds": [
+        3,
+        40,
+        5
+      ],
+      "budget": [
+        0,
+        500
+      ],
+      "inputs": {
+        "wood": [
+          "rough_wood_diff",
+          "rough_wood_nor_gl",
+          "rough_wood_rough"
+        ],
+        "metal": "acg_metal"
+      },
+      "variants": [
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "bridge.Span",
+      "family": "bridge",
+      "source": "procedural",
+      "builder": "bridge",
+      "class": "bridge",
+      "inputs": [
+        "acg_concrete",
+        "acg_concrete_old",
+        "acg_asphalt",
+        "acg_metal"
+      ],
+      "pieces": {
+        "AbutmentFrom": {
+          "length": 25,
+          "width": 60
+        },
+        "AbutmentTo": {
+          "length": 25,
+          "width": 60
+        },
+        "Segment": {
+          "length": 50,
+          "width": 60,
+          "variants": 2
+        },
+        "Pier": {
+          "height": 26
+        }
+      },
+      "budget": [
+        0,
+        8000
+      ],
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "CivCottage",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        30,
+        36,
+        28
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 9000,
+      "fill": 1.35,
+      "concept": "A small detached one-and-a-half-storey country cottage of the year 2050 in temperate European countryside. Its plan is a simple rectangle 11 m long and 9 m wide, the long side only a little longer than the gable end, under a steep pitched gable roof whose ridge runs along the long side, with one small dormer. Rough light render walls on a stone plinth, a dark slate-grey roof with a small patch of matte black solar panels, a timber front door under a little porch roof in the middle of a long side, small deep-set windows with grey frames, a brick chimney at one gable. Lived-in and slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivCottage",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        30,
+        36,
+        28
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 9000,
+      "fill": 1.35,
+      "concept": "A small detached one-and-a-half-storey country cottage of the year 2050 in temperate European countryside, a simple rectangular plan 11 m long and 9 m wide under a steep gable roof whose ridge runs along the long side. Walls clad in horizontal grey-stained timber boards over a concrete plinth, a red clay tile roof, a small covered entrance porch on one gable end, white window frames, a metal flue pipe. Slightly weathered, moss on the roof edges. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivCottage",
+      "variant": 2,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        30,
+        36,
+        28
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 9000,
+      "fill": 1.35,
+      "concept": "A small detached single-storey country cottage of the year 2050 in temperate European countryside, a rectangular plan 11 m long and 9 m wide under a hipped roof of dark grey tiles, whitewashed rough walls, a low flat-roofed entrance lobby in the middle of a long side, green-painted wooden shutters beside the windows, a stone chimney. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivHouse",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        34,
+        46,
+        34
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 12000,
+      "fill": 1.35,
+      "concept": "A detached two-storey family house of the year 2050 in temperate European countryside, a long rectangular plan 14 m long and 10 m wide (the long side 1.4 times the gable end) under a dark grey tiled gable roof whose ridge runs along the long side, with two dormers. Pale buff brick ground floor, light render upper floor, white window frames, a front door with a glass canopy in the middle of a long side, a brick chimney. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivHouse",
+      "variant": 2,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        34,
+        46,
+        34
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 12000,
+      "fill": 1.35,
+      "concept": "A contemporary detached two-storey house of the year 2050 in temperate countryside, a long rectangular plan 14 m long and 10 m wide (the long side 1.4 times the end wall) under a shallow-pitched standing-seam metal roof almost covered in matte black solar panels, the ridge along the long side. Smooth white render walls with a band of vertical larch cladding, large dark windows with slim grey frames, a recessed entrance on a long side. Clean but lived-in, light rain streaks. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivShop",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        40,
+        56,
+        32
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 14000,
+      "fill": 1.35,
+      "concept": "A two-storey village shop with a flat above, year 2050, temperate countryside: a long rectangular plan 17 m long and 12 m wide (the long side 1.4 times the end wall) under a gable roof of dark grey tiles whose ridge runs along the long side. Along one long side the ground floor is a shopfront: big display windows, a glazed door, a striped fabric awning, a blank sign board with no text. Light render walls, small windows on the upper floor. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash"
+    },
+    {
+      "name": "CivShop",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        40,
+        56,
+        32
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 14000,
+      "fill": 1.35,
+      "concept": "A two-storey village cafe and bar, year 2050, temperate countryside: a long rectangular plan 17 m long and 12 m wide (the long side 1.4 times the end wall) with a flat roof behind a low parapet. Pale buff brick walls, large ground-floor windows and glazed doors along one long side under a dark metal canopy, sash windows on the upper floor, a blank sign panel with no text, a few planters. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivWarehouse",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        46,
+        70,
+        30
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 10000,
+      "fill": 1.35,
+      "concept": "A single-storey farm warehouse barn, year 2050, temperate countryside: a long rectangular plan 21 m long and 14 m wide (the long side 1.5 times the end wall), about 8 m tall, walls and low-pitched gable roof of light grey profiled metal cladding, the ridge along the long side, two large roller doors and a small door on a long side, translucent roof light strips, a concrete plinth. Weathered: rust streaks, dust. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivWarehouse",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        46,
+        70,
+        30
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 10000,
+      "fill": 1.35,
+      "concept": "A small single-storey industrial unit, year 2050, temperate countryside: a long rectangular plan 21 m long and 14 m wide (the long side 1.5 times the end wall), about 7 m tall, insulated metal wall panels in pale green-grey, a shallow roof with skylights, one wide roller door on a long side and a glazed office entrance at one end. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse"
+    },
+    {
+      "name": "CivBlock",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        44,
+        44,
+        62
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 15000,
+      "fill": 1.35,
+      "concept": "A slender eight-storey residential apartment tower, year 2050, in a small temperate country town: a square plan 13 m by 13 m with only three window bays on each side, about 26 m tall, so the building is clearly twice as tall as it is wide. Light render walls, recessed balconies with glass balustrades on two sides, regular dark windows, a flat roof with a small plant room and solar panels, a ground-floor entrance under a canopy. Slightly weathered, rain streaks. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "height"
+    },
+    {
+      "name": "CivBlock",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        44,
+        44,
+        57
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 15000,
+      "fill": 1.35,
+      "concept": "A five-storey mixed apartment and office building, year 2050, in a small temperate country town: a square plan 13 m by 13 m, about 17 m tall, pale precast concrete panels with regular dark windows, a ground floor of glazing, a flat roof with a parapet and rooftop units. Slightly weathered. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "height"
+    },
+    {
+      "name": "CivCottageWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        30,
+        36,
+        8
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "fill": 1.35,
+      "concept": "The same cottage as in the reference image collapsed into a low, wide heap of rubble on the same footprint after a battle: only broken stubs of the walls about a metre high are left, broken masonry, splintered timber and crumpled roofing lying on top, scorch marks and dust. Same materials, colours and realistic render style as the reference. The heap stands on its own on a plain floor, nothing around it, the whole heap visible.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CivCottage"
+    },
+    {
+      "name": "CivShopWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        40,
+        56,
+        8
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "fill": 1.35,
+      "concept": "The same shop building as in the reference image collapsed into a low, wide heap of rubble on the same footprint after a battle: only broken stubs of the walls about a metre high are left, broken masonry, splintered timber and crumpled roofing lying on top, scorch marks and dust. Same materials, colours and realistic render style as the reference. The heap stands on its own on a plain floor, nothing around it, the whole heap visible.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CivShop"
+    },
+    {
+      "name": "CivWarehouseWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        46,
+        70,
+        8
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "fill": 1.35,
+      "concept": "The same metal warehouse as in the reference image collapsed after a battle: the steel frame buckled and fallen flat onto the same footprint, crumpled sheets of cladding and roofing in a low heap no more than a metre or two high, a broken roller door, scorch marks and dust. Same materials and realistic render style as the reference. Nothing around it, the whole heap visible.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CivWarehouse"
+    },
+    {
+      "name": "CivBlockWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        44,
+        44,
+        8
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "fill": 1.35,
+      "concept": "The same apartment block as in the reference image after it was brought down in a battle: a low heap of broken concrete floor slabs, bent rebar and masonry on the same square footprint, no more than two metres high, a few broken balcony rails, scorch marks and dust. Same materials and realistic render style as the reference. Nothing around it, the whole heap visible.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CivBlock"
+    },
+    {
+      "name": "CarSedan",
+      "variant": 1,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        11.4,
+        22,
+        10
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7000,
+      "concept": "A five-door compact hatchback car of the year 2050: short bonnet, steep tailgate, slim LED light bars (not lit). An original generic design that does not resemble any real manufacturer's model, no badges, no logos, no readable text. The body paint is plain solid white everywhere, so the shape reads clearly; dark tinted glass, black tyres on simple grey wheels. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "CarSedan",
+      "variant": 2,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        11.4,
+        22,
+        10
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7000,
+      "concept": "A five-door estate car (station wagon) of the year 2050: long flat roofline to an upright tailgate, roof rails, slim LED light bars (not lit). An original generic design that does not resemble any real manufacturer's model, no badges, no logos, no readable text. The body paint is plain solid white everywhere, so the shape reads clearly; dark tinted glass, black tyres on simple grey wheels. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "CarSedan",
+      "variant": 3,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        11.4,
+        22,
+        10
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7000,
+      "concept": "A compact crossover SUV of the year 2050, a little taller than a saloon, with a rounded, friendly, upright front: a smooth body-coloured nose panel, two separate oval headlamps set wide apart at its corners, no light bar across the front, a wide black lower grille opening; black plastic wheel-arch and sill cladding, roof rails, a short rear overhang. An original generic design that does not resemble any real manufacturer's model, no badges, no logos, no readable text. The body paint is plain solid white everywhere, so the shape reads clearly; dark tinted glass, black tyres on simple grey wheels. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "CarTruck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        14.5,
+        30,
+        14
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "concept": "A light pickup truck of the year 2050: a two-door cab and an open flatbed with low sides and a tailgate, practical and boxy, black bumpers, slim LED lights (not lit). An original generic design that does not resemble any real manufacturer's model, no badges, no logos, no readable text. The body paint is plain solid white everywhere, so the shape reads clearly; dark tinted glass, black tyres on simple grey wheels. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "name": "CarTruck",
+      "variant": 1,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        14.5,
+        30,
+        14
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7500,
+      "concept": "A light delivery lorry of the year 2050: a short flat-fronted cab and a tall square box body behind it with a roller shutter at the back, black bumpers, slim LED lights (not lit). An original generic design that does not resemble any real manufacturer's model, no badges, no logos, no readable text. The body paint is plain solid white everywhere, so the shape reads clearly; dark tinted glass, black tyres on simple grey wheels. Parked, a few years old: road dust on the sills and wheels, light grime. Seen from the side and slightly in front, nose facing lower-left.",
+      "variants": [
+        {}
+      ],
+      "fit_mode": "squash"
+    },
+    {
+      "name": "CarWreck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        10,
+        22,
+        7
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 6000,
+      "concept": "The same car as in the reference image burnt out and abandoned after a battle: a blackened, rust-brown and grey shell, the paint burnt away, all glass gone, tyres burnt off down to the rims, the roof a little crushed, sitting low on the ground, ash and soot. Same realistic render style. Nothing around it.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CarSedan"
+    },
+    {
+      "name": "CarWreck",
+      "variant": 1,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "wreck",
+      "tint": "none",
+      "bounds": [
+        14,
+        22,
+        7
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 6000,
+      "concept": "The same car as in the reference image burnt out and abandoned after a battle: a blackened, rust-brown shell, the paint burnt away, glass gone, tyres burnt off to the rims, a door hanging open, sitting low, ash and soot. Same realistic render style. Nothing around it.",
+      "variants": [
+        {}
+      ],
+      "concept_from": "CarSedan#1"
+    },
+    {
+      "name": "TownHouse",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        32,
+        40,
+        32
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3000,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "A detached two-storey small-town American house of the year 2050, the kind that lines the older streets of a Midwestern town: a narrow front-gabled house on a rectangular plan 8.5 m wide and 11 m deep, the steep gable end and the front door face the viewer. A full-width covered front porch across the gable end on slim white posts with a low white railing and three steps up, the front door and a window behind it; two windows in the upper gable. Horizontal lap siding painted pale sage green, white trim and window frames, a dark grey asphalt shingle roof with a neat row of matte black solar panels on one slope, a small heat-pump unit beside the side wall. Lived-in and slightly weathered: faded paint, rain streaks under the sills. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "TownHouse",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        32,
+        40,
+        32
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3000,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "A detached American foursquare house of the year 2050 in a small Midwestern town: a boxy two-and-a-half-storey house on a nearly square plan 9 m wide and 10.5 m deep under a low hipped roof with one hipped dormer at the front, a full-width covered front porch with a low brick parapet and square brick columns, the front door to one side of the porch, all facing the viewer. Red-brown brick ground floor, cream painted wood shingles on the upper floor, white sash windows in pairs, a dark asphalt shingle roof with matte black solar panels flush on the side slopes. Lived-in and slightly weathered. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "SuburbRanch",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        58,
+        34,
+        18
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3000,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "A single-storey American suburban ranch house of the year 2050: a long, low rectangular plan 18 m wide and 10 m deep under a shallow side-gabled roof whose ridge runs along the long front, with an attached two-car garage at one end of the same front under the same roofline. The long front faces the viewer: one wide garage door, a front door under a small porch roof, a large picture window and two smaller windows. Pale tan brick veneer up to the window sills and beige lap siding above, white trim, a dark brown asphalt shingle roof with a row of matte black solar panels on the front slope, a wall-mounted car charger beside the garage door. Lived-in and slightly weathered. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "remesh": 0.004
+    },
+    {
+      "name": "SuburbRanch",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        58,
+        34,
+        18
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3000,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "A single-storey American suburban ranch house of the year 2050: a long, low plan 18 m wide and 10 m deep under a shallow hipped roof of charcoal shingles, the long front facing the viewer, with a two-car garage at one end whose gabled front projects a little towards the viewer, one wide garage door, a recessed entry with a glazed front door and wide horizontal windows. Light grey board-and-batten siding with a band of stacked stone along the base, black window frames, matte black solar panels covering most of the front roof slope. Lived-in and slightly weathered. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "remesh": 0.004
+    },
+    {
+      "name": "SuburbHouse",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        48,
+        32,
+        33
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3500,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "A two-storey American suburban family house of the year 2050 in a colonial style: a symmetrical main block 12 m wide and 9 m deep under a side-gabled roof whose ridge runs along the long front, with a one-storey attached two-car garage wing on one side under its own lower gable, the whole front 17 m wide and facing the viewer. A covered front entry with two slim white columns in the middle of the main block, evenly spaced windows with dark green shutters on both floors, a wide garage door. White lap siding, a dark grey shingle roof with matte black solar panels on the garage roof. Lived-in and slightly weathered. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "RowShop",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        60,
+        38,
+        36
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 5000,
+      "budget": [
+        4000,
+        6000
+      ],
+      "fill": 1.35,
+      "concept": "A two-storey American main-street commercial row building of the year 2050 in a small town centre: a flat-roofed brick block 20 m wide and 12 m deep, its long front facing the viewer divided into three narrow shopfronts side by side, each with a large display window, a recessed glazed door and a plain fabric awning in a different muted colour (deep green, rust, navy), a blank sign band above the shopfronts, a row of tall sash windows of the flats on the upper floor and a simple corbelled brick cornice along a flat parapet. Red-brown brick, dark painted shopfront frames, rooftop condensers and a few solar panels just visible behind the parapet. Lived-in and slightly weathered. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "remesh": 0.004
+    },
+    {
+      "name": "RowShop",
+      "variant": 1,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        60,
+        38,
+        36
+      ],
+      "region": [
+        768,
+        768
+      ],
+      "target": 5000,
+      "budget": [
+        4000,
+        6000
+      ],
+      "fill": 1.35,
+      "concept": "A two-storey American mixed-use strip building of the year 2050 on a town street: a flat-roofed block 20 m wide and 12 m deep, its long front facing the viewer with four small storefronts side by side behind one continuous dark metal canopy, floor-to-ceiling glazing and glass doors, blank sign panels, an upper floor of offices clad in pale grey fibre-cement panels with a regular row of square windows, a thin flat roof edge with solar panels on the roof. Clean but lived-in, light rain streaks. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "remesh": 0.004
+    },
+    {
+      "name": "Farmhouse",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        44,
+        40,
+        34
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3500,
+      "budget": [
+        2000,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "An American farmhouse of the year 2050 on a Midwestern farm: a two-storey white clapboard house on an L-shaped plan about 13 m wide and 12 m deep, steep gable roofs of dark grey standing-seam metal, a deep covered porch along the whole front that wraps round one corner on white posts, the front door in the middle of the porch facing the viewer, tall narrow sash windows, a brick chimney, a few matte black solar panels on one roof slope. Lived-in and weathered: peeling paint at the base, dust. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "Barn",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        40,
+        56,
+        36
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 5000,
+      "budget": [
+        4000,
+        6000
+      ],
+      "fill": 1.35,
+      "concept": "A large American farm barn of the year 2050 on a Midwestern farm: a gambrel-roofed barn on a long rectangular plan 13 m wide and 20 m long, about 11 m tall, its long axis running away from the viewer, the gable end facing the viewer: in that gable end a big double sliding door with white cross bracing and a hay door above it. Walls of vertical boards painted barn red with white trim, a grey standing-seam metal roof with a band of matte black solar panels along one slope. Weathered: faded paint, dust and dirt at the base. An original design that copies no real building; no text, no signs with lettering, no logos. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "TownHouseWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivCottageWreck",
+      "yaw": 0,
+      "bounds": [
+        32,
+        40,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SuburbRanchWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivHouseWreck",
+      "yaw": 90,
+      "bounds": [
+        58,
+        34,
+        6
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SuburbHouseWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivHouseWreck",
+      "yaw": 270,
+      "bounds": [
+        48,
+        32,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "RowShopWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivShopWreck",
+      "yaw": 90,
+      "bounds": [
+        60,
+        38,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "FarmhouseWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivCottageWreck",
+      "yaw": 90,
+      "bounds": [
+        44,
+        40,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "BarnWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        40,
+        56,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "VillageFar",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "CivCottage",
+        "CivCottage#1",
+        "CivCottage#2",
+        "CivHouse",
+        "CivHouse#1",
+        "CivHouse#2",
+        "CivShop",
+        "CivShop#1",
+        "CivWarehouse",
+        "CivWarehouse#1",
+        "CivBlock",
+        "CivBlock#1",
+        "TownHouse",
+        "TownHouse#1",
+        "SuburbRanch",
+        "SuburbRanch#1",
+        "SuburbHouse",
+        "RowShop",
+        "RowShop#1",
+        "Farmhouse",
+        "Barn"
+      ],
+      "cell": 192,
+      "cols": 4,
+      "far": {
+        "target": 450,
+        "budget": 600,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "GrainElevator",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        72,
+        128,
+        108
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A large grain elevator of the year 2050 in a Midwestern river town: two rows of four tall cylindrical poured-concrete silos about 9 m across and 30 m tall, standing side by side in a block, their tops joined by a covered steel conveyor gallery, a taller slim rectangular concrete head house with a small cupola rising from the front end of the block, a lower corrugated-metal loading shed and a rail-spur dump pit at the foot of the front, a few matte black solar panels on the shed roof. The block's long axis runs away from the viewer and the head house end faces the viewer. Weathered grey concrete with rain streaks, rust stains, dust; faded and patched. A landmark silhouette, simple bold shapes that read from far away. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "GrainElevatorWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        72,
+        128,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "Church",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        38,
+        64,
+        74
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.35,
+      "concept": "A small American town church of the year 2050: a white clapboard nave on a rectangular plan about 11 m wide and 20 m long with a steep gable roof of dark grey standing-seam metal, a square bell tower with a tall pointed steeple at the front gable end, which faces the viewer, a pair of wooden double doors under a small pointed-arch porch in the tower base, tall narrow arched windows with stained glass along the sides, a brick chimney, a few matte black solar panels on one roof slope. The long axis runs away from the viewer. Lived-in and weathered: peeling paint at the base, moss on the roof, dust. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "ChurchWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        38,
+        64,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "WaterTower",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        34,
+        34,
+        96
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 6000,
+      "budget": [
+        4000,
+        8000
+      ],
+      "fill": 1.35,
+      "concept": "A classic elevated municipal water tower of the year 2050: a large round steel tank with a domed top and a small roof hatch and ladder, standing on six slender steel legs braced with a ring of diagonal cross rods and a catwalk round the tank's belly, a central riser pipe, a concrete footing under each leg. Light grey painted steel with rust streaks at the joints and legs, faded paint, bird stains, dust. A few small matte black solar panels on the tank's top. A landmark silhouette that reads from far away. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "WaterTowerWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        34,
+        34,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "GasStation",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        64,
+        48,
+        26
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.35,
+      "concept": "A roadside fuel and charging station of the year 2050 in the American Midwest: a long flat canopy on four slim white columns over a row of four fuel pumps and two electric vehicle charging posts, set beside a single-storey convenience store with a glass front, a flat roof and a low parapet. The canopy's long side runs across the view and the store stands to one side behind it. Matte black solar panels cover the canopy's roof. Sun-faded paint, oil-stained concrete pad, dust, cracked glass. Original shapes and colours: grey, white and a muted teal; no brand identity of any kind. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "GasStationWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        64,
+        48,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "LandmarkFar",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "GrainElevator",
+        "Church",
+        "WaterTower",
+        "GasStation"
+      ],
+      "cell": 192,
+      "cols": 2,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "Supermarket",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        76,
+        52,
+        30
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A single-storey supermarket of the year 2050 in an American Midwest town: a wide low rectangular plan about 24 m wide at the front and 17 m deep, a flat roof with a low parapet and a few matte black solar panels and rooftop air units, one entire long front wall made of a big glass curtain wall with dark mullions and a glazed double entrance under a shallow flat canopy, the side and back walls plain buff-tan brick and pale grey concrete panels, a loading dock door at one side. The glass front faces the viewer. Weathered: dust, faded paint, grime at the base, a few cracked panes. Colours: tan brick, light grey concrete, dark grey roof. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "SupermarketWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 90,
+      "bounds": [
+        55,
+        52,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "Hospital",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        84,
+        56,
+        42
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 14000,
+      "budget": [
+        10000,
+        18000
+      ],
+      "fill": 1.35,
+      "concept": "A regional hospital of the year 2050: a three-storey rectangular main block about 25 m wide with horizontal bands of windows, a four-storey section at one end, pale warm-grey precast concrete panels with darker grey window bands and a flat roof with rooftop plant units and matte black solar panels, a projecting emergency entrance with a flat white canopy on slim columns and an ambulance bay at the front of the ground floor, a small glazed main entrance lobby, a low service wing at the back. The emergency canopy side faces the viewer. Weathered: dust, rain streaks, faded panels. Colours: warm grey and off-white, dark grey roof, no bright accents. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "HospitalWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        42,
+        56,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "PoliceStation",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        52,
+        40,
+        30
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.35,
+      "concept": "A town police station of the year 2050: a two-storey rectangular building about 15 m wide and 11 m deep, flat roof with a low parapet, a communications mast with a few antennas on the roof and a small matte black solar array, buff-brown brick walls with a pale concrete plinth, a central glazed entrance with a flat concrete canopy, rows of small windows with dark frames, a fenced vehicle yard gate at one side and a low garage wing with two roller doors on the other. The entrance faces the viewer. Plain, civic, sturdy; weathered with dust and faded paint. Colours: muted brown brick and grey, dark grey roof. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "PoliceStationWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivShopWreck",
+      "yaw": 90,
+      "bounds": [
+        42,
+        33,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "FireStation",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        60,
+        44,
+        30
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.35,
+      "concept": "A town fire station of the year 2050: a two-storey brick building about 17 m wide and 12 m deep with a flat roof, three tall roll-up vehicle bay doors in a row across the front ground floor, with a window and door office section at one end, a tall square hose-drying tower with a flat top rising at the other end of the front, a few small matte black solar panels on the roof. The bay doors face the viewer. Weathered: dust, faded paint, grime at the base. Colours: muted dull brick-brown walls, pale grey concrete trim and lintels, light grey bay doors, dark grey roof; nothing bright red. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "FireStationWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivShopWreck",
+      "yaw": 90,
+      "bounds": [
+        36,
+        26,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "PowerPlant",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        112,
+        92,
+        72
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 14000,
+      "budget": [
+        10000,
+        18000
+      ],
+      "fill": 1.35,
+      "concept": "A small natural-gas power plant of the year 2050: a long rectangular turbine hall about 30 m wide with grey corrugated metal cladding and a low pitched roof, two slim tall round steel exhaust stacks side by side beside it, a boxy heat-recovery boiler tower next to the stacks, a row of pipes on a pipe rack, a fenced switchyard corner with a transformer and a steel lattice pylon, a few cylindrical fuel tanks and a small control building at the front. Weathered: rust streaks, soot, dust, faded paint. Colours: muted light and mid grey metal, pale concrete, dull olive-grey pipes; no bright colours. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "PowerPlantWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        104,
+        92,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "WaterTreatment",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        100,
+        80,
+        16
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A small municipal water treatment works of the year 2050: three large round open concrete clarifier tanks, each about 12 m across and low, in a row with a walkway bridge across each to a central hub, short pipes linking them, beside a long single-storey pump building with a flat roof, tall narrow windows and a rooftop vent, a small chemical tank and a pipe gallery. The row of tanks runs across the view with the pump building behind. Weathered pale concrete with water staining, algae streaks, rust on the rails, dust. Colours: pale grey concrete, muted grey-green water in the tanks, dull steel rails; nothing bright. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "WaterTreatmentWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        41,
+        38,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "ParkGazebo",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        22,
+        22,
+        20
+      ],
+      "region": [
+        256,
+        256
+      ],
+      "target": 4000,
+      "budget": [
+        3000,
+        5000
+      ],
+      "fill": 1.35,
+      "concept": "A town park gazebo of the year 2050: a small open hexagonal timber bandstand about 6 m across on a low round stone-paved base with two steps, six slim timber posts with simple railings between them and an open entrance, a shingled hexagonal roof rising to a small finial. Weathered natural wood, slightly faded, a little moss at the base. Colours: muted weathered grey-brown timber, dark grey-brown shingles, pale stone base. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "ParkGazeboWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        22,
+        22,
+        5
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "Playground",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        40,
+        34,
+        14
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 6000,
+      "budget": [
+        4500,
+        8000
+      ],
+      "fill": 1.35,
+      "concept": "A public park playground of the year 2050 on a square bed of pale sand with a low timber edge: a small timber-and-steel climbing frame with a platform, a rope net and a straight slide, a swing set with two swings on a steel A-frame, a spring rocker and a small round merry-go-round. Muted weathered timber, galvanised grey steel and dull mid-tone plastic panels in soft earthy colours (faded ochre, dull sage), no bright primary colours. Dust, scuffed, slightly faded. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours, no red cross. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "PlaygroundWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivHouseWreck",
+      "yaw": 90,
+      "bounds": [
+        26,
+        22,
+        6
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "CivicFar",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "Supermarket",
+        "Hospital",
+        "PoliceStation",
+        "FireStation",
+        "PowerPlant",
+        "WaterTreatment",
+        "ParkGazebo",
+        "Playground"
+      ],
+      "cell": 192,
+      "cols": 4,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "Sawmill",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        66,
+        90,
+        50
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.0,
+      "concept": "A small lumber sawmill of the year 2050 at a logging camp in a pine valley: one long single-storey mill shed about 14 m wide and 30 m long, its long axis running away from the viewer, a timber post-and-beam frame clad in weathered grey-brown vertical board siding under a low-pitched rusty corrugated metal roof. The front gable end, which faces the viewer, has a wide open bay and a low loading dock with bundles of fresh pale sawn boards stacked on it. Along one long side a raised log deck piled with peeled pine logs feeds an inclined steel chain conveyor that climbs into the shed. At the back end a tall round galvanised steel sawdust cyclone stands on a four-legged frame above a hopper, with a duct down to the roof, and a short steel exhaust stack. A few matte black solar panels on one roof slope. Working and weathered: sawdust drifts, bark scraps, oil stains, rust streaks. Colours: muted weathered grey-brown timber, rust-brown and grey metal, pale fresh wood. Muted, realistic real-world building colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "SawmillWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        66,
+        90,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "FireLookout",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        24,
+        24,
+        100
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.0,
+      "concept": "A forest fire lookout tower of the year 2050 on a granite hilltop: a tall four-legged galvanised steel lattice tower about 25 m high, tapering slightly towards the top and braced with X cross members at every level, a zig-zag steel stair climbing inside the frame from landing to landing. On top, a square timber lookout cab about 4 m across with large windows on all four sides, a dark metal pyramid hip roof with a small lightning rod, and a narrow catwalk with a railing all round the cab. A slim radio mast and a few small matte black solar panels on the cab. Concrete footings under the four legs. Weathered: grey galvanised steel with rust at the joints, sun-bleached grey timber, dusty glass. Colours: muted grey steel, weathered grey-brown timber, a dark roof; no bright colours. A landmark silhouette that reads from far away. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole structure in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "FireLookoutWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        24,
+        24,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "GantryCrane",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        48,
+        58,
+        104
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 10000,
+      "budget": [
+        7000,
+        13000
+      ],
+      "fill": 1.0,
+      "concept": "A harbour quayside crane of the year 2050 in a small fishing and freight port: a classic portal crane. Four sturdy steel box-girder legs, each ending in a short wheeled bogie block, stand in a square portal about 10 m across, tall enough for a truck to drive through; there are no rails or tracks on the floor, nothing reaches past the four bogie blocks. On top of the portal a slewing turntable carries a boxy machinery house with plain panelled sides, a small glazed operator's cab at its front and a counterweight at its back, and a steel lattice jib raised very steeply, at about 70 degrees, pointing up and slightly forward towards the viewer, a hook block hanging from its tip on steel cables. A ladder and railed platforms climb one leg. Weathered: faded paint, rust streaks, salt grime, grease. Colours: faded muted ochre-yellow paint on the jib and the machinery house, a grey steel portal, black and dull yellow hazard bands only at the bogie blocks. Muted, realistic real-world colours only: no bright red, blue or green. A landmark silhouette that reads from far away. An original design that copies no real crane; no text, no labels, no control boxes or panels with markings, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole crane in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "GantryCraneWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        48,
+        58,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "Lighthouse",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        56,
+        56,
+        95
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.0,
+      "concept": "A coastal lighthouse of the year 2050 standing on a harbour rock: a tall round tapering masonry tower about 25 m high, painted a weathered off-white with one broad muted dark red band round its middle, a few small windows climbing it, on a low round stone plinth. At the top a black iron lantern room with many glazed panes, a domed cap with a ventilator ball and a lightning rod, and a gallery with a railing round the lantern. At the tower's foot a small single-storey stone store hut with a slate roof stands against one side, a few small matte black solar panels on its roof. Weathered: salt stains, rust streaks from the railings, peeling paint, lichen on the plinth. Muted, realistic real-world colours only: no bright red, blue or green. A landmark silhouette that reads from far away. An original design that copies no real lighthouse; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole lighthouse in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "LighthouseWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        56,
+        56,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "FishingBoat",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        18,
+        40,
+        26
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        5000,
+        10000
+      ],
+      "fill": 1.0,
+      "concept": "A small inshore fishing boat of the year 2050, hauled out of the water and resting upright on a beach on timber keel blocks with a pair of wooden side props: a sturdy planked wooden hull about 11 m long with a high flared bow and a rounded stern, its long axis running away from the viewer with the bow towards the viewer. A small boxy wheelhouse towards the stern with windows all round, a short mast with a derrick boom, a net drum on the stern, a few plain round buoys, coiled ropes and a heap of folded net on the deck, a rubbing strake and old tyres hanging on the sides as fenders. Weathered and well used: peeling paint, rust streaks from the fittings, weed stains and dried barnacles below the waterline, salt grime. Colours: a faded off-white upper hull, a dull dark red-brown bottom, a weathered grey wheelhouse, dark grey ropes; no bright colours. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real boat; no text, no name or numbers on the hull, no markings, labels or lettering on anything aboard, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole boat in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "FishingBoatWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivCottageWreck",
+      "yaw": 0,
+      "bounds": [
+        18,
+        40,
+        7
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "TimberHarbourFar",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "Sawmill",
+        "FireLookout",
+        "GantryCrane",
+        "Lighthouse",
+        "FishingBoat"
+      ],
+      "cell": 192,
+      "cols": 3,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "SolarArray",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        30,
+        80,
+        14
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 2500,
+      "budget": [
+        1500,
+        4000
+      ],
+      "fill": 1.35,
+      "concept": "One row section of a utility-scale desert solar farm of the year 2050: a single-axis solar tracker about 14 m long and 4.5 m wide. A straight horizontal steel torque tube runs the full length of the row about 1.8 m above the ground, carried on six evenly spaced galvanised steel I-beam posts driven straight into the ground, with a small slew-drive motor box at the middle post. On the tube sits one continuous flat table of photovoltaic panels, two panels deep in portrait and twelve long: dark blue-black glass, thin silver aluminium frames, faint cell grid lines, the table tilted about 15 degrees to one side. Desert dust on the glass and the posts, weathered galvanised steel. The row's long axis runs across the view. Simple bold shapes that read from far away. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole row in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.0025,
+      "fit_mode": "squash"
+    },
+    {
+      "name": "SolarArrayWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        21,
+        80,
+        5
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "RockCrusher",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        104,
+        104,
+        80
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A primary rock crushing plant at an open-pit quarry of the year 2050: a tall boxy crusher house about 15 m high clad in grey corrugated steel with a shallow roof, on a heavy concrete base; at its back a massive raised concrete tipping wall with a wide steel feed hopper on top, where haul trucks back up to unload; beside the house a vibrating screen deck on a sturdy steel frame; two inclined belt conveyors in enclosed steel truss galleries rising out of the house to two conical stockpiles of crushed grey stone on the ground; steel stairs, walkways and handrails; a small control cabin with windows on a steel platform. Heavy industrial machinery, chunky and solid. Weathered: rust streaks, a coat of pale rock dust over everything, faded dull ochre-yellow paint on the steelwork, grey concrete. A landmark silhouette that reads from far away. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole plant in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "RockCrusherWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        103,
+        94,
+        14
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "HaulTruck",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "none",
+      "bounds": [
+        36,
+        62,
+        32
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.35,
+      "concept": "A large rigid-frame off-road quarry haul truck of the year 2050, a battery-electric 60-tonne dump truck: a huge ribbed steel dump body sloping up at the back with a long flat canopy reaching forward over the cab, a small square operator cab perched high on the left of the front deck, a steep ladder and handrails climbing up the front bumper, a broad boxy front with slim LED lights (not lit), battery and inverter cabinets on the deck, two big single front tyres and four rear tyres in pairs, all huge and knobbly, hydraulic hoist cylinders under the body. An original generic design that does not resemble any real manufacturer's model, no badges, no stripes. Faded, sun-bleached mustard-yellow paint on the frame, body and cab, black tyres, red-brown quarry dust caked on the tyres and the lower frame, scuffs and dents. Parked, body down and empty. Seen from the side and slightly in front, nose facing lower-left. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole truck in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "HaulTruckWreck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CarWreck",
+      "yaw": 0,
+      "bounds": [
+        34,
+        59,
+        16
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "Motel",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        180,
+        50,
+        34
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 10000,
+      "budget": [
+        7000,
+        13000
+      ],
+      "fill": 1.35,
+      "concept": "A two-storey American roadside motel of the year 2050: one long straight block about 40 m long and 11 m deep under a low-pitched dark grey standing-seam metal roof with deep eaves, a row of identical guest-room doors and windows on both floors along the front, an open exterior walkway along the upper floor with a simple steel railing, an exterior steel stair at each end, a small single-storey reception office with a glass front and a flat canopy at one end. Pale buff stucco walls, doors painted a muted grey-teal, small wall-mounted air-conditioning units under the windows, matte black solar panels on the roof. Sun-faded paint, dust, water stains, a few cracked windows. The long front with the doors faces the viewer and runs across the view. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "MotelWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivShopWreck",
+      "yaw": 90,
+      "bounds": [
+        102,
+        38,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "MobileHome",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        72,
+        24,
+        20
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 4000,
+      "budget": [
+        3000,
+        6000
+      ],
+      "fill": 1.35,
+      "concept": "A single-wide mobile home of the year 2050 in a desert trailer park: a long narrow box about 18 m long and 4.5 m wide with a very shallow pitched roof, horizontal metal siding in faded cream with a muted sage-grey band along the bottom, aluminium-framed windows along the long side, a front door on the long side reached by a small timber deck with three steps and a rail, a skirting panel hiding the wheels and the steel frame, a rooftop air-conditioning unit and a few matte black solar panels on the roof, a propane bottle and a small water heater box at one end. Sun-faded, dust, streaks of rust, a dented corner. The long side with the door faces the viewer and runs across the view. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real building; no text, no signs with lettering, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole home in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "MobileHomeWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivHouseWreck",
+      "yaw": 90,
+      "bounds": [
+        52,
+        20,
+        6
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "LandmarkFarB",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "SolarArray",
+        "RockCrusher",
+        "HaulTruck",
+        "Motel",
+        "MobileHome"
+      ],
+      "cell": 192,
+      "cols": 3,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "FactoryHall",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        68,
+        88,
+        76
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "An old brick factory hall of the year 2050 in a railway town: a long single-storey hall of weathered brown brick about 20 m wide and 30 m long under a sawtooth north-light roof of five ridges (one slope of each ridge glazed, the other grey corrugated metal), tall round-arched windows with small steel panes along both long sides, a big grey steel sliding door in the gable end that faces the viewer, a lower lean-to annex along one long side with a few matte black solar panels on its roof, and at the back corner one tall round tapering brick chimney with dark iron bands, about three times as tall as the hall. The hall's long axis runs away from the viewer. Soot stains, rain streaks, rust on the metal, patched brickwork, dust; faded. Colours: brown and dark brown brick, grey metal, dull grey glass. Muted, realistic real-world colours only: no bright red, blue, yellow or green. A landmark silhouette, simple bold shapes that read from far away. An original design that copies no real building; no text, no signs with lettering, no numbers, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "Locomotive",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        11,
+        70,
+        15
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 9000,
+      "budget": [
+        6000,
+        12000
+      ],
+      "concept": "A heavy diesel-electric freight locomotive of the year 2050: a long boxy hood unit on two three-axle bogies, a full-width cab at the front end with a short sloped nose and a wide two-pane windscreen, louvred side panels and access doors along the hood, roof radiator fans and a short exhaust stack, a narrow walkway with handrails along both sides, steps at the corners, buffers and couplers at both ends, a few matte black solar panels on the hood roof. Paint: faded dark slate grey body with one plain muted ochre band low along each side, black underframe and bogies. Weathered: rust streaks, grime, brake dust on the bogies, diesel soot on the roof. Seen from the side and slightly in front, nose facing lower-left. Muted, realistic real-world colours only: no bright red, blue, yellow or green. An original design that copies no real manufacturer's model; no text, no lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor with no rails or track under it, nothing around it, the whole vehicle in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "fill": 1.85
+    },
+    {
+      "name": "FreightWagon",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "body",
+      "bounds": [
+        11,
+        46,
+        13
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7000,
+      "budget": [
+        5000,
+        9000
+      ],
+      "concept": "A railway container flat wagon of the year 2050: a low steel flat wagon on two two-axle bogies carrying two weathered corrugated steel 20-foot shipping containers end to end, one a faded dull rust-brown, the other a faded grey-blue, their doors and locking bars at the ends, buffers and couplers at both ends of the wagon, a dark grey steel underframe with brake gear. Weathered: rust, dents, grime, faded paint, dust on the bogies. Seen from the side and slightly in front, one end facing lower-left. Muted, realistic real-world colours only: no bright red, blue, yellow or green. An original design that copies no real manufacturer's model; no text, no lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor with no rails or track under it, nothing around it, the whole vehicle in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "fit_mode": "squash",
+      "fill": 1.35
+    },
+    {
+      "name": "TurbineHall",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        88,
+        75,
+        28
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A hydroelectric turbine hall of the year 2050 beside a mountain reservoir: a tall rectangular reinforced-concrete powerhouse about 36 m long and 18 m wide with a low-pitched grey metal roof, a row of tall narrow vertical windows along the long side facing the viewer, three arched tailrace outlets at the foot of that wall, three huge round steel penstock pipes running in along the ground at the back on concrete saddles and entering the back wall, a small switchyard at one end with two transformers and a short steel gantry, a few matte black solar panels on the roof. Weathered pale grey concrete with water stains, moss and damp at the base, rust streaks below the pipes, faded olive-grey steel. The hall's long side faces the viewer. Muted, realistic real-world colours only: no bright red, blue, yellow or green. A landmark silhouette, simple bold shapes that read from far away. An original design that copies no real building; no text, no signs with lettering, no numbers, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "SkiLodge",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        66,
+        56,
+        48
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.35,
+      "concept": "A large alpine ski lodge of the year 2050 by a frozen lake: a three-storey chalet with a rough grey stone ground floor and dark weathered timber upper floors, a very steep wide gable roof of dark grey standing-seam metal with a light covering of old snow, a big triangular glass gable window in the gable end that faces the viewer with a deep timber balcony across it on heavy brackets, a tall stone chimney, a lower one-storey wing at one side with a covered entrance porch, a few matte black solar panels on the wing roof. Weathered timber, frost, dust; faded. Colours: grey stone, dark brown timber, dark grey roof, white snow. Muted, realistic real-world colours only: no bright red, blue, yellow or green. A landmark silhouette, simple bold shapes that read from far away. An original design that copies no real building; no text, no signs with lettering, no numbers, no logos, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "FactoryHallWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        68,
+        88,
+        14
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "TurbineHallWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        88,
+        75,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SkiLodgeWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivHouseWreck",
+      "yaw": 0,
+      "bounds": [
+        66,
+        56,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "LocomotiveWreck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CarWreck",
+      "yaw": 0,
+      "bounds": [
+        11,
+        70,
+        9
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "FreightWagonWreck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CarWreck#1",
+      "yaw": 0,
+      "bounds": [
+        11,
+        46,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "HeroFar08to10",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "FactoryHall",
+        "TurbineHall",
+        "SkiLodge"
+      ],
+      "cell": 192,
+      "cols": 3,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "TrainFar",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "Locomotive",
+        "FreightWagon"
+      ],
+      "cell": 192,
+      "cols": 2,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    },
+    {
+      "name": "Billboard",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        40,
+        22,
+        42
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 4000,
+      "budget": [
+        2500,
+        6000
+      ],
+      "fill": 1.0,
+      "concept": "A large roadside motorway billboard of the year 2050: one wide flat rectangular display panel about 14 m wide and 5 m tall in a grey galvanised steel frame, mounted high on a single thick round steel monopole about 9 m tall, a steel catwalk with a railing along the bottom edge of the panel, four slim floodlight arms reaching up from the catwalk, a caged steel ladder up the pole, a row of matte black solar panels along the top of the frame, and the back of the panel showing its steel bracing grid. The front face is a faded, sun-bleached printed photograph of a green river valley with low hills under a pale sky: a pure landscape picture with absolutely no words, letters, numbers or logos, peeling a little at one corner. A square concrete footing at the base of the pole. Weathered: rust at the bolts, grime streaks under the catwalk. Colours: muted grey steel and the faded pastel picture. The picture side faces the viewer, three-quarter view. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole structure in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "Conveyor",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        16,
+        80,
+        33
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 5000,
+      "budget": [
+        3500,
+        7000
+      ],
+      "fill": 1.0,
+      "concept": "One straight section of an overland belt conveyor at a 2050 stone quarry: a long steel truss gallery about 20 m long and 2.5 m wide, carried level about 4 m above the ground on three A-frame steel trestle legs standing on concrete pads, a troughed rubber belt on idler rollers along the top heaped with crushed grey and red-brown stone, a curved corrugated steel weather hood over the belt for half its length, a narrow steel walkway with a handrail along one side, a small drive motor and gearbox at one end. Weathered: galvanised and rust-brown steel, red-brown quarry dust caked on everything, spilled gravel under the belt. The long axis runs away from the viewer at an angle. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole structure in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "SiteOffice",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "walls",
+      "bounds": [
+        36,
+        24,
+        21
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 5000,
+      "budget": [
+        3500,
+        7000
+      ],
+      "fill": 1.0,
+      "concept": "A quarry site office of the year 2050: a two-storey block of four steel modular site cabins stacked two by two, each about 10 m long and 3 m wide, ribbed steel walls painted a faded pale grey-green, white window frames with dusty glass, a steel external staircase with handrails at one end up to a narrow balcony walkway along the upper floor, small air-conditioning units on wall brackets, a few matte black solar panels on the flat roofs, the cabins resting on concrete blocks, a short canopy over the ground-floor door. Weathered: red-brown quarry dust on the lower walls and the steps, rust at the corners. The long side with the doors faces the viewer. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole building in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "Substation",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        110,
+        110,
+        76
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 12000,
+      "budget": [
+        9000,
+        15000
+      ],
+      "fill": 1.2,
+      "concept": "A compact electrical substation of the year 2050 at a desert solar farm, the whole compound on one square gravel-covered concrete slab: two large grey power transformers with radiator fins and tall porcelain bushings, a row of tall steel lattice gantries carrying insulator strings and aluminium busbars, circuit breakers and disconnect switches on steel stands, a low pale concrete control building with a flat roof and a steel door, concrete cable trench covers, two slim lightning masts at the corners. No perimeter fence. Weathered: sun-bleached grey steel and pale concrete, desert dust, a little rust. Seen from above at three-quarter view. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole compound in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "TankFarm",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        110,
+        90,
+        56
+      ],
+      "region": [
+        1024,
+        1024
+      ],
+      "target": 8000,
+      "budget": [
+        6000,
+        10000
+      ],
+      "fill": 1.2,
+      "concept": "A small water and fuel tank farm of the year 2050 at a desert solar farm: three squat vertical cylindrical steel storage tanks of different sizes (about 13 m, 10 m and 8 m across, 8 to 10 m tall) with shallow conical roofs and roof railings, a spiral steel stair wrapping the largest tank, a steel pipe rack with valves and a small pump shed linking them, all standing inside a low rectangular concrete bund wall on a concrete slab. Painted faded off-white and pale sand, weathered with rust streaks and desert dust. Seen from above at three-quarter view. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole compound in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "Smokestack",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        22,
+        33,
+        140
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 4000,
+      "budget": [
+        3000,
+        6000
+      ],
+      "fill": 1.0,
+      "concept": "A tall freestanding industrial chimney of the year 2050 in a railway factory district: a slender round brick chimney about 45 m tall, tapering gently towards the top, dark red-brown brick blackened by soot near the top, steel reinforcing bands every few metres, a caged steel ladder up one side, a small steel gallery platform near the top, a heavy square brick plinth at the base with a bricked-up arched opening and a riveted steel flue duct entering it from one side. Weathered: soot, rust streaks from the bands, moss at the base. A landmark silhouette that reads from far away. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole chimney in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "PowerPylon",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        40,
+        26,
+        100
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 6000,
+      "budget": [
+        4000,
+        8000
+      ],
+      "fill": 1.0,
+      "concept": "A high-voltage electricity transmission pylon of the year 2050 in a mountain valley: a tall four-legged galvanised steel lattice tower about 40 m tall, tapering to a narrow waist, three pairs of horizontal cross arms one above the other carrying long hanging strings of grey glass insulator discs, a small earth-wire peak at the top, X bracing on every face, concrete footings under the four legs, anti-climb panels low on the legs. No cables run away from it. Weathered: dull grey galvanised steel with rust at the joints. A landmark silhouette that reads from far away. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole tower in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "ChairliftPylon",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "building",
+      "tint": "none",
+      "bounds": [
+        24,
+        40,
+        50
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 3000,
+      "budget": [
+        2000,
+        5000
+      ],
+      "fill": 1.0,
+      "concept": "One tower of a ski chairlift of the year 2050: a single tall round steel tube column about 12 m high, painted faded grey, on a square concrete footing, topped by a horizontal steel crossarm about 6 m wide with a sheave assembly (a row of small grooved wheels) under each end, a short length of thick steel haul rope resting in each sheave and cut off just past the wheels, a narrow steel ladder up the column to a small work platform under the crossarm. Snow lying on the crossarm, the platform and the footing. No chairs. Weathered: faded grey paint, rust at the bolts. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole tower in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004,
+      "fit_mode": "height"
+    },
+    {
+      "name": "Snowplough",
+      "variant": 0,
+      "family": "village",
+      "source": "tripo",
+      "builder": "tripo",
+      "class": "car",
+      "tint": "none",
+      "bounds": [
+        16,
+        40,
+        17
+      ],
+      "region": [
+        512,
+        512
+      ],
+      "target": 7000,
+      "budget": [
+        5000,
+        9000
+      ],
+      "fill": 1.0,
+      "concept": "A heavy municipal snowplough truck of the year 2050: a three-axle battery-electric truck with a square flat-fronted cab, a big angled steel plough blade on a frame at the front, a V-shaped salt and grit spreader body on the back with a spinner chute at the tail, an underbody scraper blade between the axles, a beacon bar on the cab roof (unlit), chunky winter tyres and mud flaps. An original generic design that does not resemble any real manufacturer's model. Paint: faded, muted ochre-orange cab and blade frame, dark grey spreader body, the blade worn to bare steel at its edge; grime, salt crust and clumps of snow on the blade, the wheels and the lower body. Parked. Seen from the side and slightly in front, nose facing lower-left. Muted, realistic real-world colours only: no bright red, blue or green. An original design that copies no real structure or manufacturer's model; no text, no signs with lettering, no numbers, no logos, no badges, no brand colours. It stands on its own on a plain floor, nothing around it, the whole truck in view.",
+      "variants": [
+        {}
+      ],
+      "style_ref": "CivHouse",
+      "remesh": 0.004
+    },
+    {
+      "name": "BillboardWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        40,
+        22,
+        5
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "ConveyorWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        16,
+        80,
+        6
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SiteOfficeWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivShopWreck",
+      "yaw": 90,
+      "bounds": [
+        36,
+        24,
+        7
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SubstationWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        110,
+        110,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "TankFarmWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        110,
+        90,
+        10
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SmokestackWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivBlockWreck",
+      "yaw": 0,
+      "bounds": [
+        22,
+        33,
+        12
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "PowerPylonWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        40,
+        26,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "ChairliftPylonWreck",
+      "variant": 0,
+      "family": "village",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CivWarehouseWreck",
+      "yaw": 0,
+      "bounds": [
+        24,
+        40,
+        5
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "SnowploughWreck",
+      "variant": 0,
+      "family": "vehicles",
+      "source": "derived",
+      "builder": "refit",
+      "class": "wreck",
+      "tint": "none",
+      "from": "CarWreck",
+      "yaw": 0,
+      "bounds": [
+        16,
+        40,
+        8
+      ],
+      "budget": [
+        0,
+        8200
+      ]
+    },
+    {
+      "name": "LandmarkFarC",
+      "variant": 0,
+      "family": "village",
+      "source": "procedural",
+      "builder": "farset",
+      "class": "far",
+      "of": [
+        "Billboard",
+        "Conveyor",
+        "SiteOffice",
+        "Substation",
+        "TankFarm",
+        "Smokestack",
+        "PowerPylon",
+        "ChairliftPylon",
+        "Snowplough"
+      ],
+      "cell": 192,
+      "cols": 3,
+      "far": {
+        "target": 600,
+        "budget": 800,
+        "margin": 0.02,
+        "remesh": 0.01
+      }
+    }
+  ]
+}

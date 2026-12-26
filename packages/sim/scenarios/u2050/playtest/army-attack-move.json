@@ -1,0 +1,210 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.army-attack-move",
+  "description": "Report 20261023-220423 (troops do not fight back while they walk). Two columns of three Kiln Levies cross an Argent Warden's line of fire, one on a plain move (what the AI used to order), one on attack-move (what the 2050 AI orders now). BASIS (docs/components/ai-states.md, EA AIAttackMoveToState): an attack-moving unit stops to engage an enemy within its weapon range and then resumes; a unit on a plain move never looks. The attack-move column fires at the Warden, the plain-move column does not fire a shot. Fails when attack-move no longer engages.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "m1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        280
+      ]
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "m3",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        320
+      ]
+    },
+    {
+      "ref": "wm",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        560,
+        340
+      ]
+    },
+    {
+      "ref": "k1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        880
+      ]
+    },
+    {
+      "ref": "k2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        900
+      ]
+    },
+    {
+      "ref": "k3",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        920
+      ]
+    },
+    {
+      "ref": "wk",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        560,
+        940
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "to": [
+        1100,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "attackMove",
+      "objects": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "to": [
+        1100,
+        900
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "m1"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "m2"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "m3"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "k1"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "k2"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "k3"
+      },
+      "min": 3
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9408e491",
+      "c9436a53",
+      "d30f7627",
+      "c5f25642",
+      "4f9e4e17",
+      "af927167",
+      "31790a2d",
+      "2d105b56",
+      "a8c9cf23",
+      "3baddc1a"
+    ]
+  }
+}

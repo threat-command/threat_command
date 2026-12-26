@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-deploy",
+  "description": "A real China Nuke Cannon (ai.deployStyle: UnpackTime 3,333 ms = 100 ticks, TurretsFunctionOnlyWhenDeployed; NukeCannonGun 400 explosion, a shot per 10,000 ms = 300 ticks, range 350) is ordered at tick 10 to attack an America Barracks (1,000 health) 500 away. INDEPENDENT BASIS (DeployStyleAIUpdate.cpp): it drives into range (150 units), then unpacks for 100 ticks and only then fires (its first shot is at S = 194 in the run, the one number taken from the drive); the second shot is a full reload later, S + 300 = 494 (two shots in the 600 ticks, never a third); each shell lands 73 ticks after it is fired (75 before the projectile collision of the follow-up to Milestone 6b: the shell now explodes where it first touches the Barracks, not at its centre) and deals 400 to the Barracks (StructureArmor takes explosion in full): 1,000 - 800 = 200 left at tick 600, plus the Barracks' slow base regeneration (BaseRegenerateUpdate, 21 health in the run): between 200 and 250.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nc",
+      "template": "zh.ChinaVehicleNukeLauncher",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "nc"
+      ],
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "nc",
+        "weapon": "zh.NukeCannonGun"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "nc",
+        "tick": 194
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "nc",
+        "tick": 494
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "amount": 400,
+        "damageType": "explosion"
+      },
+      "count": 2
+    },
+    {
+      "check": "health",
+      "ref": "bld",
+      "min": 200,
+      "max": 250
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6efd4d42",
+      "ed4037a7",
+      "6df376a5",
+      "89e03c53",
+      "32001763",
+      "91e492b8",
+      "202a90d8",
+      "cc11a90b",
+      "6709aa75",
+      "c6582430",
+      "89f623d4",
+      "1057aecf",
+      "96ca41e9",
+      "648f6324",
+      "08667180",
+      "7c29a4a9",
+      "bbcf1f23",
+      "93b403ce",
+      "889806d0",
+      "11f03d9d"
+    ]
+  }
+}

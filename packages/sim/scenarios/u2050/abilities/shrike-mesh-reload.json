@@ -1,0 +1,212 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.shrike-mesh-reload",
+  "description": "FI-6a-9 proof (the Shrike's in-flight reload, docs/components/perch.md). Two Argent Shrikes (s1 inside the Mesh of a Command Hub, s2 far outside it) each hold an enemy Fusion Furnace under fire. A clip is four missiles and the weapon never reloads at an airfield (autoReload no, so the controller never sends the Shrike home for ammo). s2 fires its four and nothing more, and never comes down. s1 fires its four and then, inside the Mesh and in the air, regains one round every 5 s (150 ticks) and fires it: it fires again after the first 150 ticks of an empty clip and never lands. A checkpoint inside the Mesh wait conforms. Fails when the reload is missing (s1 fires four and stops) or when it works outside the Mesh.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 46,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        330
+      ]
+    },
+    {
+      "ref": "pw",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.Workshop",
+      "owner": "b",
+      "pos": [
+        450,
+        300
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Shrike",
+      "owner": "a",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.Workshop",
+      "owner": "b",
+      "pos": [
+        1050,
+        900
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 0,
+      "maxTick": 100,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 101,
+      "maxTick": 200,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 201,
+      "maxTick": 300,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 301,
+      "maxTick": 400,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 401,
+      "maxTick": 500,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 501,
+      "maxTick": 600,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s2"
+      },
+      "count": 4
+    },
+    {
+      "check": "altitude",
+      "ref": "s1",
+      "fromTick": 100,
+      "min": 90,
+      "max": 110
+    },
+    {
+      "check": "altitude",
+      "ref": "s2",
+      "fromTick": 100,
+      "min": 90,
+      "max": 110
+    },
+    {
+      "check": "alive",
+      "ref": "f1",
+      "alive": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "966411a9",
+      "67682851",
+      "394578ff",
+      "67bfe9c3",
+      "99d85444",
+      "5249fd01",
+      "15a7b9d4",
+      "0fd969e4",
+      "b6de2698",
+      "18061e58",
+      "c5b02c27",
+      "bef5567a",
+      "f53735ab",
+      "8aa0e7a1",
+      "3bac4db5",
+      "52f7ec84",
+      "488ba556",
+      "f5c17879",
+      "a27daf7a",
+      "16c25c10"
+    ]
+  }
+}

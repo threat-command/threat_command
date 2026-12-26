@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-demo-trap",
+  "description": "DemoTrapUpdate (EA). BASIS (stock GLADemoTrap): TriggerDetonationRange 40, DefaultProximityMode, DetonateWhenKilled; the blast is the trap's death module (300 in radius 60 here). Proximity: a vehicle 30 away sets the trap off. Manual (fxg.TrapStrict starts manual): a vehicle on top of it does nothing until the Detonate button (a switchWeapon on the primary slot) at tick 200. Killed: a vehicle 55 away (outside 40, inside the blast) dies of the blast. All three vehicles have 100 hit points and cannot shoot.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "trapP",
+      "template": "fxg.TrapA",
+      "owner": "gla",
+      "pos": [
+        400,
+        100
+      ]
+    },
+    {
+      "ref": "brickP",
+      "template": "fxg.Brick",
+      "owner": "usa",
+      "pos": [
+        430,
+        100
+      ]
+    },
+    {
+      "ref": "trapM",
+      "template": "fxg.TrapStrict",
+      "owner": "gla",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "brickM",
+      "template": "fxg.Brick",
+      "owner": "usa",
+      "pos": [
+        402,
+        300
+      ]
+    },
+    {
+      "ref": "trapK",
+      "template": "fxg.TrapA",
+      "owner": "gla",
+      "pos": [
+        700,
+        500
+      ]
+    },
+    {
+      "ref": "brickK",
+      "template": "fxg.Brick",
+      "owner": "usa",
+      "pos": [
+        755,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "trapK"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "gla",
+      "type": "switchWeapon",
+      "objects": [
+        "trapM"
+      ],
+      "slot": "primary"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 1,
+      "where": {
+        "victim": "trapP"
+      }
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TrapA",
+      "player": "gla",
+      "count": 1,
+      "atTick": 40
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TrapA",
+      "player": "gla",
+      "count": 0,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TrapStrict",
+      "player": "gla",
+      "count": 1,
+      "atTick": 190
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TrapStrict",
+      "player": "gla",
+      "count": 0,
+      "atTick": 230
+    },
+    {
+      "check": "alive",
+      "ref": "brickP",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "brickM",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "brickK",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5421d5aa",
+      "2fc72733",
+      "b5258655",
+      "9a808b6f",
+      "26ba5945",
+      "5947a751",
+      "a3f2a539",
+      "7d5ae097",
+      "f03c1444",
+      "2b7b13ca"
+    ]
+  }
+}

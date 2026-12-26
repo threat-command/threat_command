@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-toxin-truck",
+  "description": "spawnAfterCooldown (EA FireOCLAfterWeaponCooldownUpdate). BASIS: the truck's secondary weapon fires every 3 ticks (100 ms); MinShotsToCreateOCL is 4, OCLLifetimePerSecond 10,000 ms of life per second fired. It sprays from tick 3 and is stopped at tick 62: 20 shots in 60 ticks = 2 seconds, so the puddle lives 20 seconds = 600 ticks. It appears a few ticks after the stop (once the weapon could have fired again), so it exists at tick 120 and 640, and is gone by tick 690 (it was made by tick 70 and dies at 670 at the latest).",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truck",
+      "template": "fxgb.ToxinTruck",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "victim",
+      "template": "fxgb.Victim",
+      "owner": "usa",
+      "pos": [
+        150,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "attackObject",
+      "objects": [
+        "truck"
+      ],
+      "target": "victim"
+    },
+    {
+      "tick": 62,
+      "player": "gla",
+      "type": "stop",
+      "objects": [
+        "truck"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 720
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxgb.PoisonField",
+      "player": "gla",
+      "count": 0,
+      "atTick": 60
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.PoisonField",
+      "player": "gla",
+      "count": 1,
+      "atTick": 120
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.PoisonField",
+      "player": "gla",
+      "count": 1,
+      "atTick": 640
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.PoisonField",
+      "player": "gla",
+      "count": 0,
+      "atTick": 690
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "count": 1,
+      "where": {
+        "template": "fxgb.PoisonField"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a688b1d2",
+      "5867bab8",
+      "dd25b7d8",
+      "5e18d328",
+      "bddcf539",
+      "fa2ffeee",
+      "d45d3fb7",
+      "92f7b604",
+      "83d514d0",
+      "d733601a",
+      "5807d068",
+      "8f4bc104",
+      "dc2da09a",
+      "3ebea545",
+      "e4b28686",
+      "ef71b750",
+      "d6e7c7be",
+      "f11a53d2",
+      "772610c4",
+      "bb3b35ff",
+      "06d28307",
+      "5c9ccf18",
+      "5fc30766",
+      "9a2dd4b1"
+    ]
+  }
+}

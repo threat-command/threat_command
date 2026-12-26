@@ -1,0 +1,183 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-booby-trap",
+  "description": "A Rebel traps a civilian building and an enemy Ranger entering it sets the trap off (Object::checkAndDetonateBoobyTrap, OpenContain::addToContain). BASIS: the button needs the player upgrade Upgrade_GLAInfantryRebelBoobyTrapAttack (given at tick 2) and its power unpauses with a reload of ReloadTime 7,500 ms = 225 ticks (specialPowerReady at tick 227); the order at tick 260 plants BoobyTrap (a sticky bomb, status boobyTrapped on the neutral CivilianBunker01) after a walk. The Ranger (usa, 180 health) is ordered in at tick 450. The trap is a geometry blast (BoobyTrapDetonationWeapon: 200 within the bunker's bounding radius + 5, 50 within radius + 15; the box 20 x 16 has radius 25.6, so 200 inside 30.6 of its centre and 50 inside 40.6, explosion against the Ranger's HumanArmor 100 %). The bunker takes the 200 (it stands on the bomb) and the Ranger the 50 (it enters from beyond 30.6): one boobyTrapDetonated, target the bunker, victim the Ranger, and 130 of its 180 health are left at that moment. The Rebel that planted it stands in the outer ring too and takes 50 (the weapon hurts allies).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "zh.FactionCivilian",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hut",
+      "template": "zh.CivilianBunker01",
+      "owner": "civ",
+      "pos": [
+        800,
+        800
+      ]
+    },
+    {
+      "ref": "rebel",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        700,
+        800
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        760,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "rebel"
+      ],
+      "upgrade": "zh.Upgrade_GLAInfantryRebelBoobyTrapAttack",
+      "on": true
+    },
+    {
+      "tick": 260,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "rebel"
+      ],
+      "power": "zh.SpecialAbilityBoobyTrap",
+      "target": "hut"
+    },
+    {
+      "tick": 450,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "hut"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerReady",
+      "where": {
+        "power": "zh.SpecialAbilityBoobyTrap"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "boobyTrapDetonated",
+      "where": {
+        "target": "hut",
+        "victim": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "hut",
+        "damageType": "explosion",
+        "amount": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ranger",
+        "damageType": "explosion",
+        "amount": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "rebel",
+        "damageType": "explosion",
+        "amount": 50
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "56ff1e53",
+      "2250d137",
+      "a7693fac",
+      "2b179ca2",
+      "fced739b",
+      "399152ee",
+      "c02b2b8c",
+      "adaacb6b",
+      "7269808b",
+      "2ccf578f",
+      "3c37d12b",
+      "e33ce9c0",
+      "492ed7e4",
+      "85becc26",
+      "8a054daf",
+      "80b80a44",
+      "e51c0380",
+      "4cce5636",
+      "44a0a9c4",
+      "bff4ba02",
+      "23e850fe",
+      "2cb86ab3",
+      "73204a70"
+    ]
+  }
+}

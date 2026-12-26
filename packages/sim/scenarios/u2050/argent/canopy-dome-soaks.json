@@ -1,0 +1,227 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.canopy-dome-soaks",
+  "description": "U2 (solar.io, 2026-12-12: the Hardlight general adds the Canopy): the Canopy's hard-light dome takes the fire aimed at friends under it. Player a's Canopy stands at (400,300) with an Anvil of its own 60 east of it, under the dome (radius 110); a second Anvil stands 400 away at (800,300), under no dome. Player b has two Sabres at each Anvil, 80 north of it, and all four fire on their Anvil from tick 5. BASIS (docs/components/dome-shield.md): a domeShield soaks the armoured amount of every weapon hit an enemy aims at a unit of its side inside the radius out of one shared pool of 600, so the covered Anvil takes nothing while the pool lasts (1010 of 1010) and the uncovered one the same fire in full (740 of 1010); the Canopy's pool has paid the 270 the covered Anvil would have taken (330 of 600). Fails when the Canopy has no dome (the covered Anvil takes what the other does and the pool reads 0). Events: the dome tells each tick's soaked fire as one domeSoaked (6 in all, 45 points each, the first at tick 18, the next at 20) and neither breaks nor comes back. Timing re-measured on the generals track after main 9ab0d8733 (turreted vehicles fire while they move): the Sabres open fire 4 ticks earlier than before; the amounts, the pools and the healths are unchanged.",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "canopy",
+      "template": "u2050.Canopy",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "covered",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        460,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "open",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shooterC1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        460,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shooterC2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        440,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shooterO1",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        800,
+        220
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shooterO2",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        780,
+        220
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "shooterC1"
+      ],
+      "target": "covered"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "shooterC2"
+      ],
+      "target": "covered"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "shooterO1"
+      ],
+      "target": "open"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "shooterO2"
+      ],
+      "target": "open"
+    }
+  ],
+  "run": {
+    "maxTicks": 150
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "covered",
+      "field": "health",
+      "atTick": 150,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "open",
+      "field": "health",
+      "atTick": 150,
+      "min": 740,
+      "max": 740
+    },
+    {
+      "check": "object",
+      "ref": "canopy",
+      "field": "shield",
+      "atTick": 150,
+      "min": 330,
+      "max": 330
+    },
+    {
+      "check": "event",
+      "type": "domeSoaked",
+      "count": 6,
+      "where": {
+        "dome": "canopy"
+      }
+    },
+    {
+      "check": "event",
+      "type": "domeSoaked",
+      "count": 1,
+      "minTick": 18,
+      "maxTick": 18,
+      "where": {
+        "dome": "canopy",
+        "amount": 45
+      }
+    },
+    {
+      "check": "event",
+      "type": "domeSoaked",
+      "count": 1,
+      "minTick": 20,
+      "maxTick": 20,
+      "where": {
+        "dome": "canopy",
+        "amount": 45
+      }
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "domeRestored",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5b4f7753",
+      "9af9ae8c",
+      "074e1a3f",
+      "d9579a31",
+      "70ffc883"
+    ]
+  }
+}

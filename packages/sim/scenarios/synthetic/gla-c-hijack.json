@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-hijack",
+  "description": "A Hijacker takes an enemy vehicle and is put back on the ground alive when it dies (docs/components/hijack.md; EA ConvertToHijackedVehicleCrateCollide.cpp, HijackerUpdate.cpp). BASIS: the Hijacker (gla) walks 100 to the USA jeep (a vehicle with an eject-pilot die module); on contact (within 150 ticks at 30 units a second) the jeep is gla's (one hijacked event) and the Hijacker is hidden inside but alive. At tick 300 the jeep is killed: the Hijacker is alive again, within 20 of where the jeep stood. A USA tank, which cannot eject a pilot, is taken by the second Hijacker, who is used up (the vehicle is gla's, the Hijacker dead).",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hij",
+      "template": "fxgc.Hijacker",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "jeep",
+      "template": "fxgc.Jeep",
+      "owner": "usa",
+      "pos": [
+        200,
+        100
+      ]
+    },
+    {
+      "ref": "hij2",
+      "template": "fxgc.Hijacker",
+      "owner": "gla",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fx.Tank",
+      "owner": "usa",
+      "pos": [
+        200,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "hij"
+      ],
+      "target": "jeep",
+      "kind": "hijack"
+    },
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "hij2"
+      ],
+      "target": "tank",
+      "kind": "hijack"
+    },
+    {
+      "tick": 300,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "jeep"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 340
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "jeep",
+      "is": "gla",
+      "atTick": 250
+    },
+    {
+      "check": "owner",
+      "ref": "tank",
+      "is": "gla"
+    },
+    {
+      "check": "event",
+      "type": "hijacked",
+      "count": 2
+    },
+    {
+      "check": "alive",
+      "ref": "hij",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "hij2",
+      "is": false
+    },
+    {
+      "check": "position",
+      "ref": "hij",
+      "near": [
+        250,
+        100
+      ],
+      "within": 120
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fc5c9191",
+      "83064696",
+      "30dd0bbf",
+      "61fdb06a",
+      "4309f98c",
+      "17de4094",
+      "0ee94c96",
+      "7708daad",
+      "caa80556",
+      "ba775aa5",
+      "73a99207"
+    ]
+  }
+}

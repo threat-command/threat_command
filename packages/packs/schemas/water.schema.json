@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.water/0: water settings (skin pack)",
+  "type": "object",
+  "required": [
+    "schema",
+    "sets",
+    "transparency"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.water/0"
+    },
+    "sets": {
+      "type": "object",
+      "required": [
+        "morning",
+        "afternoon",
+        "evening",
+        "night"
+      ],
+      "properties": {
+        "morning": {
+          "type": "object",
+          "required": [
+            "skyTexture",
+            "waterTexture",
+            "diffuse",
+            "transparentDiffuse",
+            "vertexColors",
+            "scrollPerMs",
+            "skyTexelsPerUnit",
+            "repeatCount"
+          ],
+          "properties": {
+            "skyTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "waterTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "transparentDiffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "vertexColors": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scrollPerMs": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "skyTexelsPerUnit": {
+              "type": "number"
+            },
+            "repeatCount": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "afternoon": {
+          "type": "object",
+          "required": [
+            "skyTexture",
+            "waterTexture",
+            "diffuse",
+            "transparentDiffuse",
+            "vertexColors",
+            "scrollPerMs",
+            "skyTexelsPerUnit",
+            "repeatCount"
+          ],
+          "properties": {
+            "skyTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "waterTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "transparentDiffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "vertexColors": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scrollPerMs": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "skyTexelsPerUnit": {
+              "type": "number"
+            },
+            "repeatCount": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "evening": {
+          "type": "object",
+          "required": [
+            "skyTexture",
+            "waterTexture",
+            "diffuse",
+            "transparentDiffuse",
+            "vertexColors",
+            "scrollPerMs",
+            "skyTexelsPerUnit",
+            "repeatCount"
+          ],
+          "properties": {
+            "skyTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "waterTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "transparentDiffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "vertexColors": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scrollPerMs": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "skyTexelsPerUnit": {
+              "type": "number"
+            },
+            "repeatCount": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "night": {
+          "type": "object",
+          "required": [
+            "skyTexture",
+            "waterTexture",
+            "diffuse",
+            "transparentDiffuse",
+            "vertexColors",
+            "scrollPerMs",
+            "skyTexelsPerUnit",
+            "repeatCount"
+          ],
+          "properties": {
+            "skyTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "waterTexture": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "x-pack-path": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "diffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "transparentDiffuse": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "vertexColors": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "items": false,
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scrollPerMs": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "skyTexelsPerUnit": {
+              "type": "number"
+            },
+            "repeatCount": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "transparency": {
+      "type": "object",
+      "required": [
+        "minOpacity",
+        "transparentDepth",
+        "standingColor",
+        "standingTexture",
+        "additive",
+        "radarColor"
+      ],
+      "properties": {
+        "minOpacity": {
+          "type": "number"
+        },
+        "transparentDepth": {
+          "type": "number"
+        },
+        "standingColor": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "standingTexture": {
+          "anyOf": [
+            {
+              "type": "string",
+              "x-pack-path": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "additive": {
+          "type": "boolean"
+        },
+        "radarColor": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

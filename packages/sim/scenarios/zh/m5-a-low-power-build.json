@@ -1,0 +1,240 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-a-low-power-build",
+  "description": "WP-A power penalty and brown-out on the stock ruleset (needs gen.rules/2). USA: a power plant (5), a war factory (-1), a supply center (-1), a strategy center (-2) and a Patriot (-3): 5 against 7. A Battle Master parked 200 from the Patriot (inside its 225 missile range, outside the tank's 150). BASIS (stock INI): brown-out from tick 1; the Patriot is disabled underpowered and does not shoot (the tank keeps its 400 hit points for 300 ticks); a Ranger (5 s) takes trunc(fround(150 / fround(5/7))) = 210 frames (float64 gives 209), so productionStarted to unitProduced is 209 ticks; at tick 300 a second plant completes (10 against 7): no brown-out and the Patriot fires.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ],
+      "money": 1000
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "wf",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        200,
+        600
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "zh.AmericaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "strat",
+      "template": "zh.AmericaStrategyCenter",
+      "owner": "usa",
+      "pos": [
+        400,
+        800
+      ]
+    },
+    {
+      "ref": "pat",
+      "template": "zh.AmericaPatriotBattery",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        200
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "plant2",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        400,
+        200
+      ],
+      "complete": false,
+      "constructionPercent": 60
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "bar"
+      ],
+      "template": "zh.AmericaInfantryRanger"
+    },
+    {
+      "tick": 300,
+      "player": "usa",
+      "type": "debug.complete",
+      "objects": [
+        "plant2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 5,
+      "atTick": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyConsumption",
+      "is": 7,
+      "atTick": 1
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": true,
+      "atTick": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe",
+      "field": "health",
+      "is": 400,
+      "atTick": 300
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "unitProduced"
+      },
+      "min": 209,
+      "max": 209
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 301
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 301
+    },
+    {
+      "check": "object",
+      "ref": "pat",
+      "field": "disabled",
+      "is": false,
+      "atTick": 301
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pat"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8620acf9",
+      "190bee60",
+      "80a6131f",
+      "4179791c",
+      "5f80edf0",
+      "ecc1c2b3",
+      "a19fc0e6",
+      "e5f38643",
+      "c776f798",
+      "ffe83c10",
+      "c3608071",
+      "0a7934e3",
+      "156f2532",
+      "82fdca6e",
+      "8266bf01",
+      "105a77d6",
+      "81339031",
+      "a1c01655",
+      "2894ec42",
+      "ec5d9bd6",
+      "c9d4641d",
+      "d3007f39",
+      "6a982b00"
+    ]
+  }
+}

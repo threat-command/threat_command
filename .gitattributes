@@ -1,0 +1,17 @@
+# Line endings (docs/plans/release-prep.md section 5). Text files are LF in the repo and in every checkout: Git for Windows defaults to
+# core.autocrlf=true, which would otherwise rewrite them with CRLF and break the files that are pinned by hash (the SHA256SUMS of the vendored
+# decoders, content hashes, hash-pinned scenarios, saves).
+* text=auto eol=lf
+
+# Binary: never converted, never diffed as text.
+*.ogg -text
+*.webp -text
+*.png -text
+*.glb -text
+*.wasm -text
+*.woff2 -text
+*.hdr -text
+# A save is a hash-checked byte stream.
+*.tcsave -text
+# docs/zero-hour-roster.csv is CRLF (CSV); kept byte for byte.
+*.csv -text

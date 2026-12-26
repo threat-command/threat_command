@@ -1,0 +1,163 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-salvage",
+  "description": "SalvageCrateCollide on the stock SalvageCrate (PickupScience SCIENCE_GLA, WeaponChance 100 %). BASIS: a Technical is a weapon salvager and not an armour salvager: its first two pickups give WEAPONSET_CRATEUPGRADE_ONE then TWO (100 %, no random draw), never money first (mutation 7). The Technical (2 a tick) reaches each crate 50 ticks after its order.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "tech",
+      "template": "zh.GLAVehicleTechnical",
+      "owner": "gla",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "c1",
+      "template": "zh.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        200,
+        500
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "zh.SalvageCrate",
+      "owner": "wild",
+      "pos": [
+        300,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tech"
+      ],
+      "to": [
+        200,
+        500
+      ]
+    },
+    {
+      "tick": 80,
+      "player": "gla",
+      "type": "move",
+      "objects": [
+        "tech"
+      ],
+      "to": [
+        300,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "setFlag",
+      "ref": "tech",
+      "set": "weapon",
+      "flag": "crateUpgradeOne",
+      "is": false,
+      "atTick": 20
+    },
+    {
+      "check": "setFlag",
+      "ref": "tech",
+      "set": "weapon",
+      "flag": "crateUpgradeOne",
+      "is": true,
+      "atTick": 79
+    },
+    {
+      "check": "setFlag",
+      "ref": "tech",
+      "set": "weapon",
+      "flag": "crateUpgradeTwo",
+      "is": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "salvaged",
+      "count": 2,
+      "where": {
+        "kind": "weapon"
+      }
+    },
+    {
+      "check": "event",
+      "type": "salvaged",
+      "count": 0,
+      "where": {
+        "kind": "money"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "60dd00ca",
+      "8b597ada",
+      "c190ccb1",
+      "bea410ee",
+      "1aca9d68",
+      "2fd5cdb8"
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-cost-base",
+  "description": "The base twin of m7-cost-overlay: fx.Tank costs 800. BASIS (fixture values, typed by hand, the production arithmetic of m5-a-factory-rally): the USA has 1,700 money, a completed war factory and a power plant (production 5 against the factory's 1: full power); six tanks are ordered at tick 1 and each entry is paid when it is queued, so the number that queues is floor(1700 / cost) and the rest are refused cannotAfford. A tank takes 10 s = 300 frames, then the door opens for 2000 ms = 60 ticks: the first tank exists on tick 361 (productionStarted to unitProduced is 360 ticks) and each next one 361 ticks later (722, 1083, 1444, 1805). At 800 each, floor(1700 / 800) = 2 tanks queue (1,600 withdrawn, 100 left) and the order for six is refused (cannotAfford) from the third tank on; the two tanks exist on ticks 361 and 722, and there are 2 at the end of the run (tick 1850).",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 1700
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        500,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "fx.Tank",
+      "count": 6
+    }
+  ],
+  "run": {
+    "maxTicks": 1850
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c8fa7437",
+      "0d5e5d2a",
+      "5cde2dac",
+      "affc76aa",
+      "982a3905",
+      "c60916d4",
+      "48904785",
+      "ff36733a",
+      "5cedbc0c",
+      "3090e1a6",
+      "a6d52dec",
+      "d3fdf70f",
+      "d67f6077",
+      "09510413",
+      "787af7e7",
+      "d901d24a",
+      "22d63e60",
+      "e377b95c",
+      "30d3795f",
+      "f6e006f5",
+      "849ccd9a",
+      "d6d813c4",
+      "3a09fb81",
+      "112e1094",
+      "d08554a9",
+      "608b5c33",
+      "53cf1089",
+      "4adf0528",
+      "4f3ba60f",
+      "c48cf332",
+      "4943cc53",
+      "950b72fb",
+      "b274377b",
+      "a9a1554f",
+      "4acff387",
+      "c8476349",
+      "d99b0afe",
+      "82e051c0",
+      "8a795165",
+      "9479a76b",
+      "1300a19c",
+      "f8040cff",
+      "37d1c1a4",
+      "570e9e66",
+      "ed4a6275",
+      "f7c751a7",
+      "db120ad6",
+      "77a52984",
+      "4b4e3c32",
+      "3a5d0d35",
+      "ec43fccb",
+      "89ff398f",
+      "bf094625",
+      "ce574be6",
+      "897fb97c",
+      "638482ed",
+      "0f9647cc",
+      "2453f634",
+      "aad4fea6",
+      "82903d1c",
+      "d97af0ba"
+    ]
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 100,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 1,
+      "max": 1,
+      "atTick": 361
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 2,
+      "max": 2,
+      "atTick": 722
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 2,
+      "max": 2
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 2
+    }
+  ]
+}

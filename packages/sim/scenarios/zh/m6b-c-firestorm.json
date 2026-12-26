@@ -1,0 +1,179 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-firestorm",
+  "description": "A real FirestormSmall (FirestormDynamicGeometryInfoUpdate: InitialDelay 800 ms = 24 ticks, radius 1 growing to 90 over TransitionTime 3,000 ms = 90 ticks and back (ReverseAtTransitionTime), DelayBetweenDamageFrames 500 ms = 15 ticks, DamageAmount 100 flame; LifetimeUpdate 6,000 ms = 180 ticks) is placed at (400, 400) with a China Battle Master (a 13 x 9 box: bounding circle sqrt(169 + 81) = 15.8; TankArmor takes FLAME at 25 percent: a scan deals 25) 70 away. INDEPENDENT BASIS (DynamicGeometryInfoUpdate.cpp 100-150, FirestormDynamicGeometryInfoUpdate.cpp 100-266): the countdown starts at 24 and the update that takes it to 0 is the first: it sets the radius to the initial 1 and, as the last damage frame is 0, scans at once (tick 24); after that a scan every 15 ticks: 24, 39, 54, 69, 84, 99, 114, 129, 144, 159, 174. The radius at the update j ticks after the start (tick 24 + j) is 1 + 89 j / 90 while it grows (to 90 at j = 90, tick 114; the update after it, j = 91, turns round and is still 90) and 90 - 89 (j - 91) / 90 on the way back. A scan reaches an object whose bounding circle edge is within the radius of the centre: the Battle Master's is 70 - 15.8 = 54.2 away, so the scans at 69 (radius 45.5) and 159 (46.5) miss, and 84 (60.3), 99 (75.2), 114 (90), 129 (76.2) and 144 (61.3) hit: five hits of 25 (the tank also catches fire, FlammableUpdate, whose own burn damage is a different amount). The firestorm itself is destroyed by its lifetime at tick 180.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fire",
+      "template": "zh.FirestormSmall",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        470,
+        400
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "damageType": "flame",
+        "amount": 25
+      },
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 84
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 99
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 114
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 129
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 144
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 69
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "tank",
+        "source": "fire",
+        "amount": 25,
+        "tick": 159
+      },
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.FirestormSmall",
+      "min": 1,
+      "max": 1,
+      "atTick": 170
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.FirestormSmall",
+      "min": 0,
+      "max": 0,
+      "atTick": 190
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f5301589",
+      "bbe4e146",
+      "69781332",
+      "60c20227",
+      "ed16ff61",
+      "defb3601"
+    ]
+  }
+}

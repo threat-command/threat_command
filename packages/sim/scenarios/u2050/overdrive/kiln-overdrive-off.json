@@ -1,0 +1,168 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.overdrive-off",
+  "description": "Kiln Overdrive, switched off in time (docs/plans/2050-long-term-income.md section 3.2): the same furnace and Blockhouse, on at tick 100 and off at tick 400. Nine payments land first (ticks 130 to 370: 144 money, 45 heat); the tenth would fall on tick 400, but the press comes first, so the pay stops at 144. The furnace cools 2.5 a second once a second has passed since the last feed (tick 400): 44.92 at tick 400 after its first cooling update, 19.92 at tick 700, and 0 by tick 1000 (never below 0). Nothing burns: both health values stay at full. Fails when the toggle does not turn off (the money check) or when heat does not cool (the heat checks).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_Overdrive"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Blockhouse",
+      "owner": "k",
+      "pos": [
+        545,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 400,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "k",
+      "is": 144,
+      "atTick": 400
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 144,
+      "atTick": 1000
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 44.91,
+      "max": 44.93,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 19.91,
+      "max": 19.93,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "heat",
+      "min": 0,
+      "max": 0,
+      "atTick": 1000
+    },
+    {
+      "check": "object",
+      "ref": "f",
+      "field": "health",
+      "min": 899.99,
+      "max": 900.01,
+      "atTick": 1000
+    },
+    {
+      "check": "object",
+      "ref": "b",
+      "field": "health",
+      "min": 849.99,
+      "max": 850.01,
+      "atTick": 1000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cf9fb433",
+      "d8ea52ce",
+      "298b764c",
+      "155809bd",
+      "9765427c",
+      "93435b98",
+      "47767c63",
+      "471f5c71",
+      "cf84c6cd",
+      "1ed25401",
+      "2decbc38",
+      "ee56ce0b",
+      "5df70cfd",
+      "5b993ca7",
+      "26fc10b0",
+      "e18192f1",
+      "46e730cf",
+      "196d8e3f",
+      "b2d57ec7",
+      "7f8762b8",
+      "42add1ea",
+      "37d05dbd",
+      "e85c7009",
+      "77f696de",
+      "d845ffce",
+      "e076d643",
+      "38f34edf",
+      "033fd637",
+      "81b926a2",
+      "db5f6aef",
+      "b7131f82",
+      "670d097b",
+      "45337e78"
+    ]
+  }
+}

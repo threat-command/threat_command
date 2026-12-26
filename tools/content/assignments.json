@@ -1,0 +1,745 @@
+{
+  "schema": "gen.assignments/0",
+  "draft": true,
+  "note": "`abilities` (per faction, entry slug, the document's exact ability line) maps prose to a template of archetypes/abilities.json (`{use, with?, upgrade?, id?}`), `{covered: reason}` (already true) or `{defer: reason}`; a line with no entry stays in the draft report as unmapped. `armor`, `energy`, `upgrades`, `powers` and `promotions` are described in docs/formats/content-toolchain.md. `locomotor` (per faction) names the running gear where the faction document's wording (eight-wheel truck, tracked hull, hover drone) is not the archetype's default; `transport` gives a carrier the brief describes its capacity in infantry, whether riders fire from inside and how fast it heals them; `weapon` names the primary weapon where the brief's is not the archetype's (a truck bomb, a rocket salvo, a laser; null: a jammer with no gun; 2050 visual review rank 16). Which archetype each entry of a faction document is built from, and which of the faction's structures play the engine roles (headquarters, power, ...). A choice of archetype is a reading of the entry's role text, not design: the content owner changes a line here to change what an entry is. Slugs are those of docs/skins/2050/<faction>.json.",
+  "upgradeTiers": { "kit": { "money": 400, "buildTimeSec": 20 }, "line": { "money": 850, "buildTimeSec": 35 }, "doctrine": { "money": 1600, "buildTimeSec": 60 } },
+  "turretClasses": { "heavy": { "turnRateDegPerSec": 120 }, "medium": { "turnRateDegPerSec": 180 }, "light": { "turnRateDegPerSec": 240 } },
+  "modes": [
+    { "key": "defensive", "name": "Mode Defensive", "label": "Defensive", "desc": "Chosen in the lobby and hidden from opponents. Defensive players get better base defences; the faction data hangs the bonus on this upgrade." },
+    { "key": "aggressive", "name": "Mode Aggressive", "label": "Aggressive", "desc": "Chosen in the lobby and hidden from opponents. Aggressive players get a unit or asset to take into battle; the faction data hangs the bonus on this upgrade." }
+  ],
+  "factions": {
+    "argent": {
+      "roles": { "hq": "command-hub", "power": "fusion-plant", "infantry": "muster-point", "vehicles": "foundry", "air": "flight-deck", "supply": "depot", "tech": "ops-center" },
+      "builder": "mason", "harvester": "ferry", "baseDefense": "interceptor",
+      "ranks": [
+        { "skillPointsNeeded": 0, "sciencePurchasePointsGranted": 0 },
+        { "skillPointsNeeded": 80, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 260, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 580, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1200, "sciencePurchasePointsGranted": 1 }
+      ],
+      "locomotor": { "longbow": "wheelsSlow", "hush": "treads", "kite": "recon", "sabre": "treadsFast" },
+      "transport": { "dart": { "slots": 3, "fire": true }, "mender": { "slots": 3, "heal": 6 } },
+      "turret": { "sabre": { "class": "medium", "pitch": true }, "vigil": { "class": "heavy", "pitch": true }, "dart": { "class": "light", "pitch": false }, "lumen": { "class": "medium", "pitch": true }, "stratos": { "class": "light", "pitch": true } },
+      "weapon": { "warden": "smartCarbine", "lancer": "smartMissile", "wraith": "wraithRifle", "sabre": "coilgun", "vigil": "vigilCannon", "dart": "dartGun", "shade": "shadeStrike", "comet": "cometBomb", "lumen": "aaLaser", "hush": null, "canopy": null, "conductor": "droneGun", "rookery": "carrierGun", "longbow": "missileArtillery", "needle": "needleRifle", "mantis": "heliCannon", "shrike": "shrikeMissile", "interceptor": "capacitorMissile", "rail-battery": "railBattery", "command-hub": "tapCannon", "forward-relay": "arcGun", "stratos": "stratosGun" },
+      "powered": ["interceptor", "rail-battery", "orbital-lance"],
+      "machine": ["kite", "shrike", "talon", "stratos"],
+      "energy": { "interceptor": { "production": -1, "bonus": 0 }, "rail-battery": { "production": -2, "bonus": 0 } },
+      "abilities": {
+        "forward-relay": {
+          "Only Netrunner commanders can build it": { "covered": "tools/content/generals.json: the Netrunner general adds it (its { upgrade } prerequisite and the Foundry bar swap)" },
+          "Detects stealthed units in a wide radius": { "use": "detector", "id": "Detector", "with": { "detectionRange": 400 } },
+          "Repairs nearby vehicles and infantry": { "use": "healAura", "id": "HealAura" },
+          "Mesh anchor: always projects the Mesh around itself, wherever it stands": { "use": "mesh", "id": "Mesh", "with": { "anchor": "u2050.ForwardRelay" } },
+          "Point defence: shoots down incoming missiles and shells": { "use": "pointDefense", "id": "PointDefense" },
+          "Arc gun against infantry and drones": { "covered": "the weapon map: forward-relay fires the arc gun" }
+        },
+        "cipher": {
+          "Hacks from inside the Command Hub": { "use": "hackerKind", "id": "Hacker" },
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Clears enemy Taps from your buildings it stands beside or inside": { "covered": "the Tap component of the hacker: any hacker of the owner flushes enemy Taps, with no upgrade" },
+          "Taps an enemy structure: goes inside and stays; the Command Hub shells that structure about every 10 s while the Tap lives": { "use": "tap", "id": "Tap", "with": { "effect": "shell", "periodTicks": 300, "radius": 80 } },
+          "Unarmed": { "covered": "archetype infantry.support has no weapon" }
+        },
+        "warden": {
+          "Garrisons buildings and rides in transports": { "covered": "kind garrisoner admits it to the garrison variants of the neutral town buildings (tools/content/garrisons.json); the transport map admits any infantry" },
+          "Captures neutral buildings": { "use": "captureBuilding", "id": "Capture" },
+          "Brace: kneels behind a hard-light shield that stops direct fire from the front, and cannot move while braced": { "use": "brace", "id": "Brace" }
+        },
+        "wraith": {
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Blink: teleports to a visible, standable point within 200, over walls and cliffs": { "use": "blink", "id": "Blink" },
+          "Override: an enemy defence within 180 is the Wraith's for 20 seconds and fires on its owner": { "use": "override", "id": "Override" }
+        },
+        "needle": {
+          "One-shot kill on infantry at very long range": { "covered": "weapon map: needleRifle (sniper damage above any infantry health, range above the sniper)" },
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Rail round pierces up to 3 infantry in a line": { "use": "pierce", "id": "Pierce" },
+          "Each shot also kills one occupant of an enemy garrisoned building, leaving the building unharmed": { "use": "garrisonShot", "id": "GarrisonShot" }
+        },
+        "dart": {
+          "Carries 3 infantry; passengers fire from inside": { "covered": "transport map: 3 slots, riders fire from inside" },
+          "Sensor Stake: drops a Mesh node for 20 seconds where it stands": { "covered": "the power row Sensor Stake: an eye object with a Mesh aura and a lifetime, hosted on the Dart" },
+          "Tungsten Rounds (upgrade): a heavier gun, much harder on infantry and some use against tanks": { "use": "dartRounds", "upgrade": "Tungsten Rounds", "id": "Rounds" }
+        },
+        "mender": {
+          "Heals nearby friendly units and the infantry carried inside (carries 3)": { "use": "healAura", "id": "HealAura" },
+          "Recall: puts the carried infantry out at the exit of the nearest own Muster Point": { "use": "recall", "id": "Recall" }
+        },
+        "kite": {
+          "Stealthed while stationary": { "use": "stealthStationary", "id": "Stealth" },
+          "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub or of a Relay Pylon that is itself joined to the Mesh (one hop past the last pylon, never through another Kite)": { "use": "meshSensor", "id": "Mesh" }
+        },
+        "ferry": {
+          "Harvests supplies and flies them to the Depot": { "covered": "archetype aircraft.harvester: the supply AI (ai.supplyTruck) on a hovering aircraft; Logistics AI adds its boost to the same AI" }
+        },
+        "drop-pad": {
+          "Exchange: every 10 seconds pays 10 money for each point of the owner's spare power, counting at most 13 points, once for all of the owner's Drop Pads, and nothing while it is disabled": { "use": "exchange", "id": "Exchange" }
+        },
+        "shade": {
+          "Stealthed unless firing": { "use": "stealthUnlessFiring", "id": "Stealth" },
+          "Its strike releases 4 loitering munitions. Each hovers up to 20 s, then dives on the nearest visible enemy ground unit within 150, or vanishes with no blast": { "use": "loiterSwarm", "id": "Loiter" }
+        },
+        "rail-battery": {
+          "Long-range artillery": { "covered": "weapon map: railBattery (a railgun that hits at once, range 450)" },
+          "Its round pierces up to 4 ground units in a line": { "use": "pierce", "id": "Pierce", "with": { "count": 4, "length": 300, "width": 12, "kinds": ["infantry", "vehicle"] } }
+        },
+        "lancer": {
+          "Smart missiles hit ground vehicles and aircraft": { "covered": "weapon launcher targets ground and airborne vehicles" },
+          "Overwatch: fires only at aircraft and vehicles while on, its first shot after 3 seconds without firing does double damage, and any order turns it off": { "use": "overwatch", "id": "Overwatch" }
+        },
+        "conductor": {
+          "Keeps 4 attack drones alive, rebuilding one every 10 seconds": { "use": "drones", "id": "Drones", "upgrade": "Swarm Expansion", "with": { "spawnCountUpgrades": [ { "upgrade": "$upgrade", "add": 2 } ] } },
+          "Drones follow him, guard him and attack his target": { "covered": "the support.drone archetypes carry slaved: every Swarm Drone follows, guards and attacks for its master" },
+          "Drones drop when he dies": { "covered": "spawn.spawnedRequireSpawner of the Drones ability: the slaves die with the master" },
+          "Drones attack only inside the Mesh and fly back to him outside it": { "covered": "archetype support.drone.gun: its slaved component sets attackWithinAura (drones/index.ts)" },
+          "Swarm Expansion upgrade": { "covered": "the upgrade row Swarm Expansion (bought at the Muster Point; the Drones line above lists it in spawnCountUpgrades)" }
+        },
+        "rookery": {
+          "Launches 4 attack drones from its bay, rebuilding one every 8 seconds": { "use": "drones", "id": "Drones", "with": { "spawnReplaceDelayMs": 8000 } },
+          "Drones follow it, guard it and attack its target": { "covered": "the support.drone archetypes carry slaved: every Swarm Drone follows, guards and attacks for its master; the carrier's own gun picks the target" },
+          "Drones attack only inside the Mesh and fly back to it outside it": { "covered": "archetype support.drone.gun: its slaved component sets attackWithinAura (drones/index.ts)" },
+          "Drones drop when it is destroyed": { "covered": "spawn.spawnedRequireSpawner of the Drones ability: the slaves die with the master" }
+        },
+        "mason": {
+          "Builds and repairs structures": { "covered": "archetype vehicle.dozer" }
+        },
+        "sabre": {
+          "Aegis: a shield of 150 absorbs weapon damage before health and recharges 50 a second after 6 seconds out of fire": { "use": "aegis", "id": "Aegis" }
+        },
+        "longbow": {
+          "Very long range attack on ground targets": { "covered": "weapon map: missileArtillery" },
+          "Munitions can be shot down by point-defence": { "defer": "G1: the 2050 weapons hit instantly, so no munition is an object a point-defence laser can shoot (docs/plans/2050-abilities.md section 5); inert until the munitions are projectile objects" }
+        },
+        "vigil": {
+          "Projector: a hard-light wall 30 ahead for 15 seconds that blocks movement and shells": { "use": "projectorPointDefense", "id": "Projector" }
+        },
+        "canopy": {
+          "Dome: a hard-light dome over the unit and the friends within 110 soaks the weapon damage enemies aim at them out of a shared pool of 600 (recharging 60 a second after 5 seconds out of fire) and stops every missile and shell that enters it, each costing the pool 60": { "use": "domeShield", "id": "Dome" }
+        },
+        "lumen": {
+          "Twin anti-air lasers": { "covered": "weapon map: aaLaser (a laser that hits aircraft only; the designator takes the ground role)" },
+          "Beam chains to up to 3 aircraft within 120 of the last one hit, at 100, 75 and 50% damage": { "use": "chain", "id": "Chain" },
+          "Point defence: while no enemy aircraft is within 230 it shoots down shells, rockets and missiles aimed at itself or a friend within 230; it engages drones either way": { "use": "lumenPointDefense", "id": "ShootDown" }
+        },
+        "hush": {
+          "Jams enemy defences: structures that shoot within 200 lose 30% of their range": { "use": "jam", "id": "Jam" },
+          "Pulse: silences every enemy object within 200 for 5 seconds; a silenced one starts no unit ability, and an aura or field it is the source of (a Herald's, a Kiln defence's scorch, a heal field) gives nothing; reload 60 s": { "use": "hushPulse", "id": "Pulse" },
+          "Unarmed": { "covered": "the weapon map: hush has no weapon" }
+        },
+        "mantis": {
+          "Chin cannon": { "covered": "weapon map: heliCannon" },
+          "Perch: lands where it is and stands as a ground target with 40 percent more weapon range, and any order that moves it lifts it again": { "use": "perch", "id": "Perch" }
+        },
+        "comet": {
+          "Cannot be targeted or damaged while it is on a bombing order (an attack, a hunt or a line run), from take-off until its first bomb leaves, and for no more than 33 seconds of a sortie; a move, guard or stop order gives no cover, and it is an ordinary target from the first bomb until it lands": { "use": "supersonic", "id": "Supersonic" },
+          "One heavy bomb per sortie": { "covered": "weapon cometBomb: clip 1, autoReload returnToBase" },
+          "Line run: draw a line up to 1600 long and it flies it at attack speed, dropping six bombs evenly along it; it takes no orders until the end of the line, then goes home to reload": { "use": "lineRun", "id": "LineRun" }
+        },
+        "interceptor": {
+          "Missiles against air and ground": { "covered": "weapon map: capacitorMissile hits ground and air (a clip of 4, a slow refill)" },
+          "Capacitor Banks (upgrade): a clip of six": { "use": "capacitorBanks", "upgrade": "Capacitor Banks", "id": "Banks" },
+          "Point defence: spends one missile of its clip to shoot down a shell or missile aimed at it or at a friend within 240; a partly spent clip does not refill until it is emptied, and no missile is held back for ground targets": { "use": "interceptorDefense", "id": "Intercept" }
+        },
+        "talon": {
+          "Two air-to-air missiles that hit aircraft only": { "covered": "weapon map: the aircraft.interceptor archetype's primary talonMissile (a clip of 2, targets airborne vehicles only, returns to base to reload)" },
+          "Nose gun against ground targets, best against infantry and light units": { "covered": "weapon map: the aircraft.interceptor archetype's secondary talonGun (small arms: full damage on infantry, a seventh on vehicles)" },
+          "Flies home to reload": { "covered": "weapon talonMissile: autoReload returnToBase, so the aircraft has no meshReload and flies to a pad for its next two missiles" }
+        },
+        "stratos": {
+          "Mesh anchor: always projects the Mesh around itself, wherever it flies": { "use": "meshStratos", "id": "Mesh" },
+          "Sees hidden units": { "use": "detector", "id": "Detector" },
+          "Two light guns on a turret, against ground targets and drones": { "covered": "weapon map: stratosGun (small arms, two muzzles; hits ground targets and drones, never aircraft)" }
+        },
+        "shrike": {
+          "Never flies home for ammo: inside the Mesh and in the air it regains one round every 5 seconds": { "use": "meshReload", "id": "MeshReload" },
+          "Seeker Missiles upgrade": { "covered": "the upgrade row Seeker Missiles (a damage bonus on the aircraft missiles) of assignments.json" }
+        },
+        "fusion-plant": {
+          "Plasma Injectors (upgrade): more power": { "covered": "the upgrade row Plasma Injectors: an object upgrade on each plant (upgrade.powerPlant and the plant's energy bonus)" }
+        },
+        "flight-deck": {
+          "Seeker Missiles upgrade": { "covered": "the upgrade row Seeker Missiles is bought here" }
+        },
+        "ops-center": {
+          "Most global upgrades": { "covered": "the upgrade row Logistics AI is bought here" }
+        },
+        "command-hub": {
+          "Provides radar": { "use": "commandRadar", "id": "Radar" },
+          "Holds up to 15 hackers": { "use": "hackerBay", "id": "HackerBay" },
+          "Hosts special powers": { "covered": "the power rows Satellite Scan, Thermobaric Strike, Drop Pods and Nanite Repair of assignments.json: their modules and buttons are on the Command Hub" },
+          "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub": { "use": "mesh", "id": "Mesh" }
+        },
+        "relay-pylon": {
+          "Mesh node: +25% weapon range for its side's units within 250, while it stands within 400 of the Command Hub": { "use": "mesh", "id": "Mesh" },
+          "Detects stealthed units within 250 once Seer Lenses is bought": { "use": "detectorByUpgrade", "upgrade": "Seer Lenses", "id": "Detector", "with": { "detectionRange": 250 } }
+        },
+        "orbital-lance": {
+          "Nanite cloud, steered like a unit, eats the enemy soldiers, machines and buildings within 225 of it: 75 damage a second for 20 seconds": { "covered": "the power row Drone Cloud (shown as Nanite Cloud): a power.spawn on the structure makes the cloud object (a periodic weapon does the nanite damage to enemies inside it)" }
+        }
+      },
+      "powers": {
+        "Mesh Hack": { "use": "hackPower", "host": "command-hub", "science": null, "unlockedBy": "Mesh Uplink", "with": { "firewallUpgrades": ["u2050.Upgrade_MeshFirewallI", "u2050.Upgrade_MeshFirewallII"] } },
+        "Drone Cloud": { "use": "droneCloud", "host": "orbital-lance", "science": null, "label": "Nanite Cloud" },
+        "Sensor Stake": { "use": "sensorStake", "host": "dart", "hostUnit": true, "science": null },
+        "Relay Drop": { "use": "relayDrop", "host": "command-hub", "science": "Relay Drop", "byCard": true, "with": { "upgradeOcls": [{ "science": "u2050.Science_Card_Skyward_R3_RelayDrop", "ocl": "u2050.OCL_RelayDropTalons" }] } },
+        "Blind": { "use": "blind", "host": "command-hub", "science": "Blind", "byCard": true },
+        "Hardline": { "use": "hardline", "host": "command-hub", "science": "Hardline", "byCard": true },
+        "Recall": { "use": "recallUnitsPower", "host": "command-hub", "science": "Recall", "byCard": true },
+        "Strike Corridor": { "use": "strikeCorridor", "host": "command-hub", "science": "Strike Corridor", "byCard": true },
+        "Total Network": { "use": "totalNetwork", "host": "command-hub", "science": "Total Network", "byCard": true },
+        "Stand Fast": { "use": "standFast", "host": "command-hub", "science": "Stand Fast", "byCard": true, "sharedTimer": true }
+      },
+      "upgradePrices": { "Base Stealth": { "money": 1000, "buildTimeSec": 20 }, "Plasma Injectors": "line", "Seeker Missiles": "line", "Ablative Airframes": "line", "Logistics AI": "doctrine", "Seer Lenses": "line", "Swarm Expansion": "line", "Capacitor Banks": "line", "Tungsten Rounds": "line", "Mesh Firewall I": { "money": 700 }, "Mesh Firewall II": { "money": 1200 } },
+      "upgrades": {
+        "Base Stealth": { "type": "object", "on": ["command-hub"], "effects": [ { "use": "baseShield" } ] },
+        "Mesh Uplink": { "covered": "the Hack power lists it as requiresUpgrade: no object changes; the power is unlocked, and ready, the tick the upgrade completes (readyOnUnlock)", "effects": [], "cost": { "money": 1500 } },
+        "Mesh Firewall I": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter", "effects": [] },
+        "Mesh Firewall II": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter (a second level, counted only once the first is held)", "effects": [], "secondStepOf": "Mesh Firewall I" },
+        "Seer Lenses": { "covered": "the Relay Pylon's detector (detectorByUpgrade) starts disabled and the upgrade enables it", "effects": [] },
+        "Swarm Expansion": { "covered": "the Conductor's drones component (spawn) lists it in spawnCountUpgrades: two more drones each, queued at once", "effects": [] },
+        "Plasma Injectors": { "type": "object", "on": ["fusion-plant"], "effects": [ { "use": "powerPlantUpgrade" } ] },
+        "Logistics AI": { "on": ["ferry"], "effects": [ { "use": "supplyBoost" } ] },
+        "Seeker Missiles": { "effects": [ { "use": "weaponBonus", "on": { "weapon": "shrikeMissile" } }, { "use": "weaponBonus", "on": { "weapon": "shadeStrike" } } ] },
+        "Ablative Airframes": { "on": { "kind": "aircraft", "notKind": "harvester" }, "effects": [ { "use": "ablativeLayer" } ] }
+      },
+      "production": { "forward-relay": { "at": ["Foundry"] }, "foundry": { "at": [], "requires": ["muster-point"] } },
+      "assign": {
+        "forward-relay": "vehicle.forwardRelay",
+        "cipher": "infantry.support",
+        "warden": "infantry.line", "lancer": "infantry.antiVehicle", "wraith": "infantry.hero", "needle": "infantry.sniper", "conductor": "infantry.elite",
+        "mason": "vehicle.dozer", "sabre": "vehicle.mbt", "longbow": "vehicle.artillery", "dart": "vehicle.light", "mender": "vehicle.support", "vigil": "vehicle.heavy", "canopy": "vehicle.mbt",
+        "kite": "vehicle.recon", "rookery": "vehicle.carrier", "lumen": "vehicle.aa", "hush": "vehicle.light",
+        "ferry": "aircraft.harvester", "shrike": "aircraft.jet", "talon": "aircraft.interceptor", "stratos": "aircraft.node", "mantis": "aircraft.heli.gunship", "comet": "aircraft.bomber", "shade": "aircraft.jet",
+        "command-hub": "structure.hq", "fusion-plant": "structure.power", "muster-point": "structure.infantry", "foundry": "structure.vehicles", "flight-deck": "structure.air",
+        "depot": "structure.supply", "drop-pad": "structure.passive", "ops-center": "structure.tech", "interceptor": "structure.defense.missile", "rail-battery": "structure.defense.artillery",
+        "orbital-lance": "structure.superweapon",
+        "swarm-drone": "support.drone.gun",
+        "argent-wall": "structure.wall",
+        "relay-pylon": "structure.relay"
+      }
+    },
+    "kiln": {
+      "roles": { "hq": "command-bunker", "power": "fusion-furnace", "infantry": "drill-yard", "vehicles": "assembly-plant", "air": "airstrip", "supply": "supply-yard", "tech": "data-center" },
+      "builder": "rigger", "harvester": "hauler", "baseDefense": "rotary-turret",
+      "ranks": [
+        { "skillPointsNeeded": 0, "sciencePurchasePointsGranted": 0 },
+        { "skillPointsNeeded": 33, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 245, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 860, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1650, "sciencePurchasePointsGranted": 1 }
+      ],
+      "locomotor": { "pyre": "wheelsSlow", "static": "treads" },
+      "transport": { "hive": { "slots": 8 }, "bison": { "slots": 4, "vehicles": true, "vehiclesOnly": true } },
+      "turret": { "ram": { "class": "medium", "pitch": true }, "anvil": { "class": "heavy", "pitch": true }, "crucible": { "class": "heavy", "pitch": true }, "thresher": { "class": "medium", "pitch": true, "controls": ["primary", "secondary"] }, "brand": { "class": "medium", "pitch": true }, "ember": { "class": "medium", "pitch": true } },
+      "weapon": { "levy": "conscriptRifle", "breaker": "shapedCharge", "ram": "ramCannon", "anvil": "twinCannon", "crucible": "siegeGun", "stoker": "flameLance", "flint": "thermitePods", "cinder": "cinderBomb", "static": null, "pyre": "heavyArtillery", "thresher": { "primary": "flakShell", "secondary": "flakBurst" }, "rotary-turret": "rotaryGun", "blockhouse": "casemateGun" },
+      "abilities": {
+        "forge-crawler": {
+          "Only The Host can build it": { "covered": "generals.json: the Host adds the Forge Crawler, which carries the general's upgrade prerequisite" },
+          "Repairs nearby vehicles and infantry": { "use": "healAura", "id": "HealAura" },
+          "Builds Rams and Breakers in the field, moving or standing": { "use": "crawlerFactory", "id": "Factory" }
+        },
+        "fusion-furnace": {
+          "Overdrive (toggle, needs the Overdrive upgrade): pays 16 a second and adds 5 heat a second; at the heat cap it burns itself and the Kiln structures next to it; at most 3 on at once": { "use": "overdrive", "id": "Overdrive" },
+          "Explodes when destroyed: 300 damage to every enemy within 60; your own side takes nothing": { "use": "furnaceBlast", "id": "Blast" }
+        },
+        "blockhouse": {
+          "Garrison 5 infantry": { "use": "garrison", "id": "Garrison", "with": { "containMax": 5 } },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 14, "burnPerSecond": 10, "coolUpgrade": "u2050.Upgrade_GeneralIronclad" } },
+          "Cool defences (Ironclad general): takes no damage from its own heat and burns no unit beside it; scorches every enemy within 60 for 20 damage a second": { "use": "scorch", "id": "Scorch" }
+        },
+        "splicer": {
+          "Hacks from inside the Command Bunker": { "use": "hackerKind", "id": "Hacker" },
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Clears enemy Taps from your buildings it stands beside or inside": { "covered": "the Tap component of the hacker: any hacker of the owner flushes enemy Taps, with no upgrade" },
+          "Taps an enemy structure: goes inside and stays, siphoning 3 money a second from its owner to Kiln while the Tap lives": { "use": "tap", "id": "Tap", "with": { "effect": "siphon", "ratePerSecond": 3 } }
+        },
+        "vesper": {
+          "Stealthed unless acting or detected": { "use": "stealthUnlessFiring", "id": "Stealth", "with": { "stealthForbiddenConditions": ["firingPrimary", "firingSecondary", "firingTertiary", "usingAbility"] } },
+          "Grapple: a zip line to a point within 500, over walls and cliffs, in about 2 seconds; anti-air can hit her in flight; reload 20 s": { "use": "grapple", "id": "Grapple" },
+          "Yank: pulls a visible enemy infantry unit (not a hero) within 250 to her, up to 4 seconds; it cannot move meanwhile; reload 20 s": { "use": "yank", "id": "Yank" },
+          "Flashover: marks a visible enemy within 300 for 10 seconds; Kiln weapons aimed at it build no heat; reload 40 s": { "use": "flashover", "id": "Flashover" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatInfantry", "id": "Heat", "with": { "perShot": 5, "burnPerSecond": 6 } }
+        },
+        "hive": {
+          "Carries 8 infantry": { "covered": "transport map: 8 slots" },
+          "Unpacks into a Drill Yard where it stands in 6 seconds; the Yard packs back into a Hive": { "use": "unpack", "id": "Unpack", "with": { "into": "u2050.DrillYard" } }
+        },
+        "drill-yard": {
+          "Packs back into a Hive in 6 seconds (only a Yard made by unpacking a Hive)": { "use": "pack", "id": "Pack" }
+        },
+        "hark": {
+          "Seismic detector: finds moving units within 500, stealthed ones included; a still unit is not found": { "use": "seismicDetector", "id": "Detector", "with": { "detectionRange": 500 } },
+          "Stealthed while stationary": { "use": "stealthStationary", "id": "Stealth" }
+        },
+        "static": {
+          "Detects stealthed units": { "use": "detector", "id": "Detector" },
+          "Faraday field: own vehicles within 150 take no new hack, EMP or paralysis; own vehicles and structures within 150 cannot be Overridden or Tapped": { "use": "faraday", "id": "Faraday" }
+        },
+        "bison": {
+          "Carries one light vehicle (Hark or Static)": { "covered": "transport map: 4 slots, vehicles only (a light vehicle takes 4 slots)" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 8, "burnPerSecond": 10 } }
+        },
+        "data-center": {
+          "Coolant, Heat Sinks and Overdrive upgrades": { "covered": "the upgrade rows Coolant, Heat Sinks and Overdrive are bought here (Forge Works)" }
+        },
+        "levy": {
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatInfantry", "id": "Heat", "with": { "perShot": 2, "burnPerSecond": 3, "coolPerSecond": 6 } },
+          "Crowd: hits 10% harder with 3 other Levies within 60 of it and 25% harder with 6": { "use": "crowd", "id": "Crowd", "with": { "steps": [3, 6] } },
+          "Garrisons neutral town buildings": { "covered": "kind garrisoner admits it to the garrison variants of the neutral town buildings (tools/content/garrisons.json)" },
+          "Hold to claim: stands beside a map structure, neutral or held by an enemy; held for 10 seconds on the cannon and the drone tower (30 on the war factory and the solar tower) with no enemy infantry within 120 it becomes Kiln's until someone retakes it. Enemy infantry nearby pauses it; leaving drains it": { "use": "holdToClaim", "id": "Capture" }
+        },
+        "breaker": {
+          "Shaped-charge rockets against vehicles and aircraft": { "covered": "weapon launcher" },
+          "Harpoon: tethers a vehicle within 175 for 8 seconds, so a ground vehicle cannot move and a helicopter is dragged down; the tether breaks if the Breaker is pulled more than 250 away": { "use": "harpoon", "id": "Harpoon" },
+          "Thermite Charge: runs up to an enemy vehicle and plants a charge that, 4 seconds later, deals 600 damage that no armour reduces (an Anvil keeps 410 of its 1010); reload 30 s": { "use": "thermiteCharge", "id": "Thermite" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatInfantry", "id": "Heat", "with": { "perShot": 25, "burnPerSecond": 4, "coolPerSecond": 8 } }
+        },
+        "rigger": {
+          "Builds and repairs structures": { "covered": "archetype vehicle.dozer" }
+        },
+        "ram": {
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatPlant", "id": "Heat", "with": { "perShot": 12, "burnPerSecond": 12 } },
+          "Crowd: hits 10% harder with 2 other Rams within 60 of it and 25% harder with 4": { "use": "crowd", "id": "Crowd", "with": { "steps": [2, 4] } },
+          "Charge: 3 seconds at twice the speed with crusher level 2, crushing the enemy light vehicles it runs into; reload 30 s": { "use": "ramCharge", "id": "Charge" }
+        },
+        "anvil": {
+          "Twin heavy cannons": { "covered": "weapon heavyGun (two barrels is presentation)" },
+          "Dozer blade: crushes walls, tank traps and wrecks in front of it": { "use": "crushBlade", "id": "Blade" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "cap": 160, "perShot": 14, "burnPerSecond": 14, "splashRadius": 80 } }
+        },
+        "thresher": {
+          "Two flak shells: an airburst against aircraft, and shrapnel against ground that hits infantry hard and vehicles barely": { "covered": "weapon map: secondary flakBurst targets airborne vehicles; primary flakShell targets ground with smallArms, so vehicles take 15 percent and infantry 100" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 1.5, "burnPerSecond": 8 } },
+          "Rail Rotors upgrade": { "covered": "the upgrade row Rail Rotors: a damage bonus on the rotary guns" },
+          "Flak Mode: one press swaps wide suppression (the default) for anti-air focus: tight, faster flak against aircraft, a thin single-target shell against the ground; press again to go back": { "use": "flakMode", "id": "FlakMode" }
+        },
+        "brand": {
+          "Plasma flame against infantry and garrisons": { "covered": "weapon flamer: impact splash against nearby ground enemies; occupants take the garrison damage percent" },
+          "Burning ground (Firestorm general): its flame leaves a fire on the ground where it lands, one in every ten shots, that burns enemies in it for 8 seconds": { "use": "burningGroundFlame", "id": "BurningGround", "upgrade": "General firestorm" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatPlant", "id": "Heat", "with": { "perShot": 1.2, "burnPerSecond": 8 } },
+          "Thermal Purge: spends all stored heat in one blast against nearby ground enemies. More heat means more damage; the Brand immediately cools to zero. Reload: 12 seconds.": { "use": "thermalPurge", "id": "ThermalPurge" }
+        },
+        "ember": {
+          "Short-range mortar": { "covered": "weapon artillery (a mortar of incendiary shells, flame damage: range 240, minimum range 50)" },
+          "Burning ground (Firestorm general): each shell leaves a fire on the ground where it lands that burns enemies in it for 8 seconds": { "use": "burningGroundShell", "id": "BurningGround", "upgrade": "General firestorm" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 30, "coolPerSecond": 5, "burnPerSecond": 8 } }
+        },
+        "pyre": {
+          "Deploys to fire": { "use": "deploy", "id": "Deploy" },
+          "Plunging shell: flies over walls and buildings in its way": { "covered": "weapon heavyArtillery: projectileCollidesWith is empty, so the shell touches only its victim" },
+          "Slag: each shell leaves a molten patch of radius 40 for 7 seconds; enemy ground vehicles inside it move at half speed and enemy structures inside it take 12 damage a second (less on defensive structures and walls); soldiers, aircraft and your own units are untouched": { "covered": "weapon heavyArtillery: detonationOcl slagList makes Field_Slag, which carries the slowField component (radius 40, half speed) and fires fieldSlagBurn (particleBeam 6 every 500 ms, enemies only; armour 0 on everything but structures)" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 40, "coolPerSecond": 3, "burnPerSecond": 8 } }
+        },
+        "stoker": {
+          "Flame lance: burns ground targets out to 90, and infantry take extra flame damage": { "covered": "weapon flameLance (flame damage, range 90, splash 12)" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 1.5, "burnPerSecond": 6 } },
+          "Heat tank: once a second takes up to 6 heat off each Kiln unit within 120, cooling them, and adds it to its own heat": { "use": "heatDraw", "id": "HeatDraw" }
+        },
+        "crucible": {
+          "Deploys to fire: digs in on guard, packs up to move": { "use": "deploy", "id": "Deploy" },
+          "Long gun: reaches 420, but only while dug in": { "covered": "weapon siegeGun (armour-piercing, range 420, minimum range 80); the deploy style holds the unit busy until it is dug in, so it fires only while status deployed" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heatDug", "id": "Heat", "with": { "perShot": 30, "coolPerSecond": 4, "burnPerSecond": 8 } },
+          "Dug in and hot, it takes up to 30% less damage": { "covered": "the Heat component's deployedArmourAtCap 0.3: while status deployed, damage is cut by 0.3 times heat over the cap (K5)" }
+        },
+        "flint": {
+          "Aircraft Plating upgrade": { "covered": "the upgrade row Aircraft Plating: more health for every Kiln aircraft" },
+          "Rough field: out of ammo with no Airstrip within 1500, it lands in the open within 200 toward its HQ and rearms at a quarter of the speed": { "use": "roughField", "id": "RoughField" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 6, "coolPerSecond": 8, "burnPerSecond": 6 } }
+        },
+        "cinder": {
+          "Line run: draw a line up to 600 long and it flies it at attack speed, dropping twenty fire bombs evenly along it, each leaving burning ground that burns enemies in it for 8 seconds; it takes no orders until the end of the line, then goes home to reload": { "use": "cinderRun", "id": "LineRun" },
+          "One fire bomb per sortie": { "covered": "weapon cinderBomb: clip 1, autoReload returnToBase; the bomb leaves a Kiln fire field where it lands" },
+          "Aircraft Plating upgrade": { "covered": "the upgrade row Aircraft Plating: more health for every Kiln aircraft" }
+        },
+        "rotary-turret": {
+          "Hits ground and air": { "covered": "weapon map: rotaryGun targets ground and airborne vehicles" },
+          "Uses 1 power; offline in a brown-out": { "covered": "the energy row rotary-turret (production -1) and the kind powered: a brown-out takes it offline like the Fusion Silo" },
+          "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it": { "use": "heat", "id": "Heat", "with": { "perShot": 1.5, "burnPerSecond": 10, "coolUpgrade": "u2050.Upgrade_GeneralIronclad" } },
+          "Cool defences (Ironclad general): as the Blockhouse's: no damage from its own heat, and a scorch on every enemy within 60": { "use": "scorch", "id": "Scorch" }
+        },
+        "command-bunker": {
+          "Provides radar": { "use": "commandRadar", "id": "Radar" },
+          "Holds up to 15 hackers": { "use": "hackerBay", "id": "HackerBay" },
+          "Hosts special powers": { "covered": "the power rows Mine Scatter, Barrage, Field Repair, Overdrive, EMP Strike and Thermite Strike of assignments.json: their modules and buttons are on the Command Bunker" }
+        },
+        "assembly-plant": { "Rail Rotors upgrade": { "covered": "the upgrade row Rail Rotors is bought here" } },
+        "airstrip": {
+          "Aircraft Plating upgrade": { "covered": "the upgrade row Aircraft Plating is bought here" }
+        },
+        "fusion-silo": {
+          "Deep Bore: a drawn line; a charge bores under the ground along it, collapses the structures it passes under and takes a fifth of the health of every unit in its path": { "covered": "the power row Deep Bore: a bore component on the silo (a line target, the trail object and the collapse weapon)" }
+        }
+      },
+      "armor": {},
+      "energy": { "fusion-furnace": { "production": 6, "bonus": 3 }, "rotary-turret": { "production": -1, "bonus": 0 } },
+      "powered": ["fusion-silo", "rotary-turret"],
+      "upgradePrices": { "Base Stealth": { "money": 1000, "buildTimeSec": 20 }, "Aircraft Plating": "line", "Rail Rotors": "line", "Coolant": "doctrine", "Heat Sinks": "line", "Overdrive": { "money": 3000, "buildTimeSec": 60 }, "Claim Crews": "line", "Air Gap I": { "money": 700 }, "Air Gap II": { "money": 1200 } },
+      "upgrades": {
+        "Base Stealth": { "type": "object", "on": ["command-bunker"], "effects": [ { "use": "baseShield" } ] },
+        "Wire Uplink": { "covered": "the Hack power lists it as requiresUpgrade: no object changes; the power is unlocked, and ready, the tick the upgrade completes (readyOnUnlock)", "effects": [], "cost": { "money": 1500 } },
+        "Air Gap I": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter", "effects": [] },
+        "Air Gap II": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter (a second level, counted only once the first is held)", "effects": [], "secondStepOf": "Air Gap I" },
+        "Coolant": { "covered": "the heat component's coolantUpgrade names it: an object of the owner that overheats takes half the burn, and its neighbours half the share (combat/heat.ts); no object changes", "effects": [] },
+        "Overdrive": { "covered": "the Fusion Furnace's exchange component lists it as requiresUpgrade: no object changes; the Overdrive toggle is refused until the owner holds it (supply/exchange/toggle.ts)", "effects": [] },
+        "Heat Sinks": { "covered": "the heat component's heatSinkUpgrade names it: the cap of every object with heat is 25 percent higher (combat/heat.ts); no object changes", "effects": [] },
+        "Claim Crews": { "covered": "the holdToClaim component's crewsUpgrade names it: every claim of the owner gains progress twice as fast (combat/claims.ts); no object changes", "effects": [] },
+        "Aircraft Plating": { "on": { "category": "aircraft" }, "effects": [ { "use": "maxHealth" } ] },
+        "Rail Rotors": { "effects": [ { "use": "weaponBonus", "on": { "weapon": "rotaryGun" } }, { "use": "weaponBonus", "on": { "weapon": "flakBurst" } }, { "use": "weaponBonus", "on": { "weapon": "flakShell" } } ] }
+      },
+      "powers": {
+        "Wire Hack": { "use": "hackPower", "host": "command-bunker", "science": null, "unlockedBy": "Wire Uplink", "with": { "firewallUpgrades": ["u2050.Upgrade_AirGapI", "u2050.Upgrade_AirGapII"] } },
+        "Deep Bore": { "use": "deepBore", "host": "fusion-silo", "science": null },
+        "Coolant Burst": { "use": "coolantBurst", "host": "command-bunker", "science": "Coolant Burst", "byCard": true },
+        "Smoke Line": { "use": "smokeLine", "host": "command-bunker", "science": "Smoke Line", "byCard": true },
+        "Stoke": { "use": "stoke", "host": "command-bunker", "science": "Stoke", "byCard": true },
+        "Conscription": { "use": "conscription", "host": "command-bunker", "science": "Conscription", "byCard": true },
+        "Firebreak": { "use": "firebreak", "host": "command-bunker", "science": "Firebreak", "byCard": true },
+        "Unbroken": { "use": "unbroken", "host": "command-bunker", "science": "Unbroken", "byCard": true },
+        "Total Mobilisation": { "use": "totalMobilisation", "host": "command-bunker", "science": "Total Mobilisation", "byCard": true }
+      },
+      "production": { "forge-crawler": { "at": ["Assembly Plant"] }, "vesper": { "at": ["Drill Yard"], "requires": ["assembly-plant"] } },
+      "assign": {
+        "forge-crawler": "vehicle.forgeCrawler",
+        "levy": "infantry.line", "stoker": "infantry.heavy", "breaker": "infantry.antiVehicle", "splicer": "infantry.support", "vesper": "infantry.hero",
+        "rigger": "vehicle.dozer", "hauler": "vehicle.harvester", "ram": "vehicle.mbt", "anvil": "vehicle.heavy", "hive": "vehicle.transport", "hark": "vehicle.support", "thresher": "vehicle.aa",
+        "brand": "vehicle.flame", "ember": "vehicle.artillery", "pyre": "vehicle.artillery", "crucible": "vehicle.siege", "static": "vehicle.light",
+        "flint": "aircraft.jet", "cinder": "aircraft.bomber", "bison": "aircraft.heli",
+        "command-bunker": "structure.hq", "fusion-furnace": "structure.power", "drill-yard": "structure.infantry", "assembly-plant": "structure.vehicles", "airstrip": "structure.air",
+        "supply-yard": "structure.supply", "data-center": "structure.datacenter", "blockhouse": "structure.defense.bunker",
+        "rotary-turret": "structure.defense.gun", "fusion-silo": "structure.superweapon",
+        "kiln-wall": "structure.wall"
+      }
+    },
+    "fray": {
+      "roles": { "hq": "hideout", "infantry": "camp", "vehicles": "chop-shop", "supply": "cache", "tech": "compound" },
+      "builder": "tinker", "harvester": "tinker", "baseDefense": "flak-nest",
+      "ranks": [
+        { "skillPointsNeeded": 0, "sciencePurchasePointsGranted": 0 },
+        { "skillPointsNeeded": 80, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 500, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1150, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1900, "sciencePurchasePointsGranted": 1 }
+      ],
+      "machine": ["tick", "trojan"],
+      "hidden": { "caravan": "FI-6c-13a: built by packing a Cache (or a Hideout), never bought", "ghost": "FI-7 R2: made by the Ghost Army power, never bought", "snare-post-free": "made free beside a Camp for the Ghost Cell general (campSnare), never bought" },
+      "locomotor": { "hail": "wheels", "mire": "wheelsSlow", "sling": "wheelsSlow", "rattler": "treadsRaider", "razor": "wheelsFast", "caravan": "wheelsSlow", "ghost": "wheels", "buzzard": "hoverSlow" },
+      "transport": { "bandit": { "slots": 2 }, "war-rig": { "slots": 5 }, "ark": { "slots": 8, "fire": true, "thrownClear": true }, "razor": { "slots": 4, "inside": ["latcher"] }, "buzzard": { "slots": 12, "inside": ["latcher"], "payload": { "object": "tick", "count": 3 } } },
+      "turret": { "rattler": { "class": "light", "pitch": false }, "magpie": { "class": "medium", "pitch": true }, "skitter": { "class": "light", "pitch": false }, "heap": { "class": "heavy", "pitch": true } },
+      "weapon": { "partisan": "scrapRifle", "barb": "printedRocket", "rattler": "scrapAutocannon", "magpie": "scrapCannon", "bandit": null, "razor": "bikeGun", "trojan": "trojanDetonate", "tick": null, "ghost": null, "skitter": "rocketSalvo", "mire": { "primary": "corrosive", "secondary": "corrosiveMachines" }, "sling": "slingMissile", "nomad": "nomadCarbine", "flak-nest": "nestRockets", "war-rig": "scrapCannon", "heap": "heavyScrapCannon", "mirage": null, "gnat": "gnatGun", "buzzard": null },
+      "abilities": {
+        "war-rig": {
+          "Only Wreckers commanders can build it": { "covered": "the Wreckers general adds it (generals.json): a { upgrade } prerequisite on the War Rig" },
+          "Carries 5 infantry": { "covered": "transport map: 5 slots" },
+          "Repairs nearby vehicles and infantry": { "use": "healAura", "id": "HealAura" },
+          "Scrap sweep: takes scrap from every wreck it drives past, moving or still": { "use": "scrapSweep", "id": "ScrapSweep" },
+          "Scrap cannon: a heavy gun that kills as it drives": { "covered": "the weapon map: war-rig fires the scrap cannon" },
+          "Scrap refits: plow and flak pod, fitted where it stands beside a Chop Shop, another War Rig or a Tinker, bought with scrap": { "covered": "the kit upgrade rows (scrapKits): the fitKit command spends scrap and gives the unit the kit" }
+        },
+        "heap": {
+          "Bought with 500 scrap and no money": { "use": "heapScrapPrice", "id": "ScrapPrice" },
+          "Heavy scrap cannon: a slow, hard-hitting gun against ground targets": { "covered": "the weapon map: heap fires the heavy scrap cannon" },
+          "Wreck repair: within 30 of a wreck it heals 2 percent of its health a second and drains 10 scrap a second from that wreck; the scrap is lost": { "use": "heapRepair", "id": "WreckRepair" }
+        },
+        "mirage": {
+          "Mirage: own units within 150 look like wrecks to the enemy until they fire or move fast; they stay as they were to you and your allies": { "use": "mirageProjector", "id": "Mirage" },
+          "Wreck guise (every Fray ground unit): while a Mirage covers it, the enemy sees a scrap heap in its place and its units do not pick it as a target by themselves; an explicit order to attack it still lands": { "use": "wreckGuise", "id": "WreckGuise", "also": ["tinker", "partisan", "barb", "jack", "nomad", "wire", "rattler", "bandit", "snoop", "hail", "mire", "skitter", "magpie", "sling", "razor", "ark", "war-rig", "heap", "trojan"] },
+          "Project: four decoy vehicles appear where it stands and drive toward the nearest enemy structure for 45 seconds, each vanishing when an enemy comes within 150; reload 60 s": { "covered": "the power row Project: the Ghost Army's creation list with four ghosts, hosted on the Mirage" }
+        },
+        "gnat": {
+          "Light gun: hits ground targets and aircraft": { "covered": "the weapon map: gnat fires the Gnat gun (targets ground and airborne vehicles)" },
+          "Rises from the Chop Shop and hovers; it has no ammo (a clip of 0 never empties), so it never flies off to rearm": { "covered": "archetype aircraft.heli with a weapon whose clip is 0 (no ammo, no return to base)" },
+          "Leaves a wreck worth one eighth of its cost in scrap": { "use": "airWreck", "id": "AirWreck" }
+        },
+        "buzzard": {
+          "Carries three Ticks": { "covered": "transport map: 12 slots (a Tick takes 4), Ticks only, three aboard when built" },
+          "Launch: the Buzzard throws one of the Ticks it carries up to 250 away; the Tick clamps onto an enemy ground vehicle within 25 of where it lands, or lands free": { "use": "launch", "id": "Launch" },
+          "Restock: a new Tick comes aboard every 20 seconds while it carries fewer than three, free (10 seconds with Tick Racks)": { "use": "tickRestock", "id": "TickRestock" },
+          "Slow and unarmed": { "covered": "locomotor hoverSlow; the weapon map gives it none" },
+          "Leaves a wreck worth one eighth of its cost in scrap": { "use": "airWreck", "id": "AirWreck" }
+        },
+        "wire": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" },
+          "Hacks from inside the Hideout": { "use": "hackerKind", "id": "Hacker" },
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Clears enemy Taps from your buildings it stands beside or inside": { "covered": "the Tap component of the hacker: any hacker of the owner flushes enemy Taps, with no upgrade" },
+          "Taps an enemy structure: goes inside and stays, disabling it for 60 s, then letting it work for 90 s, over and over": { "use": "tap", "id": "Tap", "with": { "effect": "disable", "disableSeconds": 60, "cooldownSeconds": 90 } },
+          "Unarmed": { "covered": "archetype infantry.support has no weapon" }
+        },
+        "partisan": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" },
+          "Garrisons buildings": { "covered": "kind garrisoner admits it to the garrison variants of the neutral town buildings (tools/content/garrisons.json)" },
+          "Captures neutral buildings": { "use": "captureBuilding", "id": "Capture" }
+        },
+        "snoop": {
+          "Detects stealthed units within 200": { "use": "detector", "id": "Detector", "with": { "detectionRange": 200 } }
+        },
+        "jack": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" },
+          "Stealthed while still": { "use": "stealthStationary", "id": "Stealth" },
+          "Override: an enemy machine within 200 is the Jack's for 30 seconds and fires on its owner; reload 45 s": { "use": "jackOverride", "id": "JackOverride" }
+        },
+        "nomad": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" },
+          "Stealthed while still": { "use": "stealthStationary", "id": "Stealth" },
+          "Jet Pack: launches to any point on the map and drops in; anti-air can hit him in flight": { "use": "jetPack", "id": "JetPack" },
+          "Resurrect: a ground-vehicle wreck within 100 is rebuilt as a Fray vehicle at half health after a 5 second channel; junk (80% weapon damage); reload 60 s": { "use": "resurrect", "id": "Resurrect" },
+          "Fires at ground and air": { "covered": "weapon map: nomadCarbine (targets ground, airborne vehicles and airborne infantry)" }
+        },
+        "bandit": {
+          "Carries 2 infantry": { "covered": "transport map: 2 slots" },
+          "Tow: drags any wreck behind it at 70% speed (90% with Tow Winch); set down within 80 of the Chop Shop, the wreck is broken up for 1.5 times its scrap, plus money. It also tows an own vehicle that is disabled and sets it down anywhere (the disable runs on, nothing is repaired)": { "use": "banditTow", "id": "BanditTow" }
+        },
+        "ark": {
+          "Carries 8 infantry who fire from inside": { "covered": "transport map: 8 slots, riders fire from inside" },
+          "Riders are thrown clear when it is destroyed": { "covered": "transport map: thrownClear gives the container damagePercentToUnits 0 and throwRidersClearOnDeath, so the riders live and are set on free spots around the wreck (contain/open.ts throwClear)" },
+          "Unpacks into a Camp where it stands in 6 seconds (half with Quick Hitch); the Camp packs back into an Ark": { "use": "unpack", "id": "Unpack", "with": { "into": "u2050.Camp", "fastUpgrade": "u2050.Upgrade_QuickHitch" } }
+        },
+        "cache": {
+          "Packs into a Caravan in 6 seconds (half with Quick Hitch); the Caravan unpacks back into a Cache": { "use": "pack", "id": "Pack", "with": { "into": "u2050.Caravan", "always": true, "fastUpgrade": "u2050.Upgrade_QuickHitch" } }
+        },
+        "caravan": {
+          "Packed Cache or Hideout: unpacks into what it was packed from where it stands in 6 seconds (half with Quick Hitch)": { "use": "unpack", "id": "Unpack", "with": { "into": null, "always": true, "carry": true, "fastUpgrade": "u2050.Upgrade_QuickHitch" } },
+          "Counts for victory while packed, like a structure": { "use": "caravanKind", "id": "Caravan" }
+        },
+        "ghost": {
+          "Drives toward the nearest enemy structure for 45 seconds, then vanishes": { "covered": "the ghost component: it drives to the nearest enemy structure and is killed when its lifetimeSeconds (45) is up" },
+          "Vanishes when an enemy unit or structure comes within 150": { "covered": "the ghost component: scoutRadius 150 kills it on the first non-ghost enemy in range" },
+          "Can be targeted like a vehicle (any hit makes it vanish) and cannot shoot": { "covered": "archetype vehicle.ghost: an ordinary vehicle kind, no weapons; the ghost component vanishes it on a hit" }
+        },
+        "magpie": {
+          "Eat Wreck: ordered onto a wreck, drives up, works for 3 seconds, and the wreck is gone and it regains half of its full health; the wreck's scrap is lost; another order cancels it; not at full health; reload 5 s": { "use": "eatWreck", "id": "EatWreck" },
+          "Scrap refits: plow and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap": { "covered": "the kit upgrade rows (scrapKits): the fitKit command spends scrap and gives the unit the kit" }
+        },
+        "tripwire": {
+          "Stealthed": { "use": "stealthAlways", "id": "Stealth" },
+          "Snare: every half second it pins the nearest enemy ground vehicle within 120 for 5 seconds, no damage; reload 15 seconds after a pin": { "use": "snarePin", "id": "Snare" }
+        },
+        "snare-post-free": {
+          "Stealthed": { "use": "stealthAlways", "id": "Stealth" },
+          "Snare: every half second it pins the nearest enemy ground vehicle within 120 for 5 seconds, no damage; reload 15 seconds after a pin": { "use": "snarePin", "id": "Snare" }
+        },
+        "compound": {
+          "Hard Cover upgrade": { "covered": "the upgrade row Hard Cover: the garrisonSurvive component of Fray infantry reads it" },
+          "Fortified Structures upgrade": { "covered": "the upgrade row Fortified Structures is bought here" },
+          "Quick Hitch upgrade": { "covered": "the upgrade row Quick Hitch is bought here; the pack and unpack components read it (fastUpgrade)" }
+        },
+        "trojan": {
+          "Pulse: on command or when destroyed, disables every object within 120 for 8 seconds, its own side included": { "use": "detonate", "id": "Detonate" }
+        },
+        "hideout": {
+          "Packs into a Caravan in 6 seconds (half with Quick Hitch); its powers keep their remaining time and the Caravan unpacks back into a Hideout": { "use": "pack", "id": "Pack", "with": { "into": "u2050.Caravan", "always": true, "carry": true, "fastUpgrade": "u2050.Upgrade_QuickHitch" } },
+          "Provides radar": { "use": "commandRadar", "id": "Radar" },
+          "Holds up to 15 hackers": { "use": "hackerBay", "id": "HackerBay" },
+          "Hosts special powers": { "covered": "the power rows Uprising, Patch Job, Signal Scramble, Blight Bomb of assignments.json: their modules and buttons are on the Hideout" }
+        },
+        "skitter": {
+          "Hop: leaps to a point within 250, over walls and cliffs; anti-air can hit it in flight; reload 20 s": { "use": "hop", "id": "Hop" }
+        },
+        "tick": {
+          "Latch: clamps onto an enemy ground vehicle, which is disabled while the Tick holds; Detonate blows it, or it blows by itself after 15 seconds or when the vehicle dies": { "use": "latch", "id": "Latch" }
+        },
+        "razor": {
+          "Launch: the Razor throws the Tick it carries up to 250 away; the Tick clamps onto an enemy ground vehicle within 25 of where it lands, or lands free": { "use": "launch", "id": "Launch" }
+        },
+        "tinker": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" },
+          "Builds and repairs structures": { "covered": "archetype infantry.worker (ai.worker)" },
+          "Gathers supplies on foot": { "covered": "archetype infantry.worker: ai.worker, kind harvester" },
+          "Scrap: takes scrap from the wrecks of destroyed vehicles and structures, 20 a second": { "use": "scrapGather", "id": "ScrapGather" },
+          "Wreck walls (Ghost Cell general): drags a wreck behind it at 70% speed and sets it down as a wall": { "use": "wreckTow", "id": "WreckTow" }
+        },
+        "hail": {
+          "Scrap refits: flak pod and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap": { "covered": "the kit upgrade rows (scrapKits): the fitKit command spends scrap and gives the unit the kit" }
+        },
+        "rattler": {
+          "Scrap refits: flak pod and weld rig, fitted where it stands beside a Chop Shop, War Rig or Tinker, bought with scrap": { "covered": "the kit upgrade rows (scrapKits): the fitKit command spends scrap and gives the unit the kit" }
+        },
+        "barb": {
+          "In a building: survives its fall and is put out at its edge": { "use": "garrisonSurvive", "id": "GarrisonSurvive" }
+        },
+        "mire": {},
+        "camp": {
+          "Free Snare Post (Ghost Cell general): each Camp brings one Snare Post beside it while the owner has fewer free Posts than Camps": { "use": "campSnare", "id": "CampSnare" },
+          "Packs back into an Ark in 6 seconds (half with Quick Hitch; only a Camp made by unpacking an Ark)": { "use": "pack", "id": "Pack", "with": { "into": "u2050.Ark", "fastUpgrade": "u2050.Upgrade_QuickHitch" } }
+        },
+        "tank-trap": {
+          "Stops every ground vehicle, walking machines and its owner's own included; infantry of every side walk through it": { "use": "infantryPass", "id": "InfantryPass" }
+        },
+        "chop-shop": {
+          "Sell Scrap (toggle, off at the start): sells 10 scrap a second above a reserve of 300 for 0.3 money each": { "use": "sellScrap", "id": "SellScrap" }
+        },
+        "hailstorm": {
+          "Contagion: a computer virus that crashes enemy machines in an area and jumps between them": { "covered": "the power row Contagion: a seed helper (the contagion component) made at the target on the structure's order" }
+        }
+      },
+      "upgradePrices": { "Base Stealth": { "money": 1000, "buildTimeSec": 20 }, "Scrap Shrouds": "kit", "Fortified Structures": "line", "Hard Cover": { "money": 800, "buildTimeSec": 30 }, "Tow Winch": { "money": 600 }, "Scrambler I": { "money": 700 }, "Scrambler II": { "money": 1200 }, "Quick Hitch": { "money": 600, "buildTimeSec": 30 } },
+      "upgrades": {
+        "Base Stealth": { "type": "object", "on": ["hideout"], "effects": [ { "use": "baseShield" } ] },
+        "Street Uplink": { "covered": "the Hack power lists it as requiresUpgrade: no object changes; the power is unlocked, and ready, the tick the upgrade completes (readyOnUnlock)", "effects": [], "cost": { "money": 1500 } },
+        "Tow Winch": { "covered": "the Bandit's wreckTow component lists it as winchUpgrade: no object changes, the Bandit's tow runs at 90% instead of 70% once it completes", "effects": [] },
+        "Scrambler I": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter", "effects": [] },
+        "Quick Hitch": { "covered": "the pack and unpack components read it (fastUpgrade): while the owner holds it, the Cache, Caravan, Ark and Camp take half their time; no object changes", "effects": [] },
+        "Scrambler II": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter (a second level, counted only once the first is held)", "effects": [], "secondStepOf": "Scrambler I" },
+        "Scrap Shrouds": { "type": "object", "on": ["flak-nest"], "effects": [{ "use": "camoNetting" }] },
+        "Fortified Structures": { "on": { "category": "structure" }, "effects": [ { "use": "armorFortified" } ] },
+        "Hard Cover": { "covered": "the garrisonSurvive component of Fray infantry reads the upgrade: a unit of the owner inside a building is not killed by garrison-clearing damage", "effects": [] },
+        "Flak Pod": { "type": "object", "scrap": 100, "on": ["rattler", "hail", "war-rig"], "effects": [ { "use": "flakGuns" } ] },
+        "Plow": { "type": "object", "scrap": 80, "on": ["magpie", "war-rig"], "effects": [ { "use": "plow" } ] },
+        "Weld Rig": { "type": "object", "scrap": 80, "on": ["rattler", "magpie", "hail"], "effects": [ { "use": "weldRig" } ] }
+      },
+      "powers": {
+        "Street Hack": { "use": "hackPower", "host": "hideout", "science": null, "unlockedBy": "Street Uplink", "with": { "firewallUpgrades": ["u2050.Upgrade_ScramblerI", "u2050.Upgrade_ScramblerII"] } },
+        "Contagion": { "use": "contagion", "host": "hailstorm", "science": null },
+        "Scrap Rain": { "use": "scrapRain", "host": "hideout", "science": "Scrap Rain", "byCard": true },
+        "Ghost Army": { "use": "ghostArmy", "host": "hideout", "science": "Ghost Army", "byCard": true },
+        "Bolt-on": { "use": "boltOn", "host": "hideout", "science": "Bolt-on", "byCard": true },
+        "Scrap Detonation": { "use": "scrapDetonation", "host": "hideout", "science": "Scrap Detonation", "byCard": true },
+        "Turncoat": { "use": "turncoat", "host": "hideout", "science": "Turncoat", "byCard": true },
+        "Project": { "use": "projectGhosts", "host": "mirage", "hostUnit": true, "science": null, "readyAtStart": true },
+        "Locust Run": { "use": "locustRun", "host": "hideout", "science": "Locust Run", "byCard": true }
+      },
+      "production": { "war-rig": { "at": ["Chop Shop"] }, "heap": { "at": ["Chop Shop"] }, "mirage": { "at": ["Chop Shop"] }, "gnat": { "at": ["Chop Shop"] }, "buzzard": { "at": ["Chop Shop"] }, "flak-nest": { "at": [], "requires": ["cache"] } },
+      "assign": {
+        "war-rig": "vehicle.warRig",
+        "heap": "vehicle.heavy", "mirage": "vehicle.light", "gnat": "aircraft.heli", "buzzard": "aircraft.heli",
+        "wire": "infantry.support",
+        "tinker": "infantry.worker", "partisan": "infantry.line", "barb": "infantry.antiVehicle", "tick": "vehicle.light", "jack": "infantry.support", "nomad": "infantry.hero",
+        "rattler": "vehicle.mbt", "bandit": "vehicle.light", "snoop": "vehicle.support", "hail": "vehicle.aa", "mire": "vehicle.flame", "skitter": "vehicle.light",
+        "magpie": "vehicle.mbt", "trojan": "vehicle.light", "sling": "vehicle.artillery", "razor": "vehicle.light", "ark": "vehicle.transport",
+        "hideout": "structure.hq", "cache": "structure.supply", "tripwire": "structure.trap", "snare-post-free": "structure.trap", "camp": "structure.infantry", "compound": "structure.tech", "flak-nest": "structure.defense.aa",
+        "hailstorm": "structure.superweapon", "chop-shop": "structure.vehicles",
+        "tank-trap": "structure.tankTrap",
+        "caravan": "vehicle.support",
+        "ghost": "vehicle.ghost"
+      }
+    },
+    "null-directive": {
+      "roles": { "hq": "core", "power": "reactor", "infantry": "fabricator", "supply": "intake" },
+      "builder": "assembler", "harvester": "tote", "baseDefense": "sentinel",
+      "locomotor": { "mandate": "legsHeavy", "tote": "legsHauler", "herald": "legsStrider", "auger": "treadsCrawlerPass", "writ": "legsSiege", "decree": "legsSiege", "batch": "legsHeavy", "lien": "legsHeavy" },
+      "transport": {},
+      "weapon": { "stalker": "stalkerRifle", "sentinel": { "secondary": "sentinelLance" } },
+      "powered": ["sentinel", "veto"],
+      "noVictory": ["reactor"],
+      "ranks": [
+        { "skillPointsNeeded": 0, "sciencePurchasePointsGranted": 0 },
+        { "skillPointsNeeded": 20, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 410, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1150, "sciencePurchasePointsGranted": 1 },
+        { "skillPointsNeeded": 1750, "sciencePurchasePointsGranted": 1 }
+      ],
+      "machine": ["mite", "assembler", "tote", "stalker", "ripper", "packet", "audit", "spindle", "phalanx", "auger", "mandate", "herald", "writ", "decree", "batch", "lien"],
+      "largeFrame": ["mandate", "writ", "decree"],
+      "energy": { "core": { "production": 4, "bonus": 0 } },
+      "powerUpkeep": { "mite": 1, "ripper": 1, "packet": 1, "audit": 1, "stalker": 2, "spindle": 2, "phalanx": 3, "auger": 3, "mandate": 6, "assembler": 2, "tote": 2, "herald": -4, "sentinel": 1, "veto": 2, "writ": 6, "decree": 10, "batch": 3, "lien": 2 },
+      "brownoutTiers": { "fireDeficit": 4, "offlineDeficit": 8 },
+      "production": {
+        "herald": { "at": ["Fabricator"] },
+        "spindle": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "phalanx": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "auger": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "mandate": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "writ": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "decree": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "batch": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "lien": { "at": ["Fabricator"], "requiresUpgrade": "Escalation Protocol" },
+        "blackout": { "at": [], "requiresUpgrade": "Escalation Protocol" }
+      },
+      "abilities": {
+        "core": {
+          "Provides radar": { "use": "commandRadar", "id": "Radar" },
+          "Holds up to 15 Mites": { "use": "hackerBay", "id": "HackerBay" }
+        },
+        "mite": {
+          "Enters the Core as a hacker: each Mite inside adds 1 s to a hack, up to 15 s": { "use": "hackerKind", "id": "Hacker" },
+          "Invisible while standing still: visible when it moves or a detector is near": { "use": "stealthStationary", "id": "Stealth" },
+          "Clears enemy Taps from your buildings it stands beside or inside": { "covered": "the Tap component of the hacker: any hacker of the owner flushes enemy Taps, with no upgrade" },
+          "Taps any enemy building: goes inside and stays. In a power plant it takes half the plant's output for the Null Directive; in any other building it draws 2 power and slows the building by a tenth": { "use": "tap", "id": "Tap", "with": { "effect": "power", "percent": 50, "idleDraw": 2, "slowPercent": 10 } }
+        },
+        "stalker": {
+          "Captures neutral buildings": { "use": "captureBuilding", "id": "Capture" }
+        },
+        "mandate": {
+          "Overdraw: costs 6 extra power and raises the rate of rocket fire by half. Switches off in a brown-out.": { "use": "overdraw", "id": "Overdraw" }
+        },
+        "ripper": {
+          "Pounce: leaps to a point within 120, over walls and cliffs; anti-air can hit it in flight; reload 25 s": { "use": "pounce", "id": "Pounce" },
+          "Saws cut light vehicles: 3 damage every 0.35 seconds against vehicles (three-quarters against heavy ones), none against buildings": { "covered": "the Ripper's secondary weapon, Saw Cutters (archetype sawCutters, tools/content/archetypes/infantry.json machineMelee)" }
+        },
+        "spindle": {
+          "High-Draw: costs 2 extra power, extends range from 230 to 322, and deals more damage to light vehicles and structures but less to infantry. Switches off in a brown-out.": { "use": "highDraw", "id": "HighDraw" }
+        },
+        "packet": {
+          "Point defence: while no enemy aircraft is within 220 it shoots down shells, rockets and missiles aimed at itself or a friend within 220, which spends its rocket: it reloads for 4 seconds before it fires again; it engages drones either way": { "use": "packetPointDefense", "id": "ShootDown" }
+        },
+        "phalanx": {
+          "Shield: takes direct fire aimed at friendly units behind it (not area damage)": { "use": "phalanxShield", "id": "Shield" }
+        },
+        "auger": {
+          "Front shield (the Auger): while it walks at or drills a structure, direct fire from inside its front arc is cut 25 percent": { "use": "frontShield", "id": "Shield" },
+          "Drill power (the Auger): each shot at a structure adds 1 power to the owner's supply for 1 second after it": { "use": "drillFeed", "id": "Feed" }
+        },
+        "sentinel": {
+          "Lattice Protocol (Grid general): shares damage with nearby Sentinels and Vetoes, more armour": { "use": "latticeProtocol", "id": "Lattice", "with": { "requiresUpgrade": "u2050.Upgrade_GeneralGrid" } }
+        },
+        "writ": {
+          "Long-range shell against structures: range 460, minimum range 150, one shell every 7 seconds": { "covered": "archetype vehicle.machineWalker: its siegeShell weapon (weapons.json) has range 460, minimum range 150 and 7 s between shells" }
+        },
+        "batch": {
+          "Prints Stalkers and Rippers at its rear while it stands or walks": { "use": "batchFactory", "id": "Factory" }
+        },
+        "lien": {
+          "Power drain: shoots enemy structures from range 250 without damaging them, takes 3 power from the owner's grid and gives it to the Lien's owner": { "use": "lienDrain", "id": "Drain" }
+        },
+        "decree": {
+          "Heavy gun against ground targets: range 300, one round every 3 seconds": { "covered": "archetype vehicle.machineColossus: its decreeGun weapon (weapons.json) has range 300 and 3 s between rounds" },
+          "Limit two on the field": { "covered": "archetype vehicle.machineColossus: maxSimultaneousOfType 2 (build-rules reads it into the object, so a third cannot be queued while two live)" }
+        },
+        "audit": {
+          "Detects stealthed units in a wide radius": { "use": "detector", "id": "Detector", "with": { "detectionRange": 300 } },
+          "Mark: a visible enemy object within 300 is marked for 12 seconds; the Null Directive's damage to it rises 25 percent; reload 30 s": { "use": "auditMark", "id": "Mark" }
+        },
+        "fabricator": {
+          "Builds faster than any other faction's factory": { "covered": "tuning.json: the Fabricator's productionRate of 1.25 (the production component's buildRate); every other factory builds at the stock rate" }
+        },
+        "reactor": {
+          "Lease Power (toggle): needs Grid Lease; while on, gives the Reactor's 6 power up and pays 40 money every 10 seconds, at most 3 at once": { "use": "gridLease", "id": "GridLease", "with": { "requiresUpgrade": "u2050.Upgrade_GridLease" } }
+        },
+        "veto": {
+          "Missile launcher against aircraft and ground units": { "covered": "archetype structure.defense.aa: its aaMissile hits airborne vehicles and ground" },
+          "Lattice Protocol (Grid general): shares damage with nearby Sentinels and Vetoes, more armour": { "use": "latticeProtocol", "id": "Lattice", "with": { "requiresUpgrade": "u2050.Upgrade_GeneralGrid" } }
+        },
+        "herald": {
+          "Adds 4 power; your units within 250 of it keep full fire rate in a brown-out": { "use": "heraldField", "id": "Field" }
+        }
+      },
+      "upgradePrices": { "Base Stealth": { "money": 1000, "buildTimeSec": 20 }, "Firewall I": { "money": 700 }, "Firewall II": { "money": 1200 } },
+      "upgrades": {
+        "Base Stealth": { "type": "object", "on": ["core"], "effects": [ { "use": "baseShield" } ] },
+        "Escalation Protocol": { "covered": "the production rows: the Spindle, Phalanx, Auger and Mandate (Fabricator) and the Blackout (Assembler) list it as requiresUpgrade, so no object changes; the upgrade is the tier gate (Q1 of docs/plans/null-directive-completion.md)", "effects": [], "cost": { "money": 2000, "buildTimeSec": 45 } },
+        "Hack Uplink": { "covered": "the Hack power lists it as requiresUpgrade: no object changes; the power is unlocked, and ready, the tick the upgrade completes (readyOnUnlock)", "effects": [], "cost": { "money": 1500 } },
+        "Grid Lease": { "covered": "the Reactor's Lease Power toggle (exchange, source lease) lists it as requiresUpgrade: no object changes; the toggle is refused until the upgrade completes", "effects": [], "cost": { "money": 2500 } },
+        "Firewall I": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter", "effects": [] },
+        "Firewall II": { "covered": "the Hack power (power.hackPower) lists it in firewallUpgrades: no object changes, the next hack against this player is shorter (a second level, counted only once the first is held)", "effects": [], "secondStepOf": "Firewall I" }
+      },
+      "powers": {
+        "Hack": { "use": "hackPower", "host": "core", "science": null, "unlockedBy": "Hack Uplink", "with": { "firewallUpgrades": ["u2050.Upgrade_FirewallI", "u2050.Upgrade_FirewallII"] } },
+        "Blackout": { "use": "blackoutPower", "host": "blackout", "science": null },
+        "Lean Draw": { "use": "leanDraw", "host": "core", "science": "Lean Draw", "byCard": true },
+        "Overclock": { "use": "overclock", "host": "core", "science": "Overclock", "byCard": true },
+        "Rapid Print Surge": { "use": "printSurge", "host": "core", "science": "Rapid Print Surge", "byCard": true },
+        "Final Notice": { "use": "finalNotice", "host": "core", "science": "Final Notice", "byCard": true },
+        "Foreclosure": { "use": "foreclosure", "host": "core", "science": "Foreclosure", "byCard": true }
+      },
+      "promotions": {},
+      "assign": {
+        "mite": "infantry.machineScout", "assembler": "vehicle.dozer", "tote": "vehicle.harvester", "stalker": "infantry.machineLine", "ripper": "infantry.machineMelee", "packet": "infantry.machineAa", "audit": "infantry.machineSensor", "veto": "structure.defense.aa","audit": "infantry.machineSensor", "veto": "structure.defense.aa",
+        "writ": "vehicle.machineWalker", "decree": "vehicle.machineColossus", "batch": "vehicle.machineBatch", "lien": "vehicle.machineLien",
+        "spindle": "infantry.machineSniper", "phalanx": "infantry.machineShield", "auger": "infantry.machineDrill", "mandate": "vehicle.machineHeavy", "blackout": "structure.superweapon",
+        "core": "structure.hq", "reactor": "structure.power", "fabricator": "structure.infantry", "intake": "structure.supply", "sentinel": "structure.defense.turretGun", "herald": "vehicle.support"
+      }
+    }
+  }
+}

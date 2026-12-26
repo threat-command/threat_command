@@ -1,0 +1,223 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-special-power-spy-satellite",
+  "description": "The real America starting building AmericaCommandCenter (OCLSpecialPower SpecialPowerSpySatellite: ReloadTime 60,000 ms = 1,800 ticks, RequiredScience none, SharedSyncedTimer Yes; OCL SUPERWEAPON_SpySatellite) is placed finished. The power names no science, so nothing gates it. A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 1800 = 2000: not ready at 1999, ready at 2000. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SpecialPowerSpySatellite",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SpecialPowerSpySatellite",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2030
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpySatellite",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpySatellite",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpySatellite",
+      "ready": false,
+      "atTick": 1999
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpySatellite",
+      "ready": true,
+      "atTick": 2000
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpySatellite",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "674004e4",
+      "a63eac2c",
+      "5d016046",
+      "2eae47e0",
+      "4827d44a",
+      "cadbdb68",
+      "49feebce",
+      "abd508c7",
+      "f0298072",
+      "9e34eaec",
+      "a6f1e8da",
+      "73ecbe48",
+      "81e50583",
+      "cc54e930",
+      "a92bcf32",
+      "e62afe40",
+      "cbcf5966",
+      "f47d146d",
+      "f392c390",
+      "b1159b08",
+      "2418e9b0",
+      "c81c40cc",
+      "7ec6dc75",
+      "5f789439",
+      "f1717baa",
+      "d4a18bab",
+      "105b4c03",
+      "a8b5a373",
+      "5635ed27",
+      "e97a430b",
+      "df389513",
+      "5c7cc81b",
+      "3614f97d",
+      "1c17e991",
+      "23ab5e26",
+      "45e062a4",
+      "ac0d5824",
+      "9840eab2",
+      "2e2c1af6",
+      "23003864",
+      "1c375d70",
+      "4643ed26",
+      "a61d15e3",
+      "d25ab5d1",
+      "32ef2445",
+      "f57360ab",
+      "4c94fb6f",
+      "12d7d1a5",
+      "1d47e113",
+      "8037efbb",
+      "3fd3ec89",
+      "fbbca25e",
+      "b52c5270",
+      "8e119f7c",
+      "b84a03de",
+      "6df4687e",
+      "41df6220",
+      "bfd1ea88",
+      "077ba982",
+      "bace8fbb",
+      "a7982f2d",
+      "c247c6fd",
+      "c9654c67",
+      "fb2a5da7",
+      "45af6511",
+      "748d686b",
+      "787185a7"
+    ]
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-b-raptor-sortie",
+  "description": "Four Raptors are trained at an airfield (2 x 2 slots, 360 ticks each). The first attacks a heavy dummy 1,500 away at tick 700: it takes off from runway 1 (y = 470), fires exactly one clip (4 missiles, 40 damage each, so the target loses 160), comes back, lands and parks again (a fifth `parked`: four first parkings and this one). A jet that is airborne keeps its slot, so a fifth train at tick 2,000, with four jets owning the four slots, is refused noParking. Flight: out and back is 3,000 units at 6 per tick = 500 ticks plus the roll, the climb and the landing, so take-off to landing takes 500..1,100 ticks.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.air",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          300,
+          300
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            2850,
+            2850,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "fx.PowerPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "fx.SupplyCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "af",
+      "template": "fxb.Airfield",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "fxb.HeavyDummy",
+      "owner": "b",
+      "pos": [
+        2000,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "af"
+      ],
+      "template": "fxb.Raptor",
+      "count": 4,
+      "as": "jet"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 2000,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "af"
+      ],
+      "template": "fxb.Raptor"
+    }
+  ],
+  "run": {
+    "maxTicks": 2800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tookOff",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "parked",
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noParking",
+        "commandType": "train"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "order",
+      "events": [
+        {
+          "event": "tookOff"
+        },
+        {
+          "event": "weaponFired",
+          "where": {
+            "source": "jet"
+          }
+        },
+        {
+          "event": "landed"
+        },
+        {
+          "event": "parked"
+        }
+      ]
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "tookOff"
+      },
+      "to": {
+        "event": "landed"
+      },
+      "min": 500,
+      "max": 1100
+    },
+    {
+      "check": "health",
+      "ref": "target",
+      "min": 99839,
+      "max": 99841
+    },
+    {
+      "check": "altitude",
+      "ref": "jet",
+      "min": -1,
+      "max": 1,
+      "fromTick": 2700
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "fxb.Raptor",
+      "min": 4,
+      "max": 4,
+      "atTick": 2800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4febf45a",
+      "5944550f",
+      "faa47b04",
+      "beb478f0",
+      "6e6d42a9",
+      "8ab0d510",
+      "8b5e97ce",
+      "6ab629bf",
+      "b6ae1581",
+      "97d5c868",
+      "732ccef6",
+      "6c31cbaa",
+      "f3959ddd",
+      "0fbec5eb",
+      "38ba4dd0",
+      "350db421",
+      "51fcb7ef",
+      "e1b0694e",
+      "bf4f035f",
+      "68483a4b",
+      "6ed86eb9",
+      "9cbe826e",
+      "6c59f242",
+      "3f8e4bc6",
+      "5036f67c",
+      "d4a1450f",
+      "1031e1d4",
+      "3a7a63c7",
+      "21dc61fd",
+      "b7d03425",
+      "09f5d968",
+      "a390e93d",
+      "511bacf7",
+      "08e90bf2",
+      "bc3c29c5",
+      "1f361140",
+      "f8af9cb9",
+      "00c184b1",
+      "1c141db8",
+      "a4b6afb9",
+      "547157f2",
+      "184a8d89",
+      "757ec958",
+      "81e781af",
+      "c77af73e",
+      "23c07e36",
+      "d5189eec",
+      "55e77b57",
+      "37438be1",
+      "d1d135fa",
+      "19651589",
+      "a449aea7",
+      "69e004cc",
+      "1c4d6d60",
+      "52af5b1a",
+      "a0facd21",
+      "72370fd9",
+      "79caefb9",
+      "320f3839",
+      "607b82d6",
+      "38f84fb4",
+      "4800d960",
+      "0db48f51",
+      "bed42784",
+      "3c71d85a",
+      "a764cb19",
+      "9a30f39c",
+      "2dcb9600",
+      "70c80186",
+      "f96ad8be",
+      "4def16f0",
+      "52e126be",
+      "35a14845",
+      "4a9b82bc",
+      "02eedca4",
+      "6ed3070f",
+      "7e4f7391",
+      "8de7789d",
+      "557cbd13",
+      "d3923dfe",
+      "83002f77",
+      "bd7267c0",
+      "b5478213",
+      "8a284787",
+      "47bb130a",
+      "fcad8248",
+      "b2669f65",
+      "8d545bb2",
+      "08c6d537",
+      "51b3ae5e",
+      "1a9a8c09",
+      "2b9ca373",
+      "ac2edf0c"
+    ]
+  }
+}

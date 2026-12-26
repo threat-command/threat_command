@@ -1,0 +1,2772 @@
+{
+  "schema": "gen.rules/6",
+  "kind": "skirmishAi",
+  "entries": [
+    {
+      "id": "tn.AiChina",
+      "sideInfo": {
+        "gatherers": {
+          "easy": 1,
+          "normal": 2,
+          "hard": 2
+        },
+        "baseDefense": "tn.Patriot",
+        "skillSets": []
+      },
+      "buildList": [
+        {
+          "template": "tn.ChinaCommandCenter",
+          "pos": {
+            "x": 0,
+            "y": 0
+          },
+          "angleDeg": 0,
+          "rebuilds": -1,
+          "initiallyBuilt": false,
+          "automatic": true
+        },
+        {
+          "template": "tn.ChinaPowerPlant",
+          "pos": {
+            "x": 100,
+            "y": 0
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.ChinaBarracks",
+          "pos": {
+            "x": -100,
+            "y": 0
+          },
+          "angleDeg": 180,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.WarFactory",
+          "pos": {
+            "x": 0,
+            "y": 110
+          },
+          "angleDeg": 270,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.ChinaPowerPlant",
+          "pos": {
+            "x": 100,
+            "y": 60
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        }
+      ],
+      "teams": [
+        {
+          "name": "tn.AiChina Wave Infantry",
+          "units": [
+            {
+              "template": "tn.RedGuard",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "priority": 5,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 2,
+          "productionCondition": "Infantry Wave Condition",
+          "onCreate": "Guard Inner",
+          "genericHooks": [
+            "Attack Hook"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": false,
+          "recruitable": true,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        },
+        {
+          "name": "tn.AiChina Wave Tanks",
+          "units": [
+            {
+              "template": "tn.HeavyTank",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "priority": 8,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 1,
+          "productionCondition": "Tank Wave Condition",
+          "onCreate": "Guard Inner",
+          "genericHooks": [
+            "Attack Hook"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": true,
+          "recruitable": false,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        }
+      ],
+      "scripts": [
+        {
+          "name": "Give AI Money",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "giveMoney",
+              "args": [
+                2200
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Easy",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 20,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Normal",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Hard",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.ChinaPowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.ChinaPowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Supply Center",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.ChinaPowerPlant"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.zAiChinaSupplyCenter",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildSupplyCenter",
+              "args": [
+                "tn.zAiChinaSupplyCenter",
+                10000
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Barracks",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.ChinaPowerPlant"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.ChinaBarracks",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.ChinaBarracks"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build War Factory",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.zAiChinaSupplyCenter"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.WarFactory",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.WarFactory"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build More Power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.WarFactory"
+                ]
+              },
+              {
+                "kind": "powerPercent",
+                "args": [
+                  {
+                    "cmp": "lt"
+                  },
+                  100
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.ChinaPowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  2
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.ChinaPowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Defense",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  4
+                ]
+              },
+              {
+                "kind": "credits",
+                "args": [
+                  1200,
+                  {
+                    "cmp": "le"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildDefenseFront",
+              "args": []
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Upgrade Supply Lines",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "credits",
+                "args": [
+                  3000,
+                  {
+                    "cmp": "le"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildUpgrade",
+              "args": [
+                "tn.UpgradeSupplyLines"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Easy",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  5
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Normal",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  3
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Hard",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Easy",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 21,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Normal",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 9,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Hard",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 3,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Launch Clear",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 1,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_LAUNCH_ATTACK",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                false
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Infantry Wave Condition",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [],
+          "otherwise": []
+        },
+        {
+          "name": "Tank Wave Condition",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.WarFactory",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [],
+          "otherwise": []
+        },
+        {
+          "name": "Guard Inner",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamGuardArea",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "myInner"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Attack Hook",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_LAUNCH_ATTACK",
+                  true
+                ]
+              },
+              {
+                "kind": "teamHasUnits",
+                "args": [
+                  {
+                    "team": "this"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamExecuteSequentialScript",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Attack Sequence"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Attack Sequence",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamMoveToApproachPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Center"
+              ]
+            },
+            {
+              "kind": "teamFollowPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Center",
+                false
+              ]
+            },
+            {
+              "kind": "teamHunt",
+              "args": [
+                {
+                  "team": "this"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        }
+      ],
+      "objectLists": [
+        {
+          "name": "Defenders",
+          "templates": [
+            "tn.RedGuard",
+            "tn.HeavyTank"
+          ]
+        }
+      ],
+      "attackPrioritySets": [
+        {
+          "name": "Base",
+          "defaultPriority": 1,
+          "entries": [
+            {
+              "template": "tn.ChinaPowerPlant",
+              "priority": 3
+            },
+            {
+              "template": "tn.ChinaBarracks",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "unsupported": [],
+      "unmapped": []
+    },
+    {
+      "id": "tn.AiUsa",
+      "sideInfo": {
+        "gatherers": {
+          "easy": 1,
+          "normal": 2,
+          "hard": 2
+        },
+        "baseDefense": "tn.Patriot",
+        "skillSets": []
+      },
+      "buildList": [
+        {
+          "template": "tn.CommandCenter",
+          "pos": {
+            "x": 0,
+            "y": 0
+          },
+          "angleDeg": 0,
+          "rebuilds": -1,
+          "initiallyBuilt": false,
+          "automatic": true
+        },
+        {
+          "template": "tn.PowerPlant",
+          "pos": {
+            "x": 100,
+            "y": 0
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.Barracks",
+          "pos": {
+            "x": -100,
+            "y": 0
+          },
+          "angleDeg": 180,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.WarFactory",
+          "pos": {
+            "x": 0,
+            "y": 110
+          },
+          "angleDeg": 270,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.PowerPlant",
+          "pos": {
+            "x": 100,
+            "y": 60
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        }
+      ],
+      "teams": [
+        {
+          "name": "tn.AiUsa Wave Infantry",
+          "units": [
+            {
+              "template": "tn.Ranger",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "priority": 5,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 2,
+          "productionCondition": "Infantry Wave Condition",
+          "onCreate": "Guard Inner",
+          "genericHooks": [
+            "Attack Hook"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": false,
+          "recruitable": true,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        },
+        {
+          "name": "tn.AiUsa Wave Tanks",
+          "units": [
+            {
+              "template": "tn.HeavyTank",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "priority": 8,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 1,
+          "productionCondition": "Tank Wave Condition",
+          "onCreate": "Guard Inner",
+          "genericHooks": [
+            "Attack Hook"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": true,
+          "recruitable": false,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        }
+      ],
+      "scripts": [
+        {
+          "name": "Give AI Money",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "giveMoney",
+              "args": [
+                2200
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Easy",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 20,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Normal",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Escalation Hard",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.PowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.PowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Supply Center",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.PowerPlant"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.zAiSupplyCenter",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildSupplyCenter",
+              "args": [
+                "tn.zAiSupplyCenter",
+                10000
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Barracks",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.PowerPlant"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.Barracks",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.Barracks"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build War Factory",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.zAiSupplyCenter"
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.WarFactory",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.WarFactory"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build More Power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.WarFactory"
+                ]
+              },
+              {
+                "kind": "powerPercent",
+                "args": [
+                  {
+                    "cmp": "lt"
+                  },
+                  100
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.PowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  2
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.PowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build Defense",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  4
+                ]
+              },
+              {
+                "kind": "credits",
+                "args": [
+                  1200,
+                  {
+                    "cmp": "le"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildDefenseFront",
+              "args": []
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Upgrade Supply Lines",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "credits",
+                "args": [
+                  3000,
+                  {
+                    "cmp": "le"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildUpgrade",
+              "args": [
+                "tn.UpgradeSupplyLines"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Easy",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  5
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Normal",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  3
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Set Hard",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Easy",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy"
+          ],
+          "subroutine": false,
+          "delaySeconds": 21,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Normal",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "normal"
+          ],
+          "subroutine": false,
+          "delaySeconds": 9,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave Execute Hard",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 3,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Launch Clear",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 1,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_LAUNCH_ATTACK",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                false
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Infantry Wave Condition",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [],
+          "otherwise": []
+        },
+        {
+          "name": "Tank Wave Condition",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.WarFactory",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [],
+          "otherwise": []
+        },
+        {
+          "name": "Guard Inner",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamGuardArea",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "myInner"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Attack Hook",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_LAUNCH_ATTACK",
+                  true
+                ]
+              },
+              {
+                "kind": "teamHasUnits",
+                "args": [
+                  {
+                    "team": "this"
+                  }
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamExecuteSequentialScript",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Attack Sequence"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Attack Sequence",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamMoveToApproachPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Center"
+              ]
+            },
+            {
+              "kind": "teamFollowPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                "Center",
+                false
+              ]
+            },
+            {
+              "kind": "teamHunt",
+              "args": [
+                {
+                  "team": "this"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        }
+      ],
+      "objectLists": [
+        {
+          "name": "Defenders",
+          "templates": [
+            "tn.Ranger",
+            "tn.HeavyTank"
+          ]
+        }
+      ],
+      "attackPrioritySets": [
+        {
+          "name": "Base",
+          "defaultPriority": 1,
+          "entries": [
+            {
+              "template": "tn.PowerPlant",
+              "priority": 3
+            },
+            {
+              "template": "tn.Barracks",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "unsupported": [],
+      "unmapped": []
+    },
+    {
+      "id": "tn.FactionChina",
+      "sideInfo": {
+        "gatherers": {
+          "easy": 1,
+          "normal": 2,
+          "hard": 2
+        },
+        "baseDefense": "tn.Patriot",
+        "skillSets": []
+      },
+      "buildList": [
+        {
+          "template": "tn.ChinaCommandCenter",
+          "pos": {
+            "x": 0,
+            "y": 0
+          },
+          "angleDeg": 0,
+          "rebuilds": -1,
+          "initiallyBuilt": false,
+          "automatic": true
+        },
+        {
+          "template": "tn.ChinaPowerPlant",
+          "pos": {
+            "x": 80,
+            "y": 0
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.ChinaBarracks",
+          "pos": {
+            "x": 0,
+            "y": 90
+          },
+          "angleDeg": 180,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        }
+      ],
+      "teams": [
+        {
+          "name": "tn.FactionChina Wave Infantry",
+          "units": [
+            {
+              "template": "tn.RedGuard",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "priority": 5,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 2,
+          "productionCondition": "Wave launch",
+          "onCreate": "Guard inner",
+          "genericHooks": [
+            "Wave attack"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": false,
+          "recruitable": true,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        },
+        {
+          "name": "tn.FactionChina Wave Tanks",
+          "units": [
+            {
+              "template": "tn.HeavyTank",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "priority": 8,
+          "successIncrease": 2,
+          "failureDecrease": 1,
+          "maxInstances": 1,
+          "productionCondition": "Wave launch",
+          "onCreate": "Guard inner",
+          "genericHooks": [
+            "Wave attack"
+          ],
+          "initialIdleFrames": 30,
+          "autoReinforce": true,
+          "recruitable": false,
+          "executeActionsOnCreate": true,
+          "aggressiveness": 1,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        }
+      ],
+      "scripts": [
+        {
+          "name": "Escalation",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.ChinaPowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.ChinaPowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build barracks",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.ChinaPowerPlant",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.ChinaBarracks",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.ChinaBarracks"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave set",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  3
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave launch",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                false
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wave attack",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamFollowPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "enemyInner"
+                },
+                "Center"
+              ]
+            },
+            {
+              "kind": "teamHunt",
+              "args": [
+                {
+                  "team": "this"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Guard inner",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamGuardArea",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "myInner"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        }
+      ],
+      "objectLists": [
+        {
+          "name": "Defenders",
+          "templates": [
+            "tn.RedGuard",
+            "tn.HeavyTank"
+          ]
+        }
+      ],
+      "attackPrioritySets": [
+        {
+          "name": "Base",
+          "defaultPriority": 1,
+          "entries": [
+            {
+              "template": "tn.ChinaPowerPlant",
+              "priority": 3
+            },
+            {
+              "template": "tn.ChinaBarracks",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "unsupported": [],
+      "unmapped": []
+    },
+    {
+      "id": "tn.FactionUsa",
+      "sideInfo": {
+        "gatherers": {
+          "easy": 1,
+          "normal": 2,
+          "hard": 2
+        },
+        "baseDefense": "tn.Patriot",
+        "skillSets": []
+      },
+      "buildList": [
+        {
+          "template": "tn.CommandCenter",
+          "pos": {
+            "x": 0,
+            "y": 0
+          },
+          "angleDeg": 0,
+          "rebuilds": -1,
+          "initiallyBuilt": false,
+          "automatic": true
+        },
+        {
+          "template": "tn.PowerPlant",
+          "pos": {
+            "x": 80,
+            "y": 0
+          },
+          "angleDeg": 90,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        },
+        {
+          "template": "tn.Barracks",
+          "pos": {
+            "x": 0,
+            "y": 90
+          },
+          "angleDeg": 180,
+          "rebuilds": 0,
+          "initiallyBuilt": false,
+          "automatic": false
+        }
+      ],
+      "teams": [
+        {
+          "name": "tn.FactionUsa Wave Infantry",
+          "units": [
+            {
+              "template": "tn.Ranger",
+              "min": 2,
+              "max": 3
+            }
+          ],
+          "priority": 5,
+          "successIncrease": 1,
+          "failureDecrease": 1,
+          "maxInstances": 2,
+          "productionCondition": "Wave launch",
+          "onCreate": "Guard inner",
+          "genericHooks": [
+            "Wave attack"
+          ],
+          "initialIdleFrames": 0,
+          "autoReinforce": false,
+          "recruitable": true,
+          "executeActionsOnCreate": false,
+          "aggressiveness": 0,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        },
+        {
+          "name": "tn.FactionUsa Wave Tanks",
+          "units": [
+            {
+              "template": "tn.HeavyTank",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "priority": 8,
+          "successIncrease": 2,
+          "failureDecrease": 1,
+          "maxInstances": 1,
+          "productionCondition": "Wave launch",
+          "onCreate": "Guard inner",
+          "genericHooks": [
+            "Wave attack"
+          ],
+          "initialIdleFrames": 30,
+          "autoReinforce": true,
+          "recruitable": false,
+          "executeActionsOnCreate": true,
+          "aggressiveness": 1,
+          "onDestroyed": null,
+          "onIdle": null,
+          "enemySighted": null,
+          "allClear": null,
+          "onUnitDestroyed": null,
+          "attackCommonTarget": false,
+          "destroyedThreshold": 0,
+          "singleton": false
+        }
+      ],
+      "scripts": [
+        {
+          "name": "Escalation",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 10,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "incrementCounter",
+              "args": [
+                "_ESCALATION",
+                1
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build power",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.PowerPlant",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.PowerPlant"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Build barracks",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 2,
+          "when": [
+            [
+              {
+                "kind": "builtByPlayer",
+                "args": [
+                  "tn.PowerPlant",
+                  {
+                    "cmp": "ge"
+                  },
+                  1
+                ]
+              },
+              {
+                "kind": "hasObjectCount",
+                "args": [
+                  "tn.Barracks",
+                  {
+                    "cmp": "lt"
+                  },
+                  1
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "buildBuilding",
+              "args": [
+                "tn.Barracks"
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave set",
+          "active": true,
+          "oneShot": true,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "counter",
+                "args": [
+                  "_ESCALATION",
+                  {
+                    "cmp": "ge"
+                  },
+                  3
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_ATTACK_WAVE",
+                true
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Wave launch",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": false,
+          "delaySeconds": 5,
+          "when": [
+            [
+              {
+                "kind": "flag",
+                "args": [
+                  "_ATTACK_WAVE",
+                  true
+                ]
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                true
+              ]
+            }
+          ],
+          "otherwise": [
+            {
+              "kind": "setFlag",
+              "args": [
+                "_LAUNCH_ATTACK",
+                false
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wave attack",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamFollowPath",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "enemyInner"
+                },
+                "Center"
+              ]
+            },
+            {
+              "kind": "teamHunt",
+              "args": [
+                {
+                  "team": "this"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        },
+        {
+          "name": "Guard inner",
+          "active": true,
+          "oneShot": false,
+          "difficulties": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "subroutine": true,
+          "delaySeconds": 0,
+          "when": [
+            [
+              {
+                "kind": "always",
+                "args": []
+              }
+            ]
+          ],
+          "then": [
+            {
+              "kind": "teamGuardArea",
+              "args": [
+                {
+                  "team": "this"
+                },
+                {
+                  "area": "myInner"
+                }
+              ]
+            }
+          ],
+          "otherwise": []
+        }
+      ],
+      "objectLists": [
+        {
+          "name": "Defenders",
+          "templates": [
+            "tn.Ranger",
+            "tn.HeavyTank"
+          ]
+        }
+      ],
+      "attackPrioritySets": [
+        {
+          "name": "Base",
+          "defaultPriority": 1,
+          "entries": [
+            {
+              "template": "tn.PowerPlant",
+              "priority": 3
+            },
+            {
+              "template": "tn.Barracks",
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "unsupported": [],
+      "unmapped": []
+    }
+  ]
+}

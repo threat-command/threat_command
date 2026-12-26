@@ -1,0 +1,24 @@
+{
+  "component": "setup",
+  "note": "Hand-typed. The start ring of a start building (EA GameLogic.cpp:586-587): radius = the building's bounding-sphere radius (Geometry.cpp calcBoundingStuff: a box is sqrt(major^2 + minor^2 + (height / 2)^2), a cylinder at least its half height, a sphere its radius); the starting units are placed 0.7 .. 1.3 x radius from the anchor, which is the start position moved half a radius toward -y. Radii worked out on paper: sqrt(2500) = 50; sqrt(3600 + 4900 + 600.25) = 95.3952; sqrt(3600 + 3969 + 324) = 88.8426.",
+  "rings": [
+    { "name": "round numbers (fixture BigHq)", "geometry": { "shape": "box", "majorRadius": 30, "minorRadius": 40, "height": 0 }, "radius": 50, "min": 35, "max": 65, "anchorDy": -25 },
+    { "name": "USA command center", "geometry": { "shape": "box", "majorRadius": 60, "minorRadius": 70, "height": 49 }, "radius": 95.3952, "min": 66.7766, "max": 124.0138, "anchorDy": -47.6976 },
+    { "name": "China command center", "geometry": { "shape": "box", "majorRadius": 60, "minorRadius": 63, "height": 36 }, "radius": 88.8426, "min": 62.1898, "max": 115.4954, "anchorDy": -44.4213 },
+    { "name": "sphere", "geometry": { "shape": "sphere", "majorRadius": 20, "minorRadius": 20, "height": 99 }, "radius": 20, "min": 14, "max": 26, "anchorDy": -10 },
+    { "name": "tall cylinder: half the height wins", "geometry": { "shape": "cylinder", "majorRadius": 10, "minorRadius": 10, "height": 60 }, "radius": 30, "min": 21, "max": 39, "anchorDy": -15 },
+    { "name": "wide cylinder: the major radius wins", "geometry": { "shape": "cylinder", "majorRadius": 40, "minorRadius": 40, "height": 20 }, "radius": 40, "min": 28, "max": 52, "anchorDy": -20 }
+  ],
+  "kindPriority": {
+    "note": "A placement is spawned when its template has one of these kinds and reported under the first that matches; anything else is scenery and reported under the template's first kind.",
+    "order": ["supplySource", "structure", "vehicle", "infantry", "aircraft", "boat"],
+    "cases": [
+      { "kinds": ["selectable", "immobile", "structure", "supplySource"], "spawned": "supplySource" },
+      { "kinds": ["immobile", "structure"], "spawned": "structure" },
+      { "kinds": ["selectable", "vehicle"], "spawned": "vehicle" },
+      { "kinds": ["immobile", "shrubbery", "optimizedTree"], "spawned": null, "skippedAs": "immobile" },
+      { "kinds": ["selectable", "crate"], "spawned": null, "skippedAs": "selectable" },
+      { "kinds": [], "spawned": null, "skippedAs": "(none)" }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-sabotage-factory",
+  "description": "A Saboteur stops an enemy war factory (SabotageDuration 30,000 ms = 900 ticks). BASIS: the factory is disabled at tick 500 and free again by tick 1,500 (contact T <= 300, T + 900 <= 1,200).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "zh.GLAInfantrySaboteur",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "factory",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        720,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "factory",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 1600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "factory",
+      "field": "disabled",
+      "is": true,
+      "atTick": 500
+    },
+    {
+      "check": "object",
+      "ref": "factory",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1500
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "militaryFactory"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ae93be35",
+      "651aafeb",
+      "8d6bbd61",
+      "5c4c7c37",
+      "1034cbcd",
+      "6ccbc027",
+      "ca4cce1d",
+      "e1dcd47b",
+      "3db78ca0",
+      "5a7e98ae",
+      "1d493464",
+      "263c4ae2",
+      "c0996f68",
+      "0d8fbc56",
+      "86eb458c",
+      "9fd6c96a",
+      "cdc4a6d0",
+      "24c8b819",
+      "13af227b",
+      "7417246d",
+      "5cf15cef",
+      "8ef6b941",
+      "800fe863",
+      "0bec3e35",
+      "9fecb657",
+      "48fa27b8",
+      "d1a9176a",
+      "154dbe1c",
+      "d5473b5e",
+      "cea0b0e0",
+      "90a0396d",
+      "409c031d",
+      "cdeecd6b",
+      "17a2803f",
+      "3d26fc1a",
+      "e5ed50ac",
+      "d1c413ec",
+      "4cfdf3fe",
+      "172489fa",
+      "bcd7df5c",
+      "5dcd4e30",
+      "b6b8478a",
+      "cb8a9d1d",
+      "20e21a0f",
+      "ed7be7bb",
+      "f4c0b855",
+      "40ec9251",
+      "b1ad489b",
+      "1e0a52bd",
+      "a5ca8e15",
+      "8f391ad7",
+      "dd127752",
+      "b431fa10"
+    ]
+  }
+}

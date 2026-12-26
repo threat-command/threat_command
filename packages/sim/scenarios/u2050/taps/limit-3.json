@@ -1,0 +1,344 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.limit-3",
+  "description": "FI-5b, done-when T3: four Argent Ciphers are sent to four Kiln structures; three Taps are placed and the fourth hacker stays outside (the contact is refused, maxSimultaneous). A fresh order for the fourth while three live is rejected maxSimultaneous. After two Sabres destroy the first tapped furnace a Tap is free, and the same order is accepted at tick 2000: four Taps were placed in all. Fails when the limit is not enforced (tapPlaced 4 at tick 900) or never freed.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        420
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        300,
+        480
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        600
+      ]
+    },
+    {
+      "ref": "f3",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "ref": "f4",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        900,
+        1200
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        500,
+        150
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        560,
+        150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h1"
+      ],
+      "target": "f1",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h2"
+      ],
+      "target": "f2",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h3"
+      ],
+      "target": "f3",
+      "kind": "tap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h4"
+      ],
+      "target": "f4",
+      "kind": "tap"
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h4"
+      ],
+      "target": "f4",
+      "kind": "tap"
+    },
+    {
+      "tick": 1000,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "f1"
+    },
+    {
+      "tick": 2000,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "h4"
+      ],
+      "target": "f4",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 3,
+      "maxTick": 900
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "maxSimultaneous"
+      }
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "buildingLost"
+      }
+    },
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 4
+    },
+    {
+      "check": "alive",
+      "ref": "h4",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7023c096",
+      "344aff56",
+      "33d9c803",
+      "f5af45b1",
+      "f9534e41",
+      "4c92267a",
+      "2b6b6dbc",
+      "353f3ba9",
+      "73409982",
+      "744daf18",
+      "d8a6131e",
+      "7b789e02",
+      "a533355e",
+      "2c64b60a",
+      "66b5b395",
+      "5724dc6c",
+      "54e9b479",
+      "7cd2cadd",
+      "9b062702",
+      "f94bce01",
+      "482f8e61",
+      "d29659a1",
+      "acdfefe5",
+      "04a4c334",
+      "970eb2d4",
+      "18ac84ce",
+      "f46454cf",
+      "2857a07b",
+      "1a28bfe3",
+      "fc0d8a87",
+      "38fc164e",
+      "7bf26680",
+      "62f50443",
+      "0a000885",
+      "52b7d125",
+      "03c048dd",
+      "b9fa06f7",
+      "bb555ed6",
+      "c0645ccd",
+      "e017b007",
+      "bfecb9e8",
+      "67a2f1b8",
+      "84df5179",
+      "102c0de0",
+      "5a65c69a",
+      "bb85ca60",
+      "e1556307",
+      "94cec3eb",
+      "9682359e",
+      "f6e48cd7",
+      "832abb83",
+      "f4b6f29b",
+      "a1d62be4",
+      "451c112e",
+      "da3a5c8e",
+      "f736fc76",
+      "45954f21",
+      "8fa291a2",
+      "3b64ffe7",
+      "9160cff5",
+      "50b7fb7b",
+      "7e1590d9",
+      "8f0f3167",
+      "7c7ba7b1",
+      "7e3da7f3",
+      "be00975e",
+      "4d314685",
+      "bcde60b0",
+      "449b1c8d",
+      "d9ea0015",
+      "b532a78d",
+      "9d0b0f04",
+      "c8806eb1",
+      "267e1c61",
+      "0891b181",
+      "4785a8fd",
+      "ff79e7ae",
+      "97dddb7a",
+      "f1651c6e",
+      "65a32f32",
+      "51113b4b",
+      "766b0926",
+      "3e835e6a",
+      "144ada3e",
+      "7faec69f",
+      "a97c1685",
+      "16028ea4",
+      "79849304",
+      "b10281ad",
+      "c19347cc",
+      "b8ca7bf4",
+      "5786a6ec",
+      "93b95644",
+      "5f943022",
+      "066e1d8e",
+      "4f26d630",
+      "aea4832b",
+      "505c93c7",
+      "8efe46a7",
+      "bbcca153"
+    ]
+  }
+}

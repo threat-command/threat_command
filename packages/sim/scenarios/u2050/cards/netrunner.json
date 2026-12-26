@@ -1,0 +1,481 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.netrunner",
+  "description": "Netrunner ladder cards (generals L3b). Two Argent players, a with the Netrunner general and c with none (Standard), each have 4000 skill points and a base with a Foundry. A unit card, the Rookery (rank 2): a is refused a Rookery at the Foundry at tick 3 (`prerequisites`), buys the card at tick 4 and trains one at tick 6, which is made at tick 606; c is refused the Rookery at tick 3 and tick 6 (`notInCommandSet`) and the Netrunner card at tick 5 (`notBuildable`). A trait card, Drone Plating (rank 3, drones have 25 percent more health): a Swarm Drone of a's has 90 health before the card, at tick 7, and 113 after it, at tick 40; c's stays at 90. A power card, the capstone Total Network (rank 5): the press at tick 100 is refused `noScience`, the card is bought at tick 110 and the press at tick 120 fires. Fails with the grant of the unit card, the power card or the trait card taken out of the rules (tools/content/tests/cardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hubA",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "hubC",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        200,
+        2000
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1500
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1500
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1500
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1650
+      ]
+    },
+    {
+      "ref": "foC",
+      "template": "u2050.Foundry",
+      "owner": "c",
+      "pos": [
+        600,
+        1700
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        800,
+        1650
+      ]
+    },
+    {
+      "ref": "droneA",
+      "template": "u2050.SwarmDrone",
+      "owner": "a",
+      "pos": [
+        1500,
+        700
+      ]
+    },
+    {
+      "ref": "droneC",
+      "template": "u2050.SwarmDrone",
+      "owner": "c",
+      "pos": [
+        1500,
+        1900
+      ]
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "foC"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery"
+    },
+    {
+      "tick": 5,
+      "player": "c",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R2_Rookery"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 6,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "foC"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R3_DronePlating"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_TotalNetwork"
+    },
+    {
+      "tick": 110,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Netrunner_R5_TotalNetwork"
+    },
+    {
+      "tick": 120,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hubA"
+      ],
+      "power": "u2050.Power_TotalNetwork"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Rookery",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Rookery",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "science",
+      "player": "c",
+      "science": "u2050.Science_Unit_Rookery",
+      "owns": false,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "minTick": 3,
+      "maxTick": 6,
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notBuildable",
+        "player": 2
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "where": {
+        "template": "u2050.Rookery"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rookery",
+      "player": "a",
+      "count": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rookery",
+      "player": "c",
+      "count": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "object",
+      "ref": "droneA",
+      "field": "health",
+      "min": 89.99,
+      "max": 90.01,
+      "atTick": 7
+    },
+    {
+      "check": "object",
+      "ref": "droneA",
+      "field": "health",
+      "min": 112,
+      "max": 113.5,
+      "atTick": 40
+    },
+    {
+      "check": "object",
+      "ref": "droneC",
+      "field": "health",
+      "min": 89.99,
+      "max": 90.01,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 100,
+      "maxTick": 100,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_TotalNetwork"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f3910315",
+      "200e4669",
+      "5daadf8b",
+      "7be8a480",
+      "1d7a4f10",
+      "55c1d82b",
+      "6a0c62cf",
+      "eea6869f",
+      "72120e48",
+      "ea8d6192",
+      "1e77e0c7",
+      "97ed2943",
+      "a806e9a9",
+      "9fdcd10f",
+      "061f03bd",
+      "f5a29ec9",
+      "a9c601e0",
+      "01625315",
+      "03841e07",
+      "f7bdeacc",
+      "0d2324f3",
+      "d3af7c8b",
+      "b0cc9a64",
+      "56f11660",
+      "bcd618ec",
+      "3417252d",
+      "415750d7",
+      "5ddae553",
+      "be10ad93",
+      "b8979a5f",
+      "78497eda",
+      "20d5e07f",
+      "7843de4d",
+      "64695d72",
+      "77bb0965",
+      "a7ddb718",
+      "acb66df3",
+      "be8bf18f",
+      "b2358e3b",
+      "d01fcfd7",
+      "7fcc0e9f",
+      "3aab4d15",
+      "86a0a635",
+      "e9010fdb",
+      "5ba1cb9e",
+      "c75c0978",
+      "f9a9eaa3",
+      "20ed17c1",
+      "c30bdba7",
+      "bcc5da1a"
+    ]
+  }
+}

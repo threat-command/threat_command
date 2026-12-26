@@ -1,0 +1,148 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.enemy-attacks",
+  "description": "O5 proof: two of player b's Wardens stand in range of a neutral Police Station and leave it alone (full health and still neutral at tick 140). At tick 150 player a's Warden goes in; the building is then a's, and b's Wardens attack it (health below 1190 by the end). Fails when an occupied building cannot be attacked (its health stays 1200).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 102,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "rider",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "foe1",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        705,
+        480
+      ]
+    },
+    {
+      "ref": "foe2",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        705,
+        520
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "rider"
+      ],
+      "target": "st"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "st",
+      "field": "health",
+      "min": 1200,
+      "max": 1200,
+      "atTick": 140
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "n",
+      "atTick": 140
+    },
+    {
+      "check": "owner",
+      "ref": "st",
+      "is": "a"
+    },
+    {
+      "check": "object",
+      "ref": "st",
+      "field": "health",
+      "min": 0,
+      "max": 1190
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5c545928",
+      "0c0dda81",
+      "392189ad",
+      "a4d74505",
+      "da9813b5",
+      "d38545d3",
+      "66d001f9",
+      "7be46283",
+      "863627fe",
+      "18b5c0c9",
+      "d3de05ca",
+      "614e7d39",
+      "b5fe062f",
+      "36be3ca2",
+      "51f24d33",
+      "d7bc802c",
+      "359b9a50",
+      "f4dff8ad",
+      "9dd25a60",
+      "29acefab"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.grid-tap",
+  "description": "Grid's Taps (N8): the Null Directive Mite of taps/null-directive-power inside an Argent Fusion Plant (output 6), now with the Grid general. A Tap in a plant takes floor(6 x 75 / 100) = 4 where Standard's takes 3: while it lives Argent's consumption rises by 4 and the Null Directive's supply by 4 (Standard's: 3 and 3), and Argent's own supply stays 6. Fails when Grid's Tap takes the Standard half, or more than 75 percent.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGrid"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "mite"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 4,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 6,
+      "atTick": 1000
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "aaface71",
+      "72c70d5c",
+      "7c15fd91",
+      "ac36144b",
+      "f56de705",
+      "56ba514d",
+      "efb6fc8b",
+      "a2689e5a",
+      "fcd67157",
+      "01cacd61",
+      "59ed9da3",
+      "1fe56a55",
+      "e5e103a7",
+      "bf9b9811",
+      "4d3c5fb3",
+      "4564c89d",
+      "ae3df567",
+      "ed801992",
+      "9f5e6aac",
+      "c29406fe",
+      "7bc74a48",
+      "e5d7d35a",
+      "5d39d0b4",
+      "adb86ff6",
+      "f1754ee0",
+      "eb635253",
+      "26697269",
+      "d555b74f",
+      "985842f5",
+      "b8bafd33",
+      "01c07b79",
+      "527af567",
+      "669aa565",
+      "b69e002f",
+      "d384f402",
+      "9fea5cf8",
+      "5ed199d6",
+      "cb4213bc",
+      "d5015a9a",
+      "a2e838b0"
+    ]
+  }
+}

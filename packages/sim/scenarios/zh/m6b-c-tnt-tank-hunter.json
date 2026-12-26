@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-tnt-tank-hunter",
+  "description": "The Tank Hunter's TNT (SpecialAbilityTankHunterTNTAttack: StartAbilityRange 5, UnpackTime 0, SpecialObject TNTStickyBomb; ReloadTime 7,500 ms = 225 ticks) is planted on an America Barracks he touches, ordered at tick 230. The TNTStickyBomb has Lifetime 10,000 ms = 300 ticks and its slowDeath fires TNTDetonationWeapon (500 primary within 10, 150 within 50). INDEPENDENT BASIS (SpecialAbilityUpdate.cpp, StickyBombUpdate.cpp): the charge is made at 230 + 1 + 1 = 232 (power fired once); it dies at 232 + 300 = 532 and, a tick later, its death weapon deals 500 to the Barracks (StructureArmor takes explosion in full). Between 409 and 532 the Hunter's own missiles (20 each on a structure, a shot per 30 ticks) also hit: the Barracks ends below 500 health.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "th",
+      "template": "zh.ChinaInfantryTankHunter",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        468.5,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 230,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "th"
+      ],
+      "power": "zh.SpecialAbilityTankHunterTNTAttack",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 232
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.TNTStickyBomb",
+      "min": 1,
+      "max": 1,
+      "atTick": 232
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.TNTStickyBomb",
+      "min": 1,
+      "max": 1,
+      "atTick": 531
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.TNTStickyBomb",
+      "min": 0,
+      "max": 0,
+      "atTick": 533
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld",
+        "amount": 500,
+        "damageType": "explosion"
+      },
+      "count": 1
+    },
+    {
+      "check": "health",
+      "ref": "bld",
+      "min": 1,
+      "max": 499
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fc5940a7",
+      "a7acfc5c",
+      "0df4ff05",
+      "a107029b",
+      "fbf4a325",
+      "390aaafd",
+      "d50cf320",
+      "f39ecfc4",
+      "7b8f8fe1",
+      "f3501387",
+      "f5ab1cba",
+      "5c017257",
+      "3a066cc0",
+      "45f49d7a",
+      "85b82efe",
+      "28447b8c",
+      "197db046",
+      "7921f7a8",
+      "9cbcb957",
+      "13d5df52",
+      "cf5326ef",
+      "0d3f2208",
+      "6a52dbe0"
+    ]
+  }
+}

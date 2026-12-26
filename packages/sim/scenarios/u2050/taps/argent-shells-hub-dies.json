@@ -1,0 +1,205 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.argent-shells-hub-dies",
+  "description": "FI-5c, done-when T9: the Hub is destroyed at tick 1000 while the Cipher's Tap lives; shells already in the air land, and no shell is fired after. Fails when a dead Hub keeps shelling.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "ref": "depotA",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        300,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "cipher"
+      ],
+      "target": "depot",
+      "kind": "tap"
+    },
+    {
+      "tick": 1000,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "hub"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "hub",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "cipher",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "weapon": "u2050.Weapon_TapCannon"
+      },
+      "count": 2,
+      "maxTick": 2400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9925bb21",
+      "f0fee35e",
+      "b2a34b3f",
+      "9d98ea90",
+      "3980c327",
+      "ddacbcfe",
+      "7e0f4bea",
+      "d0079e0f",
+      "a70b4ce6",
+      "4a820043",
+      "bca794f2",
+      "77af60ee",
+      "a01f484a",
+      "46ddfb1a",
+      "3072f942",
+      "2d57b527",
+      "95a1c280",
+      "29c91647",
+      "cdde9780",
+      "a008deba",
+      "ce404e98",
+      "0fc947be",
+      "1721a5e0",
+      "f1230073",
+      "66ad059d",
+      "1144acfb",
+      "4ac208c8",
+      "859c7e8a",
+      "e926cd1c",
+      "19fba77e",
+      "627f73af",
+      "b6ee23b7",
+      "80734067",
+      "ee53e562",
+      "d9fc951b",
+      "b2b926b8",
+      "5ecc22be",
+      "adea28be",
+      "0dbc0237",
+      "9892aa51",
+      "8ff678d0",
+      "d7414e2f",
+      "220df960",
+      "ae8e703b",
+      "902d3ee1",
+      "3ec2f5fd",
+      "ea22ffb3",
+      "46fb1aaf",
+      "ebdbad52",
+      "232a5205",
+      "9b5566fe",
+      "b0303493",
+      "ae31932f",
+      "a2170560",
+      "7c0dd693",
+      "991190fa",
+      "26ff1836",
+      "18105e84",
+      "628af460",
+      "2fe25d66",
+      "0565d7de",
+      "af999364",
+      "3c5ea97c",
+      "d3635f45",
+      "8fbdc7f9",
+      "c7f537e4",
+      "23cf75d7",
+      "57f01e68",
+      "3232209d",
+      "709b3af5",
+      "a4999211",
+      "84aba9c0",
+      "7ac69de7",
+      "604d4166",
+      "f87e0b56",
+      "1377f57a",
+      "cbaaaf34",
+      "c8b32884",
+      "80b90c50",
+      "3ed46a90"
+    ]
+  }
+}

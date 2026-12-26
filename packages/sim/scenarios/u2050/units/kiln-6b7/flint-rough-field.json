@@ -1,0 +1,199 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.kiln.flint-rough-field",
+  "description": "FI-6b-7 proof (the Flint's rough field, docs/components/rough-field.md). A Kiln Flint is ordered at an enemy Hideout 900 away and fires its four rockets. There is no Airstrip within 1500, so it lands vertically at an open spot within 200 toward its Command Bunker, reloads at a quarter of the Airstrip's speed (4 times the time), rises and attacks again. BASIS: the Hark-style rule 'out of ammo with no Airstrip slot within 1500 lands within 200 and reloads at 25 percent speed'. Fails when the Flint's ai.jet loses roughField (no second sortie by tick N: fewer than 8 shots) or its reload is not 4 times as long (the second sortie starts too early or too late).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        300,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "jet",
+      "template": "u2050.Flint",
+      "owner": "a",
+      "pos": [
+        800,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Hideout",
+      "owner": "b",
+      "pos": [
+        1700,
+        1500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 400,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "altitude",
+      "ref": "jet",
+      "fromTick": 270,
+      "toTick": 540,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "check": "position",
+      "ref": "jet",
+      "near": [
+        1472,
+        1500
+      ],
+      "within": 10,
+      "byTick": 400
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 0,
+      "maxTick": 300,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 301,
+      "maxTick": 580,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "jet"
+      },
+      "minTick": 581,
+      "maxTick": 760,
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "landed",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "43acc3b5",
+      "6b5cdfa5",
+      "a499dfb0",
+      "3b22ec0e",
+      "c2d8e691",
+      "c2b9ffe0",
+      "5046936e",
+      "ddda657f",
+      "d7bcd9c4",
+      "9c4d66dc",
+      "d17fb3b8",
+      "0195ea1c",
+      "58c77248",
+      "92ef46b9",
+      "2ad087cd",
+      "07a71bc1",
+      "5cfd3411",
+      "6b72f9b3",
+      "2625a8cc",
+      "cbdc72c6",
+      "b95d1c18",
+      "761ae49d",
+      "0aa45db4",
+      "00fba161",
+      "c4b17ba1",
+      "a7283abc",
+      "f309ba1a",
+      "fc6ca44f",
+      "f7f61122",
+      "9b3ccb07",
+      "abb57c64",
+      "2ff2bd1b",
+      "9fa90075",
+      "108bfa50",
+      "a3e7e7d0",
+      "314b6e57",
+      "e75ecae3",
+      "a874eb61",
+      "b3c6214d",
+      "052c9556"
+    ]
+  }
+}

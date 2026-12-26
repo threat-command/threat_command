@@ -1,0 +1,235 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.nomad-jet-pack",
+  "description": "Nomad jet pack (docs/plans/NOMAD_JETPACK_2026-11-08.md): the Fray Nomad (n) at (500, 300), west of a 100-high cliff wall at x 1000 whose only gap is far north (y 800..900), is ready 90 s after he is trained (tick 2,700). At tick 2,705 he is ordered to (1500, 300), on the far side of the wall. He lifts for 30 ticks, cruises 110 ticks at 240 units a second ((1,000 - 120) / 8), descends for 30 and is standing at (1500, 300) by tick 2,877 (2,705 + 170, give or take 2): over the wall, which no walker could cross there. Fails when the Jet Pack is missing: the order is refused, or he does not arrive.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 100,
+      "x": 1000,
+      "gapFrom": 800,
+      "gapTo": 900
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "n",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        1800,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2705,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadJetPack",
+      "pos": [
+        1500,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_NomadJetPack"
+      },
+      "minTick": 2705,
+      "maxTick": 2707
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "n",
+      "near": [
+        500,
+        300
+      ],
+      "within": 5,
+      "byTick": 2695
+    },
+    {
+      "check": "position",
+      "ref": "n",
+      "near": [
+        1500,
+        300
+      ],
+      "within": 15,
+      "byTick": 2877
+    },
+    {
+      "check": "alive",
+      "ref": "n",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f0e698af",
+      "f1b58aed",
+      "17fa3693",
+      "38b897a2",
+      "4d64b1d4",
+      "bb4fb2d3",
+      "9b56ec79",
+      "2e9aa3f7",
+      "9d40f4d6",
+      "1c722146",
+      "e4cdbaae",
+      "5abe12de",
+      "9325a646",
+      "2cd61c5d",
+      "6370c1fd",
+      "621dfb8d",
+      "e2ccf205",
+      "24f42733",
+      "747361ec",
+      "6ff819d1",
+      "f66afcee",
+      "cb4fc850",
+      "298a8145",
+      "4a2e32ee",
+      "f8df5f07",
+      "8377e3ed",
+      "1104252c",
+      "0ff40faf",
+      "6f38fe52",
+      "2deafcc9",
+      "66293488",
+      "6ab43903",
+      "22b69b72",
+      "c4263f15",
+      "a7d46d8c",
+      "306f1739",
+      "35561c4b",
+      "288e9be1",
+      "1717d45e",
+      "f156fe90",
+      "4f95452d",
+      "1f575e5f",
+      "c7127fc9",
+      "059ed0ff",
+      "8a29c282",
+      "b3a6f458",
+      "86d824af",
+      "2b874f79",
+      "a1710b94",
+      "229af8ca",
+      "487eba0d",
+      "b0841ea4",
+      "0211ddcd",
+      "b54928c3",
+      "6bda66a5",
+      "d89568b6",
+      "25b603e4",
+      "54e3da05",
+      "ee419e13",
+      "182db321",
+      "8face1bb",
+      "d0e6cc8a",
+      "1bd0aa94",
+      "5215d817",
+      "615a2065",
+      "faeb449c",
+      "2a605d06",
+      "85c13a91",
+      "304db8c4",
+      "f6c2dfd6",
+      "723d4610",
+      "c1f35baa",
+      "9a509e2b",
+      "2943ca05",
+      "9e038487",
+      "496a5a99",
+      "4e98e363",
+      "6f9e5279",
+      "608a53ef",
+      "839a332d",
+      "4f829ba8",
+      "fe866a72",
+      "870c2c08",
+      "f964b8b6",
+      "004cd899",
+      "27290b54",
+      "7b7d85a2",
+      "98651660",
+      "018bdc96",
+      "8610efc3",
+      "dcfcc94f",
+      "a1b41e57",
+      "cbd8bd73",
+      "4ed8998d",
+      "7bfaa02d",
+      "bce867dd",
+      "048f18fa",
+      "77527c37",
+      "81545751",
+      "fff63ace"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.sabre-aegis",
+  "description": "FI-6a-5 proof (the Sabre's Aegis, docs/components/brace-aegis.md): an Argent Sabre (s) is shot by an enemy Sabre (ss) from 150 away. The coilgun round is absorbed by the shield pool of 150: the first two rounds leave health at 240, the third reaches it. The shooter is told to stop after two rounds (tick 60); the pool is back to full 9 seconds after the last hit, so when the shooter fires again from tick 330 the next two rounds are absorbed again and health is still 240 at tick 400, and a third round hurts by tick 440. A checkpoint inside the recharge (tick 200) conforms. Fails when there is no shield, when it does not refill, or when a round it should absorb reaches health.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 43,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ss",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        650,
+        500
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ss"
+      ],
+      "target": "s"
+    },
+    {
+      "tick": 60,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "ss"
+      ],
+      "to": [
+        790,
+        500
+      ]
+    },
+    {
+      "tick": 310,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ss"
+      ],
+      "target": "s"
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "s",
+      "field": "health",
+      "min": 239.99,
+      "max": 240.01,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "s",
+      "field": "health",
+      "min": 239.99,
+      "max": 240.01,
+      "atTick": 450
+    },
+    {
+      "check": "object",
+      "ref": "s",
+      "field": "health",
+      "min": 209.99,
+      "max": 210.01,
+      "atTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5a61fa56",
+      "453c3e4a",
+      "caaf773e",
+      "2bf9ad1f",
+      "89b7030e",
+      "827bcda5",
+      "c4896dd6",
+      "6b708531",
+      "92816ed3",
+      "d9117ebf",
+      "a9ebe5e6",
+      "0683d3d0",
+      "534dc71e",
+      "949d83dc",
+      "5e00ee4a",
+      "e555ef42"
+    ]
+  }
+}

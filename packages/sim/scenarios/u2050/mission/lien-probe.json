@@ -1,0 +1,1324 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.lien-probe",
+  "description": "Campaign mission 4.3 Lien (docs/plans/campaign-act4.md section 2): the committed mission (content/campaign/act4/lien.json, Easy) on Ironvale Yards with the 2050 rules: the Null Directive (a, slot 1, idle) at start 2 with its Core and Assembler, against an Argent skirmish AI at Easy (b, slot 2, start 4) with its Command Hub and Mason, and a Kiln skirmish AI at Easy (c, slot 3, start 6) with its Command Bunker and Rigger. Slots 4 and 5 (d, e) are the script players that own the lien guards, the relief columns and the offensives. The intro says its line and the camera pans to the north-west lien at tick 600; the camera pans to the south-east lien at tick 900; Varga is at tick 1350. Run to tick 3700 (2:03), past the first-minute pull and before the first offensive (11:00 on Easy).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.ironvale",
+    "logicHash": "17dddc9c7f8b4b7029d2915379de3c71b39b4f6391572bfab91c83a271e08868"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 8000,
+      "enemies": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 8000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 8000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "type": "computer"
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acore",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        1094.7,
+        1900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "aas",
+      "template": "u2050.Assembler",
+      "owner": "a",
+      "pos": [
+        1141.77,
+        1929.56
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        3000,
+        5200
+      ],
+      "yawDeg": -90
+    },
+    {
+      "ref": "bm",
+      "template": "u2050.Mason",
+      "owner": "b",
+      "pos": [
+        3047.07,
+        5170.44
+      ],
+      "yawDeg": -90
+    },
+    {
+      "ref": "chq",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        4905.3,
+        1900
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "cr",
+      "template": "u2050.Rigger",
+      "owner": "c",
+      "pos": [
+        4970.65,
+        1938
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 3700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 14400,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "lien",
+    "version": 1,
+    "number": "4.3",
+    "act": 4,
+    "words": "lien",
+    "map": {
+      "core": "ironvale"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 8000,
+      "noRushMinutes": 8,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "null-directive",
+        "general": "grid",
+        "start": 2,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "argent",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 6,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 4,
+        "kind": "script",
+        "faction": "argent",
+        "team": 2,
+        "colorOf": 2
+      },
+      {
+        "slot": 5,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "colorOf": 3
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 1094.7,
+        "y": 1900,
+        "r": 300
+      },
+      {
+        "id": "lienA",
+        "x": 2047,
+        "y": 4650,
+        "r": 150
+      },
+      {
+        "id": "lienK",
+        "x": 3953,
+        "y": 1350,
+        "r": 150
+      },
+      {
+        "id": "guardA",
+        "x": 2047,
+        "y": 4650,
+        "r": 300
+      },
+      {
+        "id": "guardK",
+        "x": 3953,
+        "y": 1350,
+        "r": 300
+      },
+      {
+        "id": "yardA",
+        "x": 3000,
+        "y": 5200,
+        "r": 300
+      },
+      {
+        "id": "yardK",
+        "x": 4905.3,
+        "y": 1900,
+        "r": 300
+      },
+      {
+        "id": "yard1",
+        "x": 3000,
+        "y": 800,
+        "r": 300
+      },
+      {
+        "id": "yard3",
+        "x": 1094.7,
+        "y": 4100,
+        "r": 300
+      }
+    ],
+    "units": [
+      {
+        "team": "start",
+        "owner": 1,
+        "at": "home",
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "team": "guardA",
+        "owner": 4,
+        "at": "guardA",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 3
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "guardK",
+        "owner": 5,
+        "at": "guardK",
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          },
+          {
+            "template": "u2050.Pyre",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "reliefK",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 3
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "reliefA",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 3
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offA1",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offK1",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offA2",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offK2",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offA3",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offK3",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offA4",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offK4",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offA5",
+        "owner": 4,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 2
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "offK5",
+        "owner": 5,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 2
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "defeat",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "lienA",
+        "kind": "optional",
+        "start": "active"
+      },
+      {
+        "id": "lienK",
+        "kind": "optional",
+        "start": "active"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "w1",
+            "seconds": {
+              "easy": 660,
+              "normal": 540,
+              "hard": 420
+            }
+          }
+        ]
+      },
+      {
+        "id": "intro",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 20
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "holdA",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "lienA",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 30,
+            "timer": "holdA"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "lienA",
+            "state": "complete"
+          },
+          {
+            "type": "powerCut",
+            "player": 2,
+            "seconds": {
+              "easy": 75,
+              "normal": 75,
+              "hard": 45
+            }
+          },
+          {
+            "type": "say",
+            "line": "calledA"
+          }
+        ]
+      },
+      {
+        "id": "holdK",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "lienK",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 30,
+            "timer": "holdK"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "lienK",
+            "state": "complete"
+          },
+          {
+            "type": "powerCut",
+            "player": 3,
+            "seconds": {
+              "easy": 75,
+              "normal": 75,
+              "hard": 45
+            }
+          },
+          {
+            "type": "say",
+            "line": "calledK"
+          }
+        ]
+      },
+      {
+        "id": "varga",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 45
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "varga"
+          }
+        ]
+      },
+      {
+        "id": "vargaLien",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 1,
+            "of": [
+              {
+                "type": "objective",
+                "id": "lienA",
+                "is": "complete"
+              },
+              {
+                "type": "objective",
+                "id": "lienK",
+                "is": "complete"
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "vargaLien"
+          }
+        ]
+      },
+      {
+        "id": "answerKiln",
+        "when": [
+          {
+            "type": "objective",
+            "id": "lienA",
+            "is": "complete"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "answering"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "answering"
+          },
+          {
+            "type": "setFlag",
+            "name": "kilnSends"
+          },
+          {
+            "type": "startTimer",
+            "timer": "relief",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "answerKiln"
+          }
+        ]
+      },
+      {
+        "id": "answerArgent",
+        "when": [
+          {
+            "type": "objective",
+            "id": "lienK",
+            "is": "complete"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "answering"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "answering"
+          },
+          {
+            "type": "setFlag",
+            "name": "argentSends"
+          },
+          {
+            "type": "startTimer",
+            "timer": "relief",
+            "seconds": 30
+          },
+          {
+            "type": "say",
+            "line": "answerArgent"
+          }
+        ]
+      },
+      {
+        "id": "sendKiln",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "relief"
+          },
+          {
+            "type": "flag",
+            "name": "kilnSends"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "reliefK",
+            "at": "yardK"
+          },
+          {
+            "type": "orderTeam",
+            "team": "reliefK",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "camera",
+            "to": "yardK"
+          },
+          {
+            "type": "say",
+            "line": "sendKiln"
+          }
+        ]
+      },
+      {
+        "id": "sendArgent",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "relief"
+          },
+          {
+            "type": "flag",
+            "name": "argentSends"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "reliefA",
+            "at": "yardA"
+          },
+          {
+            "type": "orderTeam",
+            "team": "reliefA",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "camera",
+            "to": "yardA"
+          },
+          {
+            "type": "say",
+            "line": "sendArgent"
+          }
+        ]
+      },
+      {
+        "id": "wave1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w1"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "offA1",
+            "at": "yard1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "offK1",
+            "at": "yard3"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offA1",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offK1",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "w2",
+            "seconds": 180
+          },
+          {
+            "type": "say",
+            "line": "offense"
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w2"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "offA2",
+            "at": "yard1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "offK2",
+            "at": "yard3"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offA2",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offK2",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "w3",
+            "seconds": 180
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w3"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "offA3",
+            "at": "yard1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "offK3",
+            "at": "yard3"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offA3",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offK3",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "w4",
+            "seconds": 180
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w4"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "offA4",
+            "at": "yard1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "offK4",
+            "at": "yard3"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offA4",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offK4",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "w5",
+            "seconds": 180
+          }
+        ]
+      },
+      {
+        "id": "wave5",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "w5"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "offA5",
+            "at": "yard1"
+          },
+          {
+            "type": "spawnTeam",
+            "team": "offK5",
+            "at": "yard3"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offA5",
+            "order": "attackMove",
+            "to": "home"
+          },
+          {
+            "type": "orderTeam",
+            "team": "offK5",
+            "order": "attackMove",
+            "to": "home"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "playerDefeated",
+                "player": 2
+              },
+              {
+                "type": "playerDefeated",
+                "player": 3
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "defeat",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "holdA",
+        "shown": true
+      },
+      {
+        "id": "holdK",
+        "shown": true
+      },
+      {
+        "id": "relief",
+        "shown": true
+      },
+      {
+        "id": "w1",
+        "shown": false
+      },
+      {
+        "id": "w2",
+        "shown": false
+      },
+      {
+        "id": "w3",
+        "shown": false
+      },
+      {
+        "id": "w4",
+        "shown": false
+      },
+      {
+        "id": "w5",
+        "shown": false
+      }
+    ],
+    "objects": [
+      {
+        "team": "yard",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1094,
+          1590
+        ]
+      },
+      {
+        "team": "yard",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1094,
+          2210
+        ]
+      }
+    ],
+    "hash": 249255050
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5d369e7f",
+      "d806823b",
+      "0bd4b9b7",
+      "0bacc0d9",
+      "2abfe305",
+      "1ed93282",
+      "696f5e22",
+      "59eaa717",
+      "32531fb5",
+      "6adef324",
+      "c8c2f7a8",
+      "627adc85",
+      "4c82f6ee",
+      "bc98077e",
+      "f9f557cf",
+      "955a7455",
+      "93f5dfb9",
+      "493143bb",
+      "780fa9a5",
+      "0c2a52c4",
+      "73812702",
+      "d3dece39",
+      "b9b16b1b",
+      "6278e58c",
+      "215bb5dd",
+      "efffa625",
+      "896c9855",
+      "f50630c3",
+      "cdd1a5bc",
+      "eba32446",
+      "53f0c08c",
+      "c8d59273",
+      "21b2dce2",
+      "c638c946",
+      "4b4bfb3e",
+      "a1f8eaa8",
+      "d27aa190",
+      "c2e888ac",
+      "68dd21a6",
+      "cd98b384",
+      "4cd1e1b6",
+      "c50a0ef7",
+      "c3925f4e",
+      "b23ed757",
+      "339efd53",
+      "2a49de8d",
+      "c5ac5298",
+      "5f7b0398",
+      "8b2e2cfe",
+      "c4989282",
+      "1dd8b0fb",
+      "33a03213",
+      "a385288e",
+      "251a301d",
+      "72059c0c",
+      "2cb8cdc2",
+      "3140ffae",
+      "c1aa26ff",
+      "16f9e62b",
+      "0123895b",
+      "9d5222dd",
+      "a4b796d5",
+      "3e1bed30",
+      "ef5aaf7b",
+      "9b3fffa6",
+      "b0a80e0e",
+      "920e9254",
+      "9fb4966a",
+      "2e321e69",
+      "0fb398f1",
+      "69196fd9",
+      "c85e5fcd",
+      "168b7f02",
+      "f2936ee5",
+      "f07fdd97",
+      "501e606a",
+      "6cbc51f6",
+      "df1dec9b",
+      "33fdfb41",
+      "b95b73e2",
+      "8c01d766",
+      "16344e2c",
+      "a57ffbec",
+      "49919ac2",
+      "08be7d2e",
+      "79230c5f",
+      "2aae6978",
+      "9ced543e",
+      "b6b1a29c",
+      "09e583eb",
+      "98c12182",
+      "c2639e8f",
+      "77cc9041",
+      "25b53c0b",
+      "b1a6d780",
+      "97f58805",
+      "4ddaac4a",
+      "6521b063",
+      "91812881",
+      "e7650f65",
+      "a73a9b32",
+      "6753dce5",
+      "f926ea6f",
+      "183c160e",
+      "4cf9725a",
+      "36db5ffa",
+      "89986e73",
+      "8f5050fe",
+      "4b2343fb",
+      "c953d7a3",
+      "32dddc94",
+      "a1625225",
+      "2aa1d5de",
+      "b4d79709",
+      "f4828671",
+      "cefecb88",
+      "5b0e956a",
+      "1d1643fb",
+      "330f56b5",
+      "d323811d",
+      "2bcd728f",
+      "3b3416c7",
+      "b0531fbf"
+    ],
+    "controllers": [
+      "65ad394d",
+      "6c88d0e6",
+      "078647ba",
+      "d9520b8d",
+      "9272b569",
+      "3f1a88a4",
+      "bb6b2911",
+      "528decbd",
+      "7d846905",
+      "c87da00b",
+      "0d062b85",
+      "a5b8bf05",
+      "56778fb4",
+      "8e02fb0f",
+      "32820f98",
+      "3d52457a",
+      "18cab7a9",
+      "86a0da53",
+      "0fbcdb7d",
+      "38da2fba",
+      "9458c239",
+      "426a0ed8",
+      "59f65362",
+      "7cb4e96b",
+      "4835b196",
+      "889a9815",
+      "ca9f0b5b",
+      "62a58f1c",
+      "e38ff086",
+      "3c0fac7d",
+      "8f27867a",
+      "eebc969b",
+      "31149713",
+      "3a446304",
+      "12740f8c",
+      "346dd8fd",
+      "94bb2c47",
+      "6c5f9fd0",
+      "e39ecd11",
+      "c25d48fb",
+      "fba9a7c3",
+      "3dfc6d81",
+      "37db520d",
+      "ac3c5d4f",
+      "37cfdbc7",
+      "863d44d6",
+      "bd69c269",
+      "461279de",
+      "57b1a584",
+      "dc448424",
+      "fd79a109",
+      "37882ca1",
+      "f5f07a26",
+      "f145886e",
+      "10a70e02",
+      "81ae3213",
+      "9d5d75fc",
+      "dcadf4fc",
+      "ddd39b73",
+      "78c51f4c",
+      "d62a8978",
+      "a425aaa3",
+      "9a686daa",
+      "7381472f",
+      "3051afa7",
+      "91a30c1b",
+      "65a7cbca",
+      "e0fc5770",
+      "45ef334c",
+      "8d3b6ca7",
+      "d7b9aa23",
+      "47e95104",
+      "8b40ca23",
+      "565747ac",
+      "8e721ebb",
+      "3cd5288c",
+      "ef186c21",
+      "49cae106",
+      "6185b77e",
+      "051aef4e",
+      "db9cc75d",
+      "781e4f6f",
+      "a0e98a03",
+      "39da0076",
+      "5eff6be5",
+      "6a918688",
+      "377328f8",
+      "012e1c46",
+      "22c6f8cf",
+      "59ce079d",
+      "a658c629",
+      "83d7f0da",
+      "fde3def0",
+      "1537bbe4",
+      "62fa5d6e",
+      "2e0edbcb",
+      "42eec971",
+      "7330fc16",
+      "601e9be4",
+      "441ceb08",
+      "92bde4cb",
+      "5912c3fb",
+      "0a4108e6",
+      "3204e82a",
+      "0c0ae278",
+      "07f8a263",
+      "db5c622e",
+      "253af2da",
+      "51007112",
+      "bd1924fd",
+      "8d1adb1f",
+      "acdb5cf5",
+      "5205e062",
+      "27d63714",
+      "d9433393",
+      "4fbcde0c",
+      "6c73ad99",
+      "19bb2879",
+      "f92d85da",
+      "b06ab791",
+      "79ffe15e",
+      "8e1c4aef",
+      "67776099"
+    ]
+  }
+}

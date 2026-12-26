@@ -1,0 +1,297 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "zh.final-crusade-assault",
+  "description": "Eight Crusaders cross the real Final Crusade map and attack two guarding Overlords at the far start, on the real ruleset with real movement, pathfinding and combat. USA starts at start position 1 (520, 1638), China guards start position 2 (1547, 465). INDEPENDENT BASIS (map and ruleset, not a sim run): the start positions are 1,559 units apart in a straight line, but a river with cliff lines (probed from the pack's cliff bits and water areas) runs between them from the north-east edge down to its south tip near (600, 190), so the ground route has to go round that tip; the Milestone 4 stock-map test measures a start-to-start route of 2,544. Crusader: speed 30/s (1 per tick), 480 HP, range 150, 60 damage per shot, 19 shots to kill an Overlord (TTK oracle). Overlord: 1100 HP, range 175, 6 shots to kill a Crusader. MOVEMENT-INDEPENDENT bounds: nothing reaches Overlord range sooner than (1,572 - 175) / 1.414 = 988 ticks (1.414 is the most EA's component-wise speed measure allows on a diagonal), so endTick >= 1000; killing two Overlords takes 38 Crusader hits, so weaponFired >= 38 and objectDied >= 2. MOVEMENT- AND COMBAT-DEPENDENT bounds (re-check whenever locomotion, pathfinding or combat change): observed end tick 3260 with USA winning and 2 of 8 Crusaders left, the first Crusader dying at tick 2436; endTick is bounded to 1000..4500 and USA keeps 1..7 Crusaders. The Crusaders arrive in a column, so the outcome is sensitive to arrival spacing: a change in unit separation may legitimately flip it. Milestone 5 (WP-C): the slow deaths now run their creation lists for real (debris and hulk objects, whose lifetime deaths count as objectDied events, and the random draws they make), and the column's fight went the other way: the observed outcome is now China winning with 1 of 2 Overlords lost and no Crusader left. The movement-independent bounds are unchanged; the winner is the one fact that is sensitive to the random stream. Milestone 6b integration (gen.rules/4 pack, every M6b module live): the same fight now ends at tick 3,703 with USA winning, one Crusader left of eight and both Overlords dead. CAUSE, proven by removing it: the Crusader's `EjectPilotDie` (death.ejectPilot, WP-C; veteran or better, 'VeterancyLevels = VETERAN ELITE HEROIC') now puts an America Infantry Pilot on the field when a veteran Crusader dies (tick 3,025, the first divergence from the v3 run, whose event stream is identical up to tick 3,024), and the Overlord's gun spends shots on the pilot (tick 3,070: its target is the pilot, id 81, where it was Crusader 7 before); with every `death.ejectPilot` component deleted from the same v4 pack the scenario ends at tick 3,320 with China winning and final hash e249eadd, byte for byte the v3 run. So the flip is the honest effect of a newly live module, not an artefact; the winner stays the one fact that is sensitive to the random stream and to such extra targets. Bounds: the movement-independent ones are unchanged, the winner is recorded as usa, and since a USA win means China has lost both Overlords, China's dead count is 2..2 and USA keeps 1..7 Crusaders. Follow-up to Milestone 6b (projectile collision): shells now explode where they first touch their target instead of flying on to the aim point, so every hit lands sooner and the column's fight is a different one: it ends at tick 3,122 (was 3,703) with USA still winning, four Crusaders left of eight (was one) and both Overlords dead. The bounds hold unchanged. MILESTONE 3b: the map's bridge from (1008, 1111) to (1201, 934) now carries ground traffic over the river, so the shortest start-to-start route is 2,196 (it was 2,852 round the tip); the column crosses that deck instead of going round (600, 190), the position check now asks for c1 near the bridge's middle (1105, 1023) and the fight is over sooner (tick 1964 against 3260), inside the same bounds. On the merged main (shells detonate at first contact) with the bridge route the fight is a knife edge: the column reaches the Overlords over the deck in a different spacing, loses all eight Crusaders (one by one, to the surviving Overlord) and kills one Overlord, so the winner is china; the same merged code on the pack without bridges still has usa winning at tick 3122. CONTROLS FIXES (2026-10-20): a unit ordered to guard a point now walks there first (EA's guard machine starts at inner, outer, return: AIGuard.cpp:182-192), so the two Overlords take up their posts (1520,450) and (1575,480) instead of standing at their spawn points, and the fight changes: it ends at tick 1,749 with China winning, no Overlord lost and no Crusader left (15 objectDied events). The movement-independent bounds hold unchanged; the dead-Overlord count is a combat-dependent fact and is now 0..2.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "stockMap": "zh.final-crusade"
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        455,
+        1670
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c2",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        490,
+        1670
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c3",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        525,
+        1670
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c4",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        560,
+        1670
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c5",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        455,
+        1635
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c6",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        490,
+        1635
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c7",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        525,
+        1635
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "c8",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        560,
+        1635
+      ],
+      "yawDeg": 300
+    },
+    {
+      "ref": "o1",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        1520,
+        450
+      ],
+      "yawDeg": 120
+    },
+    {
+      "ref": "o2",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        1575,
+        480
+      ],
+      "yawDeg": 120
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "guardPosition",
+      "objects": [
+        "o1"
+      ],
+      "at": [
+        1520,
+        450
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "guardPosition",
+      "objects": [
+        "o2"
+      ],
+      "at": [
+        1575,
+        480
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8"
+      ],
+      "to": [
+        1547,
+        465
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 6000,
+    "until": {
+      "anyPlayerHasNoUnits": true
+    }
+  },
+  "expect": [
+    {
+      "check": "winner",
+      "is": "china"
+    },
+    {
+      "check": "count",
+      "owner": "china",
+      "alive": false,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "check": "count",
+      "owner": "usa",
+      "alive": true,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "endTick",
+      "min": 1000,
+      "max": 4500
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 38
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "min": 2,
+      "max": 24
+    },
+    {
+      "check": "position",
+      "ref": "c1",
+      "near": [
+        1105,
+        1023
+      ],
+      "within": 60,
+      "byTick": 2300
+    },
+    {
+      "check": "minSeparation",
+      "owner": "usa",
+      "distance": 10,
+      "fromTick": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "12be4525",
+      "2c5e644a",
+      "42625e9b",
+      "726b7b53",
+      "9dfdcaf3",
+      "e14fb80b",
+      "ef8b518e",
+      "e792653b",
+      "85cc21f8",
+      "d8cb03f9",
+      "7591b953",
+      "6fdeef29",
+      "62cc5e08",
+      "11e6ef3a",
+      "bd1651c6",
+      "1ab52cde",
+      "e551f41d",
+      "f7246d75",
+      "4e440ee5",
+      "da7204e8",
+      "3f1d1a3c",
+      "0ab4452b",
+      "b0fa06b5",
+      "4d7a0a85",
+      "cf2f2d4d",
+      "9193efea",
+      "7c023aff",
+      "c7fc2131",
+      "c783dc90",
+      "3266458e",
+      "1e4df94f",
+      "f4c8b9bb",
+      "c77bf4b3",
+      "b5f2be89",
+      "604bfb60",
+      "6be860ad",
+      "82636e5f",
+      "547ee5e3",
+      "101f311e",
+      "caba7f4c",
+      "927015fc",
+      "5bc89dbb",
+      "0a3b789d",
+      "f9e472ef",
+      "41697402",
+      "e84af019",
+      "d7985f85",
+      "fe2769ae",
+      "185f41e3",
+      "afa4cecc",
+      "4d74e625",
+      "a03c001d",
+      "87ad6f46",
+      "5e2b98ba",
+      "4dcb07a5",
+      "24b2710e",
+      "fd93a567",
+      "b159dd1a"
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-infa-superweapon-infantry-paradrop",
+  "description": "The real ChinaInfantryGeneral starting building Infa_ChinaCommandCenter (OCLSpecialPower Infa_SuperweaponInfantryParadrop: ReloadTime 240,000 ms = 7,200 ticks, RequiredScience Infa_SCIENCE_InfantryParadrop1, SharedSyncedTimer Yes; OCL Infa_SUPERWEAPON_Paradrop1) is placed finished. The player starts at rank 3 (ranks grant purchase points 1, 1, 1, 1, 3) and buys Infa_SCIENCE_InfantryParadrop1 (PrerequisiteSciences SCIENCE_CHINA SCIENCE_Rank3, cost 1) at tick 100; until then the order to fire is refused noScience (tick 50: the command is accepted exactly when its button is active, and the button needs the science), after it the power can be used (science owned at tick 100). A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 7200 = 7400: not ready at 7399, ready at 7400. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer. RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChinaInfantryGeneral",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "rank": 3
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.Infa_ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "purchaseScience",
+      "science": "zh.Infa_SCIENCE_InfantryParadrop1"
+    },
+    {
+      "tick": 200,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 7430
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "tick": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "china",
+      "science": "zh.Infa_SCIENCE_InfantryParadrop1",
+      "owns": false,
+      "atTick": 99
+    },
+    {
+      "check": "science",
+      "player": "china",
+      "science": "zh.Infa_SCIENCE_InfantryParadrop1",
+      "owns": true,
+      "atTick": 100
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "ready": false,
+      "atTick": 7399
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "ready": true,
+      "atTick": 7400
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Infa_SuperweaponInfantryParadrop",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5d2e7a6b",
+      "ecd6a389",
+      "05f1b67f",
+      "f204e8a6",
+      "2f1f2238",
+      "aa3d939a",
+      "1ae5beec",
+      "1ae30c87",
+      "1aaae412",
+      "ee660701",
+      "430fcecc",
+      "b2238d8f",
+      "b63c289e",
+      "0bcd89fe",
+      "9ed953d7",
+      "752869ac",
+      "ac7701f2",
+      "2c41b02d",
+      "1fd5bf3b",
+      "a62f0a5e",
+      "d376fc81",
+      "fd5f8566",
+      "b7461c78",
+      "c217e5bd",
+      "30c7a7a0",
+      "5df67910",
+      "822c25ad",
+      "ebc72300",
+      "22151d25",
+      "51f118a5",
+      "ee57a71a",
+      "baa9ff5c",
+      "4454b31e",
+      "24d4b427",
+      "63d795bb",
+      "7fd85f4b",
+      "a46de6aa",
+      "d9e70d86",
+      "bcbca92e",
+      "cae89c9e",
+      "7e310b65",
+      "a5e21720",
+      "c9ad9158",
+      "0ab86cc3",
+      "7dbd3b94",
+      "0dbc74ca",
+      "165608d3",
+      "b5f6bf21",
+      "6e900ddd",
+      "fa84d0e8",
+      "a217a1df",
+      "83d268f4",
+      "631dcadd",
+      "8e238cc5",
+      "4d83898e",
+      "fd76cc39",
+      "91a8245b",
+      "0e19ede5",
+      "dd5f8683",
+      "ad9260f8",
+      "963368ba",
+      "538d46b4",
+      "fedde320",
+      "fcaad53e",
+      "0a29ea98",
+      "8f9d6f6d",
+      "66407374",
+      "8b040fe6",
+      "69e39ebb",
+      "8a3fc016",
+      "27453a50",
+      "ee7b90be",
+      "da9fe0b1",
+      "0acf2948",
+      "d6bf1dd2",
+      "1fc19d50",
+      "0a966e18",
+      "6a845e63",
+      "87ab369d",
+      "88c9bf39",
+      "ce7cb209",
+      "1cbfcded",
+      "a49881d7",
+      "e51f3720",
+      "659140c6",
+      "cca319fa",
+      "3d81178e",
+      "dd8e9f14",
+      "5f81098f",
+      "907baecd",
+      "adbfadb0",
+      "f656942e",
+      "f4c35f73",
+      "a5b77f64",
+      "09453743",
+      "59dd1071",
+      "4d527da0",
+      "f860d1b5",
+      "c65572cd",
+      "62af5133",
+      "49570dc0",
+      "25dac631",
+      "f72d818e",
+      "58284bce",
+      "05db15a0",
+      "d47d01de",
+      "082a1ef9",
+      "5f9ab8f0",
+      "cc47cb72",
+      "e4772d0f",
+      "41348db3",
+      "a0206afb",
+      "2b853c1d",
+      "0dd8b1dc",
+      "0439070d",
+      "dcf9d974",
+      "7ff5bdb7",
+      "ce1eccc0",
+      "bb2a56b1",
+      "d6565f95",
+      "409546ce",
+      "e9aa96d4",
+      "a38991d7",
+      "90c9a135",
+      "3f8102d0",
+      "38ebbf0e",
+      "50104555",
+      "811962e6",
+      "8126f023",
+      "e0ad4901",
+      "49e83858",
+      "90523b78",
+      "0513c5fc",
+      "558cd083",
+      "ddc4fad9",
+      "c95170ce",
+      "48284229",
+      "3c927bfe",
+      "d9563a46",
+      "275acad2",
+      "abedeb82",
+      "455f1df6",
+      "60339f0e",
+      "0b2f5468",
+      "62d34f8a",
+      "c7b88b61",
+      "d29ec021",
+      "ba87b265",
+      "1ec06465",
+      "74fcbef9",
+      "9cd67fc9",
+      "8859a7fd",
+      "8047e3fe",
+      "00f7fcad",
+      "0219cf08",
+      "f3ad3674",
+      "c5200e7c",
+      "ef20a400",
+      "a5650fd0",
+      "2ea5c9cc",
+      "a0c69273",
+      "ede57d74",
+      "63cb42ab",
+      "4e24f58f",
+      "7a5ddd37",
+      "0de17b2b",
+      "c5bb8b13",
+      "f919cbf7",
+      "f6fa475f",
+      "4dc7b8e3",
+      "2b1fd577",
+      "308c556e",
+      "0a42a586",
+      "ec9fed4a",
+      "67885caa",
+      "ac551b06",
+      "61ed257e",
+      "a70e0b25",
+      "44a6ccea",
+      "b75c72a8",
+      "11fa31a1",
+      "9b8a38e5",
+      "e405d53d",
+      "6ba08811",
+      "3ff0ced9",
+      "f895dfad",
+      "92832256",
+      "1a795945",
+      "f10e07b0",
+      "084b6be4",
+      "18b357cc",
+      "0894de58",
+      "f96ac898",
+      "0443030c",
+      "5d06b983",
+      "21671319",
+      "630dd9ba",
+      "04298417",
+      "b174cd87",
+      "e852140b",
+      "a4823a8b",
+      "2a8a985f",
+      "d9de3cef",
+      "c69606b3",
+      "61b58647",
+      "1c39c73e",
+      "4e40ab76",
+      "45e16e72",
+      "a1556982",
+      "25711d46",
+      "7c6f214e",
+      "5f9ec635",
+      "84351285",
+      "a9930b0f",
+      "7b3b3cf1",
+      "ca4f49e5",
+      "c3dc8385",
+      "47b25529",
+      "b6e27749",
+      "a6ba8cad",
+      "bc7d1a0e",
+      "19b5647d",
+      "e87db198",
+      "7e0df8e4",
+      "19314ddc",
+      "878879e0",
+      "f6504db0",
+      "eb9668ac",
+      "a26da9d7",
+      "cd516c6a",
+      "06392965",
+      "191ee4ef",
+      "c3ec2ab7",
+      "97e584fb",
+      "b4edba73",
+      "2c01ae47",
+      "3eb4b94f",
+      "e4db0bf4",
+      "31288a90",
+      "2521672e",
+      "d04687b6",
+      "3b6fb73a",
+      "2ce4a5da",
+      "71c76516",
+      "91b28dbe",
+      "c0645935",
+      "9637b920"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.sell-scrap",
+  "description": "FI-6c-12 proof (a Chop Shop's Sell Scrap toggle, moved here from the cut Scrapyard, cards C3 and C6; the Chop Shop pays no passive income): the Fray Tinker (tk) takes the 475 scrap in the wreck of a second Fray Chop Shop (cs, cost 1900, a quarter of it; object 4 once it dies at tick 5), which also pays 237 money as salvage (half a scrap each, floored per take). Scrap 475 and money 237 stand unchanged at tick 999 (the toggle is off at the start, and the Chop Shop pays nothing by itself). At tick 1000 the toggle is pressed: every second it sells 10 scrap above the reserve of 300 at 0.3 money each, so at tick 1100 (three sales: ticks 1030, 1060 and 1090) the scrap is 445 and the money 246. The sales go on until the scrap is 300 (the last, 5 scrap, pays 1: 17 sales of 10 and one of 5 in all, money 237 + 52 = 289) and stop there: scrap 300 and money 289 at ticks 1700 and 1790. Fails when the Chop Shop has no exchange component (the money check: money stays 237) or when the reserve is dropped (the scrap check: it goes below 300).",
+  "seed": 91,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ch",
+      "template": "u2050.ChopShop",
+      "owner": "f",
+      "pos": [
+        900,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tk",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "cs",
+      "template": "u2050.ChopShop",
+      "owner": "f",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "cs"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "gatherScrap",
+      "objects": [
+        "tk"
+      ],
+      "target": "#4"
+    },
+    {
+      "tick": 1000,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "ch"
+      ],
+      "power": "u2050.Ability_ChopShopSellScrap"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 475,
+      "atTick": 999
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 237,
+      "atTick": 999
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 445,
+      "atTick": 1100
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 246,
+      "atTick": 1100
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 300,
+      "atTick": 1700
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 289,
+      "atTick": 1700
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 300,
+      "atTick": 1790
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "is": 289,
+      "atTick": 1790
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "37831d85",
+      "bf19203a",
+      "97bbecbc",
+      "e1578b3a",
+      "060bddda",
+      "565b2b5c",
+      "2114a674",
+      "dce578b9",
+      "9dc40342",
+      "e597f19d",
+      "0dd798dc",
+      "c6153452",
+      "57d4c28f",
+      "ff48ead3",
+      "e90db09f",
+      "ec18ab89",
+      "628212c5",
+      "4b32c08b",
+      "1f80ccfa",
+      "8713c087",
+      "861b50ed",
+      "ab4685ea",
+      "a2af38b0",
+      "7e9cf1ce",
+      "fc9f8e9c",
+      "591d0d68",
+      "6ae2d40f",
+      "fbdcc573",
+      "b531366c",
+      "698cb3ba",
+      "168dad7f",
+      "73c49f08",
+      "e4d256ef",
+      "c628d7be",
+      "77d1a426",
+      "45866200",
+      "98e278d2",
+      "6ddada77",
+      "fd52db89",
+      "2f462745",
+      "1fa0102d",
+      "176e26b5",
+      "f4e3b2d0",
+      "619edb49",
+      "14adffcd",
+      "09a84436",
+      "670515cf",
+      "8aa433ee",
+      "c88cb146",
+      "ac756307",
+      "1b42c0f7",
+      "25c2eb03",
+      "2d416340",
+      "6b3c445a",
+      "1cc4813b",
+      "5126ad90",
+      "763be3c7",
+      "bc96c8ce",
+      "e99bcd83",
+      "4085ad8e"
+    ]
+  }
+}

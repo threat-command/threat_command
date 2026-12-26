@@ -1,0 +1,90 @@
+{
+  "schema": "gen.mission/0",
+  "id": "the-line",
+  "version": 1,
+  "number": "3.3",
+  "act": 3,
+  "words": "the-line",
+  "after": ["redcut"],
+  "map": {
+    "core": "ashgrove"
+  },
+  "difficulty": {
+    "default": "easy"
+  },
+  "setup": {
+    "cash": 4000,
+    "superweapons": "none"
+  },
+  "players": [
+    {"slot":1,"kind":"human","faction":"kiln","general":"host","start":2,"team":1,"base":"none"},
+    {"slot":2,"kind":"script","faction":"null-directive","team":2,"color":6}
+  ],
+  "areas": [
+    {"id":"camp","circle":[800,4000,300]},
+    {"id":"crawlerPad","circle":[740,4060,80]},
+    {"id":"crewYard","circle":[4000,800,220]},
+    {"id":"northFactory","circle":[2400,1600,150],"shown":true,"name":"Motorway"},
+    {"id":"overpass","circle":[2400,2400,150],"shown":true,"name":"Overpass"},
+    {"id":"westTower","circle":[1300,2400,150],"shown":true,"name":"Tower road"},
+    {"id":"westEnd","circle":[200,2400,150],"shown":true,"name":"West end"},
+    {"id":"southFactory","circle":[2400,3200,150],"shown":true,"name":"Factory road"},
+    {"id":"southEnd","circle":[2400,4600,150],"shown":true,"name":"North end"}
+  ],
+  "units": [
+    {"team":"crawler","owner":1,"at":"crawlerPad","units":[{"template":"u2050.ForgeCrawler","count":1}]},
+    {"team":"host","owner":1,"at":"camp","units":[{"template":"u2050.Ram","count":6},{"template":"u2050.Levy","count":10},{"template":"u2050.Breaker","count":4}]},
+    {"team":"asmA","owner":2,"at":"crewYard","units":[{"template":"u2050.Assembler","count":1}]},
+    {"team":"escortA","owner":2,"at":"crewYard","units":[{"template":"u2050.Ripper","count":{"easy":9,"normal":11,"hard":14}},{"template":"u2050.Phalanx","count":{"easy":3,"normal":4,"hard":5}}]},
+    {"team":"asmB","owner":2,"at":"crewYard","units":[{"template":"u2050.Assembler","count":1}]},
+    {"team":"escortB","owner":2,"at":"crewYard","units":[{"template":"u2050.Ripper","count":{"easy":9,"normal":11,"hard":14}},{"template":"u2050.Phalanx","count":{"easy":3,"normal":4,"hard":5}}]}
+  ],
+  "teams": [],
+  "objects": [
+    {"team":"relay1","owner":2,"template":"u2050.Reactor","at":[2660,1600],"later":true},
+    {"team":"relay1","owner":2,"template":"u2050.Sentinel","at":[2660,1660],"later":true},
+    {"team":"relay2","owner":2,"template":"u2050.Reactor","at":[2490,2490],"later":true},
+    {"team":"relay2","owner":2,"template":"u2050.Sentinel","at":[2310,2310],"later":true},
+    {"team":"relay3a","owner":2,"template":"u2050.Reactor","at":[1300,2640],"later":true},
+    {"team":"relay3a","owner":2,"template":"u2050.Sentinel","at":[1360,2640],"later":true},
+    {"team":"relay4a","owner":2,"template":"u2050.Reactor","at":[200,2640],"later":true},
+    {"team":"relay4a","owner":2,"template":"u2050.Sentinel","at":[260,2640],"later":true},
+    {"team":"relay3b","owner":2,"template":"u2050.Reactor","at":[2660,3200],"later":true},
+    {"team":"relay3b","owner":2,"template":"u2050.Sentinel","at":[2660,3140],"later":true},
+    {"team":"relay4b","owner":2,"template":"u2050.Reactor","at":[2640,4600],"later":true},
+    {"team":"relay4b","owner":2,"template":"u2050.Sentinel","at":[2640,4660],"later":true}
+  ],
+  "timers": [
+    {"id":"stop1","shown":true},
+    {"id":"stop2","shown":true},
+    {"id":"stop3a","shown":true},
+    {"id":"stop4a","shown":true},
+    {"id":"stop3b","shown":true},
+    {"id":"stop4b","shown":true}
+  ],
+  "objectives": [
+    {"id":"cut","kind":"primary","start":"active"},
+    {"id":"scout","kind":"optional","start":"hidden"}
+  ],
+  "triggers": [
+    {"id":"won","when":[{"type":"teamDestroyed","team":"asmA"},{"type":"teamDestroyed","team":"asmB"}],"do":[{"type":"objective","id":"cut","state":"complete"},{"type":"say","line":"won"},{"type":"end","result":"win"}]},
+    {"id":"lostCrawler","when":[{"type":"teamDestroyed","team":"crawler"}],"do":[{"type":"say","line":"lostCrawler"},{"type":"end","result":"lose"}]},
+    {"id":"open","when":[{"type":"time","atLeast":1}],"do":[{"type":"say","line":"intro"},{"type":"orderTeam","team":"asmA","order":"move","to":"northFactory"},{"type":"orderTeam","team":"escortA","order":"attackMove","to":"northFactory"},{"type":"orderTeam","team":"asmB","order":"move","to":"northFactory"},{"type":"orderTeam","team":"escortB","order":"attackMove","to":"northFactory"}]},
+    {"id":"pull","when":[{"type":"time","atLeast":15}],"do":[{"type":"objective","id":"scout","state":"active"},{"type":"say","line":"pull"}]},
+    {"id":"scouted","when":[{"type":"objective","id":"scout","is":"active"},{"type":"areaHas","area":"overpass","player":1,"count":1}],"do":[{"type":"objective","id":"scout","state":"complete"},{"type":"say","line":"scouted"}]},
+    {"id":"arrive1","when":[{"type":"atLeast","count":1,"of":[{"type":"areaHas","area":"northFactory","team":"asmA","count":1},{"type":"areaHas","area":"northFactory","team":"asmB","count":1}]}],"do":[{"type":"startTimer","timer":"stop1","seconds":60}]},
+    {"id":"relay1","when":[{"type":"timerDone","timer":"stop1"},{"type":"any","of":[{"type":"not","of":{"type":"teamDestroyed","team":"asmA"}},{"type":"not","of":{"type":"teamDestroyed","team":"asmB"}}]}],"do":[{"type":"placeObjects","team":"relay1"},{"type":"say","line":"relay1"},{"type":"orderTeam","team":"asmA","order":"move","to":"overpass"},{"type":"orderTeam","team":"escortA","order":"attackMove","to":"overpass"},{"type":"orderTeam","team":"asmB","order":"move","to":"overpass"},{"type":"orderTeam","team":"escortB","order":"attackMove","to":"overpass"}]},
+    {"id":"arrive2","when":[{"type":"atLeast","count":1,"of":[{"type":"areaHas","area":"overpass","team":"asmA","count":1},{"type":"areaHas","area":"overpass","team":"asmB","count":1}]}],"do":[{"type":"startTimer","timer":"stop2","seconds":60}]},
+    {"id":"relay2","when":[{"type":"timerDone","timer":"stop2"},{"type":"any","of":[{"type":"not","of":{"type":"teamDestroyed","team":"asmA"}},{"type":"not","of":{"type":"teamDestroyed","team":"asmB"}}]}],"do":[{"type":"placeObjects","team":"relay2"},{"type":"say","line":"relay2"},{"type":"orderTeam","team":"asmA","order":"move","to":"westTower"},{"type":"orderTeam","team":"escortA","order":"attackMove","to":"westTower"},{"type":"orderTeam","team":"asmB","order":"move","to":"southFactory"},{"type":"orderTeam","team":"escortB","order":"attackMove","to":"southFactory"},{"type":"camera","to":"overpass"}]},
+    {"id":"arrive3a","when":[{"type":"areaHas","area":"westTower","team":"asmA","count":1}],"do":[{"type":"startTimer","timer":"stop3a","seconds":60}]},
+    {"id":"relay3a","when":[{"type":"timerDone","timer":"stop3a"},{"type":"not","of":{"type":"teamDestroyed","team":"asmA"}}],"do":[{"type":"placeObjects","team":"relay3a"},{"type":"say","line":"relay3a"},{"type":"orderTeam","team":"asmA","order":"move","to":"westEnd"},{"type":"orderTeam","team":"escortA","order":"attackMove","to":"westEnd"}]},
+    {"id":"arrive4a","when":[{"type":"areaHas","area":"westEnd","team":"asmA","count":1}],"do":[{"type":"startTimer","timer":"stop4a","seconds":60}]},
+    {"id":"relay4a","when":[{"type":"timerDone","timer":"stop4a"},{"type":"not","of":{"type":"teamDestroyed","team":"asmA"}}],"do":[{"type":"placeObjects","team":"relay4a"},{"type":"say","line":"lasta"},{"type":"end","result":"lose"}]},
+    {"id":"arrive3b","when":[{"type":"areaHas","area":"southFactory","team":"asmB","count":1}],"do":[{"type":"startTimer","timer":"stop3b","seconds":60},{"type":"say","line":"street"}]},
+    {"id":"relay3b","when":[{"type":"timerDone","timer":"stop3b"},{"type":"not","of":{"type":"teamDestroyed","team":"asmB"}}],"do":[{"type":"placeObjects","team":"relay3b"},{"type":"say","line":"relay3b"},{"type":"orderTeam","team":"asmB","order":"move","to":"southEnd"},{"type":"orderTeam","team":"escortB","order":"attackMove","to":"southEnd"}]},
+    {"id":"arrive4b","when":[{"type":"areaHas","area":"southEnd","team":"asmB","count":1}],"do":[{"type":"startTimer","timer":"stop4b","seconds":60}]},
+    {"id":"relay4b","when":[{"type":"timerDone","timer":"stop4b"},{"type":"not","of":{"type":"teamDestroyed","team":"asmB"}}],"do":[{"type":"placeObjects","team":"relay4b"},{"type":"say","line":"lastb"},{"type":"end","result":"lose"}]},
+    {"id":"westDown","when":[{"type":"teamDestroyed","team":"asmA"},{"type":"not","of":{"type":"teamDestroyed","team":"asmB"}}],"do":[{"type":"say","line":"westDown"}]},
+    {"id":"southDown","when":[{"type":"teamDestroyed","team":"asmB"},{"type":"not","of":{"type":"teamDestroyed","team":"asmA"}}],"do":[{"type":"say","line":"southDown"}]}
+  ]
+}

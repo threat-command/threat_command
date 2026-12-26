@@ -1,0 +1,19 @@
+{
+  "comment": "Hand-computed from DynamicShroudClearingRangeUpdate.cpp:205-286 for the stock SpySatellitePing block (docs/components/dynamic-shroud-range.md). ShrinkDelay 10000 ms = 300 ticks, ShrinkTime 5000 ms = 150, GrowTime 1000 ms = 30, GrowDelay 0, ChangeInterval 80 ms = 3 ticks, GrowInterval 10 ms = 1 tick, FinalVision 0, native 300. total = 450; update n sees countdown 451 - n; growing for n 1..30 (+10 each), sustaining 31..300, shrinking 301..450 (-2 each), done at 451. The interval counts down after each publish: growing publishes at odd n (interval 1), sustaining at n = 31 + 4k (interval 3), then the same phase-dependent interval.",
+  "native": 300,
+  "totalTicks": 450,
+  "samples": [
+    { "tick": 1, "range": 10, "basis": "n=1 growing: 0 + 10, interval countdown 0 so it publishes; countdown becomes 1" },
+    { "tick": 2, "range": 10, "basis": "n=2 growing: current 20 but the countdown (1) only decrements" },
+    { "tick": 3, "range": 30, "basis": "n=3 publishes current 30" },
+    { "tick": 29, "range": 290, "basis": "odd n publishes 10 n" },
+    { "tick": 30, "range": 290, "basis": "n=30 reaches 300 and turns to sustaining; the countdown (1) decrements, no publish" },
+    { "tick": 31, "range": 300, "basis": "n=31 sustaining, countdown 0: publish 300, countdown = ChangeInterval 3" },
+    { "tick": 34, "range": 300, "basis": "published value holds" },
+    { "tick": 299, "range": 300, "basis": "n = 31 + 4 * 67 publishes 300" },
+    { "tick": 301, "range": 300, "basis": "n=301 shrinking: current 298, countdown 2 -> 1" },
+    { "tick": 303, "range": 294, "basis": "n=303 publishes 300 - 2 * 3 = 294" },
+    { "tick": 449, "range": 6, "basis": "n=307 publishes 286; 311, ... n = 303 + 4k; n=447 publishes 300 - 2 * 147 = 6" },
+    { "tick": 451, "range": 0, "basis": "n=451: countdown 0 -> done: current = FinalVision 0, published" }
+  ]
+}

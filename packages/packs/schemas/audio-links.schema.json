@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.audio-links/0: which audio event each object, weapon, upgrade and power plays",
+  "type": "object",
+  "required": [
+    "schema",
+    "objects",
+    "weapons",
+    "upgrades",
+    "powers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.audio-links/0"
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object",
+          "voices",
+          "sounds",
+          "unitSpecific"
+        ],
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "voices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "event"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "event"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "unitSpecific": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "event"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "event": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "weapon",
+          "fireSound",
+          "fireSoundLoopTicks"
+        ],
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fireSound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fireSoundLoopTicks": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "upgrades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "upgrade",
+          "researchSound"
+        ],
+        "properties": {
+          "upgrade": {
+            "type": "string",
+            "minLength": 1
+          },
+          "researchSound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "powers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "power",
+          "initiateSound",
+          "initiateAtLocationSound"
+        ],
+        "properties": {
+          "power": {
+            "type": "string",
+            "minLength": 1
+          },
+          "initiateSound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "initiateAtLocationSound": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,224 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-worker-gather",
+  "description": "ai.worker as a supply truck (EA WorkerAIUpdate, SupplyTruckAIUpdate). BASIS: valuePerSupplyBox 75 and MaxBoxes 1, so a trip delivers 75; UpgradedSupplyBoost 8 is added once the player owns Upgrade_GLAWorkerShoes (not owned: 75). One dock order starts the loop (the truck machine keeps gathering with no further order). The stash is 300 from the supply source: a round trip with its dock visits is about 1,000 ticks (deliveries near ticks 774, 1767, 2760), so 3 deliveries fit in 3000 ticks.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "stash",
+      "template": "fxg.Stash",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "source",
+      "template": "fx.SupplyDock",
+      "owner": "wild",
+      "pos": [
+        500,
+        200
+      ]
+    },
+    {
+      "ref": "worker",
+      "template": "fxg.WorkerA",
+      "owner": "gla",
+      "pos": [
+        300,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "dock",
+      "objects": [
+        "worker"
+      ],
+      "target": "source"
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "min": 3,
+      "where": {
+        "amount": 75
+      }
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "count": 0,
+      "where": {
+        "amount": 83
+      }
+    },
+    {
+      "check": "event",
+      "type": "boxGained",
+      "min": 3
+    },
+    {
+      "check": "money",
+      "player": "gla",
+      "min": 225
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ff664ae7",
+      "b1fc29db",
+      "832670c5",
+      "d8235b09",
+      "fcb7a52d",
+      "24462261",
+      "74c991c6",
+      "c7a95988",
+      "80f11461",
+      "34fb6808",
+      "23a8fe0a",
+      "af43b9ff",
+      "3a041e9d",
+      "87c93965",
+      "bdf7e21b",
+      "b22c5da8",
+      "69fe62ed",
+      "bafc181c",
+      "50c2d213",
+      "c705206f",
+      "873832cf",
+      "cd9832ee",
+      "c30774ab",
+      "68d38c23",
+      "4054a7b7",
+      "6352925d",
+      "50cc2414",
+      "e854250c",
+      "773b3a86",
+      "5b09e305",
+      "0c71ac5e",
+      "2eefb0ad",
+      "80ae9ef3",
+      "8a93d8ec",
+      "3fd2b763",
+      "0aa65439",
+      "8c3b2d93",
+      "1e2fab67",
+      "28e46ce2",
+      "0692fc5a",
+      "cd2b4611",
+      "75510e9e",
+      "e436b1f5",
+      "5e847380",
+      "28e65d6f",
+      "de68e1ab",
+      "f17e4866",
+      "38e086fd",
+      "387b9d0e",
+      "0fc6f15b",
+      "75c5ec8e",
+      "3d8b4ddf",
+      "7d5a013b",
+      "b09d019a",
+      "ece0c6dc",
+      "930c45fb",
+      "b8d1ea9b",
+      "499aad3f",
+      "dc08147c",
+      "a467f7a7",
+      "eb3c8b3b",
+      "459e401c",
+      "93578021",
+      "3d87bff1",
+      "e3c28759",
+      "4eac9bc9",
+      "5c15ccd9",
+      "eb245762",
+      "6c1b8bfa",
+      "11eb3c89",
+      "9c6e5ccb",
+      "b863adec",
+      "1952397c",
+      "7561c731",
+      "bea1d1f7",
+      "5c255035",
+      "d4fbe83d",
+      "15d9e152",
+      "f7eaccbe",
+      "f69bf7e0",
+      "9cd5004b",
+      "72cdb3b8",
+      "de982925",
+      "d2a60c33",
+      "3dda0c2c",
+      "339444a1",
+      "f5f9e4c4",
+      "62dda5b7",
+      "1a4fc545",
+      "2ccde8b0",
+      "e479d532",
+      "2914471d",
+      "174833c9",
+      "7b533d5d",
+      "a49be7b0",
+      "b9d185d5",
+      "a047ed03",
+      "cd3993c5",
+      "f4d0cde8",
+      "4b7f865b"
+    ]
+  }
+}

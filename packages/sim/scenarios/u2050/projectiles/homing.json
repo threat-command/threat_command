@@ -1,0 +1,129 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.projectiles.homing",
+  "description": "Review step 3, task S (docs/plans/2050-projectiles.md section 1, item 2): a Veto's guided missile (Weapon_AaMissile, the guided missile object) follows a Shrike that flies across its field of fire and hits it. A missile that flew to the aim point would miss: the Shrike has moved on by the time the missile arrives.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "vt",
+      "template": "u2050.Veto",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "sk",
+      "template": "u2050.Shrike",
+      "owner": "b",
+      "pos": [
+        450,
+        120
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "sk"
+      ],
+      "to": [
+        450,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 150,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "projectileLaunched",
+      "where": {
+        "source": "vt",
+        "weapon": "u2050.Weapon_AaMissile"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "source": "vt",
+        "weapon": "u2050.Weapon_AaMissile"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "sk",
+        "source": "vt"
+      },
+      "min": 1
+    },
+    {
+      "check": "travel",
+      "ref": "sk",
+      "atLeast": 150
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5db52f9d",
+      "63edb0b9",
+      "c46308de",
+      "7f971103",
+      "869f104e"
+    ]
+  }
+}

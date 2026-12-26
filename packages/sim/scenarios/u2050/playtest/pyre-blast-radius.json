@@ -1,0 +1,155 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.playtest.pyre-blast-radius",
+  "description": "Report 20261023-222020 (the Kiln artillery kills units a long way apart and levels buildings). A Kiln Pyre fires one shell at an Argent Warden; four more Wardens stand 20, 40, 60 and 90 units from it. BASIS (RADIUS_DAMAGE of Weapon.cpp, docs/components/armor-and-damage.md): primary damage 160 inside 30 units, secondary 40 out to 36, nothing beyond (a flat 140 inside 50 killed the one at 60). The one at 20 dies, the one at 40 keeps about 93 of 145, the ones at 60 and 90 are untouched. Fails when the old flat radius is back.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pyre",
+      "template": "u2050.Pyre",
+      "owner": "b",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "t",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "w20",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        620
+      ]
+    },
+    {
+      "ref": "w40",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        640
+      ]
+    },
+    {
+      "ref": "w60",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        660
+      ]
+    },
+    {
+      "ref": "w90",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        600,
+        690
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "pyre"
+      ],
+      "target": "t"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "t",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "w20",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "w40",
+      "field": "health",
+      "atTick": 200,
+      "min": 85,
+      "max": 101
+    },
+    {
+      "check": "object",
+      "ref": "w60",
+      "field": "health",
+      "atTick": 200,
+      "min": 145,
+      "max": 145
+    },
+    {
+      "check": "object",
+      "ref": "w90",
+      "field": "health",
+      "atTick": 200,
+      "min": 145,
+      "max": 145
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bb325139",
+      "86c61d11",
+      "55947b02",
+      "4893fb78",
+      "eeec3335",
+      "1788c938"
+    ]
+  }
+}

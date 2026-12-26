@@ -1,0 +1,171 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.orders.patrol-cycles-fights-resumes",
+  "description": "Patrol (2050): a Sabre loops between P1 (300, 600) and P2 (700, 600) as an attack-move loop. A Levy stands 40 off the route at (500, 640), where the Sabre meets it: the Sabre fights it, then goes on to P2 and back, so the loop cycles after the fight. The distance travelled shows the cycle; the death of the Levy shows the fight.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 19,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        500,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "patrol",
+      "objects": [
+        "s1"
+      ],
+      "points": [
+        [
+          300,
+          600
+        ],
+        [
+          700,
+          600
+        ]
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "e1",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "e1"
+      },
+      "count": 1
+    },
+    {
+      "check": "travel",
+      "ref": "s1",
+      "atLeast": 1000
+    },
+    {
+      "check": "travel",
+      "ref": "s1",
+      "atLeast": 700,
+      "fromTick": 530
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s1",
+      "from": [
+        500,
+        600
+      ],
+      "atMost": 230
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "37224ebf",
+      "0e2206ec",
+      "e9668406",
+      "4cb0c58b",
+      "efef40fc",
+      "b0369abd",
+      "98383e70",
+      "7bb3104a",
+      "211e0ce9",
+      "58bb4439",
+      "7cb819a1",
+      "6a37dc3d",
+      "44b56a5f",
+      "10853d49",
+      "eeaaf3e4",
+      "1127bcee",
+      "09849183",
+      "43aaef89",
+      "7fd6f870",
+      "01a91023",
+      "1f6b7ea9",
+      "5a18403e",
+      "ab85cdce",
+      "485bfcb6",
+      "325dd003",
+      "dea9027e",
+      "08c835f9",
+      "255744dd",
+      "cc52fb5e",
+      "12f481f7",
+      "39a35b25",
+      "c74373a2",
+      "b970da3e",
+      "5a5a7bd6",
+      "75ec0927",
+      "5f4cd90a",
+      "783126e1",
+      "d37c99fa",
+      "a3b542dc",
+      "d1acca26",
+      "78ac3441",
+      "ccb5c64d",
+      "031719ca",
+      "cbbb6d7b",
+      "f3b9363e",
+      "ddd6cb6e",
+      "a893ffdf",
+      "f8b8eeb7",
+      "9cc27521",
+      "3225d2bd"
+    ]
+  }
+}

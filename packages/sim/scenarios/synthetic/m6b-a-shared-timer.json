@@ -1,0 +1,285 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-shared-timer",
+  "description": "Two fxa.StrikeCenter structures (power.spawn on fxa.PowerStrike, reload 120,000 ms = 3,600 ticks, shared-synced, needs fxa.SciStrike) share one countdown. The player has one purchase point at rank 1 and buys the science at tick 100: both centres are ready at once. The first centre fires at tick 200 (specialPowerFired once, and a bomber appears); the player's shared table then holds 200 + 3,600 = 3,800: neither centre is ready at tick 300 or 3,799, both are at 3,800. The SECOND centre fires at tick 4,000 (the table, not the module, decides), so the power has fired twice by the end. INDEPENDENT BASIS: EA Player.cpp shared special-power table (resetOrStartSpecialPowerReadyFrame), SpecialPowerModule.cpp (isReady for a shared power reads the table).",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "a",
+      "template": "fxa.StrikeCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "b",
+      "template": "fxa.StrikeCenter",
+      "owner": "usa",
+      "pos": [
+        400,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "purchaseScience",
+      "science": "fxa.SciStrike"
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "a"
+      ],
+      "power": "fxa.PowerStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 4000,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "b"
+      ],
+      "power": "fxa.PowerStrike",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 4100
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "ready": true,
+      "atTick": 150
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "ready": false,
+      "atTick": 300
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "ready": false,
+      "atTick": 3799
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "ready": true,
+      "atTick": 3800
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "fired": 1,
+      "atTick": 3999
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "fxa.PowerStrike",
+      "fired": 2
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f390f2c2",
+      "dbf85330",
+      "7c840ff6",
+      "494e6f44",
+      "6e6f6fee",
+      "223c6ce0",
+      "7389f3d6",
+      "4a2bb6d6",
+      "fbce4e65",
+      "13c3678e",
+      "ad22b73f",
+      "978ea27a",
+      "d6c2c73e",
+      "360f9034",
+      "8d7f36f0",
+      "05f436bd",
+      "981e9477",
+      "55d7c937",
+      "233c0131",
+      "0ffec3ce",
+      "73e9cb0d",
+      "3f6a1bc7",
+      "4f3328f1",
+      "37de83cb",
+      "87c6d175",
+      "f0af1af2",
+      "9bbbab34",
+      "3c637006",
+      "580f3fd8",
+      "7fc675ba",
+      "9976a95c",
+      "24fa8c6e",
+      "ef46b160",
+      "6916f8e2",
+      "c97e98af",
+      "77608c65",
+      "c221f4ab",
+      "265d41a1",
+      "1fdabd97",
+      "f453f5ed",
+      "b53ba7f3",
+      "73a8ff89",
+      "aab0c202",
+      "9a5208d0",
+      "56b225ce",
+      "33bea70c",
+      "a43fddca",
+      "dd0880b8",
+      "4392db56",
+      "b8782cd4",
+      "dd22f232",
+      "d6519b27",
+      "90948d89",
+      "da647503",
+      "10f643d5",
+      "d29ff1ef",
+      "99315e11",
+      "baed83eb",
+      "75389e5d",
+      "b46cb09a",
+      "d563bad4",
+      "8b65f026",
+      "2f6494c0",
+      "5e972042",
+      "39c526fc",
+      "b72a638e",
+      "bc655368",
+      "cd281f8a",
+      "963258e7",
+      "f33caaad",
+      "00daab5b",
+      "89b55461",
+      "3ce1c3df",
+      "7c820b65",
+      "224342b3",
+      "c292fb79",
+      "f542325a",
+      "8595ac78",
+      "3af730be",
+      "45ce36cc",
+      "856674f2",
+      "9f7387d0",
+      "59f53516",
+      "0d946844",
+      "3119394a",
+      "5e35f2af",
+      "df7e8979",
+      "88f3dfc3",
+      "e6444f1d",
+      "db731a27",
+      "dc8f48d1",
+      "135fe49b",
+      "1617c2d5",
+      "3f681c02",
+      "2a7ff644",
+      "2dbd9ae6",
+      "65eee728",
+      "7a8f281a",
+      "c4dedfbc",
+      "70ff037e",
+      "348613c0",
+      "71da4c32",
+      "f729733f",
+      "19838245",
+      "5591417b",
+      "e245d901",
+      "0c181077",
+      "7aef9e7d",
+      "1a933e53",
+      "739f3a19",
+      "88554752",
+      "cbc7fa30",
+      "f8d705de",
+      "d7697d6c",
+      "ba67212a",
+      "ea5be608",
+      "383e3bb6",
+      "08dfb764",
+      "f34e7a42",
+      "0a393a07",
+      "908ac819",
+      "6b01fbe3",
+      "b691e9b5",
+      "1ea2427f",
+      "022c2271",
+      "d7a7d3bb",
+      "d6511cad",
+      "3f086cfa",
+      "25cb4564",
+      "807d8a06",
+      "f3c77aa0",
+      "b43b9d12",
+      "60df8cdc",
+      "28a865d7",
+      "9b0c962d",
+      "aa7da784"
+    ]
+  }
+}

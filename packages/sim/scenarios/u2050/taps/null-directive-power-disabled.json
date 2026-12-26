@@ -1,0 +1,259 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.null-directive-power-disabled",
+  "description": "FI-5c, done-when T11: the take follows the plant's output. The Null Directive Mite is in the Argent Fusion Plant from the start (3 of 6 moved by tick 300); a Fray Wire goes into the same plant at tick 400 and disables it for 60 s. While it is disabled it makes no power, so nothing is taken: Argent consumption 0, Null Directive supply 0 at tick 1200. When the plant works again (tick 2400) the take is back: 3 and 3. Fails when a disabled plant still pays the Null Directive, or the take is not restored.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "a",
+      "pos": [
+        700,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "ref": "wire",
+      "template": "u2050.Wire",
+      "owner": "c",
+      "pos": [
+        700,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "mite"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    },
+    {
+      "tick": 400,
+      "player": "c",
+      "type": "enterAndCollide",
+      "objects": [
+        "wire"
+      ],
+      "target": "plant",
+      "kind": "tap"
+    }
+  ],
+  "run": {
+    "maxTicks": 2600
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 300
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 3,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 1200
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 0,
+      "atTick": 1200
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 1200
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 1200
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 2400
+    },
+    {
+      "check": "player",
+      "player": "b",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 2400
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 3,
+      "atTick": 2400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ed22791f",
+      "ff1f8c80",
+      "3188f77f",
+      "bfb5c15c",
+      "53c3e9f6",
+      "dda75c4c",
+      "79fa73ba",
+      "02cc8a1a",
+      "f3ade143",
+      "d1a4a54b",
+      "d5035513",
+      "bc33a0f3",
+      "0f7890fb",
+      "a9c90e12",
+      "a77c834c",
+      "247b2651",
+      "3a282c00",
+      "e6287d03",
+      "75d31441",
+      "683ea77d",
+      "7e3cd7cb",
+      "c1749046",
+      "b2c8219a",
+      "98367fdb",
+      "7db2bb93",
+      "3c1d8379",
+      "96a198c9",
+      "b4bd6c61",
+      "4a40eda1",
+      "2de0f739",
+      "79abc011",
+      "451830c9",
+      "a5909679",
+      "d589a6ca",
+      "904be183",
+      "d81eb787",
+      "c5b89423",
+      "d2e56d47",
+      "9d2233a7",
+      "0e4b6ec3",
+      "d2f5a3d7",
+      "fed80cab",
+      "7db19d0d",
+      "fb5fc9c5",
+      "f2a8d099",
+      "19b24271",
+      "101627ed",
+      "98f5d225",
+      "2126e695",
+      "62b54c11",
+      "aeb0f912",
+      "6fbe3cbf",
+      "793bf39b",
+      "71328e3b",
+      "0fbf6dd7",
+      "4b6bb82b",
+      "f2a6713f",
+      "7f7c521f",
+      "9ae7bf73",
+      "9f367129",
+      "e6896381",
+      "82c9f8f1",
+      "2b12eda1",
+      "de407239",
+      "7a218019",
+      "db703471",
+      "cfab79d1",
+      "b17c1749",
+      "2adc82a3",
+      "0b9a2faf",
+      "58de97eb",
+      "31057a37",
+      "b176138f",
+      "81c6fefb",
+      "1ca70fcf",
+      "f2ec40e3",
+      "3b2fb515",
+      "7a5eb82d",
+      "9bd066ed",
+      "4a6ca849",
+      "f062fb35",
+      "1f8e0160",
+      "062644dc",
+      "cac25a78",
+      "1310d1fc",
+      "e158fe99"
+    ]
+  }
+}

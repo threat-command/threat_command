@@ -1,0 +1,173 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.attack-move",
+  "description": "3 fixture Crusaders attack-move 800 units east past a lone Dummy (500 HP, unarmed) on the path. Basis: the Dummy takes ceil(500/60) = 9 shots at 60 damage, and at most 2 more shots can already be in flight when it dies (flight 150/(400/30) = 12 ticks, shots 60 ticks apart per tank), so 9..12 weaponFired events. Travel 800 units at 2/tick is 400 ticks plus under 250 ticks of fighting: all three tanks are within 60 of the goal by tick 900.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c1",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        370
+      ]
+    },
+    {
+      "ref": "c2",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        400
+      ]
+    },
+    {
+      "ref": "c3",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        430
+      ]
+    },
+    {
+      "ref": "lone",
+      "template": "fx.Dummy",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "to": [
+        900,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "until": {
+      "allArrived": true
+    }
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "lone",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "min": 9,
+      "max": 12
+    },
+    {
+      "check": "position",
+      "ref": "c1",
+      "near": [
+        900,
+        400
+      ],
+      "within": 60,
+      "byTick": 900
+    },
+    {
+      "check": "position",
+      "ref": "c2",
+      "near": [
+        900,
+        400
+      ],
+      "within": 60,
+      "byTick": 900
+    },
+    {
+      "check": "position",
+      "ref": "c3",
+      "near": [
+        900,
+        400
+      ],
+      "within": 60,
+      "byTick": 900
+    },
+    {
+      "check": "noIdleStuck",
+      "within": 60
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2a853a69",
+      "e45558ba",
+      "f7cf2f40",
+      "f42a136a",
+      "4f4946a4",
+      "af220849",
+      "2f2d3a17",
+      "62da69c5",
+      "8292dc7f",
+      "a9378537",
+      "d458e367",
+      "9a2a33e3",
+      "b523c98a",
+      "e8a86771",
+      "a481f3d4",
+      "fbbdd742",
+      "c7357bea",
+      "c7fb2cfc",
+      "deb1b8ec",
+      "9adc4bb7",
+      "b9299273",
+      "d0cdc91f",
+      "fe737bb2",
+      "af05046a",
+      "6fe204c5"
+    ]
+  }
+}

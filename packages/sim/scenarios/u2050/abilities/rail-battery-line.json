@@ -1,0 +1,166 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.rail-battery-line",
+  "description": "FI-6a-4 proof (the Rail Battery's line): an Argent Rail Battery (powered by a Fusion Plant) is ordered to shoot the first of five Kiln Rams standing in a row 40 apart, 300 away. One round of its railgun hurts the first four (the round pierces up to 4 ground units in a line, the victim included) and the fifth, 160 behind the first, takes nothing. Fails when the battery has no pierce: only the first Ram is hurt.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 33,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        100,
+        300
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "u2050.RailBattery",
+      "owner": "a",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        640,
+        500
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        680,
+        500
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        720,
+        500
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        760,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "rb"
+      ],
+      "target": "r1"
+    }
+  ],
+  "run": {
+    "maxTicks": 80
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "health",
+      "min": 0.01,
+      "max": 374.99,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "health",
+      "min": 0.01,
+      "max": 374.99,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "r3",
+      "field": "health",
+      "min": 0.01,
+      "max": 374.99,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "r4",
+      "field": "health",
+      "min": 0.01,
+      "max": 374.99,
+      "atTick": 60
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 60
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ed0b0c30",
+      "fc85cf9d"
+    ]
+  }
+}

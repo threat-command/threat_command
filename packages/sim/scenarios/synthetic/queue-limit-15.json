@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.queue-limit-15",
+  "description": "Game setup Build queue size 15 overrides the factory's own MaxQueueEntries (9): twelve trains at tick 1 are all accepted, none is refused queueFull.",
+  "ruleset": {
+    "pack": "fixture:baseA",
+    "schema": "^2"
+  },
+  "queueLimit": 15,
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 100000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fac",
+      "template": "fx.BurstFactory",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "fac"
+      ],
+      "template": "fx.Triple"
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 12
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7db03142",
+      "d0daf693"
+    ]
+  }
+}

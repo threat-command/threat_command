@@ -1,0 +1,198 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-p0-economy",
+  "description": "Phase 0 economy and kernel hooks. USA starts with 500 money, a supply center (consumes 1 power) and a power plant under construction at 40 percent. The supply center alone is a brown-out (production 0, consumption 1). At tick 5 debug.giveMoney adds 250; at tick 10 debug.complete finishes the plant, which then joins the player's energy (production 5): the brown-out ends, the construction percent goes from 40 to -1 and one constructionCompleted event is emitted. All numbers are typed by hand from the fixture's templates (plant production 5, supply center -1).",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 500,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sc",
+      "template": "fx.SupplyCenter",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        360,
+        300
+      ],
+      "complete": false,
+      "constructionPercent": 40
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "debug.giveMoney",
+      "amount": 250
+    },
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "debug.complete",
+      "objects": [
+        "plant"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 500,
+      "atTick": 4
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 750,
+      "atTick": 5
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 9
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 9
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "constructionPercent",
+      "is": 40,
+      "atTick": 9
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.PowerPlant",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 9
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 10
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyProduction",
+      "is": 5,
+      "atTick": 10
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "energyConsumption",
+      "is": 1,
+      "atTick": 10
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "constructionPercent",
+      "is": -1,
+      "atTick": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.PowerPlant",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.PowerPlant",
+      "complete": false,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "event",
+      "type": "constructionCompleted",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "moneyChanged",
+        "where": {
+          "reason": "debug"
+        }
+      },
+      "to": {
+        "event": "constructionCompleted"
+      },
+      "min": 5,
+      "max": 5
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "rank",
+      "is": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5a86cc1b",
+      "4cfcb549"
+    ]
+  }
+}

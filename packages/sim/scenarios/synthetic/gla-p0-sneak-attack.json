@@ -1,0 +1,185 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-p0-sneak-attack",
+  "description": "specialPowerConstruct (EA GUI_COMMAND_SPECIAL_POWER_CONSTRUCT, the Sneak Attack). BASIS: the fixture power fxg.PowerSneak reloads in 3,000 ms = 90 ticks, so it is ready at tick 100. At tick 100 the order places the start object at (400, 400): it exists once (the power fired once). At tick 120 the power is recharging: the same order is refused notReady. At tick 300 the site overlaps the command centre: refused illegalLocation. The shortcut order at tick 400 (after the recharge) places a second one.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.GlaCC",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "gla",
+      "type": "debug.reveal",
+      "toPlayer": "gla"
+    },
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerSneak",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 120,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerSneak",
+      "pos": [
+        500,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 300,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerSneak",
+      "pos": [
+        105,
+        105
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 400,
+      "player": "gla",
+      "type": "specialPowerConstructShortcut",
+      "power": "fxg.PowerSneak",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxg.TunnelStart",
+      "player": "gla",
+      "count": 0,
+      "atTick": 99
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TunnelStart",
+      "player": "gla",
+      "count": 1,
+      "atTick": 110
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TunnelStart",
+      "player": "gla",
+      "count": 1,
+      "atTick": 350
+    },
+    {
+      "check": "exists",
+      "template": "fxg.TunnelStart",
+      "player": "gla",
+      "count": 2,
+      "atTick": 800
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notReady"
+      }
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "illegalLocation"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "35243bdd",
+      "3dff27b7",
+      "9b00be09",
+      "6fef915e",
+      "854781d8",
+      "f47bd19a",
+      "7c22e024",
+      "ea67fc26",
+      "d4b0df89",
+      "5460a2b3",
+      "888fb845",
+      "9e57824f",
+      "df06fd51",
+      "ee8a7c09",
+      "37434b37",
+      "e3e1742d"
+    ]
+  }
+}

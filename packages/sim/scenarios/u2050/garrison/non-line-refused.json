@@ -1,0 +1,239 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.non-line-refused",
+  "description": "O5 proof (only the four line infantry garrison): player a's Phalanx, Needle (infantry, but not a line infantry), Ripper and Tinker are each ordered into a neutral Police Station. None goes in: every building holds nobody and stays neutral, and none of the four is inside. Fails when the garrison admits any infantry (the Needle goes in).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 106,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st-phalanx",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        250
+      ]
+    },
+    {
+      "ref": "phalanx",
+      "template": "u2050.Phalanx",
+      "owner": "a",
+      "pos": [
+        540,
+        250
+      ]
+    },
+    {
+      "ref": "st-needle",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        550
+      ]
+    },
+    {
+      "ref": "needle",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        540,
+        550
+      ]
+    },
+    {
+      "ref": "st-ripper",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        850
+      ]
+    },
+    {
+      "ref": "ripper",
+      "template": "u2050.Ripper",
+      "owner": "a",
+      "pos": [
+        540,
+        850
+      ]
+    },
+    {
+      "ref": "st-tinker",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        1150
+      ]
+    },
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        540,
+        1150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "phalanx"
+      ],
+      "target": "st-phalanx"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "needle"
+      ],
+      "target": "st-needle"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "ripper"
+      ],
+      "target": "st-ripper"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "tinker"
+      ],
+      "target": "st-tinker"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "st-phalanx",
+      "count": 0
+    },
+    {
+      "check": "owner",
+      "ref": "st-phalanx",
+      "is": "n"
+    },
+    {
+      "check": "contained",
+      "ref": "phalanx",
+      "in": "st-phalanx",
+      "is": false
+    },
+    {
+      "check": "garrison",
+      "ref": "st-needle",
+      "count": 0
+    },
+    {
+      "check": "owner",
+      "ref": "st-needle",
+      "is": "n"
+    },
+    {
+      "check": "contained",
+      "ref": "needle",
+      "in": "st-needle",
+      "is": false
+    },
+    {
+      "check": "garrison",
+      "ref": "st-ripper",
+      "count": 0
+    },
+    {
+      "check": "owner",
+      "ref": "st-ripper",
+      "is": "n"
+    },
+    {
+      "check": "contained",
+      "ref": "ripper",
+      "in": "st-ripper",
+      "is": false
+    },
+    {
+      "check": "garrison",
+      "ref": "st-tinker",
+      "count": 0
+    },
+    {
+      "check": "owner",
+      "ref": "st-tinker",
+      "is": "n"
+    },
+    {
+      "check": "contained",
+      "ref": "tinker",
+      "in": "st-tinker",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4ee2bc65",
+      "004d6ea8",
+      "9c9c8ddc",
+      "b10346bc",
+      "c7f52552",
+      "055b7bf4",
+      "17614d7c",
+      "6a1323ec",
+      "b1b4391a",
+      "cea91eae"
+    ]
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.total-mobilisation",
+  "description": "K13 proof (Total Mobilisation, The Host rank 5 card): two Host Kiln players, a and c, each with a Command Bunker and one Drill Yard and no Levy ordered. a presses the power at tick 3 and is refused `noScience`, buys the card at tick 4 and presses at tick 6: for 45 seconds (to tick 1356) its Drill Yard makes a free batch of Levies (3 at a time, the Host's order size) at its exit every Levy build time (6 seconds less the Host's quarter), outside its queue, so a has six at tick 300 (a batch every 135 ticks: the Host's Levy build time), six at tick 400 and 27 once the power has ended, and its money has not moved, and the batches stop when the power ends; c, which never bought the card, has none. Fails with the marker taken off the producers or the card's grant taken out of the rules (tools/content/tests/kilnCardScenarios.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 312,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        320
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHost"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHost"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionFurnace",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "cbA",
+      "template": "u2050.CommandBunker",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "dyA",
+      "template": "u2050.DrillYard",
+      "owner": "a",
+      "pos": [
+        250,
+        600
+      ]
+    },
+    {
+      "ref": "apA",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "syA",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionFurnace",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "cbC",
+      "template": "u2050.CommandBunker",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "dyC",
+      "template": "u2050.DrillYard",
+      "owner": "c",
+      "pos": [
+        250,
+        1600
+      ]
+    },
+    {
+      "ref": "apC",
+      "template": "u2050.AssemblyPlant",
+      "owner": "c",
+      "pos": [
+        600,
+        1500
+      ]
+    },
+    {
+      "ref": "syC",
+      "template": "u2050.SupplyYard",
+      "owner": "c",
+      "pos": [
+        1000,
+        1450
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 2,
+      "player": "c",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_TotalMobilisation"
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Host_R5_TotalMobilisation"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "cbA"
+      ],
+      "power": "u2050.Power_TotalMobilisation"
+    }
+  ],
+  "run": {
+    "maxTicks": 2000,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 6,
+      "max": 6,
+      "atTick": 300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 6,
+      "max": 6,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 27,
+      "max": 27,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Levy",
+      "min": 27,
+      "max": 27,
+      "atTick": 1990
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Levy",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 100000,
+      "max": 100000,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fd399a44",
+      "0aa6dd78",
+      "6d21bd6e",
+      "857b01f3",
+      "d7b61e5d",
+      "004d2fd9",
+      "20a17db2",
+      "d1045986",
+      "0ab77d42",
+      "28505c1d",
+      "129eaefb",
+      "e6ac2b05",
+      "35a46629",
+      "bb651840",
+      "3e583cbd",
+      "1e6a80c6",
+      "6c6b6329",
+      "8124d435",
+      "d1202dd2",
+      "3445ec77",
+      "d4b471ea",
+      "2a28b23d",
+      "e2a67a98",
+      "44c49a0d",
+      "2352ddbf",
+      "a229a7fa",
+      "9054aba4",
+      "1123ee5f",
+      "e8434b64",
+      "e0907889",
+      "bd3c5ed3",
+      "c176ba89",
+      "87196ed4",
+      "ea05457f",
+      "5a0b91ff",
+      "5ae277f8",
+      "a1a06b48",
+      "e029e98a",
+      "16c01e9f",
+      "83a49692",
+      "649729cd",
+      "02c694f4",
+      "3801b71c",
+      "a2d8524e",
+      "52c625ae",
+      "46101cde",
+      "dc530708",
+      "63ec34cf",
+      "e81c5271",
+      "ac62bc2f",
+      "39a413bc",
+      "a9141d6d",
+      "b6222fb2",
+      "f8837ad0",
+      "3ae7c6e7",
+      "05505fb7",
+      "a17807a0",
+      "a073c70b",
+      "e8042568",
+      "f433cc9c",
+      "924b85e4",
+      "c7bbf295",
+      "571a0f6a",
+      "9c53c642",
+      "8efbdb84",
+      "dbffe6f1"
+    ]
+  }
+}

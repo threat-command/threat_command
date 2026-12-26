@@ -1,0 +1,413 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.null-directive.overclock",
+  "description": "FI-7 N proof (Overclock, docs/components/null-cards.md, question 3 built on its recommendation): a Null Directive player (a) with a Core (4 power out), a Reactor (6), a Fabricator (1 in), four Stalkers (2 in each) and a Sentinel (1 in since 2026-12-17) has 10 out and 10 in. It buys Overclock (level 2) and presses it at tick 40: its output is doubled for 30 s (ticks 40 to 939), so 20; a Reactor finished at tick 340 adds 6 and is doubled too (32). On tick 940 the power plants go offline for 15 s: the output reads 0, demand (10) is unchanged, so the deficit is 10, tier 3, the Sentinel offline and the radar dark; a Reactor finished at tick 1000, during the offline time, adds nothing yet. On tick 1390 the output is back at the plain total of 22 (4 + 6 + 6 + 6) and the penalties are gone. Fails when the output is not doubled, when a plant finished during the effect is not counted for it, when the offline time is missing or too short, and when the totals do not come back.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        300
+      ]
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "sn",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        500,
+        400
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ],
+      "complete": false
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ],
+      "complete": false
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        300,
+        100
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        340,
+        100
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        380,
+        100
+      ]
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        420,
+        100
+      ]
+    },
+    {
+      "ref": "ec",
+      "template": "u2050.CommandBunker",
+      "owner": "e",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_ReactorOverclock"
+    },
+    {
+      "tick": 40,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core"
+      ],
+      "power": "u2050.Power_Overclock"
+    },
+    {
+      "tick": 340,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "r2"
+      ]
+    },
+    {
+      "tick": 1000,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "r3"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1450
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 39
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 10,
+      "atTick": 39
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 39
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 20,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 10,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 20,
+      "atTick": 339
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 32,
+      "atTick": 341
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 32,
+      "atTick": 939
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 939
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 939
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 940
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 3,
+      "atTick": 940
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 940
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": true,
+      "atTick": 940
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": false,
+      "atTick": 940
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 999
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 1001
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 0,
+      "atTick": 1389
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 10,
+      "atTick": 1389
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 22,
+      "atTick": 1390
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 0,
+      "atTick": 1390
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1390
+    },
+    {
+      "check": "object",
+      "ref": "sn",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1390
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "radar",
+      "is": true,
+      "atTick": 1390
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d097ce9f",
+      "16d3bccd",
+      "85c6ebfb",
+      "8beaac3a",
+      "b472abf5",
+      "308f54b2",
+      "b2d47d21",
+      "3d60d80b",
+      "8d3f426d",
+      "03b225ab",
+      "703ebe70",
+      "1e182f0c",
+      "09071c07",
+      "01e7efcc",
+      "fbcb0546",
+      "4cfe68c8",
+      "64e9c58e",
+      "74cd9315",
+      "d964a36e",
+      "44ad1ec8",
+      "4e7b3202",
+      "c0505ea4",
+      "4ae46e3e",
+      "1fa1e648",
+      "b12c3d02",
+      "ddf362a1",
+      "a2fb2d5b",
+      "2d7da1cd",
+      "7a82d496",
+      "01838605",
+      "f7acca0f",
+      "9ae003b5",
+      "5cbbe84f",
+      "0fd1967e",
+      "928f1aa8",
+      "bdc8195b",
+      "3efd9d75",
+      "9c950b34",
+      "98d7d1ae",
+      "7a988d71",
+      "5f6155e3",
+      "a01ce95e",
+      "49715d4d",
+      "50749aba",
+      "ae48fac8",
+      "0c86721e",
+      "5b52af61",
+      "8f883803"
+    ]
+  }
+}

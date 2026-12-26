@@ -1,0 +1,253 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-c-transport",
+  "description": "Five Rangers are ordered into a real Humvee (zh.AmericaVehicleHumvee: TransportContain, ContainMax 5, ExitDelay 250 ms, 3 exit paths) and later told to leave. The Chinook version of this scenario needs the flight status and landing of the Chinook AI (the supply Chinook rises on its own without it) and is not part of this file. INDEPENDENT BASIS (EA data and rules, not a sim run): the Humvee takes 5 transport slots of infantry and a Ranger takes 1, so all five are inside; they start 60 to 100 units away and walk at 20 units per second (0.67 per tick), so all are inside well before tick 300; an evacuation lets the riders out in ascending object id order, each exit setting a busy time of ExitDelay = 250 ms = 7.5 frames, rounded up to 8 ticks, so the four gaps between the five exits are exactly 8 ticks.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "humvee",
+      "template": "zh.AmericaVehicleHumvee",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        380
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        390
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        400
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        410
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        320,
+        420
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "target": "humvee"
+    },
+    {
+      "tick": 300,
+      "player": "usa",
+      "type": "evacuate",
+      "objects": [
+        "humvee"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "container": "humvee"
+      },
+      "count": 5
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "humvee"
+      },
+      "count": 5
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r1"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r5"
+        }
+      },
+      "min": 8,
+      "max": 8
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "alive",
+      "ref": "r5",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1eb410f9",
+      "3a5f95e7",
+      "2cd56433",
+      "fdfd4885",
+      "8da3d532",
+      "7420970a",
+      "eadeb141",
+      "a99156fd",
+      "c627834b",
+      "e17afc86",
+      "d7f8a20a",
+      "f013936d",
+      "12565617"
+    ]
+  }
+}

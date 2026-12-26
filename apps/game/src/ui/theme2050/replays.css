@@ -1,0 +1,98 @@
+/* The archive shares the saves scrim. Only the recordings scroll, not the return action or the storage notice. */
+.sh-replays__panel, .sh-replay {
+  --rp-gap: max(8px, calc(var(--sh-u) * 12));
+  --rp-pad: max(16px, calc(var(--sh-u) * 24));
+  --rp-height: max(44px, calc(var(--sh-u) * 46));
+  color: var(--ed-ink); background: var(--ed-panel); border: 1px solid var(--ed-line-2); border-top: 2px solid var(--ed-accent);
+  border-radius: var(--ed-radius); box-shadow: var(--ed-shadow); font-size: var(--ed-fs-md); overflow-wrap: anywhere;
+}
+.sh-replays__panel {
+  display: flex; flex-direction: column; width: min(calc(100% - 24px), max(820px, calc(var(--sh-u) * 1040)));
+  max-height: calc(100% - 24px); padding: var(--rp-pad); gap: var(--rp-gap); overflow-y: auto;
+}
+.sh-replays .sh-back { min-height: var(--rp-height); white-space: nowrap; }
+.sh-replays__messages { display: flex; flex-wrap: wrap; gap: var(--rp-gap); align-items: center; }
+.sh-replays__messages p { flex: 1 1 65%; color: var(--ed-ink-2); }
+.sh-replays__messages .sh-replays__notice, .sh-replays__messages:has(.ed-btn:not([hidden])) p, .sh-replays__messages p[data-warn] { color: var(--ed-warn); }
+.sh-replays__messages:not(:has(p:not(:empty))), .sh-replays__messages p:empty, .sh-replay__message:empty, .sh-replays__rows:empty { display: none; }
+.sh-replays__panel footer, .sh-record time { color: var(--ed-ink-2); font-size: var(--ed-fs); }
+.sh-replays__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rp-gap); }
+.sh-replays__foot > span { flex: 1 1 20em; }
+.sh-replays__rows { overflow-y: auto; min-height: 0; overscroll-behavior: contain; border: 1px solid var(--ed-line-2); background: var(--sh-well); }
+.sh-replays__rows li + li { border-top: 1px solid var(--ed-line); }
+.sh-record {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 5.5em 5em 5em;
+  gap: var(--rp-gap); padding: var(--rp-gap) var(--rp-pad); width: 100%; border: 0; background: transparent;
+  text-align: left; color: var(--ed-ink); cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.sh-record:hover, .sh-record:focus-visible { background: var(--ed-panel-2); outline-offset: -2px; }
+.sh-record__match { display: grid; gap: 2px; }
+.sh-record__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0.6em; }
+.sh-record__sides b { font-weight: 650; color: var(--ed-ink); }
+.sh-record__match strong { font-size: var(--ed-fs-lg); line-height: 1.2; }
+.sh-record__sides, .sh-record__sides span, .sh-record__watch { display: flex; align-items: center; gap: 0.4em; }
+.sh-record__sides { flex-wrap: wrap; color: var(--ed-ink-2); font-size: var(--ed-fs); }
+.sh-record__sides .sh-emblem { color: var(--faction); }
+.sh-record > .sh-tag { justify-self: start; }
+.sh-record[data-result="victory"] > .sh-tag { color: var(--sh-victory); border-color: currentColor; }
+.sh-record[data-result="defeat"] > .sh-tag { color: var(--sh-defeat); border-color: currentColor; }
+.sh-record__length { text-align: right; }
+.sh-record__watch { justify-self: end; font-weight: 650; color: var(--ed-accent); }
+.sh-record[aria-disabled="true"] { cursor: default; color: var(--ed-ink-2); }
+.sh-record[aria-disabled="true"] .sh-record__watch { color: var(--ed-ink-2); text-align: right; }
+
+/* Keep the battlefield live right up to the edge of the plate, including the bottom edge-scroll strip. */
+:root[data-shell="replay"] .hud { display: none !important; }
+.sh-replay {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(calc(100% - 24px), max(760px, calc(var(--sh-u) * 1000))); max-height: calc(100% - 32px);
+  padding: var(--rp-gap) var(--rp-pad) var(--rp-pad); overflow-y: auto;
+}
+.sh-replay header, .sh-replay__time, .sh-replay__view { display: flex; align-items: center; gap: var(--rp-gap); }
+.sh-replay__map { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sh-replay__camera { margin-left: auto; white-space: nowrap; font-size: var(--ed-fs); color: var(--ed-ink-2); }
+.sh-replay__message { margin-top: var(--rp-gap); color: var(--ed-warn); }
+.sh-replay__time { color: var(--ed-ink-2); font-variant-numeric: tabular-nums; }
+.sh-replay__time > span, .sh-replay__view > .sh-label { flex: none; white-space: nowrap; }
+.sh-replay__time > span:first-child { color: var(--ed-ink); font-weight: 650; }
+.sh-replay .ed-range { flex: 1 1 0; min-width: 0; height: var(--rp-height); touch-action: pan-y; }
+.sh-replay__actions { display: grid; align-items: center; gap: var(--rp-gap); grid-template-columns: 7em minmax(14em, 1fr) minmax(0, 1.2fr) auto; }
+.sh-replay .ed-btn, .sh-replays .ed-btn, .sh-replay .sh-pickbtn { height: var(--rp-height); font-weight: 650; font-size: inherit; }
+.sh-replay .ed-seg__item { min-height: calc(var(--rp-height) - 6px); padding: 0 2px; font-size: inherit; }
+.sh-replay__view { min-width: 0; }
+:root[data-shell="replay"] .sh-pick { max-height: calc(100vh - 16px); max-width: calc(100vw - 16px); overflow-y: auto; }
+:root[data-shell="replay"] .sh-pick .ed-menu__item { min-height: 44px; }
+
+/* The extra score actions belong alongside Keep watching; the statistics keep their own horizontal scroll. */
+.sh-score .sh-sheet__foot:has([data-act="score-replays"]) { flex-wrap: wrap; }
+.sh-score .ed-btn[hidden] { display: none; }
+/* Save replay's answer: where the file went, or why there is none, above the actions that made it */
+.sh-score__saved { margin: 0; padding: calc(var(--sh-u) * 10) calc(var(--sh-u) * 32) 0; color: var(--ed-ink-2); font-size: var(--ed-fs); overflow-wrap: anywhere; }
+.sh-score__saved[hidden] { display: none; }
+.sh-score__saved[data-tone="warn"] { color: var(--ed-warn); }
+@media (max-width: 760px) {
+  .sh-score:has([data-act="score-replays"]) { padding: 12px; }
+  .sh-score .sh-sheet__foot:has([data-act="score-replays"]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; gap: 8px; }
+  .sh-score .sh-sheet__foot:has([data-act="score-replays"]) .sh-grow { display: none; }
+  .sh-score .sh-sheet__foot:has([data-act="score-replays"]) .ed-btn { height: 44px; padding: 0 4px; }
+  .sh-score .sh-sheet__foot:has([data-act="score-replays"]) [data-act="score-menu"] { grid-column: 1 / -1; }
+  .sh-record { grid-template-columns: minmax(0, 1fr) auto auto; padding: 12px; gap: 8px; }
+  .sh-record__match { grid-column: 1 / 3; }
+  .sh-record > .sh-tag { grid-area: 1 / 3; justify-self: end; }
+  .sh-record__sides { grid-column: 1 / -1; }
+  .sh-record__length { text-align: left; }
+  .sh-record__watch { grid-column: 2 / -1; }
+  .sh-replay { padding: 12px; }
+  .sh-replay__actions { grid-template-columns: 6.5em minmax(0, 1fr); }
+  .sh-replay__view { grid-column: 2; grid-row: 2; gap: 6px; }
+  .sh-replay .ed-btn { padding: 0 4px; gap: 3px; }
+  .sh-replay__view .sh-label { display: none; }
+  .sh-replay .ed-seg__item { min-height: 44px; }
+  .sh-replay .sh-pickbtn { padding: 0 8px; }
+}
+@media (max-height: 480px) {
+  .sh-replays__panel { padding: 12px; gap: 6px; }
+  .sh-replays__rows:not(:empty) { min-height: 96px; }
+  .sh-replay { padding-block: 6px; }
+  .sh-score .sh-sheet__foot:has([data-act="score-replays"]) { display: flex; flex-wrap: wrap; }
+}

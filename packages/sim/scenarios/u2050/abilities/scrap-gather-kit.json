@@ -1,0 +1,201 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.scrap-gather-kit",
+  "description": "Fray Scrap: the Kiln Ram (b, cost 630) is destroyed at tick 5 and leaves a wreck holding a quarter of its cost, 157 scrap (the wreck is object 5). The Tinker (a) is sent to it at tick 10 and takes 20 scrap a second once within reach, nine seconds in all, into its player's scrap; the emptied wreck is gone. At tick 700 the Rattler (a) beside it is fitted with the Weld Rig (80 scrap) where it stands, beside the Fray Chop Shop (a kit is fitted only within 150 of a Chop Shop, a War Rig or a Tinker; the Rattler is 80 from the shop): scrap 157 - 80 = 77 and its health stays 220 (the Weld Rig adds no health; a Rattler has 220), and the Rattler has not moved. A second fit of the same kit is refused (scrap stays 77). Fails when the wreck holds no scrap, when the Tinker does not collect, when the kit costs nothing or does not fit. Salvage for money: each take also pays the Fray player half its scrap as money (floored per take), 78 for the 157 scrap, none to the Kiln.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 17,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tinker",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        560,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        620,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rattler",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        400,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "shop",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        400,
+        580
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "ram"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker"
+      ],
+      "target": "#5"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rattler"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    },
+    {
+      "tick": 710,
+      "player": "a",
+      "type": "fitKit",
+      "objects": [
+        "rattler"
+      ],
+      "kit": "u2050.Upgrade_WeldRig"
+    }
+  ],
+  "run": {
+    "maxTicks": 760
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 20
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 157,
+      "atTick": 690
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 78,
+      "atTick": 690
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0,
+      "atTick": 690
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 77
+    },
+    {
+      "check": "object",
+      "ref": "rattler",
+      "field": "health",
+      "min": 219.99,
+      "max": 220.01
+    },
+    {
+      "check": "position",
+      "ref": "rattler",
+      "near": [
+        400,
+        500
+      ],
+      "within": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "73e125fd",
+      "44b13409",
+      "860d90f2",
+      "3f822770",
+      "56aa9ef2",
+      "e0ecad69",
+      "188d9df6",
+      "3f38daf2",
+      "ea147ba5",
+      "49878e87",
+      "5d24c2b9",
+      "dd638519",
+      "5c843033",
+      "eb6f85e1",
+      "73bae273",
+      "65a0e2f2",
+      "71478338",
+      "32b872ad",
+      "13159df5",
+      "03dca892",
+      "354f71a4",
+      "c6065ac4",
+      "4a97e114",
+      "d203d4d8",
+      "65844169"
+    ]
+  }
+}

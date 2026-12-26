@@ -1,0 +1,178 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.sentinel-vs-2-sabres",
+  "description": "Review step 2, task D-A: the Null Directive Sentinel (650 health, anti-infantry gun and a 50-damage lance), on a Reactor against 2 Argent Sabres (the main battle tank) ordered to attack it from 600 units away. Target: a defence beats two main battle tanks and loses to three.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "type": "computer",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.Sentinel",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "pp",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1100,
+        700
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "def",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "def"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c852242b",
+      "9f46a6bc",
+      "3b42ca2c",
+      "5f3a8fa2",
+      "74444795",
+      "b8a4ceaa",
+      "28d2c963",
+      "d44f6d28",
+      "45816caa",
+      "a133080a",
+      "76f40e11",
+      "9e3fd655",
+      "2d99faf7",
+      "9b53df35",
+      "81891b51",
+      "5d10576a",
+      "520aea4f",
+      "aae26ec1",
+      "80265f2d",
+      "6709f39c",
+      "c42e10d0",
+      "10786d6f",
+      "a82bbfb6",
+      "ceb4f560",
+      "f401d4b8",
+      "549d0eb4",
+      "652236b2",
+      "e42bff8c",
+      "109023f5",
+      "7f5e83c4",
+      "e574dde2",
+      "b6a8df8b",
+      "f5eb2b64",
+      "aea0e023",
+      "f9c567ae",
+      "b6fedb7b",
+      "11b8cbb3",
+      "f9a88761",
+      "b0ef214c",
+      "20c8ce66",
+      "51ae2149",
+      "1a4aa02b",
+      "c786ed7f",
+      "37c42bf5",
+      "e2f78b12",
+      "8f9c7610",
+      "be74352d",
+      "94c36d07",
+      "30dc2678",
+      "c2a834ca",
+      "c9d7ac20",
+      "bcb54196",
+      "4689fe98",
+      "f5245f7b",
+      "ad8ede75",
+      "2cce6fe4",
+      "60186f7a",
+      "dda2ed21",
+      "275efdef",
+      "6fa9de57"
+    ]
+  }
+}

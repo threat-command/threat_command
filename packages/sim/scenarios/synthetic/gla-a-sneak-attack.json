@@ -1,0 +1,149 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-sneak-attack",
+  "description": "The Sneak Attack (EA GUI_COMMAND_SPECIAL_POWER_CONSTRUCT, OCL_CreateSneakAttackTunnelStart). BASIS: the stock start object lives 5000 ms = 150 ticks, then its death makes the tunnel, which joins the player's network; the power is shared-synced with Reload 150000 ms = 4500 ticks and ready the first time (a shared timer with the science owned). Placed at tick 5 near the command centre, in its sight.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_SneakAttack"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.SneakCCReal",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPowerConstruct",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerSneakReal",
+      "pos": [
+        200,
+        150
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxg.SneakStart",
+      "player": "gla",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "fxg.SneakNet",
+      "player": "gla",
+      "count": 0,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "fxg.SneakStart",
+      "player": "gla",
+      "count": 0,
+      "atTick": 200
+    },
+    {
+      "check": "exists",
+      "template": "fxg.SneakNet",
+      "player": "gla",
+      "count": 1,
+      "atTick": 200
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxg.SneakStart"
+        }
+      },
+      "to": {
+        "event": "objectCreated",
+        "where": {
+          "template": "fxg.SneakNet"
+        }
+      },
+      "min": 149,
+      "max": 152
+    },
+    {
+      "check": "power",
+      "player": "gla",
+      "power": "fxg.PowerSneakReal",
+      "fired": 1
+    },
+    {
+      "check": "power",
+      "player": "gla",
+      "power": "fxg.PowerSneakReal",
+      "ready": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "574987c6",
+      "ad11caa4",
+      "0c69b9c2",
+      "d72d4710",
+      "02eef76e",
+      "48381904",
+      "c6eb65da",
+      "c4b22350",
+      "91be2045",
+      "477a58ed"
+    ]
+  }
+}

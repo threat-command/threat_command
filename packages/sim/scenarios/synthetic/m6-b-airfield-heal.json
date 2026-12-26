@@ -1,0 +1,218 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-b-airfield-heal",
+  "description": "A Raptor parks (160 hp). An enemy rocket tank turns round (180 degrees) and fires its four pods at it (30 damage each: 120 damage, 40 hp left; the reload is 3 s, so a stop at tick 600 comes before the second clip). The airfield heals a parked aircraft 10 hp a second (2 hp every 6 ticks, +-1 hp per 30 ticks): the hits land by tick ~560, so at tick 600 it has gained about 20 (40 + 20 = 60, window 56..64), 120 ticks later 40 more (96..104), and a full 160 by tick 960 (120 hp to heal takes 360 ticks).",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.air",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          300,
+          300
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            2850,
+            2850,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "fx.PowerPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "fx.SupplyCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "af",
+      "template": "fxb.Airfield",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fxb.RocketTank",
+      "owner": "b",
+      "pos": [
+        650,
+        480
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "af"
+      ],
+      "template": "fxb.Raptor",
+      "as": "jet"
+    },
+    {
+      "tick": 500,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "jet"
+    },
+    {
+      "tick": 600,
+      "player": "b",
+      "type": "stop",
+      "objects": [
+        "tank"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "tank"
+      },
+      "count": 4
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "min": 56,
+      "max": 64,
+      "atTick": 600
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "min": 96,
+      "max": 104,
+      "atTick": 720
+    },
+    {
+      "check": "object",
+      "ref": "jet",
+      "field": "health",
+      "is": 160,
+      "atTick": 960
+    },
+    {
+      "check": "alive",
+      "ref": "jet"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "63d13244",
+      "964092a5",
+      "7683fa02",
+      "db662866",
+      "a6051ba7",
+      "221dd9a2",
+      "b1b819fc",
+      "9110eb09",
+      "119ff527",
+      "68976e0a",
+      "ebc120bc",
+      "139c669c",
+      "fbd1c379",
+      "c73ec0c8",
+      "a2077c26",
+      "91cfc5e8",
+      "1fae4c8f",
+      "cd28647a",
+      "eaea3ec0",
+      "775fc782",
+      "b09c7d88",
+      "8c7a6463",
+      "7264ee96",
+      "e18fcd81",
+      "f2c5fd69",
+      "bffbbd19",
+      "83d23661",
+      "d3dbee0f",
+      "6a6d096a",
+      "f73c2835",
+      "f2718816",
+      "8631dbd3",
+      "21119d3e",
+      "d768effd",
+      "d6aec5a3",
+      "0ac02624",
+      "e1c1bd07",
+      "5af66ba3",
+      "1469ca5b",
+      "5d1be1f3"
+    ]
+  }
+}

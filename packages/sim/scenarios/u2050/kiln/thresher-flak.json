@@ -1,0 +1,135 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.thresher-flak",
+  "description": "FI-6b-1 proof (the Thresher fires flak): a Kiln Thresher stands 100 units from an unarmed Fray Ferry (an aircraft) and 100 from an unarmed Argent Hush; it is ordered at the Ferry at tick 5 and at the Hush at tick 150. BASIS: the Thresher's weapon is a flak airburst that hits ground and air. It fires the flak burst, and both targets are damaged. Fails when the weapon is not the flak burst (no weaponFired of it) or cannot hit air (the Ferry stays whole).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 68,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "th",
+      "template": "u2050.Thresher",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "fe",
+      "template": "u2050.Ferry",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hu",
+      "template": "u2050.Hush",
+      "owner": "b",
+      "pos": [
+        500,
+        600
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "th"
+      ],
+      "target": "fe"
+    },
+    {
+      "tick": 150,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "th"
+      ],
+      "target": "hu"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "th",
+        "weapon": "u2050.Weapon_FlakBurst"
+      },
+      "min": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "fe"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "hu"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8c035d67",
+      "fa97d06a",
+      "4222143f",
+      "901cf425",
+      "44b3d714",
+      "b596bc9b",
+      "ae1a7bb1",
+      "86ff0902",
+      "b78d17c0",
+      "3b77d562"
+    ]
+  }
+}

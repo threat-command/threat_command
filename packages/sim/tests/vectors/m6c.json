@@ -1,0 +1,59 @@
+{
+  "comment": "Hand-derived timelines for the WP-C modules (docs/components/{flammable,fire-field,heal-contain,propaganda-tower,horde}.md). Ticks count from the step after setup; health is exact unless 'near'. Config: tests/fixtures/skirmishC.ts.",
+  "flammable": {
+    "template": "fx.zC6.Burnable",
+    "hit": { "amount": 20, "type": "flame" },
+    "health": [
+      { "after": 0, "is": 380 },
+      { "after": 14, "is": 380 },
+      { "after": 15, "is": 377 },
+      { "after": 29, "is": 377 },
+      { "after": 30, "is": 374 },
+      { "after": 89, "is": 365 },
+      { "after": 90, "is": 362 },
+      { "after": 300, "is": 362 }
+    ]
+  },
+  "flameLimit": [
+    { "name": "19 of 20", "hits": [[0, 19]], "aflame": false },
+    { "name": "20 of 20", "hits": [[0, 20]], "aflame": true },
+    { "name": "10 then 10 within 60 ticks", "hits": [[0, 10], [60, 10]], "aflame": true },
+    { "name": "10 then 10 after 61 ticks", "hits": [[0, 10], [61, 10]], "aflame": false }
+  ],
+  "fireField": {
+    "victim": "fx.zC6.Light",
+    "field": "fx.zC6.Field",
+    "health": [
+      { "after": 8, "is": 400 },
+      { "after": 9, "is": 396 },
+      { "after": 23, "is": 396 },
+      { "after": 24, "is": 392 },
+      { "after": 39, "is": 388 },
+      { "after": 54, "is": 384 }
+    ]
+  },
+  "healContain": {
+    "rider": "fx.zC6.Squishy",
+    "damage": 60,
+    "timeline": [
+      { "after": 10, "health": 80, "inside": true },
+      { "after": 30, "health": 120, "inside": true },
+      { "after": 59, "health": 120, "inside": true },
+      { "after": 60, "health": 120, "inside": false }
+    ]
+  },
+  "propaganda": {
+    "damage": 60,
+    "timeline": [
+      { "after": 29, "health": 60 },
+      { "after": 30, "health": 60.12 },
+      { "after": 40, "health": 61.32 }
+    ],
+    "upgradedPerTick": 0.24
+  },
+  "fenceCells": [
+    { "pos": [400, 400], "yawDeg": 0, "width": 60, "xOffset": 0, "cells": [[40, 40], [41, 40], [42, 40], [43, 40], [44, 40], [45, 40]] },
+    { "pos": [400, 400], "yawDeg": 90, "width": 60, "xOffset": 0, "cells": [[39, 40], [39, 41], [39, 42], [39, 43], [39, 44], [39, 45]] },
+    { "pos": [400, 400], "yawDeg": 0, "width": 60, "xOffset": -30, "cells": [[43, 40], [44, 40], [45, 40], [46, 40], [47, 40], [48, 40]] }
+  ]
+}

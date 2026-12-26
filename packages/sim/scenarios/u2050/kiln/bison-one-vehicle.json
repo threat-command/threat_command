@@ -1,0 +1,136 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.bison-one-vehicle",
+  "description": "FI-6b-1 proof (the Bison carries 1 vehicle): a Kiln Bison and two Kiln Statics (a light vehicle takes four slots); at tick 5 both are ordered in (the second order, given later, never gets a Static in even when the Bison has room, so it would prove nothing); both stand within reach of the Bison (an enter order is a reach test: a unit further out never gets in, whatever the room, so the check would prove nothing). BASIS: the Bison has four slots and takes vehicles only. The first Static is inside at tick 100 and the second is not inside at tick 400. Fails when the Bison has more room (the second Static is inside).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 65,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bs",
+      "template": "u2050.Bison",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Static",
+      "owner": "a",
+      "pos": [
+        540,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Static",
+      "owner": "a",
+      "pos": [
+        500,
+        540
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "s1"
+      ],
+      "target": "bs"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "s2"
+      ],
+      "target": "bs"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "s1",
+      "in": "bs",
+      "atTick": 100
+    },
+    {
+      "check": "contained",
+      "ref": "s2",
+      "in": "bs",
+      "is": false,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b7b590d0",
+      "4c75d776",
+      "62806a86",
+      "50bce65a",
+      "6bfabbff",
+      "f9fd5455",
+      "a0fd6b51",
+      "fe14cc24",
+      "680647d5",
+      "a771ac0f",
+      "83531de9",
+      "26782f38",
+      "a9b56522"
+    ]
+  }
+}

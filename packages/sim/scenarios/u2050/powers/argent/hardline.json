@@ -1,0 +1,198 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.hardline",
+  "description": "FI-7 A2 proof, the block (docs/plans/2050-fi7-powers.md section 4 A2). A 300 by 300 map: the Argent player (a) buys Hardline at tick 4 (4000 skill points, rank 3) and draws a line from (150, 0) to (150, 300) at tick 10. The power makes one u2050.HardlineWall every 60 units (a wall is 60 long), six walls at y = 0 ... 300, one every 3 ticks, each standing 20 seconds, so together they run edge to edge and there is no way round. A Kiln Ram (r) at (120, 45), east of the Vigil's range, is ordered east to (260, 45) at tick 40 and stops at the wall at x = 150: it stays within 25 of (120, 45) for every tick from 40 to 600, while the six walls still stand. The walk-through is in hardline-through.json. Fails when the wall loses its structure and defensiveWall kinds: the Ram walks through at once, and the named check is `maxExcursion` (`r got ... expected at most 25`).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        30,
+        30
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        40,
+        150
+      ]
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Vigil",
+      "owner": "a",
+      "pos": [
+        100,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        240,
+        250
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        120,
+        45
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R3_Hardline"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_Hardline",
+      "pos": [
+        150,
+        0
+      ],
+      "to": [
+        150,
+        300
+      ]
+    },
+    {
+      "tick": 40,
+      "player": "b",
+      "type": "move",
+      "objects": [
+        "r"
+      ],
+      "to": [
+        260,
+        45
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Hardline",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.HardlineWall",
+      "atTick": 60,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.HardlineWall",
+      "atTick": 600,
+      "min": 6,
+      "max": 6
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "r",
+      "from": [
+        120,
+        45
+      ],
+      "fromTick": 40,
+      "atMost": 25
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "health",
+      "min": 819.99,
+      "max": 820.01,
+      "atTick": 600
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "311167bb",
+      "59d5e4db",
+      "0f714698",
+      "125f922b",
+      "4741a71e",
+      "237a0d77",
+      "cf0fe8e9",
+      "7a955508",
+      "6e55389a",
+      "322deaed",
+      "930919f4",
+      "4ceddfa1",
+      "84a4e467",
+      "c355195e",
+      "bfb452c5",
+      "04d5822c",
+      "af70c8ac",
+      "befa19ec",
+      "c114b34e",
+      "7748855e"
+    ]
+  }
+}

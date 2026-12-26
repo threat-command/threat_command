@@ -1,0 +1,163 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-d-demo-kell-remote",
+  "description": "The Demolition General's Colonel Kell plants a remote charge (Demo_SpecialAbilityKellRemoteCharges: UnpackTime 5,500 ms = 165 ticks, SkipPackingWithNoTarget, MaxSpecialObjects 8, UniqueSpecialObjectTargets, AlwaysValidateSpecialObjects; RemoteC4Charge has no lifetime) on a China Barracks at tick 10 and detonates it with the no-target use of the same power at tick 400. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1530-1594, StickyBombUpdate::detonate 231-286; the block equals Burton's but for the power id, so his timing carries): the charge appears at tick 176 (the always-validating remote module also updates in the step that takes the order, one tick ahead of the timed one) and waits: it is there at tick 399 and the Barracks stands at its full 1,000 (the Kell's rifle is SNIPER and StructureArmor says SNIPER 0 percent); the no-target order at 400 detonates it (skipped packing): the charge is gone by 410 and the Barracks, which takes the weapon's 2,000, is destroyed. The no-target order goes through the Detonate button (Demo_Command_KellDetonateCharges), not the plant button that needs a target; a second one at 420, with no charge left, is accepted and does nothing (no refusal).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLADemolitionGeneral",
+      "money": 10000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "kell",
+      "template": "zh.Demo_GLAInfantryJarmenKell",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.ChinaBarracks",
+      "owner": "china",
+      "pos": [
+        468.5,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "kell"
+      ],
+      "power": "zh.Demo_SpecialAbilityKellRemoteCharges",
+      "target": "bld"
+    },
+    {
+      "tick": 400,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "kell"
+      ],
+      "power": "zh.Demo_SpecialAbilityKellRemoteCharges"
+    },
+    {
+      "tick": 420,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "kell"
+      ],
+      "power": "zh.Demo_SpecialAbilityKellRemoteCharges"
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.RemoteC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 175
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.RemoteC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 176
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.RemoteC4Charge",
+      "min": 1,
+      "max": 1,
+      "atTick": 399
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.RemoteC4Charge",
+      "min": 0,
+      "max": 0,
+      "atTick": 410
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "health",
+      "is": 1000,
+      "atTick": 399
+    },
+    {
+      "check": "alive",
+      "ref": "bld",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b9f8b198",
+      "1b994157",
+      "75030533",
+      "090195c3",
+      "dcd73a8f",
+      "bd0eb09a",
+      "de61fca0",
+      "e7ebfe25",
+      "fc4444d0",
+      "31a8ce8e",
+      "a0f6b7ff",
+      "67cfda85",
+      "a304a563",
+      "550d0cdd",
+      "a2a74f03",
+      "fa451d29"
+    ]
+  }
+}

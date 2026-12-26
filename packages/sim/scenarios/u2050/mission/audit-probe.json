@@ -1,0 +1,1256 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.audit-probe",
+  "description": "Campaign mission 4.2 Audit (docs/plans/campaign-act4.md, M4.2): the committed mission (content/campaign/act4/audit.json, Easy) on Saltreach with the 2050 rules: the Null Directive (a, slot 1, idle) with its Core and Assembler at start 1 and the four leased Reactors and the search group the mission places (a Stalker and Ripper group, one Audit and two Mites), against a Fray skirmish AI at Easy (b, slot 2, start 3) behind its no-rush time and the Fray script player c (slot 3) whose four cells of stealthed Jacks and Wires stand in the town blocks. The intro says its line and starts the 24:00 window at tick 30; at 450 (0:15) the faults are logged without moving the camera, and at 900 (0:30) Varga speaks. Nobody enters a ring and nothing is marked. Run to tick 2700 (1:30), so the hashes cover the pulls and the hidden cells standing still. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.saltreach",
+    "logicHash": "28f60b37d83be90ef56d5d79ab95fbcd4f472d83663de243616911c271c3883f"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 4000,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 10000,
+      "type": "computer",
+      "allies": [
+        "c"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acore",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        800,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "aas",
+      "template": "u2050.Assembler",
+      "owner": "a",
+      "pos": [
+        850,
+        840
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.Hideout",
+      "owner": "b",
+      "pos": [
+        4000,
+        4000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 2700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 18000,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "audit",
+    "version": 1,
+    "number": "4.2",
+    "act": 4,
+    "words": "audit",
+    "map": {
+      "core": "saltreach"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 4000,
+      "noRushMinutes": 10,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "null-directive",
+        "general": "swarm",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "fray",
+        "general": "ghost-cell",
+        "start": 3,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "fray",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "camp",
+        "x": 1050,
+        "y": 1150,
+        "r": 150
+      },
+      {
+        "id": "faultA",
+        "x": 1571,
+        "y": 2293,
+        "r": 160
+      },
+      {
+        "id": "faultB",
+        "x": 2507,
+        "y": 1571,
+        "r": 160
+      },
+      {
+        "id": "faultC",
+        "x": 3229,
+        "y": 2507,
+        "r": 160
+      },
+      {
+        "id": "faultD",
+        "x": 2293,
+        "y": 3229,
+        "r": 160
+      },
+      {
+        "id": "cellA",
+        "x": 1502,
+        "y": 2284,
+        "r": 40
+      },
+      {
+        "id": "cellB",
+        "x": 2516,
+        "y": 1502,
+        "r": 40
+      },
+      {
+        "id": "cellC",
+        "x": 3298,
+        "y": 2516,
+        "r": 40
+      },
+      {
+        "id": "cellD",
+        "x": 2284,
+        "y": 3298,
+        "r": 40
+      },
+      {
+        "id": "shore",
+        "x": 3000,
+        "y": 3300,
+        "r": 200
+      },
+      {
+        "id": "home",
+        "x": 3750,
+        "y": 3750,
+        "r": 200
+      },
+      {
+        "id": "cannonNorth",
+        "x": 2365,
+        "y": 900,
+        "r": 640
+      },
+      {
+        "id": "cannonSouth",
+        "x": 2435,
+        "y": 3900,
+        "r": 640
+      }
+    ],
+    "units": [
+      {
+        "team": "search",
+        "owner": 1,
+        "at": "camp",
+        "units": [
+          {
+            "template": "u2050.Stalker",
+            "count": 8
+          },
+          {
+            "template": "u2050.Ripper",
+            "count": 5
+          },
+          {
+            "template": "u2050.Audit",
+            "count": 1
+          },
+          {
+            "template": "u2050.Mite",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "team": "cellA",
+        "owner": 3,
+        "at": "cellA",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 2
+          },
+          {
+            "template": "u2050.Wire",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "cellB",
+        "owner": 3,
+        "at": "cellB",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 2
+          },
+          {
+            "template": "u2050.Wire",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "cellC",
+        "owner": 3,
+        "at": "cellC",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 2
+          },
+          {
+            "template": "u2050.Wire",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "team": "cellD",
+        "owner": 3,
+        "at": "cellD",
+        "units": [
+          {
+            "template": "u2050.Jack",
+            "count": 2
+          },
+          {
+            "template": "u2050.Wire",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "teams": [],
+    "objectives": [
+      {
+        "id": "hunt",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "catch",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "window",
+            "seconds": 1440
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pullA",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 15
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "faults"
+          }
+        ]
+      },
+      {
+        "id": "varga",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "cannonWarningNorth",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "cannonNorth",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "cannon"
+          }
+        ]
+      },
+      {
+        "id": "cannonWarningSouth",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "cannonSouth",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "cannon"
+          }
+        ]
+      },
+      {
+        "id": "scanA",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "faultA",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 10,
+            "timer": "scanA"
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "cellA"
+          },
+          {
+            "type": "camera",
+            "to": "cellA"
+          },
+          {
+            "type": "say",
+            "line": "foundA"
+          }
+        ]
+      },
+      {
+        "id": "scanB",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "faultB",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 10,
+            "timer": "scanB"
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "cellB"
+          },
+          {
+            "type": "camera",
+            "to": "cellB"
+          },
+          {
+            "type": "say",
+            "line": "foundB"
+          }
+        ]
+      },
+      {
+        "id": "scanC",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "faultC",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 10,
+            "timer": "scanC"
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "cellC"
+          },
+          {
+            "type": "camera",
+            "to": "cellC"
+          },
+          {
+            "type": "say",
+            "line": "foundC"
+          }
+        ]
+      },
+      {
+        "id": "scanD",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "faultD",
+            "player": 1,
+            "count": 1,
+            "forSeconds": 10,
+            "timer": "scanD"
+          }
+        ],
+        "do": [
+          {
+            "type": "pingStanding",
+            "team": "cellD"
+          },
+          {
+            "type": "camera",
+            "to": "cellD"
+          },
+          {
+            "type": "say",
+            "line": "foundD"
+          }
+        ]
+      },
+      {
+        "id": "runA",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "cellA"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellB"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellC"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellD"
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "cellA"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellA",
+            "order": "move",
+            "to": "home",
+            "via": [
+              "shore"
+            ]
+          },
+          {
+            "type": "setFlag",
+            "name": "ranA"
+          },
+          {
+            "type": "objective",
+            "id": "catch",
+            "state": "active"
+          },
+          {
+            "type": "camera",
+            "to": "cellA"
+          },
+          {
+            "type": "say",
+            "line": "runs"
+          },
+          {
+            "type": "say",
+            "line": "plea"
+          }
+        ]
+      },
+      {
+        "id": "runB",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "cellA"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellB"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellC"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellD"
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "cellB"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellB",
+            "order": "move",
+            "to": "home",
+            "via": [
+              "shore"
+            ]
+          },
+          {
+            "type": "setFlag",
+            "name": "ranB"
+          },
+          {
+            "type": "objective",
+            "id": "catch",
+            "state": "active"
+          },
+          {
+            "type": "camera",
+            "to": "cellB"
+          },
+          {
+            "type": "say",
+            "line": "runs"
+          },
+          {
+            "type": "say",
+            "line": "plea"
+          }
+        ]
+      },
+      {
+        "id": "runC",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "cellA"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellB"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellC"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellD"
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "cellC"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellC",
+            "order": "move",
+            "to": "home",
+            "via": [
+              "shore"
+            ]
+          },
+          {
+            "type": "setFlag",
+            "name": "ranC"
+          },
+          {
+            "type": "objective",
+            "id": "catch",
+            "state": "active"
+          },
+          {
+            "type": "camera",
+            "to": "cellC"
+          },
+          {
+            "type": "say",
+            "line": "runs"
+          },
+          {
+            "type": "say",
+            "line": "plea"
+          }
+        ]
+      },
+      {
+        "id": "runD",
+        "when": [
+          {
+            "type": "atLeast",
+            "count": 3,
+            "of": [
+              {
+                "type": "teamDestroyed",
+                "team": "cellA"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellB"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellC"
+              },
+              {
+                "type": "teamDestroyed",
+                "team": "cellD"
+              }
+            ]
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "teamDestroyed",
+              "team": "cellD"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellD",
+            "order": "move",
+            "to": "home",
+            "via": [
+              "shore"
+            ]
+          },
+          {
+            "type": "setFlag",
+            "name": "ranD"
+          },
+          {
+            "type": "objective",
+            "id": "catch",
+            "state": "active"
+          },
+          {
+            "type": "camera",
+            "to": "cellD"
+          },
+          {
+            "type": "say",
+            "line": "runs"
+          },
+          {
+            "type": "say",
+            "line": "plea"
+          }
+        ]
+      },
+      {
+        "id": "homeA",
+        "when": [
+          {
+            "type": "flag",
+            "name": "ranA"
+          },
+          {
+            "type": "areaHas",
+            "area": "home",
+            "team": "cellA",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellA",
+            "order": "guard",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "window",
+            "seconds": 360
+          },
+          {
+            "type": "say",
+            "line": "home"
+          }
+        ]
+      },
+      {
+        "id": "homeB",
+        "when": [
+          {
+            "type": "flag",
+            "name": "ranB"
+          },
+          {
+            "type": "areaHas",
+            "area": "home",
+            "team": "cellB",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellB",
+            "order": "guard",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "window",
+            "seconds": 360
+          },
+          {
+            "type": "say",
+            "line": "home"
+          }
+        ]
+      },
+      {
+        "id": "homeC",
+        "when": [
+          {
+            "type": "flag",
+            "name": "ranC"
+          },
+          {
+            "type": "areaHas",
+            "area": "home",
+            "team": "cellC",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellC",
+            "order": "guard",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "window",
+            "seconds": 360
+          },
+          {
+            "type": "say",
+            "line": "home"
+          }
+        ]
+      },
+      {
+        "id": "homeD",
+        "when": [
+          {
+            "type": "flag",
+            "name": "ranD"
+          },
+          {
+            "type": "areaHas",
+            "area": "home",
+            "team": "cellD",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "orderTeam",
+            "team": "cellD",
+            "order": "guard",
+            "to": "home"
+          },
+          {
+            "type": "startTimer",
+            "timer": "window",
+            "seconds": 360
+          },
+          {
+            "type": "say",
+            "line": "home"
+          }
+        ]
+      },
+      {
+        "id": "reactorLost",
+        "when": [
+          {
+            "type": "not",
+            "of": {
+              "type": "owns",
+              "player": 1,
+              "team": "lease",
+              "count": 4
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "leaseLost"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "teamDestroyed",
+            "team": "cellA"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "cellB"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "cellC"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "cellD"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hunt",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "catch",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "windowShut",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "window"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hunt",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "windowShut"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "window",
+        "shown": true
+      },
+      {
+        "id": "scanA",
+        "shown": true
+      },
+      {
+        "id": "scanB",
+        "shown": true
+      },
+      {
+        "id": "scanC",
+        "shown": true
+      },
+      {
+        "id": "scanD",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "lease",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1700,
+          2400
+        ]
+      },
+      {
+        "team": "lease",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          2400,
+          1700
+        ]
+      },
+      {
+        "team": "lease",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          3100,
+          2400
+        ]
+      },
+      {
+        "team": "lease",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          2400,
+          3100
+        ]
+      }
+    ],
+    "hash": 2597025106
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4f09fa38",
+      "68f61592",
+      "fbff6b9a",
+      "937a90a0",
+      "0779d4d3",
+      "817a0a4b",
+      "67757929",
+      "b509ce1d",
+      "e65f0d94",
+      "058016a9",
+      "b1062c7c",
+      "f5de72ee",
+      "19ff14fd",
+      "cae1ee0b",
+      "c4c575b0",
+      "0437793a",
+      "93782c04",
+      "5e7e510a",
+      "9d471c7e",
+      "5e8c9180",
+      "5ac47d93",
+      "b8c3e2d0",
+      "5ef74987",
+      "edcbb8a5",
+      "dfe9cc18",
+      "db3ffc3d",
+      "9b5b4247",
+      "dbd9dfd1",
+      "6090243d",
+      "04b09951",
+      "06929638",
+      "f99269ae",
+      "423a50b2",
+      "d86c5805",
+      "6dd46d2f",
+      "386dcb9e",
+      "18e9e64b",
+      "b88a109e",
+      "b548f1c3",
+      "0560eb93",
+      "0f2ab007",
+      "612d3c64",
+      "5d1cc17e",
+      "0fffddf4",
+      "a0ff0915",
+      "9d09ab42",
+      "d46a2df1",
+      "d16f8548",
+      "41bc79d4",
+      "d6f4cd14",
+      "4383d985",
+      "a13af7db",
+      "9ea8439b",
+      "eb1715de",
+      "9be176a3",
+      "cea8df9f",
+      "5d17412a",
+      "ba574d2b",
+      "5085e27d",
+      "63b3681a",
+      "9a508487",
+      "2c7d7c98",
+      "be340016",
+      "9da5b6cb",
+      "7d2d433e",
+      "dad577f7",
+      "a0ca0827",
+      "547d40dd",
+      "7b0ec972",
+      "b8ddc5ba",
+      "3561cf9a",
+      "075867eb",
+      "f7e3e56b",
+      "169f1cb2",
+      "0923ff1e",
+      "772b8862",
+      "1e4a4699",
+      "a047276b",
+      "8469fa5a",
+      "4298cb2f",
+      "e4f99083",
+      "6972d058",
+      "577410ca",
+      "563b2dd4",
+      "3497218c",
+      "d13310cb",
+      "2d9754f8",
+      "755b33ea",
+      "26406743",
+      "4697b022"
+    ],
+    "controllers": [
+      "afd6d6bb",
+      "65066b08",
+      "bc3300f7",
+      "4f5fab59",
+      "a778f753",
+      "84531b55",
+      "080ee7dd",
+      "dc72121b",
+      "faaa814b",
+      "7d16457b",
+      "38c4eadd",
+      "4c2dbf5f",
+      "4bdf4117",
+      "f7ed0a33",
+      "c9641d1e",
+      "5bc99e69",
+      "c697adf1",
+      "cb4743bd",
+      "483103d8",
+      "258b0c6e",
+      "f92c1360",
+      "6526559c",
+      "0f3c4c71",
+      "14b1305d",
+      "e0ac9694",
+      "2f11783e",
+      "04bc3f48",
+      "29ad6120",
+      "09c8ab9c",
+      "a0184306",
+      "70215d6c",
+      "3f088c3b",
+      "4e112a72",
+      "a32772cb",
+      "715d85e6",
+      "a26a6ab3",
+      "a37a5f10",
+      "80497eab",
+      "51f0671d",
+      "92d20ddf",
+      "40673848",
+      "d3148aaa",
+      "315a904a",
+      "c3d431b5",
+      "543ddff0",
+      "90567dd7",
+      "6f5857fc",
+      "3f4266fd",
+      "0423a408",
+      "4d4ef6cc",
+      "6d194bbd",
+      "333795d0",
+      "ca3ad53f",
+      "eadfa527",
+      "1f6e8c2f",
+      "f30ec0c7",
+      "e2e4e229",
+      "eff4db70",
+      "2021492f",
+      "05da987a",
+      "4c9ac63f",
+      "e30c6200",
+      "8c7aba87",
+      "d40215ac",
+      "4424cc6d",
+      "f26847f4",
+      "1023705c",
+      "444c4384",
+      "1f1494b9",
+      "edf5548f",
+      "10ed8612",
+      "1e81cb73",
+      "9bbce003",
+      "43f35f19",
+      "0c59c8d7",
+      "a7e896e8",
+      "06138af7",
+      "b1316c68",
+      "29381762",
+      "49bd791f",
+      "7ab1a536",
+      "6da8de10",
+      "c7ae4d1e",
+      "8b5f0a73",
+      "0507caf1",
+      "d8a125ee",
+      "07bf4464",
+      "00626b61",
+      "79c82263",
+      "283e0176"
+    ]
+  }
+}

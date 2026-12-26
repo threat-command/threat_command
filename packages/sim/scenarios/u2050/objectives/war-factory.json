@@ -1,0 +1,496 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.objectives.war-factory",
+  "description": "O4, the War Factory on the real 2050 rules (docs/plans/2050-objectives-build.md section 2): a held factory makes its holder's faction group every 60 seconds (1,800 ticks) and nothing before that. Four players hold one each from the start (a map may place an objective held): fr is Argent's (2 Wardens and a Dart a period in), fc is Fray's (4 Partisans and a Razor) and fd is Null Directive's (4 Stalkers and 2 Rippers), and fc and fd keep making a group every period. A Kiln Levy of b then takes fr from a at tick 2400 (30 s claim, nobody at war so nothing contests it): the clock starts again for b, and the next group is Kiln's (4 Levies and a Breaker, $800, a period after the capture; the Hark is not released, it is drawn 34 wide and 43 high, more than the door passes), while a gets no second group. The players are not enemies, so the groups do not fight. A setRally on fc at tick 1000 must be accepted (the factory has a rally command). Fails when the factory has no objective component (no group at all), when it cannot be captured (fr stays a's and Kiln gets no group), when a group is made before its period, when the recapture does not move the group to the new holder, and when the factory cannot take a rally point (setRally is refused).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 53,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        260,
+        260
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ma",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "mb",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        2000,
+        200
+      ]
+    },
+    {
+      "ref": "mc",
+      "template": "u2050.MusterPoint",
+      "owner": "c",
+      "pos": [
+        200,
+        2000
+      ]
+    },
+    {
+      "ref": "md",
+      "template": "u2050.MusterPoint",
+      "owner": "d",
+      "pos": [
+        2000,
+        2000
+      ]
+    },
+    {
+      "ref": "fr",
+      "template": "u2050.obj.WarFactory",
+      "owner": "a",
+      "pos": [
+        1100,
+        1100
+      ]
+    },
+    {
+      "ref": "fc",
+      "template": "u2050.obj.WarFactory",
+      "owner": "c",
+      "pos": [
+        800,
+        1400
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.obj.WarFactory",
+      "owner": "d",
+      "pos": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1100,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1000,
+      "player": "c",
+      "type": "setRally",
+      "objects": [
+        "fc"
+      ],
+      "to": [
+        800,
+        1900
+      ]
+    },
+    {
+      "tick": 2400,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "levy"
+      ],
+      "power": "u2050.Ability_LevyCapture",
+      "target": "fr"
+    }
+  ],
+  "run": {
+    "maxTicks": 5600
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Warden",
+      "min": 0,
+      "max": 0,
+      "atTick": 1700
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Partisan",
+      "min": 0,
+      "max": 0,
+      "atTick": 1700
+    },
+    {
+      "check": "templateCount",
+      "owner": "d",
+      "template": "u2050.Stalker",
+      "min": 0,
+      "max": 0,
+      "atTick": 1700
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Warden",
+      "min": 2,
+      "max": 2,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Dart",
+      "min": 1,
+      "max": 1,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Partisan",
+      "min": 4,
+      "max": 4,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Razor",
+      "min": 1,
+      "max": 1,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "d",
+      "template": "u2050.Stalker",
+      "min": 4,
+      "max": 4,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "d",
+      "template": "u2050.Ripper",
+      "min": 2,
+      "max": 2,
+      "atTick": 1900
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Hark",
+      "min": 0,
+      "max": 0,
+      "atTick": 3000
+    },
+    {
+      "check": "owner",
+      "ref": "fr",
+      "is": "a",
+      "atTick": 2800
+    },
+    {
+      "check": "owner",
+      "ref": "fr",
+      "is": "b",
+      "atTick": 3600
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Warden",
+      "min": 2,
+      "max": 2,
+      "atTick": 5000
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Partisan",
+      "min": 8,
+      "max": 8,
+      "atTick": 3700
+    },
+    {
+      "check": "templateCount",
+      "owner": "d",
+      "template": "u2050.Stalker",
+      "min": 8,
+      "max": 8,
+      "atTick": 3700
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Hark",
+      "min": 0,
+      "max": 0,
+      "atTick": 5000
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Hark",
+      "min": 0,
+      "max": 0,
+      "atTick": 5300
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Levy",
+      "min": 5,
+      "max": 5,
+      "atTick": 5300
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.Breaker",
+      "min": 1,
+      "max": 1,
+      "atTick": 5300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Dart",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c4f764cc",
+      "596f21fb",
+      "1865c0f9",
+      "cafaa884",
+      "011369da",
+      "c59e537f",
+      "2d296df9",
+      "de250586",
+      "b1cfdf4b",
+      "e07bffcf",
+      "58d013fb",
+      "f97dce87",
+      "ca8a2a5b",
+      "7cd403e4",
+      "c1c44944",
+      "c7425f34",
+      "9ccd57a1",
+      "0a7923fd",
+      "df23ddbc",
+      "8c1dad57",
+      "5030b752",
+      "c51c73a9",
+      "0f2cf2a0",
+      "5e9cc4eb",
+      "4e35bb5e",
+      "a90d5994",
+      "a740abc5",
+      "46ed68d6",
+      "a2e120ab",
+      "e8ccb03d",
+      "5b69ecde",
+      "324c2bbf",
+      "c8d36170",
+      "7251c17c",
+      "62aea135",
+      "9ac0ee1e",
+      "af2019e8",
+      "a45b11d1",
+      "8df97203",
+      "59fb4ac0",
+      "e7674a36",
+      "3ecfd1fb",
+      "bed1f398",
+      "d18e948b",
+      "8b7c262d",
+      "a89a9fb3",
+      "d1a380b6",
+      "68b2e3b8",
+      "5557864f",
+      "7037f905",
+      "f30216bc",
+      "c67a1a4d",
+      "e5729cc2",
+      "43143020",
+      "1c02a2a5",
+      "58adaf9b",
+      "f52cc144",
+      "9ceec4be",
+      "8ce05f07",
+      "fc06c9f0",
+      "c62b3c46",
+      "269b7fef",
+      "1242013c",
+      "2ae51d9d",
+      "49a85eab",
+      "f2f93f45",
+      "ca081d9d",
+      "f70318a3",
+      "fc2814b6",
+      "bf3daa6c",
+      "ce8f4c82",
+      "ddda0176",
+      "f7206222",
+      "9509a346",
+      "186283cc",
+      "d8e2b539",
+      "6ac40486",
+      "882c1565",
+      "643b4860",
+      "58c74b5d",
+      "ae4af3ff",
+      "337c3c66",
+      "cefe692a",
+      "f30887d5",
+      "ad19a2fa",
+      "fb14246b",
+      "21fbd560",
+      "c47c9528",
+      "fcec6926",
+      "a6909869",
+      "773bec0e",
+      "7e7ca37e",
+      "0486e762",
+      "f8981e5e",
+      "4a21427a",
+      "0975f216",
+      "5fc89d32",
+      "ca984687",
+      "16d1b5ee",
+      "500ec2a2",
+      "99a6e2ee",
+      "47b26efc",
+      "7f46fb3c",
+      "3ad1a52c",
+      "0dd93564",
+      "d7f08903",
+      "62f2a131",
+      "6e2e203e",
+      "4859e33e",
+      "b9f2ec1b",
+      "4c3f71f6",
+      "e368ce1a",
+      "221220d4",
+      "1453f1f6",
+      "6897e5da",
+      "89298e81",
+      "277fb63e",
+      "085de4bc",
+      "512d463c",
+      "3a02cfb2",
+      "bc63104e",
+      "bc988591",
+      "baadcc4a",
+      "46842837",
+      "31503eea",
+      "62aa03ff",
+      "a7e8e07b",
+      "66dd1b9b",
+      "d184cbe6",
+      "82f76f52",
+      "fec9e707",
+      "88755bf5",
+      "718c2377",
+      "3273819e",
+      "afa6f560",
+      "ca443da8",
+      "27bd2b51",
+      "1e3b020e",
+      "020e0e02",
+      "d84ec284",
+      "cbbab661",
+      "2165b6f2",
+      "0a0e8e5a",
+      "5fea34ab",
+      "6c1d8e52",
+      "f55a18f7",
+      "1796b319",
+      "509dfd77",
+      "2bd4d7dd",
+      "0eca560f",
+      "b490dd90",
+      "74e12b1a",
+      "aacc9996",
+      "a0727113",
+      "dd6ed175",
+      "9a601b17",
+      "0edf6ef9",
+      "fc28305b",
+      "b1645ded",
+      "5b167b9f",
+      "047be3b1",
+      "b9165ce1",
+      "377e4c5a",
+      "76532ac0",
+      "accffd8e",
+      "b265adf4",
+      "b5468872",
+      "f9cbf588",
+      "0eea1c66",
+      "e0f93e3f",
+      "f31b272f",
+      "afd30b17",
+      "0b488443",
+      "54adca21",
+      "bd23693d",
+      "1d6bee8a",
+      "6c3ee134",
+      "6936f2af",
+      "c0afb2cc",
+      "6a5a1a36",
+      "aefa482c",
+      "625fd8b2",
+      "2095e5b5",
+      "bfa83473",
+      "398bb8ed",
+      "bb094534"
+    ]
+  }
+}

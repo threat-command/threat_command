@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-b-battle-bus",
+  "description": "The Battle Bus on the real data. BASIS: 400 HP, second life 650; PercentDamageToPassengers 50 %, so each Rebel (120 HP) takes 60 from the throw; EmptyHulkDestructionDelay 1000 ms. A Crusader (60 damage a shot) kills it in the first life: the first lethal hit leaves 1 HP and starts the second life (650 HP, secondLife armour), two Rebels aboard take 60 each (a damaged event of that size).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bus",
+      "template": "zh.GLAVehicleBattleBus",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "p1",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        580,
+        600
+      ]
+    },
+    {
+      "ref": "p2",
+      "template": "zh.GLAInfantryRebel",
+      "owner": "gla",
+      "pos": [
+        570,
+        600
+      ]
+    },
+    {
+      "ref": "crusader",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        700,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "p1",
+        "p2"
+      ],
+      "target": "bus"
+    },
+    {
+      "tick": 150,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "crusader"
+      ],
+      "target": "bus"
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "p1",
+      "in": "bus",
+      "atTick": 140
+    },
+    {
+      "check": "contained",
+      "ref": "p2",
+      "in": "bus",
+      "atTick": 140
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "p1",
+        "amount": 60
+      },
+      "min": 1
+    },
+    {
+      "check": "setFlag",
+      "ref": "bus",
+      "set": "armor",
+      "flag": "secondLife",
+      "is": true
+    },
+    {
+      "check": "object",
+      "ref": "bus",
+      "field": "health",
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d6e95d2a",
+      "e023edac",
+      "3836637a",
+      "02f17ec8",
+      "89ab8912",
+      "8e1132cb",
+      "2ed000dd",
+      "7b778e67",
+      "e451ca6c",
+      "051fc296",
+      "75b74eac",
+      "158b0ca6",
+      "f03e3ab4",
+      "d411cd85",
+      "f050edff",
+      "8a5412fa",
+      "91e99665",
+      "04573a75",
+      "0b257abf",
+      "eea508d7",
+      "41ecd71e",
+      "3a1116c1",
+      "0cb43848",
+      "1d7df821",
+      "58722c08",
+      "cdf6d538",
+      "6f693501",
+      "f62ef23b",
+      "62b5ad5e",
+      "c50394fa",
+      "5baf7757",
+      "f14ff166",
+      "7a534902",
+      "8047c810",
+      "03cebdbc",
+      "c57d51cc",
+      "f93275b6",
+      "c37acf14",
+      "f824dffa",
+      "a839f51a"
+    ]
+  }
+}

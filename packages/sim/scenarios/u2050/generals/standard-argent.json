@@ -1,0 +1,397 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.standard-argent",
+  "description": "Standard Argent (S4): an Argent player with no general has power, an Ops Center, a Muster Point, a Foundry, a Flight Deck and $100,000. It is told to train every unit a general removes (Vigil, Longbow, Needle, Comet, Shade) and every unit a general adds (Talon, Stratos, Forward Relay, Rookery) and, with them, a Hush and a Cipher. It gets the five and the two, pays full price ($91,935 left: 1535 + 1350 + 670 + 1710 + 1800 + 700 + 300 spent) and is refused the four general units (four notInCommandSet). A Relay Pylon of its own has a Kiln Levy 100 away: it has no gun, so the Levy lives and the pylon never fires. Fails when a general's unit is on the Standard bar or a removed one is missing or dearer.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "mpA",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        300,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "pylon",
+      "template": "u2050.RelayPylon",
+      "owner": "a",
+      "pos": [
+        1500,
+        500
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1600,
+        500
+      ]
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Vigil",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Longbow",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Hush",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.ForwardRelay",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "mpA"
+      ],
+      "template": "u2050.Needle",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "mpA"
+      ],
+      "template": "u2050.Cipher",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Comet",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Shade",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Talon",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Stratos",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 4
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Vigil",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Longbow",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Needle",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Comet",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Shade",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Hush",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Cipher",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Talon",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Stratos",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ForwardRelay",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rookery",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 91934.5,
+      "max": 91935.5
+    },
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pylon"
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "744cbde1",
+      "993524f3",
+      "b5ad5294",
+      "80f806ac",
+      "e1c77990",
+      "f10c41fe",
+      "9b9aa2d0",
+      "a9803ddf",
+      "9fe483ca",
+      "a59023bc",
+      "ac0be36e",
+      "7c9e8a06",
+      "fb90d6e7",
+      "8d0b09e4",
+      "1d2d55a3",
+      "18d91993",
+      "9bc6de08",
+      "560ca5bf",
+      "18c302a8",
+      "3d0ae798",
+      "7d96ac7c",
+      "aaca8b6a",
+      "af163152",
+      "03efb530",
+      "6c1429d0",
+      "b8b62e1d",
+      "45ac5f85",
+      "3511e8fb",
+      "206e5eb0",
+      "d96a6463",
+      "4dc75d52",
+      "34a04865",
+      "90286aca",
+      "29ccb365",
+      "101836eb",
+      "b1958d05",
+      "3ff5f1bf",
+      "831f5353",
+      "d5b06dd8",
+      "49f64973",
+      "a0aaafd8",
+      "5adbb4c6",
+      "a2b4bdab",
+      "bb47d9cb",
+      "6b657798",
+      "6c61cc39",
+      "30efd6cc",
+      "394151b2",
+      "04e55374",
+      "3b7cb6f4"
+    ]
+  }
+}

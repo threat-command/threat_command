@@ -1,0 +1,301 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.hack.cash-10",
+  "description": "P4: ten hackers, a cash hack: 10 s (300 ticks) at 1.5 percent of the target's money per second takes 15 percent of 10000 = 1500, paid to the hacker. The hack uplink is owned from the start (the purchase has its own scenarios: unlock-*). hackEnded follows on the tick of the take (a cash hack has no outage). hackEnded follows on the tick of the take (a cash hack has no outage).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_MeshUplink"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        360
+      ]
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        360
+      ]
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        360
+      ]
+    },
+    {
+      "ref": "h4",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        360
+      ]
+    },
+    {
+      "ref": "h5",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        360
+      ]
+    },
+    {
+      "ref": "h6",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        440,
+        372
+      ]
+    },
+    {
+      "ref": "h7",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        452,
+        372
+      ]
+    },
+    {
+      "ref": "h8",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        464,
+        372
+      ]
+    },
+    {
+      "ref": "h9",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        476,
+        372
+      ]
+    },
+    {
+      "ref": "h10",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        488,
+        372
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        400
+      ]
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        1200,
+        500
+      ]
+    },
+    {
+      "ref": "sy",
+      "template": "u2050.SupplyYard",
+      "owner": "b",
+      "pos": [
+        1200,
+        600
+      ]
+    },
+    {
+      "ref": "ap",
+      "template": "u2050.AssemblyPlant",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "rt",
+      "template": "u2050.RotaryTurret",
+      "owner": "b",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        1400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "h7",
+        "h8",
+        "h9",
+        "h10"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_MeshHack",
+      "targetPlayer": "b",
+      "category": "cash"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "b",
+      "is": 10000,
+      "atTick": 299
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 8500,
+      "atTick": 305
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 1500,
+      "atTick": 305
+    },
+    {
+      "check": "event",
+      "type": "hackIncoming",
+      "count": 1,
+      "where": {
+        "category": "cash",
+        "durationTicks": 300
+      }
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "hackEnded",
+      "count": 1,
+      "where": {
+        "category": "cash",
+        "target": 2,
+        "by": 1
+      },
+      "minTick": 300,
+      "maxTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "402a8dbf",
+      "ac3f9af0",
+      "c0dceb76",
+      "e6d5bb8d",
+      "8e0cce04",
+      "68b8e3df",
+      "27ab6935",
+      "249336af",
+      "dee3661d",
+      "84fcde18",
+      "c21030c9",
+      "5713b9db",
+      "3c4f50c9",
+      "f2427a67",
+      "cde447d8",
+      "a572cc5d",
+      "0b17d6ba",
+      "21e40987",
+      "8a401c5f",
+      "2d4fa26f"
+    ]
+  }
+}

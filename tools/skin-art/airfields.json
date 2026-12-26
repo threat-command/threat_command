@@ -1,0 +1,29 @@
+{
+  "schema": "gen.airfield-art/0",
+  "about": "The pads, runway marks and named points bl_airfield.py paints onto the cut-down 2050 airfields, in the MODEL frame and model units (x along the length, z across it, the deck height above the model's origin), the frame tools/content/airfield-decks.json uses. The models are built at art scale 1 (model unit = world unit). `deck` is read off the built Tripo model's deck top (bl_deckcheck.py); `pads` are PAD01..PAD04 in slot order (slots 0 and 1 on runway 0); `padRadius` is the clear circle; `runways` start and end (take-off towards +x); `stripHalfWidth` paints edge lines and threshold bars for a strip (0: none); `paintRunways` false leaves the take-off lanes unpainted (a pad field); `plate` makes each pad a solid plate whose top is the deck (filled with `fill`, a skirt down to `bottom`), for a model whose own pad discs are raised, off-grid or off-round, so the generator's discs sit hidden inside the plates and the marks sit exactly on the pad points.",
+  "objects": {
+    "u2050.FlightDeck": {
+      "slug": "flight-deck",
+      "deck": 32.8,
+      "padRadius": 20,
+      "pads": [[-21, -15], [19, -15], [-21, 25], [19, 25]],
+      "runways": [[[-40, 3.5], [38, 3.5]], [[-40, 6.5], [38, 6.5]]],
+      "stripHalfWidth": 0,
+      "paintRunways": false,
+      "plate": { "bottom": 31.1, "fill": [0.16, 0.17, 0.19] },
+      "paint": { "style": "argent", "ring": [0.92, 0.93, 0.94], "accent": [0.15, 0.85, 0.95], "trim": [1.0, 0.52, 0.10], "light": [0.25, 0.9, 1.0] }
+    },
+    "u2050.Airstrip": {
+      "slug": "airstrip",
+      "deck": 14.73,
+      "padRadius": 20,
+      "pads": [[-11, -19.5], [29, -19.5], [-11, 20.5], [29, 20.5]],
+      "runways": [[[-36.5, -1], [53, -1]], [[-36.5, 2], [53, 2]]],
+      "stripHalfWidth": 0,
+      "paintRunways": false,
+      "markRadius": 15,
+      "plate": { "bottom": 14.22, "fill": [0.13, 0.13, 0.14] },
+      "paint": { "style": "kiln", "ring": [0.96, 0.74, 0.08], "dark": [0.07, 0.07, 0.07], "trim": [0.92, 0.42, 0.08], "line": [0.9, 0.89, 0.84], "light": [1.0, 0.28, 0.08] }
+    }
+  }
+}

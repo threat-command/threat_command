@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.ui-schemes/0: control bar and shell menu schemes of the skin pack",
+  "type": "object",
+  "required": [
+    "schema",
+    "schemes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.ui-schemes/0"
+    },
+    "schemes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "side",
+          "creationRes",
+          "images",
+          "colors",
+          "buttons",
+          "rects",
+          "parts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "controlBar",
+              "shellMenu"
+            ]
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creationRes": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "integer",
+                "minimum": 1
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "image"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "queueButton",
+                    "rightHud",
+                    "genBarIn",
+                    "genBarOn",
+                    "expBarForeground",
+                    "genArrow",
+                    "commandMarker",
+                    "powerPurchase",
+                    "toggleUpIn",
+                    "toggleUpOn",
+                    "toggleUpPushed",
+                    "toggleDownIn",
+                    "toggleDownOn",
+                    "toggleDownPushed"
+                  ]
+                },
+                "image": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "rgba"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "commandBarBorder",
+                    "buildUpClock",
+                    "buttonBorderBuild",
+                    "buttonBorderAction",
+                    "buttonBorderUpgrade",
+                    "buttonBorderSystem"
+                  ]
+                },
+                "rgba": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "button",
+                "enabled",
+                "highlighted",
+                "pushed",
+                "disabled"
+              ],
+              "properties": {
+                "button": {
+                  "enum": [
+                    "options",
+                    "idleWorker",
+                    "buddy",
+                    "beacon",
+                    "general",
+                    "uAttack",
+                    "minMax"
+                  ]
+                },
+                "enabled": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "highlighted": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pushed": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "disabled": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "rects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "rect"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "minMax",
+                    "general",
+                    "uAttack",
+                    "options",
+                    "worker",
+                    "chat",
+                    "beacon",
+                    "powerBar",
+                    "money"
+                  ]
+                },
+                "rect": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "image",
+                "position",
+                "size",
+                "layer"
+              ],
+              "properties": {
+                "image": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "position": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "size": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "layer": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

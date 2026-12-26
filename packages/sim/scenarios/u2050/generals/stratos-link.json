@@ -1,0 +1,202 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.generals.stratos-link",
+  "description": "Skyward U1: the Stratos carries the Mesh away from the base. The Command Hub is 1,100 away at (200,200), so a Longbow beside the Stratos at (1200,800) is in no ground node's reach. Exactly as in mesh/longbow-leaves-mesh, the Longbow at (1200,920) fires at a Depot 520 away (range 400, 500 with the Mesh) from where it stands (its first shot is at tick 10, before it could walk 20 units, and it never leaves its spot until tick 600). At tick 200 the Stratos flies off to (1200,200) and the Longbow is told to stop; from tick 201 to 599 it fires no shot (the link left with the Stratos: 520 is beyond its plain range). At tick 600 it is ordered at the Depot again and must drive in (travel of at least 20) before its first shot. Fails when the Stratos projects no Mesh (the Longbow never fires from where it stands), or when the link outlasts the Stratos.",
+  "seed": 63,
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "stratos",
+      "template": "u2050.Stratos",
+      "owner": "a",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "ref": "longbow",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        1200,
+        920
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1720,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "stratos"
+      ],
+      "to": [
+        1200,
+        200
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "stop",
+      "objects": [
+        "longbow"
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 0,
+      "maxTick": 30,
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 201,
+      "maxTick": 599,
+      "count": 0
+    },
+    {
+      "check": "position",
+      "ref": "stratos",
+      "near": [
+        1200,
+        200
+      ],
+      "within": 40
+    },
+    {
+      "check": "travel",
+      "ref": "longbow",
+      "fromTick": 600,
+      "atLeast": 20
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 600,
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "09e120b5",
+      "0d64ead5",
+      "200f93ba",
+      "cb07cfde",
+      "2aaab92b",
+      "afc55230",
+      "484b5a20",
+      "2b67bcd5",
+      "804c558d",
+      "562ab724",
+      "ecc702d6",
+      "c94f5489",
+      "8c920ac6",
+      "4f07b7a8",
+      "c0c789c3",
+      "dbf98e6f",
+      "61a552cd",
+      "5e28a440",
+      "66640048",
+      "4081cb5a",
+      "675e522f",
+      "2f28c3f9",
+      "2fe949f7",
+      "b6a4316d",
+      "65a5e43c",
+      "954a3774",
+      "74da8a5e",
+      "af1230b4",
+      "d4075415",
+      "632a674d"
+    ]
+  }
+}

@@ -1,0 +1,1057 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.object-fx/0: the FX bindings of objects, weapons and object creation lists",
+  "type": "object",
+  "required": [
+    "schema",
+    "weapons",
+    "objects",
+    "debris"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.object-fx/0"
+    },
+    "weapons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "weapon",
+          "fireFx",
+          "projectileDetonationFx",
+          "projectileExhaust",
+          "projectile",
+          "weaponSpeed",
+          "damageRadius"
+        ],
+        "properties": {
+          "weapon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fireFx": {
+            "type": "object",
+            "required": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ],
+            "properties": {
+              "regular": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "veteran": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "elite": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "heroic": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "projectileDetonationFx": {
+            "type": "object",
+            "required": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ],
+            "properties": {
+              "regular": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "veteran": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "elite": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "heroic": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "projectileExhaust": {
+            "type": "object",
+            "required": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ],
+            "properties": {
+              "regular": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "veteran": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "elite": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "heroic": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "projectile": {
+            "type": "boolean"
+          },
+          "weaponSpeed": {
+            "type": "number"
+          },
+          "damageRadius": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object",
+          "die",
+          "transitions",
+          "bones",
+          "fireBones",
+          "particleDraws",
+          "slowDeath",
+          "damageFx",
+          "animatedParticleBones",
+          "sway",
+          "laser"
+        ],
+        "properties": {
+          "object": {
+            "type": "string",
+            "minLength": 1
+          },
+          "die": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "fx",
+                "deathTypes",
+                "veterancyLevels",
+                "exemptStatus",
+                "requiredStatus",
+                "orientToObject"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fx": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deathTypes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "veterancyLevels": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "regular",
+                      "veteran",
+                      "elite",
+                      "heroic"
+                    ]
+                  }
+                },
+                "exemptStatus": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "requiredStatus": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "orientToObject": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "damageFxTypes",
+                "damageParticleTypes",
+                "effects"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "damageFxTypes": {
+                  "type": "object",
+                  "required": [
+                    "all",
+                    "include",
+                    "exclude"
+                  ],
+                  "properties": {
+                    "all": {
+                      "type": "boolean"
+                    },
+                    "include": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "damageParticleTypes": {
+                  "type": "object",
+                  "required": [
+                    "all",
+                    "include",
+                    "exclude"
+                  ],
+                  "properties": {
+                    "all": {
+                      "type": "boolean"
+                    },
+                    "include": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "state",
+                      "kind",
+                      "index",
+                      "name",
+                      "at"
+                    ],
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "pristine",
+                          "damaged",
+                          "reallyDamaged",
+                          "rubble"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "particles",
+                          "fx",
+                          "ocl"
+                        ]
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "at": {
+                        "type": "object",
+                        "required": [
+                          "bone",
+                          "randomBone",
+                          "loc"
+                        ],
+                        "properties": {
+                          "bone": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "randomBone": {
+                            "type": "boolean"
+                          },
+                          "loc": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "prefixItems": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ],
+                                "items": false,
+                                "minItems": 3,
+                                "maxItems": 3
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "bones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "type",
+                "damageFxTypes",
+                "damageParticleTypes",
+                "effects"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "enum": [
+                    "update",
+                    "damage"
+                  ]
+                },
+                "damageFxTypes": {
+                  "type": "object",
+                  "required": [
+                    "all",
+                    "include",
+                    "exclude"
+                  ],
+                  "properties": {
+                    "all": {
+                      "type": "boolean"
+                    },
+                    "include": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "damageParticleTypes": {
+                  "type": "object",
+                  "required": [
+                    "all",
+                    "include",
+                    "exclude"
+                  ],
+                  "properties": {
+                    "all": {
+                      "type": "boolean"
+                    },
+                    "include": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "state",
+                      "kind",
+                      "index",
+                      "name",
+                      "bone",
+                      "onlyOnce",
+                      "delayTicks"
+                    ],
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "pristine",
+                          "damaged",
+                          "reallyDamaged",
+                          "rubble"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "particles",
+                          "fx",
+                          "ocl"
+                        ]
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "bone": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "onlyOnce": {
+                        "type": "boolean"
+                      },
+                      "delayTicks": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "fireBones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "slot",
+                "bone"
+              ],
+              "properties": {
+                "slot": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary"
+                  ]
+                },
+                "bone": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "particleDraws": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "module",
+                "ignoreConditions",
+                "defaultState",
+                "states"
+              ],
+              "properties": {
+                "module": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ignoreConditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "defaultState": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "states": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "conditions",
+                      "bones"
+                    ],
+                    "properties": {
+                      "conditions": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      },
+                      "bones": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "bone",
+                            "system"
+                          ],
+                          "properties": {
+                            "bone": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "system": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "slowDeath": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "type",
+                "deathTypes",
+                "veterancyLevels",
+                "exemptStatus",
+                "requiredStatus",
+                "probability",
+                "overkillBonusPerPercent",
+                "destructionDelayTicks",
+                "destructionDelayVarianceTicks",
+                "initial",
+                "midpoint",
+                "final"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "deathTypes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "veterancyLevels": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "regular",
+                      "veteran",
+                      "elite",
+                      "heroic"
+                    ]
+                  }
+                },
+                "exemptStatus": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "requiredStatus": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "probability": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "overkillBonusPerPercent": {
+                  "type": "number"
+                },
+                "destructionDelayTicks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "destructionDelayVarianceTicks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "initial": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "midpoint": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "final": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "damageFx": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "conditions",
+                "template"
+              ],
+              "properties": {
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "template": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "animatedParticleBones": {
+            "type": "boolean"
+          },
+          "sway": {
+            "type": "boolean"
+          },
+          "laser": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "muzzleSystem",
+                  "targetSystem",
+                  "punchThroughScalar"
+                ],
+                "properties": {
+                  "muzzleSystem": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "targetSystem": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "punchThroughScalar": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "debris": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ocl",
+          "nuggets"
+        ],
+        "properties": {
+          "ocl": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nuggets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "models",
+                "count",
+                "mass",
+                "disposition",
+                "dispositionIntensity",
+                "offset",
+                "minForceMagnitude",
+                "maxForceMagnitude",
+                "minForcePitch",
+                "maxForcePitch",
+                "spinRate",
+                "yawRate",
+                "rollRate",
+                "pitchRate",
+                "minLifetime",
+                "maxLifetime",
+                "fadeIn",
+                "fadeOut",
+                "fadeTicks",
+                "bounciness",
+                "friction",
+                "particleSystem",
+                "finalFx",
+                "bounceSound",
+                "shadow"
+              ],
+              "properties": {
+                "models": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mass": {
+                  "type": "number"
+                },
+                "disposition": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "likeExisting",
+                      "onGroundAligned",
+                      "sendItFlying",
+                      "sendItUp",
+                      "sendItOut",
+                      "randomForce",
+                      "floating",
+                      "inheritVelocity",
+                      "whirling"
+                    ]
+                  }
+                },
+                "dispositionIntensity": {
+                  "type": "number"
+                },
+                "offset": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "minForceMagnitude": {
+                  "type": "number"
+                },
+                "maxForceMagnitude": {
+                  "type": "number"
+                },
+                "minForcePitch": {
+                  "type": "number"
+                },
+                "maxForcePitch": {
+                  "type": "number"
+                },
+                "spinRate": {
+                  "type": "number"
+                },
+                "yawRate": {
+                  "type": "number"
+                },
+                "rollRate": {
+                  "type": "number"
+                },
+                "pitchRate": {
+                  "type": "number"
+                },
+                "minLifetime": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maxLifetime": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fadeIn": {
+                  "type": "boolean"
+                },
+                "fadeOut": {
+                  "type": "boolean"
+                },
+                "fadeTicks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bounciness": {
+                  "type": "number"
+                },
+                "friction": {
+                  "type": "number"
+                },
+                "particleSystem": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finalFx": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "bounceSound": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "shadow": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

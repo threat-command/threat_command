@@ -1,0 +1,117 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.argent.nanite-cloud-fusion-plant",
+  "description": "Argent's Nanite Cloud (u2050.DroneCloudSwarm, placed so the run does not wait out the reload) is held still over a Kiln Fusion Plant (650 hit points, 40 east of the cloud) and a Kiln Command Bunker (2,600 hit points, 40 south). It does 37.5 unresistable damage every 15 ticks (75 a second) to each enemy within 225 of it for its 20 seconds (600 ticks). The plant takes 18 hits (675) and is destroyed by tick 255; the bunker takes 40 hits (1,500) and ends at 1,100. The cloud is gone by tick 600. Fails on main's numbers (7.5 every 15 ticks, radius 150): the plant ends alive at 650 - 300 = 350 (check 'alive plantIn'), and the bunker at 2,300.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cloud",
+      "template": "u2050.DroneCloudSwarm",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "plantIn",
+      "template": "u2050.FusionPlant",
+      "owner": "b",
+      "pos": [
+        640,
+        600
+      ]
+    },
+    {
+      "ref": "bunkerIn",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        600,
+        640
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "plantIn",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "bunkerIn",
+      "min": 1099.99,
+      "max": 1100.01
+    },
+    {
+      "check": "alive",
+      "ref": "cloud",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7a7be1d6",
+      "59cd1175",
+      "a43a4630",
+      "5674c898",
+      "cf73eab0",
+      "2119fbc1",
+      "6a1bd99d",
+      "48e2cf75",
+      "073bf0d0",
+      "a225fbeb",
+      "4e6f2493",
+      "ff532b1f",
+      "3a54cb0c",
+      "f0d5c65e",
+      "e128e1ba",
+      "23752923",
+      "218642d6",
+      "63dc390b",
+      "8780e20a",
+      "d01a2d0a",
+      "676675ab",
+      "d03a4620",
+      "32ac2b1d"
+    ]
+  }
+}

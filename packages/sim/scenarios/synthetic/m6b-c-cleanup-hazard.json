@@ -1,0 +1,94 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-cleanup-hazard",
+  "description": "A cleanup unit (fxc.Hazmat: CleanupHazard ScanRange 100, hazard-cleanup gun range 40, 20 per shot every 500 ms) has a toxin pool (60 health, kind cleanupHazard) 80 away. BASIS (CleanupHazardUpdate.cpp:131-293): the scan at tick 1 finds the pool, the unit walks into range and shoots it three times; the pool is gone and the unit is unharmed.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "man",
+      "template": "fxc.Hazmat",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "toxin",
+      "template": "fxc.Toxin",
+      "owner": "china",
+      "pos": [
+        480,
+        400
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "toxin",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "man",
+      "field": "health",
+      "is": 100,
+      "atTick": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0cf5bd07",
+      "f5ab9c2e",
+      "05f1d65b",
+      "b76d6df9",
+      "90e5ce0b",
+      "6fbe7204",
+      "660e85e2",
+      "2d38bb2d",
+      "b8a4d776",
+      "9cdb2c10",
+      "6aa90422",
+      "68f8f0bc",
+      "d699f85e"
+    ]
+  }
+}

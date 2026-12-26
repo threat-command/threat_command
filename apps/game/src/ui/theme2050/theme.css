@@ -1,0 +1,176 @@
+/*
+  The 2050 game's theme (WP-4F): the one file of custom properties behind everything the 2050 shell (main menu, skirmish setup, load, score, options, credits, the Escape menu)
+  and the in-game bar draw. shell.css and hud.css hold structure only and refer to these.
+
+  The look is the front-end design of docs/skins/2050/ui (design-notes.md, mockups.html), which solar.io reviewed: "graphite plates on the render floor". The ground and plates are
+  tuned to the charcoal studio backdrop every 2050 render sits on, so the art lives inside the interface; panels are matte plates parted by hairlines; one accent, signal
+  orange, the team paint every faction already wears, marks the primary action, the current choice and keyboard focus; each faction's own light (Argent cyan, Kiln yellow,
+  Fray green) appears only as small lamps and edges, never as fills. One face, Archivo, carries the whole hierarchy through its width axis.
+
+  The colours, type and spacing are the map editor's own properties (`--ed-*`, editor/ui/theme.css). This file gives them their 2050 values on `html[data-game-theme="u2050"]`,
+  which every page of the 2050 game sets, so the editor running inside the 2050 game wears the same theme and the shell and the editor are one family. The editor's Paper
+  choice still wins: it is a person's choice. What the editor has no use for is added below it: the width settings of the face, the screen unit, the bar's sizes and the
+  faction lamps.
+*/
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  /* SIL Open Font License 1.1 (fonts/OFL.txt), the Latin subset, self-hosted: the page fetches nothing from another origin */
+  src: url('./fonts/archivo-latin.woff2') format('woff2');
+}
+
+:root[data-game-theme="u2050"]:not([data-ed-theme]) {
+  color-scheme: dark;
+  /* ground and plates: neutral graphite matching the render backdrops (#16171b to #252429) */
+  --ed-bg: #131417;
+  --ed-panel: #1a1b1e;
+  --ed-panel-2: #212226;
+  --ed-panel-3: #2a2b30;
+  --ed-line: #2f3136;
+  --ed-line-2: #46484e;
+  /* ink: warm off-white, so the dark theme is not cold */
+  --ed-ink: #eceae4;
+  --ed-ink-2: #b6b2a9;
+  --ed-ink-3: #958f86;
+  /* the one accent: signal orange */
+  --ed-accent: #ff8a1f;
+  --ed-accent-ink: #1c1005;
+  --ed-accent-soft: rgba(255, 138, 31, 0.12);
+  --ed-accent-line: rgba(255, 138, 31, 0.55);
+  /* status, only where it means something */
+  --ed-ok: #7fc683;
+  --ed-warn: #e9b24c;
+  --ed-err: #f06f55;
+  --ed-ok-soft: rgba(127, 198, 131, 0.12);
+  --ed-warn-soft: rgba(233, 178, 76, 0.12);
+  --ed-err-soft: rgba(240, 111, 85, 0.12);
+  --ed-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --ed-scrim: rgba(10, 11, 12, 0.66);
+  --ed-focus: #ff8a1f;
+  --ed-canvas-surround: #0d0e10;
+  --ed-font: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ed-radius: 2px;
+  --ed-radius-sm: 2px;
+}
+
+:root {
+  /* the hover border, the well under maps and cameos, and the signal's hover tone */
+  --sh-rule-3: #5d6067;
+  --sh-well: #0d0e10;
+  --sh-accent-hi: #ffa24d;
+  /* the signal's flash: a line that just answered a key starts at this tint and settles to --ed-accent-soft */
+  --sh-accent-flash: rgba(255, 138, 31, 0.32);
+  /* the face's width settings (Archivo's width axis): hero titles, display titles, labels and buttons */
+  --sh-stretch-hero: 62.5%;
+  --sh-stretch-display: 70%;
+  --sh-stretch-label: 87.5%;
+
+  /*
+    One screen unit: a CSS pixel on a 1920 x 1080 screen, two on a 3840 x 2160 one, scaled by the smaller of width and height so a 21:9 screen (2560 x 1080) keeps the 1080p sizes
+    and gains width. Every size of the shell and the bar is a multiple of it. The options' Interface size multiplies it (`--sh-ui-scale`).
+  */
+  --sh-u: calc(clamp(0.75px, min(100vw / 1920, 100vh / 1080), 2.4px) * var(--sh-ui-scale, 1));
+
+  /* the face for canvases and figures (a canvas takes a family, not the width settings) */
+  --sh-font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --sh-font-figures: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+  /*
+    The in-game bar (the mockup's 222 px at 1080p): three plates (radar, selection, commands) in an outer padding; a command button's side follows from the bar's height, so the
+    queue row and the 7 x 2 grid always fit: (bar - outer padding - plate padding - plate border - queue - two gaps) / 2.
+  */
+  --hud-h: calc(var(--sh-u) * 226);
+  --hud-pad: calc(var(--sh-u) * 8);
+  --hud-inner: calc(var(--sh-u) * 8);
+  --hud-gap: calc(var(--sh-u) * 6);
+  --hud-queue: calc(var(--sh-u) * 36);
+  --hud-tile: calc((var(--hud-h) - var(--hud-pad) * 2 - var(--hud-inner) * 2 - 2px - var(--hud-queue) - var(--hud-gap) * 2) / 2);
+  --hud-well: calc(var(--hud-h) - var(--hud-pad) * 2 - var(--hud-inner) * 2 - 2px);
+  /* the economy plate (cash, power used and its meter) between the selection and the commands */
+  --hud-econ: calc(var(--sh-u) * 176);
+
+  /*
+    The left edge over the field: the power column stands on the bar there (hud.css `.pw-shortcuts`), and the panel of a mission or a challenge hangs from the top
+    (challenges/challenges.css). Both grow, so they meet: --sh-side-left is where the panel starts, and hud.css moves it past the column while the column is up.
+  */
+  --sh-power-left: calc(var(--sh-u) * 12);
+  --sh-power-w: 84px;
+  --sh-side-left: calc(var(--sh-u) * 16);
+  /*
+    Separation (solar.io, 2026-10-21): the plates (--ed-panel) sit on a ground darker than the page's, with a hairline edge all round and a lighter top edge; rules part the pieces
+    inside a plate. Against the plate: edge 2.0:1, top edge 2.7:1, rule 1.6:1 (the old edge, --ed-line, was 1.3:1 and read as no edge at all).
+  */
+  --hud-ground: #0e0f11;
+  --hud-edge: #4a4c53;
+  --hud-edge-top: #5d6067;
+  --hud-rule: #3a3c42;
+
+  /* the eight player colours of the setup (skirmishSetup.ts PLAYER_COLORS), unchanged */
+  --sh-player-0: #ffc21f;
+  --sh-player-1: #e0382c;
+  --sh-player-2: #2f6de0;
+  --sh-player-3: #2fb34c;
+  --sh-player-4: #f08a22;
+  --sh-player-5: #29c4d6;
+  --sh-player-6: #8a45c8;
+  --sh-player-7: #ec6fb1;
+
+  /* faction lamps: small lamps and edges only, never fills (design-notes.md "Per-faction accents") */
+  --fa-argent: #6fd3ec;
+  --fa-kiln: #f2c443;
+  --fa-fray: #a9d05e;
+  --fa-null-directive: #e2463c;
+  --fa-random: #b6b2a9;
+  /* the bar's band per faction: Argent's light ceramic edge, Kiln's yellow and graphite hazard stripe, Fray's rust and sand weld seams */
+  --fa-argent-band: linear-gradient(#e4e8ec, #a5afb8);
+  --fa-kiln-band: repeating-linear-gradient(-45deg, #d7aa35 0 9px, #23241f 9px 18px);
+  --fa-fray-band: linear-gradient(90deg, #6c4a30, #8d6b45 22%, #5d4330 41%, #9a7b52 63%, #6a4b31 82%, #8a6a46);
+  /* Null Directive: blued gunmetal plate (the art's #50616d to #2a343e) with a thin crimson optic line (#ff1f2a) and a soot-dark edge */
+  --fa-null-directive-band: linear-gradient(#50616d, #2a343e 68%, #e2243a 68% 76%, #11191d 76%);
+
+  /* the outcome of a game */
+  --sh-victory: #f2c443;
+  --sh-defeat: #f06f55;
+
+  /* motion: 150 ms hovers, a slow crossfade */
+  --sh-fast: 150ms;
+  --sh-slow: 1100ms;
+  --sh-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* the faction a part of the page belongs to: `data-faction` on any element sets `--faction` (its lamp) and `--band` for it and everything inside */
+[data-faction="argent"] { --faction: var(--fa-argent); --band: var(--fa-argent-band); }
+[data-faction="kiln"] { --faction: var(--fa-kiln); --band: var(--fa-kiln-band); }
+[data-faction="fray"] { --faction: var(--fa-fray); --band: var(--fa-fray-band); }
+[data-faction="null-directive"] { --faction: var(--fa-null-directive); --band: var(--fa-null-directive-band); }
+[data-faction="random"] { --faction: var(--fa-random); --band: linear-gradient(var(--ed-line-2), var(--ed-line)); }
+
+/*
+  While a shell screen is up the editor's sizes follow the screen unit, so the editor's controls the shell borrows (buttons, segmented choices, sliders, switches, menus) keep
+  their 1080p proportions on a 4K screen. The editor itself never runs with a shell screen up, so its own sizes are untouched.
+*/
+:root[data-shell] {
+  --ed-fs-xs: max(12px, calc(var(--sh-u) * 12));
+  --ed-fs-sm: max(12px, calc(var(--sh-u) * 13));
+  --ed-fs: max(13px, calc(var(--sh-u) * 14));
+  --ed-fs-md: max(14px, calc(var(--sh-u) * 16));
+  --ed-fs-lg: max(16px, calc(var(--sh-u) * 20));
+  --ed-fs-xl: max(20px, calc(var(--sh-u) * 28));
+  --ed-fs-2xl: max(26px, calc(var(--sh-u) * 40));
+  --ed-s1: calc(var(--sh-u) * 4);
+  --ed-s2: calc(var(--sh-u) * 8);
+  --ed-s3: calc(var(--sh-u) * 12);
+  --ed-s4: calc(var(--sh-u) * 16);
+  --ed-s5: calc(var(--sh-u) * 24);
+  --ed-s6: calc(var(--sh-u) * 32);
+  --ed-s8: calc(var(--sh-u) * 48);
+  --ed-control-h: max(30px, calc(var(--sh-u) * 36));
+  --ed-hit: max(32px, calc(var(--sh-u) * 40));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --sh-fast: 1ms; --sh-slow: 1ms; }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-cash-hack",
+  "description": "fxa.HackCenter (power.cashHack: MoneyAmount 1000, 2000 with fxa.SciHack2, 4000 with fxa.SciHack3) fired at an enemy bank at tick 100 (its 90-tick countdown has run). The player starts with 100 money and fxa.SciHack2: EA's findAmountToSteal takes the first listed level it holds (the INI lists the highest first), 2000; the victim has 5,000. INDEPENDENT BASIS: CashHackSpecialPower.cpp withdraw(min(amount, victim cash)) from the target player, deposit to the caster: the thief has 100 + 2,000 = 2,100, the victim 3,000. A second use at tick 150 is refused (not ready: 90 ticks to reload).",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "rank": 3,
+      "sciences": [
+        "fxa.SciHack2"
+      ],
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hack",
+      "template": "fxa.HackCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "bank",
+      "template": "fxa.Bank",
+      "owner": "china",
+      "pos": [
+        600,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "hack"
+      ],
+      "power": "fxa.PowerCashHack",
+      "target": "bank"
+    },
+    {
+      "tick": 150,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "hack"
+      ],
+      "power": "fxa.PowerCashHack",
+      "target": "bank"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 100,
+      "atTick": 99
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 2100,
+      "atTick": 101
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 3000,
+      "atTick": 101
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 2100
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "dc2f6a0d",
+      "6d6b5a6f",
+      "1e9e3eb1",
+      "eb2f8e4d",
+      "f654633f",
+      "89dd7259"
+    ]
+  }
+}

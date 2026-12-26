@@ -1,0 +1,131 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-range-overlay",
+  "description": "An overlay multiplies fx.PatriotGun range by 1.15 (200 to 230) before the content is compiled. BASIS (fixture values, typed by hand, EA's idle mood check): the Patriot (a structure) is powered by the plant and cannot move; an idle unit picks a target by the distance between centres within its weapon's reach, which is range less the 2.5 undersize (AIUpdate WITHIN_ATTACK_RANGE; Weapon.cpp:461): fx.PatriotGun has range 200, so 197.5. The target tank stands 215 away: beyond 197.5, inside 230 - 2.5 = 227.5 (range x 1.15), and the shot itself is in range once chosen (the gap between the bounding circles is 215 - 35.355 - 18.028 = 161.6). The map is revealed so that sight (200) is not what is tested. With range 230 the target is in reach: the Patriot fires one shot per 15 ticks at 30 damage (armorPiercing against the tank's armour, 100 percent), and the 400 HP tank dies on the 14th shot (13 x 30 = 390 < 400), 14 x 15 = 210 ticks after the first, well inside the 300-tick run. Run without its overlay this file gives the base twin's hashes.",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pat",
+      "template": "fx.Patriot",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fx.Tank",
+      "owner": "china",
+      "pos": [
+        615,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "debug.reveal",
+      "toPlayer": "usa"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7ecc594d",
+      "0b2093ae",
+      "d19dc266",
+      "3258e7de",
+      "258662f5",
+      "6251eebc",
+      "a2c95b7c",
+      "8d5d860c",
+      "9a3530bb",
+      "01febe2f"
+    ]
+  },
+  "overlays": [
+    {
+      "schema": "gen.overlay/1",
+      "id": "m7-range-patriot",
+      "label": "Longer fx.PatriotGun",
+      "targets": {
+        "pack": "fixture:base",
+        "schema": "^3"
+      },
+      "patches": [
+        {
+          "op": "mul",
+          "kind": "weapons",
+          "entry": "fx.PatriotGun",
+          "path": "range",
+          "value": 1.15
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "pat"
+      },
+      "count": 14
+    },
+    {
+      "check": "alive",
+      "ref": "foe",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "count": 1
+    }
+  ]
+}

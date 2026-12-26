@@ -1,0 +1,134 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.needle-pierce",
+  "description": "FI-6a-4 proof (the Needle's pierce): an Argent Needle is ordered to shoot the first of four Kiln Levies standing in a line 22 apart, 200 away. One rail round kills the first three (the rail pierces up to 3 infantry in a line, the victim included) and the fourth, 66 behind the first, lives. Fails when the Needle has no pierce: only the first dies.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 31,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "n",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "l1",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        300,
+        500
+      ]
+    },
+    {
+      "ref": "l2",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        322,
+        500
+      ]
+    },
+    {
+      "ref": "l3",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        344,
+        500
+      ]
+    },
+    {
+      "ref": "l4",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        366,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "n"
+      ],
+      "target": "l1"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "l1",
+      "is": false,
+      "atTick": 100
+    },
+    {
+      "check": "alive",
+      "ref": "l2",
+      "is": false,
+      "atTick": 100
+    },
+    {
+      "check": "alive",
+      "ref": "l3",
+      "is": false,
+      "atTick": 100
+    },
+    {
+      "check": "alive",
+      "ref": "l4",
+      "is": true,
+      "atTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9be72012",
+      "01bffd27",
+      "01a79966",
+      "6d884376"
+    ]
+  }
+}

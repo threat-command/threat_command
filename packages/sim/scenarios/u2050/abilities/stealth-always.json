@@ -1,0 +1,101 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.stealth-always",
+  "description": "Phase C proof ('stealth always'): the Fray Snare Post's line 'Stealthed', mapped by assignments.json (the Snare Post is hidden until FI-6; it is the only unit with a stealth-always line since the Glitch was removed). A Snare Post stands idle at (400, 300) and a lone Kiln Levy far away gives the viewer a presence. BASIS (docs/components/stealth.md): a stealth module with no forbidden condition hides its object after the 30-tick delay whatever else it does. Fails when the stealth component is removed: the Snare Post is visible.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tw",
+      "template": "u2050.SnarePost",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "lv",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        1000,
+        900
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 340
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "tw",
+      "is": "stealthed",
+      "atTick": 60
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "tw",
+      "is": "stealthed",
+      "atTick": 150
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "tw",
+      "is": "stealthed",
+      "atTick": 260
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2aff1f17",
+      "72de9309",
+      "22c9c5d4",
+      "09818dc6",
+      "1e797ebc",
+      "fcea17aa",
+      "1d779bb9",
+      "fa2fd757",
+      "aec37473",
+      "96539f13",
+      "6a502522"
+    ]
+  }
+}

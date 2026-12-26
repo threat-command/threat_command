@@ -1,0 +1,106 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-hackers",
+  "description": "A Hacker (fxc.HackerUnit: UnpackTime 7300 ms = 219 ticks, CashUpdateDelay 2000 ms = 60, RegularCashAmount 5, variation 0) is given the hack-internet order at tick 10 (money 5,000). BASIS (HackInternetAIUpdate.cpp:311-598): the command is taken on tick 10; the unpack takes the updates of ticks 10-228, the hacking state starts in tick 229 with 60 frames, which run down in ticks 230-289, and the next update, tick 290, pays 5; the following payment is 61 ticks later, 351.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h",
+      "template": "fxc.HackerUnit",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "usa",
+      "type": "hackInternet",
+      "objects": [
+        "h"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5000,
+      "atTick": 289
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5005,
+      "atTick": 290
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5005,
+      "atTick": 350
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5010,
+      "atTick": 351
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2d3842cd",
+      "9e19b112",
+      "60d3f4ea",
+      "77ea1f0a",
+      "5482dc76",
+      "fed0a5ea",
+      "0c054e16",
+      "5c58b682",
+      "51cc1cdd",
+      "39d70932",
+      "79876bb8",
+      "4f8c904b",
+      "c5e7a9d1"
+    ]
+  }
+}

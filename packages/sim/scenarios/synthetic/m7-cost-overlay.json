@@ -1,0 +1,219 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-cost-overlay",
+  "description": "An overlay lowers fx.Tank to 300 before the content is compiled (packages/sim/tests/fixtures/overlays/m7-cost-fx.json, inline here). BASIS (fixture values, typed by hand, the production arithmetic of m5-a-factory-rally): the USA has 1,700 money, a completed war factory and a power plant (production 5 against the factory's 1: full power); six tanks are ordered at tick 1 and each entry is paid when it is queued, so the number that queues is floor(1700 / cost) and the rest are refused cannotAfford. A tank takes 10 s = 300 frames, then the door opens for 2000 ms = 60 ticks: the first tank exists on tick 361 (productionStarted to unitProduced is 360 ticks) and each next one 361 ticks later (722, 1083, 1444, 1805). At 300 each, floor(1700 / 300) = 5 tanks queue (1,500 withdrawn, 200 left) and the order is refused (cannotAfford) for the sixth tank, so 5 tanks exist by tick 1805 against the base twin's 2. Run without its overlay this file gives the base twin's hashes (tests/scenario/m7Revert.test.ts).",
+  "ruleset": {
+    "pack": "fixture:base",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 1700
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "fx.WarFactory",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        900,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        500,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "fx.Tank",
+      "count": 6
+    }
+  ],
+  "run": {
+    "maxTicks": 1850
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8e949c1a",
+      "2662552f",
+      "8d764b9d",
+      "a4e380cf",
+      "a28f5370",
+      "028fe565",
+      "8c9a1800",
+      "4c40f64f",
+      "f7060efd",
+      "0851ec8b",
+      "c38d1591",
+      "474bc4ce",
+      "ee962c58",
+      "e4b3dc6c",
+      "532e7acc",
+      "c3a60c95",
+      "36de54d3",
+      "35c9d30f",
+      "4039118c",
+      "4a59bb76",
+      "8b7d4e9d",
+      "13049793",
+      "3ae2205a",
+      "7bb9d91f",
+      "6101e4b0",
+      "640e3399",
+      "8f96d53b",
+      "d92d2a38",
+      "ef47d104",
+      "ad656258",
+      "438bd6f5",
+      "6e60debd",
+      "6e22e781",
+      "ea378021",
+      "8118d964",
+      "5148403e",
+      "7c8c6795",
+      "30377d44",
+      "1fbeb577",
+      "9893ebd9",
+      "c577c87d",
+      "6d95f7dc",
+      "39c6fb5e",
+      "ce95ad13",
+      "b23b4b0f",
+      "155b4b9e",
+      "e9209067",
+      "4482f65d",
+      "d9c25a16",
+      "bd1f4404",
+      "744d06e2",
+      "67d44c6b",
+      "84caacbb",
+      "6bb6c199",
+      "6265b2be",
+      "ca998c94",
+      "c87d374f",
+      "d1ddc4b1",
+      "0d6431f1",
+      "62bff0bd",
+      "02478e7a"
+    ]
+  },
+  "overlays": [
+    {
+      "schema": "gen.overlay/1",
+      "id": "m7-cost-fx",
+      "label": "Cheaper fx.Tank",
+      "targets": {
+        "pack": "fixture:base",
+        "schema": "^3"
+      },
+      "patches": [
+        {
+          "op": "set",
+          "kind": "objects",
+          "entry": "fx.Tank",
+          "path": "cost.money",
+          "value": 300
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 200,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 1
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 4,
+      "max": 4,
+      "atTick": 1804
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 5,
+      "max": 5,
+      "atTick": 1805
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fx.Tank",
+      "min": 5,
+      "max": 5
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 5
+    }
+  ]
+}

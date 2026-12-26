@@ -1,0 +1,164 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.rookery-hidden",
+  "description": "Generals U3: a standard Argent player cannot build the Rookery. An Argent player with money, power, a Muster Point, an Ops Center and a Foundry is told to train a Rookery and, as the control, a Dart on the same Foundry. The Foundry accepts and builds the Dart and refuses the Rookery (hidden until slice S4 wires it to the Netrunner general): one commandRejected event, no Rookery and no Swarm Drone ever exists, one Dart does. Fails when the Rookery is buildable by a player.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "mp",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        300,
+        450
+      ]
+    },
+    {
+      "ref": "oc",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "fo",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fo"
+      ],
+      "template": "u2050.Rookery",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fo"
+      ],
+      "template": "u2050.Dart",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rookery",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Dart",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.SwarmDrone",
+      "player": "a",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1df72f48",
+      "cfeaa63c",
+      "e20e208e",
+      "6b93022e",
+      "1827c7c7",
+      "3e776ef0",
+      "cf2d126a",
+      "d51daf3a",
+      "64ca6031",
+      "85dd57de",
+      "b9dc87ec",
+      "2b5ba00f",
+      "e80a09a5",
+      "8dc3dc7c",
+      "0374070a",
+      "eb49a718",
+      "39947c8b",
+      "bee659ee",
+      "3a02ad34",
+      "72b5e27f"
+    ]
+  }
+}

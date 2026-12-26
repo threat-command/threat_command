@@ -1,0 +1,186 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.grid-lease-limit",
+  "description": "Track E proof (the limit of three of Grid Lease): the Core makes 4 and four Reactors 6 each, 28 in all. The player holds Grid Lease and presses all four toggles at tick 40: the fourth is refused (the limit is three leases at once), so three give 18 up (production 10) and pay 40 each every 10 seconds: 120 at tick 350 and 240 at tick 650.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 42,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GridLease"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "n",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        700,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        800,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r3",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        900,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r4",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        1000,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r1"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r2"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r3"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r4"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 28,
+      "atTick": 9
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 50
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 0,
+      "atTick": 330
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 120,
+      "atTick": 350
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 240,
+      "atTick": 650
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "418f274a",
+      "cad8a569",
+      "a0c97807",
+      "1babc495",
+      "4baffb73",
+      "c984c579",
+      "1a8c1477",
+      "8174458d",
+      "bd8cd6d2",
+      "3f7769a8",
+      "2c9f2a2e",
+      "9640b28e",
+      "96c2a89c",
+      "622a803a",
+      "37d27ff8",
+      "56b5d976",
+      "63e770fc",
+      "42d81d05",
+      "0fa90777",
+      "5427f349",
+      "c7bcf11b",
+      "ba4a3427",
+      "1f95e839"
+    ]
+  }
+}

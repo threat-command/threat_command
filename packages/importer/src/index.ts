@@ -1,0 +1,27 @@
+// Browser-safe barrel. Node-only code lives under '@threat-command/importer/node'.
+export * from './contracts';
+export * from './diagnostics';
+export * from './source/loadOrder';
+export * from './source/openGameData';
+export * from './source/assetPaths';
+export * from './source/detect';
+export * from './source/knownInstalls';
+export * from './source/requirements';
+export * from './ini/conditions';
+export * from './ini/drawModules';
+export * from './ini/objects';
+export * from './ini/playerTemplates';
+export * from './catalog/buildUnits';
+export * from './skin/visualStates';
+export * from './skin/bindings';
+export { SKIN_DOCS, SKIN_DOC_IDS, SKIN_DOC_TOTAL_KEYS, SKIN_FILE_RESOLVERS, buildAllSkinDocs, buildSkinDoc, readSkinFile, skinDocTotals } from './skin/docs';
+export type { SkinBuildContext, SkinDocId, SkinDocSpec, SkinFileResolver, SkinOwner, WrittenSkinDoc } from './skin/docs';
+export { AUDIO_EVENTS_PATH, buildAudio, hasAudioIni, readAudioSample } from './skin/audio';
+export type { AudioStepResult, BuildAudioOptions } from './skin/audio';
+export * from './convert/w3dModel';
+export * from './convert/textures';
+export * from './convert/placeholder';
+export * from './pipeline';
+export * from './packLayout';
+export * from './rules';
+export * from './maps/index';

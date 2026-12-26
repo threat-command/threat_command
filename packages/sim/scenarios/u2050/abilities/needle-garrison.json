@@ -1,0 +1,140 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.needle-garrison",
+  "description": "FI-6a-4 proof (the Needle's garrison hit): two Argent Wardens of the second player go inside its Blockhouse at tick 1; at tick 2 the first player's Needle is ordered to shoot the Blockhouse from 250 away. Each shot kills one occupant of the building (its garrison weapon) and the building takes only the rifle round's chip: two occupants at tick 30 (before the first shot), one at tick 60, none at tick 200, the Blockhouse above 825 of its 850. Fails when the Needle has no garrison weapon: the occupants stay (one inside at tick 60 is the check that fails).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 32,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "n",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ]
+    },
+    {
+      "ref": "cp",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        350,
+        500
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        330,
+        540
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "b",
+      "pos": [
+        330,
+        530
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "b",
+      "type": "enter",
+      "objects": [
+        "w1",
+        "w2"
+      ],
+      "target": "cp"
+    },
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "n"
+      ],
+      "target": "cp"
+    }
+  ],
+  "run": {
+    "maxTicks": 210
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "cp",
+      "count": 2,
+      "atTick": 30
+    },
+    {
+      "check": "garrison",
+      "ref": "cp",
+      "count": 1,
+      "atTick": 60
+    },
+    {
+      "check": "garrison",
+      "ref": "cp",
+      "count": 0,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "health",
+      "min": 825,
+      "max": 850,
+      "atTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7511b716",
+      "81d0d73f",
+      "346fdb68",
+      "a758bd1e",
+      "c4f426e8",
+      "de3c0f06",
+      "282c6f0b"
+    ]
+  }
+}

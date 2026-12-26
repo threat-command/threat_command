@@ -1,0 +1,183 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.canopy-stops-missiles",
+  "description": "U2: the Canopy's dome stops missiles at its surface. Player a's Canopy stands at (400,300) with an Anvil 60 east of it, under the dome; a second Anvil stands at (800,300), under no dome. Player b has a Longbow 380 south of each Anvil, both firing missile salvos from tick 5. BASIS (docs/components/dome-shield.md): an enemy projectile whose kinds include a listed one (missile, ballistic missile, shell) is removed the tick it is inside the dome, and costs the pool 60. Three missiles come at the covered Anvil: it is never hurt (1010 of 1010) and the pool pays 3 x 60 (420 of 600 at tick 400, the recharge not yet begun); the three that come at the open Anvil land (794 of 1010). Fails when the Canopy has no dome, and when the dome stops no missile (the covered Anvil is hit). Events: an intercept is a detonation, not a soak: no domeSoaked and no domeBroken.",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "canopy",
+      "template": "u2050.Canopy",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "covered",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        460,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "open",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bowC",
+      "template": "u2050.Longbow",
+      "owner": "b",
+      "pos": [
+        460,
+        680
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bowO",
+      "template": "u2050.Longbow",
+      "owner": "b",
+      "pos": [
+        800,
+        680
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bowC"
+      ],
+      "target": "covered"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "bowO"
+      ],
+      "target": "open"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "bowC"
+      },
+      "min": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "bowO"
+      },
+      "min": 3
+    },
+    {
+      "check": "object",
+      "ref": "covered",
+      "field": "health",
+      "atTick": 400,
+      "min": 1010,
+      "max": 1010
+    },
+    {
+      "check": "object",
+      "ref": "open",
+      "field": "health",
+      "atTick": 400,
+      "min": 794,
+      "max": 794
+    },
+    {
+      "check": "object",
+      "ref": "canopy",
+      "field": "shield",
+      "atTick": 400,
+      "min": 420,
+      "max": 420
+    },
+    {
+      "check": "event",
+      "type": "domeSoaked",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "domeBroken",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ee0f1c3b",
+      "d4750da2",
+      "676c8eb7",
+      "fce1df20",
+      "48eecc36",
+      "3f1a7c88",
+      "ab2213a1",
+      "55815916",
+      "d707c03e",
+      "13422122",
+      "ed742234",
+      "a40528de",
+      "f1cea3ab"
+    ]
+  }
+}

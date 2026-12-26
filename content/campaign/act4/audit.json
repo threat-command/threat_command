@@ -1,0 +1,85 @@
+{
+  "schema": "gen.mission/0",
+  "id": "audit",
+  "version": 1,
+  "number": "4.2",
+  "act": 4,
+  "words": "audit",
+  "after": ["boot"],
+  "map": {"core": "saltreach"},
+  "difficulty": {"default": "easy"},
+  "setup": {"cash": 4000, "noRushMinutes": {"easy": 10, "normal": 9, "hard": 8}, "superweapons": "none"},
+  "players": [
+    {"slot": 1, "kind": "human", "faction": "null-directive", "general": "swarm", "start": 1, "team": 1},
+    {"slot": 2, "kind": "ai", "faction": "fray", "general": "ghost-cell", "start": 3, "team": 2, "level": {"easy": "easy", "normal": "normal", "hard": "hard"}},
+    {"slot": 3, "kind": "script", "faction": "fray", "team": 2, "colorOf": 2}
+  ],
+  "areas": [
+    {"id": "camp", "circle": [1050, 1150, 150]},
+    {"id": "faultA", "circle": [1571, 2293, 160], "shown": true, "name": "1"},
+    {"id": "faultB", "circle": [2507, 1571, 160], "shown": true, "name": "2"},
+    {"id": "faultC", "circle": [3229, 2507, 160], "shown": true, "name": "3"},
+    {"id": "faultD", "circle": [2293, 3229, 160], "shown": true, "name": "4"},
+    {"id": "cellA", "circle": [1502, 2284, 40]},
+    {"id": "cellB", "circle": [2516, 1502, 40]},
+    {"id": "cellC", "circle": [3298, 2516, 40]},
+    {"id": "cellD", "circle": [2284, 3298, 40]},
+    {"id": "shore", "circle": [3000, 3300, 200], "shown": true, "name": "Shore"},
+    {"id": "home", "circle": [3750, 3750, 200]},
+    {"id": "cannonNorth", "circle": [2365, 900, 640]},
+    {"id": "cannonSouth", "circle": [2435, 3900, 640]}
+  ],
+  "marks": [
+    { "while": [ "catch" ], "at": "home", "name": "Fray base" }
+  ],
+  "units": [
+    {"team": "search", "owner": 1, "at": "camp", "units": [{"template": "u2050.Stalker", "count": {"easy": 8, "normal": 6, "hard": 5}}, {"template": "u2050.Ripper", "count": {"easy": 5, "normal": 4, "hard": 3}}, {"template": "u2050.Audit", "count": 1}, {"template": "u2050.Mite", "count": 2}]},
+    {"team": "cellA", "owner": 3, "at": "cellA", "units": [{"template": "u2050.Jack", "count": {"easy": 2, "normal": 2, "hard": 3}}, {"template": "u2050.Wire", "count": {"easy": 1, "normal": 2, "hard": 2}}]},
+    {"team": "cellB", "owner": 3, "at": "cellB", "units": [{"template": "u2050.Jack", "count": {"easy": 2, "normal": 2, "hard": 3}}, {"template": "u2050.Wire", "count": {"easy": 1, "normal": 2, "hard": 2}}]},
+    {"team": "cellC", "owner": 3, "at": "cellC", "units": [{"template": "u2050.Jack", "count": {"easy": 2, "normal": 2, "hard": 3}}, {"template": "u2050.Wire", "count": {"easy": 1, "normal": 2, "hard": 2}}]},
+    {"team": "cellD", "owner": 3, "at": "cellD", "units": [{"template": "u2050.Jack", "count": {"easy": 2, "normal": 2, "hard": 3}}, {"template": "u2050.Wire", "count": {"easy": 1, "normal": 2, "hard": 2}}]}
+  ],
+  "objects": [
+    {"team": "lease", "owner": 1, "template": "u2050.Reactor", "at": [1700, 2400]},
+    {"team": "lease", "owner": 1, "template": "u2050.Reactor", "at": [2400, 1700]},
+    {"team": "lease", "owner": 1, "template": "u2050.Reactor", "at": [3100, 2400]},
+    {"team": "lease", "owner": 1, "template": "u2050.Reactor", "at": [2400, 3100]}
+  ],
+  "teams": [],
+  "timers": [
+    {"id": "window", "shown": true},
+    {"id": "scanA", "shown": true},
+    {"id": "scanB", "shown": true},
+    {"id": "scanC", "shown": true},
+    {"id": "scanD", "shown": true}
+  ],
+  "objectives": [
+    {"id": "hunt", "kind": "primary", "start": "active"},
+    {"id": "catch", "kind": "primary", "start": "hidden"}
+  ],
+  "triggers": [
+    {"id": "open", "difficulty": ["easy"], "when": [{"type": "time", "atLeast": 1}], "do": [{"type": "startTimer", "timer": "window", "seconds": 1440}, {"type": "say", "line": "intro"}]},
+    {"id": "openNormal", "difficulty": ["normal"], "when": [{"type": "time", "atLeast": 1}], "do": [{"type": "startTimer", "timer": "window", "seconds": 1320}, {"type": "say", "line": "intro"}]},
+    {"id": "openHard", "difficulty": ["hard"], "when": [{"type": "time", "atLeast": 1}], "do": [{"type": "startTimer", "timer": "window", "seconds": 1080}, {"type": "say", "line": "intro"}]},
+    {"id": "pullA", "when": [{"type": "time", "atLeast": 15}], "do": [{"type": "say", "line": "faults"}]},
+    {"id": "varga", "when": [{"type": "time", "atLeast": 30}], "do": [{"type": "say", "line": "pull"}]},
+    {"id": "cannonWarningNorth", "when": [{"type": "areaHas", "area": "cannonNorth", "player": 1, "count": 1}], "do": [{"type": "say", "line": "cannon"}]},
+    {"id": "cannonWarningSouth", "when": [{"type": "areaHas", "area": "cannonSouth", "player": 1, "count": 1}], "do": [{"type": "say", "line": "cannon"}]},
+    {"id": "scanA", "when": [{"type": "areaHas", "area": "faultA", "player": 1, "count": 1, "forSeconds": 10, "timer": "scanA"}], "do": [{"type": "pingStanding", "team": "cellA"}, {"type": "camera", "to": "cellA"}, {"type": "say", "line": "foundA"}]},
+    {"id": "scanB", "when": [{"type": "areaHas", "area": "faultB", "player": 1, "count": 1, "forSeconds": 10, "timer": "scanB"}], "do": [{"type": "pingStanding", "team": "cellB"}, {"type": "camera", "to": "cellB"}, {"type": "say", "line": "foundB"}]},
+    {"id": "scanC", "when": [{"type": "areaHas", "area": "faultC", "player": 1, "count": 1, "forSeconds": 10, "timer": "scanC"}], "do": [{"type": "pingStanding", "team": "cellC"}, {"type": "camera", "to": "cellC"}, {"type": "say", "line": "foundC"}]},
+    {"id": "scanD", "when": [{"type": "areaHas", "area": "faultD", "player": 1, "count": 1, "forSeconds": 10, "timer": "scanD"}], "do": [{"type": "pingStanding", "team": "cellD"}, {"type": "camera", "to": "cellD"}, {"type": "say", "line": "foundD"}]},
+    {"id": "runA", "when": [{"type": "atLeast", "count": 3, "of": [{"type": "teamDestroyed", "team": "cellA"}, {"type": "teamDestroyed", "team": "cellB"}, {"type": "teamDestroyed", "team": "cellC"}, {"type": "teamDestroyed", "team": "cellD"}]}, {"type": "not", "of": {"type": "teamDestroyed", "team": "cellA"}}], "do": [{"type": "orderTeam", "team": "cellA", "order": "move", "to": "home", "via": ["shore"]}, {"type": "setFlag", "name": "ranA"}, {"type": "objective", "id": "catch", "state": "active"}, {"type": "camera", "to": "cellA"}, {"type": "say", "line": "runs"}, {"type": "say", "line": "plea"}]},
+    {"id": "runB", "when": [{"type": "atLeast", "count": 3, "of": [{"type": "teamDestroyed", "team": "cellA"}, {"type": "teamDestroyed", "team": "cellB"}, {"type": "teamDestroyed", "team": "cellC"}, {"type": "teamDestroyed", "team": "cellD"}]}, {"type": "not", "of": {"type": "teamDestroyed", "team": "cellB"}}], "do": [{"type": "orderTeam", "team": "cellB", "order": "move", "to": "home", "via": ["shore"]}, {"type": "setFlag", "name": "ranB"}, {"type": "objective", "id": "catch", "state": "active"}, {"type": "camera", "to": "cellB"}, {"type": "say", "line": "runs"}, {"type": "say", "line": "plea"}]},
+    {"id": "runC", "when": [{"type": "atLeast", "count": 3, "of": [{"type": "teamDestroyed", "team": "cellA"}, {"type": "teamDestroyed", "team": "cellB"}, {"type": "teamDestroyed", "team": "cellC"}, {"type": "teamDestroyed", "team": "cellD"}]}, {"type": "not", "of": {"type": "teamDestroyed", "team": "cellC"}}], "do": [{"type": "orderTeam", "team": "cellC", "order": "move", "to": "home", "via": ["shore"]}, {"type": "setFlag", "name": "ranC"}, {"type": "objective", "id": "catch", "state": "active"}, {"type": "camera", "to": "cellC"}, {"type": "say", "line": "runs"}, {"type": "say", "line": "plea"}]},
+    {"id": "runD", "when": [{"type": "atLeast", "count": 3, "of": [{"type": "teamDestroyed", "team": "cellA"}, {"type": "teamDestroyed", "team": "cellB"}, {"type": "teamDestroyed", "team": "cellC"}, {"type": "teamDestroyed", "team": "cellD"}]}, {"type": "not", "of": {"type": "teamDestroyed", "team": "cellD"}}], "do": [{"type": "orderTeam", "team": "cellD", "order": "move", "to": "home", "via": ["shore"]}, {"type": "setFlag", "name": "ranD"}, {"type": "objective", "id": "catch", "state": "active"}, {"type": "camera", "to": "cellD"}, {"type": "say", "line": "runs"}, {"type": "say", "line": "plea"}]},
+    {"id": "homeA", "when": [{"type": "flag", "name": "ranA"}, {"type": "areaHas", "area": "home", "team": "cellA", "count": 1}], "do": [{"type": "orderTeam", "team": "cellA", "order": "guard", "to": "home"}, {"type": "startTimer", "timer": "window", "seconds": 360}, {"type": "say", "line": "home"}]},
+    {"id": "homeB", "when": [{"type": "flag", "name": "ranB"}, {"type": "areaHas", "area": "home", "team": "cellB", "count": 1}], "do": [{"type": "orderTeam", "team": "cellB", "order": "guard", "to": "home"}, {"type": "startTimer", "timer": "window", "seconds": 360}, {"type": "say", "line": "home"}]},
+    {"id": "homeC", "when": [{"type": "flag", "name": "ranC"}, {"type": "areaHas", "area": "home", "team": "cellC", "count": 1}], "do": [{"type": "orderTeam", "team": "cellC", "order": "guard", "to": "home"}, {"type": "startTimer", "timer": "window", "seconds": 360}, {"type": "say", "line": "home"}]},
+    {"id": "homeD", "when": [{"type": "flag", "name": "ranD"}, {"type": "areaHas", "area": "home", "team": "cellD", "count": 1}], "do": [{"type": "orderTeam", "team": "cellD", "order": "guard", "to": "home"}, {"type": "startTimer", "timer": "window", "seconds": 360}, {"type": "say", "line": "home"}]},
+    {"id": "reactorLost", "when": [{"type": "not", "of": {"type": "owns", "player": 1, "team": "lease", "count": 4}}], "do": [{"type": "say", "line": "leaseLost"}]},
+    {"id": "won", "when": [{"type": "teamDestroyed", "team": "cellA"}, {"type": "teamDestroyed", "team": "cellB"}, {"type": "teamDestroyed", "team": "cellC"}, {"type": "teamDestroyed", "team": "cellD"}], "do": [{"type": "objective", "id": "hunt", "state": "complete"}, {"type": "objective", "id": "catch", "state": "complete"}, {"type": "say", "line": "won"}, {"type": "end", "result": "win"}]},
+    {"id": "windowShut", "when": [{"type": "timerDone", "timer": "window"}], "do": [{"type": "objective", "id": "hunt", "state": "failed"}, {"type": "say", "line": "windowShut"}, {"type": "end", "result": "lose"}]},
+    {"id": "lost", "when": [{"type": "playerDefeated", "player": 1}], "do": [{"type": "say", "line": "lost"}, {"type": "end", "result": "lose"}]}
+  ]
+}

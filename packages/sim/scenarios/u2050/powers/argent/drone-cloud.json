@@ -1,0 +1,213 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.argent.drone-cloud",
+  "description": "FI-7 S1 proof (the Nanite Cloud, docs/components/drone-cloud.md; the rules ids still say DroneCloud): an Argent nanite cloud object (u2050.DroneCloudSwarm, the object the power makes; placed here so the run does not wait out the 270 s reload) does 37.5 unresistable damage every 15 ticks (75 a second) to every enemy object on the ground within 225 of it, whatever its armour, for its 20 seconds (600 ticks). Under it, enemy and unarmed: a Kiln Command Bunker (2,600 hit points) 40 east, a Snoop (150, a machine) 40 south, a Jack (90, a soldier) 40 west, and a Jack 215 west. Each soldier and the machine dies, the bunker ends at 2,600 - 40 x 37.5 = 1,100 (40 hits, the cloud then gone). Not hurt: a Kiln Jack 240 north of the cloud's first place, the cloud's own Jack and its own Assembly Plant beside it. The cloud is given a move order at tick 300 and must be within 20 of the spot 200 away by tick 560 (a speed of 30 a second), and its 20 second lifetime ends it before tick 700. Fails when the cloud has no nanite weapon (the bunker keeps 2,600), when its lifetime is 40 s (it is still alive at the end), when it has no locomotor (check 'cloud moved'), or at the edge: with a radius of 150 the Jack 215 away lives, with 300 the Jack 240 away dies.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cloud",
+      "template": "u2050.DroneCloudSwarm",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "plantIn",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        640,
+        600
+      ]
+    },
+    {
+      "ref": "snoopIn",
+      "template": "u2050.Snoop",
+      "owner": "b",
+      "pos": [
+        600,
+        640
+      ]
+    },
+    {
+      "ref": "jackIn",
+      "template": "u2050.Jack",
+      "owner": "b",
+      "pos": [
+        560,
+        600
+      ]
+    },
+    {
+      "ref": "jackEdge",
+      "template": "u2050.Jack",
+      "owner": "b",
+      "pos": [
+        385,
+        600
+      ]
+    },
+    {
+      "ref": "jackOut",
+      "template": "u2050.Jack",
+      "owner": "b",
+      "pos": [
+        600,
+        360
+      ]
+    },
+    {
+      "ref": "ownJack",
+      "template": "u2050.Jack",
+      "owner": "a",
+      "pos": [
+        600,
+        560
+      ]
+    },
+    {
+      "ref": "ownPlant",
+      "template": "u2050.AssemblyPlant",
+      "owner": "a",
+      "pos": [
+        560,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 300,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "cloud"
+      ],
+      "to": [
+        800,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "plantIn",
+      "min": 1099.99,
+      "max": 1100.01
+    },
+    {
+      "check": "alive",
+      "ref": "snoopIn",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "jackIn",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "jackEdge",
+      "is": false
+    },
+    {
+      "check": "health",
+      "ref": "jackOut",
+      "min": 89.99,
+      "max": 90.01
+    },
+    {
+      "check": "health",
+      "ref": "ownJack",
+      "min": 89.99,
+      "max": 90.01
+    },
+    {
+      "check": "health",
+      "ref": "ownPlant",
+      "min": 1499.99,
+      "max": 1500.01
+    },
+    {
+      "check": "position",
+      "ref": "cloud",
+      "near": [
+        800,
+        600
+      ],
+      "within": 20,
+      "byTick": 560
+    },
+    {
+      "check": "alive",
+      "ref": "cloud",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "df2c01d0",
+      "cb9b5576",
+      "8f96b9d1",
+      "a60ceef1",
+      "01e49712",
+      "db414ac3",
+      "eae23777",
+      "e50722cf",
+      "da4597cc",
+      "cb5a0c18",
+      "1c64341a",
+      "771862eb",
+      "8feb78ca",
+      "ff61edaa",
+      "07c845ad",
+      "e14673c4",
+      "bc4487c8",
+      "e91cada1",
+      "be9e0aa3",
+      "d2ca7911",
+      "877c919b",
+      "bd7b6c19",
+      "f0f89093"
+    ]
+  }
+}

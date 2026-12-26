@@ -1,0 +1,274 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "synthetic.m5-c-chinook-transport",
+  "description": "Five riflemen are ordered into a five slot air transport (fx.C.Heli, ExitDelay 100 ms, on the ground here) and later told to leave. INDEPENDENT BASIS (EA data and rules, not a sim run): the transport holds ContainMax 5 and each rider takes 1 slot, so all five are inside; the riders start 60 to 100 units away and walk at 1 unit per tick, so they are all inside well before tick 300; an evacuation lets the riders out in ascending object id order, each exit setting a busy time of ExitDelay = 100 ms = 3 ticks, so the four gaps between the five exits are exactly 3 ticks; the rule that a transport lands before it lets its riders out (and the Chinook landing time) needs the flight status of the supply Chinook and is not checked here.",
+  "ruleset": {
+    "pack": "fixture:baseC",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "heli",
+      "template": "fx.C.Heli",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        320,
+        380
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        320,
+        390
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        320,
+        400
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        320,
+        410
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "fx.C.Rider",
+      "owner": "usa",
+      "pos": [
+        320,
+        420
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "target": "heli"
+    },
+    {
+      "tick": 300,
+      "player": "usa",
+      "type": "evacuate",
+      "objects": [
+        "heli"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "container": "heli"
+      },
+      "count": 5
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "r2",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "r3",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "r4",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 1,
+      "atTick": 299
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "heli"
+      },
+      "count": 5
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r1"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r2"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r3"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "released",
+        "where": {
+          "passenger": "r4"
+        }
+      },
+      "to": {
+        "event": "released",
+        "where": {
+          "passenger": "r5"
+        }
+      },
+      "min": 3,
+      "max": 3
+    },
+    {
+      "check": "object",
+      "ref": "r1",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "object",
+      "ref": "r5",
+      "field": "contained",
+      "is": 0
+    },
+    {
+      "check": "alive",
+      "ref": "r5",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ccae2a6d",
+      "ec7efbc7",
+      "36eecc24",
+      "2b0f7077",
+      "5e2cd968",
+      "b0dcace0",
+      "38e2940a",
+      "096d2991",
+      "824b0128",
+      "6f424488",
+      "d1d306ef",
+      "4302e7f9",
+      "79a11aa4"
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-mines",
+  "description": "Mines. A china fx.B.MineBarracks is given the mines upgrade at tick 5 and lays one ring of ceil(2 PI 86.85 / 60) = 10 mines (radius 56.85 + 30). A usa fx.B.ClearDozer (detector with ExtraRequiredKindOf mine, range = its vision 150) stands 80 east of the ring's east mine (686.85, 600) and is ordered to fire its mine-clearing weapon at it at tick 60: it finds the stealthed mine (mutation 11), disarms it without setting it off and takes no damage. A usa tank then drives across the ring toward the west and sets off at least one virtual mine. INDEPENDENT BASIS (GenerateMinefieldBehavior.cpp:378-457, MinefieldBehavior.cpp:275-335): ring count from the circumference over the mine diameter; mines are stealthed, a dozer's detector finds them; things clearing mines are immune while they collide; an enemy crossing the ring overlaps a mine (spacing 53 < diameter 60) and sets off one virtual mine of 100 damage.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "fx.B.MineBarracks",
+      "owner": "china",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "dozer",
+      "template": "fx.B.ClearDozer",
+      "owner": "usa",
+      "pos": [
+        767,
+        600
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fx.Tank",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "barracks"
+      ],
+      "upgrade": "fx.UpgradeMines",
+      "on": true
+    },
+    {
+      "tick": 60,
+      "player": "usa",
+      "type": "fireWeapon",
+      "objects": [
+        "dozer"
+      ],
+      "slot": "primary",
+      "pos": [
+        686.85,
+        600
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "tank"
+      ],
+      "to": [
+        600,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "fx.B.RealMine",
+      "min": 10,
+      "max": 10,
+      "atTick": 30
+    },
+    {
+      "check": "position",
+      "ref": "dozer",
+      "near": [
+        686.85,
+        600
+      ],
+      "within": 50,
+      "byTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "dozer",
+      "field": "health",
+      "is": 200
+    },
+    {
+      "check": "event",
+      "type": "mineDetonated",
+      "where": {
+        "victim": "dozer"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "mineDetonated",
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5a3f71e2",
+      "a363055a",
+      "ae06bed9",
+      "4ee6db08",
+      "33140fcb",
+      "3baf2375",
+      "28ceb7db",
+      "c5ca8b50",
+      "918600d4",
+      "27a8efb4",
+      "936c4b96",
+      "b3ca564a",
+      "02dcc39e",
+      "78155d4d",
+      "4162eb9f",
+      "b31bf51a",
+      "977cd870",
+      "0c819f9a",
+      "a182c82b",
+      "212dbd74",
+      "62a47db2",
+      "390dd7b4",
+      "05182669"
+    ]
+  }
+}

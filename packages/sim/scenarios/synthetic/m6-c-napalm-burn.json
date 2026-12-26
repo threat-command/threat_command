@@ -1,0 +1,141 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-c-napalm-burn",
+  "description": "A fire field (fx.zC6.Field: fireWeapon.periodic, 4 flame damage in a 30 radius, one shot per 500 ms = 15 ticks after an initial 300 ms = 9 ticks) burns a flammable tank 10 away (fx.zC6.Burnable: 400 health, flame damage limit 20 within 2000 ms = 60 ticks, aflame 3000 ms = 90 ticks, 3 damage per 500 ms = 15 ticks, burned after 1000 ms = 30 ticks). INDEPENDENT BASIS (EA rules, not a sim run): the field shoots at ticks 9, 24, 39, 54, 69 (9 + 15k), so the tank has 388 at tick 53 (three shots), 384 at tick 54 and 380 at tick 69, where the fifth shot brings the dealt flame damage to the limit of 20 and sets it aflame (one aflame event). The field is killed at tick 70. The fire burns 3 every 15 ticks from tick 69: at ticks 84, 99, 114, 129, 144, 159 (six burns, 18 damage), is burned from tick 99 and goes out at tick 159 (one extinguished event), so the tank has 377 at tick 90 and 362 from tick 159 on.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fx.zC6.Burnable",
+      "owner": "usa",
+      "pos": [
+        410,
+        400
+      ]
+    },
+    {
+      "ref": "field",
+      "template": "fx.zC6.Field",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 70,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "field"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 260
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 388,
+      "atTick": 53
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 384,
+      "atTick": 54
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 380,
+      "atTick": 80
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 377,
+      "atTick": 90
+    },
+    {
+      "check": "object",
+      "ref": "tank",
+      "field": "health",
+      "is": 362,
+      "atTick": 200
+    },
+    {
+      "check": "event",
+      "type": "aflame",
+      "where": {
+        "id": "tank"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "extinguished",
+      "where": {
+        "id": "tank"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "tank"
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4e634e05",
+      "b66c68c9",
+      "a65403e6",
+      "8b1ed02e",
+      "6eb4b15e",
+      "342c8f54",
+      "6f6d6386",
+      "20191514"
+    ]
+  }
+}

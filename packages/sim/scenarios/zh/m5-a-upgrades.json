@@ -1,0 +1,181 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-a-upgrades",
+  "description": "WP-A upgrades on the stock ruleset (needs gen.rules/2). A Crusader gets Upgrade_AmericaCompositeArmor; an Overlord buys the Gattling cannon, then the conflicting Battle Bunker. BASIS (stock INI): the Crusader has two MaxHealthUpgrade modules, both TriggeredBy Upgrade_AmericaCompositeArmor, each AddMaxHealth 100 with ADD_CURRENT_HEALTH_TOO: 480 + 100 + 100 = 680 hit points once the player upgrade is owned; Upgrade_ChinaOverlordGattlingCannon costs 1,200 and 20 s = 600 ticks, so money 800 after the queue and upgradeCompleted at tick 600 with one OCL request (the rider; the contained event is WP-C's); after the Gattling cannon the Overlord's CommandSetUpgrade modules switch it to a command set that no longer offers the Battle Bunker, so buying it at tick 700 is refused notInCommandSet (the mux conflict itself is pinned by the synthetic twin), nothing charged, no second OCL.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 2000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "crusader",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "overlord",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        900,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "upgrade",
+      "objects": [
+        "overlord"
+      ],
+      "upgrade": "zh.Upgrade_ChinaOverlordGattlingCannon"
+    },
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "crusader"
+      ],
+      "upgrade": "zh.Upgrade_AmericaCompositeArmor",
+      "on": true
+    },
+    {
+      "tick": 700,
+      "player": "china",
+      "type": "upgrade",
+      "objects": [
+        "overlord"
+      ],
+      "upgrade": "zh.Upgrade_ChinaOverlordBattleBunker"
+    }
+  ],
+  "run": {
+    "maxTicks": 800
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "crusader",
+      "field": "health",
+      "is": 480,
+      "atTick": 4
+    },
+    {
+      "check": "object",
+      "ref": "crusader",
+      "field": "health",
+      "is": 680,
+      "atTick": 5
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 800,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "upgradeCompleted",
+      "where": {
+        "upgrade": "zh.Upgrade_ChinaOverlordGattlingCannon"
+      },
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "productionStarted"
+      },
+      "to": {
+        "event": "upgradeCompleted"
+      },
+      "min": 599,
+      "max": 599
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 800,
+      "atTick": 701
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "81f380ee",
+      "a3c06e72",
+      "0eae8e07",
+      "19bf9d20",
+      "3d1b2981",
+      "c1411e21",
+      "f3a913d5",
+      "cebbeb56",
+      "835dfc9a",
+      "6853466d",
+      "13569e9e",
+      "df230407",
+      "f65f4531",
+      "73275b89",
+      "e78a82e2",
+      "57032ad0",
+      "7558b44b",
+      "328c0c20",
+      "05bd0aa3",
+      "9d58a932",
+      "7904d2a7",
+      "29f4f6ba",
+      "d54330fb",
+      "540b5ac2",
+      "1867f8f7",
+      "b99c093b"
+    ]
+  }
+}

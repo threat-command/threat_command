@@ -1,0 +1,244 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.netrunner",
+  "description": "Netrunner (S4): an Argent player with the Netrunner general has power, an Ops Center, a Muster Point, a Foundry and $100,000. It is told to train a Forward Relay, a Vigil, a Needle, a Hush and a Cipher: the Foundry takes the Forward Relay and the Hush, the Muster Point the Cipher, and the Vigil and the Needle are refused (two notInCommandSet). The Hush costs 25 percent less (525 for 700) and so does the Cipher (225 for 300); the Forward Relay is 1200: $98,050 left. Fails when the Forward Relay cannot be built, the Vigil or the Needle can, or the prices are not cut.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "mpA",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        300,
+        450
+      ]
+    },
+    {
+      "ref": "foA",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.ForwardRelay",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Vigil",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "foA"
+      ],
+      "template": "u2050.Hush",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "mpA"
+      ],
+      "template": "u2050.Needle",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "mpA"
+      ],
+      "template": "u2050.Cipher",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 900,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ForwardRelay",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Hush",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Cipher",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Vigil",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Needle",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 98049.5,
+      "max": 98050.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "be65a1b9",
+      "a77b6110",
+      "58902847",
+      "ad4097e5",
+      "ed0abfb5",
+      "3cc68199",
+      "e7132fa0",
+      "ad2686dc",
+      "e429a8c8",
+      "a11d0fd4",
+      "f6364abb",
+      "b6cb47db",
+      "0f933424",
+      "aee59cfb",
+      "f8a75129",
+      "3575c9d2",
+      "1b624109",
+      "5f24a3e1",
+      "9e1e3938",
+      "d4c21877",
+      "a9e43d5a",
+      "e0b3c26e",
+      "5b18baca",
+      "f2f78e25",
+      "eb4532c8",
+      "9398f2fe",
+      "487e961c",
+      "47413879",
+      "f6e8468b",
+      "a520ba88"
+    ]
+  }
+}

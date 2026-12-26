@@ -1,0 +1,199 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-emp-pulse",
+  "description": "An fxa.EmpPulse (emp: Lifetime 500 ms = 15 ticks, StartFadeTime 300 ms = 9, DisabledDuration 5000 ms = 150, radius 60, DoesNotAffect ALLIES, DoesNotAffectMyOwnBuildings) owned by the player is placed at (1000, 1000). INDEPENDENT BASIS (EMPUpdate.cpp): in the update of tick 9 it disables with type emp everything in range that is a vehicle or a faction structure: the enemy truck (1000, 1030) and the enemy factory (1040, 1000); not the enemy infantry (neither), the lamp (a structure that is not a faction structure), the player's own truck (an ally; DoesNotAffect ALLIES) or factory (DoesNotAffectMyOwnBuildings), nor the far truck (200 away). Disabled until tick 9 + 150 = 159: the world clears the flag at the end of tick 158 so that the updates of tick 159 run enabled, so a value recorded after tick 157 is still disabled and one after tick 158 is not.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pulse",
+      "template": "fxa.EmpPulse",
+      "owner": "usa",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "fxa.Truck",
+      "owner": "china",
+      "pos": [
+        1000,
+        1030
+      ]
+    },
+    {
+      "ref": "factory",
+      "template": "fxa.Factory",
+      "owner": "china",
+      "pos": [
+        1040,
+        1000
+      ]
+    },
+    {
+      "ref": "infantry",
+      "template": "fxa.Ranger",
+      "owner": "china",
+      "pos": [
+        1000,
+        1020
+      ]
+    },
+    {
+      "ref": "lamp",
+      "template": "fxa.Lamp",
+      "owner": "china",
+      "pos": [
+        1000,
+        1040
+      ]
+    },
+    {
+      "ref": "mine",
+      "template": "fxa.Truck",
+      "owner": "usa",
+      "pos": [
+        1030,
+        1000
+      ]
+    },
+    {
+      "ref": "ownFactory",
+      "template": "fxa.Factory",
+      "owner": "usa",
+      "pos": [
+        960,
+        1000
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "fxa.Truck",
+      "owner": "china",
+      "pos": [
+        1200,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 8
+    },
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 9
+    },
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 157
+    },
+    {
+      "check": "object",
+      "ref": "truck",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 158
+    },
+    {
+      "check": "object",
+      "ref": "factory",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "infantry",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "lamp",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "mine",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "ownFactory",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0ec0e647",
+      "67b42465",
+      "c9ce540b",
+      "6fa876c1",
+      "7e228ed7",
+      "ea815fa6"
+    ]
+  }
+}

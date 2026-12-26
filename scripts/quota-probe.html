@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>quota probe</title>
+<button id="pick" style="font-size:40px;padding:30px">Pick folder and write</button>
+<pre id="out">idle</pre>
+<script>
+const MB = 1024 * 1024;
+const out = (t) => { document.getElementById('out').textContent += '\n' + t; };
+const est = async () => { const e = await navigator.storage.estimate(); return { usage: e.usage, quota: e.quota, usageDetails: e.usageDetails }; };
+async function writeFiles(dir, n, mb) {
+  const chunk = new Uint8Array(mb * MB);
+  for (let i = 0; i < n; i++) {
+    crypto.getRandomValues(chunk.subarray(0, 65536)); // incompressible start; the rest is zeros (size is what counts)
+    const fh = await dir.getFileHandle(`blob-${i}.bin`, { create: true });
+    const w = await fh.createWritable(); await w.write(chunk); await w.close();
+  }
+}
+window.runOpfs = async () => {
+  const before = await est();
+  const root = await navigator.storage.getDirectory();
+  const d = await root.getDirectoryHandle('quota-probe', { create: true });
+  await writeFiles(d, 6, 50);
+  const after = await est();
+  await root.removeEntry('quota-probe', { recursive: true });
+  const cleaned = await est();
+  return { before, after, cleaned, wroteMB: 300 };
+};
+document.getElementById('pick').addEventListener('click', async () => {
+  try {
+    const before = await est();
+    out('before ' + JSON.stringify(before));
+    const handle = await showDirectoryPicker({ mode: 'readwrite', id: 'quota-probe' });
+    out('picked ' + handle.name);
+    const sub = await handle.getDirectoryHandle('quota-probe', { create: true });
+    await writeFiles(sub, 6, 50);
+    const after = await est();
+    out('after ' + JSON.stringify(after));
+    window.result = { picked: handle.name, before, after, wroteMB: 300, deltaMB: (after.usage - before.usage) / MB };
+    out('RESULT ' + JSON.stringify(window.result));
+  } catch (e) { out('ERROR ' + e.name + ': ' + e.message); }
+});
+</script>

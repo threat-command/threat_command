@@ -1,0 +1,201 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.overdrive-limit",
+  "description": "Kiln Overdrive, the limit (docs/components/exchange.md): four Fusion Furnaces, all toggled on at tick 100 by a Kiln player with the upgrade. Three turn on (f1, f2, f3: ids in order) and the fourth press is refused because three toggles are already on: 48 money a second between them, 48 at tick 130, and f4 stays at 0 heat. Then f1 is turned off at tick 200 (it stays at 15 heat, three feeds) and f4 pressed at tick 210: it is now accepted and pays at tick 240 (heat 5; money 192 in all: 144 from the three furnaces to tick 190, 32 from f2 and f3 at tick 220 and 16 from f4). Fails when the limit is not enforced (f4 would heat at tick 130: heat check) or is never released (f4 stays cold at tick 240 and the money stays at 176).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 74,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_Overdrive"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "f1",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        500,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "f3",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "f4",
+      "template": "u2050.FusionFurnace",
+      "owner": "k",
+      "pos": [
+        700,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f1"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f2"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f3"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f4"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 200,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f1"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    },
+    {
+      "tick": 210,
+      "player": "k",
+      "type": "specialPower",
+      "objects": [
+        "f4"
+      ],
+      "power": "u2050.Ability_FusionFurnaceOverdrive"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "k",
+      "is": 48,
+      "atTick": 130
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "heat",
+      "min": 4.99,
+      "max": 5.01,
+      "atTick": 130
+    },
+    {
+      "check": "object",
+      "ref": "f3",
+      "field": "heat",
+      "min": 4.99,
+      "max": 5.01,
+      "atTick": 130
+    },
+    {
+      "check": "object",
+      "ref": "f4",
+      "field": "heat",
+      "min": 0,
+      "max": 0,
+      "atTick": 199
+    },
+    {
+      "check": "object",
+      "ref": "f1",
+      "field": "heat",
+      "min": 14.99,
+      "max": 15.01,
+      "atTick": 199
+    },
+    {
+      "check": "object",
+      "ref": "f4",
+      "field": "heat",
+      "min": 4.99,
+      "max": 5.01,
+      "atTick": 240
+    },
+    {
+      "check": "money",
+      "player": "k",
+      "is": 192,
+      "atTick": 240
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "55dc48de",
+      "75c1f78c",
+      "86e35ffa",
+      "eafb36b6",
+      "fa86e21a",
+      "d53ace23",
+      "209f4961",
+      "1b100e1c",
+      "5e6f64c2",
+      "2071fc73"
+    ]
+  }
+}

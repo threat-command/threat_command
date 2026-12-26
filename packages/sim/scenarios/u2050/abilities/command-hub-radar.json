@@ -1,0 +1,134 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.command-hub-radar",
+  "description": "Radar from every 2050 faction's main building (radar decisions 2026-10-23 and 2026-10-24): the Argent Command Hub, the Kiln Command Bunker and the Fray Hideout each carry a radar module and upgrade.radar behind the builtin Command Radar upgrade they grant themselves when they stand (onCreate.grantUpgrade), so every player has the minimap from the first tick, as Zero Hour's Command Center does (the Kiln's Radar Mast purchase is gone). Fails when a structure's radar components are removed: that player has no radar.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "c",
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ch",
+      "template": "u2050.CommandHub",
+      "owner": "c",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "cb",
+      "template": "u2050.CommandBunker",
+      "owner": "d",
+      "pos": [
+        400,
+        900
+      ]
+    },
+    {
+      "ref": "hd",
+      "template": "u2050.Hideout",
+      "owner": "e",
+      "pos": [
+        400,
+        600
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "c",
+      "field": "radar",
+      "atTick": 3,
+      "is": true
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "radar",
+      "atTick": 90,
+      "is": true
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "radar",
+      "atTick": 3,
+      "is": true
+    },
+    {
+      "check": "player",
+      "player": "d",
+      "field": "radar",
+      "atTick": 90,
+      "is": true
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "radar",
+      "atTick": 3,
+      "is": true
+    },
+    {
+      "check": "player",
+      "player": "e",
+      "field": "radar",
+      "atTick": 90,
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "89aa6542",
+      "6ba717db",
+      "b4ac37e9"
+    ]
+  }
+}

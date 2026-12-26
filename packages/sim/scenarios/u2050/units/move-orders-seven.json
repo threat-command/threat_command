@@ -1,0 +1,275 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.move-orders-seven",
+  "description": "Playtest 2026-11-28 reported that Hush, Needle, Pyre, Thresher, Mire, Sling and Snoop take a move order and do not move. On the real 2050 rules they do: each stands 400 from a target on its own row, gets one plain move order, and must end within 30 of it. A guard, not a regression proof (it passes on the code before any change): the sim moves all seven on a flat map and on a generated seed-1 map.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 13,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "Hush",
+      "template": "u2050.Hush",
+      "owner": "a",
+      "pos": [
+        200,
+        100
+      ]
+    },
+    {
+      "ref": "Needle",
+      "template": "u2050.Needle",
+      "owner": "a",
+      "pos": [
+        200,
+        220
+      ]
+    },
+    {
+      "ref": "Pyre",
+      "template": "u2050.Pyre",
+      "owner": "a",
+      "pos": [
+        200,
+        340
+      ]
+    },
+    {
+      "ref": "Thresher",
+      "template": "u2050.Thresher",
+      "owner": "a",
+      "pos": [
+        200,
+        460
+      ]
+    },
+    {
+      "ref": "Mire",
+      "template": "u2050.Mire",
+      "owner": "a",
+      "pos": [
+        200,
+        580
+      ]
+    },
+    {
+      "ref": "Sling",
+      "template": "u2050.Sling",
+      "owner": "a",
+      "pos": [
+        200,
+        700
+      ]
+    },
+    {
+      "ref": "Snoop",
+      "template": "u2050.Snoop",
+      "owner": "a",
+      "pos": [
+        200,
+        820
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Hush"
+      ],
+      "to": [
+        600,
+        100
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Needle"
+      ],
+      "to": [
+        600,
+        220
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Pyre"
+      ],
+      "to": [
+        600,
+        340
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Thresher"
+      ],
+      "to": [
+        600,
+        460
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Mire"
+      ],
+      "to": [
+        600,
+        580
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Sling"
+      ],
+      "to": [
+        600,
+        700
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "Snoop"
+      ],
+      "to": [
+        600,
+        820
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "Hush",
+      "near": [
+        600,
+        100
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Needle",
+      "near": [
+        600,
+        220
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Pyre",
+      "near": [
+        600,
+        340
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Thresher",
+      "near": [
+        600,
+        460
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Mire",
+      "near": [
+        600,
+        580
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Sling",
+      "near": [
+        600,
+        700
+      ],
+      "within": 30
+    },
+    {
+      "check": "position",
+      "ref": "Snoop",
+      "near": [
+        600,
+        820
+      ],
+      "within": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "333e14c3",
+      "a41adf60",
+      "8d996c38",
+      "f8f92b88",
+      "f9ed37a0",
+      "9191189d",
+      "0cc1446a",
+      "38771019",
+      "9a00386e",
+      "c86c0643",
+      "8b9fdc93",
+      "1ffbfa76",
+      "f5cd1669"
+    ]
+  }
+}

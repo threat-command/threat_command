@@ -1,0 +1,188 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.capture-standard-flight-deck",
+  "description": "The other way (S4, amendment 5): player c (Argent, no general) owns a Flight Deck, whose bar has no Talon; player a (Skyward, at peace with c) sends a Warden to capture it. Once a owns it, a is told to train a Talon there: a's general bar lists the Talon, so it is accepted and built. Fails when a captured structure keeps the previous owner's bar.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ppA",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "ppA2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "ppC",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "ppC2",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fd",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        520,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 250,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "warden"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "fd"
+    },
+    {
+      "tick": 700,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fd"
+      ],
+      "template": "u2050.Talon",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1200,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "fd",
+      "is": "c",
+      "atTick": 240
+    },
+    {
+      "check": "owner",
+      "ref": "fd",
+      "is": "a"
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Talon",
+      "player": "a",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2bc9f69f",
+      "60a86e95",
+      "9a18cc80",
+      "481e2165",
+      "ce818007",
+      "9ce1bd29",
+      "c9025604",
+      "d580324b",
+      "b312ce57",
+      "e9251e8f",
+      "920c2dc8",
+      "36cb416d",
+      "071aab72",
+      "27c37e3b",
+      "a265cfbc",
+      "045e867d",
+      "226deb08",
+      "f2a8e3f8",
+      "0eaff6e5",
+      "14b06389",
+      "d3137451",
+      "f841c349",
+      "5ac3eb2d",
+      "a13bea60",
+      "098e52ba",
+      "5da43774",
+      "73f42103",
+      "773899c9",
+      "298de53d",
+      "ee11bbe8",
+      "6aab5b4a",
+      "14f59166",
+      "83af4820",
+      "e52874b6",
+      "dc6dc57d",
+      "92372d03",
+      "b82603f9",
+      "73ecc767",
+      "a83d2e45",
+      "bf4a03fb"
+    ]
+  }
+}

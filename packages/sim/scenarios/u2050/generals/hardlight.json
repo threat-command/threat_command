@@ -1,0 +1,370 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.hardlight",
+  "description": "Hardlight (S4): an Argent player with the Hardlight general and one with none each have power, an Ops Center, a Flight Deck, a Mason and $100,000. Hardlight is told to train a Comet, a Shade and, as the control, a Shrike; the deck takes the Shrike and refuses the Comet and the Shade (two notInCommandSet). Aircraft cost 15 percent more (Shrike 1275 plus 15 percent), defences 20 percent less and build 20 percent faster (an Interceptor, 1100 and 14 s, is 880 and 11.2 s): both Masons are told to build an Interceptor at tick 3, Hardlight's stands complete by tick 460 and Standard's not yet at tick 500 (it is by the end). Fails when the Comet or Shade can be built, or the prices or the build time are not changed.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralHardlight"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "pp1A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "pp2A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "pp3A",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "ref": "ocA",
+      "template": "u2050.OpsCenter",
+      "owner": "a",
+      "pos": [
+        400,
+        450
+      ]
+    },
+    {
+      "ref": "mpA",
+      "template": "u2050.MusterPoint",
+      "owner": "a",
+      "pos": [
+        300,
+        450
+      ]
+    },
+    {
+      "ref": "fdA",
+      "template": "u2050.FlightDeck",
+      "owner": "a",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "pp1C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "pp2C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "pp3C",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "mpC",
+      "template": "u2050.MusterPoint",
+      "owner": "c",
+      "pos": [
+        300,
+        1450
+      ]
+    },
+    {
+      "ref": "fdC",
+      "template": "u2050.FlightDeck",
+      "owner": "c",
+      "pos": [
+        800,
+        1450
+      ]
+    },
+    {
+      "ref": "masonA",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "masonC",
+      "template": "u2050.Mason",
+      "owner": "c",
+      "pos": [
+        700,
+        1700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        3000,
+        2500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Comet",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Shade",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fdA"
+      ],
+      "template": "u2050.Shrike",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fdC"
+      ],
+      "template": "u2050.Shrike",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "build",
+      "objects": [
+        "masonA"
+      ],
+      "template": "u2050.Interceptor",
+      "pos": [
+        900,
+        800
+      ],
+      "yawDeg": 0
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "build",
+      "objects": [
+        "masonC"
+      ],
+      "template": "u2050.Interceptor",
+      "pos": [
+        900,
+        1800
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Comet",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Shade",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Shrike",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Shrike",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 97653.5,
+      "max": 97654.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 97624.5,
+      "max": 97625.5
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Interceptor",
+      "complete": true,
+      "min": 1,
+      "max": 1,
+      "atTick": 460
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Interceptor",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 500
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Interceptor",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ae8946b8",
+      "7196f962",
+      "4cfb17de",
+      "c3f768ea",
+      "4e164fc6",
+      "dca92c46",
+      "aa47b6fe",
+      "1e1cf212",
+      "9ab8f55b",
+      "a9619606",
+      "315bfa90",
+      "534c47e7",
+      "e083ea6b",
+      "6890708c",
+      "c03c3b89",
+      "2b808aa3",
+      "09bce12f",
+      "4e0be5c9",
+      "677d8968",
+      "f2ef400c"
+    ]
+  }
+}

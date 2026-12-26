@@ -1,0 +1,208 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-capture",
+  "description": "A real America Ranger (specialAbility SpecialAbilityRangerCaptureBuilding: StartAbilityRange 5, UnpackTime 3,000 ms = 90 ticks, PreparationTime 20,000 ms = 600 ticks, AwardXPForTriggering 15; the power's ReloadTime 15,000 ms = 450 ticks counts from his creation) stands touching a China-owned Oil Derrick (TechOilDerrick: autoDeposit every 360 ticks, 200 each, InitialCaptureBonus 1,000), and the player has Upgrade_InfantryCaptureBuilding. He is ordered at tick 460 (the power is ready from tick 450). INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 192-476, triggerAbilityEffect 1426, AutoDepositUpdate.cpp 105-216): the order is taken in the step of tick 461, the module wakes on 462 and unpacks 90 ticks, the preparation (power fired once, at its start, tick 552) counts 600 down and the update that reaches zero captures: 460 + 1 + 1 + 90 + 600 = 1,152. The owner changes then and not before (ownerChanged once, reason capture), the 15 experience are 15 skill points, the capture bonus 1,000 is paid at once (the derrick has run past its first period, which armed it) and the deposit period restarts: America gets 200 at 1,152 + 360 = 1,512; China was paid 200 at ticks 360, 720 and 1,080 (5,000 + 600 = 5,600 at 1,151).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "upgrades": [
+        "zh.Upgrade_InfantryCaptureBuilding"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "derrick",
+      "template": "zh.TechOilDerrick",
+      "owner": "china",
+      "pos": [
+        440,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 460,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "ranger"
+      ],
+      "power": "zh.SpecialAbilityRangerCaptureBuilding",
+      "target": "derrick"
+    }
+  ],
+  "run": {
+    "maxTicks": 1600
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "derrick",
+      "is": "china",
+      "atTick": 1151
+    },
+    {
+      "check": "owner",
+      "ref": "derrick",
+      "is": "usa",
+      "atTick": 1152
+    },
+    {
+      "check": "event",
+      "type": "ownerChanged",
+      "where": {
+        "id": "derrick",
+        "reason": "capture"
+      },
+      "count": 1
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialAbilityRangerCaptureBuilding",
+      "fired": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 552
+      },
+      "count": 1
+    },
+    {
+      "check": "rank",
+      "player": "usa",
+      "field": "skillPoints",
+      "is": 15,
+      "atTick": 1200
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 5600,
+      "atTick": 1151
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 5000,
+      "atTick": 1151
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 6000,
+      "atTick": 1152
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 6000,
+      "atTick": 1511
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 6200,
+      "atTick": 1512
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fe0f1a2a",
+      "f565ccf0",
+      "463b1b4c",
+      "f465bf2e",
+      "98ad7956",
+      "9f365d52",
+      "6da9121c",
+      "001903d9",
+      "b3ce96cc",
+      "f76bc856",
+      "9639bd50",
+      "910b41b7",
+      "f941549a",
+      "196dac9e",
+      "3743cfc7",
+      "a508059a",
+      "2fd03cd9",
+      "579edf15",
+      "71124f19",
+      "3e810f8b",
+      "3c857a80",
+      "2021128d",
+      "db5e40d6",
+      "b0d1d095",
+      "e7a6015a",
+      "2156b2d1",
+      "dcb3c67e",
+      "d793efa8",
+      "1c6bb48b",
+      "90384ce4",
+      "fe1756e3",
+      "c702a6d5",
+      "070d6f95",
+      "ac36f2be",
+      "ad0d6de3",
+      "ae490e90",
+      "1abccc08",
+      "42e4aa9c",
+      "ab192903",
+      "03d04323",
+      "88000617",
+      "4162eb45",
+      "39f46ead",
+      "7fc085cf",
+      "2a64d414",
+      "3b05796d",
+      "4f89e4b4",
+      "27d1acaf",
+      "0c4d6ac1",
+      "f012c521",
+      "3f866a37",
+      "903f68dc",
+      "ff4f7d62"
+    ]
+  }
+}

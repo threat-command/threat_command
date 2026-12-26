@@ -1,0 +1,290 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.upkeep.null-directive-herald-field",
+  "description": "The Herald's field (docs/plans/null-directive-completion.md WP6, docs/components/power-upkeep.md): Aggressive mode's Herald lets the army fight far from the Reactors. A Core (4 power) and a Herald (supply 4) make 8; the Fabricator (1) and six Stalkers (2 each) draw 13, a deficit of 5: tier 2 (units that carry powerUpkeep fire slower) from tick 100. Stalker s1 stands 50 from the Herald and fires at full rate, about 22 shots in 300 ticks; s2 stands 500 away and fires at 60 percent, about 13. The Herald dies at tick 600 and the field ends with it: s1 is cut to the same 13. Fails when the field does not shelter s1, when it shelters s2 as well, and when it outlives the Herald. BASIS: the heraldField component; Economy.brownOutChanged.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 5000,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        700
+      ]
+    },
+    {
+      "ref": "h",
+      "template": "u2050.Herald",
+      "owner": "a",
+      "pos": [
+        500,
+        450
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        450,
+        450
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        1000,
+        450
+      ]
+    },
+    {
+      "ref": "ec1",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        550,
+        400
+      ]
+    },
+    {
+      "ref": "ec2",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        1050,
+        400
+      ]
+    },
+    {
+      "ref": "f1",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        140,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "f2",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        180,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "f3",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        220,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "f4",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        260,
+        500
+      ],
+      "complete": false
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1"
+      ],
+      "target": "ec1"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s2"
+      ],
+      "target": "ec2"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "debug.kill",
+      "objects": [
+        "h"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 8,
+      "atTick": 150
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 13,
+      "atTick": 150
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "is": 2,
+      "atTick": 150
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 200,
+      "maxTick": 499,
+      "min": 20,
+      "max": 24
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s2"
+      },
+      "minTick": 200,
+      "maxTick": 499,
+      "min": 11,
+      "max": 15
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s1"
+      },
+      "minTick": 700,
+      "maxTick": 999,
+      "min": 11,
+      "max": 15
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "s2"
+      },
+      "minTick": 700,
+      "maxTick": 999,
+      "min": 11,
+      "max": 15
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9c5ecc06",
+      "2ce3bcc4",
+      "aa86f1e2",
+      "a6f78e33",
+      "ef547bea",
+      "83e4907b",
+      "1017ad75",
+      "23e8efee",
+      "f31b0583",
+      "e220020f",
+      "4005b4ab",
+      "f55e1c20",
+      "12240033",
+      "f3645cec",
+      "798780ad",
+      "75f6cad2",
+      "99a851cf",
+      "8fba36b6",
+      "9ffdb647",
+      "af52d372",
+      "340f189a",
+      "b420dfbe",
+      "f99e102e",
+      "9620ea88",
+      "e912bc0d",
+      "1c511c61",
+      "3eecdef6",
+      "19232438",
+      "1db82f58",
+      "84fe8127",
+      "f2cf1236",
+      "50c72c5f",
+      "e0d83b0c"
+    ]
+  }
+}

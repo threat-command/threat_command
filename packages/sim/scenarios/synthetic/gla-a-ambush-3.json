@@ -1,0 +1,108 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-ambush-3",
+  "description": "Rebel Ambush 3 (EA SUPERWEAPON_RebelAmbush3). BASIS: the stock lists create 16 Rebels (UpgradeOCL picks the highest science owned), FormationSpread 20 to 30, within 400 of the target; Reload 240000 ms on the player's shared timer (ready the first time).",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_RebelAmbush1",
+        "fxg.SCIENCE_RebelAmbush2",
+        "fxg.SCIENCE_RebelAmbush3"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.AmbushCC",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerAmbush",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.Rebel",
+      "min": 16,
+      "max": 16,
+      "atTick": 20
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "fxg.Rebel",
+      "min": 0,
+      "max": 0,
+      "atTick": 4
+    },
+    {
+      "check": "power",
+      "player": "gla",
+      "power": "fxg.PowerAmbush",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "eb7e3cb2",
+      "e44cafab"
+    ]
+  }
+}

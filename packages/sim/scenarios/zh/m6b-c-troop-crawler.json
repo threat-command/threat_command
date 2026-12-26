@@ -1,0 +1,149 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-troop-crawler",
+  "description": "A real China Troop Crawler (container.transport ContainMax 8, InitialPayload 8 Red Guards, ExitDelay 250 ms = 8 ticks, ai.assaultTransport) is ordered at tick 10 to attack an America Barracks 200 away. INDEPENDENT BASIS (AssaultTransportAIUpdate.cpp, TransportContain): the 8 Red Guards are made inside it at tick 1 (8 contained events); on the attack order they leave one per exit delay, the first at tick 12 and every 8 after it (12, 20 ... 68), all 8, and attack the Barracks: it takes damage from them.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tc",
+      "template": "zh.ChinaVehicleTroopCrawler",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "tc"
+      ],
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "container": "tc"
+      },
+      "count": 8
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.ChinaInfantryRedguard"
+      },
+      "count": 8
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "tc"
+      },
+      "count": 8
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "tc",
+        "tick": 12
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "container": "tc",
+        "tick": 68
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "bld"
+      },
+      "min": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fe53d23c",
+      "1b29f38a",
+      "e3782199",
+      "27d1f0a4",
+      "22f0c64d",
+      "cc84bc96",
+      "2fd48c28",
+      "5eac9f1b",
+      "5a4d0716",
+      "6aa91ebc",
+      "4b9df706",
+      "d25c03fc",
+      "054831da",
+      "17eed3b0",
+      "262367c0",
+      "6adfba01",
+      "3f0ea37d",
+      "72fed5cd",
+      "d5c7d95d",
+      "24faacef"
+    ]
+  }
+}

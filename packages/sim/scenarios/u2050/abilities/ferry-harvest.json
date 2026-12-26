@@ -1,0 +1,185 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.ferry-harvest",
+  "description": "FI-6a-2 proof (the Ferry harvests on the generic supply AI): an Argent Ferry sent to a supply dock gathers 8 boxes of 75 and flies them to its Depot, twice inside 90 seconds. Fails when the Ferry's AI is not the flying harvester (an ai.jet Ferry never delivers).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "da",
+      "template": "u2050.Depot",
+      "owner": "a",
+      "pos": [
+        200,
+        300
+      ]
+    },
+    {
+      "ref": "sa",
+      "template": "u2050.SupplyDock",
+      "owner": "a",
+      "pos": [
+        700,
+        300
+      ]
+    },
+    {
+      "ref": "fa",
+      "template": "u2050.Ferry",
+      "owner": "a",
+      "pos": [
+        260,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "fa"
+      ],
+      "target": "sa"
+    }
+  ],
+  "run": {
+    "maxTicks": 2700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fa"
+      },
+      "min": 2
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "fa",
+        "amount": 600
+      },
+      "min": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f72681f1",
+      "d17a43b3",
+      "05fe6431",
+      "d852e558",
+      "f4810fd0",
+      "84c5a696",
+      "58e64dd6",
+      "52ffc763",
+      "0e3f059d",
+      "db2c083a",
+      "c24678bb",
+      "a6693bca",
+      "fcc49656",
+      "64b975c7",
+      "87c4f0f5",
+      "1e1f6da9",
+      "0d2682a1",
+      "d3ca4c34",
+      "774810a4",
+      "f808559e",
+      "59755138",
+      "bbe44280",
+      "f1c54597",
+      "21e2c9d0",
+      "b5723ec9",
+      "d4ae96d2",
+      "ae57123e",
+      "f01fb41e",
+      "4f446bc3",
+      "2f914a7d",
+      "1e8a1ae3",
+      "8359af99",
+      "bee79185",
+      "3ff899a4",
+      "a54815bc",
+      "86d54a5a",
+      "99ad5ca2",
+      "7d98af69",
+      "2777e97c",
+      "9d3df7b2",
+      "0eebed2a",
+      "1bd3d187",
+      "a0523cd3",
+      "a3bb34f7",
+      "24588b4e",
+      "5b4e3360",
+      "aa0e8582",
+      "bf8f56c6",
+      "0e2bce62",
+      "78e78371",
+      "98fb3f8d",
+      "652b002e",
+      "9f4094d2",
+      "45d666ba",
+      "2082a0f1",
+      "2668824a",
+      "c601ecab",
+      "bb961055",
+      "1987679e",
+      "9a8846f6",
+      "c62c2f70",
+      "85fdba8b",
+      "257c7a2d",
+      "8d3462ee",
+      "fe467f12",
+      "0286ee77",
+      "f1c17052",
+      "7b114802",
+      "3bd49d12",
+      "e3d12ca1",
+      "54f2d662",
+      "e3fddc84",
+      "38ef2ce8",
+      "3ddb2aac",
+      "35a491f1",
+      "e6fbc6a6",
+      "6c5237ce",
+      "8354108a",
+      "1a6df109",
+      "3c29ddee",
+      "bd107299",
+      "2e801d02",
+      "d973541a",
+      "04699b35",
+      "8db956da",
+      "d0a58e80",
+      "c3692710",
+      "30ebe322",
+      "96b9d3e5",
+      "7e09e75a"
+    ]
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.wraith-override",
+  "description": "FI-6a-7 proof (the Wraith's Override, docs/components/blink-override.md): an Argent Wraith (w) turns a Kiln Blockhouse (bh) 100 away at tick 1850, after its 60 second reload. For the next 20 seconds the Blockhouse is Argent's: it fires on its former owner's Ram (r), which is dead before the Override ends, and the Ram's health at tick 1990 is 250 of its full 415. At tick 2450 it goes back to Kiln, and then it fires on the Argent Sabre (s) that walks into its range (330) from 405 away at tick 2500. Until the turn the Blockhouse is Kiln's and the Sabre is untouched. A checkpoint taken inside the Override (tick 2100) and one after it (tick 2500) conform. Fails when there is no override component (the owner never changes), when the Blockhouse does not go back, or when it keeps firing for its old owner.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 47,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bh",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        660,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "s",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        195,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithOverride",
+      "target": "bh"
+    },
+    {
+      "tick": 2500,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s"
+      ],
+      "to": [
+        375,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2800
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "bh",
+      "is": "b",
+      "atTick": 1800
+    },
+    {
+      "check": "owner",
+      "ref": "bh",
+      "is": "a",
+      "atTick": 2000
+    },
+    {
+      "check": "owner",
+      "ref": "bh",
+      "is": "b",
+      "atTick": 2500
+    },
+    {
+      "check": "object",
+      "ref": "r",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 1840
+    },
+    {
+      "check": "object",
+      "ref": "r",
+      "field": "health",
+      "min": 249.5,
+      "max": 250.5,
+      "atTick": 1990
+    },
+    {
+      "check": "alive",
+      "ref": "r",
+      "is": false
+    },
+    {
+      "check": "object",
+      "ref": "w",
+      "field": "health",
+      "min": 459.99,
+      "max": 460.01,
+      "atTick": 2790
+    },
+    {
+      "check": "object",
+      "ref": "s",
+      "field": "health",
+      "min": 239.99,
+      "max": 240.01,
+      "atTick": 2490
+    },
+    {
+      "check": "object",
+      "ref": "s",
+      "field": "health",
+      "min": 43,
+      "max": 44,
+      "atTick": 2790
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7e097033",
+      "fc651a15",
+      "b70ef01b",
+      "eef2cb48",
+      "d940a626",
+      "becad8dd",
+      "253d07bf",
+      "fc007ff3",
+      "2822db3b",
+      "93dd99c6",
+      "45821fbc",
+      "d680813e",
+      "7da0482f",
+      "8156333b",
+      "8a105ce0",
+      "d49b2f67",
+      "21f99b0e",
+      "0bf5a288",
+      "02e63a39",
+      "69ef62d3",
+      "ed4a10cc",
+      "8b00e31c",
+      "44277dfd",
+      "490b6cbb",
+      "dc8d8e0b",
+      "a2a4fe70",
+      "778612c3",
+      "56a82764",
+      "3934dea7",
+      "e644f933",
+      "1d684ef6",
+      "066a0470",
+      "ba11ed20",
+      "0c87891c",
+      "391372fd",
+      "d864f142",
+      "043137f4",
+      "99274b31",
+      "0ea26370",
+      "f958efea",
+      "37cf3bcc",
+      "bb27b868",
+      "90e1cf7f",
+      "00313b84",
+      "b10c24a3",
+      "de8203ca",
+      "acf2a0b9",
+      "4db2d5bb",
+      "c8ff3ce7",
+      "9104d071",
+      "54261da5",
+      "a5fe61f2",
+      "6644b00a",
+      "77b0d6c2",
+      "2ae3633d",
+      "08b4f427",
+      "341db2eb",
+      "8bb22d1c",
+      "5ea20702",
+      "af7c6f11",
+      "b6194ead",
+      "21b88a5f",
+      "484e59aa",
+      "082796ef",
+      "b5bf23c8",
+      "86472b9b",
+      "0317b9b9",
+      "d2f43cc6",
+      "91a1eb61",
+      "c95dc873",
+      "b00ae651",
+      "169accef",
+      "3ad05f6d",
+      "5d1c533e",
+      "837fab3b",
+      "fe15994b",
+      "af1211b1",
+      "e37d9c7d",
+      "47d4cf7a",
+      "707a3323",
+      "6ae14e0b",
+      "35b57b8d",
+      "758b2eb9",
+      "8177b9ef",
+      "5acad714",
+      "595fdc17",
+      "ce694eaa",
+      "9a59ad48",
+      "d5854d7b",
+      "0ee94a88",
+      "14522936",
+      "06f4400c",
+      "10bcfeec"
+    ]
+  }
+}

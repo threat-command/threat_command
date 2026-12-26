@@ -1,0 +1,154 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-anthrax",
+  "description": "The Anthrax Bomb (EA SUPERWEAPON_AnthraxBomb). BASIS: a cargo plane comes from the map edge and lets the bomb go within DeliveryDistance 140 of the target; the bomb falls straight down (the plane's KeepContainerVelocityOnExit is the transport keys of WP-B) and dies 40 above the ground, firing AnthraxBombWeapon: 200 in radius 100 against the buildings' edges. The building 20 from where it lands (and the one at the target, 120 away) take 200 of 300; the one 240 away takes none. The plane is the player's.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "fxg.SCIENCE_AnthraxBomb"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "fxg.AnthraxCC",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "atTarget",
+      "template": "fxg.Trapped",
+      "owner": "usa",
+      "pos": [
+        600,
+        400
+      ]
+    },
+    {
+      "ref": "nearDrop",
+      "template": "fxg.Trapped",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "beyond",
+      "template": "fxg.Trapped",
+      "owner": "usa",
+      "pos": [
+        600,
+        520
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "fxg.PowerAnthrax",
+      "pos": [
+        600,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 250
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerCompleted",
+      "min": 1,
+      "where": {
+        "power": "fxg.PowerAnthrax"
+      }
+    },
+    {
+      "check": "health",
+      "ref": "nearDrop",
+      "min": 100,
+      "max": 100
+    },
+    {
+      "check": "health",
+      "ref": "atTarget",
+      "min": 100,
+      "max": 100
+    },
+    {
+      "check": "health",
+      "ref": "beyond",
+      "min": 300,
+      "max": 300
+    },
+    {
+      "check": "power",
+      "player": "gla",
+      "power": "fxg.PowerAnthrax",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "feda710f",
+      "eb7fc843",
+      "3a545572",
+      "fae4e72e",
+      "01d4253a",
+      "ae105e09",
+      "7b75f407",
+      "ceb63465"
+    ]
+  }
+}

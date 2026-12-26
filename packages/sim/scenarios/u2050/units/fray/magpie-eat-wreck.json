@@ -1,0 +1,283 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "id": "u2050.units.fray.magpie-eat-wreck",
+  "description": "Item 2 of the Fray pass (the Magpie's Eat Wreck, docs/components/eat-wreck.md). Two Kiln Rams (ram1, ram2) are destroyed at tick 5 and leave the wrecks #6 and #7. Magpie m1 (400 health, hurt to 100 at tick 2) is ordered onto wreck #6 at tick 200, 140 away: it drives up, works for 3 seconds, and the wreck is gone with the Magpie at 300 (half of its full 400) and none of the wreck's scrap banked (Fray scrap stays 0). Magpie m2 at full health is ordered onto the same wreck and the verdict refuses it (one commandRejected). Magpie m3 (hurt to 100) is ordered onto wreck #7 and given a move order 20 ticks later: the wreck stays and m3 stays at 100. Fails when the Magpie has no `eatWreck` (the wreck stays, no heal), when the wreck's scrap is banked, and when another order does not cancel it.",
+  "seed": 92,
+  "objects": [
+    {
+      "ref": "m1",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m2",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        500,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "m3",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        500,
+        900
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        640,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        640,
+        900
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "m1"
+      ],
+      "amount": 300,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.damage",
+      "objects": [
+        "m3"
+      ],
+      "amount": 300,
+      "damageType": "unresistable"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram1"
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram2"
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "m1"
+      ],
+      "power": "u2050.Ability_MagpieEatWreck",
+      "target": "#6"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "m2"
+      ],
+      "power": "u2050.Ability_MagpieEatWreck",
+      "target": "#6"
+    },
+    {
+      "tick": 200,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "m3"
+      ],
+      "power": "u2050.Ability_MagpieEatWreck",
+      "target": "#7"
+    },
+    {
+      "tick": 220,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "m3"
+      ],
+      "to": [
+        500,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "m1",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 205
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 2,
+      "atTick": 205
+    },
+    {
+      "check": "object",
+      "ref": "m1",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 300
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 2,
+      "atTick": 300
+    },
+    {
+      "check": "object",
+      "ref": "m1",
+      "field": "health",
+      "min": 299.99,
+      "max": 300.01,
+      "atTick": 450
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 450
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 450
+    },
+    {
+      "check": "object",
+      "ref": "m2",
+      "field": "health",
+      "min": 399.99,
+      "max": 400.01,
+      "atTick": 450
+    },
+    {
+      "check": "object",
+      "ref": "m3",
+      "field": "health",
+      "min": 99.99,
+      "max": 100.01,
+      "atTick": 450
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_MagpieEatWreck"
+      },
+      "minTick": 300,
+      "maxTick": 340
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c1c6531a",
+      "f677f449",
+      "ee6940f1",
+      "44567121",
+      "c0afaafb",
+      "66e58c55",
+      "449061e4",
+      "5dbd124b",
+      "e5a72bba",
+      "413f67bf",
+      "5f722d6a",
+      "74ece514",
+      "98f4cf00",
+      "45c520f0",
+      "523e3720",
+      "70f7402e",
+      "37fa5291",
+      "fcebe046",
+      "99bde1e7",
+      "45fbd826"
+    ]
+  }
+}

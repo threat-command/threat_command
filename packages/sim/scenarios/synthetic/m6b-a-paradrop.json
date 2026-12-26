@@ -1,0 +1,118 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-a-paradrop",
+  "description": "A paradrop (fxa.OclParadrop: one bomber carrying five fxa.Ranger each in an fxa.Chute, DeliveryDistance 100, DropDelay 200 ms = 6 ticks, ParachuteDirectly) fired at tick 100 (the centre's own 90-tick countdown has run) at (1000, 1000). INDEPENDENT BASIS (EA ParachuteContain.cpp, DeliverPayloadAIUpdate.cpp): every chute leaves the bomber 7 ticks after the last (5 chute releases), falls free until it has dropped ParachuteOpenDist 25, opens, steers to the target (ParachuteDirectly: setOverrideDestination), and on reaching the ground lets its rider out (5 more releases) and dies. The five Rangers are owned by the caster and alive at the end and no chute is left. (Where each one lands, within 60 of the target and unhurt, is checked by packages/sim/tests/payload/deliverPayload.test.ts: a scenario check cannot name an object an OCL made.)",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "c",
+      "template": "fxa.DropCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "c"
+      ],
+      "power": "fxa.PowerParadrop",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "released",
+      "count": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Ranger",
+      "min": 5,
+      "max": 5,
+      "atTick": 700
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "fxa.Chute",
+      "min": 0,
+      "max": 0,
+      "atTick": 700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "600d45ae",
+      "a4bdca80",
+      "f8a149ea",
+      "0c6df075",
+      "bcbcc2b2",
+      "b6baa219",
+      "ba3976f0",
+      "e2cf5ad0",
+      "61cb9354",
+      "7181ddbd",
+      "f16ce295",
+      "5606aab2",
+      "d8c7d3b2",
+      "0bccde20",
+      "99d0f532",
+      "9adb3270",
+      "83e04ceb",
+      "501bdf29",
+      "ce646ce8",
+      "58066bc7",
+      "f6937b4a",
+      "ded7a321",
+      "0bf76c8c"
+    ]
+  }
+}

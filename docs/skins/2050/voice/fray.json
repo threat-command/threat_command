@@ -1,0 +1,666 @@
+{
+  "faction": "fray",
+  "treatment": "fray_radio",
+  "style": "Informal street radio. Scrap, salvage, side streets, borrowed gear, dark humour. Nobody says sir.",
+  "eva": {
+    "cast": [
+      "fray_eva"
+    ],
+    "treatment": "fray_eva",
+    "BaseUnderAttack": [
+      "[urgent] Heads up, they found the hideout!",
+      "[urgent] They're kicking in our doors!",
+      "[urgent] Home's getting hit, somebody move!"
+    ],
+    "UnitUnderAttack": [
+      "[urgent] One of ours is catching fire out there.",
+      "[urgent] Somebody's in trouble in the field.",
+      "[urgent] Our crew's getting shot at."
+    ],
+    "BuildingComplete": [
+      "Another shack's up. Don't ask how.",
+      "Built it. Mostly with duct tape."
+    ],
+    "UpgradeComplete": [
+      "New trick, ready to use.",
+      "Got the upgrade. Paid in cash."
+    ],
+    "LowPower": [
+      "We're running out of juice.",
+      "Lights are flickering. Find more power."
+    ],
+    "Victory": [
+      "[excited] They're gone. The streets are ours."
+    ],
+    "Defeat": [
+      "[sighs] We lost. Melt into the crowd."
+    ],
+    "InsufficientFunds": [
+      "We're broke, boss.",
+      "Can't pay for that. Scrounge more."
+    ],
+    "HackedPower": [
+      "[urgent] Someone yanked our plug. Power's gone!"
+    ],
+    "HackedSupply": [
+      "[urgent] They hijacked the supply run. Our scrap's going nowhere."
+    ],
+    "HackedProduction": [
+      "[urgent] The workshop's locked up. Nothing's getting built."
+    ],
+    "HackedDefences": [
+      "[urgent] Our guns just went dead. Somebody hacked them."
+    ],
+    "HackedRadar": [
+      "[urgent] Somebody threw a blanket over the radar."
+    ],
+    "HackedCash": [
+      "[urgent] They're picking our pockets. The cash is leaking!"
+    ],
+    "HackIncoming": [
+      "[urgent] We're being hacked! Somebody do something clever."
+    ],
+    "HackLaunched": [
+      "Sent them a nasty surprise. Let's see how they like it."
+    ],
+    "SystemsRestored": [
+      "Back online. Told you the duct tape would hold."
+    ],
+    "FirewallOnline": [
+      "New lock on the door. Good luck getting in now."
+    ],
+    "BlackoutIncoming": [
+      "[urgent] Blackout incoming! Lights out, everybody!"
+    ],
+    "BlackoutLaunched": [
+      "Pulled the plug on them. Lights out for the neighbours."
+    ],
+    "BlackoutRestored": [
+      "Lights are back. Nobody touch anything."
+    ]
+  },
+  "units": [
+    {
+      "name": "Tinker",
+      "cast": [
+        "fray_tinker"
+      ],
+      "select": [
+        "What needs fixing?",
+        "Tinker. Tools out.",
+        "I'll make it work.",
+        "Got scrap, got time."
+      ],
+      "move": [
+        "Hauling my kit.",
+        "Heading over, slow.",
+        "Off to scrounge.",
+        "Arms full of junk."
+      ],
+      "attack": [
+        "I build, I don't shoot.",
+        "Call someone with a gun.",
+        "Not my job, friend.",
+        "I'll hide behind the crates."
+      ],
+      "create": [
+        "Tinker here. Bring me junk and I'll bring you a base."
+      ],
+      "die": [
+        "Couldn't fix... this one.",
+        "Tools... down."
+      ]
+    },
+    {
+      "name": "Partisan",
+      "cast": [
+        "fray_soldier"
+      ],
+      "select": [
+        "Talk to me, I'm listening.",
+        "Partisan, what's up?",
+        "Rifle's loaded.",
+        "Got a job?"
+      ],
+      "move": [
+        "Taking the back alleys.",
+        "Cutting through the yards.",
+        "Keeping my head down.",
+        "Going the long way."
+      ],
+      "attack": [
+        "[excited] Make some noise!",
+        "Pop them!",
+        "Shoot and scoot.",
+        "Hit them from the side."
+      ],
+      "create": [
+        "New face. Old rifle. Let's go."
+      ],
+      "die": [
+        "Not... like this.",
+        "Keep... fighting."
+      ]
+    },
+    {
+      "name": "Barb",
+      "cast": [
+        "fray_young"
+      ],
+      "select": [
+        "Barb. Rocket's printed.",
+        "Tube's warm.",
+        "Got something armoured?",
+        "Ready to pop a tin can."
+      ],
+      "move": [
+        "Running with the tube.",
+        "Ducking through.",
+        "Getting closer.",
+        "Find me an angle."
+      ],
+      "attack": [
+        "Rocket out!",
+        "Crack that shell.",
+        "Boom, eat it.",
+        "Plastic rocket, real hole."
+      ],
+      "create": [
+        "Barb's here. Printed it myself."
+      ],
+      "die": [
+        "Ow... that's it for me.",
+        "Rocket... jammed."
+      ]
+    },
+    {
+      "name": "Rabble",
+      "cast": [
+        "fray_soldier",
+        "fray_female",
+        "fray_young"
+      ],
+      "select": [
+        "[shouting] We're here!",
+        "[shouting] What now?",
+        "[shouting] Point us somewhere!",
+        "[shouting] We're angry!"
+      ],
+      "move": [
+        "[shouting] Down that road!",
+        "[shouting] Everybody, move!",
+        "[shouting] Down the street!",
+        "[shouting] Follow the noise!"
+      ],
+      "attack": [
+        "[shouting] Swarm them!",
+        "[shouting] Throw it!",
+        "[shouting] Burn it down!",
+        "[shouting] Everybody, now!"
+      ],
+      "create": [
+        "[shouting] The street's on its feet!"
+      ],
+      "die": [
+        "[shouting] They got us!",
+        "[shouting] Scatter!"
+      ]
+    },
+    {
+      "name": "Jack",
+      "cast": [
+        "fray_jack"
+      ],
+      "select": [
+        "Jack. Cable's ready.",
+        "Looking for a ride.",
+        "Shiny vehicle somewhere?",
+        "Fingers itching."
+      ],
+      "move": [
+        "Slipping in close.",
+        "They won't notice me.",
+        "Sneaking around back.",
+        "Quiet steps."
+      ],
+      "attack": [
+        "Plugging in. Mine now.",
+        "Nice wheels. Thanks.",
+        "Jacked.",
+        "Hello, new ride."
+      ],
+      "create": [
+        "Jack's on the street. Lock your cars."
+      ],
+      "die": [
+        "Unplugged...",
+        "Cable's... cut."
+      ]
+    },
+    {
+      "name": "Nomad",
+      "cast": [
+        "fray_nomad"
+      ],
+      "hero": true,
+      "select": [
+        "The legend himself.",
+        "Nomad. You rang?",
+        "Let me guess, someone needs shooting.",
+        "Scope's clean.",
+        "I don't do crowds.",
+        "Make it interesting."
+      ],
+      "move": [
+        "Wandering, as usual.",
+        "Somewhere with a view.",
+        "Off the map.",
+        "Taking the scenic route.",
+        "Leaving the trail cold.",
+        "Going where they aren't."
+      ],
+      "attack": [
+        "Nothing personal.",
+        "Out of the seat, driver.",
+        "One round, one story.",
+        "That's the job.",
+        "They'll talk about this one.",
+        "Window seat, permanently."
+      ],
+      "create": [
+        "Nomad's back. You're welcome.",
+        "Heard you needed a legend."
+      ],
+      "die": [
+        "Well... that's a new ending.",
+        "Tell it... properly."
+      ]
+    },
+    {
+      "name": "Glitch",
+      "cast": [
+        "fray_glitch"
+      ],
+      "select": [
+        "Glitch. Wires in my pocket.",
+        "Which building?",
+        "Ready to break something.",
+        "Shh. Listening."
+      ],
+      "move": [
+        "Slipping in.",
+        "Ghosting over.",
+        "Nobody saw me.",
+        "Heading inside."
+      ],
+      "attack": [
+        "Lights out, everyone.",
+        "Draining their wallet.",
+        "Cutting the power.",
+        "Oops, all broken."
+      ],
+      "create": [
+        "Glitch here. Things stop working around me."
+      ],
+      "die": [
+        "System... crash.",
+        "Lights out... for me."
+      ]
+    },
+    {
+      "name": "Rattler",
+      "cast": [
+        "fray_crew"
+      ],
+      "select": [
+        "Rattler. Still runs.",
+        "Held together, mostly.",
+        "Scrap tank, ready.",
+        "Engine's coughing, but go."
+      ],
+      "move": [
+        "Rattling along.",
+        "Wheeling around.",
+        "Bouncing forward.",
+        "Hope the treads hold."
+      ],
+      "attack": [
+        "Welded gun, bang!",
+        "Hit and grab parts.",
+        "Pepper them.",
+        "Salvage after."
+      ],
+      "create": [
+        "Rattler welded and running. Mostly."
+      ]
+    },
+    {
+      "name": "Bandit",
+      "cast": [
+        "fray_bandit"
+      ],
+      "select": [
+        "Bandit. Bed gun's hot.",
+        "Hop in.",
+        "Fast truck, faster gun.",
+        "Keys in, engine up."
+      ],
+      "move": [
+        "Flooring it.",
+        "Kicking up dust.",
+        "Around the corner.",
+        "Hang on back there."
+      ],
+      "attack": [
+        "Light up the gun.",
+        "Empty the belt.",
+        "Pass and blast!",
+        "Gunner, go to work."
+      ],
+      "create": [
+        "Bandit's here, with whatever gun was lying around."
+      ]
+    },
+    {
+      "name": "Snoop",
+      "cast": [
+        "fray_tinker"
+      ],
+      "select": [
+        "Snoop. Antennas twitching.",
+        "Stolen ears, listening.",
+        "Radar's up.",
+        "Dots on the screen."
+      ],
+      "move": [
+        "Moving the van.",
+        "Driving with the dish.",
+        "Rolling to listen.",
+        "Parking somewhere sneaky."
+      ],
+      "attack": [
+        "Scanning the block.",
+        "I just watch.",
+        "No gun in this van.",
+        "Call a shooter."
+      ],
+      "create": [
+        "Snoop van ready. We hear everything now."
+      ]
+    },
+    {
+      "name": "Hail",
+      "cast": [
+        "fray_crew"
+      ],
+      "select": [
+        "Hail. Four barrels.",
+        "Sky's my business.",
+        "Quad gun ready.",
+        "Flatbed listening."
+      ],
+      "move": [
+        "Hauling the guns.",
+        "Rolling to cover.",
+        "Moving the flatbed.",
+        "Truck's moving."
+      ],
+      "attack": [
+        "Hail, hail, hail!",
+        "Shred it.",
+        "Four barrels, one bird.",
+        "Fill the air."
+      ],
+      "create": [
+        "Hail truck loaded. Their planes better watch it."
+      ]
+    },
+    {
+      "name": "Mire",
+      "cast": [
+        "fray_young"
+      ],
+      "select": [
+        "Mire. Tank's sloshing.",
+        "Mask on.",
+        "Got the nasty stuff.",
+        "Fog's ready."
+      ],
+      "move": [
+        "Spraying as I go.",
+        "Slow tractor, moving.",
+        "Dragging the tank.",
+        "Keep upwind."
+      ],
+      "attack": [
+        "Fog them.",
+        "Eat this cloud.",
+        "Poisoning the ground.",
+        "Corrosion, coming up."
+      ],
+      "create": [
+        "Mire rolling. Hold your breath."
+      ]
+    },
+    {
+      "name": "Skitter",
+      "cast": [
+        "fray_bandit"
+      ],
+      "select": [
+        "Skitter. Engine screaming.",
+        "Rockets racked.",
+        "Fast is the plan.",
+        "Buggy's yours."
+      ],
+      "move": [
+        "Zooming.",
+        "Gone already.",
+        "Tearing across.",
+        "Hit the gas."
+      ],
+      "attack": [
+        "Fire everything and run!",
+        "Rockets, rockets!",
+        "Salvo, then vanish.",
+        "Too fast to catch."
+      ],
+      "create": [
+        "Skitter's built for speed and nothing else."
+      ]
+    },
+    {
+      "name": "Magpie",
+      "cast": [
+        "fray_crew"
+      ],
+      "select": [
+        "Magpie. Shiny things?",
+        "One gun, room for two.",
+        "Hungry for parts.",
+        "Scrap tank listening."
+      ],
+      "move": [
+        "Looking for wrecks.",
+        "Collecting as we go.",
+        "Treads moving.",
+        "Off to scavenge."
+      ],
+      "attack": [
+        "Fire, then loot.",
+        "Make a wreck, take a gun.",
+        "Spare parts, coming up.",
+        "Hit it!"
+      ],
+      "create": [
+        "Magpie ready. Leave your wrecks with us."
+      ]
+    },
+    {
+      "name": "Trojan",
+      "cast": [
+        "fray_trojan"
+      ],
+      "select": [
+        "Just a delivery truck.",
+        "Package for you.",
+        "Nothing to see here.",
+        "Very normal cargo."
+      ],
+      "move": [
+        "Making my rounds.",
+        "Driving politely.",
+        "Taking it gently.",
+        "On my route."
+      ],
+      "attack": [
+        "Special delivery.",
+        "Signature not required.",
+        "Surprise.",
+        "Express service."
+      ],
+      "create": [
+        "Trojan loaded. Fragile, handle with care."
+      ]
+    },
+    {
+      "name": "Sling",
+      "cast": [
+        "fray_soldier"
+      ],
+      "select": [
+        "Sling. Missile raised.",
+        "Big one on the rack.",
+        "Need a long throw?",
+        "Launcher's yours."
+      ],
+      "move": [
+        "Lowering the rail.",
+        "Hauling the bird.",
+        "Rolling the launcher.",
+        "New launch spot."
+      ],
+      "attack": [
+        "Throwing the big one!",
+        "Missile up!",
+        "Across the map it goes.",
+        "Nasty warhead, inbound."
+      ],
+      "create": [
+        "Sling launcher ready to throw."
+      ]
+    },
+    {
+      "name": "Razor",
+      "cast": [
+        "fray_young"
+      ],
+      "select": [
+        "Razor. Battery full.",
+        "Bike's quiet.",
+        "Who's riding?",
+        "Electric and angry."
+      ],
+      "move": [
+        "Whipping around.",
+        "Cutting corners.",
+        "Twisting the grip.",
+        "Weaving through."
+      ],
+      "attack": [
+        "Ride and shoot!",
+        "Rider, let loose!",
+        "Hit them in passing.",
+        "Strafe them!"
+      ],
+      "create": [
+        "Razor bike ready. Pick a rider."
+      ]
+    },
+    {
+      "name": "Ark",
+      "cast": [
+        "fray_ark"
+      ],
+      "select": [
+        "Ark. Next stop?",
+        "Climb in, folks.",
+        "Plenty of seats.",
+        "Bus is armoured, mostly."
+      ],
+      "move": [
+        "Next stop coming up.",
+        "Mind the doors.",
+        "Hold on to something.",
+        "Driving the route."
+      ],
+      "attack": [
+        "Passengers, open the windows!",
+        "Everybody shoot!",
+        "Fire from the seats!",
+        "Rolling fortress!"
+      ],
+      "create": [
+        "The Ark's running. Exact change not needed."
+      ]
+    },
+    {
+      "name": "Venom Partisan",
+      "cast": [
+        "fray_female"
+      ],
+      "select": [
+        "Rounds are dipped.",
+        "Venom here.",
+        "Acid in the mag.",
+        "Ready to melt something."
+      ],
+      "move": [
+        "Sliding through.",
+        "Back roads.",
+        "Moving in close.",
+        "Keep low."
+      ],
+      "attack": [
+        "Melt them.",
+        "Corrosive rounds out.",
+        "It burns as it hits.",
+        "Eat acid."
+      ],
+      "create": [
+        "Venom Partisan. Every bullet bites."
+      ],
+      "die": [
+        "Burned... by my own.",
+        "Too much... poison."
+      ]
+    },
+    {
+      "name": "War Rig",
+      "cast": [
+        "fray_crew"
+      ],
+      "select": [
+        "War Rig. Mind the scrap.",
+        "Room for five, no seatbelts.",
+        "Crane's working. Mostly.",
+        "Got spares, got tape."
+      ],
+      "move": [
+        "Big truck, side streets.",
+        "Hauling junk to the party.",
+        "Rolling and rattling.",
+        "Keep up, the bed's loose."
+      ],
+      "attack": [
+        "Patching it with whatever's here.",
+        "Hold still, this part's borrowed.",
+        "Crane out, fix it up.",
+        "Everybody off, go loud!"
+      ],
+      "create": [
+        "War Rig's here. Bring your broken stuff."
+      ]
+    }
+  ]
+}

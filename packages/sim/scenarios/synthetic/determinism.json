@@ -1,0 +1,686 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.determinism",
+  "description": "40 fixture units with mixed orders (attack-move, guard, move, attack-object, stop, attack-position, debug kill) for 1800 ticks. It asserts no outcome beyond running to the end: its content is the per-tick state hashes, recorded with --record, which must reproduce exactly on every run and in the browser worker.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 42,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "u00",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u01",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        130,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u02",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        160,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u03",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        190,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u04",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        220,
+        200
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u05",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u06",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        130,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u07",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        160,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u08",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        190,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u09",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        220,
+        240
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u10",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u11",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        130,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u12",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        160,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u13",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        190,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u14",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        220,
+        280
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u15",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        320
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u16",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        130,
+        320
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u17",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        160,
+        320
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u18",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        190,
+        320
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "u19",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        220,
+        320
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "o00",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        900,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o01",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        865,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o02",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        830,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o03",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        795,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o04",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        760,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o05",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        900,
+        245
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o06",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        865,
+        245
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o07",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        830,
+        245
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o08",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        795,
+        245
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o09",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        760,
+        245
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o10",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        900,
+        290
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o11",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        865,
+        290
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o12",
+      "template": "fx.Overlord",
+      "owner": "china",
+      "pos": [
+        830,
+        290
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "o13",
+      "template": "fx.Crusader",
+      "owner": "china",
+      "pos": [
+        795,
+        290
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r0",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        100
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r1",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        150
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r2",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        200
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r3",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        250
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r4",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        300
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "r5",
+      "template": "fx.Runner",
+      "owner": "china",
+      "pos": [
+        1000,
+        350
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "u00",
+        "u01",
+        "u02",
+        "u03",
+        "u04",
+        "u05",
+        "u06",
+        "u07",
+        "u08",
+        "u09"
+      ],
+      "to": [
+        900,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardPosition",
+      "objects": [
+        "u10",
+        "u11",
+        "u12",
+        "u13"
+      ],
+      "at": [
+        250,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackMove",
+      "objects": [
+        "o00",
+        "o01",
+        "o02",
+        "o03",
+        "o04",
+        "o05",
+        "o06",
+        "o07"
+      ],
+      "to": [
+        100,
+        300
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "to": [
+        300,
+        100
+      ]
+    },
+    {
+      "tick": 150,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "u14",
+        "u15",
+        "u16",
+        "u17",
+        "u18",
+        "u19"
+      ],
+      "to": [
+        500,
+        500
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "o08",
+        "o09",
+        "o10",
+        "o11",
+        "o12",
+        "o13"
+      ],
+      "target": "u00"
+    },
+    {
+      "tick": 400,
+      "player": "usa",
+      "type": "stop",
+      "objects": [
+        "u00",
+        "u01",
+        "u02",
+        "u03",
+        "u04"
+      ]
+    },
+    {
+      "tick": 500,
+      "player": "usa",
+      "type": "attackMove",
+      "objects": [
+        "u00",
+        "u01",
+        "u02",
+        "u03",
+        "u04"
+      ],
+      "to": [
+        800,
+        600
+      ]
+    },
+    {
+      "tick": 700,
+      "player": "china",
+      "type": "guardPosition",
+      "objects": [
+        "r0",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "at": [
+        700,
+        200
+      ]
+    },
+    {
+      "tick": 900,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "o00",
+        "o01"
+      ]
+    },
+    {
+      "tick": 1000,
+      "player": "usa",
+      "type": "attackPosition",
+      "objects": [
+        "u05",
+        "u06",
+        "u07"
+      ],
+      "to": [
+        800,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "endTick",
+      "min": 1800,
+      "max": 1800
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2e81928b",
+      "d5047123",
+      "6552077f",
+      "3dc14b49",
+      "c93e3d80",
+      "94619850",
+      "ef1dd780",
+      "b8e8581f",
+      "d3eb1791",
+      "99732ad3",
+      "431e1723",
+      "852e64cd",
+      "1b861db7",
+      "4ec7ea97",
+      "c991610a",
+      "975acca0",
+      "5cb41487",
+      "4592a6fe",
+      "c655f8f9",
+      "221bfea3",
+      "cc24f4ea",
+      "8d257ac2",
+      "d739fec5",
+      "e527328d",
+      "59546c03",
+      "aebdb414",
+      "1510afb0",
+      "033ca410",
+      "1869e6ba",
+      "a8c806f4",
+      "a597eca2",
+      "0362c81b",
+      "529b3fff",
+      "c80eb542",
+      "77a60241",
+      "7d19c57f",
+      "5875a5ca",
+      "e9b9d7b9",
+      "21afb801",
+      "e6d81ef9",
+      "150c0ffd",
+      "197c3399",
+      "87d96f44",
+      "609c5b7a",
+      "01abfa0c",
+      "d667d6ff",
+      "8a177bd2",
+      "88b13a91",
+      "264f3562",
+      "89b74dc6",
+      "146c1ee9",
+      "ecff9bbb",
+      "fc3adc44",
+      "95a795c2",
+      "beaff864",
+      "24b53c40",
+      "e9ea596d",
+      "e6eb73b5",
+      "7951e971",
+      "0adc765e"
+    ]
+  }
+}

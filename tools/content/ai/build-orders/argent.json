@@ -1,0 +1,171 @@
+{
+  "schema": "gen.build-order/0",
+  "faction": "argent",
+  "draft": true,
+  "doctrine": ["abilities", "powers"],
+  "rearmAfterEscalation": 120,
+  "recruitIdle": [{"team": "Wave Infantry", "afterEscalation": 72}, {"team": "Wave Field", "afterEscalation": 72}],
+  "center": [22.7, 19.9],
+  "radius": 199.4,
+  "walls": [
+    { "slug": "argent-wall", "count": 4, "afterEscalation": 10, "creditsAtLeast": 1000, "requires": "interceptor" }
+  ],
+  "notBuilt": [],
+  "notBought": [],
+  "notBoughtUpgrades": [
+    { "upgrade": "Mesh Firewall II", "reason": "a hack lasts at most 15 s and only the Null Directive hacks (Mesh Firewall I is bought against it); another 25% is under 4 s a hack for $1,200" },
+    { "upgrade": "Mesh Uplink", "reason": "the plan has no `hack` entry and no hacker team inside the Command Hub (FI-8 D7), so nothing ever fires the Mesh Hack the uplink unlocks; bought with the hackers if they return (D2 item 5)" },
+    { "upgrade": "Plasma Injectors", "reason": "bad value: $850 for each Fusion Plant buys 4 more power, where a new Fusion Plant costs $650 for 6; the plan adds plants (Hold Spare Power) instead" }
+  ],
+  "note": "Argent's skirmish build order at one difficulty ladder (easy, normal, hard share the order; pacing is the library default). Slugs are those of docs/skins/2050/argent.json. DRAFT: the order and the army mix are ours, not Argent's design.",
+  "buildList": [
+    { "slug": "command-hub", "pos": [0, 0], "angleDeg": 0, "rebuilds": -1, "automatic": true },
+    { "slug": "fusion-plant", "pos": [105, 0], "angleDeg": 90 },
+    { "slug": "muster-point", "pos": [-115, 0], "angleDeg": 180 },
+    { "slug": "foundry", "pos": [0, 115], "angleDeg": 270 },
+    { "slug": "ops-center", "pos": [0, -122], "angleDeg": 90 },
+    { "slug": "orbital-lance", "pos": [-105, 105], "angleDeg": 0 },
+    { "slug": "fusion-plant", "pos": [104, -84], "angleDeg": 0 },
+    { "slug": "fusion-plant", "pos": [100, 80], "angleDeg": 0 },
+    { "slug": "relay-pylon", "pos": [170, -50], "angleDeg": 0 },
+    { "slug": "relay-pylon", "pos": [110, 146], "angleDeg": 0 },
+    { "slug": "drop-pad", "pos": [168, 68], "angleDeg": 0 },
+    { "slug": "rail-battery", "pos": [-110, -110], "angleDeg": 0 }
+  ],
+  "steps": [
+    { "name": "Build Power", "slug": "fusion-plant", "below": 1 },
+    { "name": "Build Supply Center", "slug": "depot", "requires": "fusion-plant", "below": 1, "supplyCenter": true },
+    { "name": "Build Infantry Production", "slug": "muster-point", "below": 1, "requires": "fusion-plant" },
+    { "name": "Build Vehicle Production", "slug": "foundry", "below": 1, "requires": "muster-point" },
+    { "name": "Build More Power", "slug": "fusion-plant", "below": 3, "requires": "foundry", "lowPower": true },
+    { "name": "Build Spare Power", "slug": "fusion-plant", "below": 5, "requires": "ops-center", "creditsAtLeast": 1000, "excessPowerBelow": 10, "delaySeconds": 4 },
+    { "name": "Build Mesh Pylons", "slug": "relay-pylon", "below": 2, "requires": "foundry" },
+    { "name": "Build Tech Center", "slug": "ops-center", "below": 1, "requires": "foundry", "afterEscalation": 8, "creditsAtLeast": 2100, "saveUp": true },
+    { "name": "Build Flight Deck", "slug": "flight-deck", "below": 1, "requires": "depot", "alsoRequires": ["relay-pylon"], "afterEscalation": 20, "creditsAtLeast": 2000 },
+    { "name": "Build Rail Battery", "slug": "rail-battery", "below": 1, "requires": "ops-center", "afterEscalation": 22, "creditsAtLeast": 1500 },
+    { "name": "Build Exchange", "slug": "drop-pad", "below": 1, "requires": "depot", "afterEscalation": 16, "creditsAtLeast": 2800 },
+    { "name": "Hold Spare Power", "slug": "fusion-plant", "below": 6, "requires": "drop-pad", "afterEscalation": 54, "creditsAtLeast": 1300, "excessPowerBelow": 12, "delaySeconds": 4 },
+    { "name": "Build Orbital Lance", "slug": "orbital-lance", "below": 1, "requires": "ops-center", "afterEscalation": 48, "creditsAtLeast": 4500 }
+  ],
+  "defense": { "requires": "muster-point", "slug": "interceptor", "afterEscalation": 4, "creditsAtMost": 1200 },
+  "teams": [
+    { "name": "Wave Infantry", "units": [{ "slug": "warden", "min": 3, "max": 4 }, { "slug": "lancer", "min": 1, "max": 2 }], "priority": 5, "maxInstances": 2, "wave": "any", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Field", "units": [{ "slug": "warden", "min": 3, "max": 4 }, { "slug": "dart", "min": 1, "max": 2 }, { "slug": "mender", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 2, "wave": "any", "requires": "foundry", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Armor", "units": [{ "slug": "sabre", "min": 2, "max": 2 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "foundry", "autoReinforce": true, "recruitable": false, "initialIdleFrames": 30, "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Heavy", "units": [{ "slug": "vigil", "min": 2, "max": 2 }, { "slug": "hush", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Sniper", "units": [{ "slug": "needle", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "unlessEnemy": { "slug": "core", "atLeast": 1 }, "requires": "ops-center", "savesFor": ["Logistics AI", "Build Orbital Lance"] },
+    { "name": "Wave Drones", "units": [{ "slug": "conductor", "min": 2, "max": 3 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Artillery", "units": [{ "slug": "longbow", "min": 1, "max": 1 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+    { "name": "Wave Anti-Air", "units": [{ "slug": "lumen", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "foundry", "requiresEnemyAir": true },
+    { "name": "Point Defence", "units": [{ "slug": "lumen", "min": 1, "max": 1 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "foundry", "afterEscalation": 36, "needsCredits": 1000, "lossBudget": 4 },
+    { "name": "Wave Hero", "units": [{ "slug": "wraith", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "ops-center", "afterEscalation": 18, "creditsAtLeast": 1800, "savesFor": ["Logistics AI", "Build Orbital Lance"] },
+    { "name": "Wave Gunship", "units": [{ "slug": "mantis", "min": 1, "max": 1 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+    { "name": "Wave Air", "units": [{ "slug": "shrike", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+    { "name": "Comet Strike", "units": [{ "slug": "comet", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "stayHome": true, "recruitable": false, "savesFor": ["Build Orbital Lance"] },
+    { "name": "Wave Shade", "units": [{ "slug": "shade", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+    { "name": "Vigil Guard", "units": [{ "slug": "vigil", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "ops-center", "stayHome": true, "recruitable": false, "afterEscalation": 14, "creditsAtLeast": 1500 },
+    { "name": "AA Guard", "units": [{ "slug": "lancer", "min": 2, "max": 2 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "muster-point", "stayHome": true, "recruitable": false, "requiresEnemyAir": true },
+    { "name": "Kite Picket", "units": [{ "slug": "kite", "min": 2, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "foundry", "stayHome": true, "afterEscalation": 36, "needsCredits": 1000, "recruitable": false, "lossBudget": 4 },
+    { "name": "Tappers", "units": [{ "slug": "cipher", "min": 2, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "muster-point", "stayHome": true, "afterEscalation": 36, "needsCredits": 1000, "recruitable": false, "lossBudget": 3 }
+  ],
+  "upgrades": [
+    { "name": "Base Stealth", "structure": "command-hub", "object": true, "creditsAtLeast": 1500, "afterEscalation": 4 },
+    { "name": "Logistics AI", "structure": "ops-center", "creditsAtLeast": 1700, "saveUp": true, "afterEscalation": 12 },
+    { "name": "Tungsten Rounds", "structure": "foundry", "creditsAtLeast": 3500, "afterEscalation": 20 },
+    { "name": "Capacitor Banks", "structure": "ops-center", "creditsAtLeast": 3000, "afterEscalation": 20, "after": "Logistics AI", "requiresUnit": "interceptor" },
+    { "name": "Seer Lenses", "structure": "ops-center", "creditsAtLeast": 3000, "afterEscalation": 24, "after": "Logistics AI", "requiresUnit": "relay-pylon", "requiresEnemyAny": [{ "slug": "wire", "atLeast": 1 }, { "slug": "tripwire", "atLeast": 1 }, { "slug": "jack", "atLeast": 1 }, { "slug": "nomad", "atLeast": 1 }, { "slug": "splicer", "atLeast": 1 }, { "slug": "vesper", "atLeast": 1 }, { "slug": "hark", "atLeast": 1 }, { "slug": "static", "atLeast": 1 }, { "slug": "mite", "atLeast": 1 }] },
+    { "name": "Seeker Missiles", "structure": "flight-deck", "creditsAtLeast": 2600, "afterEscalation": 24, "after": "Logistics AI", "requiresUnit": "shrike" },
+    { "name": "Mesh Firewall I", "structure": "command-hub", "creditsAtLeast": 3300, "afterEscalation": 24, "after": "Logistics AI", "requiresEnemyAny": [{ "slug": "core", "atLeast": 1 }] },
+    { "name": "Ablative Airframes", "structure": "flight-deck", "creditsAtLeast": 1200, "afterEscalation": 28, "after": "Logistics AI", "requiresAnyUnit": ["comet", "mantis", "shade", "shrike", "stratos", "talon"] },
+    { "name": "Swarm Expansion", "structure": "muster-point", "creditsAtLeast": 1200, "afterEscalation": 28, "after": "Logistics AI", "requiresUnit": "conductor" }
+  ],
+  "sciences": [
+    ["Card_Standard_R2_RelayDrop", "Card_Standard_R3_Hardline", "Card_Standard_R4_HardenedPlating", "Card_Standard_R5_LinkedFire"],
+    ["Card_Standard_R2_Blind", "Card_Standard_R3_Recall", "Card_Standard_R4_LongOptics", "Card_Standard_R5_Overclock"],
+    ["Card_Standard_R2_RelayDrop", "Card_Standard_R3_Recall", "Card_Standard_R4_RapidAssembly", "Card_Standard_R5_FieldCommand"],
+    ["Card_Standard_R2_Blind", "Card_Standard_R3_Hardline", "Card_Standard_R4_HardenedPlating", "Card_Standard_R5_FieldCommand"],
+    ["Card_Standard_R2_WideMesh", "Card_Standard_R3_VeteranCrews", "Card_Standard_R4_LongOptics", "Card_Standard_R5_LinkedFire"]
+  ],
+  "generals": {
+    "skyward": {
+      "note": "The Raider: air first. A Flight Deck as soon as a Depot and a Mesh Pylon stand and a second one later; a small Talon flight raids (two or three, and the team stops after six losses: the Talon is an interceptor, and a plan that kept buying flights of four lost 90 of 96 games to Standard), Mantis pairs and Shrikes are the strike, one Stratos holds over the base as the picket and another goes with the attack group; the Stratos is fielded from the start, so no card gates it. The ground army is Standard's without the Vigil and the Longbow the general gives up, and its Foundry is not delayed. Measured on the gate set: 6% against Standard Argent with the first plan, 46% with this one (2050-generals-build.md, T1).",
+      "steps": [
+        { "name": "Build Flight Deck", "slug": "flight-deck", "below": 1, "requires": "muster-point", "alsoRequires": ["depot"], "afterEscalation": 4, "creditsAtLeast": 1300 },
+        { "name": "Build Second Flight Deck", "slug": "flight-deck", "below": 2, "requires": "flight-deck", "alsoRequires": ["depot"], "afterEscalation": 16, "creditsAtLeast": 3000 }
+      ],
+      "removeTeams": ["Wave Artillery", "Vigil Guard", "Kite Picket"],
+      "teamsSaveFor": ["Build Flight Deck"],
+      "teams": [
+        { "name": "Talon Raid", "units": [{ "slug": "talon", "min": 2, "max": 3 }], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "lossBudget": 6, "savesFor": ["Build Orbital Lance"] },
+        { "name": "Wave Gunship", "units": [{ "slug": "mantis", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+        { "name": "Wave Air", "units": [{ "slug": "shrike", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+        { "name": "Stratos Picket", "units": [{ "slug": "stratos", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "stayHome": true, "recruitable": false, "afterEscalation": 8, "needsCredits": 1000, "lossBudget": 2 },
+        { "name": "Stratos Link", "units": [{ "slug": "stratos", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "lossBudget": 2 },
+        { "name": "Wave Heavy", "units": [{ "slug": "hush", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+        { "name": "Wave Sniper", "units": [{ "slug": "needle", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Orbital Lance"] }
+      ],
+      "upgrades": [
+        { "name": "Ablative Airframes", "structure": "flight-deck", "creditsAtLeast": 1200, "afterEscalation": 12, "requiresAnyUnit": ["comet", "mantis", "shade", "shrike", "stratos", "talon"] }
+      ],
+      "sciences": [
+        ["Card_Skyward_R2_Overwatch", "Card_Skyward_R3_AceWings", "Card_Skyward_R4_StrafingRuns", "Card_Skyward_R5_StrikeCorridor"],
+        ["Card_Skyward_R2_Overwatch", "Card_Skyward_R3_LongPods", "Card_Skyward_R4_AirSuperiority", "Card_Skyward_R5_StrikeCorridor"],
+        ["Card_Skyward_R2_HotPads", "Card_Skyward_R3_RelayDrop", "Card_Skyward_R4_Recall", "Card_Skyward_R5_StrikeCorridor"],
+        ["Card_Skyward_R2_Blind", "Card_Skyward_R3_AceWings", "Card_Skyward_R4_StrafingRuns", "Card_Skyward_R5_SkyFortress"],
+        ["Card_Skyward_R2_Overwatch", "Card_Skyward_R3_LongPods", "Card_Skyward_R4_AirSuperiority", "Card_Skyward_R5_EndlessSorties"]
+      ]
+    },
+    "hardlight": {
+      "note": "The Turtle: hard to break and wins late. It uses Standard's defence steps and front Interceptor, but the first armed Relay Pylon has build-list priority just after the Foundry. Its dedicated Point Defence Lumen guards the base; the normal anti-air wave still goes out. A Canopy goes out with the army and a second holds the base once the card is held; a card is bought at every rank; Stand Fast is pressed by doctrine/standFast.ts when walls or domes are under real attack. The army is ground (aircraft cost 15% more: one Mantis, a Shrike late) and leaves as one mass, or at the fallback time, so the Turtle still attacks. Gives up the Comet and the Shade.",
+      "moveFirstBuildAfter": { "slug": "relay-pylon", "after": "foundry" },
+      "removeTeams": ["Comet Strike", "Wave Shade"],
+      "mass": { "value": 5000, "enemyPercent": 120, "fallbackAfter": 60 },
+      "teams": [
+        { "name": "Point Defence", "units": [{ "slug": "lumen", "min": 1, "max": 1 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "foundry", "stayHome": true, "initialIdleFrames": 1800, "afterEscalation": 36, "needsCredits": 1000, "lossBudget": 4 },
+        { "name": "Canopy Escort", "units": [{ "slug": "canopy", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "foundry", "requiresScience": "Unit_Canopy", "needsCredits": 1500, "lossBudget": 3 },
+        { "name": "Canopy Guard", "units": [{ "slug": "canopy", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "foundry", "requiresScience": "Unit_Canopy", "stayHome": true, "recruitable": false, "afterEscalation": 20, "needsCredits": 2000, "lossBudget": 3 },
+        { "name": "Wave Air", "units": [{ "slug": "shrike", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "afterEscalation": 40, "needsCredits": 2500, "savesFor": ["Build Orbital Lance"] },
+        { "name": "Wave Sniper", "units": [{ "slug": "needle", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Orbital Lance"], "requiresEnemy": { "slug": "hideout", "atLeast": 1 } }
+      ],
+      "sciences": [
+        ["Card_Hardlight_R2_Canopy", "Card_Hardlight_R3_Bulwark", "Card_Hardlight_R4_HardLightPlating", "Card_Hardlight_R5_StandFast"],
+        ["Card_Hardlight_R2_Canopy", "Card_Hardlight_R3_Recall", "Card_Hardlight_R4_RapidFortification", "Card_Hardlight_R5_FortressGrid"],
+        ["Card_Hardlight_R2_Canopy", "Card_Hardlight_R3_WideMesh", "Card_Hardlight_R4_Blind", "Card_Hardlight_R5_StandFast"],
+        ["Card_Hardlight_R2_Hardline", "Card_Hardlight_R3_Bulwark", "Card_Hardlight_R4_HardLightPlating", "Card_Hardlight_R5_LastLine"],
+        ["Card_Hardlight_R2_OverchargedPylons", "Card_Hardlight_R3_Recall", "Card_Hardlight_R4_Blind", "Card_Hardlight_R5_LastLine"]
+      ]
+    },
+    "netrunner": {
+      "note": "The Economist: out-grows the enemy and fights inside its own Mesh. A second Depot early (more harvesters on a second supply site), pylons and a front ring to keep it; a Forward Relay in a team of its own, built as the Foundry stands, goes with the attack and is rebuilt when lost; the Rookery by card, in its own team; the cheap Hush and Kite earlier; Sabres and Conductors stand where the Vigil and the Needle did. A card is bought at every rank; Total Network is pressed by doctrine/totalNetwork.ts when five or more units fight outside the Mesh. Gives up the Vigil and the Needle.",
+      "removeTeams": ["Wave Sniper", "Vigil Guard"],
+      "steps": [
+        { "name": "Build Mesh Pylons", "slug": "relay-pylon", "below": 3, "requires": "foundry" },
+        { "name": "Build Second Vehicle Production", "slug": "foundry", "below": 2, "requires": "muster-point", "alsoRequires": ["foundry"], "afterEscalation": 30, "creditsAtLeast": 3000 },
+        { "name": "Build Second Supply Center", "slug": "depot", "requires": "fusion-plant", "alsoRequires": ["depot"], "below": 2, "supplyCenter": true, "afterEscalation": 30, "creditsAtLeast": 1700 }
+      ],
+      "defense": [
+        { "slug": "interceptor", "requires": "muster-point", "afterEscalation": 4, "creditsAtMost": 1200 },
+        { "slug": "relay-pylon", "requires": "muster-point", "afterEscalation": 8, "creditsAtMost": 2000, "count": 2 }
+      ],
+      "upgrades": [
+        { "name": "Logistics AI", "structure": "ops-center", "creditsAtLeast": 1500, "afterEscalation": 8 }
+      ],
+      "mass": { "value": 6000, "enemyPercent": 120, "fallbackAfter": 72 },
+      "teams": [
+        { "name": "Wave Field", "units": [{ "slug": "warden", "min": 3, "max": 4 }, { "slug": "dart", "min": 1, "max": 2 }, { "slug": "mender", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 2, "wave": "any", "requires": "foundry", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+        { "name": "Forward Relay", "units": [{ "slug": "forward-relay", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "foundry", "lossBudget": 3 },
+        { "name": "Wave Heavy", "units": [{ "slug": "sabre", "min": 2, "max": 3 }, { "slug": "hush", "min": 0, "max": 1 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+        { "name": "Rookery Wing", "units": [{ "slug": "rookery", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "foundry", "requiresScience": "Unit_Rookery", "needsCredits": 1500, "lossBudget": 3 },
+        { "name": "Wave Drones", "units": [{ "slug": "conductor", "min": 2, "max": 3 }], "priority": 6, "maxInstances": 2, "wave": "any", "requires": "ops-center", "savesFor": ["Logistics AI", "Build Exchange", "Build Orbital Lance"] },
+        { "name": "Kite Picket", "units": [{ "slug": "kite", "min": 2, "max": 3 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "foundry", "stayHome": true, "afterEscalation": 14, "needsCredits": 1000, "recruitable": false, "lossBudget": 4 }
+      ],
+      "sciences": [
+        ["Card_Netrunner_R2_Rookery", "Card_Netrunner_R3_Blind", "Card_Netrunner_R4_Recall", "Card_Netrunner_R5_TotalNetwork"],
+        ["Card_Netrunner_R2_Rookery", "Card_Netrunner_R3_DronePlating", "Card_Netrunner_R4_RapidFabrication", "Card_Netrunner_R5_SwarmDoctrine"],
+        ["Card_Netrunner_R2_Rookery", "Card_Netrunner_R3_GhostSignals", "Card_Netrunner_R4_WideMesh", "Card_Netrunner_R5_TotalNetwork"],
+        ["Card_Netrunner_R2_RelayDrop", "Card_Netrunner_R3_Blind", "Card_Netrunner_R4_RapidFabrication", "Card_Netrunner_R5_FullSpectrum"],
+        ["Card_Netrunner_R2_DeepMesh", "Card_Netrunner_R3_GhostSignals", "Card_Netrunner_R4_Recall", "Card_Netrunner_R5_TotalNetwork"]
+      ]
+    }
+  }
+}

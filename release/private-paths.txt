@@ -1,0 +1,127 @@
+# What stays out of the public export (docs/plans/release-prep.md section 5, "What stays private").
+# One path per line, relative to the repo root. A trailing "/" is a whole directory; "*" matches within one path segment;
+# "#" starts a comment. release/trial-export.mjs copies the tracked tree minus these paths. solar.io approves this list once (D8).
+
+# --- Agent and handoff files
+AGENTS.md
+CLAUDE.md
+LAST_CHAT.md
+TASKS.md
+docs/LAST_CHAT.md
+docs/handoff/
+docs/reviews/
+
+# --- Hosting and deploy: hoth/bespin specifics, tailnet names, absolute paths, service wiring
+docs/hosting/
+deploy-dev.sh
+scripts/deploy-*.sh
+scripts/launchd/
+scripts/bespin/
+scripts/lib/tailnet-host.sh
+scripts/game-service.sh
+scripts/viewer-service.sh
+scripts/report-settings.sh
+# private: hoth wiring that holds the secret-store project id (sourced only by game-service.sh)
+scripts/qa/aeryn-soak/
+docs/qa/aeryn-soak.md
+# The macOS VM browser driver and its page: it drives our own VM tool (~/.buzz/tools/vmtest) and hops between our hosts, so
+# nobody else can run it. The generic CDP helpers beside it (cdp.mjs, cdp-page.mjs) stay public (2026-12-22).
+scripts/qa/vm-browser/vm-browser.sh
+docs/qa/vm-browser.md
+# Test gates on our model host (kamino) and the nightly run (2026-12-20, release-prep): host defaults and our paths
+scripts/gate-remote.sh
+scripts/gate-remote-run.sh
+scripts/gate-nightly.sh
+docs/tools/gate-remote.md
+# Balance-run notes that quote our gate host paths
+docs/plans/2050-fi8-balance.md
+docs/plans/2050-long-term-income-tuning.md
+# Tests that check the private service wiring above; they cannot pass without those files.
+apps/game/tests/service.test.ts
+
+# --- Launch videos: the website and videos are not part of the open-source project (solar.io, 2026-11-12)
+scripts/video/
+docs/videos.md
+
+# --- Vendor correspondence, negotiation, handoffs (public replacements: THIRD_PARTY_NOTICES.md and ASSETS.md, R5)
+docs/licensing.md
+docs/audio-handoff.md
+
+# --- Vendor voice tooling state (voice ids on a paid account)
+tools/audio/fish_voices.json
+
+# --- docs/plans: per-file pass (2026-11-11). Rule: format, design and component docs go public; a plan that quotes
+# solar.io's request verbatim, holds money figures or vendor correspondence stays private. Flip any line by deleting it
+# (then paraphrase the quoted request first). Every other file in docs/plans/ is public.
+docs/plans/release-prep.md
+# private: this plan itself: licence and vendor findings, solar.io's publishing rules and open decisions
+docs/plans/mod-app.md
+# private: quotes solar.io's request verbatim, with his local project path
+docs/plans/two-paths.md
+# private: quotes solar.io's request and follow-up verbatim
+docs/plans/EASIER_DIFFICULTY_2026-11-08.md
+# private: quotes solar.io's request and the difficulty numbers he dictated, verbatim
+docs/plans/maps-2050.md
+# private: quotes four of solar.io's map requests verbatim (a design doc otherwise; paraphrase them to publish it)
+docs/plans/milestone-2050.md
+# private: quotes solar.io's ask verbatim and sets out vendor choices for the 2050 content
+docs/plans/null-directive-completion.md
+# private: quotes solar.io's request and prices the paid 3D vendor credits for the art
+docs/plans/maps-quality.md
+# private: quotes solar.io's map requests verbatim
+docs/plans/maps-quality/
+# private: survey images, one named for solar.io's map
+docs/plans/base-shield.md
+# private: quotes solar.io's request verbatim
+docs/plans/environment-look.md
+# private: quotes solar.io's request verbatim
+docs/plans/fi-6c-fray.md
+# private: quotes solar.io's request verbatim
+# public (kept out of this list) with a reason each:
+#   2050-abilities, 2050-ai-economy, 2050-faction-identity, 2050-originality, 2050-projectiles, 2050-rules-pass: design and rules, no verbatim request
+#   2050-ai-roster, 2050-step6-maps-help-controls: design plans; each opens with one short quote of solar.io's approval or title, solar.io may trim it
+#   2050-fi7-powers, fi-6c-ai, milestone-2 .. milestone-6: design plans, no verbatim request
+#   milestone-1 .. milestone-7, milestone-6b, milestone-gla, milestone-look: engine milestone plans (tailnet URLs were rewritten to <host>)
+#   behaviour-inventory, look-inventory, locomotor-coverage, map-props-art, milestone-2-inventory-probe, save-load: inventories and format design
+#   NOMAD_JETPACK_2026-11-08, skin2050-model-gaps: design notes with no request quoted
+
+# --- Provenance open items for solar.io (R3): vendor-terms findings and release decisions; the manifest itself (release/provenance.json) is public
+docs/release/provenance-open.md
+docs/release/release-checklist.md
+
+# --- Provenance open items (R3): kept out so nothing unclear ships (docs/release/provenance-open.md)
+docs/skins/2050/unit-pilots/
+docs/skins/2050/unit-pilots.md
+# private: Zero Hour comparison sheets (ram-vs-battlemaster.webp); the doc embeds them
+docs/skins/2050/sabre-pilot/
+docs/skins/2050/sabre-pilot.md
+# private: bake-off sheets showing Rodin and Hunyuan3D output, whose terms say do not ship; the doc embeds them
+docs/skins/2050/3d-test/
+docs/skins/2050/3d-test.md
+# private: mixed-terms image-to-3D bake-off (Hunyuan3D-2.1, Rodin with TRELLIS, Pixal3D); the doc embeds them
+tools/skin-art/compare3d/
+# private: 3D generator bake-off (2026-12-21): its page words hold prices, vendor-terms findings and vendor criticism
+docs/qa/fi5d/
+docs/qa/fi5f-ui/
+docs/qa/fi7/
+docs/qa/fi9/
+docs/qa/fi9-done-when-report.md
+docs/qa/lookbook/
+docs/qa/lookbook.md
+# private: QA screenshots not spot-checked for EA content; the two reports embed them
+# private: survey images of unrecorded origin
+release/exports.log
+# private: which private commit each public release commit came from (written by the release script)
+
+# --- Release gate data that must not ship
+# the marker digests: short guessable tokens can be brute-forced from them, so they stay in the private repo
+scripts/release/private-markers.json
+# the tests of the private-marker gate read that file, so they cannot run without it
+tests/release/private.test.ts
+tests/release/preflight.test.ts
+tests/release/export.test.ts
+# scanner ignore and config files: a public tree must not carry its own suppressions (check-secrets also fails on them)
+.gitleaksignore
+.betterleaksignore
+.gitleaks.toml
+.betterleaks.toml

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.map-library/0: the index of a player's map library",
+  "type": "object",
+  "required": [
+    "schema",
+    "maps"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.map-library/0"
+    },
+    "maps": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "title",
+          "logicHash",
+          "sourceHash",
+          "updatedAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "logicHash": {
+            "type": "string"
+          },
+          "sourceHash": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,457 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "components",
+  "draft": true,
+  "note": "Named engine components the object archetypes pick from. DRAFT numbers (docs/formats/content-toolchain.md): every value here is an engine default of ours, not 2050 design, until the content owner replaces it.",
+  "entries": {
+    "container.transport": {
+      "key": "contain", "type": "container.transport",
+      "config": { "containMax": 5, "allowInsideKindOf": ["infantry"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "initialPayload": null, "armedRidersUpgradeMyWeaponSet": false, "healthRegenPercentPerSec": 0 }
+    },
+    "die": { "key": "die", "type": "death.destroy", "config": {} },
+    "physics": { "key": "physics", "type": "physics", "config": {} },
+    "physics.parachuted": { "key": "physics", "type": "physics", "config": { "aerodynamicFrictionPerSec": 1.5 } },
+    "production": {
+      "key": "production", "type": "production",
+      "config": { "maxQueueEntries": 9, "numDoorAnimations": 0, "doorOpeningTimeMs": 0, "doorWaitOpenTimeMs": 0, "doorCloseTimeMs": 0, "constructionCompleteDurationMs": 0, "quantityModifiers": [], "disabledTypesToProcess": ["held"] }
+    },
+    "production.door": {
+      "key": "production", "type": "production",
+      "config": { "maxQueueEntries": 9, "numDoorAnimations": 1, "doorOpeningTimeMs": 2000, "doorWaitOpenTimeMs": 1000, "doorCloseTimeMs": 1000, "constructionCompleteDurationMs": 0, "quantityModifiers": [], "disabledTypesToProcess": ["held"] }
+    },
+    "exit.default": { "key": "exit", "type": "productionExit.default", "config": { "unitCreatePoint": { "x": 30, "y": 0, "z": 0 }, "naturalRallyPoint": { "x": 60, "y": 0, "z": 0 }, "useSpawnRallyPoint": false } },
+    "exit.queue": { "key": "exit", "type": "productionExit.queue", "config": { "unitCreatePoint": { "x": 35, "y": 0, "z": 0 }, "naturalRallyPoint": { "x": 70, "y": 0, "z": 0 }, "exitDelayMs": 300, "initialBurst": 1, "allowAirborneCreation": false } },
+    "exit.supplyCenter": { "key": "exit", "type": "productionExit.supplyCenter", "config": { "unitCreatePoint": { "x": 30, "y": 0, "z": 0 }, "naturalRallyPoint": { "x": 60, "y": 0, "z": 0 }, "useSpawnRallyPoint": false } },
+    "dock.supplyCenter": {
+      "key": "dock", "type": "dock.supplyCenter",
+      "config": { "numberApproachPositions": -1, "allowsPassthrough": false, "geometry": null, "grantTemporaryStealthMs": 0 }
+    },
+    "dock.supplyWarehouse": {
+      "key": "dock", "type": "dock.supplyWarehouse",
+      "config": { "numberApproachPositions": -1, "allowsPassthrough": false, "geometry": null, "startingBoxes": 400, "deleteWhenEmpty": false }
+    },
+    "onCreate.supplyCenter": { "key": "create", "type": "onCreate.supplyCenter", "config": {} },
+    "onCreate.supplyWarehouse": { "key": "create", "type": "onCreate.supplyWarehouse", "config": {} },
+    "spawn.freeHarvester": {
+      "key": "free", "type": "spawn",
+      "config": { "slavesHaveFreeWill": true, "spawnedRequireSpawner": false, "spawnNumber": 1, "spawnReplaceDelayMs": 0, "spawnTemplates": ["$harvester"], "oneShot": true, "canReclaimOrphans": false, "aggregateHealth": false, "exitByBudding": false, "initialBurst": 1 }
+    },
+    "powerPlant": { "key": "plant", "type": "powerPlant", "config": { "rodsExtendTimeMs": 2000 } },
+    "parking": {
+      "key": "parking", "type": "parkingPlace",
+      "config": {
+        "numRows": 2, "numCols": 2, "hasRunways": true, "approachHeight": 50, "landingDeckHeightOffset": 0, "healAmountPerSec": 10, "parkInHangars": false, "refillStation": true, "capacity": 10, "heliPad": { "x": 0, "y": 0, "z": 0 },
+        "runways": [{ "start": { "x": -60, "y": -30, "z": 0 }, "end": { "x": 60, "y": -30, "z": 0 } }, { "start": { "x": -60, "y": 30, "z": 0 }, "end": { "x": 60, "y": 30, "z": 0 } }],
+        "slots": [
+          { "hangar": { "x": -20, "y": -10, "z": 0 }, "parking": { "x": -30, "y": -20, "z": 0 }, "prep": { "x": -45, "y": -30, "z": 0 }, "runway": 0 },
+          { "hangar": { "x": 20, "y": -10, "z": 0 }, "parking": { "x": 30, "y": -20, "z": 0 }, "prep": { "x": -50, "y": -30, "z": 0 }, "runway": 0 },
+          { "hangar": { "x": -20, "y": 10, "z": 0 }, "parking": { "x": -30, "y": 20, "z": 0 }, "prep": { "x": -45, "y": 30, "z": 0 }, "runway": 1 },
+          { "hangar": { "x": 20, "y": 10, "z": 0 }, "parking": { "x": 30, "y": 20, "z": 0 }, "prep": { "x": -50, "y": 30, "z": 0 }, "runway": 1 }
+        ]
+      }
+    },
+    "ai.common": { "key": "ai", "type": "ai.common", "config": { "autoAcquire": { "whenIdle": true, "stealthed": false, "notWhileAttacking": false, "attackBuildings": true }, "moodCheckRateMs": 1000, "forbidPlayerCommands": false, "turretsLinked": false, "turrets": [] } },
+    "ai.basic": { "key": "ai", "type": "ai.basic", "config": {} },
+    "ai.basicTurret": { "key": "ai", "type": "ai.basic", "config": { "turrets": [ { "slot": "main", "turnRateDegPerSec": 120, "pitchRateDegPerSec": 60, "naturalYawDeg": 0, "naturalPitchDeg": 0, "firePitchDeg": 0, "minPhysicalPitchDeg": 0, "groundUnitPitchDeg": 0, "controlledSlots": ["primary"], "fireAngleSweepDeg": { "primary": 8, "secondary": 0, "tertiary": 0 }, "sweepSpeedModifier": { "primary": 1, "secondary": 1, "tertiary": 1 }, "allowsPitch": false, "recenterMs": 0, "idleScan": { "minAngleDeg": 0, "maxAngleDeg": 0, "minIntervalMs": 0, "maxIntervalMs": 0 }, "initiallyDisabled": false, "firesWhileTurning": false } ] } },
+    "ai.basicTurretFast": { "key": "ai", "type": "ai.basic", "config": { "turrets": [ { "slot": "main", "turnRateDegPerSec": 180, "pitchRateDegPerSec": 60, "naturalYawDeg": 0, "naturalPitchDeg": 0, "firePitchDeg": 0, "minPhysicalPitchDeg": 0, "groundUnitPitchDeg": 0, "controlledSlots": ["primary"], "fireAngleSweepDeg": { "primary": 8, "secondary": 0, "tertiary": 0 }, "sweepSpeedModifier": { "primary": 1, "secondary": 1, "tertiary": 1 }, "allowsPitch": false, "recenterMs": 0, "idleScan": { "minAngleDeg": 0, "maxAngleDeg": 0, "minIntervalMs": 0, "maxIntervalMs": 0 }, "initiallyDisabled": false, "firesWhileTurning": false } ] } },
+    "ai.dozer": { "key": "ai", "type": "ai.dozer", "config": { "repairHealthPercentPerSecond": 2, "boredTimeMs": 5000, "boredRange": 150 } },
+    "ai.supplyTruck": { "key": "ai", "type": "ai.supplyTruck", "config": { "maxBoxes": 4, "supplyCenterActionDelayMs": 400, "supplyWarehouseActionDelayMs": 900, "supplyWarehouseScanDistance": 2000 } },
+    "ai.flyingHarvester": {
+      "key": "ai", "type": "ai.flyingHarvester",
+      "config": { "maxBoxes": 8, "supplyCenterActionDelayMs": 2900, "supplyWarehouseActionDelayMs": 1200, "supplyWarehouseScanDistance": 2000, "upgradedSupplyBoost": 0, "upgradedSupplyBoostUpgrade": null }
+    },
+    "ai.chinook": {
+      "key": "ai", "type": "ai.chinook",
+      "config": { "maxBoxes": 8, "supplyCenterActionDelayMs": 2900, "supplyWarehouseActionDelayMs": 1200, "supplyWarehouseScanDistance": 2000, "upgradedSupplyBoost": 0, "upgradedSupplyBoostUpgrade": null, "numRopes": 4, "perRopeDelayMinMs": 100, "perRopeDelayMaxMs": 300, "ropeFinalHeight": 0, "rappelSpeed": 40, "minDropHeight": 30 }
+    },
+    "ai.worker": {
+      "key": "ai", "type": "ai.worker",
+      "config": { "repairHealthPercentPerSecond": 2, "boredTimeMs": 5000, "boredRange": 150, "maxBoxes": 2, "supplyCenterActionDelayMs": 400, "supplyWarehouseActionDelayMs": 850, "supplyWarehouseScanDistance": 2000, "upgradedSupplyBoost": 0 }
+    },
+    "ai.jet": {
+      "key": "ai", "type": "ai.jet",
+      "config": {
+        "outOfAmmoDamagePerSecondPercent": 0, "needsRunway": true, "keepsParkingSpaceWhenAirborne": true, "takeoffDistForMaxLiftPercent": 100, "takeoffPauseMs": 500, "minHeight": 10, "parkingOffset": 0,
+        "sneakyOffsetWhenAttacking": 0, "attackLocomotorType": "normal", "attackLocomotorPersistMs": 0, "attackersMissPersistMs": 0, "returnForAmmoLocomotorType": "normal", "returnToBaseIdleMs": 0
+      }
+    },
+    "ai.heli": {
+      "key": "ai", "type": "ai.jet",
+      "config": {
+        "outOfAmmoDamagePerSecondPercent": 0, "needsRunway": false, "keepsParkingSpaceWhenAirborne": false, "takeoffDistForMaxLiftPercent": 100, "takeoffPauseMs": 500, "minHeight": 10, "parkingOffset": 0,
+        "sneakyOffsetWhenAttacking": 0, "attackLocomotorType": "normal", "attackLocomotorPersistMs": 0, "attackersMissPersistMs": 0, "returnForAmmoLocomotorType": "normal", "returnToBaseIdleMs": 0
+      }
+    },
+    "ai.drone": {
+      "key": "ai", "type": "ai.jet",
+      "config": {
+        "autoAcquire": { "whenIdle": false, "stealthed": false, "notWhileAttacking": false, "attackBuildings": true },
+        "outOfAmmoDamagePerSecondPercent": 0, "needsRunway": false, "keepsParkingSpaceWhenAirborne": false, "takeoffDistForMaxLiftPercent": 100, "takeoffPauseMs": 500, "minHeight": 10, "parkingOffset": 0,
+        "sneakyOffsetWhenAttacking": 0, "attackLocomotorType": "normal", "attackLocomotorPersistMs": 0, "attackersMissPersistMs": 0, "returnForAmmoLocomotorType": "normal", "returnToBaseIdleMs": 0
+      }
+    },
+    "horde": {
+      "key": "horde", "type": "horde",
+      "config": { "updateRateMs": 1000, "kindOf": ["infantry"], "minCount": 5, "radius": 60, "alliesOnly": true, "exactMatch": false, "rubOffRadius": 0, "bonusCondition": "horde", "allowedNationalism": true }
+    },
+    "squish": { "key": "squish", "type": "squish", "config": {} },
+    "poisoned": { "key": "poisoned", "type": "poisoned", "config": { "poisonDamageIntervalMs": 500, "poisonDurationMs": 3000 } },
+    "upgrade.weaponSet": { "key": "upgrade.weaponSet", "type": "upgrade.weaponSet", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "upgrade.weaponBonus": { "key": "upgrade.weaponBonus", "type": "upgrade.weaponBonus", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "onCreate.grantUpgrade": { "key": "onCreate.grantUpgrade", "type": "onCreate.grantUpgrade", "config": { "upgradeToGrant": null, "exemptStatus": ["underConstruction"] } },
+    "onCreate.veterancy": { "key": "onCreate.veterancy", "type": "onCreate.veterancy", "config": { "startingLevel": "veteran", "scienceRequired": null } },
+    "autoHeal.field": {
+      "key": "autoHeal", "type": "autoHeal",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "singleBurst": false, "healingAmount": 5, "healingDelayMs": 1000, "startHealingDelayMs": 0, "radius": 100, "affectsWholePlayer": false, "skipSelfForHealing": true, "requiredKindOf": [], "forbiddenKindOf": [], "initiallyActive": true }
+    },
+    "lifetime.field": { "key": "lifetime", "type": "lifetime", "config": { "minLifetimeMs": 20000, "maxLifetimeMs": 20000 } },
+    "lifetime.wall": { "key": "lifetime", "type": "lifetime", "config": { "minLifetimeMs": 20000, "maxLifetimeMs": 20000, "expiryIsLoss": false } },
+    "container.garrison": {
+      "key": "contain", "type": "container.garrison",
+      "config": { "containMax": 5, "allowInsideKindOf": ["infantry"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": true, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "immuneToClearBuildingAttacks": false, "isEnclosingContainer": false, "mobileGarrison": false, "initialRoster": null, "healObjects": false, "timeForFullHealMs": 0, "firePoints": { "pristine": [], "damaged": [], "reallyDamaged": [] }, "stationPoints": [] }
+    },
+    "container.internetHack": {
+      "key": "contain", "type": "container.internetHack",
+      "config": { "containMax": 8, "allowInsideKindOf": ["infantry"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "healthRegenPercentPerSec": 0, "goAggressiveOnExit": false }
+    },
+    "container.hackers": {
+      "key": "contain", "type": "container.hackers",
+      "config": { "containMax": 15, "allowInsideKindOf": ["hacker"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 0, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [] }
+    },
+    "container.tunnel": {
+      "key": "contain", "type": "container.tunnel",
+      "config": { "containMax": 10, "allowInsideKindOf": ["infantry", "vehicle"], "forbidInsideKindOf": ["aircraft"], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "timeForFullHealMs": 5000 }
+    },
+    "stealth": {
+      "key": "stealth", "type": "stealth",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "stealthDelayMs": 1000, "stealthForbiddenConditions": [], "moveThresholdSpeed": 3, "innateStealth": true, "orderIdleEnemiesToAttackMeUponReveal": false, "friendlyOpacityMin": 0.5, "friendlyOpacityMax": 1, "pulseFrequencyMs": 1000, "disguiseFx": null, "disguiseRevealFx": null, "disguiseTransitionTimeMs": 0, "disguiseRevealTransitionTimeMs": 0, "disguisesAsTeam": false, "revealDistanceFromTarget": 0, "grantedBySpecialPower": false, "hintDetectableConditions": [], "useRiderStealth": false, "enemyDetectionEvaEvent": null, "ownDetectionEvaEvent": null }
+    },
+    "upgrade.stealth": { "key": "upgrade.stealth", "type": "upgrade.stealth", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "stealthDetector": {
+      "key": "detector", "type": "stealthDetector",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "detectionRateMs": 500, "detectionRange": 0, "canDetectWhileGarrisoned": false, "canDetectWhileContained": false, "extraRequiredKindOf": [], "extraForbiddenKindOf": [], "initiallyDisabled": false }
+    },
+    "autoHeal.self": {
+      "key": "autoHeal", "type": "autoHeal",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "singleBurst": false, "healingAmount": 2, "healingDelayMs": 1000, "startHealingDelayMs": 5000, "radius": 0, "affectsWholePlayer": false, "skipSelfForHealing": false, "requiredKindOf": [], "forbiddenKindOf": [], "initiallyActive": false }
+    },
+    "propagandaTower": {
+      "key": "tower", "type": "propagandaTower",
+      "config": { "radius": 160, "delayBetweenUpdatesMs": 1000, "healPercentEachSecond": 1, "upgradedHealPercentEachSecond": 2, "upgradeRequired": null, "pulseFx": null, "upgradedPulseFx": null, "affectsSelf": false }
+    },
+    "power.spawn": {
+      "key": "power", "type": "power.spawn",
+      "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "ocl": null, "upgradeOcls": [], "createLocation": "createAtLocation", "referenceObject": null, "adjustPositionToPassable": false }
+    },
+    "power.dropSite": { "key": "dropSite", "type": "power.dropSite", "config": { "specialPower": null, "template": "" } },
+    "power.ability": {
+      "key": "ability", "type": "power.ability",
+      "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "updateModuleStartsAttack": true }
+    },
+    "specialAbility": {
+      "key": "special", "type": "specialAbility",
+      "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "startAbilityRange": 5, "preparationTimeMs": 0, "specialObject": null, "maxSpecialObjects": 1, "specialObjectsPersistWhenOwnerDies": false, "alwaysValidateSpecialObjects": false, "specialObjectsPersistent": false, "uniqueSpecialObjectTargets": false, "unpackTimeMs": 0, "packTimeMs": 0, "skipPackingWithNoTarget": false, "flipOwnerAfterUnpacking": false, "fleeRangeAfterCompletion": 0, "loseStealthOnTrigger": false, "preTriggerUnstealthTimeMs": 0, "abilityAbortRange": 10000000, "persistentPrepTimeMs": 0, "specialObjectAttachToBone": null, "awardXpForTriggering": 0, "effectDurationMs": 0, "effectValue": 1, "approachRequiresLos": false, "needToFaceTarget": true, "persistenceRequiresRecharge": false }
+    },
+    "upgrade.unpausePower": {
+      "key": "unpause", "type": "upgrade.unpausePower",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "specialPower": null }
+    },
+    "upgrade.spawn": {
+      "key": "spawn", "type": "upgrade.spawn",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "ocl": null }
+    },
+    "stickyBomb": {
+      "key": "sticky", "type": "stickyBomb",
+      "config": { "offsetZ": 10, "geometryBasedDamageWeapon": null }
+    },
+    "lifetime.charge": {
+      "key": "life", "type": "lifetime",
+      "config": { "minLifetimeMs": 9000, "maxLifetimeMs": 9000 }
+    },
+    "death.fireWeapon": {
+      "key": "boom", "type": "death.fireWeapon",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "deathWeapon": "", "startsActive": true }
+    },
+    "assistedTargeting": {
+      "key": "assist", "type": "assistedTargeting",
+      "config": { "assistingClipSize": 4, "assistingWeaponSlot": "secondary", "laserFromAssisted": null, "laserToTarget": null }
+    },
+    "ai.deployStyle": {
+      "key": "ai", "type": "ai.deployStyle",
+      "config": { "packTimeMs": 1500, "unpackTimeMs": 2500, "turretsFunctionOnlyWhenDeployed": false, "turretsMustCenterBeforePacking": false, "manualDeployAnimations": false, "holdGuardPost": true }
+    },
+    "ai.hackInternet": {
+      "key": "ai", "type": "ai.hackInternet",
+      "config": { "unpackTimeMs": 3000, "packTimeMs": 2000, "cashUpdateDelayMs": 2000, "cashUpdateDelayFastMs": 1800, "regularCashAmount": 5, "veteranCashAmount": 6, "eliteCashAmount": 8, "heroicCashAmount": 10, "xpPerCashUpdate": 1, "packUnpackVariationFactor": 0 }
+    },
+    "overcharge": {
+      "key": "overcharge", "type": "overcharge",
+      "config": { "healthPercentToDrainPerSecond": 3, "notAllowedWhenHealthBelowPercent": 35 }
+    },
+    "hijacker": {
+      "key": "hijacker", "type": "hijacker",
+      "config": { "parachuteName": null }
+    },
+    "commandButtonHunt": {
+      "key": "hunt", "type": "commandButtonHunt",
+      "config": {  }
+    },
+    "infiltrate.hijack": {
+      "key": "hijack", "type": "infiltrate.hijack",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": false, "humanOnly": false, "pickupScience": null, "requiredKindOf": ["vehicle"], "forbiddenKindOf": ["aircraft"] }
+    },
+    "infiltrate.powerPlant": {
+      "key": "power", "type": "infiltrate.powerPlant",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [], "sabotagePowerDurationMs": 30000 }
+    },
+    "infiltrate.supplyCenter": {
+      "key": "supply", "type": "infiltrate.supplyCenter",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [], "stealCashAmount": 500 }
+    },
+    "infiltrate.militaryFactory": {
+      "key": "factory", "type": "infiltrate.militaryFactory",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [], "sabotageDurationMs": 30000 }
+    },
+    "infiltrate.commandCenter": {
+      "key": "cc", "type": "infiltrate.commandCenter",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [] }
+    },
+    "infiltrate.superweapon": {
+      "key": "super", "type": "infiltrate.superweapon",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [] }
+    },
+    "infiltrate.internetCenter": {
+      "key": "net", "type": "infiltrate.internetCenter",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [], "sabotageDurationMs": 15000 }
+    },
+    "infiltrate.fakeBuilding": {
+      "key": "fake", "type": "infiltrate.fakeBuilding",
+      "config": { "forbidOwnerPlayer": true, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": [], "forbiddenKindOf": [] }
+    },
+    "demoTrap": {
+      "key": "trap", "type": "demoTrap",
+      "config": { "defaultProximityMode": true, "detonationWeaponSlot": "primary", "proximityModeWeaponSlot": "secondary", "manualModeWeaponSlot": "tertiary", "triggerDetonationRange": 40, "ignoreTargetTypes": ["projectile", "unattackable"], "scanRateMs": 200, "autoDetonationWithFriendsInvolved": true, "detonationWeapon": null, "detonateWhenKilled": true }
+    },
+    "death.rebuildHole": {
+      "key": "hole", "type": "death.rebuildHole",
+      "config": { "holeName": "", "holeMaxHealth": 400 }
+    },
+    "rebuildHole": {
+      "key": "rebuild", "type": "rebuildHole",
+      "config": { "workerObjectName": "", "workerRespawnDelayMs": 20000, "holeHealthRegenPercentPerSecond": 0.5 }
+    },
+    "body.undead": {
+      "key": "body", "type": "body.undead",
+      "config": { "maxHealth": 0, "initialHealth": 0, "subdualDamageCap": 0, "subdualHealRateMs": 0, "subdualHealAmount": 0, "secondLifeMaxHealth": 650 }
+    },
+    "slowDeath.battleBus": {
+      "key": "busdie", "type": "slowDeath.battleBus",
+      "config": { "probabilityModifier": 5, "modifierBonusPerOverkillPercent": 20, "destructionDelayMs": 1000, "destructionDelayVarianceMs": 0, "throwForce": 100, "percentDamageToPassengers": 50, "emptyHulkDestructionDelayMs": 5000, "oclStartUndeath": null, "oclHitGround": null, "oclFinal": null }
+    },
+    "container.riderChange": {
+      "key": "contain", "type": "container.riderChange",
+      "config": { "containMax": 1, "allowInsideKindOf": ["infantry"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "exitDelayMs": 0, "passengersAllowedToFire": true, "goAggressiveOnExit": true, "riders": [], "scuttleDelayMs": 1500, "scuttleStatus": "toppled" }
+    },
+    "spawn": {
+      "key": "spawn", "type": "spawn",
+      "config": { "slavesHaveFreeWill": false, "spawnedRequireSpawner": true, "spawnNumber": 4, "spawnReplaceDelayMs": 10000, "spawnTemplates": [], "oneShot": false, "canReclaimOrphans": false, "aggregateHealth": false, "exitByBudding": false, "initialBurst": 4, "spawnCountUpgrades": [] }
+    },
+    "slaved": {
+      "key": "slaved", "type": "slaved",
+      "config": { "guardMaxRange": 35, "guardWanderRange": 35, "attackRange": 75, "attackWanderRange": 10, "scoutRange": 75, "scoutWanderRange": 10, "distToTargetToGrantRangeBonus": 20, "repairRange": 8, "repairMinAltitude": 18, "repairMaxAltitude": 24, "repairRatePerSecond": 0, "repairWhenBelowHealthPercent": 60, "repairMinReadyTimeMs": 300, "repairMaxReadyTimeMs": 750, "repairMinWeldTimeMs": 250, "repairMaxWeldTimeMs": 500, "stayOnSameLayerAsMaster": false, "fireAtMasterTarget": true, "attackWithinAura": false }
+    },
+    "upgrade.commandSet": {
+      "key": "commandSet", "type": "upgrade.commandSet",
+      "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "commandSet": null, "commandSetAlt": null, "triggerAlt": null }
+    },
+    "upgrade.armorSet": { "key": "upgrade.armorSet", "type": "upgrade.armorSet", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "upgrade.modelCondition": { "key": "upgrade.modelCondition", "type": "upgrade.modelCondition", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "conditionFlag": "" } },
+    "upgrade.maxHealth": { "key": "upgrade.maxHealth", "type": "upgrade.maxHealth", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "addMaxHealth": 0, "changeType": "preserveRatio" } },
+    "upgrade.experienceScalar": { "key": "upgrade.experienceScalar", "type": "upgrade.experienceScalar", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "addXPScalar": 1 } },
+    "upgrade.locomotorSet": { "key": "upgrade.locomotorSet", "type": "upgrade.locomotorSet", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "upgrade.powerPlant": { "key": "upgrade.powerPlant", "type": "upgrade.powerPlant", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "upgrade.ablativeLayer": { "key": "upgrade.ablativeLayer", "type": "upgrade.ablativeLayer", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "layerPercent": 20 } },
+    "upgrade.baseShield": { "key": "upgrade.baseShield", "type": "upgrade.baseShield", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "radius": 400 } },
+    "shieldBreaker": { "key": "shieldBreaker", "type": "shieldBreaker", "config": { "scope": "area" } },
+    "strikeSight": { "key": "strikeSight", "type": "strikeSight", "config": { "radius": 100 } },
+    "radar": { "key": "radar", "type": "radar", "config": { "radarExtendTimeMs": 2000 } },
+    "lattice": { "key": "lattice", "type": "lattice", "config": { "range": 200, "requiresUpgrade": "u2050.Upgrade_ModeDefensive" } },
+    "hardLight": { "key": "hardLight", "type": "hardLight", "config": {} },
+    "power.strikeCorridor": { "key": "corridor", "type": "power.strikeCorridor", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "template": "$object:Striker", "count": 3, "stepTicks": 24, "spacing": 40, "minLength": 120, "maxLength": 600 } },
+    "strikeRun": { "key": "strikeRun", "type": "strikeRun", "config": { "slot": "primary" } },
+    "power.standFast": { "key": "standFastPower", "type": "power.standFast", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "seconds": 30 } },
+    "standFast.health": { "key": "standFast", "type": "standFast", "config": { "target": "health" } },
+    "standFast.dome": { "key": "standFast", "type": "standFast", "config": { "target": "dome" } },
+    "power.unbroken": { "key": "unbrokenPower", "type": "power.unbroken", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "seconds": 20 } },
+    "power.totalMobilisation": { "key": "mobilisationPower", "type": "power.totalMobilisation", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "seconds": 45 } },
+    "unbroken": { "key": "unbroken", "type": "unbroken", "config": {} },
+    "mobilise": { "key": "mobilise", "type": "mobilise", "config": { "template": "u2050.Levy" } },
+    "power.totalNetwork": { "key": "network", "type": "power.totalNetwork", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "seconds": 30 } },
+    "dropCover": { "key": "dropCover", "type": "dropCover", "config": {} },
+    "infantryPass": { "key": "infantryPass", "type": "infantryPass", "config": {} },
+    "coverShield": { "key": "coverShield", "type": "coverShield", "config": { "radius": 40, "arcDegrees": 90 } },
+    "heraldField": { "key": "heraldField", "type": "heraldField", "config": { "range": 250, "scanTicks": 15 } },
+    "wreck": { "key": "wreck", "type": "wreck", "config": { "lifetimeSeconds": 90, "lifetimeSpanSeconds": 30, "breakFraction": 0.25 } },
+    "wreckOnDeath": { "key": "wreckOnDeath", "type": "wreckOnDeath", "config": { "wreck": "u2050.Wreck", "scrapFraction": 0.25 } },
+    "scrapGather": { "key": "scrapGather", "type": "scrapGather", "config": { "reach": 22, "perSecond": 20, "autoRadius": 350, "moneyPerScrap": 0.5, "dockTake": 7, "dockSeconds": 2, "dockSeats": 2 } },
+    "wreckTow": { "key": "wreckTow", "type": "wreckTow", "config": { "requiresUpgrade": "u2050.Upgrade_GeneralGhostCell", "reach": 22, "speedPercent": 70, "gap": 6 } },
+    "campSnare": { "key": "campSnare", "type": "campSnare", "config": { "template": "u2050.SnarePostFree", "requiresUpgrade": "u2050.Upgrade_GeneralGhostCell", "offset": 60 } },
+    "wreckTowBandit": { "key": "wreckTow", "type": "wreckTow", "config": { "reach": 22, "speedPercent": 70, "gap": 6, "winchUpgrade": "u2050.Upgrade_TowWinch", "winchSpeedPercent": 90, "deliverAt": ["u2050.ChopShop"], "deliverRange": 80, "yieldFactor": 1.5, "moneyPerScrap": 0.5, "ownDisabled": true } },
+    "scrapSweep": { "key": "scrapSweep", "type": "scrapSweep", "config": { "radius": 60, "perSecond": 20, "moneyPerScrap": 0.5, "scanTicks": 15 } },
+    "scrapPriceHeap": { "key": "scrapPrice", "type": "scrapPrice", "config": { "scrap": 500 } },
+    "wreckOnDeathAir": { "key": "wreckOnDeath", "type": "wreckOnDeath", "config": { "wreck": "u2050.Wreck", "scrapFraction": 0.125 } },
+    "tickRestockBuzzard": { "key": "tickRestock", "type": "tickRestock", "config": { "template": "u2050.Tick", "seconds": 20, "max": 3, "intervalFactor": "tick.restock" } },
+    "wreckRepairHeap": { "key": "wreckRepair", "type": "wreckRepair", "config": { "radius": 30, "healPercent": 2, "scrapPerSecond": 10 } },
+    "wreckGuise": { "key": "wreckGuise", "type": "wreckGuise", "config": { "template": "u2050.Wreck" } },
+    "mirageProjector": { "key": "mirage", "type": "mirage", "config": { "radius": 150, "scanTicks": 15, "quietSeconds": 3, "maxSpeedPercent": 40, "radiusFactor": "mirage.radius" } },
+    "wreckCover": { "key": "wreckCover", "type": "wreckCover", "config": { "radius": 40, "scanTicks": 15 } },
+    "latch": { "key": "latch", "type": "latch", "config": { "specialPower": null, "seconds": 15, "landRange": 25 } },
+    "launchPassenger": { "key": "launchPassenger", "type": "launchPassenger", "config": { "specialPower": null } },
+    "tap": { "key": "tap", "type": "tap", "config": { "effect": "siphon", "limit": 3, "flushRange": 60, "markScanTicks": 15, "ratePerSecond": 3, "disableSeconds": 60, "cooldownSeconds": 90, "periodTicks": 300, "radius": 80, "percent": 50, "idleDraw": 0, "slowPercent": 0 } },
+    "contagion": { "key": "contagion", "type": "contagion", "config": { "radius": 120, "damagePerSecond": 20, "durationSeconds": 12, "spreadRange": 80, "spreadPerSecond": 2, "maxGenerations": 4, "disableSeconds": 3 } },
+    "slowField": { "key": "slowField", "type": "slowField", "config": { "radius": 40, "speedPercent": 50, "scanMs": 250 } },
+    "kilnFire": { "key": "kilnFire", "type": "kilnFire", "config": { "durationFactor": "fire.duration", "radiusFactor": "fire.radius", "friendlyHeatFactor": "fire.friendlyHeat" } },
+    "scorchField": { "key": "scorchField", "type": "scorchField", "config": { "weapon": "", "requiresUpgrade": "u2050.Upgrade_GeneralIronclad" } },
+    "pointDefenseLaser": { "key": "pointDefense", "type": "pointDefenseLaser", "config": { "weapon": null, "primaryTargetTypes": ["smallMissile", "ballisticMissile", "artilleryShell"], "secondaryTargetTypes": [], "scanRateMs": 200, "scanRange": 260, "predictTargetVelocityFactor": 1 } },
+    "escortLaser": { "key": "escortLaser", "type": "escortLaser", "config": { "weapon": null, "primaryTargetTypes": ["smallMissile", "ballisticMissile", "artilleryShell"], "secondaryTargetTypes": [], "scanRateMs": 200, "scanRange": 260, "predictTargetVelocityFactor": 1 } },
+    "interceptorDefense": { "key": "interceptorDefense", "type": "interceptorDefense", "config": { "weapon": null, "primaryTargetTypes": ["smallMissile", "ballisticMissile", "artilleryShell"], "secondaryTargetTypes": [], "scanRateMs": 200, "scanRange": 240, "predictTargetVelocityFactor": 1, "slot": "primary" } },
+    "aaPointDefense": { "key": "aaPointDefense", "type": "aaPointDefense", "config": { "weapon": null, "primaryTargetTypes": ["smallMissile", "ballisticMissile", "artilleryShell"], "secondaryTargetTypes": [], "scanRateMs": 200, "scanRange": 230, "predictTargetVelocityFactor": 1, "slot": null, "clearRange": 230 } },
+    "domeShield": { "key": "domeShield", "type": "domeShield", "config": { "radius": 110, "capacity": 600, "rechargePerSecond": 60, "delaySeconds": 5, "interceptCost": 60, "interceptKinds": ["smallMissile", "ballisticMissile", "artilleryShell"] } },
+    "aura": { "key": "aura", "type": "aura", "config": { "condition": "mesh", "radius": 250, "reach": 400, "anchor": "u2050.CommandHub", "anchors": ["u2050.RelayDropAnchor"] } },
+    "pierce": { "key": "pierce", "type": "pierce", "config": { "count": 3, "width": 8, "length": 150, "kinds": ["infantry"] } },
+    "chain": { "key": "chain", "type": "chain", "config": { "count": 3, "radius": 120, "falloff": 0.25 } },
+    "poweredWeaponMode": { "key": "poweredWeaponMode", "type": "poweredWeaponMode", "config": { "specialPower": null, "extraDraw": 2, "weaponSetCondition": "highDraw" } },
+    "weaponMode": { "key": "weaponMode", "type": "weaponMode", "config": { "specialPower": null, "weaponSetCondition": "flakAir" } },
+    "overwatch": { "key": "overwatch", "type": "overwatch", "config": { "specialPower": null, "primeSeconds": 3, "primedCondition": "primed", "groundKinds": ["vehicle"] } },
+    "brace": { "key": "brace", "type": "brace", "config": { "specialPower": null, "arcDegrees": 120, "standUpSeconds": 0.5 } },
+    "plow": { "key": "plow", "type": "plow", "config": { "upgrade": null, "arcDegrees": 120, "damagePercent": 60 } },
+    "blink": { "key": "blink", "type": "blink", "config": { "specialPower": null, "range": 200 } },
+    "override": { "key": "override", "type": "override", "config": { "specialPower": null, "range": 180, "seconds": 20, "requireKinds": ["structure", "canAttack", "fsBaseDefense"], "excludeKinds": ["defensiveWall", "fsSuperweapon"] } },
+    "jackOverride": { "key": "jackOverride", "type": "override", "config": { "specialPower": null, "range": 200, "seconds": 30, "requireKinds": ["machine"], "excludeKinds": [] } },
+    "holdToClaim": { "key": "holdToClaim", "type": "holdToClaim", "config": { "specialPower": null, "seconds": 30, "standRange": 30, "contestRange": 120, "scanTicks": 15, "crewsUpgrade": "u2050.Upgrade_ClaimCrews", "crewsFactor": 2, "excludeKinds": ["defensiveWall", "fsSuperweapon"] } },
+    "unpack": { "key": "unpack", "type": "unpack", "config": { "specialPower": null, "into": null, "seconds": 6, "always": true, "fastUpgrade": null, "carry": false } },
+    "pack": { "key": "pack", "type": "pack", "config": { "specialPower": null, "into": null, "seconds": 6, "always": false, "fastUpgrade": null, "carry": false } },
+    "power.recallUnits": { "key": "recallUnits", "type": "power.recallUnits", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "maxUnits": 6, "hubTemplate": "u2050.CommandHub", "spread": 120 } },
+    "recall": { "key": "recall", "type": "recall", "config": { "specialPower": null, "destinationKinds": ["structure", "fsBarracks"], "spread": 60 } },
+    "tether": { "key": "tether", "type": "tether", "config": { "specialPower": null, "mode": "pin", "range": 175, "seconds": 8, "leash": 250, "pullSpeed": 300, "anyKinds": ["vehicle"], "excludeKinds": [] } },
+    "flashover": { "key": "flashover", "type": "flashover", "config": { "specialPower": null, "range": 300, "seconds": 10 } },
+    "auditMark": { "key": "auditMark", "type": "auditMark", "config": { "specialPower": null, "range": 300, "seconds": 12, "percent": 25 } },
+    "frontShield": { "key": "frontShield", "type": "frontShield", "config": { "percent": 25, "arcDegrees": 120 } },
+    "lienDrain": { "key": "lienDrain", "type": "lienDrain", "config": { "drain": 3, "seconds": 2 } },
+    "drillFeed": { "key": "drillFeed", "type": "drillFeed", "config": { "supply": 1, "seconds": 1 } },
+    "silence": { "key": "silence", "type": "silence", "config": { "specialPower": null, "radius": 200, "seconds": 5 } },
+    "eatWreck": { "key": "eatWreck", "type": "eatWreck", "config": { "specialPower": null, "reach": 22, "workSeconds": 3, "healthFraction": 0.5 } },
+    "resurrect": { "key": "resurrect", "type": "resurrect", "config": { "specialPower": null, "range": 100, "channelSeconds": 5, "healthFraction": 0.5, "refuseKinds": ["aircraft", "hero", "structure"] } },
+    "perch": { "key": "perch", "type": "perch", "config": { "specialPower": null, "searchRadius": 40, "condition": "perched" } },
+    "garrisonSurvive": { "key": "garrisonSurvive", "type": "garrisonSurvive", "config": { "clearImmuneUpgrade": "u2050.Upgrade_HardCover" } },
+    "crushBlade": { "key": "crushBlade", "type": "crushBlade", "config": { "reach": 10, "scanTicks": 5, "kinds": ["defensiveWall", "wreck"] } },
+    "ramCharge": { "key": "ramCharge", "type": "ramCharge", "config": { "specialPower": null, "seconds": 3, "speedFactor": 2, "crusherLevel": 2, "reach": 10 } },
+    "exchange": { "key": "exchange", "type": "exchange", "config": { "source": "power", "periodSeconds": 10, "rate": 10, "surplusCap": 13 } },
+    "exchangeHeat": { "key": "exchangeHeat", "type": "exchange", "config": { "source": "heat", "periodSeconds": 1, "rate": 16, "heatPerSecond": 5, "specialPower": null, "limit": 3, "requiresUpgrade": "u2050.Upgrade_Overdrive" } },
+    "exchangeScrap": { "key": "exchangeScrap", "type": "exchange", "config": { "source": "scrap", "periodSeconds": 1, "rate": 0.3, "reserve": 300, "perSecond": 10, "specialPower": null } },
+    "exchangeLease": { "key": "exchangeLease", "type": "exchange", "config": { "source": "lease", "periodSeconds": 10, "rate": 40, "limit": 3, "requiresUpgrade": "", "specialPower": null } },
+    "loiter": { "key": "loiter", "type": "loiter", "config": { "radius": 150, "lifetimeSeconds": 20, "scanTicks": 6, "slot": "primary" } },
+    "ghost": { "key": "ghost", "type": "ghost", "config": { "lifetimeSeconds": 45, "scoutRadius": 150, "scanTicks": 6 } },
+    "lineRun": { "key": "lineRun", "type": "lineRun", "config": { "specialPower": null, "slot": "secondary", "bombs": 6, "leadIn": 300, "arriveWithin": 80 } },
+    "bore": { "key": "bore", "type": "bore", "config": { "specialPower": null, "template": "$object:Trail", "weapon": "$weapon:Collapse", "drillSeconds": 3, "speed": 60, "reach": 50, "unitFraction": 0.2 } },
+    "meshReload": { "key": "meshReload", "type": "meshReload", "config": { "intervalSeconds": 5, "condition": "mesh" } },
+    "projector": { "key": "projector", "type": "projector", "config": { "specialPower": null, "wall": "", "forward": 30 } },
+    "shield": { "key": "shield", "type": "shield", "config": { "capacity": 150, "rechargePerSecond": 50, "delaySeconds": 6 } },
+    "aura.jam": { "key": "aura", "type": "aura", "config": { "condition": "jammed", "radius": 200, "side": "enemy", "affectKinds": ["structure", "canAttack"] } },
+    "aura.faraday": { "key": "aura", "type": "aura", "config": { "status": "faraday", "radius": 150, "affectKinds": ["vehicle"] } },
+    "aura.cloud": { "key": "aura", "type": "aura", "config": { "status": "stripped", "radius": 150, "side": "enemy" } },
+    "aura.stake": { "key": "aura", "type": "aura", "config": { "condition": "mesh", "radius": 150 } },
+    "aura.blindSight": { "key": "aura", "type": "aura", "config": { "status": "blinded", "radius": 200, "side": "enemy" } },
+    "aura.blindRange": { "key": "aura", "type": "aura", "config": { "condition": "blinded", "radius": 200, "side": "enemy" } },
+    "visionHook.blind": { "key": "visionHook", "type": "visionHook", "config": { "blind": 0.25 } },
+    "visionHook.band": { "key": "visionHook", "type": "visionHook", "config": { "band": 30 } },
+    "power.lineSpawn.smoke": { "key": "lineSpawn", "type": "power.lineSpawn", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "template": "$object:Segment", "spacing": 50, "stepTicks": 3 } },
+    "crowd": { "key": "crowd", "type": "crowd", "config": { "radius": 60, "scanMs": 500, "steps": [2, 5] } },
+    "heatDraw": { "key": "heatDraw", "type": "heatDraw", "config": { "perSecond": 6, "radius": 120 } },
+    "heat": { "key": "heat", "type": "heat", "config": { "cap": 100, "perShot": 10, "coolPerSecond": 10, "coolDelaySeconds": 1, "resumeFraction": 0.5, "tiers": [0.25, 0.5, 0.75], "burnPerSecond": 10, "splashRadius": 60, "splashShare": 0.25, "crowdStep": 0.15, "coolantUpgrade": "u2050.Upgrade_Coolant", "coolantFactor": 0.5, "heatSinkUpgrade": "u2050.Upgrade_HeatSinks", "heatSinkCap": 0.25, "coolUpgrade": "" } },
+    "upgrade.radar": { "key": "upgrade.radar", "type": "upgrade.radar", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "disableProof": false } },
+    "upgrade.grantScience": { "key": "upgrade.grantScience", "type": "upgrade.grantScience", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "grantScience": null } },
+    "upgrade.passengersFire": { "key": "upgrade.passengersFire", "type": "upgrade.passengersFire", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false } },
+    "upgrade.subObjects": { "key": "upgrade.subObjects", "type": "upgrade.subObjects", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "showSubObjects": [], "hideSubObjects": [] } },
+    "spyVision": { "key": "spyVision", "type": "spyVision", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "needsUpgrade": false, "selfPowered": true, "spyOnKindOf": ["structure"], "selfPoweredDurationMs": 10000, "selfPoweredIntervalMs": 90000 } },
+    "generateMinefield": { "key": "minefield", "type": "generateMinefield", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "mineName": null, "upgradedMineName": null, "upgradable": false, "upgradedTriggeredBy": [], "distanceAroundObject": 40, "minesPerSquareFoot": 0.01, "randomized": false, "smartBorder": true, "smartBorderSkipInterior": true, "alwaysCircular": false, "generateOnlyOnDeath": false } },
+    "minefield": { "key": "mine", "type": "minefield", "config": { "detonationWeapon": null, "detonatedBy": ["enemies", "neutral"], "scootFromStartingPointMs": 0, "repeatDetonateMoveThresh": 1, "numVirtualMines": 1, "regenerates": false, "stopsRegenAfterCreatorDies": true, "degenPercentPerSecondAfterCreatorDies": 0 } },
+    "container.overlord": { "key": "contain", "type": "container.overlord", "config": { "containMax": 1, "allowInsideKindOf": ["portableStructure"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": true, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "payloadTemplateName": null, "experienceSinkForRider": true } },
+    "container.helix": { "key": "contain", "type": "container.helix", "config": { "containMax": 5, "allowInsideKindOf": ["infantry"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 250, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "initialPayload": null, "armedRidersUpgradeMyWeaponSet": false, "healthRegenPercentPerSec": 0, "payloadTemplateName": null } },
+    "heightDie": { "key": "heightDie", "type": "heightDie", "config": { "targetHeight": 6, "targetHeightIncludesStructures": false, "onlyWhenMovingDown": true, "destroyAttachedParticlesAtHeight": -1, "snapToGroundOnDeath": true, "initialDelayMs": 0 } },
+    "onCreate.specialPower": { "key": "create", "type": "onCreate.specialPower", "config": {} },
+    "power.hackPower": {
+      "key": "hack", "type": "power.hackPower",
+      "config": {
+        "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false,
+        "secondsPerHacker": 1, "maxSeconds": 15, "cashBasisPointsPerSecond": 150,
+        "categories": [
+          { "id": "power", "anyKind": ["fsPower"], "anyComponent": [] },
+          { "id": "supply", "anyKind": ["fsSupplyCenter"], "anyComponent": [] },
+          { "id": "production", "anyKind": ["fsFactory"], "anyComponent": [] },
+          { "id": "defences", "anyKind": ["fsBaseDefense"], "anyComponent": [] },
+          { "id": "radar", "anyKind": [], "anyComponent": ["radar"] }
+        ],
+        "firewallUpgrades": [], "firewallPercentPerLevel": 25, "requiresUpgrade": null, "readyOnUnlock": true
+      }
+    },
+    "jetPack": {
+      "key": "jetPack", "type": "jetPack",
+      "config": { "specialPower": null, "liftSeconds": 1, "cruiseHeight": 80, "cruiseSpeed": 240, "climbRate": 120, "descentStart": 120, "descentSeconds": 1, "landingSearchRadius": 150 }
+    },
+    "power.blackout": {
+      "key": "blackout", "type": "power.blackout",
+      "config": {
+        "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false,
+        "seconds": 10,
+        "categories": [
+          { "id": "production", "anyKind": ["fsFactory"], "anyComponent": [] },
+          { "id": "defences", "anyKind": ["fsBaseDefense"], "anyComponent": [] },
+          { "id": "radar", "anyKind": [], "anyComponent": ["radar"] }
+        ]
+      }
+    },
+    "power.lineSpawn": { "key": "line", "type": "power.lineSpawn", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "template": "u2050.HardlineWall", "spacing": 60, "stepTicks": 3 } },
+    "power.heatSet": {
+      "key": "heatSet", "type": "power.heatSet",
+      "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "radius": 150, "mode": "zero" }
+    },
+    "chargeRider": { "key": "rider", "type": "chargeRider", "config": { "offsetZ": 10 } },
+    "power.thermalPurge": { "key": "thermalPurge", "type": "power.thermalPurge", "config": { "specialPower": null, "weapon": "" } },
+    "power.scrapDetonation": { "key": "scrapDetonationPower", "type": "power.scrapDetonation", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "radius": 250, "damage": 150, "damageRadius": 50 } },
+    "power.turncoat": { "key": "turncoatPower", "type": "power.turncoat", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "radius": 200, "count": 6, "healthFraction": 0.3333333333333333 } },
+    "power.scrapRepair": {
+      "key": "scrapRepair", "type": "power.scrapRepair",
+      "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "radius": 150, "durationSeconds": 5, "healFractionPerSecond": 0.2, "healthPerScrap": 10, "minScrap": 50, "kind": "vehicle" }
+    },
+    "finalNotice": { "key": "finalNotice", "type": "finalNotice", "config": {} },
+    "power.finalNotice": { "key": "finalNotice", "type": "power.finalNotice", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "seconds": 15 } },
+    "power.nullCard": { "key": "card", "type": "power.nullCard", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "effect": "leanDraw", "seconds": 60, "offlineSeconds": 0 } },
+    "power.cashHack": { "key": "power", "type": "power.cashHack", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "moneyAmount": 0, "upgradeMoneyAmounts": [] } },
+    "power.cashBounty": { "key": "power", "type": "power.cashBounty", "config": { "specialPower": null, "bountyPercent": 0 } },
+    "power.spyVision": { "key": "power", "type": "power.spyVision", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "baseDurationMs": 30000, "bonusDurationPerCapturedMs": 0, "maxDurationMs": 60000 } },
+    "spyVision.power": { "key": "spyVision", "type": "spyVision", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "needsUpgrade": false, "selfPowered": false, "spyOnKindOf": ["structure"], "selfPoweredDurationMs": 0, "selfPoweredIntervalMs": 0 } },
+    "emp": { "key": "emp", "type": "emp", "config": { "disabledDurationMs": 5000, "lifetimeMs": 500, "startFadeMs": 300, "effectRadius": 100, "doesNotAffect": ["allies"], "doesNotAffectMyOwnBuildings": true } },
+    "leafletDrop": { "key": "freeze", "type": "leafletDrop", "config": { "disabledDurationMs": 6000, "delayMs": 100, "affectRadius": 110 } },
+    "weaponBonus.field": { "key": "bonus", "type": "weaponBonus", "config": { "requiredAffectKindOf": ["canAttack"], "forbiddenAffectKindOf": ["structure"], "bonusDurationMs": 10000, "bonusDelayMs": 100000, "bonusRange": 200, "bonusConditionType": "frenzyOne" } },
+    "grantStealth": { "key": "grant", "type": "grantStealth", "config": { "startRadius": 0, "finalRadius": 200, "radiusGrowRate": 5, "kindOf": ["infantry", "vehicle"] } },
+    "stealth.granted": { "key": "stealth", "type": "stealth", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "stealthDelayMs": 1000, "stealthForbiddenConditions": ["moving", "firingPrimary", "firingSecondary", "firingTertiary"], "moveThresholdSpeed": 3, "innateStealth": false, "orderIdleEnemiesToAttackMeUponReveal": false, "friendlyOpacityMin": 0.5, "friendlyOpacityMax": 1, "pulseFrequencyMs": 1000, "disguiseFx": null, "disguiseRevealFx": null, "disguiseTransitionTimeMs": 0, "disguiseRevealTransitionTimeMs": 0, "disguisesAsTeam": false, "revealDistanceFromTarget": 0, "grantedBySpecialPower": true, "hintDetectableConditions": [], "useRiderStealth": false, "enemyDetectionEvaEvent": null, "ownDetectionEvaEvent": null } },
+    "particleUplinkCannon": { "key": "cannon", "type": "particleUplinkCannon", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "beginChargeMs": 5000, "raiseAntennaMs": 4667, "readyDelayMs": 2000, "totalFiringMs": 10000, "damagePerSecond": 400, "totalDamagePulses": 40, "widthGrowMs": 2000, "beamTravelMs": 2500, "damageType": "laser", "damageRadiusScalar": 3.4, "revealRange": 50, "swathOfDeathDistance": 200, "swathOfDeathAmplitude": 50, "manualDrivingSpeed": 20, "manualFastDrivingSpeed": 40, "doubleClickToFastDriveDelayMs": 500, "damagePulseRemnantObjectName": null, "beamWidth": 26 } },
+    "spectreGunshipDeployment": { "key": "deploy", "type": "spectreGunshipDeployment", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "requiredScience": null, "gunshipTemplateName": null, "attackAreaRadius": 200, "createLocation": "createAtEdgeFarthestFromTarget" } },
+    "spectreGunship": { "key": "ship", "type": "spectreGunship", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "howitzerWeapon": null, "gattlingWeapon": null, "randomOffsetForHowitzer": 20, "targetingReticleRadius": 25, "orbitInsertionSlope": 0.7, "gunshipOrbitRadius": 250, "howitzerFiringRateMs": 300, "howitzerFollowLagMs": 400, "strafingIncrement": 20, "attackAreaRadius": 200, "orbitTimeMs": 15000 } },
+    "battlePlan": { "key": "plans", "type": "battlePlan", "config": { "specialPower": null, "startsPaused": false, "scriptedSpecialPowerOnly": false, "bombardmentPlanAnimationTimeMs": 7000, "holdTheLinePlanAnimationTimeMs": 7000, "searchAndDestroyPlanAnimationTimeMs": 7000, "transitionIdleTimeMs": 0, "validMemberKindOf": ["infantry", "canAttack", "vehicle"], "invalidMemberKindOf": ["dozer", "structure", "aircraft", "drone"], "battlePlanChangeParalyzeTimeMs": 5000, "holdTheLinePlanArmorDamageScalar": 0.9, "searchAndDestroyPlanSightRangeScalar": 1.2, "strategyCenterSearchAndDestroySightRangeScalar": 2.0, "strategyCenterSearchAndDestroyDetectsStealth": true, "strategyCenterHoldTheLineMaxHealthScalar": 2.0, "strategyCenterHoldTheLineMaxHealthChangeType": "preserveRatio" } },
+    "ai.deliverPayload": { "key": "ai", "type": "ai.deliverPayload", "config": { "doorDelayMs": 0, "deliveryDistance": 450, "preOpenDistance": 0, "maxAttempts": 1, "dropDelayMs": 200, "dropOffset": { "x": 0, "y": 0, "z": 0 }, "dropVariance": { "x": 0, "y": 0, "z": 0 }, "inheritTransportVelocity": false, "exitPitchRateDegPerSec": 0, "parachuteDirectly": false, "visibleItemsDroppedPerInterval": 0, "visibleNumBones": 0, "visiblePayloadTemplateName": null, "visiblePayloadWeaponTemplate": null, "selfDestructObject": false, "fireWeapon": false, "diveStartDistance": 0, "diveEndDistance": 0, "strafingWeaponSlot": null, "strafeLength": 0, "putInContainer": null } },
+    "container.carrier": { "key": "contain", "type": "container.transport", "config": { "containMax": 6, "allowInsideKindOf": ["projectile", "infantry", "parachute"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 0, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "initialPayload": null, "armedRidersUpgradeMyWeaponSet": false, "healthRegenPercentPerSec": 0 } },
+    "container.parachute": { "key": "contain", "type": "container.parachute", "config": { "containMax": 1, "allowInsideKindOf": ["projectile", "infantry", "parachute"], "forbidInsideKindOf": [], "allowAlliesInside": true, "allowEnemiesInside": false, "allowNeutralInside": false, "damagePercentToUnits": 100, "burnedDeathToUnits": false, "exitDelayMs": 0, "numberOfExitPaths": 1, "passengersAllowedToFire": false, "passengersInTurret": false, "doorOpenTimeMs": 0, "exitBone": null, "exitPaths": [], "pitchRateMaxDegPerSec": 0, "rollRateMaxDegPerSec": 0, "lowAltitudeDamping": 0.2, "parachuteOpenDist": 25 } },
+    "death.powerCompletion": { "key": "done", "type": "death.powerCompletion", "config": { "deathTypes": ["normal", "none", "crushed", "burned", "exploded", "poisoned", "toppled", "flooded", "suicided", "lasered", "detonated", "splatted", "poisonedBeta", "extra2", "extra3", "extra4", "extra5", "extra6", "extra7", "extra8", "poisonedGamma"], "veterancyLevels": ["regular", "veteran", "elite", "heroic"], "exemptStatus": [], "requiredStatus": [], "specialPower": null } },
+    "death.fireWeapon.payload": { "key": "blast", "type": "death.fireWeapon", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "deathTypes": ["normal", "none", "crushed", "burned", "exploded", "poisoned", "toppled", "flooded", "suicided", "lasered", "detonated", "splatted", "poisonedBeta", "extra2", "extra3", "extra4", "extra5", "extra6", "extra7", "extra8", "poisonedGamma"], "veterancyLevels": ["regular", "veteran", "elite", "heroic"], "exemptStatus": [], "requiredStatus": [], "deathWeapon": "", "startsActive": true } },
+    "mobMemberSlaved": { "key": "mob", "type": "mobMemberSlaved", "config": { "mustCatchUpRadius": 40, "noNeedToCatchUpRadius": 15, "squirrelliness": 0.05, "catchUpCrisisBailTimeMs": 1000 } },
+    "periodicSpawn": { "key": "periodic", "type": "periodicSpawn", "config": { "ocl": null, "minDelayMs": 24000, "maxDelayMs": 24000, "createAtEdge": true, "factionTriggered": false, "factionOcls": [] } },
+    "autoDeposit": { "key": "deposit", "type": "autoDeposit", "config": { "depositTimingMs": 12000, "depositAmount": 100, "initialCaptureBonus": 0, "actualMoney": true, "upgradedBoost": [] } },
+    "crate.money": { "key": "crate", "type": "crate.money", "config": { "forbidOwnerPlayer": false, "buildingPickup": true, "humanOnly": false, "pickupScience": null, "requiredKindOf": ["cashGenerator"], "forbiddenKindOf": ["projectile"], "moneyProvided": 300, "upgradedBoost": [] } },
+    "fireWeapon.periodic.field": { "key": "burn", "type": "fireWeapon.periodic", "config": { "triggeredBy": [], "conflictsWith": [], "removesUpgrades": [], "requiresAllTriggers": false, "weapon": "", "initialDelayMs": 0, "exclusiveWeaponDelayMs": 0 } },
+    "projectile.dumb.arc": { "key": "flight", "type": "dumbProjectile", "config": { "maxLifespanMs": 12000, "tumbleRandomly": false, "detonateCallsKill": false, "orientToFlightPath": true, "firstHeight": 120, "secondHeight": 40, "firstPercentIndent": 30, "secondPercentIndent": 70, "garrisonHitKill": { "count": 0, "fx": null, "requiredKindOf": [], "forbiddenKindOf": [] }, "flightPathAdjustDistPerSec": 0 } },
+    "projectile.dumb.flat": { "key": "flight", "type": "dumbProjectile", "config": { "maxLifespanMs": 6000, "tumbleRandomly": false, "detonateCallsKill": false, "orientToFlightPath": true, "firstHeight": 20, "secondHeight": 10, "firstPercentIndent": 30, "secondPercentIndent": 70, "garrisonHitKill": { "count": 0, "fx": null, "requiredKindOf": [], "forbiddenKindOf": [] }, "flightPathAdjustDistPerSec": 0 } },
+    "projectile.missile": { "key": "flight", "type": "ai.missile", "config": { "autoAcquire": { "whenIdle": false, "stealthed": false, "notWhileAttacking": false, "attackBuildings": false }, "tryToFollowTarget": true, "fuelLifetimeMs": 8000, "ignitionDelayMs": 0, "initialVelocityPerSec": 300, "distanceToTravelBeforeTurning": 0, "distanceToTargetBeforeDiving": 0, "distanceToTargetForLock": 40, "ignitionFx": null, "useWeaponSpeed": true, "detonateOnNoFuel": true, "distanceScatterWhenJammed": 0, "garrisonHitKill": { "count": 0, "fx": null, "requiredKindOf": [], "forbiddenKindOf": [] }, "detonateCallsKill": false, "killSelfDelayMs": 100 } }
+  }
+}

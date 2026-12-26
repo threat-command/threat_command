@@ -1,0 +1,232 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-transport-keys",
+  "description": "TransportContain keys (EA TransportContain.cpp, Weapon.cpp:1832): WeaponBonusPassedToPassengers. BASIS: two buses each carry two Gunners (rifle 5 damage, +100 % under the playerUpgrade bonus, one shot per 500 ms = 15 ticks) that shoot a 400 HP target 60 away from inside (a passenger fires without turning). The Bonus Bus passes its bonus set on, the plain Bus does not. The Gunners board by tick 130 and open fire within about 60 ticks, so both buses get the bonus (the upgrade) only at tick 200, after some shots: until then every shot does 5 to either target; from then on a Gunner of the Bonus Bus does 5 x 200 % = 10 a shot and one of the plain Bus still 5. So the Bonus Bus target takes both 5s and 10s, and the plain Bus target never takes a 10.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "busA",
+      "template": "fxgb.BonusBus",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "ag1",
+      "template": "fxgb.Gunner",
+      "owner": "gla",
+      "pos": [
+        114,
+        200
+      ]
+    },
+    {
+      "ref": "ag2",
+      "template": "fxgb.Gunner",
+      "owner": "gla",
+      "pos": [
+        128,
+        200
+      ]
+    },
+    {
+      "ref": "targetA",
+      "template": "fxgb.Victim",
+      "owner": "usa",
+      "pos": [
+        260,
+        200
+      ]
+    },
+    {
+      "ref": "busB",
+      "template": "fxgb.Bus",
+      "owner": "gla",
+      "pos": [
+        200,
+        500
+      ]
+    },
+    {
+      "ref": "bg1",
+      "template": "fxgb.Gunner",
+      "owner": "gla",
+      "pos": [
+        114,
+        500
+      ]
+    },
+    {
+      "ref": "bg2",
+      "template": "fxgb.Gunner",
+      "owner": "gla",
+      "pos": [
+        128,
+        500
+      ]
+    },
+    {
+      "ref": "targetB",
+      "template": "fxgb.Victim",
+      "owner": "usa",
+      "pos": [
+        260,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "ag1"
+      ],
+      "target": "busA"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "ag2"
+      ],
+      "target": "busA"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "bg1"
+      ],
+      "target": "busB"
+    },
+    {
+      "tick": 2,
+      "player": "gla",
+      "type": "enter",
+      "objects": [
+        "bg2"
+      ],
+      "target": "busB"
+    },
+    {
+      "tick": 200,
+      "player": "gla",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "busA",
+        "busB"
+      ],
+      "upgrade": "fxgb.UpgradeBusBonus",
+      "on": true
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "contained",
+      "ref": "ag1",
+      "in": "busA",
+      "atTick": 130
+    },
+    {
+      "check": "contained",
+      "ref": "bg2",
+      "in": "busB",
+      "atTick": 130
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "targetA",
+        "amount": 5
+      },
+      "min": 8
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "targetA",
+        "amount": 10
+      },
+      "min": 20
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "targetB",
+        "amount": 5
+      },
+      "min": 30
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "targetB",
+        "amount": 10
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "11d24b3d",
+      "8128f4ac",
+      "75bcdce7",
+      "e1c3c425",
+      "93d8d11a",
+      "c764eeee",
+      "2ac87603",
+      "c7cc8cd3",
+      "0584b19d",
+      "99c8bed8",
+      "e8b92786",
+      "a07639c1",
+      "02d84069"
+    ]
+  }
+}

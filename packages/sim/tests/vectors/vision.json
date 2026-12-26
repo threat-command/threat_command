@@ -1,0 +1,19 @@
+{
+ "comment": "Vision vectors (docs/components/vision.md, shroud.md). `circles`: EA DiscreteCircle (Common/DiscreteCircle.cpp) scan lines for a look of radius N cells, from an independent port of generateEdgePairs + removeDuplicates + drawCircle written in Python for this file (not from the TypeScript under test). Each line is [dxStart, dxEnd, dy] for the upper half including dy 0; rows with dy > 0 are mirrored to -dy. cellCount is the number of distinct cells covered. Radius 1 is the upper rows 1 and 0 only: a vertical bar of 3 cells (an EA quirk, kept). `ranges`: the radius in cells is max(1, ceil(range / cell size)) with the stock 40-unit cell (Rangers 400 -> 10, Crusaders 300 -> 8, Overlords 200 -> 5, a range of 1 -> 1, 0 -> no look, an exact multiple stays: 120 -> 3, 121 -> 4).",
+ "circles": {
+  "1": { "lines": [[0, 0, 1], [0, 0, 0]], "cellCount": 3 },
+  "2": { "lines": [[-1, 1, 2], [-2, 2, 1], [-2, 2, 0]], "cellCount": 21 },
+  "3": { "lines": [[-1, 1, 3], [-2, 2, 2], [-3, 3, 1], [-3, 3, 0]], "cellCount": 37 },
+  "4": { "lines": [[-1, 1, 4], [-3, 3, 3], [-4, 4, 2], [-4, 4, 1], [-4, 4, 0]], "cellCount": 65 },
+  "5": { "lines": [[-2, 2, 5], [-3, 3, 4], [-4, 4, 3], [-5, 5, 2], [-5, 5, 1], [-5, 5, 0]], "cellCount": 97 },
+  "6": { "lines": [[-2, 2, 6], [-3, 3, 5], [-4, 4, 4], [-5, 5, 3], [-6, 6, 2], [-6, 6, 1], [-6, 6, 0]], "cellCount": 129 }
+ },
+ "ranges": [
+  { "range": 400, "cells": 10 },
+  { "range": 300, "cells": 8 },
+  { "range": 200, "cells": 5 },
+  { "range": 120, "cells": 3 },
+  { "range": 121, "cells": 4 },
+  { "range": 1, "cells": 1 }
+ ]
+}

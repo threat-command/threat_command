@@ -1,0 +1,341 @@
+{
+  "schema": "gen.rules/6",
+  "kind": "gameData",
+  "entries": [
+    {
+      "id": "u2050.GameData",
+      "gravity": -64,
+      "unitDamagedThreshold": 0.7,
+      "unitReallyDamagedThreshold": 0.35,
+      "partitionCellSize": 40,
+      "movementPenaltyDamageState": "reallyDamaged",
+      "baseRegenHealthPercentPerSecond": 0.3,
+      "baseRegenDelayMs": 3000,
+      "defaultStartingCash": 10000,
+      "defaultStructureRubbleHeight": 8,
+      "healthBonusPercent": {
+        "regular": 100,
+        "veteran": 115,
+        "elite": 135,
+        "heroic": 160
+      },
+      "weaponBonuses": [
+        {
+          "condition": "horde",
+          "field": "rateOfFire",
+          "percent": 150
+        },
+        {
+          "condition": "nationalism",
+          "field": "rateOfFire",
+          "percent": 125
+        },
+        {
+          "condition": "veteran",
+          "field": "rateOfFire",
+          "percent": 110
+        },
+        {
+          "condition": "elite",
+          "field": "damage",
+          "percent": 110
+        },
+        {
+          "condition": "elite",
+          "field": "rateOfFire",
+          "percent": 115
+        },
+        {
+          "condition": "brownout",
+          "field": "rateOfFire",
+          "percent": 60
+        },
+        {
+          "condition": "junk",
+          "field": "damage",
+          "percent": 80
+        },
+        {
+          "condition": "primed",
+          "field": "damage",
+          "percent": 200
+        },
+        {
+          "condition": "mesh",
+          "field": "range",
+          "percent": 125
+        },
+        {
+          "condition": "jammed",
+          "field": "range",
+          "percent": 70
+        },
+        {
+          "condition": "perched",
+          "field": "range",
+          "percent": 140
+        },
+        {
+          "condition": "heat1",
+          "field": "damage",
+          "percent": 110
+        },
+        {
+          "condition": "heat2",
+          "field": "damage",
+          "percent": 120
+        },
+        {
+          "condition": "heat3",
+          "field": "damage",
+          "percent": 130
+        },
+        {
+          "condition": "crowd1",
+          "field": "damage",
+          "percent": 110
+        },
+        {
+          "condition": "crowd2",
+          "field": "damage",
+          "percent": 125
+        },
+        {
+          "condition": "blinded",
+          "field": "range",
+          "percent": 50
+        },
+        {
+          "condition": "trait.LongOptics.0",
+          "field": "range",
+          "percent": 110
+        },
+        {
+          "condition": "trait.Overclock.0",
+          "field": "rateOfFire",
+          "percent": 115
+        },
+        {
+          "condition": "trait.Overwatch.0",
+          "field": "range",
+          "percent": 125
+        },
+        {
+          "condition": "trait.LongPods.0",
+          "field": "range",
+          "percent": 115
+        },
+        {
+          "condition": "trait.StrafingRuns.0",
+          "field": "damage",
+          "percent": 115
+        },
+        {
+          "condition": "trait.OverchargedPylons.0",
+          "field": "damage",
+          "percent": 125
+        },
+        {
+          "condition": "trait.FortressGrid.0",
+          "field": "range",
+          "percent": 125
+        },
+        {
+          "condition": "trait.SwarmDoctrine.0",
+          "field": "damage",
+          "percent": 120
+        },
+        {
+          "condition": "trait.StandardLongBarrels.0",
+          "field": "range",
+          "percent": 110
+        },
+        {
+          "condition": "trait.IroncladLongBarrels.0",
+          "field": "range",
+          "percent": 115
+        },
+        {
+          "condition": "trait.SiegeShells.0",
+          "field": "damage",
+          "percent": 120
+        },
+        {
+          "condition": "trait.NapalmTanks.0",
+          "field": "damage",
+          "percent": 115
+        },
+        {
+          "condition": "trait.FrayLongBarrels.0",
+          "field": "range",
+          "percent": 110
+        },
+        {
+          "condition": "trait.HairTrigger.0",
+          "field": "rateOfFire",
+          "percent": 115
+        },
+        {
+          "condition": "trait.JunkKing.0",
+          "field": "damage",
+          "percent": 120
+        },
+        {
+          "condition": "trait.HotRotors.0",
+          "field": "damage",
+          "percent": 115
+        },
+        {
+          "condition": "trait.SpotterGnats.0",
+          "field": "range",
+          "percent": 125
+        },
+        {
+          "condition": "trait.NullLongOptics.0",
+          "field": "range",
+          "percent": 110
+        },
+        {
+          "condition": "trait.OverclockedWeapons.0",
+          "field": "rateOfFire",
+          "percent": 115
+        },
+        {
+          "condition": "trait.PacketVolley.0",
+          "field": "range",
+          "percent": 120
+        },
+        {
+          "condition": "trait.SiegeOptics.0",
+          "field": "range",
+          "percent": 120
+        },
+        {
+          "condition": "trait.HeavyRounds.0",
+          "field": "damage",
+          "percent": 120
+        },
+        {
+          "condition": "trait.LongLien.0",
+          "field": "range",
+          "percent": 130
+        },
+        {
+          "condition": "trait.SentinelReach.0",
+          "field": "range",
+          "percent": 120
+        }
+      ],
+      "ai": {
+        "guardInnerModifierAi": 1.1,
+        "guardOuterModifierAi": 1.333,
+        "guardInnerModifierHuman": 1.8,
+        "guardOuterModifierHuman": 2.2,
+        "guardChaseUnitsDurationMs": 10000,
+        "guardEnemyScanRateMs": 500,
+        "guardEnemyReturnScanRateMs": 1000,
+        "alertRangeModifier": 0,
+        "aggressiveRangeModifier": 0,
+        "attackPriorityDistanceModifier": 0,
+        "forceIdleMs": 1000,
+        "attackUsesLineOfSight": false,
+        "attackIgnoreInsignificantBuildings": false,
+        "enableRepulsors": false,
+        "repulsedDistance": 0,
+        "wallHeight": 0,
+        "maxRetaliationDistance": 0,
+        "retaliationFriendsRadius": 0,
+        "infantryPathfindDiameter": 6,
+        "vehiclePathfindDiameter": 6,
+        "minInfantryForGroup": 0,
+        "minVehiclesForGroup": 0,
+        "minDistanceForGroup": 0,
+        "distanceRequiresGroup": 0
+      },
+      "valuePerSupplyBox": 75,
+      "buildSpeed": 1,
+      "minDistFromEdgeOfMapForBuild": 30,
+      "supplyBuildBorder": 20,
+      "allowedHeightVariationForBuilding": 10,
+      "minLowEnergyProductionSpeed": 0.5,
+      "maxLowEnergyProductionSpeed": 0.8,
+      "lowEnergyPenaltyModifier": 1,
+      "multipleFactory": 0.8,
+      "refundPercent": 50,
+      "sellPercentage": 50,
+      "ranks": [
+        {
+          "level": 1,
+          "skillPointsNeeded": 0,
+          "sciencesGranted": [
+            "u2050.Science_Rank1"
+          ],
+          "sciencePurchasePointsGranted": 0
+        },
+        {
+          "level": 2,
+          "skillPointsNeeded": 300,
+          "sciencesGranted": [
+            "u2050.Science_Rank2"
+          ],
+          "sciencePurchasePointsGranted": 1
+        },
+        {
+          "level": 3,
+          "skillPointsNeeded": 900,
+          "sciencesGranted": [
+            "u2050.Science_Rank3"
+          ],
+          "sciencePurchasePointsGranted": 1
+        }
+      ],
+      "aiData": {
+        "structureSeconds": 5,
+        "teamSeconds": 10,
+        "wealthy": 7000,
+        "poor": 2000,
+        "structuresWealthyRate": 2,
+        "structuresPoorRate": 0.6,
+        "teamsWealthyRate": 2,
+        "teamsPoorRate": 0.6,
+        "teamResourcesToStart": 0.1,
+        "maxRecruitRadius": 500,
+        "skirmishBaseDefenseExtraDistance": 150,
+        "rotateSkirmishBases": true,
+        "supplyCenterSafeRadius": 300,
+        "rebuildDelaySeconds": 30,
+        "dozerBoredRadiusModifier": 2,
+        "crushesInfantry": true,
+        "retaskIdleSupplyTrucks": true
+      },
+      "vision": {
+        "unlookPersistDurationMs": 5000,
+        "fogAlpha": 127,
+        "shroudAlpha": 0,
+        "shroudColor": [
+          255,
+          255,
+          255
+        ],
+        "mode": "open",
+        "holeScale": 2.5,
+        "strikeHoleScale": 1.25
+      },
+      "maxTunnelCapacity": 10,
+      "hooks": {
+        "veteranUpgrade": "u2050.Upgrade_Veteran",
+        "eliteUpgrade": "u2050.Upgrade_Elite",
+        "heroicUpgrade": "u2050.Upgrade_Heroic",
+        "nationalismUpgrade": null,
+        "fanaticismUpgrade": null,
+        "workerSupplyBoostUpgrade": null,
+        "bridgeTemplate": null
+      },
+      "unmapped": [],
+      "zeroPowerFullSpeed": true,
+      "pausePowersWhenDisabled": true,
+      "symmetricFootprints": true,
+      "friendlyFire": false
+    }
+  ]
+}

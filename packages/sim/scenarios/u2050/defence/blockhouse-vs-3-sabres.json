@@ -1,0 +1,174 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.defence.blockhouse-vs-3-sabres",
+  "description": "Review step 2, task D-A: the Kiln Blockhouse (850 health, 55-damage armour-piercing casemate gun) against 3 Argent Sabres (the main battle tank) ordered to attack it from 600 units away. Target: a defence beats two main battle tanks and loses to three.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "type": "computer",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "def",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        1000,
+        600
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        560
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        400,
+        640
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "target": "def"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "def",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "def"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a946d1a0",
+      "d79a51bd",
+      "6ec9e2eb",
+      "a21f1e0d",
+      "0747e1c9",
+      "3dd89bc9",
+      "284d85c7",
+      "8959e775",
+      "7977619b",
+      "a19d2d16",
+      "0f95ac5f",
+      "d6260a07",
+      "a20abb55",
+      "14c0f70f",
+      "53e45b63",
+      "f80f8351",
+      "0583e7e2",
+      "0d54bec7",
+      "3df36673",
+      "4fa9f399",
+      "4d3dc393",
+      "ab5b144b",
+      "455cb5ef",
+      "283cba72",
+      "d28d8c71",
+      "b04c3b59",
+      "c90a44a0",
+      "e0eb7057",
+      "6ad41343",
+      "3a466666",
+      "bddc2846",
+      "65f8fbb6",
+      "c2e004c2",
+      "da5686bc",
+      "c4adc2e1",
+      "089e543e",
+      "5355d14b",
+      "5e2fbcd2",
+      "32658061",
+      "a09c7e9b",
+      "35dc8227",
+      "26816ab9",
+      "bf2bb152",
+      "1fa36f94",
+      "14eb39b0",
+      "5308915a",
+      "094884f6",
+      "60b223a0",
+      "e42d2ce0",
+      "7b0af43a",
+      "55b16f6b",
+      "8217e669",
+      "fb6a6aba",
+      "2c4932c3",
+      "6e93cf81",
+      "61ea8f09",
+      "fa0a8a77",
+      "cfdf958f",
+      "32572f95",
+      "093899ba"
+    ]
+  }
+}

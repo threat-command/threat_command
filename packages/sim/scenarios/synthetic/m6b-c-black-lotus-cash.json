@@ -1,0 +1,118 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-black-lotus-cash",
+  "description": "The Black Lotus cash hack (fxc.Lotus: UnpackTime 6730 ms = 202 ticks, PreparationTime 6000 ms = 180, EffectValue 1000) is ordered at tick 10 against a USA building; the USA has 1,500, China 100. BASIS (SpecialAbilityUpdate.cpp:1478-1527): the steal is min(1000, the victim's cash) taken from the victim and deposited to the thief in the update that triggers, tick 11 + 1 + 202 + 180 = 394: 1,500 / 100 before, 500 / 1,100 from then on.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 1500
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 100
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lotus",
+      "template": "fxc.Lotus",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "usa",
+      "pos": [
+        441,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "lotus"
+      ],
+      "power": "fxc.PowerLotusCash",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 440
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 1500,
+      "atTick": 393
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 500,
+      "atTick": 394
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 100,
+      "atTick": 393
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 1100,
+      "atTick": 394
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "34cb5cf1",
+      "53e39d13",
+      "30f5736b",
+      "fee6ab1b",
+      "a96af033",
+      "346e17d3",
+      "2cf606bb",
+      "d3baf53a",
+      "c2955df1",
+      "3347b275",
+      "30ff0251",
+      "ba10893d",
+      "d78b3981",
+      "37fba212"
+    ]
+  }
+}

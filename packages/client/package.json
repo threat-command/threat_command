@@ -1,0 +1,38 @@
+{
+  "name": "@threat-command/client",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "description": "Browser client code shared by the viewer and the game: data sources, the import worker client, unit and map rendering, the dev data plugin, and the pure UI models of the game (cameos, control bar, placement, context orders).",
+  "exports": {
+    "./tuning/*": "./src/tuning/*.ts",
+    "./data/*": "./src/data/*.ts",
+    "./worker/*": "./src/worker/*.ts",
+    "./render/*": "./src/render/*.ts",
+    "./map/*": "./src/map/*.ts",
+    "./dev/*": "./src/dev/*.ts",
+    "./ui/*": "./src/ui/*.ts",
+    "./input/*": "./src/input/*.ts",
+    "./audio/*": "./src/audio/*.ts",
+    "./look/*": "./src/look/*.ts",
+    "./fx/*": "./src/fx/*.ts",
+    "./cache/*": "./src/cache/*.ts",
+    "./content/*": "./src/content/*.ts",
+    "./store/*": "./src/store/*.ts",
+    "./install/*": "./src/install/*.ts",
+    "./editor/*": "./src/editor/*.ts",
+    "./report/*": "./src/report/*.ts",
+    "./save/*": "./src/save/*.ts",
+    "./mods/*": "./src/mods/*.ts"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.28.0",
+    "@babylonjs/loaders": "9.28.0",
+    "@threat-command/formats": "0.1.0",
+    "@threat-command/importer": "0.2.0",
+    "@threat-command/mapkit": "0.1.0",
+    "@threat-command/packs": "0.1.0",
+    "@threat-command/sim": "0.1.0"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "zh.m7-live-damage",
+  "description": "A live apply on the stock ruleset: at tick 100 the stack [Crusader gun x 1.5] makes every later hit 90. BASIS (stock INI values, plan fact F11): zh.CrusaderTankGun deals 60 armorPiercing every 2000 ms = 60 ticks; zh.ChinaPowerPlant has 1500 HP and StructureArmor takes 100 percent of armorPiercing. The Crusader is ordered at tick 1: it fires on ticks 1, 61, 121 ... and a shell lands 5 ticks later: it explodes where it first touches the plant (the projectile collision of the follow-up to Milestone 6b; it used to fly on to the aim point and land on the 9th tick). The plant is a box with a half-length of 27 along the line, 100 away, so its near face is 73 from the tank and the shell, a sphere of radius 2, touches it 71 out; a shot of about 100 at 400 per second (13.33 a tick) has 8 path points 14.3 apart and the 5th is at 71.4. So hits land on ticks 6, 66, 126, 186 ...: 6 + 60k. The hits at 6 and 66 are 60 (health 1380 at tick 125); from tick 126 each hit is 90: 1290 at 126, 1200 at 186, 1110 at 246. 1380 / 90 = 15.33, so 16 hits of 90 are needed: the 16th lands on tick 126 + 15 x 60 = 1026 and kills (the base twin would need until tick 1446), 926 ticks after the apply. No shell is in flight at tick 100 (the shot at 61 landed at 66, the next is fired at 121).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.ChinaPowerPlant",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "plant"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "overlay.apply",
+      "stack": [
+        {
+          "schema": "gen.overlay/1",
+          "id": "m7-crusader-gun-x1-5",
+          "label": "Crusader gun x 1.5",
+          "targets": {
+            "pack": "zh-rules",
+            "schema": "^3"
+          },
+          "patches": [
+            {
+              "op": "mul",
+              "kind": "weapons",
+              "entry": "zh.CrusaderTankGun",
+              "path": "damage.primary",
+              "value": 1.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "53fab10c",
+      "eae634e8",
+      "a84a979c",
+      "e3c79cd2",
+      "d8f5a2b3",
+      "f275cef5",
+      "253cb720",
+      "7e409cd6",
+      "ad7297d8",
+      "a0fbc848",
+      "13e0a431",
+      "758e3655",
+      "3692dab5",
+      "19484261",
+      "8eb4b271",
+      "4712a73d",
+      "318e7fb9",
+      "6a3654e7",
+      "1aa50683",
+      "4014d2bc",
+      "b4b9ac32",
+      "c41e1b65",
+      "55617b4d",
+      "bc45c786",
+      "586e486b",
+      "2a436fc7",
+      "582e7c32",
+      "2cc36335",
+      "20f5bf5a",
+      "be29b67d",
+      "fb012003",
+      "4a218d98",
+      "3f1342d3",
+      "aa9247c6",
+      "3ebe42e1",
+      "94b8fd7c"
+    ]
+  },
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1380,
+      "atTick": 125
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1290,
+      "atTick": 126
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1200,
+      "atTick": 186
+    },
+    {
+      "check": "object",
+      "ref": "plant",
+      "field": "health",
+      "is": 1110,
+      "atTick": 246
+    },
+    {
+      "check": "alive",
+      "ref": "plant",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "overlayApplied",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "overlayApplied"
+      },
+      "to": {
+        "event": "objectDied"
+      },
+      "min": 926,
+      "max": 926
+    }
+  ]
+}

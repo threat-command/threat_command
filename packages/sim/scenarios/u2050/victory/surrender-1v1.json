@@ -1,0 +1,96 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.victory.surrender-1v1",
+  "description": "Ways to win, Surrender (docs/plans/ways-to-win.md): player a surrenders at tick 30. In the same tick's victory step a is defeated with cause surrender, its base falls, and k wins (gameOver, cause surrender). Fails when the command is ignored, or the cause is lost.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 211,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "khq",
+      "template": "u2050.CommandBunker",
+      "owner": "k",
+      "pos": [
+        1200,
+        1200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "surrender"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "victory",
+      "winners": [
+        "k"
+      ],
+      "defeated": [
+        "a"
+      ],
+      "minTick": 30,
+      "maxTick": 31,
+      "cause": "surrender"
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c7c2575a",
+      "e2912cb8",
+      "36d745ea",
+      "9edd6bc8"
+    ]
+  }
+}

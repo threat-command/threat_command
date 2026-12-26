@@ -1,0 +1,399 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.bandit-tow-friendly",
+  "description": "FI-6c-5 proof (the Bandit's ownDisabled tow, docs/components/wreck-tow.md): a Fray Bandit (bd) at (300, 500) and an own Rattler (rat) beside it at (340, 500). The Rattler is subdued from tick 2 (a subdual hit at tick 2, then a top-up every 20 ticks to tick 500, so its disable does not lapse). The Bandit is ordered at tick 5 to hitch it and at tick 60 to drive to (700, 500). It tows the Rattler, which cannot move by itself, about 380 units east (it travels at least 300 between ticks 60 and 400). At tick 420 the Bandit sets it down; it stays disabled (the tow repairs nothing) and, at tick 480, stands where it was set down, near (677, 506). Fails when the tow is refused, when the Rattler is not dragged, or when the disable is cleared by the tow.",
+  "seed": 66,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bd",
+      "template": "u2050.Bandit",
+      "owner": "f",
+      "pos": [
+        300,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rat",
+      "template": "u2050.Rattler",
+      "owner": "f",
+      "pos": [
+        340,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 240,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "towWreck",
+      "objects": [
+        "bd"
+      ],
+      "target": "rat"
+    },
+    {
+      "tick": 22,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 42,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 60,
+      "player": "f",
+      "type": "move",
+      "objects": [
+        "bd"
+      ],
+      "to": [
+        700,
+        500
+      ]
+    },
+    {
+      "tick": 62,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 82,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 102,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 122,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 142,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 162,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 182,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 202,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 222,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 242,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 262,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 282,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 302,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 322,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 342,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 362,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 382,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 402,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 420,
+      "player": "f",
+      "type": "releaseWreck",
+      "objects": [
+        "bd"
+      ]
+    },
+    {
+      "tick": 422,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 442,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    },
+    {
+      "tick": 462,
+      "player": "f",
+      "type": "debug.damage",
+      "objects": [
+        "rat"
+      ],
+      "amount": 10,
+      "damageType": "subdualUnresistable"
+    }
+  ],
+  "run": {
+    "maxTicks": 480
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "rat",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "rat",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "rat",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 470
+    },
+    {
+      "check": "travel",
+      "ref": "rat",
+      "atLeast": 300,
+      "fromTick": 60,
+      "toTick": 400
+    },
+    {
+      "check": "position",
+      "ref": "rat",
+      "near": [
+        677,
+        506
+      ],
+      "within": 30
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1086bfbe",
+      "10c174cd",
+      "4c52ef87",
+      "aaf95d56",
+      "ca0e31a3",
+      "92d58a84",
+      "ce233c03",
+      "9c0502d7",
+      "3563c014",
+      "964f31d4",
+      "dc9c4f35",
+      "1b616fb2",
+      "c338b0fa",
+      "56a6caa0",
+      "440a5359",
+      "f70dc56e"
+    ]
+  }
+}

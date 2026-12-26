@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#243042"/>
+      <stop offset="1" stop-color="#0d1219"/>
+    </radialGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f4f7"/>
+      <stop offset="0.55" stop-color="#c3ccd4"/>
+      <stop offset="1" stop-color="#7d8a96"/>
+    </linearGradient>
+    <linearGradient id="graphite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46505b"/>
+      <stop offset="1" stop-color="#1b2128"/>
+    </linearGradient>
+    <linearGradient id="team" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb066"/>
+      <stop offset="1" stop-color="#c75f05"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <g id="drone">
+      <ellipse cx="0" cy="10" rx="20" ry="6" fill="#000" opacity="0.25"/>
+      <path d="M-15 -4 L15 -4 L10 6 L-10 6 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5"/>
+      <rect x="-6" y="-9" width="12" height="6" rx="2" fill="url(#graphite)" stroke="#0d1117" stroke-width="1.2"/>
+      <circle cx="0" cy="1" r="3" fill="#5fe1ff" filter="url(#glow)"/>
+      <rect x="-15" y="-4" width="5" height="3" fill="url(#team)"/>
+      <g fill="none" stroke="#9fb0bf" stroke-width="1.2" opacity="0.8">
+        <ellipse cx="-17" cy="-8" rx="9" ry="2.5"/>
+        <ellipse cx="17" cy="-8" rx="9" ry="2.5"/>
+      </g>
+      <line x1="-15" y1="-4" x2="-17" y2="-8" stroke="#0d1117" stroke-width="1.5"/>
+      <line x1="15" y1="-4" x2="17" y2="-8" stroke="#0d1117" stroke-width="1.5"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g stroke="#5fe1ff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 400 L512 330 M0 450 L512 380 M0 500 L512 430 M60 512 L200 300 M200 512 L300 300 M340 512 L400 300 M480 512 L500 300"/>
+  </g>
+
+  <!-- ground shadow -->
+  <ellipse cx="256" cy="430" rx="78" ry="20" fill="#000" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- control tethers -->
+  <g stroke="#5fe1ff" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.55" fill="none">
+    <path d="M226 278 Q170 210 120 182"/>
+    <path d="M232 270 Q220 170 196 128"/>
+    <path d="M290 272 Q330 160 330 122"/>
+    <path d="M296 282 Q360 220 404 196"/>
+  </g>
+
+  <!-- legs -->
+  <path d="M232 330 L222 404 L206 424 L236 426 L246 404 L254 336 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M262 334 L276 402 L270 428 L300 426 L298 402 L284 330 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M226 352 L246 354 L242 386 L224 384 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5"/>
+  <path d="M268 352 L288 350 L292 382 L274 386 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="1.5"/>
+  <path d="M204 424 L238 426 L238 434 L202 432 Z" fill="#171c22"/>
+  <path d="M268 428 L302 426 L302 434 L266 436 Z" fill="#171c22"/>
+
+  <!-- backpack drone cradle -->
+  <path d="M234 238 L292 232 L300 300 L240 306 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2"/>
+  <g fill="#1b2128" stroke="#5d6873" stroke-width="1">
+    <rect x="242" y="246" width="20" height="12" rx="2"/>
+    <rect x="268" y="243" width="20" height="12" rx="2"/>
+    <rect x="244" y="266" width="20" height="12" rx="2"/>
+    <rect x="270" y="263" width="20" height="12" rx="2"/>
+  </g>
+  <circle cx="252" cy="252" r="2.5" fill="#5fe1ff" filter="url(#glow)"/>
+  <circle cx="278" cy="249" r="2.5" fill="#5fe1ff" filter="url(#glow)"/>
+
+  <!-- torso -->
+  <path d="M226 258 L290 252 L296 312 L284 340 L232 342 L222 312 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M232 300 L290 296" stroke="#5d6873" stroke-width="1"/>
+  <path d="M228 328 L290 324 L286 340 L232 342 Z" fill="url(#graphite)"/>
+  <path d="M236 262 L260 260 L258 290 L238 292 Z" fill="url(#team)" opacity="0.9"/>
+
+  <!-- shoulders -->
+  <path d="M210 258 L236 252 L240 280 L214 286 Z" fill="url(#team)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M286 250 L310 256 L306 284 L284 280 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="2"/>
+
+  <!-- left arm raised, directing -->
+  <path d="M214 282 L200 316 L208 320 L224 290 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M200 316 L178 300 L172 290 L182 286 L206 306 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="2"/>
+  <!-- forearm control rig -->
+  <path d="M182 288 L200 300 L196 308 L178 296 Z" fill="#5fe1ff" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="170" cy="288" r="10" fill="#5fe1ff" opacity="0.25" filter="url(#glow)"/>
+  <circle cx="170" cy="288" r="4" fill="#d6f8ff"/>
+
+  <!-- right arm down -->
+  <path d="M300 282 L312 330 L302 334 L290 290 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M302 318 L314 316 L318 340 L306 344 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="2"/>
+  <rect x="304" y="322" width="11" height="5" fill="#5fe1ff" filter="url(#glow)"/>
+
+  <!-- helmet -->
+  <path d="M238 210 Q262 196 282 210 L286 246 Q262 256 238 248 Z" fill="url(#ceramic)" stroke="#0d1117" stroke-width="2"/>
+  <path d="M240 226 Q258 222 272 228 L270 236 Q256 232 240 236 Z" fill="#5fe1ff" filter="url(#glow)"/>
+  <path d="M280 214 L292 206 L294 236 L284 240 Z" fill="url(#graphite)" stroke="#0d1117" stroke-width="1.5"/>
+  <line x1="292" y1="208" x2="300" y2="184" stroke="#0d1117" stroke-width="2"/>
+  <circle cx="300" cy="183" r="2.5" fill="#ff8a1f"/>
+
+  <!-- drones orbiting at head height -->
+  <use href="#drone" transform="translate(116 178) scale(1.15)"/>
+  <use href="#drone" transform="translate(192 120) scale(0.95)"/>
+  <use href="#drone" transform="translate(332 116) scale(0.95)"/>
+  <use href="#drone" transform="translate(408 192) scale(1.15)"/>
+</svg>

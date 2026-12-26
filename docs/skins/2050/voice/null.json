@@ -1,0 +1,32 @@
+{
+  "faction": "null",
+  "pilot": true,
+  "treatment": "null_unit",
+  "style": "Null Directive, pilot (2026-10-26). Cold, flat machine protocol: short status words, no feeling, nothing said of the enemy but 'organic', 'hostile' and 'target'. Three voice treatments (A, B, C) are auditioned on these same words; solar.io picks one before any bulk run. Unit names are the ruleset ids u2050.<Name>.",
+  "eva": {
+    "cast": ["null_eva"],
+    "treatment": "null_eva",
+    "UnitReady": ["Unit complete."],
+    "BaseUnderAttack": ["Intrusion. Core perimeter breached."],
+    "LowPower": ["Power deficit. Output degraded."],
+    "HackLaunched": ["Hack launched. Target compromised."]
+  },
+  "units": [
+    { "name": "Stalker", "cast": ["null_unit"],
+      "select": ["Stalker online.", "Directive received."],
+      "move": ["Path accepted.", "Waypoint set."],
+      "attack": ["Target acquired. Firing.", "Hostile confirmed. Terminate."],
+      "create": ["Unit compiled.", "Stalker ready. Awaiting directive."] },
+    { "name": "Ripper", "cast": ["null_unit"],
+      "select": ["Ripper spun up.", "Edge ready."],
+      "move": ["Closing distance.", "Pursuing."],
+      "attack": ["Organic detected. Cutting.", "Shred them."],
+      "create": ["Blades calibrated.", "Ripper assembled. Cutting begins."] },
+    { "name": "Mite", "cast": ["null_unit"],
+      "select": ["Mite. Signal clear.", "Listening."],
+      "move": ["Scuttling.", "Crawl path set."],
+      "hack": ["Joining the hack."] },
+    { "name": "Tote", "cast": ["null_unit"],
+      "select": ["Hopper empty. Tote waiting."] }
+  ]
+}

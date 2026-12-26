@@ -1,0 +1,24 @@
+{
+  "schema": "gen.overlay/1",
+  "id": "m7-cost-fx",
+  "label": "Cheaper fx.Tank",
+  "description": "fixture:base. A war factory tank costs 300 instead of 800.",
+  "targets": {
+    "pack": "fixture:base",
+    "schema": "^3"
+  },
+  "source": {
+    "tool": "hand",
+    "ref": null,
+    "exportedAt": "2026-10-19T00:00:00Z"
+  },
+  "patches": [
+    {
+      "op": "set",
+      "kind": "objects",
+      "entry": "fx.Tank",
+      "path": "cost.money",
+      "value": 300
+    }
+  ]
+}

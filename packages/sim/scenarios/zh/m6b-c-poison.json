@@ -1,0 +1,162 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-poison",
+  "description": "A real GLA Toxin Tractor (ToxinTruckGun: PrimaryDamage 10, AttackRange 100, DamageType POISON, DeathType POISONED, ProjectileCollidesWith ENEMIES STRUCTURES WALLS SHRUBBERY, DelayBetweenShots 40 ms = 2 ticks, a stream of toxin bolts) is ordered at tick 1 against an America Ranger 50 away and killed at tick 2, after its one shot (tick 1; the shot at tick 3 never comes). Every infantryman has PoisonedBehavior (the Ranger: PoisonDamageInterval 100 ms = 3 ticks, PoisonDuration 3,000 ms = 90). INDEPENDENT BASIS (PoisonedBehavior.cpp 91-195): the bolt, which outlives the tractor, explodes on the Ranger (its intended target, which a projectile always collides with) and deals 10 (HumanArmor lists no POISON line: 100 percent); that starts the poison, which takes the damage the bolt actually dealt (10, as unresistable damage with the death type of the poisoner, so it cannot re-poison) every 3 ticks until 90 ticks after the hit: up to 30 doses. The Ranger has 180 health: 10 from the hit and 17 doses of 10 leave 0, so it dies of the 17th dose, 17 x 3 = 51 ticks after the hit, poisoned (the 13 doses it would have taken after that never come). One poison hit, 17 unresistable doses of 10, no other damage, one death.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truck",
+      "template": "zh.GLAVehicleToxinTruck",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        450,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "truck"
+      ],
+      "target": "ranger"
+    },
+    {
+      "tick": 2,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "truck"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "truck",
+        "weapon": "zh.ToxinTruckGun"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ranger",
+        "damageType": "poison",
+        "amount": 10
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ranger",
+        "damageType": "unresistable",
+        "amount": 10
+      },
+      "count": 17
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "ranger"
+      },
+      "count": 18
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "damaged",
+        "where": {
+          "victim": "ranger",
+          "damageType": "poison"
+        }
+      },
+      "to": {
+        "event": "objectDied",
+        "where": {
+          "victim": "ranger"
+        }
+      },
+      "min": 51,
+      "max": 51
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "ranger",
+        "deathType": "poisoned"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "truck",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a2fef8c2",
+      "10458969",
+      "52b29c3f",
+      "1b2eae15",
+      "750c3fcd",
+      "175a2dfb"
+    ]
+  }
+}

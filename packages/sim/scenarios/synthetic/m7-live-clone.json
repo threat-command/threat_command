@@ -1,0 +1,206 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "synthetic.m7-live-clone",
+  "description": "The clone rule, live (\"only this unit\"). A Crusader and a Comanche share fx.CrusaderGun (60 damage, 60 ticks between shots) and each shoots its own 500 HP Dummy 60 away. At tick 100 the stack [m7-clone-fx] clones the gun for the Crusader alone (damage 120) and points only the Crusader at it. Both fire from tick 1 (the order) and then every 60 ticks (1, 61, 121, 181, 241); a shot lands 5 ticks later (60 away at 400 per second = 13.3 per tick, rounded up), so hits land at 6, 66, 126, 186, 246. The Crusader has hit at 6 and 66 for 60, so its Dummy has 380 at tick 125, and then 260 at 126, 140 at 186 and 20 at 246 (120 a hit from the clone). The Comanche keeps the stock gun, so every one of its hits is 60: it flies, so its shots land a few ticks after the Crusader's (the run is read at tick 260, when all five have landed) and its Dummy has 500 - 5 x 60 = 200 there, where a single 120 hit would leave 140 or less. The shots from the clone are the Crusader's at 121, 181 and 241 (3); the stock gun fires the other 2 + 5 = 7 of the 10 shots.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tank",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        100,
+        400
+      ]
+    },
+    {
+      "ref": "dummyA",
+      "template": "fx.Dummy",
+      "owner": "china",
+      "pos": [
+        160,
+        400
+      ]
+    },
+    {
+      "ref": "heli",
+      "template": "fx.Comanche",
+      "owner": "usa",
+      "pos": [
+        100,
+        700
+      ]
+    },
+    {
+      "ref": "dummyB",
+      "template": "fx.Dummy",
+      "owner": "china",
+      "pos": [
+        160,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "tank"
+      ],
+      "target": "dummyA"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "heli"
+      ],
+      "target": "dummyB"
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "overlay.apply",
+      "stack": [
+        {
+          "schema": "gen.overlay/1",
+          "id": "m7-clone-fx",
+          "label": "Only fx.Crusader hits harder",
+          "targets": {
+            "pack": "fixture:mini",
+            "schema": "^3"
+          },
+          "patches": [
+            {
+              "op": "clone",
+              "kind": "weapons",
+              "entry": "ov.CrusaderGun_MOD_Crusader",
+              "from": "fx.CrusaderGun"
+            },
+            {
+              "op": "set",
+              "kind": "weapons",
+              "entry": "ov.CrusaderGun_MOD_Crusader",
+              "path": "damage.primary",
+              "value": 120
+            },
+            {
+              "op": "set",
+              "kind": "objects",
+              "entry": "fx.Crusader",
+              "path": "weaponSets[key=].weapons[slot=primary].ref",
+              "value": "ov.CrusaderGun_MOD_Crusader"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 260
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "229b5d1b",
+      "12360a75",
+      "48037632",
+      "1c542fb2",
+      "5c4bf5e6",
+      "98e5091f",
+      "7094c43e",
+      "4aef0934"
+    ]
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "dummyA",
+      "field": "health",
+      "is": 380,
+      "atTick": 125
+    },
+    {
+      "check": "object",
+      "ref": "dummyA",
+      "field": "health",
+      "is": 260,
+      "atTick": 126
+    },
+    {
+      "check": "object",
+      "ref": "dummyA",
+      "field": "health",
+      "is": 20,
+      "atTick": 246
+    },
+    {
+      "check": "object",
+      "ref": "dummyA",
+      "field": "health",
+      "is": 20,
+      "atTick": 260
+    },
+    {
+      "check": "object",
+      "ref": "dummyB",
+      "field": "health",
+      "is": 200,
+      "atTick": 260
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "ov.CrusaderGun_MOD_Crusader"
+      },
+      "count": 3
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "weapon": "fx.CrusaderGun"
+      },
+      "count": 7
+    },
+    {
+      "check": "event",
+      "type": "overlayApplied",
+      "count": 1
+    }
+  ]
+}

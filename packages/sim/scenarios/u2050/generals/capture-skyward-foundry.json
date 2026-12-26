@@ -1,0 +1,216 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.capture-skyward-foundry",
+  "description": "A captured production structure follows its new owner's general (S4, amendment 5). Player a (Skyward) owns a Foundry whose bar the Skyward general swapped at the start (no Vigil, no Longbow); player c (Argent, no general, at peace with a) sends a Warden to capture it. Once c owns it, c is told to train a Vigil there: the bar is c's, the Standard one, so the Vigil is accepted and built (no notInCommandSet) while the captured Foundry's old owner has no say. Fails when a Foundry keeps the previous owner's general bar.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSkyward"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionArgent",
+      "money": 100000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ppA",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "ppA2",
+      "template": "u2050.FusionPlant",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "fo",
+      "template": "u2050.Foundry",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "ppC",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "ppC2",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        400,
+        1300
+      ]
+    },
+    {
+      "ref": "ppC3",
+      "template": "u2050.FusionPlant",
+      "owner": "c",
+      "pos": [
+        500,
+        1300
+      ]
+    },
+    {
+      "ref": "ocC",
+      "template": "u2050.OpsCenter",
+      "owner": "c",
+      "pos": [
+        400,
+        1450
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "c",
+      "pos": [
+        520,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 250,
+      "player": "c",
+      "type": "specialPower",
+      "objects": [
+        "warden"
+      ],
+      "power": "u2050.Ability_WardenCapture",
+      "target": "fo"
+    },
+    {
+      "tick": 700,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fo"
+      ],
+      "template": "u2050.Vigil",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "fo",
+      "is": "a",
+      "atTick": 240
+    },
+    {
+      "check": "owner",
+      "ref": "fo",
+      "is": "c"
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Vigil",
+      "player": "c",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "63f44a18",
+      "5a9d6cb5",
+      "eeac730c",
+      "f9f9cf55",
+      "f86fb7ef",
+      "ba660fa1",
+      "b4fafb44",
+      "c23dbf9b",
+      "90fe487a",
+      "55b8ef61",
+      "a33ec833",
+      "ccee64a0",
+      "9c1dfa25",
+      "5f25a772",
+      "d2ac52cf",
+      "87e90af4",
+      "c1f8622a",
+      "3ea8df0c",
+      "b1806102",
+      "08d8fa3d",
+      "bde5bb28",
+      "959e4ab7",
+      "675a2a5e",
+      "2b15d38f",
+      "90c8266f",
+      "aa164210",
+      "93e90fef",
+      "441b4282",
+      "37caa14b",
+      "07868758",
+      "3f19e31c",
+      "629e296a",
+      "2a50a531",
+      "71d0fb92",
+      "4b1fd557",
+      "12371ef8",
+      "f77f2f78",
+      "ef499185",
+      "21ec675e",
+      "b0ca6c93",
+      "6ca4f22b",
+      "d8962e33",
+      "e24ee633",
+      "96ba4ead",
+      "0f265321",
+      "3c4e4e7a",
+      "8ba1fd3a",
+      "9997af09",
+      "46f8453b",
+      "c3bfb321"
+    ]
+  }
+}

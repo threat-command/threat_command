@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-hackers",
+  "description": "A real Hacker (ai.hackInternet: UnpackTime 7,300 ms = 219 ticks varied by PackUnpackVariationFactor 0.5, i.e. 110 to 329 ticks, CashUpdateDelay 2,000 ms = 60, RegularCashAmount 5) is given the hack-internet order at tick 10 (China, 5,000 credits). INDEPENDENT BASIS (HackInternetAIUpdate.cpp 311-598): it unpacks, then pays 5 every CashUpdateDelay + 1 = 61 ticks. With the variation the first payment lands between 10 + 110 + 61 = 181 and 10 + 329 + 61 = 400 (nothing before tick 170, 5,005 at least at tick 410), and in the 700 ticks of the run the number of payments is between 5 (first at 400: 400, 461, 522, 583, 644) and 9 (first at 181: 181, 242, ... 669); every payment is 5 (never 10). The same order without the variation is the synthetic m6b-c-hackers (5,005 at tick 290, 5,010 at 351).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "h",
+      "template": "zh.ChinaInfantryHacker",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "hackInternet",
+      "objects": [
+        "h"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "china",
+      "is": 5000,
+      "atTick": 170
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "min": 5005,
+      "atTick": 410
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "where": {
+        "reason": "hack",
+        "delta": 5
+      },
+      "min": 5,
+      "max": 9
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "where": {
+        "reason": "hack",
+        "delta": 10
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "be270f49",
+      "0e40ab36",
+      "b2e218fa",
+      "dacac296",
+      "e767fc86",
+      "8d00679e",
+      "71878a52",
+      "939e2db6",
+      "10dd1e92",
+      "678b4418",
+      "5ce42aa9",
+      "7fb5a7df",
+      "c8b8c527",
+      "4c29705d",
+      "682bd0f5",
+      "053ba39f",
+      "832b3b42",
+      "3dbce5d8",
+      "280e883d",
+      "79709180",
+      "dfab4d9d",
+      "00084900",
+      "b017d5df"
+    ]
+  }
+}

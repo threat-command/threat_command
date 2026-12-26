@@ -1,0 +1,399 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-b-garrison",
+  "description": "Garrisons on real buildings. A USA Fire Base (AmericaFireBase: container.garrison ContainMax 4, ImmuneToClearBuildingAttacks) is entered by five Rangers: four get in, the fifth is refused (it stays outside, alive). A China-owned civilian house (AmericanHome01, ContainMax 10) and a China Bunker (ChinaBunker, ContainMax 5, ImmuneToClearBuildingAttacks) each hold two Red Guards. At tick 150 two USA Microwave Tanks are ordered at the house and at the Bunker: their secondary weapon MicrowaveTankBuildingClearer (damage 1, type killGarrisoned, one shot per 100 ms = 3 ticks, range 125) kills floor(1) = 1 occupant per shot. INDEPENDENT BASIS: EA GarrisonContain.cpp / ContainModule (admission is refused over ContainMax) and Body DAMAGE_KILL_GARRISONED (floor(amount) occupants per hit unless the building is immune). The house is emptied (0 occupants by tick 500, two Red Guards killed by the tank), the Bunker keeps both (immune) and the Fire Base keeps its four. Garrison pips: the garrisoned event is emitted once per entry (four at the Fire Base, two each at the others) and once per kill.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "fb",
+      "template": "zh.AmericaFireBase",
+      "owner": "usa",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        540,
+        280
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        540,
+        300
+      ]
+    },
+    {
+      "ref": "r3",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        540,
+        320
+      ]
+    },
+    {
+      "ref": "r4",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        540,
+        340
+      ]
+    },
+    {
+      "ref": "r5",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        540,
+        360
+      ]
+    },
+    {
+      "ref": "home",
+      "template": "zh.AmericanHome01",
+      "owner": "china",
+      "pos": [
+        300,
+        800
+      ]
+    },
+    {
+      "ref": "g1",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        250,
+        800
+      ]
+    },
+    {
+      "ref": "g2",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        250,
+        820
+      ]
+    },
+    {
+      "ref": "bunker",
+      "template": "zh.ChinaBunker",
+      "owner": "china",
+      "pos": [
+        900,
+        800
+      ]
+    },
+    {
+      "ref": "b1",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        850,
+        800
+      ]
+    },
+    {
+      "ref": "b2",
+      "template": "zh.ChinaInfantryRedguard",
+      "owner": "china",
+      "pos": [
+        850,
+        820
+      ]
+    },
+    {
+      "ref": "mw1",
+      "template": "zh.AmericaTankMicrowave",
+      "owner": "usa",
+      "pos": [
+        300,
+        1000
+      ]
+    },
+    {
+      "ref": "mw2",
+      "template": "zh.AmericaTankMicrowave",
+      "owner": "usa",
+      "pos": [
+        900,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r1"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r2"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r3"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r4"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "r5"
+      ],
+      "target": "fb"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "g1"
+      ],
+      "target": "home"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "g2"
+      ],
+      "target": "home"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "b1"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "enter",
+      "objects": [
+        "b2"
+      ],
+      "target": "bunker"
+    },
+    {
+      "tick": 150,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "mw1"
+      ],
+      "target": "home"
+    },
+    {
+      "tick": 150,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "mw2"
+      ],
+      "target": "bunker"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "garrison",
+      "ref": "fb",
+      "count": 4,
+      "atTick": 140
+    },
+    {
+      "check": "garrison",
+      "ref": "home",
+      "count": 2,
+      "atTick": 140
+    },
+    {
+      "check": "garrison",
+      "ref": "bunker",
+      "count": 2,
+      "atTick": 140
+    },
+    {
+      "check": "garrison",
+      "ref": "home",
+      "count": 0,
+      "atTick": 500
+    },
+    {
+      "check": "garrison",
+      "ref": "bunker",
+      "count": 2,
+      "atTick": 500
+    },
+    {
+      "check": "garrison",
+      "ref": "fb",
+      "count": 4,
+      "atTick": 500
+    },
+    {
+      "check": "event",
+      "type": "garrisoned",
+      "where": {
+        "building": "fb",
+        "entered": true
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "garrisoned",
+      "where": {
+        "building": "home",
+        "entered": false
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "garrisoned",
+      "where": {
+        "building": "bunker",
+        "entered": false
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "killer": "mw1"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "killer": "mw2"
+      },
+      "count": 0
+    },
+    {
+      "check": "alive",
+      "ref": "b1"
+    },
+    {
+      "check": "alive",
+      "ref": "b2"
+    },
+    {
+      "check": "owner",
+      "ref": "bunker",
+      "is": "china",
+      "atTick": 500
+    },
+    {
+      "check": "count",
+      "owner": "usa",
+      "min": 7,
+      "max": 7
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b78b01ac",
+      "8caa2119",
+      "f2c4152f",
+      "4a6dad65",
+      "b826e427",
+      "c0f916ab",
+      "07cb9969",
+      "5b2bc88d",
+      "982049bb",
+      "e738d3b5",
+      "f9e66f96",
+      "46f6c231",
+      "f0dbb674",
+      "443e3798",
+      "b058b487",
+      "9b509a38",
+      "ab415bfc",
+      "f7716c56",
+      "9ad833b9",
+      "1c5ad5e9",
+      "ae3ab418",
+      "41886fec",
+      "7dcd7234"
+    ]
+  }
+}

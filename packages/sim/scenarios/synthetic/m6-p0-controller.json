@@ -1,0 +1,556 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-p0-controller",
+  "description": "A controller (the fixture demo) takes EA's skirmish money at tick 2 and trains infantry in its barracks every 60 ticks; its commands are applied the tick they are issued, logged with source ai, and its state has its own hash. Phase 0 kernel: step 0, command order, controller hash.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionTest",
+      "money": 0,
+      "ai": {
+        "difficulty": "normal"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "ref": "acc",
+      "template": "fx.CommandCenter",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "awf",
+      "template": "fx.WarFactory",
+      "owner": "a",
+      "pos": [
+        250,
+        150
+      ]
+    },
+    {
+      "ref": "bcc",
+      "template": "fx.CommandCenter",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "bbar",
+      "template": "fx.Barracks",
+      "owner": "b",
+      "pos": [
+        950,
+        1050
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiCounter",
+      "where": {
+        "name": "_GIFT"
+      },
+      "minTick": 2,
+      "maxTick": 2
+    },
+    {
+      "check": "money",
+      "player": "b",
+      "is": 2200,
+      "atTick": 2
+    },
+    {
+      "check": "aiState",
+      "player": "b",
+      "counter": "_GIFT",
+      "is": 2200,
+      "atTick": 2
+    },
+    {
+      "check": "aiState",
+      "player": "b",
+      "counter": "_QUEUED",
+      "is": 0,
+      "atTick": 59
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiTeamQueued",
+      "nth": 1,
+      "minTick": 60,
+      "maxTick": 60
+    },
+    {
+      "check": "aiEvent",
+      "player": "b",
+      "type": "aiTeamQueued",
+      "nth": 2,
+      "minTick": 120,
+      "maxTick": 120
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "min": 2
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "min": 1
+    },
+    {
+      "check": "order",
+      "events": [
+        {
+          "event": "moneyChanged",
+          "where": {
+            "reason": "ai"
+          }
+        },
+        {
+          "event": "productionQueued"
+        },
+        {
+          "event": "unitProduced"
+        }
+      ]
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "be8c96ab",
+      "e1cb6ff5",
+      "ce7fce5b",
+      "0e7737c3",
+      "4ac31669",
+      "f2759d94",
+      "3a70e23d",
+      "dd3b7ba0",
+      "66e49290",
+      "71269d23",
+      "9da79e9e",
+      "7f86a61d",
+      "20d3b784"
+    ],
+    "controllers": [
+      "51e6d18c",
+      "2ffd3f9c",
+      "2ffd3f9c",
+      "5f7bc2b4",
+      "5f7bc2b4",
+      "2d7c2632",
+      "2d7c2632",
+      "d0df5f43",
+      "d0df5f43",
+      "8e50c755",
+      "8e50c755",
+      "10afe7b8",
+      "10afe7b8"
+    ]
+  }
+}

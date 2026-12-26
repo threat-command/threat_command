@@ -1,0 +1,123 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "synthetic.guard-walk",
+  "description": "solar.io's bug 4 (the Guard button did nothing): a fixture Crusader at (200,400) is ordered to guard (500,400), 300 away. EA's guard machine starts at inner -> outer -> return (AIGuard.cpp:182-192), so the unit walks to the post and holds it; before the fix it stood where it was. It ends within 25 of the post. A second Crusader, ordered to guard the point it already stands on (700,400), stays within 12 of it.",
+  "ruleset": {
+    "pack": "fixture:mini",
+    "schema": "^1"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.A",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.B",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "walker",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        200,
+        400
+      ]
+    },
+    {
+      "ref": "stayer",
+      "template": "fx.Crusader",
+      "owner": "usa",
+      "pos": [
+        700,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardPosition",
+      "objects": [
+        "walker"
+      ],
+      "at": [
+        500,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "guardPosition",
+      "objects": [
+        "stayer"
+      ],
+      "at": [
+        700,
+        400
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "walker",
+      "near": [
+        500,
+        400
+      ],
+      "within": 25
+    },
+    {
+      "check": "position",
+      "ref": "stayer",
+      "near": [
+        700,
+        400
+      ],
+      "within": 12
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "f084e9b5",
+      "118cfe65",
+      "6bec8f9c",
+      "4a4aaa3b",
+      "91d569c5",
+      "5d2e54ee",
+      "e90866d3",
+      "a7a2997a",
+      "f46bdedf",
+      "e386b36c",
+      "54b3907a",
+      "f54de4f0",
+      "117bf83b"
+    ]
+  }
+}

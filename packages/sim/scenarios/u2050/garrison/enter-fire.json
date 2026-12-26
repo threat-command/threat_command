@@ -1,0 +1,311 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.garrison.enter-fire",
+  "description": "O5 proof (garrisonable neutral buildings; solar.io, 2026-12-12: all four line infantry): a Warden, a Partisan, a Levy and a Stalker each go into their own neutral Police Station (u2050.garrison.PoliceStation; a third scenario player stands in for the map's neutral player, because a scenario cannot place objects for player 0 and give them a ref). At tick 4 each building is still the stand-in's; once its rider is in, it is player a's, holds one occupant, and the rider fires out at an unarmed enemy Depot 90 away (the Depot falls below 1090 of 1100 health). Fails when a line infantry cannot enter (the owner stays n), or an occupant cannot fire (the Depot stays whole).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 101,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    },
+    {
+      "id": "n",
+      "faction": "u2050.FactionFray",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "st-warden",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        250
+      ]
+    },
+    {
+      "ref": "warden",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        540,
+        250
+      ]
+    },
+    {
+      "ref": "foe-warden",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        250
+      ]
+    },
+    {
+      "ref": "st-partisan",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        550
+      ]
+    },
+    {
+      "ref": "partisan",
+      "template": "u2050.Partisan",
+      "owner": "a",
+      "pos": [
+        540,
+        550
+      ]
+    },
+    {
+      "ref": "foe-partisan",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        550
+      ]
+    },
+    {
+      "ref": "st-levy",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        850
+      ]
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "a",
+      "pos": [
+        540,
+        850
+      ]
+    },
+    {
+      "ref": "foe-levy",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        850
+      ]
+    },
+    {
+      "ref": "st-stalker",
+      "template": "u2050.garrison.PoliceStation",
+      "owner": "n",
+      "pos": [
+        600,
+        1150
+      ]
+    },
+    {
+      "ref": "stalker",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        540,
+        1150
+      ]
+    },
+    {
+      "ref": "foe-stalker",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        690,
+        1150
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "warden"
+      ],
+      "target": "st-warden"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "partisan"
+      ],
+      "target": "st-partisan"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "levy"
+      ],
+      "target": "st-levy"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enter",
+      "objects": [
+        "stalker"
+      ],
+      "target": "st-stalker"
+    }
+  ],
+  "run": {
+    "maxTicks": 400
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "st-warden",
+      "is": "n",
+      "atTick": 4
+    },
+    {
+      "check": "owner",
+      "ref": "st-warden",
+      "is": "a"
+    },
+    {
+      "check": "garrison",
+      "ref": "st-warden",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe-warden",
+      "field": "health",
+      "min": 0,
+      "max": 1090
+    },
+    {
+      "check": "owner",
+      "ref": "st-partisan",
+      "is": "n",
+      "atTick": 4
+    },
+    {
+      "check": "owner",
+      "ref": "st-partisan",
+      "is": "a"
+    },
+    {
+      "check": "garrison",
+      "ref": "st-partisan",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe-partisan",
+      "field": "health",
+      "min": 0,
+      "max": 1090
+    },
+    {
+      "check": "owner",
+      "ref": "st-levy",
+      "is": "n",
+      "atTick": 4
+    },
+    {
+      "check": "owner",
+      "ref": "st-levy",
+      "is": "a"
+    },
+    {
+      "check": "garrison",
+      "ref": "st-levy",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe-levy",
+      "field": "health",
+      "min": 0,
+      "max": 1090
+    },
+    {
+      "check": "owner",
+      "ref": "st-stalker",
+      "is": "n",
+      "atTick": 4
+    },
+    {
+      "check": "owner",
+      "ref": "st-stalker",
+      "is": "a"
+    },
+    {
+      "check": "garrison",
+      "ref": "st-stalker",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "foe-stalker",
+      "field": "health",
+      "min": 0,
+      "max": 1090
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "9ca04192",
+      "5324dba2",
+      "25946a73",
+      "31291608",
+      "0e13c8cd",
+      "57161463",
+      "63e91018",
+      "eec43e8c",
+      "d983d279",
+      "f8a8f8a3",
+      "67fd95ba",
+      "32186587",
+      "1b17069a"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.nomad-price",
+  "description": "Item 4 proof (the Nomad costs 1,300): a Fray player holding exactly 1,300 with a Camp and a Workshop trains a Nomad at tick 1. The purchase is taken (one moneyChanged with reason train, money 0 at the end) and no commandRejected is raised; the Nomad stands at tick 1100 (it takes 35 s, 30 ticks a second). Fails when the Nomad costs more than 1,300: the train is refused for money, no Nomad stands.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 94,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 1300,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "ws",
+      "template": "u2050.Workshop",
+      "owner": "f",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "f",
+      "type": "train",
+      "objects": [
+        "camp"
+      ],
+      "template": "u2050.Nomad",
+      "as": "nomad"
+    }
+  ],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "moneyChanged",
+      "count": 1,
+      "where": {
+        "reason": "train"
+      }
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "min": 0,
+      "max": 0.5
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Nomad",
+      "min": 0,
+      "max": 0,
+      "atTick": 900
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Nomad",
+      "min": 1,
+      "max": 1,
+      "atTick": 1100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "2a28018f",
+      "fc1539c3",
+      "c3dc2912",
+      "596a242b",
+      "9e1daea2",
+      "d6395f72",
+      "557ce915",
+      "7c7646eb",
+      "7e3f64e5",
+      "60fd9eb2",
+      "5eb2c96f",
+      "1396b63a",
+      "37d78da4",
+      "20dff26d",
+      "ef9258e1",
+      "8bb9c91b",
+      "1b64818e",
+      "ebc1be3d",
+      "c2f78538",
+      "e2e6a366",
+      "7074c787",
+      "25ac31d7",
+      "8c64e440",
+      "cd5addd6",
+      "81e48fe8",
+      "2791fec4",
+      "424ed3bd",
+      "1dcf6da1",
+      "7935dafc",
+      "d3c19f59",
+      "88051569",
+      "b83d3d67",
+      "52c61805",
+      "79b4e5b2",
+      "7c7c1458",
+      "de68e326"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-p0-infiltrate",
+  "description": "The enter-and-collide seam (docs/components/enter-collide.md) with the fixture's stand-in modules, and power sabotage (EA Energy.cpp:87: ratio 0 while sabotaged; Player.cpp:730 clears it the tick after). BASIS: the Hijacker walks 60 units to the enemy supply truck (a vehicle, unarmed) and takes it (owner gla, one hijacked event, the Hijacker gone); the Saboteur does the same to the enemy power plant: the enemy is browned out for the 900 ticks that follow the contact and the brown-out is over by tick 1500. The contact happens within 200 ticks (a 60-unit walk at 30 units a second).",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hij",
+      "template": "fxg.Hijacker",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "tank",
+      "template": "fx.Truck",
+      "owner": "usa",
+      "pos": [
+        160,
+        100
+      ]
+    },
+    {
+      "ref": "sab",
+      "template": "fxg.Saboteur",
+      "owner": "gla",
+      "pos": [
+        100,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "fx.PowerPlant",
+      "owner": "usa",
+      "pos": [
+        160,
+        400
+      ]
+    },
+    {
+      "ref": "radio",
+      "template": "fxg.Radio",
+      "owner": "usa",
+      "pos": [
+        300,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "hij"
+      ],
+      "target": "tank",
+      "kind": "hijack"
+    },
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "plant",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 1600
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "tank",
+      "is": "gla",
+      "atTick": 250
+    },
+    {
+      "check": "event",
+      "type": "hijacked",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "hij",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "count": 1
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 2
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 400
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": true,
+      "atTick": 900
+    },
+    {
+      "check": "player",
+      "player": "usa",
+      "field": "brownOut",
+      "is": false,
+      "atTick": 1500
+    },
+    {
+      "check": "object",
+      "ref": "radio",
+      "field": "disabled",
+      "is": true,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "radio",
+      "field": "disabled",
+      "is": false,
+      "atTick": 1500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5946610d",
+      "2d771cf7",
+      "de04c1dd",
+      "890508e3",
+      "976c22f1",
+      "f2370cbc",
+      "c3902d26",
+      "5e639fbc",
+      "8c6b5a7f",
+      "2ce3936d",
+      "94de642b",
+      "fa192d89",
+      "82863137",
+      "388e6fbd",
+      "01f085bb",
+      "26409d89",
+      "5a7db3f3",
+      "66099dd2",
+      "938d3e60",
+      "b6fb541a",
+      "24766890",
+      "a75d0582",
+      "ce2acfe8",
+      "cd5ba1c2",
+      "d10b92e0",
+      "c95d36bf",
+      "85b1c795",
+      "23a3e927",
+      "3aba826d",
+      "5a3f106b",
+      "ebff59ac",
+      "10ea9552",
+      "563e9fb4",
+      "cba7957a",
+      "2f4b37e9",
+      "111916e7",
+      "be449581",
+      "03415ae3",
+      "dd306b85",
+      "8cf8252b",
+      "de84fb7d",
+      "c229b3a7",
+      "14784cba",
+      "4c095388",
+      "bc638412",
+      "6e6971bc",
+      "56d449b6",
+      "8694a058",
+      "b168afce",
+      "35bc3fd0",
+      "3a1f356a",
+      "28870691",
+      "f71aafc3"
+    ]
+  }
+}

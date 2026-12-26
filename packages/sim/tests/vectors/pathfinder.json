@@ -1,0 +1,29 @@
+{
+  "comment": "Hand-derived vectors for classification and A* (docs/components/pathfinder.md). Grids are drawn north-up: '.' clear, ',' pinched clear, '#' cliff, 'X' obstacle. Derivations are in tests/path/astar.test.ts and classify.test.ts. Nothing here was recorded from a run.",
+  "classify": [
+    {
+      "name": "single-cliff-grows-and-pinches",
+      "input": [".........", ".........", ".........", ".........", "....#....", ".........", ".........", ".........", "........."],
+      "expect": [".........", ".........", "..,,,,,..", "..,###,..", "..,###,..", "..,###,..", "..,,,,,..", ".........", "........."]
+    },
+    {
+      "name": "two-cliffs-close-the-gap",
+      "input": [".......", ".#.#...", "......."],
+      "expect": ["#####,.", "#####,.", "#####,."]
+    },
+    {
+      "name": "ring-is-one-cell",
+      "input": [".......", ".......", "...#...", ".......", "......."],
+      "expect": [".,,,,,.", ".,###,.", ".,###,.", ".,###,.", ".,,,,,."]
+    }
+  ],
+  "astar": [
+    { "name": "open-line-costs-5-per-cell", "grid": ["....."], "start": [0, 0], "goal": [4, 0], "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], "cost": 20 },
+    { "name": "pinched-cell-costs-34", "grid": ["..,.."], "start": [0, 0], "goal": [4, 0], "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], "cost": 49 },
+    { "name": "equal-routes-fifo-north", "grid": ["...", ".X.", "..."], "start": [0, 1], "goal": [2, 1], "cells": [[0, 1], [1, 2], [2, 1]], "cost": 36 },
+    { "name": "detour-around-block", "grid": [".....", ".XXX.", "....."], "start": [0, 1], "goal": [4, 1], "cells": [[0, 1], [1, 2], [2, 2], [3, 2], [4, 1]], "cost": 47 },
+    { "name": "no-corner-cut-between-two-blocks", "grid": ["X.", ".X"], "start": [0, 0], "goal": [1, 1], "cells": [], "cost": -1, "status": "failed" },
+    { "name": "corner-cut-with-one-open-side", "grid": [",.", ".X"], "start": [0, 0], "goal": [1, 1], "cells": [[0, 0], [1, 1]], "cost": 14 },
+    { "name": "tunnel-out-of-a-building", "grid": ["XX..."], "start": [0, 0], "goal": [4, 0], "tunneling": true, "cells": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], "cost": 1130 }
+  ]
+}

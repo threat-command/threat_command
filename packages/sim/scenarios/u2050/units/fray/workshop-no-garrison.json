@@ -1,0 +1,93 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.workshop-no-garrison",
+  "description": "FI-6c-1 proof (the Workshop, the Compound renamed, holds no soldiers): a Fray Partisan standing 40 from a Fray Workshop is ordered inside at tick 1. The order is refused (one commandRejected event), the Workshop holds nobody at tick 100 and the Partisan is in the open. Fails when the garrison is put back: the Partisan walks in and the Workshop holds 1.",
+  "seed": 82,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wk",
+      "template": "u2050.Workshop",
+      "owner": "f",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "pt",
+      "template": "u2050.Partisan",
+      "owner": "f",
+      "pos": [
+        340,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "pt"
+      ],
+      "target": "wk"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "garrison",
+      "ref": "wk",
+      "count": 0,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "pt",
+      "field": "contained",
+      "is": false,
+      "atTick": 100
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d8da19c9",
+      "52eef103",
+      "2e62fca1",
+      "659f0a5a"
+    ]
+  }
+}

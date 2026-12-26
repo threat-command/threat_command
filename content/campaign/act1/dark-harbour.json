@@ -1,0 +1,196 @@
+{
+  "schema": "gen.mission/0",
+  "id": "dark-harbour",
+  "version": 1,
+  "number": "1.5",
+  "act": 1,
+  "words": "dark-harbour",
+  "after": ["ford", "pine-recon", "lift"],
+  "map": { "core": "marrowdyke" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 10000, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "argent", "general": "pick", "start": 1, "team": 1 },
+    { "slot": 2, "kind": "script", "faction": "null-directive", "team": 2, "color": 6 }
+  ],
+  "areas": [
+    { "id": "harbour", "circle": [800, 800, 500] },
+    { "id": "dykeWest", "circle": [700, 2325, 200] },
+    { "id": "dykeEast", "circle": [4050, 2325, 200] },
+    { "id": "machineYard", "circle": [2400, 4100, 300] },
+    { "id": "relaySite", "circle": [4000, 4000, 350] }
+  ],
+  "marks": [
+    { "while": [ "prepare", "hold" ], "at": "dykeWest", "name": "West dyke" },
+    { "while": [ "prepare", "hold" ], "at": "dykeEast", "name": "East dyke" },
+    { "while": [ "break" ], "at": "relaySite", "name": "Relay site" }
+  ],
+  "units": [
+    {
+      "team": "relayGuard", "owner": 2, "at": "relaySite",
+      "units": [
+        { "template": "u2050.Phalanx", "count": { "easy": 2, "normal": 3, "hard": 4 } },
+        { "template": "u2050.Ripper", "count": { "easy": 2, "normal": 3, "hard": 4 } }
+      ]
+    }
+  ],
+  "objects": [
+    { "team": "defences", "owner": 1, "template": "u2050.FusionPlant", "at": [1150, 700] },
+    { "team": "defences", "owner": 1, "template": "u2050.FusionPlant", "at": [1150, 950] },
+    { "team": "defences", "owner": 1, "template": "u2050.RailBattery", "at": [800, 1250] },
+    { "team": "defences", "owner": 1, "template": "u2050.RailBattery", "at": [900, 1200] },
+    { "team": "defences", "owner": 1, "template": "u2050.RailBattery", "at": [1250, 800] },
+    { "team": "defences", "owner": 1, "template": "u2050.Interceptor", "at": [1000, 1100] },
+    { "team": "relay", "owner": 2, "template": "u2050.Reactor", "at": [4000, 4000] },
+    { "team": "relay", "owner": 2, "template": "u2050.Fabricator", "at": [4150, 4000] },
+    { "team": "relay", "owner": 2, "template": "u2050.Sentinel", "at": [3850, 4100] },
+    { "team": "relay", "owner": 2, "template": "u2050.Sentinel", "at": [4150, 4150] },
+    { "team": "relay", "owner": 2, "template": "u2050.Veto", "at": [3900, 3850] }
+  ],
+  "teams": [
+    {
+      "id": "wave1", "owner": 2,
+      "units": [
+        { "template": "u2050.Ripper", "count": { "easy": 4, "normal": 6, "hard": 8 } },
+        { "template": "u2050.Phalanx", "count": { "easy": 2, "normal": 3, "hard": 4 } }
+      ]
+    },
+    {
+      "id": "wave2", "owner": 2,
+      "units": [
+        { "template": "u2050.Lien", "count": { "easy": 2, "normal": 3, "hard": 4 } },
+        { "template": "u2050.Ripper", "count": { "easy": 4, "normal": 6, "hard": 8 } }
+      ]
+    },
+    {
+      "id": "wave3", "owner": 2,
+      "units": [
+        { "template": "u2050.Phalanx", "count": { "easy": 4, "normal": 6, "hard": 8 } },
+        { "template": "u2050.Lien", "count": { "easy": 2, "normal": 3, "hard": 5 } },
+        { "template": "u2050.Spindle", "count": { "easy": 2, "normal": 3, "hard": 4 } }
+      ]
+    },
+    {
+      "id": "wave4", "owner": 2,
+      "units": [
+        { "template": "u2050.Writ", "count": { "easy": 1, "normal": 2, "hard": 3 } },
+        { "template": "u2050.Ripper", "count": { "easy": 6, "normal": 8, "hard": 10 } },
+        { "template": "u2050.Lien", "count": { "easy": 2, "normal": 4, "hard": 6 } }
+      ]
+    }
+  ],
+  "timers": [
+    { "id": "warning", "shown": false },
+    { "id": "fault", "shown": true },
+    { "id": "power", "shown": true },
+    { "id": "w2", "shown": false },
+    { "id": "w3", "shown": false },
+    { "id": "w4", "shown": false }
+  ],
+  "objectives": [
+    { "id": "prepare", "kind": "primary", "start": "active" },
+    { "id": "hold", "kind": "primary", "start": "hidden" },
+    { "id": "break", "kind": "primary", "start": "hidden" }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [ { "type": "time", "atLeast": 1 } ],
+      "do": [
+        { "type": "startTimer", "timer": "fault", "seconds": { "easy": 300, "normal": 270, "hard": 240 } },
+        { "type": "startTimer", "timer": "warning", "seconds": { "easy": 255, "normal": 225, "hard": 195 } },
+        { "type": "say", "line": "intro" }
+      ]
+    },
+    {
+      "id": "warn",
+      "when": [ { "type": "timerDone", "timer": "warning" } ],
+      "do": [ { "type": "say", "line": "warn" } ]
+    },
+    {
+      "id": "fault",
+      "when": [ { "type": "timerDone", "timer": "fault" } ],
+      "do": [
+        { "type": "powerCut", "player": 1, "seconds": 240 },
+        { "type": "startTimer", "timer": "power", "seconds": 240 },
+        { "type": "startTimer", "timer": "w2", "seconds": 60 },
+        { "type": "startTimer", "timer": "w3", "seconds": 120 },
+        { "type": "startTimer", "timer": "w4", "seconds": 180 },
+        { "type": "spawnTeam", "team": "wave1", "at": "machineYard" },
+        { "type": "orderTeam", "team": "wave1", "order": "attackMove", "to": "harbour", "via": [ "dykeWest" ] },
+        { "type": "camera", "to": "dykeWest" },
+        { "type": "objective", "id": "prepare", "state": "complete" },
+        { "type": "objective", "id": "hold", "state": "active" },
+        { "type": "say", "line": "fault" }
+      ]
+    },
+    {
+      "id": "wave2",
+      "when": [ { "type": "timerDone", "timer": "w2" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave2", "at": "machineYard" },
+        { "type": "orderTeam", "team": "wave2", "order": "attackMove", "to": "harbour", "via": [ "dykeEast" ] }
+      ]
+    },
+    {
+      "id": "wave3",
+      "when": [ { "type": "timerDone", "timer": "w3" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave3", "at": "machineYard" },
+        { "type": "orderTeam", "team": "wave3", "order": "attackMove", "to": "harbour", "via": [ "dykeWest" ] },
+        { "type": "say", "line": "waves" }
+      ]
+    },
+    {
+      "id": "wave4",
+      "when": [ { "type": "timerDone", "timer": "w4" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave4", "at": "machineYard" },
+        { "type": "orderTeam", "team": "wave4", "order": "attackMove", "to": "harbour", "via": [ "dykeEast" ] }
+      ]
+    },
+    {
+      "id": "power",
+      "when": [ { "type": "timerDone", "timer": "power" } ],
+      "do": [
+        { "type": "objective", "id": "hold", "state": "complete" },
+        { "type": "objective", "id": "break", "state": "active" },
+        { "type": "camera", "to": "relaySite" },
+        { "type": "say", "line": "power" }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [
+        { "type": "objective", "id": "break", "is": "active" },
+        { "type": "teamDestroyed", "team": "relay" }
+      ],
+      "do": [
+        { "type": "objective", "id": "break", "state": "complete" },
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    },
+    {
+      "id": "lastStanding",
+      "difficulty": [ "easy" ],
+      "when": [
+        { "type": "objective", "id": "break", "is": "active" },
+        { "type": "standing", "team": "relay", "atMost": 1 },
+        { "type": "noKills", "player": 1, "forSeconds": 60 }
+      ],
+      "do": [
+        { "type": "pingStanding", "team": "relay" },
+        { "type": "say", "line": "last" }
+      ]
+    }
+  ]
+}

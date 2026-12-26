@@ -1,0 +1,121 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.brand-ai-purge",
+  "description": "AI use gate: normal Kiln starts with a Brand in range of an enemy Depot that can survive the flamer through the initial reload. With no scripted commands the Brand fires and the shipped Kiln abilities doctrine presses Thermal Purge once it has built enough heat.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "kiln",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "argent"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "argent",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "kiln"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "brand",
+      "template": "u2050.Brand",
+      "owner": "kiln",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "argent",
+      "pos": [
+        549,
+        500
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 420,
+    "controllers": "live"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "brand",
+        "power": "u2050.Ability_BrandThermalPurge"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "source": "brand",
+        "weapon": "u2050.Weapon_BrandThermalPurgeBlast"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "426e9cec",
+      "c81e2a65",
+      "30b0913f",
+      "5293ff14",
+      "dd7d2edd",
+      "99396224",
+      "0dbb1f8a",
+      "d35e1f8c",
+      "07f80653",
+      "34696bda",
+      "1cbed998",
+      "3cbde4c9",
+      "2601482c",
+      "f66b53e1"
+    ],
+    "controllers": [
+      "ad683449",
+      "23360581",
+      "b945b060",
+      "596145a5",
+      "02c2c636",
+      "69126b51",
+      "2312ac7f",
+      "0a1dadc0",
+      "a2b23ae3",
+      "6940436d",
+      "548e2e78",
+      "d658d9db",
+      "21cf9237",
+      "95319bd6"
+    ]
+  }
+}

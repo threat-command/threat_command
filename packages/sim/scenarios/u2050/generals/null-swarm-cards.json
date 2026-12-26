@@ -1,0 +1,428 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.null-swarm-cards",
+  "description": "Swarm ladder (N9): player a, with the Swarm general, orders a Batch before it holds the card (refused: notInCommandSet) and again after buying it at rank 2 (the Batch is built); c, Standard with the same base, is refused both. Reactor Overclock (rank 3, a power from the Core) doubles a Core and Reactor output (10 to 20 in the first seconds) and Rapid Print Surge (rank 5) makes the Fabricator print the front unit four times as fast: a Packet ordered by a and by c at the same tick is out for a long before c. Fails when a card grants nothing.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 9,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSwarm",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "s1_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        200,
+        900
+      ]
+    },
+    {
+      "ref": "s2_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        240,
+        900
+      ]
+    },
+    {
+      "ref": "s3_a",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        280,
+        900
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1500,
+        660
+      ]
+    },
+    {
+      "ref": "s1_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1600,
+        900
+      ]
+    },
+    {
+      "ref": "s2_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1640,
+        900
+      ]
+    },
+    {
+      "ref": "s3_c",
+      "template": "u2050.Stalker",
+      "owner": "c",
+      "pos": [
+        1680,
+        900
+      ]
+    },
+    {
+      "ref": "pf_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        300,
+        660
+      ]
+    },
+    {
+      "ref": "pf_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1700,
+        660
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Batch",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Batch",
+      "count": 1
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Swarm_R2_Batch"
+    },
+    {
+      "tick": 8,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Batch",
+      "count": 1
+    },
+    {
+      "tick": 8,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Batch",
+      "count": 1
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Swarm_R3_ReactorOverclock"
+    },
+    {
+      "tick": 20,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core_a"
+      ],
+      "power": "u2050.Power_Overclock"
+    },
+    {
+      "tick": 25,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Swarm_R5_RapidPrintSurge"
+    },
+    {
+      "tick": 26,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "pf_a"
+      ],
+      "template": "u2050.Packet",
+      "count": 1
+    },
+    {
+      "tick": 26,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "pf_c"
+      ],
+      "template": "u2050.Packet",
+      "count": 1
+    },
+    {
+      "tick": 27,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "core_a"
+      ],
+      "power": "u2050.Power_RapidPrintSurge"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 1
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 2
+      },
+      "count": 2
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 15
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyProduction",
+      "is": 20,
+      "atTick": 30
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 30
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Packet",
+      "min": 1,
+      "max": 1,
+      "atTick": 70
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Packet",
+      "min": 0,
+      "max": 0,
+      "atTick": 70
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Packet",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Packet",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Batch",
+      "min": 1,
+      "max": 1,
+      "atTick": 1500
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Batch",
+      "min": 0,
+      "max": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "8ea95f24",
+      "05f37d60",
+      "56ccd548",
+      "f956f739",
+      "43783c31",
+      "a8152560",
+      "0c21f188",
+      "8af5db6b",
+      "514e0207",
+      "51b5cea9",
+      "1ac7a429",
+      "bbe2d7fc",
+      "d8982ff6",
+      "a72597b7",
+      "4a9ecb67",
+      "450b76d7",
+      "82ee89b2",
+      "8ee6e054",
+      "61b32aff",
+      "a4d55c8c",
+      "67e90b73",
+      "44081d7a",
+      "126809c3",
+      "70689d01",
+      "276d70a1",
+      "6408d679",
+      "16dd3759",
+      "44725fc1",
+      "54e5ffae",
+      "00fee537",
+      "86931369",
+      "9d2add5e",
+      "8d941b5b",
+      "5664dc0e",
+      "b3d16e4d",
+      "d9d0dda6",
+      "15850725",
+      "e72bf307",
+      "7221149b",
+      "011221d6",
+      "3c67296d",
+      "0f30560f",
+      "5b296abc",
+      "dde59f94",
+      "3925150f",
+      "8e94c9ef",
+      "b5875176",
+      "9bb70a2d",
+      "156b398a",
+      "d58d6ae7"
+    ]
+  }
+}

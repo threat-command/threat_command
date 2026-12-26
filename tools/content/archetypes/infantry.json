@@ -1,0 +1,104 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "objects",
+  "draft": true,
+  "note": "Infantry archetypes. The infantry.machine* entries are Null Directive's (docs/skins/2050/null-directive.md): half the build time of the human archetypes (solar.io: the machines build faster), no poisoned component (machines are immune to toxins). Sizes (solar.io's trial, 2026-10-27): the Stalker stands as tall as the other factions' line infantry, the Ripper and Packet are smaller humanoids, and the Mite is a spider about 0.7 m long, knee-high. cost.money is the default a faction doc overrides; hp, speed, weapon and build time are DRAFT numbers of ours.",
+  "entries": {
+    "infantry.line": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 120, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": { "primary": "rifle" }, "cost": { "money": 225, "buildTimeSec": 6, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [20, 20, 40, 80], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.antiVehicle": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 100, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": { "primary": "launcher" }, "cost": { "money": 300, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [25, 25, 50, 100], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.sniper": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 80, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 230, "shroudClearRange": 230 },
+      "locomotor": "legs", "weapons": { "primary": "sniper" }, "cost": { "money": 600, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.elite": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 160, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 160, "shroudClearRange": 160 },
+      "locomotor": "legs", "weapons": { "primary": "carbine" }, "cost": { "money": 600, "buildTimeSec": 12, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.hero": {
+      "category": "infantry", "kinds": ["infantry", "canAttack", "hero"], "hp": 380, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 5, "minorRadius": 5, "height": 9 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "legsFast", "weapons": { "primary": "heroRifle" }, "cost": { "money": 1500, "buildTimeSec": 30, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [40, 40, 80, 160], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.heavy": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 360, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 5, "minorRadius": 5, "height": 9 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": { "primary": "flameLance" }, "cost": { "money": 700, "buildTimeSec": 14, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "needs": ["tech"], "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.support": {
+      "category": "infantry", "kinds": ["infantry"], "hp": 90, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": {}, "cost": { "money": 200, "buildTimeSec": 6, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish", "poisoned"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    },
+    "infantry.machineLine": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 130, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 8, "height": 12 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": { "primary": "rifle" }, "cost": { "money": 200, "buildTimeSec": 3, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish"], "experience": { "value": [15, 15, 30, 60], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineMelee": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 80, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 6, "minorRadius": 6, "height": 10 }, "vision": { "range": 140, "shroudClearRange": 140 },
+      "locomotor": "legsFast", "weapons": { "primary": "sawBlades", "secondary": "sawCutters" }, "cost": { "money": 125, "buildTimeSec": 2, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineAa": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 70, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 6, "minorRadius": 6, "height": 10 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "legs", "weapons": { "primary": "packetRocket" }, "cost": { "money": 175, "buildTimeSec": 3, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish"], "experience": { "value": [15, 15, 30, 60], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineSniper": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 80, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 6, "minorRadius": 6, "height": 14 }, "vision": { "range": 230, "shroudClearRange": 230 },
+      "locomotor": "legs", "weapons": { "primary": "spindleRifle" }, "cost": { "money": 450, "buildTimeSec": 6, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic", "squish"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineShield": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 300, "armor": "machineShield", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 8, "height": 14 }, "vision": { "range": 160, "shroudClearRange": 160 },
+      "locomotor": "legsSlow", "weapons": { "primary": "phalanxHammer" }, "cost": { "money": 600, "buildTimeSec": 7, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic", "squish"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineDrill": {
+      "category": "infantry", "kinds": ["infantry", "canAttack"], "hp": 400, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 9, "minorRadius": 9, "height": 14 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legsSlow", "weapons": { "primary": "augerDrill" }, "cost": { "money": 800, "buildTimeSec": 8, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 2, "components": ["ai.basic", "squish"], "experience": { "value": [30, 30, 60, 120], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineScout": {
+      "category": "infantry", "kinds": ["infantry"], "hp": 60, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "box", "majorRadius": 3, "minorRadius": 2, "height": 4 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "locomotor": "legsFast", "weapons": {}, "cost": { "money": 150, "buildTimeSec": 3, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.machineSensor": {
+      "category": "infantry", "kinds": ["infantry"], "hp": 90, "armor": "machineInfantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "cylinder", "majorRadius": 6, "minorRadius": 6, "height": 14 }, "vision": { "range": 260, "shroudClearRange": 260 },
+      "locomotor": "legs", "weapons": {}, "cost": { "money": 350, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.basic", "squish"], "experience": { "value": [15, 15, 30, 60], "required": [0, 100, 200, 400], "trainable": true }
+    },
+    "infantry.worker": {
+      "category": "infantry", "kinds": ["infantry", "dozer", "harvester"], "hp": 70, "armor": "infantry", "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "legs", "weapons": {}, "cost": { "money": 200, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "tier": 1, "components": ["ai.worker", "squish", "poisoned"], "experience": { "value": [10, 10, 20, 40], "required": [0, 100, 200, 400], "trainable": false }
+    }
+  }
+}

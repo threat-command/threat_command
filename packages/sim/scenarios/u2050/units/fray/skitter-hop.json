@@ -1,0 +1,228 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "cliffWall",
+      "cells": [
+        200,
+        100
+      ],
+      "height": 100,
+      "x": 1000,
+      "gapFrom": 800,
+      "gapTo": 900
+    }
+  },
+  "id": "u2050.units.fray.skitter-hop",
+  "description": "FI-6c-6 proof (the Skitter's Hop, docs/components/jet-pack.md `maxRange`, first use on a vehicle): two Skitters (Fray, owner a; a new Skitter's first press is ready 20 s after it appears, tick 600) west of a 100-high cliff wall at x 1000 whose only gap is far north (y 800..900), with an enemy Kiln Wall at its foot, each ordered at tick 610 to a point on the far side. (1) s1 at (800, 300) to (1040, 300): 240 away, inside the 250 reach. It lifts 9 ticks, crosses at 13 units a tick and lands at tick 647, past a wall no wheeled vehicle could cross there, and then drives on to (1180, 300) by tick 900 (the locomotor works again after the landing). (2) s2 at (800, 600) to (1100, 600): 300 away, beyond the 250 reach, so the verdict refuses it (`invalidTarget`, one commandRejected), it stays where it is and the power is not spent. Fails when the Hop has no jet pack component (s1 does not arrive) and when the range limit is missing (s2 flies the 300).",
+  "seed": 74,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Skitter",
+      "owner": "a",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Skitter",
+      "owner": "a",
+      "pos": [
+        800,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wall",
+      "template": "u2050.KilnWall",
+      "owner": "b",
+      "pos": [
+        985,
+        300
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "watch",
+      "template": "u2050.Tinker",
+      "owner": "b",
+      "pos": [
+        100,
+        100
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "s1"
+      ],
+      "power": "u2050.Ability_SkitterHop",
+      "pos": [
+        1040,
+        300
+      ]
+    },
+    {
+      "tick": 610,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "s2"
+      ],
+      "power": "u2050.Ability_SkitterHop",
+      "pos": [
+        1100,
+        600
+      ]
+    },
+    {
+      "tick": 680,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        1180,
+        300
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "where": {
+        "power": "u2050.Ability_SkitterHop"
+      },
+      "minTick": 610,
+      "maxTick": 612
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        800,
+        300
+      ],
+      "within": 5,
+      "byTick": 600
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        1040,
+        300
+      ],
+      "within": 30,
+      "byTick": 700
+    },
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        1180,
+        300
+      ],
+      "within": 40,
+      "byTick": 900
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s2",
+      "from": [
+        800,
+        600
+      ],
+      "atMost": 3,
+      "fromTick": 600
+    },
+    {
+      "check": "alive",
+      "ref": "s1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "wall",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "896043be",
+      "54076bd0",
+      "a13f084d",
+      "315a5544",
+      "bad87d97",
+      "f8490343",
+      "7076cc51",
+      "b43b36b7",
+      "40d35fc0",
+      "a97c730a",
+      "3e76fa23",
+      "81dfb0e5",
+      "ba7e8e54",
+      "4fbec959",
+      "16205873",
+      "6b9959b5",
+      "105c4597",
+      "73eb7bca",
+      "31932560",
+      "f9b8279a",
+      "af05ccbd",
+      "099bd712",
+      "54376232",
+      "88709ea5",
+      "948ecb8a",
+      "400c88e7",
+      "1afbfdfb",
+      "4372fcf3",
+      "afca0fdf",
+      "e14443d1"
+    ]
+  }
+}

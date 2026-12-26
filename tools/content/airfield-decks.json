@@ -1,0 +1,121 @@
+{
+  "schema": "gen.airfield-decks/0",
+  "about": "Where the deck of each 2050 airfield stands and where its pads, runways and helipad lie, in the MODEL's own units and frame (tools/content/airfield-decks.ts): x along the model's length, z across it, positive toward the viewer / south on the map (the glTF ground axes, as the hulls in art-index.json and the footprint fit use them; the build turns z into the sim's y = -z), `deck` the height of the deck's top above the model's origin (the glTF up axis). These are the points of the shipped cut-down models, from the art track's pad plan (tools/skin-art/airfields.json, the plan each model was built with and checked by bl_deckcheck.py): PAD01..PAD04 are the four pads, the runways are the two take-off lanes, and the helipad is a point on the Flight Deck's roof (the Airstrip has none). The build multiplies every number by the object's binding scale (unit-bindings.json, 1 for both), so the points sit on the drawn model; change the model or its scale in art-scale.json and they follow. Aircraft rest on the deck (`deckHeight`, packages/sim/src/airfield/deck.ts). Slot order: slots 0 and 1 use runway 0 (PAD01, PAD02), slots 2 and 3 runway 1 (PAD03, PAD04). Each slot's hangar is where its aircraft appears, its parking point is where it stands (its pad centre, except where a jet turning on the pad would swing a wing tip into a wall or the tower: the Flight Deck's PAD01 is 2 off it, the Airstrip's west pads 1 and east pads 1.5), and its prep point is where it turns from its pad row onto the lane (in the sim the jet goes from its pad along the row to the prep point's x, then across to the prep point, then to its lane's start; a landing comes back the same way). The lane's start is where the jets line up and where a landing roll ends (it rolls on up to 10 past), so it lies far enough in from the deck's west edge for a jet to stop and turn there: a jet is about 40 long and the Airstrip's deck about 90. Aircraft are 40 long, so no point may lie nearer a wall or the tower than the jet's own outline allows: the test packages/sim/tests/u2050/airfieldTaxi.test.ts flies full sorties against `clearance` and `aircraft` below. `approachDist` is how many runway lengths beyond the runway's end the landing approach point lies (a short deck needs a long glide; it is set so the approach point stays where it was when the lanes were longer: 194 beyond the Flight Deck's origin, 232 beyond the Airstrip's).",
+  "aircraftAbout": "The top-down outline (convex hull, model frame x forward, z across, model units times the binding scale) of the aircraft that use the two airfields, with its length, span and height in world units: from the shipped models, with Blender, the vertices of every mesh. Length and span equal the art index extents times the binding scale; the test checks that. Only the longest aircraft of each airfield (Flint; Comet and Shrike) are listed.",
+  "aircraft": {
+    "u2050.Flint": { "length": 40.04, "span": 39.12, "height": 10.69, "hull": [[-20.0, 5.6], [-19.7, -6.8], [-0.4, -19.5], [4.3, -19.5], [5.1, -19.0], [20.0, -0.5], [19.7, 2.7], [3.6, 19.2], [2.8, 19.6], [-1.8, 19.3]] },
+    "u2050.Comet": { "length": 40.05, "span": 39.06, "height": 9.74, "hull": [[-18.5, -4.7], [-10.2, -19.5], [-5.6, -18.7], [20.0, 8.3], [-16.1, 19.5], [-20.0, 18.3], [-19.6, 3.0]] },
+    "u2050.Shrike": { "length": 36.74, "span": 40.04, "height": 8.24, "hull": [[-18.4, -0.2], [-18.1, -2.0], [-8.5, -20.0], [-4.5, -19.3], [3.8, -13.0], [18.4, 5.7], [-2.4, 17.0], [-11.9, 20.0], [-15.7, 19.3], [-15.9, 19.2]] }
+  },
+  "objects": {
+    "u2050.FlightDeck": {
+      "padFlight": true,
+      "deck": 32.8,
+      "clearance": {
+        "measured": "Measured from the shipped model (the glb the art index was cut from, deck-paint part left out) with Blender: every vertex and face centre projected to the model frame, a 0.25 grid of the highest point above the deck, cells at least 5 above the deck (wall tops and tower; the sloped foot of a wall and the deck's own bevels are below that), holes filled, each connected patch boxed (walls) or, for the annex tower, given as the convex hull of its patch (`poly`, its corners are chamfered). `top` is the highest point of the patch above the deck. `platform` is the extent of the deck-level surface (within 1 of the deck height), the outline a jet waiting or parked on the deck must stay over. The Flight Deck has no walls: its one tall part is the tower annex in the back corner.",
+        "tall": [
+        { "name": "annex tower", "poly": [[-36.75, -38.5], [-36.75, -44.25], [-34, -47.5], [-28, -48], [-24.25, -44.75], [-24, -38.5], [-27, -35.25], [-33.25, -35]], "top": 15.7 }
+        ],
+        "rollingMayCross": [],
+        "platform": { "x": [-40.0, 38.7], "z": [-38.2, 43.8] }
+      },
+      "approachDist": 2.943,
+      "heliPad": [
+        -1,
+        5
+      ],
+      "runways": [
+        {
+          "start": [-15, 3.5],
+          "end": [38, 3.5]
+        },
+        {
+          "start": [-15, 6.5],
+          "end": [38, 6.5]
+        }
+      ],
+      "slots": [
+        {
+          "hangar": [-21, -13],
+          "parking": [-21, -13],
+          "prep": [-21, 3.5],
+          "runway": 0
+        },
+        {
+          "hangar": [16, -15],
+          "parking": [19, -15],
+          "prep": [19, 3.5],
+          "runway": 0
+        },
+        {
+          "hangar": [-21, 25],
+          "parking": [-21, 25],
+          "prep": [-21, 6.5],
+          "runway": 1
+        },
+        {
+          "hangar": [16, 25],
+          "parking": [19, 25],
+          "prep": [19, 6.5],
+          "runway": 1
+        }
+      ]
+    },
+    "u2050.Airstrip": {
+      "padFlight": true,
+      "deck": 14.73,
+      "clearance": {
+        "measured": "Measured from the shipped model (the glb the art index was cut from, deck-paint part left out) with Blender: every vertex and face centre projected to the model frame, a 0.25 grid of the highest point above the deck, cells at least 5 above the deck (wall tops and tower; the sloped foot of a wall and the deck's own bevels are below that), holes filled, each connected patch boxed (walls) or, for the annex tower, given as the convex hull of its patch (`poly`, its corners are chamfered). `top` is the highest point of the patch above the deck. `platform` is the extent of the deck-level surface (within 1 of the deck height), the outline a jet waiting or parked on the deck must stay over. The Airstrip's annex tower stands on the west end beside the lanes; its edge walls are about 5.5 to 6 high. rollingMayCross: the two east walls flank the lanes' exit, the one place a jet in its take-off or landing roll crosses a wall (its wing tips pass over them while it is still below their tops).",
+        "tall": [
+        { "name": "annex tower", "poly": [[-59.5, -10.5], [-58, -26], [-56.5, -31.75], [-55.5, -33.5], [-54, -34], [-47.25, -34.75], [-43.5, -34.75], [-40.5, -33.25], [-39.75, -31.5], [-39, -26], [-38.25, -8.5], [-38.5, 1.5], [-41.25, 4.25], [-42.25, 4.5], [-51, 4], [-53.75, 1.5], [-58.75, -4.5], [-59.5, -6.75]], "top": 30.8 },
+        { "name": "west wall", "x": [-33.25, -31], "z": [14.75, 36.75], "top": 5.9 },
+        { "name": "back wall west half (z+)", "x": [-24.5, -0.25], "z": [43.75, 47], "top": 5.9 },
+        { "name": "back wall east half (z+)", "x": [23.5, 47.25], "z": [44.25, 47.5], "top": 5.78 },
+        { "name": "front wall west half (z-)", "x": [-17.25, 3.5], "z": [-47, -44.5], "top": 5.42 },
+        { "name": "front wall east half (z-)", "x": [21.75, 42.5], "z": [-45, -42.5], "top": 5.37 },
+        { "name": "east wall (z-)", "x": [49.5, 52.75], "z": [-34.75, -11.5], "top": 5.94 },
+        { "name": "east wall (z+)", "x": [51.5, 54], "z": [17, 37.5], "top": 5.84 }
+        ],
+        "rollingMayCross": ["east wall (z-)", "east wall (z+)"],
+        "platform": { "x": [-33.5, 55.0], "z": [-47.5, 48.0] }
+      },
+      "approachDist": 3.377,
+      "runways": [
+        {
+          "start": [0, -1],
+          "end": [53, -1]
+        },
+        {
+          "start": [0, 2],
+          "end": [53, 2]
+        }
+      ],
+      "slots": [
+        {
+          "hangar": [-10, -19.5],
+          "parking": [-10, -19.5],
+          "prep": [-10, -1],
+          "runway": 0
+        },
+        {
+          "hangar": [24.5, -19.5],
+          "parking": [27.5, -19.5],
+          "prep": [27.5, -1],
+          "runway": 0
+        },
+        {
+          "hangar": [-10, 20.5],
+          "parking": [-10, 20.5],
+          "prep": [-10, 2],
+          "runway": 1
+        },
+        {
+          "hangar": [24.5, 20.5],
+          "parking": [27.5, 20.5],
+          "prep": [27.5, 2],
+          "runway": 1
+        }
+      ]
+    }
+  }
+}

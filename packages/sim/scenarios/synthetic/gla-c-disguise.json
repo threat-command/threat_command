@@ -1,0 +1,201 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-disguise",
+  "description": "A Bomb Truck disguises as a Crusader (docs/components/stealth.md \"Disguise\"; EA StealthUpdate.cpp:939-1121). BASIS: the order is given at tick 3; DisguiseTransitionTime 2,000 ms = 60 ticks, the model changes at its halfway point (30 updates), so the enemy viewer perceives truckA as a USA fxgc.Crusader from about tick 34 (the check at tick 20 sees the truck, those at 60 and 130 the copy) and the owner (gla) always sees the truck. truckA stands next to a USA tank that has nothing else to shoot: it takes the truck for a friend (the disguise is of a USA player) and fires no shot in 140 ticks. truckB stands 40 from a USA scanner (range 100, rate 15 ticks): a scan before the halfway point does nothing (EA drops only a disguise whose model has changed), one after it reveals the truck: one `undisguised` event with reason detected, the template goes at once, the model 15 ticks later (RevealTransitionTime 1,000 ms = 30), so by tick 130 the viewer perceives the truck again.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "truckA",
+      "template": "fxgc.BombTruck",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "fxgc.Crusader",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    },
+    {
+      "ref": "usatank",
+      "template": "fxgc.Crusader",
+      "owner": "usa",
+      "pos": [
+        360,
+        300
+      ]
+    },
+    {
+      "ref": "truckB",
+      "template": "fxgc.BombTruck",
+      "owner": "gla",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "scanner",
+      "template": "fxgc.Scanner",
+      "owner": "usa",
+      "pos": [
+        340,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "truckA"
+      ],
+      "power": "fxgc.PowerDisguise",
+      "target": "far"
+    },
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "truckB"
+      ],
+      "power": "fxgc.PowerDisguise",
+      "target": "far"
+    }
+  ],
+  "run": {
+    "maxTicks": 140
+  },
+  "expect": [
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truckA",
+      "as": null,
+      "atTick": 20
+    },
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truckA",
+      "as": "fxgc.Crusader",
+      "atTick": 60
+    },
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truckA",
+      "as": "fxgc.Crusader",
+      "atTick": 130
+    },
+    {
+      "check": "disguise",
+      "viewer": "china",
+      "ref": "truckA",
+      "as": "fxgc.Crusader",
+      "atTick": 130
+    },
+    {
+      "check": "disguise",
+      "viewer": "gla",
+      "ref": "truckA",
+      "as": null,
+      "atTick": 60
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "usatank"
+      },
+      "max": 0
+    },
+    {
+      "check": "disguise",
+      "viewer": "usa",
+      "ref": "truckB",
+      "as": null,
+      "atTick": 130
+    },
+    {
+      "check": "event",
+      "type": "undisguised",
+      "where": {
+        "id": "truckB",
+        "reason": "detected"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "disguised",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "aaf2b006",
+      "8211eb86",
+      "b3d236d0",
+      "558c88b3"
+    ]
+  }
+}

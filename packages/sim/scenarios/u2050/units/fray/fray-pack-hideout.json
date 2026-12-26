@@ -1,0 +1,555 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.fray.fray-pack-hideout",
+  "description": "FI-6c-13b proof (the Hideout packs, docs/components/pack-unpack.md). A Fray Hideout holds two Wires, has an Argent Cipher Tap on it, a Tinker in production (150 paid) and the Street Hack (unlocked by Street Uplink) power fired and recharging. Told to pack at tick 150 it is a Caravan 6 s later (tick 330): the radar is off, the Tinker is refunded, the Wires stand outside, the Cipher is let out alive, no power can be launched, and the Caravan counts for the owner. Told to unpack at tick 500 it is a Hideout again at tick 680 with the radar back, and the power ready exactly as late as it would have been had it never packed (the time it had left at the pack is held while packed): Street Hack at tick 5780 (fired at 30, ready at 5430 had it never packed, plus the 350 ticks the Hideout was a Caravan), where a power that restarted at the unpack would be ready 5400 ticks after it (tick 6080 and later). Fails when the Hideout's pack does not carry (the power restarts at the unpack).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 131,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        160,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 3000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_StreetUplink"
+      ]
+    },
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Hideout",
+      "owner": "f",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Wire",
+      "owner": "f",
+      "pos": [
+        650,
+        600
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Wire",
+      "owner": "f",
+      "pos": [
+        650,
+        630
+      ]
+    },
+    {
+      "ref": "ci",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        1400,
+        1400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "f",
+      "type": "enter",
+      "objects": [
+        "w1",
+        "w2"
+      ],
+      "target": "hq"
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "ci"
+      ],
+      "target": "hq",
+      "kind": "tap"
+    },
+    {
+      "tick": 20,
+      "player": "f",
+      "type": "train",
+      "objects": [
+        "hq"
+      ],
+      "template": "u2050.Tinker",
+      "as": "ti"
+    },
+    {
+      "tick": 30,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StreetHack",
+      "targetPlayer": "a",
+      "category": "cash"
+    },
+    {
+      "tick": 150,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_HideoutPack"
+    },
+    {
+      "tick": 400,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Power_StreetHack",
+      "targetPlayer": "a",
+      "category": "cash"
+    },
+    {
+      "tick": 500,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "hq"
+      ],
+      "power": "u2050.Ability_CaravanUnpack"
+    }
+  ],
+  "run": {
+    "maxTicks": 6000
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Hideout",
+      "min": 1,
+      "max": 1,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Hideout",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 1,
+      "max": 1,
+      "atTick": 400
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Hideout",
+      "min": 1,
+      "max": 1,
+      "atTick": 700
+    },
+    {
+      "check": "templateCount",
+      "owner": "f",
+      "template": "u2050.Caravan",
+      "min": 0,
+      "max": 0,
+      "atTick": 700
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "radar",
+      "min": 1,
+      "max": 1,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "radar",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "radar",
+      "min": 1,
+      "max": 1,
+      "atTick": 700
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "min": 2850,
+      "max": 2850,
+      "atTick": 100
+    },
+    {
+      "check": "money",
+      "player": "f",
+      "min": 3000,
+      "max": 3000,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "w1",
+      "field": "contained",
+      "min": 1,
+      "max": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "w2",
+      "field": "contained",
+      "min": 1,
+      "max": 1,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "w1",
+      "field": "contained",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "w2",
+      "field": "contained",
+      "min": 0,
+      "max": 0,
+      "atTick": 400
+    },
+    {
+      "check": "alive",
+      "ref": "w1",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "w2",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 1,
+      "maxTick": 149
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "released"
+      },
+      "minTick": 330,
+      "maxTick": 330
+    },
+    {
+      "check": "alive",
+      "ref": "ci",
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "notInCommandSet"
+      },
+      "minTick": 400,
+      "maxTick": 400
+    },
+    {
+      "check": "power",
+      "player": "f",
+      "power": "u2050.Power_StreetHack",
+      "ready": false,
+      "atTick": 400
+    },
+    {
+      "check": "power",
+      "player": "f",
+      "power": "u2050.Power_StreetHack",
+      "ready": false,
+      "atTick": 5779
+    },
+    {
+      "check": "power",
+      "player": "f",
+      "power": "u2050.Power_StreetHack",
+      "ready": true,
+      "atTick": 5780
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ecab3f14",
+      "46207595",
+      "eb0448b6",
+      "cb63c55f",
+      "601c8ea0",
+      "38528145",
+      "52b194d9",
+      "e3cd413d",
+      "0c54fc51",
+      "20f1eabf",
+      "1da53f89",
+      "6c7c7082",
+      "93dcacf8",
+      "66b8785e",
+      "18680c88",
+      "d670c4a3",
+      "d16cebbc",
+      "d348b702",
+      "524eb991",
+      "d4e0a8a8",
+      "a751d9ab",
+      "c7a2b896",
+      "76a1cd3d",
+      "4a6b8e57",
+      "6816fd4e",
+      "56acf2de",
+      "e1b951f6",
+      "328d492d",
+      "ef4ba6ab",
+      "60ed7bda",
+      "e9aba57d",
+      "beac300a",
+      "1050e8bb",
+      "4270730a",
+      "7d6c54db",
+      "b0094fe6",
+      "08d2a342",
+      "a8a2d6b5",
+      "3738ee85",
+      "d1334d67",
+      "6b05673c",
+      "0705a4da",
+      "a03d1d68",
+      "f4bf654e",
+      "927834d9",
+      "73bae9f3",
+      "26b1e52e",
+      "f3f1be14",
+      "4dfe0eb1",
+      "d25ee54d",
+      "85e2c6d2",
+      "1f3a7713",
+      "02d9ba5a",
+      "271a8d8a",
+      "1d54c149",
+      "43e3d44d",
+      "33ab13fb",
+      "9b98c234",
+      "0a74023e",
+      "659e32f0",
+      "5bb724aa",
+      "ba1e81e1",
+      "5e53a617",
+      "e222b126",
+      "dabb9c40",
+      "149adc19",
+      "4d219159",
+      "bb852ff0",
+      "641ce9fd",
+      "ff0f7b47",
+      "b44af3d1",
+      "bcc82d7f",
+      "3a5b5a9c",
+      "a7d8a1ae",
+      "37659030",
+      "4cb730c2",
+      "5bf15968",
+      "fb1018de",
+      "9c35332c",
+      "1e2b963a",
+      "65c153df",
+      "5033e457",
+      "40948f2d",
+      "317d5ce3",
+      "85165934",
+      "a0859a0d",
+      "c4aadd3b",
+      "307cbab1",
+      "47dd210b",
+      "3647e9b4",
+      "d85d2292",
+      "e46377a8",
+      "b36bbe2e",
+      "cd4d3320",
+      "78da13f2",
+      "4d92de14",
+      "e08ea4de",
+      "023d026f",
+      "561156cb",
+      "50e0e5ad",
+      "d9d4f637",
+      "e863723c",
+      "2b7ffbd5",
+      "80b5ee3f",
+      "3cf46a21",
+      "630b04ef",
+      "bf234494",
+      "8abf9e86",
+      "09906f30",
+      "db1374c2",
+      "fba499c0",
+      "596aee96",
+      "7a5e424c",
+      "bc2e2a4a",
+      "48a0d1a7",
+      "e168875f",
+      "9382e50d",
+      "b7cffc83",
+      "28a2011c",
+      "a41b35e5",
+      "80ba3e6b",
+      "ff085d91",
+      "64094833",
+      "bd0ac13c",
+      "fcf3c7c2",
+      "7b5072c8",
+      "685586ce",
+      "898b0f88",
+      "b58cc962",
+      "4ec8cad4",
+      "ad246fc6",
+      "9110f817",
+      "c6dc6e2b",
+      "c4d8129d",
+      "3957ef0f",
+      "e09280d1",
+      "7cb31160",
+      "c00ee278",
+      "5cab6420",
+      "b697b428",
+      "5df98d50",
+      "021c3c58",
+      "cecddcd0",
+      "7dc7e0e8",
+      "13975357",
+      "192e98da",
+      "01ff342e",
+      "07e3ce02",
+      "a80654de",
+      "9888d56a",
+      "167e099e",
+      "35835182",
+      "37c19642",
+      "a4133ea0",
+      "c6521ad0",
+      "bcf8c200",
+      "fe262880",
+      "be6072d0",
+      "e9fef7d0",
+      "0f4d3d50",
+      "a7ad7220",
+      "1f0505ef",
+      "7a2fdd72",
+      "7c74d84e",
+      "11ca44ba",
+      "95ed182e",
+      "9623afc2",
+      "6c75986e",
+      "4dc9daba",
+      "4ec23042",
+      "6baebe10",
+      "42c0c3c8",
+      "6b8aa190",
+      "053a0528",
+      "ff1371f0",
+      "1db86c98",
+      "fbbe76f0",
+      "fdaa2e18",
+      "c06745c7",
+      "e6b27d6a",
+      "d30adcce",
+      "ae33b6a2",
+      "72c2fe4e",
+      "73fe0c7a",
+      "ced7c75e",
+      "a6f54842",
+      "5fe48b72",
+      "71060300",
+      "ac6e1410",
+      "ca9dd2f0",
+      "31b6cf20",
+      "591c94a0",
+      "071afe60",
+      "9b4f6910",
+      "92230630",
+      "3712c4ef",
+      "83570212",
+      "c0cab7fe",
+      "23eef05a",
+      "4f7981de"
+    ]
+  }
+}

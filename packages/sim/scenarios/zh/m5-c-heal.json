@@ -1,0 +1,212 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m5-c-heal",
+  "description": "Auto-heal and base regeneration on the real ruleset. A China Overlord (1100 HP, AutoHeal 10 HP per 1000 ms with StartHealingDelay 5000 ms, switched on by Upgrade_Veterancy_ELITE) is made Elite at tick 1 and a barracks (zh.AmericaBarracks, 1000 HP, owned by China here; BaseRegenerate) are each hit once by a USA Crusader (60 armour piercing; the Crusaders die at tick 45, before the second shot 60 ticks later), so the last damage lands at some tick t with 1 <= t <= 44 (the single damaged event per target proves it). INDEPENDENT BASIS (EA data, not a sim run): Elite max health is 130 percent of 1100 = 1430, the hit leaves 1370; the Overlord heals nothing until t + 150 (1370 at tick 150), then 10 HP at t + 150, t + 180, ... so at tick 215 it has had 1 or 2 pulses (1380 to 1390) for any t from 1 to 44, and it is back at 1430 (6 pulses, 180 ticks after the first) long before tick 400. The barracks waits BaseRegenDelay 3000 ms = 90 ticks (940 at tick 80), then heals 3 * 1000 * 0.3% / 30 = 0.3 HP every 3 ticks: at tick 200 it has had floor((110 - t) / 3) + 1 heals, 23 to 37, so 946.9 to 951.1 HP, and it is whole (1000) by tick 900 (60 HP is 200 heals = 600 ticks after the first, at most t + 90 + 600 = 734).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 3,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        80
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "overlord",
+      "template": "zh.ChinaTankOverlord",
+      "owner": "china",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "barracks",
+      "template": "zh.AmericaBarracks",
+      "owner": "china",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "cr1",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        300,
+        410
+      ]
+    },
+    {
+      "ref": "cr2",
+      "template": "zh.AmericaTankCrusader",
+      "owner": "usa",
+      "pos": [
+        600,
+        410
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "debug.setVeterancy",
+      "objects": [
+        "overlord"
+      ],
+      "level": "elite"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "cr1"
+      ],
+      "target": "overlord"
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "attackObject",
+      "objects": [
+        "cr2"
+      ],
+      "target": "barracks"
+    },
+    {
+      "tick": 45,
+      "player": "usa",
+      "type": "debug.kill",
+      "objects": [
+        "cr1",
+        "cr2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "overlord"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "barracks"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "overlord",
+      "field": "health",
+      "is": 1370,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "overlord",
+      "field": "health",
+      "min": 1380,
+      "max": 1390,
+      "atTick": 215
+    },
+    {
+      "check": "object",
+      "ref": "overlord",
+      "field": "health",
+      "is": 1430,
+      "atTick": 400
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 940,
+      "atTick": 80
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "min": 946.9,
+      "max": 951.1,
+      "atTick": 200
+    },
+    {
+      "check": "object",
+      "ref": "barracks",
+      "field": "health",
+      "is": 1000,
+      "atTick": 900
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "4c0f66b0",
+      "7d31bb65",
+      "e686ed4c",
+      "c9f371f0",
+      "6b955446",
+      "e5ed3426",
+      "0d487be0",
+      "94ba6793",
+      "960d1721",
+      "55821595",
+      "d23c812f",
+      "5e8840ad",
+      "825d202b",
+      "f9d674c2",
+      "d66a25d2",
+      "4031c447",
+      "5f67f557",
+      "25b8aba2",
+      "ba05b471",
+      "897e4aa6",
+      "9306c11c",
+      "0146ccfb",
+      "09bf9064",
+      "633db9f8",
+      "7b0c2d76",
+      "7cf1d39d",
+      "aa99db07",
+      "792ce887",
+      "f5fb5b5d",
+      "789e5e06"
+    ]
+  }
+}

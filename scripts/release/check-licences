@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+// check-licences: every package.json has a licence, LICENSE and NOTICE exist at the root, and every
+// shipped third-party package is on licence-allowlist.json with the licence its lockfile records.
+//
+//   scripts/release/check-licences <dir>
+// Exit: 0 clean, 1 a hit, 2 could not run.
+
+import { checkLicences } from './lib/licences.mjs';
+import { parseArgs } from './lib/args.mjs';
+import { errorResult, exitCodeFor, printResult } from './lib/report.mjs';
+
+const USAGE = 'usage: check-licences <dir>';
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (opts.help || opts.positional.length !== 1) {
+    process.stdout.write(`${USAGE}\n`);
+    return opts.help ? 0 : 2;
+  }
+  const result = await checkLicences(opts.positional[0]);
+  printResult(result);
+  return exitCodeFor([result]);
+}
+
+main().then(
+  (code) => { process.exitCode = code; },
+  (err) => {
+    printResult(errorResult('licences', err));
+    process.exitCode = 2;
+  },
+);

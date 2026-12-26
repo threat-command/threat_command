@@ -1,0 +1,336 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "zh.m6-d-victory",
+  "description": "VICTORY_NOBUILDINGS on the real data (plan 3.4 and 8, m6-d-victory). USA has a Command Center (counts for victory: KindOf STRUCTURE and MP_COUNT_FOR_VICTORY), a Patriot Battery (a structure that does not count; it has no power here and cannot fire) and five Dozers. China has a Command Center far away and six Battlemasters ordered to attack the USA Command Center at tick 5. The Command Center has 5,000 health. ESTIMATED bound: six tanks that each get through at least 10 damage a second (after armour) take 5,000 / 60 = 84 s, 2,500 ticks, plus 500 ticks to close in and slack: the Command Center dies within 3,000 ticks. Basis for the rest: the tick the Command Center dies USA is defeated (the Patriot and the Dozers stand until the verdict and are then killed), China is the only side left and wins in the same step.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^2"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 1000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        400,
+        600
+      ]
+    },
+    {
+      "ref": "patriot",
+      "template": "zh.AmericaPatriotBattery",
+      "owner": "usa",
+      "pos": [
+        560,
+        600
+      ]
+    },
+    {
+      "ref": "ccc",
+      "template": "zh.ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        1500,
+        600
+      ]
+    },
+    {
+      "ref": "dz1",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        380,
+        500
+      ]
+    },
+    {
+      "ref": "dz2",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        400,
+        500
+      ]
+    },
+    {
+      "ref": "dz3",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        420,
+        500
+      ]
+    },
+    {
+      "ref": "dz4",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        440,
+        500
+      ]
+    },
+    {
+      "ref": "dz5",
+      "template": "zh.AmericaVehicleDozer",
+      "owner": "usa",
+      "pos": [
+        460,
+        500
+      ]
+    },
+    {
+      "ref": "bm1",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        640
+      ]
+    },
+    {
+      "ref": "bm2",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        665
+      ]
+    },
+    {
+      "ref": "bm3",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        690
+      ]
+    },
+    {
+      "ref": "bm4",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        715
+      ]
+    },
+    {
+      "ref": "bm5",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        740
+      ]
+    },
+    {
+      "ref": "bm6",
+      "template": "zh.ChinaTankBattleMaster",
+      "owner": "china",
+      "pos": [
+        330,
+        765
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "bm1",
+        "bm2",
+        "bm3",
+        "bm4",
+        "bm5",
+        "bm6"
+      ],
+      "target": "cc"
+    }
+  ],
+  "run": {
+    "maxTicks": 3100
+  },
+  "expect": [
+    {
+      "check": "victory",
+      "winners": [
+        "china"
+      ],
+      "defeated": [
+        "usa"
+      ],
+      "maxTick": 3000
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 1
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "objectDied",
+        "where": {
+          "victim": "cc"
+        }
+      },
+      "to": {
+        "event": "playerDefeated"
+      },
+      "min": 0,
+      "max": 1
+    },
+    {
+      "check": "alive",
+      "ref": "patriot",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "dz1",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "ccc",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e704c17a",
+      "ec7f9951",
+      "df3468b1",
+      "b2c1d4e4",
+      "aa76db77",
+      "85fb26a6",
+      "8c981e20",
+      "9665e954",
+      "85cf25db",
+      "c4624300",
+      "2025df5a",
+      "fcb2e2f9",
+      "92f2afe0",
+      "8f9c28b2",
+      "aa1dbc64",
+      "6da531a9",
+      "e5069525",
+      "2d0c9873",
+      "c1cacc9e",
+      "ec2153c7",
+      "43fcd926",
+      "19098121",
+      "b9a5fc1d",
+      "960f4318",
+      "9af5d841",
+      "6f6b8e99",
+      "6b801385",
+      "178efb01",
+      "034ebf08",
+      "3b569f93",
+      "a8c0fa40",
+      "555a9f64",
+      "7ea0ce8f",
+      "1b14477f",
+      "0e332bf3",
+      "822037ae",
+      "a27cf510",
+      "92459f2d",
+      "b87840ae",
+      "49043946",
+      "adf041a8",
+      "1e2aa691",
+      "b57d9d71",
+      "3b73da34",
+      "5e00e49e",
+      "10bce6d9",
+      "9bdc165d",
+      "e63a92f8",
+      "e54a7a1e",
+      "07ca751d",
+      "f3cc6687",
+      "16389826",
+      "a378663c",
+      "84dfda5d",
+      "6bde1f1b",
+      "fba2dd51",
+      "a108deb3",
+      "8d88473b",
+      "0f6f6065",
+      "c001aae8",
+      "9462e346",
+      "027e40b8",
+      "6d3368da",
+      "8c39b8bd",
+      "ae618600",
+      "c53e643e",
+      "59fc3bb0",
+      "75a26ed4",
+      "ccc71ea6",
+      "05503651",
+      "69d0a90d",
+      "638ab281",
+      "7c7d90d6",
+      "dca077e3",
+      "c2ee32cf",
+      "afc181bb",
+      "976da463",
+      "5c14a30c",
+      "25585dd0",
+      "82a5b798",
+      "369a9aa8",
+      "68e8a80e",
+      "ce6acd3a",
+      "d3873461",
+      "22f75aad",
+      "9df305f7",
+      "e6c4e717",
+      "7a42ca0d",
+      "8fb8a70d",
+      "63f1cf29",
+      "8bb63481",
+      "622bccc3",
+      "e7748c93",
+      "dc5abbcf",
+      "3b5fffe4",
+      "fdae18d4",
+      "a52018a4",
+      "9997266c",
+      "b48fd2ce",
+      "0b00fe76",
+      "9c07ddc6",
+      "8813173e",
+      "72272318"
+    ]
+  }
+}

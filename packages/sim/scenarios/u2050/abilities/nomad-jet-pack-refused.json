@@ -1,0 +1,261 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.nomad-jet-pack-refused",
+  "description": "Nomad jet pack, no landing spot (docs/plans/NOMAD_JETPACK_2026-11-08.md): a pool of water (a square 600 across, centre (1500, 500)) is deeper than the landing search reaches (150 from the target). At tick 2,705 the Fray Nomad (n) is ordered to its middle and the order is refused (invalidTarget): he stays at (500, 500) on the ground, no specialPowerFired event, and the power is not spent: a second order to dry ground at tick 2,720 is accepted and he is standing at (1000, 500) by tick 2,920. Fails when the order is taken, or when the refusal spends the power.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "pool",
+      "cells": [
+        200,
+        100
+      ],
+      "base": 0,
+      "polygon": [
+        [
+          1200,
+          200
+        ],
+        [
+          1800,
+          200
+        ],
+        [
+          1800,
+          800
+        ],
+        [
+          1200,
+          800
+        ]
+      ],
+      "height": 20
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "camp",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        200,
+        800
+      ]
+    },
+    {
+      "ref": "n",
+      "template": "u2050.Nomad",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "ops",
+      "template": "u2050.OpsCenter",
+      "owner": "b",
+      "pos": [
+        1800,
+        950
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2705,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadJetPack",
+      "pos": [
+        1500,
+        500
+      ]
+    },
+    {
+      "tick": 2720,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "n"
+      ],
+      "power": "u2050.Ability_NomadJetPack",
+      "pos": [
+        1000,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 2705,
+      "maxTick": 2708
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1,
+      "minTick": 2720,
+      "maxTick": 2722
+    },
+    {
+      "check": "position",
+      "ref": "n",
+      "near": [
+        500,
+        500
+      ],
+      "within": 5,
+      "byTick": 2715
+    },
+    {
+      "check": "position",
+      "ref": "n",
+      "near": [
+        1000,
+        500
+      ],
+      "within": 15,
+      "byTick": 2920
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "df20e756",
+      "315f46f8",
+      "c729cb36",
+      "c11e32ef",
+      "90cab919",
+      "8ed7db0a",
+      "2acf2b30",
+      "e0d2fc06",
+      "40cff813",
+      "ae26bccb",
+      "e424f00b",
+      "6bfd0a83",
+      "08574c43",
+      "16a4fdf8",
+      "64855398",
+      "8ce063f8",
+      "937837f0",
+      "64c5ad4a",
+      "9511b485",
+      "13ccb038",
+      "1d2a8a9f",
+      "de84e5d9",
+      "a3bf66a0",
+      "fa2c9327",
+      "257693f2",
+      "547ba1d8",
+      "83e6c385",
+      "1059f542",
+      "99471e93",
+      "5ab8ec1c",
+      "e4c9df41",
+      "df20d69e",
+      "aa94d2ff",
+      "6a0994d0",
+      "68029d9d",
+      "58fa7690",
+      "a0c623d6",
+      "b3e58e74",
+      "f5555faf",
+      "a2ad1eb1",
+      "862ee558",
+      "f6bab0f2",
+      "f3e28074",
+      "c4b44842",
+      "668f58fb",
+      "9ce6ad71",
+      "4788da42",
+      "900f3964",
+      "e49e48d9",
+      "6c0e1efb",
+      "5a441500",
+      "cb7a02d5",
+      "7f71429c",
+      "3ec40d1e",
+      "da8f3a50",
+      "3d63e607",
+      "d667bb4d",
+      "d363b910",
+      "5696d3fe",
+      "f0224d3c",
+      "485cf976",
+      "e6357e43",
+      "64d4cbd5",
+      "0ee9feaa",
+      "6e009d88",
+      "eb0275a1",
+      "35dbf34f",
+      "b7b7b70c",
+      "23d47b51",
+      "77bc04a3",
+      "7cc46cb5",
+      "39a3069f",
+      "3d9a23e2",
+      "4905d7ec",
+      "656b2336",
+      "50a2adb8",
+      "f1c0bdea",
+      "ee2a89f0",
+      "31a1c27e",
+      "e58fb7ac",
+      "e4c59b39",
+      "4d68b45f",
+      "aa2638fd",
+      "49978e2b",
+      "df98cec8",
+      "42e1cfe9",
+      "c02b4517",
+      "69e9110d",
+      "a647ad33",
+      "8699b202",
+      "3cf8e3c8",
+      "2f71901d",
+      "55e47b49",
+      "d94cdb3e",
+      "c762906b",
+      "6dadb7d9",
+      "37a70a49",
+      "11c82545",
+      "9a7f78d1",
+      "dbd62676"
+    ]
+  }
+}

@@ -1,0 +1,624 @@
+{
+ "faction": {
+  "name": "Kiln",
+  "slug": "kiln",
+  "index": 2,
+  "identity": "An industrial bloc that wins by mass. Cheap, heavy, mass-produced machines and weapons that run hot, hitting harder the longer they fire until they burn themselves and the Kiln units beside them, and fire and fusion weapons that deny ground. It loses when its crowds are caught spread out.",
+  "next": "All three factions are drafted: Argent, Kiln and Fray.",
+  "todo": "voice and sound direction, wrecks and damaged states, and the unit asset contract for real models"
+ },
+ "units": [
+  {
+   "slug": "levy",
+   "name": "Levy",
+   "kind": "Infantry",
+   "at": "Drill Yard",
+   "cost": 180,
+   "role": "Conscript line infantry",
+   "concept": "Cheap conscript trained in pairs and fielded in crowds. Alone a Levy is weak, and its rifle runs hot: a long fight makes it hit harder, and a crowd that overheats burns itself.",
+   "abilities": [
+    "Trained two at a time",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Crowd: hits 10% harder with 3 other Levies within 60 of it and 25% harder with 6",
+    "Garrisons neutral town buildings",
+    "Hold to claim: stands beside a map structure, neutral or held by an enemy; held for 10 seconds on the cannon and the drone tower (30 on the war factory and the solar tower) with no enemy infantry within 120 it becomes Kiln's until someone retakes it. Enemy infantry nearby pauses it; leaving drains it"
+   ],
+   "strong": "Infantry, especially in numbers",
+   "weak": "Area damage, flame, snipers",
+   "counter": "Flame, artillery, Needle-type snipers",
+   "look": "Infantryman in heavy padded olive-drab armour over a quilted suit, full rebreather mask with round glass lenses glowing yellow, modern rounded ballistic helmet with a stencilled number (not a WWII-style helmet), simple long rifle with a bayonet, ammunition drums on the chest rig, orange team-colour armband."
+  },
+  {
+   "slug": "stoker",
+   "name": "Stoker",
+   "kind": "Infantry",
+   "at": "Drill Yard",
+   "cost": 630,
+   "role": "Heavy flame infantry",
+   "concept": "Heavy infantryman with a flame lance and a back tank that pulls heat off nearby Kiln units, cooling them, and spends it in its own flame. Stand it among hot Levies and Rams and they run cooler while it runs hotter. Only the Host general fields it.",
+   "abilities": [
+    "Flame lance: burns ground targets out to 90, and infantry take extra flame damage",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Heat tank: once a second takes up to 6 heat off each Kiln unit within 120, cooling them, and adds it to its own heat"
+   ],
+   "strong": "Infantry, garrisons, keeping a Kiln crowd cool",
+   "weak": "Anything that outranges 90, snipers, running hot beside its own crowd",
+   "counter": "Snipers, vehicles at range, artillery",
+   "look": "Heavy infantryman in thick blackened armour, a long flame lance held two-handed with a glowing orange nozzle, a large back-mounted heat tank with radiator fins and hoses to the lance, rebreather mask with glowing lenses, olive-drab and gunmetal, orange team-colour band."
+  },
+  {
+   "slug": "breaker",
+   "name": "Breaker",
+   "kind": "Infantry",
+   "at": "Drill Yard, Forge Crawler",
+   "cost": 360,
+   "role": "Anti-vehicle infantry",
+   "concept": "Fires shaped-charge rockets at vehicles and can run up to plant a thermite charge that burns through any armour.",
+   "abilities": [
+    "Shaped-charge rockets against vehicles and aircraft",
+    "Harpoon: tethers a vehicle within 175 for 8 seconds, so a ground vehicle cannot move and a helicopter is dragged down; the tether breaks if the Breaker is pulled more than 250 away",
+    "Thermite Charge: runs up to an enemy vehicle and plants a charge that, 4 seconds later, deals 600 damage that no armour reduces (an Anvil keeps 410 of its 1010); reload 30 s",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it"
+   ],
+   "strong": "Vehicles",
+   "weak": "Infantry, flame",
+   "counter": "Levies, Thresher",
+   "look": "Infantryman in olive-drab armour with a heavy riveted shoulder rocket launcher, open breech glowing hot, a backpack rack of spare rockets, thermite charges strapped to the belt, rebreather mask, orange team-colour shoulder plate."
+  },
+  {
+   "slug": "splicer",
+   "name": "Splicer",
+   "kind": "Infantry",
+   "at": "Drill Yard",
+   "cost": 290,
+   "role": "Cyber-warfare operator",
+   "concept": "Kiln hacker. Hacks from inside the Command Bunker.",
+   "abilities": [
+    "Hacks from inside the Command Bunker",
+    "Invisible while standing still: visible when it moves or a detector is near",
+    "Taps an enemy structure: goes inside and stays, siphoning 3 money a second from its owner to Kiln while the Tap lives",
+    "Clears enemy Taps from your buildings it stands beside or inside"
+   ],
+   "strong": "Economy, structures",
+   "weak": "Everything in combat; no weapon",
+   "counter": "Any combat unit",
+   "look": "Lightly armoured operator kneeling at a deployed tripod antenna rig with a ruggedised folding terminal, data cables running to a backpack server, visor with scrolling yellow light, olive and grey fatigues, orange team-colour patch."
+  },
+  {
+   "slug": "vesper",
+   "name": "Vesper",
+   "kind": "Infantry",
+   "at": "Drill Yard",
+   "cost": 840,
+   "role": "Hero infiltrator (one at a time)",
+   "concept": "Elite infiltrator who walks into enemy bases unseen.",
+   "abilities": [
+    "Stealthed unless acting or detected",
+    "Grapple: a zip line to a point within 500, over walls and cliffs, in about 2 seconds; anti-air can hit her in flight; reload 20 s",
+    "Yank: pulls a visible enemy infantry unit (not a hero) within 250 to her, up to 4 seconds; it cannot move meanwhile; reload 20 s",
+    "Flashover: marks a visible enemy within 300 for 10 seconds; Kiln weapons aimed at it build no heat; reload 40 s",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Limit one per player"
+   ],
+   "strong": "Lone enemy infantry (Yank pulls one in, Flashover marks it)",
+   "weak": "Stealth detection, any direct fire",
+   "counter": "Detectors with anti-infantry fire",
+   "look": "Slim operative in a dark charcoal stealth bodysuit with segmented armour, long hooded coat with a high collar, mirrored faceplate with a thin yellow light line, compact wrist emitter, utility harness, small orange team-colour mark on the shoulder."
+  },
+  {
+   "slug": "rigger",
+   "name": "Rigger",
+   "kind": "Vehicle",
+   "at": "Command Bunker",
+   "cost": 765,
+   "role": "Builder",
+   "concept": "Heavy tracked construction rig with a dozer blade and twin cranes. Builds and repairs structures.",
+   "abilities": [
+    "Builds and repairs structures"
+   ],
+   "strong": "None (unarmed)",
+   "weak": "Everything",
+   "counter": "Any combat unit",
+   "look": "Heavy tracked construction vehicle in dark olive and gunmetal, big front dozer blade, two folding crane arms with welding heads, yellow-black hazard stripes, armoured cab with small square windows, orange team-colour panels."
+  },
+  {
+   "slug": "hauler",
+   "name": "Hauler",
+   "kind": "Vehicle",
+   "at": "Supply Yard",
+   "cost": 450,
+   "role": "Supply harvester",
+   "concept": "Driverless armoured truck that runs supplies to the Supply Yard. Cheap and slow.",
+   "abilities": [
+    "Harvests supplies"
+   ],
+   "strong": "Economy",
+   "weak": "Everything; unarmed",
+   "counter": "Raiders",
+   "look": "Boxy six-wheel armoured cargo truck with no cab windows, sensor block on the nose, open cargo bed with supply crates, olive and gunmetal plating, hazard stripes, orange team-colour door panel."
+  },
+  {
+   "slug": "ram",
+   "name": "Ram",
+   "kind": "Vehicle",
+   "at": "Assembly Plant, Forge Crawler",
+   "cost": 630,
+   "role": "Mass-produced battle tank",
+   "concept": "Cheap, tough tank built by the hundred. Weaker than a Sabre one for one, but hits harder the longer it fires, until it overheats.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Crowd: hits 10% harder with 2 other Rams within 60 of it and 25% harder with 4",
+    "Charge: 3 seconds at twice the speed with crusher level 2, crushing the enemy light vehicles it runs into; reload 30 s"
+   ],
+   "strong": "Vehicles in numbers",
+   "weak": "Aircraft, focused anti-tank",
+   "counter": "Gunships, Lancers",
+   "look": "Chunky medium tank with slab-sided cast steel turret, thick short cannon with a muzzle brake, riveted side skirts, spare track links on the hull, olive-drab and gunmetal, orange team-colour band on the turret."
+  },
+  {
+   "slug": "anvil",
+   "name": "Anvil",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 1590,
+   "role": "Super-heavy tank",
+   "concept": "Huge twin-gun tank with a dozer blade that flattens walls, tank traps and wrecks. It holds more heat than any other Kiln machine.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Twin heavy cannons",
+    "Dozer blade: crushes walls, tank traps and wrecks in front of it"
+   ],
+   "strong": "Vehicles, structures",
+   "weak": "Aircraft (it has no anti-air gun), cost",
+   "counter": "Bombers, gunships",
+   "look": "Massive super-heavy tank twice the size of a normal tank, two long cannons side by side in a huge cast turret, four separate track units, thick slab armour with rivets, a mounting ring on the turret roof, olive-drab and gunmetal, orange team-colour stripes."
+  },
+  {
+   "slug": "hive",
+   "name": "Hive",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 1260,
+   "role": "Armoured troop carrier",
+   "concept": "Armoured troop carrier. It is built empty: load it, drive it up to a target, and the squad pours out.",
+   "abilities": [
+    "Carries 8 infantry",
+    "Unpacks into a Drill Yard where it stands in 6 seconds; the Yard packs back into a Hive"
+   ],
+   "strong": "Delivering infantry",
+   "weak": "Anti-vehicle fire; unarmed",
+   "counter": "Tanks, Lancers",
+   "look": "Long eight-wheel armoured personnel carrier, sloped olive armour, a row of side hatches, rear ramp, hazard stripes, orange team-colour chevrons."
+  },
+  {
+   "slug": "hark",
+   "name": "Hark",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 540,
+   "role": "Stealth detector and scout",
+   "concept": "Low listening vehicle that spots stealthed units over a wide area and hides when parked.",
+   "abilities": [
+    "Seismic detector: finds moving units within 500, stealthed ones included; a still unit is not found",
+    "Stealthed while stationary"
+   ],
+   "strong": "Stealth units, scouting",
+   "weak": "Any direct fire; unarmed",
+   "counter": "Anything that finds it",
+   "look": "Low six-wheel scout vehicle with a large folding acoustic and radar array on a mast, camouflage netting draped over the rear, olive-drab panels, orange team-colour stripe."
+  },
+  {
+   "slug": "thresher",
+   "name": "Thresher",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 720,
+   "role": "Anti-infantry and anti-air tank",
+   "concept": "Rotary railgun turret that throws flak shells: airbursts against aircraft, shrapnel against infantry. Runs hotter, and hits harder, the longer it fires. Shreds infantry and low aircraft, and barely scratches tanks.",
+   "abilities": [
+    "Two flak shells: an airburst against aircraft, and shrapnel against ground that hits infantry hard and vehicles barely",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Rail Rotors upgrade",
+    "Flak Mode: one press swaps wide suppression (the default) for anti-air focus: tight, faster flak against aircraft, a thin single-target shell against the ground; press again to go back"
+   ],
+   "strong": "Infantry, aircraft",
+   "weak": "Tanks",
+   "counter": "Sabre-class tanks",
+   "look": "Medium tracked chassis with a turret carrying a large six-barrel rotary gun with glowing yellow coil rings, ammunition feed belt into the turret, olive and gunmetal, orange team-colour turret band."
+  },
+  {
+   "slug": "brand",
+   "name": "Brand",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 630,
+   "role": "Flame tank",
+   "concept": "Its short plasma jet clears infantry and garrisons. The jet spreads around its target, scorching nearby enemies on the ground without leaving lingering fire, unless the Firestorm general fields it.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Plasma flame against infantry and garrisons",
+    "Thermal Purge: spends all stored heat in one blast against nearby ground enemies. More heat means more damage; the Brand immediately cools to zero. Reload: 12 seconds.",
+    "Burning ground (Firestorm general): its flame leaves a fire on the ground where it lands, one in every ten shots, that burns enemies in it for 8 seconds"
+   ],
+   "strong": "Infantry, garrisons",
+   "weak": "Tanks, range",
+   "counter": "Anything that outranges it",
+   "look": "Squat tracked tank with a short thick projector nozzle on the turret, white-hot yellow glow in the nozzle, two big fuel tanks on the rear deck with hazard markings, scorched heat-stained armour, olive-drab, orange team-colour stripe."
+  },
+  {
+   "slug": "ember",
+   "name": "Ember",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 675,
+   "role": "Mortar carrier",
+   "concept": "Short-range mortar carrier. Its incendiary shells fly, so they can be dodged and shot down; they do flame damage and leave no fire behind, unless the Firestorm general fields it.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Short-range mortar",
+    "Burning ground (Firestorm general): each shell leaves a fire on the ground where it lands that burns enemies in it for 8 seconds"
+   ],
+   "strong": "Infantry, groups",
+   "weak": "Close combat, aircraft",
+   "counter": "Anything that reaches it: Sabre, Longbow, Hail, Vigil, Magpie, Dart, Rattler, War Rig, Mandate",
+   "look": "Tracked self-propelled howitzer with a long barrel raised high, open rear loading platform with stacked shells glowing faintly orange-yellow, recoil spades folded at the rear, olive and gunmetal, orange team-colour marking."
+  },
+  {
+   "slug": "pyre",
+   "name": "Pyre",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 1035,
+   "role": "Fusion artillery",
+   "concept": "Huge cannon that must deploy before firing. Each fusion shell flattens an area and leaves Slag, a molten patch that bogs down vehicles and burns structures.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Deploys to fire",
+    "Plunging shell: flies over walls and buildings in its way",
+    "Slag: each shell leaves a molten patch of radius 40 for 7 seconds; enemy ground vehicles inside it move at half speed and enemy structures inside it take 12 damage a second (less on defensive structures and walls); soldiers, aircraft and your own units are untouched"
+   ],
+   "strong": "Structures, groups",
+   "weak": "Anything that reaches it, set-up time",
+   "counter": "Aircraft, raiders",
+   "look": "Very long eight-wheel launcher vehicle carrying one enormous cannon with a thick cooling jacket and glowing white-yellow vents, hydraulic outriggers extended, radiation warning markings without words, olive-drab and gunmetal, orange team-colour band."
+  },
+  {
+   "slug": "crucible",
+   "name": "Crucible",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 1260,
+   "role": "Siege tank",
+   "concept": "Heavy siege tank that digs in to become a long-range gun and, while dug in, vents its heat into its armour: the hotter it runs, the less damage it takes. It cannot fire or move while digging in or packing up. Only the Ironclad general fields it.",
+   "abilities": [
+    "Deploys to fire: digs in on guard, packs up to move",
+    "Long gun: reaches 420, but only while dug in",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Dug in and hot, it takes up to 30% less damage"
+   ],
+   "strong": "Vehicles, structures, holding a line",
+   "weak": "Aircraft, anything that gets inside its minimum range, set-up time",
+   "counter": "Aircraft, raiders, flanking",
+   "look": "Squat heavy siege tank on wide tracks, one very long barrel on a massive cast mantlet, four hydraulic spade legs folded at the hull sides ready to plant, heat vents and radiator fins glowing orange along the hull and barrel jacket, thick riveted slab armour, olive-drab and gunmetal, orange team-colour stripes."
+  },
+  {
+   "slug": "static",
+   "name": "Static",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 585,
+   "role": "Electronic warfare tank",
+   "concept": "Tracked tank with no gun that spots stealthed units.",
+   "abilities": [
+    "Detects stealthed units",
+    "Faraday field: own vehicles within 150 take no new hack, EMP or paralysis; own vehicles and structures within 150 cannot be Overridden or Tapped"
+   ],
+   "strong": "Stealth units",
+   "weak": "Everything in combat; no weapon",
+   "counter": "Any combat unit",
+   "look": "Tracked tank with no gun, a turret carrying a cluster of antennas and two flat emitter panels, visible electrical arcing between prongs, olive and gunmetal, orange team-colour stripe."
+  },
+  {
+   "slug": "flint",
+   "name": "Flint",
+   "kind": "Aircraft",
+   "at": "Airstrip",
+   "cost": 805,
+   "role": "Strike jet",
+   "concept": "Cheap fast jet that fires thermite salvo racks into an area, then returns to rearm.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Rearms at the Airstrip",
+    "Rough field: out of ammo with no Airstrip within 1500, it lands in the open within 200 toward its HQ and rearms at a quarter of the speed",
+    "Aircraft Plating upgrade"
+   ],
+   "strong": "Groups, infantry, light vehicles",
+   "weak": "Anti-air",
+   "counter": "Any anti-air",
+   "look": "Rugged twin-engine strike jet with high wings, bubble canopy, salvo racks under each wing glowing hot at the tubes, twin tail fins, olive-grey camouflage with hazard markings, orange team-colour fin tips."
+  },
+  {
+   "slug": "cinder",
+   "name": "Cinder",
+   "kind": "Aircraft",
+   "at": "Airstrip",
+   "cost": 1350,
+   "role": "Fire bomber",
+   "concept": "A bomber that lays a strip of burning ground. Draw a line and it flies it, dropping fire bombs along it; each leaves a fire that burns the enemies standing in it for 8 seconds. Only the Firestorm general fields it.",
+   "abilities": [
+    "Line run: draw a line up to 600 long and it flies it at attack speed, dropping twenty fire bombs evenly along it, each leaving burning ground that burns enemies in it for 8 seconds; it takes no orders until the end of the line, then goes home to reload",
+    "One fire bomb per sortie",
+    "Rearms at the Airstrip",
+    "Aircraft Plating upgrade"
+   ],
+   "strong": "Columns on a road, harvesters, supply routes, infantry in the open",
+   "weak": "Anti-air, anything that moves out of the fire",
+   "counter": "Any anti-air",
+   "look": "Broad dark delta bomber with a belly sprayer rail and fuel tanks under the wings, scorched exhaust streaks, olive-grey with hazard markings, orange team-colour fin tips."
+  },
+  {
+   "slug": "bison",
+   "name": "Bison",
+   "kind": "Aircraft",
+   "at": "Airstrip",
+   "cost": 1035,
+   "role": "Heavy transport gunship",
+   "concept": "Big twin-rotor heavy-lift helicopter that carries one light vehicle.",
+   "abilities": [
+    "Carries one light vehicle (Hark or Static)",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it"
+   ],
+   "strong": "Mobility, flexible support",
+   "weak": "Anti-air",
+   "counter": "Interceptor, Lumen",
+   "look": "Large heavy-lift helicopter with two coaxial rotors on top, bulky armoured fuselage, open side door, a mounting ring on the roof, landing skids, olive-drab and gunmetal, orange team-colour stripe on the tail."
+  },
+  {
+   "slug": "forge-crawler",
+   "name": "Forge Crawler",
+   "kind": "Vehicle",
+   "at": "Assembly Plant",
+   "cost": 1620,
+   "role": "The Host: mobile forge",
+   "concept": "Huge tracked forge that follows the army and keeps its machines fighting: welding arms repair every vehicle near it. It is also a factory: it builds Rams and Breakers in the field, moving or standing. Only The Host can build it.",
+   "abilities": [
+    "Only The Host can build it",
+    "Repairs nearby vehicles and infantry",
+    "Builds Rams and Breakers in the field, moving or standing"
+   ],
+   "strong": "Long pushes (keeps tanks alive)",
+   "weak": "Aircraft, artillery",
+   "counter": "Kill it first",
+   "look": "Wide, low tracked chassis carrying a boxy forge hall with two smokestacks, glowing orange furnace doors, crane and welding arms folded on top, riveted dark steel, team-colour banners."
+  }
+ ],
+ "structures": [
+  {
+   "slug": "command-bunker",
+   "name": "Command Bunker",
+   "cost": 2200,
+   "role": "Headquarters",
+   "concept": "Builds Riggers and launches most special powers.",
+   "abilities": [
+    "Builds Rigger",
+    "Provides radar",
+    "Hosts special powers",
+    "Holds up to 15 hackers"
+   ],
+   "look": "Massive low reinforced-concrete command bunker with sloped walls, a tall radio and radar mast, armoured doors, sandbag walls, yellow floodlights, orange team-colour banners."
+  },
+  {
+   "slug": "fusion-furnace",
+   "name": "Fusion Furnace",
+   "cost": 900,
+   "role": "Power",
+   "concept": "Big, cheap power. Can be overcharged for extra power but explodes violently when destroyed.",
+   "abilities": [
+    "Provides power",
+    "Overdrive (toggle, needs the Overdrive upgrade): pays 16 a second and adds 5 heat a second; at the heat cap it burns itself and the Kiln structures next to it; at most 3 on at once",
+    "Explodes when destroyed: 300 damage to every enemy within 60; your own side takes nothing"
+   ],
+   "look": "Industrial fusion plant with two squat cooling towers venting steam, a central reactor block glowing white-yellow through grilles, pipes and gantries, concrete and olive steel, hazard stripes."
+  },
+  {
+   "slug": "drill-yard",
+   "name": "Drill Yard",
+   "cost": 450,
+   "role": "Infantry production",
+   "concept": "Trains Kiln infantry.",
+   "abilities": [
+    "Trains infantry",
+    "Packs back into a Hive in 6 seconds (only a Yard made by unpacking a Hive)"
+   ],
+   "look": "Fortified barracks block with a parade yard fenced by concrete barriers, watchtower with a searchlight, olive steel roof, orange team-colour banners."
+  },
+  {
+   "slug": "assembly-plant",
+   "name": "Assembly Plant",
+   "cost": 1650,
+   "role": "Vehicle production",
+   "concept": "Mass-produces vehicles.",
+   "abilities": [
+    "Builds vehicles",
+    "Rail Rotors upgrade"
+   ],
+   "look": "Huge industrial factory hall with a sawtooth roof, tall smokestacks, an open bay with a tank on an assembly line, overhead cranes, hazard stripes, orange team-colour signage panels without words."
+  },
+  {
+   "slug": "airstrip",
+   "name": "Airstrip",
+   "cost": 1100,
+   "role": "Aircraft production and rearming",
+   "concept": "Builds aircraft and rearms up to four at a time; holds ten aircraft, the rest wait their turn.",
+   "abilities": [
+    "Builds aircraft",
+    "Rearms Flints",
+    "Aircraft Plating upgrade"
+   ],
+   "look": "Short concrete runway with blast walls, a hangar with a curved roof, a parked jet, a small control tower, fuel tanks, olive and concrete."
+  },
+  {
+   "slug": "supply-yard",
+   "name": "Supply Yard",
+   "cost": 1300,
+   "role": "Economy",
+   "concept": "Receives supplies from Haulers; builds Haulers.",
+   "abilities": [
+    "Builds Hauler",
+    "Supply drop-off"
+   ],
+   "look": "Fenced depot with loading docks, a gantry crane over stacked containers, a Hauler truck backing in, olive steel sheds, hazard stripes."
+  },
+  {
+   "slug": "data-center",
+   "name": "Forge Works",
+   "cost": 2100,
+   "role": "Heat research",
+   "concept": "Heavy foundry that researches the Kiln's heat upgrades and is the gate to its superweapon.",
+   "abilities": [
+    "Coolant, Heat Sinks and Overdrive upgrades"
+   ],
+   "look": "Windowless concrete foundry building with banks of cooling fans on the roof, a cluster of heat exchangers and radiator stacks, cable trunks, yellow status lights."
+  },
+  {
+   "slug": "blockhouse",
+   "name": "Blockhouse",
+   "cost": 750,
+   "role": "Casemate defence",
+   "concept": "Concrete casemate with an anti-vehicle gun that also holds 5 infantry.",
+   "abilities": [
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Anti-vehicle gun",
+    "Garrison 5 infantry",
+    "Cool defences (Ironclad general): takes no damage from its own heat and burns no unit beside it; scorches every enemy within 60 for 20 damage a second"
+   ],
+   "look": "Low square reinforced-concrete blockhouse with firing slits on every side, sandbags, a small steel hatch, hazard stripes."
+  },
+  {
+   "slug": "rotary-turret",
+   "name": "Rotary Turret",
+   "cost": 950,
+   "role": "Base defence (infantry and air)",
+   "concept": "Rotary-gun emplacement that hits ground and air, running hotter and hitting harder the longer it fires.",
+   "abilities": [
+    "Hits ground and air",
+    "Uses 1 power; offline in a brown-out",
+    "Heat: every shot adds heat; hotter fire hits up to 30% harder; at the cap it burns itself and the Kiln units near it",
+    "Cool defences (Ironclad general): as the Blockhouse's: no damage from its own heat, and a scorch on every enemy within 60"
+   ],
+   "look": "Armoured turret on a concrete emplacement with a six-barrel rotary railgun with yellow coil rings, ammunition boxes, olive steel."
+  },
+  {
+   "slug": "fusion-silo",
+   "name": "Fusion Silo",
+   "cost": 5600,
+   "role": "Superweapon",
+   "concept": "Bores a charge along a drawn line under the ground that collapses every enemy structure it passes under (your own and allied structures are spared) and takes a fifth of the health of every unit in its path.",
+   "abilities": [
+    "Deep Bore: a drawn line; a charge bores under the ground along it, collapses the structures it passes under and takes a fifth of the health of every unit in its path"
+   ],
+   "look": "Huge armoured missile silo with massive split blast doors partly open, the white-hot glowing nose of a missile visible inside, gantry and steam vents, radiation markings without words."
+  }
+ ],
+ "upgrades": [
+  [
+   "Base Stealth",
+   "Command Bunker",
+   "Enemies see the ground round it as a blur and cannot target what is inside until one of their units comes near. Lost with the building"
+  ],
+  [
+   "Coolant",
+   "Forge Works",
+   "Overheated Kiln units take half the damage from their own heat, and an Overdriven furnace gains half the heat"
+  ],
+  [
+   "Heat Sinks",
+   "Forge Works",
+   "Kiln units can hold 25% more heat before they overheat"
+  ],
+  [
+   "Overdrive",
+   "Forge Works",
+   "Unlocks the Overdrive toggle on the Fusion Furnace: while on it pays 16 a second and adds 5 heat a second, up to 3 furnaces at once. Coolant halves the heat it adds"
+  ],
+  [
+   "Claim Crews",
+   "Drill Yard",
+   "Claims by Levies take half the time"
+  ],
+  [
+   "Aircraft Plating",
+   "Airstrip",
+   "Flints gain 70 health, Bisons 134 and Cinders 60"
+  ],
+  [
+   "Rail Rotors",
+   "Assembly Plant",
+   "Rotary guns and Thresher flak do 25% more damage"
+  ],
+  [
+   "Wire Uplink",
+   "Command Bunker",
+   "Unlocks the Wire Hack: hackers inside the headquarters hack one enemy. Bought once; the hack is ready as soon as it completes"
+  ],
+  [
+   "Air Gap I",
+   "Command Bunker",
+   "Hacks against you last 25% shorter (firewall)"
+  ],
+  [
+   "Air Gap II",
+   "Command Bunker",
+   "Second step of the Air Gap button: hacks against you last another 25% shorter"
+  ]
+ ],
+ "powers": [
+  [
+   "Deep Bore",
+   "A line under the ground: the charge drills in, then collapses every enemy structure it passes under (2,500 damage each; your own and allied structures are spared). Every ground unit in its path, yours included, loses a fifth of its maximum health, once. Units inside buildings and aircraft in the air are spared. Its trail is visible. Recharge 5 minutes"
+  ],
+  [
+   "Wire Hack",
+   "Hackers inside the headquarters (1 s each, up to 15 s) hack one enemy: a type of their buildings goes dark, or a share of their cash is taken. Cooldown 3 minutes"
+  ],
+  [
+   "Coolant Burst",
+   "Kiln units within 150 of a point drop to zero heat. Cooldown 2 minutes"
+  ],
+  [
+   "Stoke",
+   "Kiln units within 150 of a point jump to just below the heat cap. Cooldown 2 minutes"
+  ],
+  [
+   "Conscription",
+   "Two Levy batches at once (four Levies) beside one of your Drill Yards or Hives. Cooldown 2 minutes"
+  ],
+  [
+   "Smoke Line",
+   "A line up to 600 long of smoke, 60 wide, for 25 seconds: nothing inside it can be seen or targeted from outside, and units inside still see out. Cooldown 90 seconds"
+  ],
+  [
+   "Firebreak",
+   "Firestorm capstone. Draw a line up to 600 long: a wall of fire is laid along it, one segment every 40, and burns every enemy that crosses it for 30 seconds. Cooldown 5 minutes"
+  ],
+  [
+   "Unbroken",
+   "Ironclad capstone. For 20 seconds none of your vehicles can drop below 1 health: nothing that hits them kills them, not even their own overheating or damage that armour does not reduce. When it ends the next hit takes them as usual. Cooldown 5 minutes"
+  ],
+  [
+   "Total Mobilisation",
+   "Host capstone. For 45 seconds every one of your Drill Yards, Hives and Forge Crawlers makes a free batch of Levies at its exit every Levy build time, outside its queue. Cooldown 5 minutes"
+  ]
+ ],
+ "promotions": {},
+ "support": [
+  {
+   "slug": "kiln-wall",
+   "name": "Kiln Wall",
+   "kind": "Structure",
+   "from": "Rigger",
+   "role": "Wall segment",
+   "look": "A straight segment of thick reinforced-concrete wall with steel buttresses and hazard stripes on a footing."
+  }
+ ]
+}

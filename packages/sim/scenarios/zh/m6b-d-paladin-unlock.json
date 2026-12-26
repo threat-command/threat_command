@@ -1,0 +1,154 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-d-paladin-unlock",
+  "description": "A real America War Factory builds the Paladin (AmericaTankPaladin: BuildCost 1,100, Prerequisites AmericaWarFactory and SCIENCE_PaladinTank) only once the science is owned. INDEPENDENT BASIS (ProductionPrerequisite, Player::canBuild; INI Prerequisites): at tick 5 the order to train a Paladin is refused `prerequisites` (no science: nothing queued); the science (rank 1, cost 1, the one point America starts with) is bought at tick 8; the same order at tick 15 is accepted: the Paladin is queued and starts building at once (`productionQueued`, `productionStarted`, once each).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "cc",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.AmericaTankPaladin"
+    },
+    {
+      "tick": 8,
+      "player": "usa",
+      "type": "purchaseScience",
+      "science": "zh.SCIENCE_PaladinTank"
+    },
+    {
+      "tick": 15,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.AmericaTankPaladin"
+    }
+  ],
+  "run": {
+    "maxTicks": 60
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "commandType": "train",
+        "reason": "prerequisites",
+        "tick": 5
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "where": {
+        "ref": "zh.AmericaTankPaladin",
+        "tick": 6
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "where": {
+        "ref": "zh.AmericaTankPaladin"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "where": {
+        "ref": "zh.AmericaTankPaladin",
+        "tick": 15
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "productionStarted",
+      "where": {
+        "ref": "zh.AmericaTankPaladin",
+        "tick": 15
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.SCIENCE_PaladinTank",
+      "owns": true,
+      "atTick": 9
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {},
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "50f0c4cd",
+      "7a23761b"
+    ]
+  }
+}

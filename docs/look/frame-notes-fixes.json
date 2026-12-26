@@ -1,0 +1,20 @@
+{
+  "f01-desert-afternoon": "The Hard-AI game on Tournament Desert at tick 3,600 (revealed for the capture): road, lit base, shadows under units and buildings. No Zero Hour reference frame exists to compare with, so differences are the ones known from the code: shadows are capped at the 36 nearest casters, and the map edge shows as a dark vignette.",
+  "f02-crusaders-firing": "Three Crusaders firing at a Gattling Cannon: muzzle flash, the flash's light on the ground, tread marks behind each tank, shells in flight. Known gaps: no dust at the tracks, and the impact at the target is off screen in this view.",
+  "f03-war-factory-burning": "A War Factory at 7 percent health: smoke column and fire at its bones, a scorch on the ground. Known gap: BoneFXDamage and the structure-collapse FX are not ported (TASKS.md), so the fire on the roof is sparser than the original's.",
+  "f04-tank-death": "A Battle Master 14 ticks after it dies: the blast's light on the ground (no coloured disc now), debris. The scorch mark appears under the wreck a little later and is soft-edged. Known gap: no second smoke plume.",
+  "f05-night-city": "Tournament City at night: ground and roads are both dark blue now (roads take the terrain's baked light, as EA's road buffer does). Known gaps: the night moon (TSMoonLarg) is imported and not drawn.",
+  "f06-snow-bitter-winter": "Bitter Winter with snow flakes and the snow variants of the models. No reference to compare: flake density and size follow Weather.ini but have not been checked against the original.",
+  "f07-lake-water": "Tournament Lake: the water layer with the sparkle highlights, rocks standing in it. Known gap: the TWAlphaEdge river edges are imported and not drawn (TASKS.md).",
+  "f08-road-junctions": "Top view over a Y and a four-way on Tournament Desert: junction geometry without double blending, roads lit like the ground. No reference to compare against.",
+  "f09-nuke-peak": "A neutron blast near its peak: flash, ring of dust, smoke. The dark band across the lower blast is gone: it was the light pulse's disc cut by the relief. No reference to compare against; the blast's size and height are as the FX list says but unchecked against the original.",
+  "f10-particle-cannon": "The uplink's shot with its power ready (tick 8052): the charge bar over the target. The beam is NOT drawn: it is a LaserUpdate system that is not ported (TASKS.md). This is the largest known difference in the set.",
+  "f11-emp-anthrax": "The EMP pulse (blue sphere, lightning) and a toxin field beside it. The anthrax bomb's own template is not in the ruleset, so the field is spawned directly (PoisonFieldMedium) rather than by the bomb.",
+  "f12-tank-truck-moving": "A Crusader and a Humvee driving: tread marks, the bell tower and the building lit and shaded normally (the purple cast and the see-through tower base are gone: the shadow map renders, pulses are ground light). Known gap: no dust kicked up by wheels and tracks.",
+  "f13-control-bars-usa": "The USA control bar over the live map with a Dozer selected: build buttons, power meter, side buttons. The radar is black because the map is not revealed. The first capture's blank 3D view did not reproduce.",
+  "f13-control-bars-china": "The China control bar with a Dozer selected: the red scheme, buttons and cameo art are the original's. Radar black as in the USA frame.",
+  "f13-control-bars-gla": "The GLA control bar with a Worker selected, including the FAKE building button. Radar black as in the USA frame.",
+  "f14-main-menu": "The shell main menu: Solo Play, Multiplayer, Load, Options, Credits, Exit. No reference to compare against.",
+  "f15-skirmish-setup": "Skirmish setup: game options, starting cash, career stats. No reference to compare against.",
+  "f16-score-screen": "The score screen after a win forced for the capture, so the numbers are not a real game's. The layout and images are the original's schemes. Known gap: the end screen is not delayed 6 seconds after the end as in the original (TASKS.md)."
+}

@@ -1,0 +1,54 @@
+/* Keep the return action above one scroll area, even when every recording has expired. */
+.sh-profile .sh-replays__panel {
+  width: min(calc(100% - 24px), max(1140px, calc(var(--sh-u) * 1420)));
+  container-type: inline-size;
+}
+.sh-profile :is(.sh-kicker, .sh-label, .sh-tag, .sh-back) { font-size: var(--ed-fs-sm); }
+.sh-profile__body {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr); align-items: start;
+  gap: var(--rp-pad); overflow-y: auto; min-height: 0; overscroll-behavior: contain;
+}
+.sh-profile__body:focus-visible { outline-offset: -2px; }
+.sh-profile h2 {
+  font-size: var(--ed-fs-xl); font-stretch: var(--sh-stretch-display); font-weight: 800;
+  line-height: 1.2; text-transform: uppercase; margin-bottom: var(--rp-gap);
+}
+.sh-profile__totals, .sh-profile__history {
+  background: var(--sh-well); border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius);
+}
+.sh-profile__totals { width: 100%; border-spacing: 0; text-align: right; }
+.sh-profile__totals :is(th, td) { padding: 0.4em 0.7em; }
+.sh-profile__totals th:first-child { text-align: left; }
+.sh-profile__totals thead th { padding-block: 0.8em; letter-spacing: 0.08em; }
+.sh-profile__totals tbody tr:first-child > * { background: var(--ed-panel-2); border-top: 1px solid var(--ed-line); font-weight: 700; }
+.sh-profile__totals tbody tr + tr > * { font-weight: 450; color: var(--ed-ink-2); }
+.sh-profile__totals tbody tr + tr th { padding-left: 2.3em; }
+.sh-profile__faction { display: flex; gap: 0.45em; align-items: center; color: var(--ed-ink); }
+.sh-profile__faction .sh-emblem { color: var(--faction); width: 1.15em; height: 1.15em; }
+.sh-profile__history li + li { border-top: 1px solid var(--ed-line); }
+.sh-profile .sh-profile__match {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.12fr) minmax(0, 1fr) 5.4em 4.4em 6em;
+  padding: 0.9em 1em; gap: 0.65em; overflow-wrap: anywhere; font-size: inherit;
+}
+.sh-profile div.sh-profile__match { cursor: default; background: transparent; }
+.sh-profile__side, .sh-profile__ai, .sh-profile__missing { color: var(--ed-ink-2); font-size: var(--ed-fs); }
+.sh-profile__side { display: grid; gap: 2px; }
+.sh-profile__side .sh-profile__faction { font-weight: 650; font-size: var(--ed-fs-md); }
+.sh-profile__missing { text-align: right; line-height: 1.25; }
+.sh-profile .sh-record__length { white-space: nowrap; }
+@container (max-width: 70em) {
+  .sh-profile__body { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 52em) {
+  .sh-profile .sh-profile__match { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35em 0.7em; padding: 0.85em; }
+  .sh-profile .sh-record__match, .sh-profile__side, .sh-profile__ai { grid-column: 1; }
+  .sh-profile .sh-tag { grid-area: 1 / 2; justify-self: end; }
+  .sh-profile .sh-record__length { grid-area: 2 / 2; text-align: right; }
+  .sh-profile .sh-record__watch, .sh-profile__missing { grid-area: 3 / 2; }
+  .sh-profile__missing { max-width: 6em; }
+  .sh-profile__totals :is(th, td) { padding-inline: 0.55em; }
+}
+@media (max-width: 480px), (max-height: 480px) {
+  .sh-profile .sh-replays__panel { padding: 12px; }
+  .sh-profile__body:not([hidden]) { min-height: 100px; }
+}

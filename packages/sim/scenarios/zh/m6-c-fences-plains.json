@@ -1,0 +1,343 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "zh.m6-c-fences-plains",
+  "description": "Tournament Plains carries 164 fence objects (read off its map file: zh.ChainLinkFence05 x 88, zh.PicketFence02 x 48, zh.PicketFence01 x 20, zh.ChainLinkFenceNoTrespassing x 2, zh.BrickWall04 x 2, zh.StatueAngel x 4). The skirmish setup spawns them with the map's other objects (the importer's `fence` config reaches the world), so the three big kinds exist as exactly those counts after one tick, and the stock Normal AI of both sides builds its opening across the map's fence lines (a power plant chosen on the first ticks, a supply centre, barracks and war factory by tick 3,000) without a refused placement. Fences as path obstacles are proved on the flat map by m6-c-fences (a Battlemaster routed round a stock brick wall); the 3,000-tick game here is the stock-map half. Milestone 6b integration (gen.rules/4 pack, every M6b module live, intrinsic sciences granted by the kernel): the skirmish AI of this scenario now also buys sciences from its skill set, fires the powers it has, garrisons and captures, and the live modules (garrisons, stealth, ejected pilots, point defence) change the exact event counts and the final hash; every expectation of this file held unchanged on the v4 pack (the verdict, the end tick bounds and the counts), so only the recorded hashes were re-recorded, once.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 7,
+  "map": {
+    "stockMap": "zh.tournament-plains"
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [],
+  "skirmish": {
+    "map": "zh.tournament-plains",
+    "spawnMapObjects": true,
+    "players": [
+      {
+        "id": "usa",
+        "faction": "zh.FactionAmerica",
+        "start": 1,
+        "ai": {
+          "difficulty": "normal"
+        }
+      },
+      {
+        "id": "china",
+        "faction": "zh.FactionChina",
+        "start": 2,
+        "ai": {
+          "difficulty": "normal"
+        }
+      }
+    ]
+  },
+  "roster": "content/rosters/zh-core-m6.json",
+  "commands": [],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.ChainLinkFence05"
+      },
+      "count": 88
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.PicketFence02"
+      },
+      "count": 48
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.PicketFence01"
+      },
+      "count": 20
+    },
+    {
+      "check": "aiEvent",
+      "player": "usa",
+      "type": "aiBuildChosen",
+      "where": {
+        "template": "zh.AmericaPowerPlant"
+      },
+      "nth": 1,
+      "minTick": 2,
+      "maxTick": 10
+    },
+    {
+      "check": "aiEvent",
+      "player": "china",
+      "type": "aiBuildChosen",
+      "where": {
+        "template": "zh.ChinaPowerPlant"
+      },
+      "nth": 1,
+      "minTick": 2,
+      "maxTick": 10
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaBarracks",
+      "complete": true,
+      "atTick": 3000,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "check": "templateCount",
+      "owner": "china",
+      "template": "zh.ChinaBarracks",
+      "complete": true,
+      "atTick": 3000,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "commandType": "build"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "max": 8
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "1642ac48",
+      "1925a989",
+      "8a26b3e8",
+      "30d70ef9",
+      "71cd49c5",
+      "8c7f06af",
+      "c28f6db7",
+      "4ee3678a",
+      "de98c361",
+      "4512d90a",
+      "c46a4011",
+      "ca2fea2f",
+      "066ffb71",
+      "fac6f1f4",
+      "0002bfcb",
+      "6a48a503",
+      "d21914ff",
+      "6310c0c4",
+      "9f7e82cd",
+      "41d17a68",
+      "6dd0ca8f",
+      "af080dd9",
+      "e072b3e4",
+      "36306eb7",
+      "03240a49",
+      "a03a0c31",
+      "05cca037",
+      "ccb5e935",
+      "c2cea9d0",
+      "d4ca958d",
+      "9b6cafba",
+      "5470a43b",
+      "38218ae3",
+      "8545f4d7",
+      "0f01a9df",
+      "57633f3a",
+      "859f606b",
+      "6e57df72",
+      "3caf9f33",
+      "0414225b",
+      "25c28c2e",
+      "45c17950",
+      "88a84f7b",
+      "aff15d32",
+      "e94d0c48",
+      "8fe75812",
+      "479265e6",
+      "6f9f6c7e",
+      "21302b46",
+      "9b99ec7c",
+      "e4f91366",
+      "bdf3ba3c",
+      "5607510f",
+      "18dcff92",
+      "02cc3b56",
+      "57fa7df9",
+      "8c0b7b73",
+      "bc711388",
+      "b119b5ae",
+      "323a1c2f",
+      "b957fa82",
+      "475d8a7b",
+      "6ad199c2",
+      "615d3132",
+      "772cb1ff",
+      "c62f1f0a",
+      "b17646c5",
+      "5915f926",
+      "c06b7a76",
+      "a20a1060",
+      "eb020ad3",
+      "1fa388d6",
+      "94afe8d3",
+      "239a46ac",
+      "8e831de2",
+      "ff6e6093",
+      "090ddbe5",
+      "926b3289",
+      "a9326827",
+      "8750cf66",
+      "077b4b3d",
+      "90559b76",
+      "96c5bde4",
+      "3aab4785",
+      "7d362436",
+      "47e02b9e",
+      "b7468bad",
+      "d80d389b",
+      "5cb897b1",
+      "8f935b48",
+      "20f82b41",
+      "ede8b22f",
+      "8c09a1c0",
+      "99070041",
+      "b54c513d",
+      "b89aef3a",
+      "7830f024",
+      "4fe842c9",
+      "cb2f4ba3",
+      "0492b661"
+    ],
+    "controllers": [
+      "921f3aac",
+      "aa038477",
+      "dc2b9667",
+      "3bb1b297",
+      "bfa62921",
+      "625d9a5b",
+      "d761599d",
+      "d0c1bfc7",
+      "61676274",
+      "fc4b8182",
+      "a6ea2c00",
+      "1956c653",
+      "2d7b6446",
+      "09beddd0",
+      "b124825d",
+      "0ab27f36",
+      "48a00c43",
+      "5ae90909",
+      "18e8b023",
+      "d192d6b1",
+      "f8834432",
+      "0b3e1304",
+      "503f87f5",
+      "8398cfe1",
+      "502e8b10",
+      "81de9edd",
+      "ffff0332",
+      "dde89326",
+      "9ea84b49",
+      "5213189d",
+      "955187c0",
+      "821e46f4",
+      "afca09ea",
+      "18a83f94",
+      "dfaf5831",
+      "010dd062",
+      "777bf608",
+      "30bb6885",
+      "f554f147",
+      "91f06012",
+      "534f2c2b",
+      "51a9afe4",
+      "6b87fa0b",
+      "fc2d748f",
+      "c8fc875f",
+      "caf6f33f",
+      "dbd0c546",
+      "2db3c29e",
+      "412b5fee",
+      "7a19e3a9",
+      "1a9abc1a",
+      "88b0ec5e",
+      "f55293b9",
+      "6a3f0d79",
+      "6c70cc27",
+      "e3ce7e3d",
+      "e9f0812c",
+      "f9d9e939",
+      "a731e5b1",
+      "2fef6b26",
+      "24ec4a9c",
+      "45d74947",
+      "252e5512",
+      "618f9a1f",
+      "b09d8083",
+      "61124fab",
+      "cf1d274a",
+      "75f51e4d",
+      "51136123",
+      "f275f79f",
+      "695d58df",
+      "4d35275f",
+      "1788e31f",
+      "55d93508",
+      "30e9227b",
+      "9a4fe252",
+      "b2e738df",
+      "ba4443c3",
+      "60501897",
+      "6da024f3",
+      "62231b3c",
+      "3d288454",
+      "7652c68f",
+      "16e955a1",
+      "d93e1a6d",
+      "16e62a71",
+      "c8d850bf",
+      "2c487535",
+      "c88a0268",
+      "26e4bb77",
+      "e9f4d46b",
+      "8df53e4f",
+      "7c41d626",
+      "3f45b5f1",
+      "a5413f5b",
+      "172b4f87",
+      "014b1e32",
+      "83ee9423",
+      "18ded88e",
+      "a9a99d2f"
+    ]
+  }
+}

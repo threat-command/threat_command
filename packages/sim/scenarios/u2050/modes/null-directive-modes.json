@@ -1,0 +1,226 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.modes.null-directive",
+  "description": "P5 skirmish modes (docs/plans/2050-originality.md section 15): a player starts the match owning its mode's upgrade, and the faction data hangs bonuses on it. Player a is Aggressive, b Defensive, c and d have no mode (the sim grants nothing a setup does not name). At tick 1 each owns exactly its own upgrade. Defensive gives the Sentinel the Lattice Protocol (shared damage and more armour, proved by u2050.modes.null-directive-lattice) and no extra health: b's Sentinel stands at 650 like every other player's. Aggressive gives a unit (the Herald, u2050.modes.null-directive-herald-prerequisite) and no bonus, so a's Sentinel is a plain one. Each Sentinel is far from every other object, and each player has a Reactor (a Sentinel needs power), so nothing fights.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_ModeAggressive"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_ModeDefensive"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "d",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sa",
+      "template": "u2050.Sentinel",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sentinel",
+      "owner": "b",
+      "pos": [
+        1100,
+        100
+      ]
+    },
+    {
+      "ref": "sc",
+      "template": "u2050.Sentinel",
+      "owner": "c",
+      "pos": [
+        2100,
+        100
+      ]
+    },
+    {
+      "ref": "sd",
+      "template": "u2050.Sentinel",
+      "owner": "d",
+      "pos": [
+        3100,
+        100
+      ]
+    },
+    {
+      "ref": "ra",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        1100
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    },
+    {
+      "ref": "rc",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        2100,
+        1100
+      ]
+    },
+    {
+      "ref": "rd",
+      "template": "u2050.Reactor",
+      "owner": "d",
+      "pos": [
+        3100,
+        1100
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 30
+  },
+  "expect": [
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_ModeAggressive",
+      "atTick": 1
+    },
+    {
+      "check": "upgrade",
+      "player": "a",
+      "upgrade": "u2050.Upgrade_ModeDefensive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_ModeDefensive",
+      "atTick": 1
+    },
+    {
+      "check": "upgrade",
+      "player": "b",
+      "upgrade": "u2050.Upgrade_ModeAggressive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "c",
+      "upgrade": "u2050.Upgrade_ModeAggressive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "c",
+      "upgrade": "u2050.Upgrade_ModeDefensive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "d",
+      "upgrade": "u2050.Upgrade_ModeAggressive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "upgrade",
+      "player": "d",
+      "upgrade": "u2050.Upgrade_ModeDefensive",
+      "atTick": 1,
+      "owns": false
+    },
+    {
+      "check": "health",
+      "ref": "sa",
+      "min": 649.99,
+      "max": 650.01
+    },
+    {
+      "check": "health",
+      "ref": "sb",
+      "min": 649.99,
+      "max": 650.01
+    },
+    {
+      "check": "health",
+      "ref": "sc",
+      "min": 649.99,
+      "max": 650.01
+    },
+    {
+      "check": "health",
+      "ref": "sd",
+      "min": 649.99,
+      "max": 650.01
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "07db5a6b"
+    ]
+  }
+}

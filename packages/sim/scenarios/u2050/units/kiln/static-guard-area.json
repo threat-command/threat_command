@@ -1,0 +1,112 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.kiln.static-guard-area",
+  "description": "The Static carries the canAttack kind but no weapon (a jammer / a Faraday field), so it had no command set and an empty control bar: the Guard Area order is only taken by units whose bar carries the button, so it stood where it was. It now has the shared military set (Guard, Guard Area): ordered to guard a circle at (600,600) from 300 away it walks there. Fails (stays at 300,600) when its command set is null.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "u",
+      "template": "u2050.Static",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "u"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "u",
+      "near": [
+        600,
+        600
+      ],
+      "within": 140
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c31b0726",
+      "9d1028e0",
+      "4d287103",
+      "7b8b5411",
+      "875d97fa",
+      "33278046",
+      "8e6b60ff",
+      "0314d2cf",
+      "9c58bf96",
+      "22b0f08d",
+      "a7c6b17e",
+      "7fdd2a74",
+      "0d40a200",
+      "11563936",
+      "fd6d376e",
+      "59982f30",
+      "d21b383c",
+      "b99d4acb",
+      "38d97b7f",
+      "033a091e"
+    ]
+  }
+}

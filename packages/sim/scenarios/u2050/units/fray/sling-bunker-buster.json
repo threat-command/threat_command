@@ -1,0 +1,250 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.sling-bunker-buster",
+  "description": "Item 5 proof (the Sling's two shells): two Fray Slings fire at 300 away from tick 10 while the Fray holds no scrap. A Fray Tick dies at tick 5 and leaves a wreck of 100 scrap (object 7, a quarter of its cost); a Tinker is sent to take it at tick 100. Sling A (sa) fires at a Kiln Workshop (wk, 1000 health, a structure): its first shot (tick 30) finds no scrap and is the ordinary shell, free, 108 damage; with the 100 scrap in hand the shots of ticks 225 and 420 are bunker-busters, each taking 40 scrap and doing 270; the shot of tick 615 finds 20 and is the ordinary shell again. The Workshop ends at 244 (1000 - 108 - 270 - 270 - 108) and the Fray at 20 scrap. Sling B (sb) fires at a Kiln Anvil (an, 1010 health, a unit): all four of its shots are the ordinary shell (86.4 each against its armour) and take no scrap even with 100 in hand. Fails when the Sling cannot fire without scrap (nothing at tick 30), when the shell at a structure never becomes the buster, or when the buster is fired at a unit.",
+  "seed": 82,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sa",
+      "template": "u2050.Sling",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sb",
+      "template": "u2050.Sling",
+      "owner": "f",
+      "pos": [
+        800,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "wk",
+      "template": "u2050.Workshop",
+      "owner": "k",
+      "pos": [
+        300,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "k",
+      "pos": [
+        800,
+        650
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "t",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        560,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "tk",
+      "template": "u2050.Tinker",
+      "owner": "f",
+      "pos": [
+        520,
+        300
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "debug.kill",
+      "objects": [
+        "t"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "sa"
+      ],
+      "target": "wk"
+    },
+    {
+      "tick": 10,
+      "player": "f",
+      "type": "attackObject",
+      "objects": [
+        "sb"
+      ],
+      "target": "an"
+    },
+    {
+      "tick": 100,
+      "player": "f",
+      "type": "gatherScrap",
+      "objects": [
+        "tk"
+      ],
+      "target": "#7"
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sa",
+        "weapon": "u2050.Weapon_SlingMissile"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sa",
+        "weapon": "u2050.Weapon_SlingBunkerBuster"
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sb",
+        "weapon": "u2050.Weapon_SlingMissile"
+      },
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sb",
+        "weapon": "u2050.Weapon_SlingBunkerBuster"
+      },
+      "count": 0
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 0,
+      "atTick": 99
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 100,
+      "atTick": 224
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 60,
+      "atTick": 300
+    },
+    {
+      "check": "player",
+      "player": "f",
+      "field": "scrap",
+      "is": 20,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "wk",
+      "field": "health",
+      "min": 243.99,
+      "max": 244.01,
+      "atTick": 700
+    },
+    {
+      "check": "object",
+      "ref": "an",
+      "field": "health",
+      "min": 664.3,
+      "max": 664.5,
+      "atTick": 700
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a7aed95f",
+      "ef140c33",
+      "7f2fd37e",
+      "f289cc60",
+      "1907a2e3",
+      "cdaa6f27",
+      "585adab2",
+      "3b586103",
+      "434fe0c1",
+      "871316fb",
+      "9a5bbdff",
+      "100e19fb",
+      "10a16d37",
+      "3b3033b8",
+      "668e2a2e",
+      "97586a52",
+      "596a679a",
+      "72907aae",
+      "f3650ab9",
+      "b0c66205",
+      "1d3173f1",
+      "420a2fca",
+      "b88d1406"
+    ]
+  }
+}

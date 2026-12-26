@@ -1,0 +1,24 @@
+{
+  "comment": "Hand-computed from StructureCollapseUpdate.cpp:170-272, StructureToppleUpdate.cpp:210-314, CrushDie.cpp:48-146 and FireWeaponWhenDamagedBehavior.cpp:171-266 with the stock AsianBank / StanTallTower blocks (docs/components/civilian.md). No number comes from a sim run.",
+  "collapse": {
+    "minDelayTicks": 15,
+    "maxDelayTicks": 30,
+    "minBurstTicks": 8,
+    "maxBurstTicks": 24,
+    "sinkUpdates": 54,
+    "basis": "MinCollapseDelay 500 ms = 15 ticks, Max 1000 = 30, bursts 250..800 ms = 8..24 ticks (ceil of ms * 3 / 100). The sink: update k lowers the building by (k-1) a with a = 64 / 900 = 0.0711 (gravity * (1 - CollapseDamping 0)); height 100 is reached when a (k-1) k / 2 >= 100, i.e. k (k-1) >= 2812.5: k = 54 (54 * 53 = 2862; 53 * 52 = 2756)."
+  },
+  "topple": {
+    "minDelayTicks": 8,
+    "fallUpdates": 114,
+    "basis": "MinToppleDelay 250 ms = 8 ticks. integrity 0.75 and decay 1.0: v += 0.02 sin(a) 0.25, a += v from a = 0.001 reaches PI / 2 at the 115th update (hand-run recurrence); the module is done in that same update, so done minus the first toppling update is 114."
+  },
+  "crush": {
+    "cases": [
+      { "name": "front", "crusher": "east of the middle, nearer the front end (x + majorRadius / 2) than the middle", "expect": "front" },
+      { "name": "total", "crusher": "on the middle", "expect": "total" },
+      { "name": "frontAlreadyFlat", "crusher": "west, nearer the back end, front already flat", "expect": "total" }
+    ]
+  },
+  "spill": { "damage": 2.5, "delayTicks": 15, "basis": "SmallPoisonFieldWeaponUpgraded: primary 2.5, DelayBetweenShots 500 ms = 15 ticks (stock block)" }
+}

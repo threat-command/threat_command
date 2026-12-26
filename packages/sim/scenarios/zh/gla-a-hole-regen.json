@@ -1,0 +1,101 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-hole-regen",
+  "description": "HoleHealthRegen%PerSecond 0.5 on the stock GLAHoleBarracks (HoleMaxHealth 500): the hole heals 0.5 % of 500 = 2.5 a second. BASIS: an American Crusader shoots the hole after the Barracks dies (the idle tank takes the nearest enemy); it is destroyed when the hole has taken three shots; nothing else touches the hole, so over the next 300 ticks it gains 25 (10 s x 2.5).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "bar",
+      "template": "zh.GLABarracks",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "foeBase",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        900,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "bar"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "zh.GLAHoleBarracks",
+      "player": "gla",
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "c5c76dce",
+      "ce639f25",
+      "22417a49"
+    ]
+  }
+}

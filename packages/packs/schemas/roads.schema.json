@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.roads/0: road and bridge templates (maps pack)",
+  "type": "object",
+  "required": [
+    "schema",
+    "roads",
+    "bridges"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gen.roads/0"
+    },
+    "roads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "texture",
+          "width",
+          "widthInTexture"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "texture": {
+            "anyOf": [
+              {
+                "type": "string",
+                "x-pack-path": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "width": {
+            "type": "number"
+          },
+          "widthInTexture": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "bridges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scale",
+          "radarColor",
+          "models",
+          "minY",
+          "maxY",
+          "towers",
+          "scaffold",
+          "scaffoldSupport",
+          "transitionEffectsHeight",
+          "numFxPerType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scale": {
+            "type": "number"
+          },
+          "radarColor": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "models": {
+            "type": "object",
+            "required": [
+              "pristine",
+              "damaged",
+              "reallyDamaged",
+              "broken"
+            ],
+            "properties": {
+              "pristine": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "x-pack-path": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "damaged": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "x-pack-path": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reallyDamaged": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "x-pack-path": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "broken": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "x-pack-path": true
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "minY": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxY": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "towers": {
+            "type": "object",
+            "required": [
+              "fromLeft",
+              "fromRight",
+              "toLeft",
+              "toRight"
+            ],
+            "properties": {
+              "fromLeft": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fromRight": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "toLeft": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "toRight": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "scaffold": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scaffoldSupport": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transitionEffectsHeight": {
+            "type": "number"
+          },
+          "numFxPerType": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

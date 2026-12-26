@@ -1,0 +1,42 @@
+{
+  "about": "Healing vectors (docs/components/auto-heal.md, base-regenerate.md). Typed by hand from BaseRenerateUpdate.cpp (every 3 frames: 3 * maxHealth * rate / 30) and AutoHealBehavior.cpp, not recorded from the sim. Times are ticks (30 per second).",
+  "baseRegenAmount": [
+    { "maxHealth": 1000, "ratePerSecond": 0.003, "amount": 0.3 },
+    { "maxHealth": 600, "ratePerSecond": 0.003, "amount": 0.18 },
+    { "maxHealth": 250, "ratePerSecond": 0.003, "amount": 0.075 },
+    { "maxHealth": 1000, "ratePerSecond": 0.006, "amount": 0.6 },
+    { "maxHealth": 3000, "ratePerSecond": 0.01, "amount": 3 }
+  ],
+  "baseRegenTimeline": {
+    "building": "fx.C.Regen",
+    "maxHealth": 1000,
+    "damage": 100,
+    "delayTicks": 90,
+    "periodTicks": 3,
+    "healthJustBeforeFirstHeal": 900,
+    "healsAfterDelayPlus": [
+      { "ticks": 0, "heals": 1, "health": 900.3 },
+      { "ticks": 3, "heals": 2, "health": 900.6 },
+      { "ticks": 29, "heals": 10, "health": 903 },
+      { "ticks": 300, "heals": 101, "health": 930.3 }
+    ]
+  },
+  "selfHealTimeline": {
+    "template": "fx.C.SelfHealer",
+    "maxHealth": 500,
+    "damage": 100,
+    "startDelayTicks": 150,
+    "periodTicks": 30,
+    "amount": 10,
+    "healthAt": [
+      { "afterDamage": 149, "health": 400 },
+      { "afterDamage": 150, "health": 410 },
+      { "afterDamage": 179, "health": 410 },
+      { "afterDamage": 180, "health": 420 },
+      { "afterDamage": 300, "health": 460 },
+      { "afterDamage": 419, "health": 490 },
+      { "afterDamage": 420, "health": 500 },
+      { "afterDamage": 2000, "health": 500 }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "gen.game/0",
+  "id": "2050",
+  "label": "2050",
+  "namespace": "u2050",
+  "packs": { "rules": "u2050-rules", "maps": "u2050-maps", "skin": "u2050-argent-pilot" },
+  "layers": [{ "pack": "u2050-rules" }, { "pack": "u2050-argent-pilot" }],
+  "roster": "u2050-skirmish",
+  "ui": { "kind": "html", "fallback": "html" },
+  "camera": { "maxHeight": 500 },
+  "setup": {
+    "sides": [
+      { "key": "argent", "faction": "u2050.FactionArgent" },
+      { "key": "kiln", "faction": "u2050.FactionKiln" },
+      { "key": "fray", "faction": "u2050.FactionFray" },
+      { "key": "null-directive", "faction": "u2050.FactionNullDirective" }
+    ],
+    "maps": "pack",
+    "modes": [
+      { "key": "defensive", "label": "Defensive", "upgrade": "u2050.Upgrade_ModeDefensive" },
+      { "key": "aggressive", "label": "Aggressive", "upgrade": "u2050.Upgrade_ModeAggressive" }
+    ],
+    "generals": [
+      { "key": "skyward", "faction": "u2050.FactionArgent", "label": "Skyward", "upgrade": "u2050.Upgrade_GeneralSkyward" },
+      { "key": "hardlight", "faction": "u2050.FactionArgent", "label": "Hardlight", "upgrade": "u2050.Upgrade_GeneralHardlight" },
+      { "key": "netrunner", "faction": "u2050.FactionArgent", "label": "Netrunner", "upgrade": "u2050.Upgrade_GeneralNetrunner" },
+      { "key": "ironclad", "faction": "u2050.FactionKiln", "label": "Ironclad", "upgrade": "u2050.Upgrade_GeneralIronclad" },
+      { "key": "host", "faction": "u2050.FactionKiln", "label": "The Host", "upgrade": "u2050.Upgrade_GeneralHost" },
+      { "key": "firestorm", "faction": "u2050.FactionKiln", "label": "Firestorm", "upgrade": "u2050.Upgrade_GeneralFirestorm" },
+      { "key": "wreckers", "faction": "u2050.FactionFray", "label": "Wreckers", "upgrade": "u2050.Upgrade_GeneralWreckers" },
+      { "key": "ghost-cell", "faction": "u2050.FactionFray", "label": "Ghost Cell", "upgrade": "u2050.Upgrade_GeneralGhostCell" },
+      { "key": "sky-rats", "faction": "u2050.FactionFray", "label": "Sky Rats", "upgrade": "u2050.Upgrade_GeneralSkyRats" },
+      { "key": "swarm", "faction": "u2050.FactionNullDirective", "label": "Swarm", "upgrade": "u2050.Upgrade_GeneralSwarm" },
+      { "key": "colossus", "faction": "u2050.FactionNullDirective", "label": "Colossus", "upgrade": "u2050.Upgrade_GeneralColossus" },
+      { "key": "grid", "faction": "u2050.FactionNullDirective", "label": "Grid", "upgrade": "u2050.Upgrade_GeneralGrid" }
+    ]
+  }
+}

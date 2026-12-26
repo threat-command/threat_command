@@ -1,0 +1,378 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.swarm",
+  "description": "Swarm (N8): a Null Directive player with the Swarm general and one with none (Standard) each have a Core, a Reactor, a Fabricator, Escalation Protocol and $100,000, and each order a Stalker, a Ripper, a Writ, a Mandate and an Auger. Swarm is refused the Mandate and the Auger (two notInCommandSet) and Standard builds all five. One order of Stalkers gives Swarm two (Standard one) and one order of Rippers two (one), each at the one-unit price, and a Swarm Stalker draws 1 power where Standard's draws 2: at tick 100 each side draws 3 (Fabricator 1 and a pair at 1 each against a single Stalker at 2), at tick 200 each draws 4 (the Rippers join). A Writ costs 15 percent more for Swarm: $98,000 left against $100,000 less 150 + 125 + 1,725; Standard pays 1,500 and the Mandate 1,615 and the Auger 750 ($95,860 left). Fails when the Mandate or Auger can be built, when an order gives one unit, when a Stalker draws 2, or when the Writ costs the Standard price.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "c"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralSwarm",
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionNullDirective",
+      "money": 100000,
+      "enemies": [
+        "a"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_EscalationProtocol"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core_a",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "rea_a",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        780
+      ]
+    },
+    {
+      "ref": "fab_a",
+      "template": "u2050.Fabricator",
+      "owner": "a",
+      "pos": [
+        100,
+        660
+      ]
+    },
+    {
+      "ref": "core_c",
+      "template": "u2050.Core",
+      "owner": "c",
+      "pos": [
+        1500,
+        900
+      ]
+    },
+    {
+      "ref": "rea_c",
+      "template": "u2050.Reactor",
+      "owner": "c",
+      "pos": [
+        1500,
+        780
+      ]
+    },
+    {
+      "ref": "fab_c",
+      "template": "u2050.Fabricator",
+      "owner": "c",
+      "pos": [
+        1500,
+        660
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Ripper",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Writ",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Mandate",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "fab_a"
+      ],
+      "template": "u2050.Auger",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Stalker",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Ripper",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Writ",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Mandate",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "fab_c"
+      ],
+      "template": "u2050.Auger",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1300,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Stalker",
+      "min": 2,
+      "max": 2,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Stalker",
+      "min": 1,
+      "max": 1,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Mandate",
+      "min": 0,
+      "max": 0,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Auger",
+      "min": 0,
+      "max": 0,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Mandate",
+      "min": 1,
+      "max": 1,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Auger",
+      "min": 1,
+      "max": 1,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "a",
+      "template": "u2050.Ripper",
+      "min": 2,
+      "max": 2,
+      "atTick": 1300
+    },
+    {
+      "check": "templateCount",
+      "owner": "c",
+      "template": "u2050.Ripper",
+      "min": 1,
+      "max": 1,
+      "atTick": 1300
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 3,
+      "atTick": 100
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 200
+    },
+    {
+      "check": "player",
+      "player": "c",
+      "field": "energyConsumption",
+      "is": 4,
+      "atTick": 200
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "min": 97999.5,
+      "max": 98000.5
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "min": 95859.5,
+      "max": 95860.5
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "92040879",
+      "04530dd3",
+      "8cfc799f",
+      "589ef024",
+      "72997ab2",
+      "712566ef",
+      "6a9762e4",
+      "6752bc3a",
+      "4f654d91",
+      "d81d256e",
+      "8dc35bf9",
+      "1a97f382",
+      "e7bd9266",
+      "23758f8a",
+      "4b264f2c",
+      "a7d2b2d0",
+      "9e1955f5",
+      "6b5b0ef8",
+      "82b5f9ac",
+      "28670482",
+      "114a6afb",
+      "910202c7",
+      "e43de92c",
+      "c6ab3c87",
+      "eee90831",
+      "55b9709a",
+      "c0148c92",
+      "845ff9bf",
+      "7d450616",
+      "b7672961",
+      "2c99120a",
+      "a4c89916",
+      "c80dd90d",
+      "9220c26b",
+      "c79d363d",
+      "7df94890",
+      "e4064786",
+      "1efe862f",
+      "064ad84e",
+      "bda45484",
+      "5f1c6c75",
+      "ecaf7ba8",
+      "6537e46d"
+    ]
+  }
+}

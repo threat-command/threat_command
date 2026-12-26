@@ -1,0 +1,263 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.lumen-point-defence",
+  "description": "Argent pass, B2: the Lumen's second job (solar.io, go-forward review 2026-12-12, 'Point defence'). Two arenas 600 apart, each an Argent Lumen at (x,300) with an unarmed Mason of its own 100 east of it, and three Kiln Embers 230 south of the Mason, ordered to shell it nine ticks apart. West: no aircraft anywhere. East: a hovering Kiln Bison 200 south of the Lumen, inside its 230. BASIS (docs/components/aa-point-defense.md): an aaPointDefense shoots down an enemy shell aimed at the Lumen or a friend within 230, for nothing, but only while no enemy aircraft is within 230 of the Lumen. So the west Lumen shoots down all three shells (the Mason is untouched) and the east Lumen shoots down none: it fires its anti-air lasers at the Bison and the three shells land (3 x 22 = 66). Fails when the Lumen has no point defence (west: no shell is shot down) and when its point defence ignores aircraft (east: a shell is shot down with the Bison near).",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lumen1",
+      "template": "u2050.Lumen",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend1",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        500,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember11",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        506,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember12",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        512,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember13",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        518,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "lumen2",
+      "template": "u2050.Lumen",
+      "owner": "a",
+      "pos": [
+        1000,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "friend2",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        1100,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember21",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1106,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember22",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1112,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ember23",
+      "template": "u2050.Ember",
+      "owner": "b",
+      "pos": [
+        1118,
+        530
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bison",
+      "template": "u2050.Bison",
+      "owner": "b",
+      "pos": [
+        1000,
+        500
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember11"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember21"
+      ],
+      "target": "friend2"
+    },
+    {
+      "tick": 14,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember12"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 14,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember22"
+      ],
+      "target": "friend2"
+    },
+    {
+      "tick": 23,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember13"
+      ],
+      "target": "friend1"
+    },
+    {
+      "tick": 23,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "ember23"
+      ],
+      "target": "friend2"
+    }
+  ],
+  "run": {
+    "maxTicks": 120
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lumen1",
+        "weapon": "u2050.Weapon_LumenShot"
+      },
+      "count": 3
+    },
+    {
+      "check": "object",
+      "ref": "friend1",
+      "field": "health",
+      "atTick": 120,
+      "min": 260,
+      "max": 260
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lumen2",
+        "weapon": "u2050.Weapon_LumenShot"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "lumen2",
+        "weapon": "u2050.Weapon_AaLaser"
+      },
+      "min": 1
+    },
+    {
+      "check": "object",
+      "ref": "friend2",
+      "field": "health",
+      "atTick": 120,
+      "min": 194,
+      "max": 194
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "17f12a59",
+      "74cb55a9",
+      "67c150d8",
+      "14484095"
+    ]
+  }
+}

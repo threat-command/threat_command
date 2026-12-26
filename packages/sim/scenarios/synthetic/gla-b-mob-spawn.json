@@ -1,0 +1,97 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-b-mob-spawn",
+  "description": "The nexus makes its mob (EA SpawnBehavior with a QueueProductionExitUpdate). BASIS: SpawnNumber 10, InitialBurst 5, exit delay 300 ms = 9 ticks: five members at once, then one every 9 ticks, ten in all at tick 45.",
+  "ruleset": {
+    "pack": "fixture:gla",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "nexus",
+      "template": "fxgb.Nexus",
+      "owner": "gla",
+      "pos": [
+        300,
+        300
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 100
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "fxgb.Member",
+      "player": "gla",
+      "count": 5,
+      "atTick": 8
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Member",
+      "player": "gla",
+      "count": 6,
+      "atTick": 12
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Member",
+      "player": "gla",
+      "count": 9,
+      "atTick": 40
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Member",
+      "player": "gla",
+      "count": 10,
+      "atTick": 50
+    },
+    {
+      "check": "exists",
+      "template": "fxgb.Member",
+      "player": "gla",
+      "count": 10
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e9641d6c",
+      "fc607d09",
+      "bc8dd574"
+    ]
+  }
+}

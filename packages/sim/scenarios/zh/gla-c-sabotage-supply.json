@@ -1,0 +1,120 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-c-sabotage-supply",
+  "description": "A Saboteur robs the enemy supply centre (StealCashAmount 1,000). BASIS: gla and usa both start with 10,000; after the contact gla has 11,000 and usa 9,000 (no other income in 600 ticks).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 10000,
+      "enemies": [
+        "gla"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "sab",
+      "template": "zh.GLAInfantrySaboteur",
+      "owner": "gla",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "centre",
+      "template": "zh.AmericaSupplyCenter",
+      "owner": "usa",
+      "pos": [
+        720,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "enterAndCollide",
+      "objects": [
+        "sab"
+      ],
+      "target": "centre",
+      "kind": "sabotage"
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "money",
+      "player": "gla",
+      "is": 11000,
+      "atTick": 580
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 9000,
+      "atTick": 580
+    },
+    {
+      "check": "event",
+      "type": "sabotaged",
+      "where": {
+        "building": "supplyCenter"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b05afeec",
+      "cad748df",
+      "ade763cd",
+      "a6989a78",
+      "559b1fe0",
+      "005df22e",
+      "a3180096",
+      "92de9e72",
+      "23cc00ad",
+      "1b6032b1",
+      "e9eb7944",
+      "9f75c024",
+      "1679ef08",
+      "3d284e46",
+      "444a7ffa",
+      "300ff9ce",
+      "19489978",
+      "6ebc6e9a",
+      "a1024e8b",
+      "6efa7e8e"
+    ]
+  }
+}

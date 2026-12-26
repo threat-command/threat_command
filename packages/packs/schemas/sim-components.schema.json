@@ -1,0 +1,2266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gen.rules/1 component configs",
+  "description": "The config object of each M4 component type in zh-rules/rules/objects.json (components[].config), keyed by the engine type name.",
+  "$defs": {
+    "body.active": {
+      "type": "object",
+      "required": [
+        "maxHealth",
+        "initialHealth",
+        "subdualDamageCap",
+        "subdualHealRateMs",
+        "subdualHealAmount"
+      ],
+      "properties": {
+        "maxHealth": {
+          "type": "number"
+        },
+        "initialHealth": {
+          "type": "number"
+        },
+        "subdualDamageCap": {
+          "type": "number"
+        },
+        "subdualHealRateMs": {
+          "type": "number"
+        },
+        "subdualHealAmount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "body.structure": {
+      "type": "object",
+      "required": [
+        "maxHealth",
+        "initialHealth",
+        "subdualDamageCap",
+        "subdualHealRateMs",
+        "subdualHealAmount"
+      ],
+      "properties": {
+        "maxHealth": {
+          "type": "number"
+        },
+        "initialHealth": {
+          "type": "number"
+        },
+        "subdualDamageCap": {
+          "type": "number"
+        },
+        "subdualHealRateMs": {
+          "type": "number"
+        },
+        "subdualHealAmount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "body.inactive": {
+      "type": "object",
+      "required": [
+        "maxHealth",
+        "initialHealth",
+        "subdualDamageCap",
+        "subdualHealRateMs",
+        "subdualHealAmount"
+      ],
+      "properties": {
+        "maxHealth": {
+          "type": "number"
+        },
+        "initialHealth": {
+          "type": "number"
+        },
+        "subdualDamageCap": {
+          "type": "number"
+        },
+        "subdualHealRateMs": {
+          "type": "number"
+        },
+        "subdualHealAmount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "body.immortal": {
+      "type": "object",
+      "required": [
+        "maxHealth",
+        "initialHealth",
+        "subdualDamageCap",
+        "subdualHealRateMs",
+        "subdualHealAmount"
+      ],
+      "properties": {
+        "maxHealth": {
+          "type": "number"
+        },
+        "initialHealth": {
+          "type": "number"
+        },
+        "subdualDamageCap": {
+          "type": "number"
+        },
+        "subdualHealRateMs": {
+          "type": "number"
+        },
+        "subdualHealAmount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "body.highlander": {
+      "type": "object",
+      "required": [
+        "maxHealth",
+        "initialHealth",
+        "subdualDamageCap",
+        "subdualHealRateMs",
+        "subdualHealAmount"
+      ],
+      "properties": {
+        "maxHealth": {
+          "type": "number"
+        },
+        "initialHealth": {
+          "type": "number"
+        },
+        "subdualDamageCap": {
+          "type": "number"
+        },
+        "subdualHealRateMs": {
+          "type": "number"
+        },
+        "subdualHealAmount": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "physics": {
+      "type": "object",
+      "required": [
+        "mass",
+        "shockResistance",
+        "shockMaxYaw",
+        "shockMaxPitch",
+        "shockMaxRoll",
+        "forwardFrictionPerSec",
+        "lateralFrictionPerSec",
+        "zFrictionPerSec",
+        "aerodynamicFrictionPerSec",
+        "centerOfMassOffset",
+        "allowBouncing",
+        "allowCollideForce",
+        "killWhenRestingOnGround",
+        "minFallHeightForDamage",
+        "fallHeightDamageFactor",
+        "pitchRollYawFactor",
+        "vehicleCrashesIntoBuildingWeapon",
+        "vehicleCrashesIntoNonBuildingWeapon"
+      ],
+      "properties": {
+        "mass": {
+          "type": "number"
+        },
+        "shockResistance": {
+          "type": "number"
+        },
+        "shockMaxYaw": {
+          "type": "number"
+        },
+        "shockMaxPitch": {
+          "type": "number"
+        },
+        "shockMaxRoll": {
+          "type": "number"
+        },
+        "forwardFrictionPerSec": {
+          "type": "number"
+        },
+        "lateralFrictionPerSec": {
+          "type": "number"
+        },
+        "zFrictionPerSec": {
+          "type": "number"
+        },
+        "aerodynamicFrictionPerSec": {
+          "type": "number"
+        },
+        "centerOfMassOffset": {
+          "type": "number"
+        },
+        "allowBouncing": {
+          "type": "boolean"
+        },
+        "allowCollideForce": {
+          "type": "boolean"
+        },
+        "killWhenRestingOnGround": {
+          "type": "boolean"
+        },
+        "minFallHeightForDamage": {
+          "type": "number"
+        },
+        "fallHeightDamageFactor": {
+          "type": "number"
+        },
+        "pitchRollYawFactor": {
+          "type": "number"
+        },
+        "vehicleCrashesIntoBuildingWeapon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vehicleCrashesIntoNonBuildingWeapon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "death.destroy": {
+      "type": "object",
+      "required": [
+        "deathTypes",
+        "veterancyLevels",
+        "exemptStatus",
+        "requiredStatus"
+      ],
+      "properties": {
+        "deathTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "veterancyLevels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ]
+          }
+        },
+        "exemptStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "death.instant": {
+      "type": "object",
+      "required": [
+        "deathTypes",
+        "veterancyLevels",
+        "exemptStatus",
+        "requiredStatus",
+        "fx",
+        "ocl",
+        "weapons"
+      ],
+      "properties": {
+        "deathTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "veterancyLevels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ]
+          }
+        },
+        "exemptStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fx": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ocl": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weapons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "slowDeath.basic": {
+      "type": "object",
+      "required": [
+        "deathTypes",
+        "veterancyLevels",
+        "exemptStatus",
+        "requiredStatus",
+        "sinkRatePerSec",
+        "probabilityModifier",
+        "modifierBonusPerOverkillPercent",
+        "sinkDelayMs",
+        "sinkDelayVarianceMs",
+        "destructionDelayMs",
+        "destructionDelayVarianceMs",
+        "destructionAltitude",
+        "flingForce",
+        "flingForceVariance",
+        "flingPitchDeg",
+        "flingPitchVarianceDeg",
+        "phases"
+      ],
+      "properties": {
+        "deathTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "veterancyLevels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ]
+          }
+        },
+        "exemptStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sinkRatePerSec": {
+          "type": "number"
+        },
+        "probabilityModifier": {
+          "type": "number"
+        },
+        "modifierBonusPerOverkillPercent": {
+          "type": "number"
+        },
+        "sinkDelayMs": {
+          "type": "number"
+        },
+        "sinkDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionDelayMs": {
+          "type": "number"
+        },
+        "destructionDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionAltitude": {
+          "type": "number"
+        },
+        "flingForce": {
+          "type": "number"
+        },
+        "flingForceVariance": {
+          "type": "number"
+        },
+        "flingPitchDeg": {
+          "type": "number"
+        },
+        "flingPitchVarianceDeg": {
+          "type": "number"
+        },
+        "phases": {
+          "type": "object",
+          "required": [
+            "initial",
+            "midpoint",
+            "final"
+          ],
+          "properties": {
+            "initial": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "midpoint": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "final": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "slowDeath.helicopter": {
+      "type": "object",
+      "required": [
+        "deathTypes",
+        "veterancyLevels",
+        "exemptStatus",
+        "requiredStatus",
+        "sinkRatePerSec",
+        "probabilityModifier",
+        "modifierBonusPerOverkillPercent",
+        "sinkDelayMs",
+        "sinkDelayVarianceMs",
+        "destructionDelayMs",
+        "destructionDelayVarianceMs",
+        "destructionAltitude",
+        "flingForce",
+        "flingForceVariance",
+        "flingPitchDeg",
+        "flingPitchVarianceDeg",
+        "phases",
+        "spiralOrbitTurnRateDegPerSec",
+        "spiralOrbitForwardSpeedPerSec",
+        "spiralOrbitForwardSpeedDamping",
+        "minSelfSpinDegPerSec",
+        "maxSelfSpinDegPerSec",
+        "selfSpinUpdateDelayMs",
+        "selfSpinUpdateAmountDeg",
+        "fallHowFastPercent",
+        "minBladeFlyOffDelayMs",
+        "maxBladeFlyOffDelayMs",
+        "attachParticle",
+        "attachParticleBone",
+        "attachParticleLoc",
+        "bladeObjectName",
+        "bladeBoneName",
+        "oclEjectPilot",
+        "fxBlade",
+        "oclBlade",
+        "fxHitGround",
+        "oclHitGround",
+        "fxFinalBlowUp",
+        "oclFinalBlowUp",
+        "delayFromGroundToFinalDeathMs",
+        "finalRubbleObject",
+        "maxBrakingPerSec2"
+      ],
+      "properties": {
+        "deathTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "veterancyLevels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ]
+          }
+        },
+        "exemptStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sinkRatePerSec": {
+          "type": "number"
+        },
+        "probabilityModifier": {
+          "type": "number"
+        },
+        "modifierBonusPerOverkillPercent": {
+          "type": "number"
+        },
+        "sinkDelayMs": {
+          "type": "number"
+        },
+        "sinkDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionDelayMs": {
+          "type": "number"
+        },
+        "destructionDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionAltitude": {
+          "type": "number"
+        },
+        "flingForce": {
+          "type": "number"
+        },
+        "flingForceVariance": {
+          "type": "number"
+        },
+        "flingPitchDeg": {
+          "type": "number"
+        },
+        "flingPitchVarianceDeg": {
+          "type": "number"
+        },
+        "phases": {
+          "type": "object",
+          "required": [
+            "initial",
+            "midpoint",
+            "final"
+          ],
+          "properties": {
+            "initial": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "midpoint": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "final": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "spiralOrbitTurnRateDegPerSec": {
+          "type": "number"
+        },
+        "spiralOrbitForwardSpeedPerSec": {
+          "type": "number"
+        },
+        "spiralOrbitForwardSpeedDamping": {
+          "type": "number"
+        },
+        "minSelfSpinDegPerSec": {
+          "type": "number"
+        },
+        "maxSelfSpinDegPerSec": {
+          "type": "number"
+        },
+        "selfSpinUpdateDelayMs": {
+          "type": "number"
+        },
+        "selfSpinUpdateAmountDeg": {
+          "type": "number"
+        },
+        "fallHowFastPercent": {
+          "type": "number"
+        },
+        "minBladeFlyOffDelayMs": {
+          "type": "number"
+        },
+        "maxBladeFlyOffDelayMs": {
+          "type": "number"
+        },
+        "attachParticle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attachParticleBone": {
+          "type": "string"
+        },
+        "attachParticleLoc": {
+          "type": "object",
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "bladeObjectName": {
+          "type": "string"
+        },
+        "bladeBoneName": {
+          "type": "string"
+        },
+        "oclEjectPilot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fxBlade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclBlade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fxHitGround": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclHitGround": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fxFinalBlowUp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclFinalBlowUp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delayFromGroundToFinalDeathMs": {
+          "type": "number"
+        },
+        "finalRubbleObject": {
+          "type": "string"
+        },
+        "maxBrakingPerSec2": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "slowDeath.jet": {
+      "type": "object",
+      "required": [
+        "deathTypes",
+        "veterancyLevels",
+        "exemptStatus",
+        "requiredStatus",
+        "sinkRatePerSec",
+        "probabilityModifier",
+        "modifierBonusPerOverkillPercent",
+        "sinkDelayMs",
+        "sinkDelayVarianceMs",
+        "destructionDelayMs",
+        "destructionDelayVarianceMs",
+        "destructionAltitude",
+        "flingForce",
+        "flingForceVariance",
+        "flingPitchDeg",
+        "flingPitchVarianceDeg",
+        "phases",
+        "fxOnGroundDeath",
+        "oclOnGroundDeath",
+        "fxInitialDeath",
+        "oclInitialDeath",
+        "delaySecondaryFromInitialDeathMs",
+        "fxSecondary",
+        "oclSecondary",
+        "fxHitGround",
+        "oclHitGround",
+        "delayFinalBlowUpFromHitGroundMs",
+        "fxFinalBlowUp",
+        "oclFinalBlowUp",
+        "rollRate",
+        "rollRateDeltaPercent",
+        "pitchRate",
+        "fallHowFastPercent"
+      ],
+      "properties": {
+        "deathTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "veterancyLevels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "regular",
+              "veteran",
+              "elite",
+              "heroic"
+            ]
+          }
+        },
+        "exemptStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requiredStatus": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sinkRatePerSec": {
+          "type": "number"
+        },
+        "probabilityModifier": {
+          "type": "number"
+        },
+        "modifierBonusPerOverkillPercent": {
+          "type": "number"
+        },
+        "sinkDelayMs": {
+          "type": "number"
+        },
+        "sinkDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionDelayMs": {
+          "type": "number"
+        },
+        "destructionDelayVarianceMs": {
+          "type": "number"
+        },
+        "destructionAltitude": {
+          "type": "number"
+        },
+        "flingForce": {
+          "type": "number"
+        },
+        "flingForceVariance": {
+          "type": "number"
+        },
+        "flingPitchDeg": {
+          "type": "number"
+        },
+        "flingPitchVarianceDeg": {
+          "type": "number"
+        },
+        "phases": {
+          "type": "object",
+          "required": [
+            "initial",
+            "midpoint",
+            "final"
+          ],
+          "properties": {
+            "initial": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "midpoint": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "final": {
+              "type": "object",
+              "required": [
+                "fx",
+                "ocl",
+                "weapons"
+              ],
+              "properties": {
+                "fx": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ocl": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "weapons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "fxOnGroundDeath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclOnGroundDeath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fxInitialDeath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclInitialDeath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delaySecondaryFromInitialDeathMs": {
+          "type": "number"
+        },
+        "fxSecondary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclSecondary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fxHitGround": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclHitGround": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delayFinalBlowUpFromHitGroundMs": {
+          "type": "number"
+        },
+        "fxFinalBlowUp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "oclFinalBlowUp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rollRate": {
+          "type": "number"
+        },
+        "rollRateDeltaPercent": {
+          "type": "number"
+        },
+        "pitchRate": {
+          "type": "number"
+        },
+        "fallHowFastPercent": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lifetime": {
+      "type": "object",
+      "required": [
+        "minLifetimeMs",
+        "maxLifetimeMs"
+      ],
+      "properties": {
+        "minLifetimeMs": {
+          "type": "number"
+        },
+        "maxLifetimeMs": {
+          "type": "number"
+        },
+        "expiryIsLoss": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "deletion": {
+      "type": "object",
+      "required": [
+        "minLifetimeMs",
+        "maxLifetimeMs"
+      ],
+      "properties": {
+        "minLifetimeMs": {
+          "type": "number"
+        },
+        "maxLifetimeMs": {
+          "type": "number"
+        },
+        "expiryIsLoss": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "heightDie": {
+      "type": "object",
+      "required": [
+        "targetHeight",
+        "targetHeightIncludesStructures",
+        "onlyWhenMovingDown",
+        "destroyAttachedParticlesAtHeight",
+        "snapToGroundOnDeath",
+        "initialDelayMs"
+      ],
+      "properties": {
+        "targetHeight": {
+          "type": "number"
+        },
+        "targetHeightIncludesStructures": {
+          "type": "boolean"
+        },
+        "onlyWhenMovingDown": {
+          "type": "boolean"
+        },
+        "destroyAttachedParticlesAtHeight": {
+          "type": "number"
+        },
+        "snapToGroundOnDeath": {
+          "type": "boolean"
+        },
+        "initialDelayMs": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "dumbProjectile": {
+      "type": "object",
+      "required": [
+        "maxLifespanMs",
+        "tumbleRandomly",
+        "detonateCallsKill",
+        "orientToFlightPath",
+        "firstHeight",
+        "secondHeight",
+        "firstPercentIndent",
+        "secondPercentIndent",
+        "garrisonHitKill",
+        "flightPathAdjustDistPerSec"
+      ],
+      "properties": {
+        "maxLifespanMs": {
+          "type": "number"
+        },
+        "tumbleRandomly": {
+          "type": "boolean"
+        },
+        "detonateCallsKill": {
+          "type": "boolean"
+        },
+        "orientToFlightPath": {
+          "type": "boolean"
+        },
+        "firstHeight": {
+          "type": "number"
+        },
+        "secondHeight": {
+          "type": "number"
+        },
+        "firstPercentIndent": {
+          "type": "number"
+        },
+        "secondPercentIndent": {
+          "type": "number"
+        },
+        "garrisonHitKill": {
+          "type": "object",
+          "required": [
+            "count",
+            "fx",
+            "requiredKindOf",
+            "forbiddenKindOf"
+          ],
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "fx": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requiredKindOf": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "forbiddenKindOf": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "flightPathAdjustDistPerSec": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai.missile": {
+      "type": "object",
+      "required": [
+        "autoAcquire",
+        "moodCheckRateMs",
+        "forbidPlayerCommands",
+        "turretsLinked",
+        "turrets",
+        "tryToFollowTarget",
+        "fuelLifetimeMs",
+        "ignitionDelayMs",
+        "initialVelocityPerSec",
+        "distanceToTravelBeforeTurning",
+        "distanceToTargetBeforeDiving",
+        "distanceToTargetForLock",
+        "ignitionFx",
+        "useWeaponSpeed",
+        "detonateOnNoFuel",
+        "distanceScatterWhenJammed",
+        "garrisonHitKill",
+        "detonateCallsKill",
+        "killSelfDelayMs"
+      ],
+      "properties": {
+        "autoAcquire": {
+          "type": "object",
+          "required": [
+            "whenIdle",
+            "stealthed",
+            "notWhileAttacking",
+            "attackBuildings"
+          ],
+          "properties": {
+            "whenIdle": {
+              "type": "boolean"
+            },
+            "stealthed": {
+              "type": "boolean"
+            },
+            "notWhileAttacking": {
+              "type": "boolean"
+            },
+            "attackBuildings": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "moodCheckRateMs": {
+          "type": "number"
+        },
+        "forbidPlayerCommands": {
+          "type": "boolean"
+        },
+        "turretsLinked": {
+          "type": "boolean"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "turnRateDegPerSec",
+              "pitchRateDegPerSec",
+              "naturalYawDeg",
+              "naturalPitchDeg",
+              "firePitchDeg",
+              "minPhysicalPitchDeg",
+              "groundUnitPitchDeg",
+              "controlledSlots",
+              "fireAngleSweepDeg",
+              "sweepSpeedModifier",
+              "allowsPitch",
+              "recenterMs",
+              "idleScan",
+              "initiallyDisabled",
+              "firesWhileTurning"
+            ],
+            "properties": {
+              "slot": {
+                "enum": [
+                  "main",
+                  "alt"
+                ]
+              },
+              "turnRateDegPerSec": {
+                "type": "number"
+              },
+              "pitchRateDegPerSec": {
+                "type": "number"
+              },
+              "naturalYawDeg": {
+                "type": "number"
+              },
+              "naturalPitchDeg": {
+                "type": "number"
+              },
+              "firePitchDeg": {
+                "type": "number"
+              },
+              "minPhysicalPitchDeg": {
+                "type": "number"
+              },
+              "groundUnitPitchDeg": {
+                "type": "number"
+              },
+              "controlledSlots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary"
+                  ]
+                }
+              },
+              "fireAngleSweepDeg": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sweepSpeedModifier": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "allowsPitch": {
+                "type": "boolean"
+              },
+              "recenterMs": {
+                "type": "number"
+              },
+              "idleScan": {
+                "type": "object",
+                "required": [
+                  "minAngleDeg",
+                  "maxAngleDeg",
+                  "minIntervalMs",
+                  "maxIntervalMs"
+                ],
+                "properties": {
+                  "minAngleDeg": {
+                    "type": "number"
+                  },
+                  "maxAngleDeg": {
+                    "type": "number"
+                  },
+                  "minIntervalMs": {
+                    "type": "number"
+                  },
+                  "maxIntervalMs": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "initiallyDisabled": {
+                "type": "boolean"
+              },
+              "firesWhileTurning": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tryToFollowTarget": {
+          "type": "boolean"
+        },
+        "fuelLifetimeMs": {
+          "type": "number"
+        },
+        "ignitionDelayMs": {
+          "type": "number"
+        },
+        "initialVelocityPerSec": {
+          "type": "number"
+        },
+        "distanceToTravelBeforeTurning": {
+          "type": "number"
+        },
+        "distanceToTargetBeforeDiving": {
+          "type": "number"
+        },
+        "distanceToTargetForLock": {
+          "type": "number"
+        },
+        "ignitionFx": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "useWeaponSpeed": {
+          "type": "boolean"
+        },
+        "detonateOnNoFuel": {
+          "type": "boolean"
+        },
+        "distanceScatterWhenJammed": {
+          "type": "number"
+        },
+        "garrisonHitKill": {
+          "type": "object",
+          "required": [
+            "count",
+            "fx",
+            "requiredKindOf",
+            "forbiddenKindOf"
+          ],
+          "properties": {
+            "count": {
+              "type": "number"
+            },
+            "fx": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "requiredKindOf": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "forbiddenKindOf": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "detonateCallsKill": {
+          "type": "boolean"
+        },
+        "killSelfDelayMs": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai.basic": {
+      "type": "object",
+      "required": [
+        "autoAcquire",
+        "moodCheckRateMs",
+        "forbidPlayerCommands",
+        "turretsLinked",
+        "turrets"
+      ],
+      "properties": {
+        "autoAcquire": {
+          "type": "object",
+          "required": [
+            "whenIdle",
+            "stealthed",
+            "notWhileAttacking",
+            "attackBuildings"
+          ],
+          "properties": {
+            "whenIdle": {
+              "type": "boolean"
+            },
+            "stealthed": {
+              "type": "boolean"
+            },
+            "notWhileAttacking": {
+              "type": "boolean"
+            },
+            "attackBuildings": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "moodCheckRateMs": {
+          "type": "number"
+        },
+        "forbidPlayerCommands": {
+          "type": "boolean"
+        },
+        "turretsLinked": {
+          "type": "boolean"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "turnRateDegPerSec",
+              "pitchRateDegPerSec",
+              "naturalYawDeg",
+              "naturalPitchDeg",
+              "firePitchDeg",
+              "minPhysicalPitchDeg",
+              "groundUnitPitchDeg",
+              "controlledSlots",
+              "fireAngleSweepDeg",
+              "sweepSpeedModifier",
+              "allowsPitch",
+              "recenterMs",
+              "idleScan",
+              "initiallyDisabled",
+              "firesWhileTurning"
+            ],
+            "properties": {
+              "slot": {
+                "enum": [
+                  "main",
+                  "alt"
+                ]
+              },
+              "turnRateDegPerSec": {
+                "type": "number"
+              },
+              "pitchRateDegPerSec": {
+                "type": "number"
+              },
+              "naturalYawDeg": {
+                "type": "number"
+              },
+              "naturalPitchDeg": {
+                "type": "number"
+              },
+              "firePitchDeg": {
+                "type": "number"
+              },
+              "minPhysicalPitchDeg": {
+                "type": "number"
+              },
+              "groundUnitPitchDeg": {
+                "type": "number"
+              },
+              "controlledSlots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary"
+                  ]
+                }
+              },
+              "fireAngleSweepDeg": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sweepSpeedModifier": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "allowsPitch": {
+                "type": "boolean"
+              },
+              "recenterMs": {
+                "type": "number"
+              },
+              "idleScan": {
+                "type": "object",
+                "required": [
+                  "minAngleDeg",
+                  "maxAngleDeg",
+                  "minIntervalMs",
+                  "maxIntervalMs"
+                ],
+                "properties": {
+                  "minAngleDeg": {
+                    "type": "number"
+                  },
+                  "maxAngleDeg": {
+                    "type": "number"
+                  },
+                  "minIntervalMs": {
+                    "type": "number"
+                  },
+                  "maxIntervalMs": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "initiallyDisabled": {
+                "type": "boolean"
+              },
+              "firesWhileTurning": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai.transport": {
+      "type": "object",
+      "required": [
+        "autoAcquire",
+        "moodCheckRateMs",
+        "forbidPlayerCommands",
+        "turretsLinked",
+        "turrets"
+      ],
+      "properties": {
+        "autoAcquire": {
+          "type": "object",
+          "required": [
+            "whenIdle",
+            "stealthed",
+            "notWhileAttacking",
+            "attackBuildings"
+          ],
+          "properties": {
+            "whenIdle": {
+              "type": "boolean"
+            },
+            "stealthed": {
+              "type": "boolean"
+            },
+            "notWhileAttacking": {
+              "type": "boolean"
+            },
+            "attackBuildings": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "moodCheckRateMs": {
+          "type": "number"
+        },
+        "forbidPlayerCommands": {
+          "type": "boolean"
+        },
+        "turretsLinked": {
+          "type": "boolean"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "turnRateDegPerSec",
+              "pitchRateDegPerSec",
+              "naturalYawDeg",
+              "naturalPitchDeg",
+              "firePitchDeg",
+              "minPhysicalPitchDeg",
+              "groundUnitPitchDeg",
+              "controlledSlots",
+              "fireAngleSweepDeg",
+              "sweepSpeedModifier",
+              "allowsPitch",
+              "recenterMs",
+              "idleScan",
+              "initiallyDisabled",
+              "firesWhileTurning"
+            ],
+            "properties": {
+              "slot": {
+                "enum": [
+                  "main",
+                  "alt"
+                ]
+              },
+              "turnRateDegPerSec": {
+                "type": "number"
+              },
+              "pitchRateDegPerSec": {
+                "type": "number"
+              },
+              "naturalYawDeg": {
+                "type": "number"
+              },
+              "naturalPitchDeg": {
+                "type": "number"
+              },
+              "firePitchDeg": {
+                "type": "number"
+              },
+              "minPhysicalPitchDeg": {
+                "type": "number"
+              },
+              "groundUnitPitchDeg": {
+                "type": "number"
+              },
+              "controlledSlots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary"
+                  ]
+                }
+              },
+              "fireAngleSweepDeg": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sweepSpeedModifier": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "allowsPitch": {
+                "type": "boolean"
+              },
+              "recenterMs": {
+                "type": "number"
+              },
+              "idleScan": {
+                "type": "object",
+                "required": [
+                  "minAngleDeg",
+                  "maxAngleDeg",
+                  "minIntervalMs",
+                  "maxIntervalMs"
+                ],
+                "properties": {
+                  "minAngleDeg": {
+                    "type": "number"
+                  },
+                  "maxAngleDeg": {
+                    "type": "number"
+                  },
+                  "minIntervalMs": {
+                    "type": "number"
+                  },
+                  "maxIntervalMs": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "initiallyDisabled": {
+                "type": "boolean"
+              },
+              "firesWhileTurning": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ai.jet": {
+      "type": "object",
+      "required": [
+        "autoAcquire",
+        "moodCheckRateMs",
+        "forbidPlayerCommands",
+        "turretsLinked",
+        "turrets",
+        "outOfAmmoDamagePerSecondPercent",
+        "needsRunway",
+        "keepsParkingSpaceWhenAirborne",
+        "takeoffDistForMaxLiftPercent",
+        "takeoffPauseMs",
+        "minHeight",
+        "parkingOffset",
+        "sneakyOffsetWhenAttacking",
+        "attackLocomotorType",
+        "attackLocomotorPersistMs",
+        "attackersMissPersistMs",
+        "returnForAmmoLocomotorType",
+        "returnToBaseIdleMs"
+      ],
+      "properties": {
+        "autoAcquire": {
+          "type": "object",
+          "required": [
+            "whenIdle",
+            "stealthed",
+            "notWhileAttacking",
+            "attackBuildings"
+          ],
+          "properties": {
+            "whenIdle": {
+              "type": "boolean"
+            },
+            "stealthed": {
+              "type": "boolean"
+            },
+            "notWhileAttacking": {
+              "type": "boolean"
+            },
+            "attackBuildings": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "moodCheckRateMs": {
+          "type": "number"
+        },
+        "forbidPlayerCommands": {
+          "type": "boolean"
+        },
+        "turretsLinked": {
+          "type": "boolean"
+        },
+        "turrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "turnRateDegPerSec",
+              "pitchRateDegPerSec",
+              "naturalYawDeg",
+              "naturalPitchDeg",
+              "firePitchDeg",
+              "minPhysicalPitchDeg",
+              "groundUnitPitchDeg",
+              "controlledSlots",
+              "fireAngleSweepDeg",
+              "sweepSpeedModifier",
+              "allowsPitch",
+              "recenterMs",
+              "idleScan",
+              "initiallyDisabled",
+              "firesWhileTurning"
+            ],
+            "properties": {
+              "slot": {
+                "enum": [
+                  "main",
+                  "alt"
+                ]
+              },
+              "turnRateDegPerSec": {
+                "type": "number"
+              },
+              "pitchRateDegPerSec": {
+                "type": "number"
+              },
+              "naturalYawDeg": {
+                "type": "number"
+              },
+              "naturalPitchDeg": {
+                "type": "number"
+              },
+              "firePitchDeg": {
+                "type": "number"
+              },
+              "minPhysicalPitchDeg": {
+                "type": "number"
+              },
+              "groundUnitPitchDeg": {
+                "type": "number"
+              },
+              "controlledSlots": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "primary",
+                    "secondary",
+                    "tertiary"
+                  ]
+                }
+              },
+              "fireAngleSweepDeg": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sweepSpeedModifier": {
+                "type": "object",
+                "required": [
+                  "primary",
+                  "secondary",
+                  "tertiary"
+                ],
+                "properties": {
+                  "primary": {
+                    "type": "number"
+                  },
+                  "secondary": {
+                    "type": "number"
+                  },
+                  "tertiary": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "allowsPitch": {
+                "type": "boolean"
+              },
+              "recenterMs": {
+                "type": "number"
+              },
+              "idleScan": {
+                "type": "object",
+                "required": [
+                  "minAngleDeg",
+                  "maxAngleDeg",
+                  "minIntervalMs",
+                  "maxIntervalMs"
+                ],
+                "properties": {
+                  "minAngleDeg": {
+                    "type": "number"
+                  },
+                  "maxAngleDeg": {
+                    "type": "number"
+                  },
+                  "minIntervalMs": {
+                    "type": "number"
+                  },
+                  "maxIntervalMs": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "initiallyDisabled": {
+                "type": "boolean"
+              },
+              "firesWhileTurning": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "outOfAmmoDamagePerSecondPercent": {
+          "type": "number"
+        },
+        "needsRunway": {
+          "type": "boolean"
+        },
+        "keepsParkingSpaceWhenAirborne": {
+          "type": "boolean"
+        },
+        "takeoffDistForMaxLiftPercent": {
+          "type": "number"
+        },
+        "takeoffPauseMs": {
+          "type": "number"
+        },
+        "minHeight": {
+          "type": "number"
+        },
+        "parkingOffset": {
+          "type": "number"
+        },
+        "sneakyOffsetWhenAttacking": {
+          "type": "number"
+        },
+        "attackLocomotorType": {
+          "type": "string"
+        },
+        "attackLocomotorPersistMs": {
+          "type": "number"
+        },
+        "attackersMissPersistMs": {
+          "type": "number"
+        },
+        "returnForAmmoLocomotorType": {
+          "type": "string"
+        },
+        "returnToBaseIdleMs": {
+          "type": "number"
+        },
+        "fieldLanding": {
+          "type": "boolean"
+        },
+        "roughField": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

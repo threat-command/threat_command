@@ -1,0 +1,211 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.construction.rebuild-hq-kiln",
+  "description": "Report threat_command-21 (feature): once a faction's headquarters is destroyed its constructor can raise a new one. FactionKiln: the CommandBunker is killed at tick 5, the Rigger is told to build a CommandBunker at tick 10 (the build menu offers it as Cmd_BuildCommandBunker), and a complete CommandBunker stands by the end. Fails on rules where the headquarters is not buildable (the command is rejected).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "p",
+      "faction": "u2050.FactionKiln",
+      "money": 6000,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.CommandBunker",
+      "owner": "p",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "keep",
+      "template": "u2050.Reactor",
+      "owner": "p",
+      "pos": [
+        700,
+        700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "b",
+      "template": "u2050.Rigger",
+      "owner": "p",
+      "pos": [
+        460,
+        650
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "p",
+      "type": "debug.kill",
+      "objects": [
+        "hq"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "p",
+      "type": "build",
+      "objects": [
+        "b"
+      ],
+      "template": "u2050.CommandBunker",
+      "pos": [
+        300,
+        650
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "run": {
+    "maxTicks": 2900
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.CommandBunker",
+      "complete": true,
+      "min": 0,
+      "max": 0,
+      "atTick": 100
+    },
+    {
+      "check": "templateCount",
+      "owner": "p",
+      "template": "u2050.CommandBunker",
+      "complete": true,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5c37e830",
+      "6e510e4b",
+      "780629f5",
+      "abd630c2",
+      "a4bc1dbb",
+      "52cff90c",
+      "0fa38e9c",
+      "318cf342",
+      "4ee6c843",
+      "80f9b40c",
+      "406cc3a8",
+      "9b3f979b",
+      "52b1afdc",
+      "f8570ba6",
+      "5ada7292",
+      "952f0e08",
+      "232c2c33",
+      "129bd785",
+      "f7e362ee",
+      "3417aad3",
+      "9f9077e8",
+      "e233e4f4",
+      "0e4c5fa8",
+      "9e83c07d",
+      "b682312c",
+      "5ed4eff1",
+      "f5642dd4",
+      "bd5b31e9",
+      "8132b298",
+      "e6169c2a",
+      "1a2d1990",
+      "b38bd651",
+      "7edf1524",
+      "9dc7cd7e",
+      "7ccde029",
+      "fee74179",
+      "09280049",
+      "e1394004",
+      "dac5cf6d",
+      "7e6a4004",
+      "449397d2",
+      "f7c4bbb4",
+      "ef010806",
+      "180a4fa5",
+      "c7fc16e9",
+      "0a5f6d6b",
+      "8fa5327f",
+      "a141667f",
+      "207bf8bc",
+      "4db53c62",
+      "7c912c2c",
+      "76af0ca4",
+      "236568c4",
+      "3e423f45",
+      "b732e08c",
+      "25a17293",
+      "6d7c1b6a",
+      "fba76d92",
+      "e324361d",
+      "0899caf3",
+      "92d928ec",
+      "a5eec0c6",
+      "c228d3db",
+      "158f7801",
+      "6bd3f2cf",
+      "559a476e",
+      "9f2d6208",
+      "d281f21f",
+      "7b972264",
+      "4a4a6532",
+      "2f671a00",
+      "ba799be6",
+      "d8c8ec07",
+      "1d036d05",
+      "95a31313",
+      "cd535079",
+      "6aea091d",
+      "2a26f487",
+      "62ce7659",
+      "09933dba",
+      "3f4e0473",
+      "78fb5369",
+      "ece1d5cb",
+      "26916e0d",
+      "c6a5b6d0",
+      "ee733689",
+      "95997613",
+      "327439d5",
+      "fd18aec7",
+      "ad5aa05d",
+      "3506670b",
+      "6c575199",
+      "8ae8612f",
+      "9f30a4a3",
+      "9fa30a4d",
+      "c6f7adbe"
+    ]
+  }
+}

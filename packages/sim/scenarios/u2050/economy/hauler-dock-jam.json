@@ -1,0 +1,228 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.hauler-dock-jam",
+  "description": "2050 AI economy plan C1: three Kiln Haulers share the lane between a Supply Yard and a warehouse set three cells apart, as the AI places them. In the measured games two loaded Haulers for the yard and an empty one for the warehouse stood head to head for the rest of the game (the approach never gave up, and the AI's watchdog skips a docking truck). Every Hauler must deliver within 30 seconds of the order.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 2,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": []
+    }
+  ],
+  "objects": [
+    {
+      "ref": "yard",
+      "template": "u2050.SupplyYard",
+      "owner": "a",
+      "pos": [
+        425,
+        317
+      ]
+    },
+    {
+      "ref": "dock",
+      "template": "u2050.SupplyDock",
+      "owner": "a",
+      "pos": [
+        450,
+        377
+      ]
+    },
+    {
+      "ref": "h1",
+      "template": "u2050.Hauler",
+      "owner": "a",
+      "pos": [
+        496,
+        345
+      ],
+      "yawDeg": 89
+    },
+    {
+      "ref": "h2",
+      "template": "u2050.Hauler",
+      "owner": "a",
+      "pos": [
+        490,
+        330
+      ],
+      "boxes": 4,
+      "yawDeg": 74
+    },
+    {
+      "ref": "h3",
+      "template": "u2050.Hauler",
+      "owner": "a",
+      "pos": [
+        485,
+        358
+      ],
+      "boxes": 4,
+      "yawDeg": -69
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "h1"
+      ],
+      "target": "dock"
+    },
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "dock",
+      "objects": [
+        "h2",
+        "h3"
+      ],
+      "target": "yard"
+    }
+  ],
+  "run": {
+    "maxTicks": 2700
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "h2"
+      },
+      "min": 1,
+      "maxTick": 900
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "h3"
+      },
+      "min": 1,
+      "maxTick": 900
+    },
+    {
+      "check": "event",
+      "type": "supplyDelivered",
+      "where": {
+        "truck": "h1"
+      },
+      "min": 1,
+      "maxTick": 1600
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5c86babb",
+      "c511eee9",
+      "af197016",
+      "15f96bcd",
+      "8229d853",
+      "959e07bd",
+      "7727ac4b",
+      "891918ed",
+      "a26866bd",
+      "b504f4ed",
+      "2bf13291",
+      "06c18715",
+      "daa0cbd3",
+      "62402965",
+      "cfe7e56d",
+      "a6fbcbcc",
+      "de583ff7",
+      "0bc6cf66",
+      "d722f68b",
+      "e821ef01",
+      "651b6fa4",
+      "f42888aa",
+      "19144337",
+      "cfc12fda",
+      "70496d1d",
+      "0f7efe93",
+      "c81a753e",
+      "d7e82100",
+      "7f34b319",
+      "31415c3f",
+      "4074d637",
+      "3ed31d53",
+      "53bd7a0d",
+      "2d202655",
+      "662fbe9c",
+      "41613f77",
+      "c79b3cc0",
+      "8f59c582",
+      "51f303db",
+      "d2a55938",
+      "67f2cc02",
+      "f8f9a6f1",
+      "66111e6c",
+      "00426bdb",
+      "0ae13b43",
+      "9edba58d",
+      "269cc32c",
+      "1b5d6189",
+      "9b446ccb",
+      "1fa336a4",
+      "4a18a812",
+      "1f5c6486",
+      "f184a385",
+      "378db248",
+      "b4139cd8",
+      "0549b27e",
+      "0df666ef",
+      "54e505ac",
+      "520d9748",
+      "53e15a2e",
+      "7b0ba567",
+      "fcc940b2",
+      "3662029a",
+      "c7ea3d2a",
+      "b96201a7",
+      "4d7991d7",
+      "170afc23",
+      "4ae8cf92",
+      "f35a4df5",
+      "777bbe77",
+      "6626f492",
+      "2d79364c",
+      "07e5dcba",
+      "3891705f",
+      "9f9f2726",
+      "913cb48c",
+      "e19ec192",
+      "64ad9dfa",
+      "7524618e",
+      "72dc6c24",
+      "da1a62ef",
+      "f6d220f9",
+      "182aec3f",
+      "0bc5aab0",
+      "ddddbc5a",
+      "2ddb5f5b",
+      "5bbbc92a",
+      "71f635f5",
+      "401f6fa3",
+      "2992858e"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+#!/usr/bin/env node
+// export: build the public repo's next commit from one private commit (docs/plans/release-prep.md section 5).
+//
+//   scripts/release/export [<commit>] <out dir> [--install <dir>] [--date YYYY.MM.DD] [--repo <dir>]
+//
+// Copies the commit's tracked tree minus release/private-paths.txt (release/trial-export.mjs), runs scripts/release/preflight
+// on the copy with --require-fingerprint, and only if every gate passes makes ONE commit in <out dir> (git init on the first run,
+// one more commit per later run). The private sha is not written into the export; it goes to release/exports.log in the private repo.
+// Never adds a remote, never pushes. <out dir> must be outside the repo and outside the projects root.
+//
+// Exit: 0 exported, 1 preflight found a violation (nothing committed), 2 usage or a check could not run.
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, dirname, join, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runExport } from '../../release/trial-export.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const AUTHOR = { name: 'solar.io', email: '32081177+Solar-io@users.noreply.github.com' };
+const USAGE = 'usage: export [<commit>] <out dir> [--install <dir>] [--date YYYY.MM.DD] [--repo <dir>]';
+
+class ExportError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
+// throws, so main()'s finally removes the stage dir before the process exits
+function fail(msg, code = 2) { throw new ExportError(msg, code); }
+const inside = (p, dir) => p === dir || p.startsWith(dir + sep);
+const git = (cwd, args, env) => execFileSync('git', ['-c', 'core.fsmonitor=false', ...args], { cwd, env: { ...process.env, ...env }, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
+
+function parse(argv) {
+  const o = { positional: [], install: null, date: null, repo: resolve(HERE, '..', '..') };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--install' || a === '--date' || a === '--repo') {
+      if (i + 1 >= argv.length) fail(`${a} needs a value\n${USAGE}`);
+      o[a.slice(2)] = argv[++i];
+    } else if (a.startsWith('--')) fail(`unknown option ${a}\n${USAGE}`);
+    else o.positional.push(a);
+  }
+  return o;
+}
+
+function main() {
+  const o = parse(process.argv.slice(2));
+  if (o.positional.length < 1 || o.positional.length > 2) fail(USAGE);
+  const [commit, out] = o.positional.length === 2 ? o.positional : ['HEAD', o.positional[0]];
+  const repo = realpathSync(o.repo);
+  let sha;
+  try { sha = git(repo, ['rev-parse', '--verify', `${commit}^{commit}`]); } catch { fail(`not a commit: ${commit}`); }
+  const now = new Date();
+  const date = o.date ?? `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`; // local date
+  if (!/^\d{4}\.\d{2}\.\d{2}$/.test(date)) fail(`bad --date ${date}`);
+
+  // the output must not be inside the repo or the projects root; the check uses real paths, so a symlink cannot hide it
+  const dest = resolve(out);
+  mkdirSync(dest, { recursive: true });
+  const target = realpathSync(dest);
+  const projects = join(homedir(), 'software_development', 'projects');
+  if (inside(target, repo) || inside(target, projects) || inside(repo, target)) fail(`refusing: ${target} is inside (or contains) the repo or the projects root`);
+  const isRepo = existsSync(join(target, '.git'));
+  if (!isRepo && readdirSync(target).length > 0) fail(`refusing: ${target} is not empty and is not an export repo`);
+
+  // stage next to the output, so a failed gate leaves the output untouched
+  const stage = mkdtempSync(join(dirname(target), `.${basename(target)}-stage-`));
+  try {
+    const denylist = git(repo, ['show', `${sha}:release/private-paths.txt`]);
+    const r = runExport(repo, stage, denylist, sha);
+    console.log(`export ${sha.slice(0, 12)}: copied ${r.copied} files, left out ${r.skipped} private paths`);
+    for (const h of r.hits) console.log(`MARKER ${h}`);
+    for (const p of r.problems) console.log(`PROBLEM ${p}`);
+    if (r.hits.length + r.problems.length > 0) fail('markers or problems in the export; nothing committed', 1);
+
+    const args = [join(HERE, 'preflight'), stage, '--require-fingerprint'];
+    if (o.install !== null) args.push('--install', o.install);
+    const pf = spawnSync(process.execPath, args, { stdio: 'inherit' });
+    if (pf.status !== 0) fail(`preflight exited ${pf.status}; nothing committed`, pf.status === 1 ? 1 : 2);
+
+    // replace the working tree (keep .git) with the staged tree, then commit
+    if (!isRepo) git(target, ['init', '-q', '-b', 'main']);
+    for (const e of readdirSync(target)) if (e !== '.git') rmSync(join(target, e), { recursive: true, force: true });
+    for (const e of readdirSync(stage)) cpSync(join(stage, e), join(target, e), { recursive: true });
+    const ident = { GIT_AUTHOR_NAME: AUTHOR.name, GIT_AUTHOR_EMAIL: AUTHOR.email, GIT_COMMITTER_NAME: AUTHOR.name, GIT_COMMITTER_EMAIL: AUTHOR.email };
+    const quiet = ['-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', '-c', 'commit.template=', '-c', 'core.autocrlf=false'];
+    git(target, [...quiet, 'add', '-A'], ident);
+    if (git(target, ['status', '--porcelain']) === '') { console.log('export: tree identical to the last export; no commit made'); return; }
+    execFileSync('git', ['-c', 'core.fsmonitor=false', ...quiet, 'commit', '-q', '-m', `Release ${date}`, '-m', `Signed-off-by: ${AUTHOR.name}`], { cwd: target, env: { ...process.env, ...ident } });
+    const exported = git(target, ['rev-parse', 'HEAD']);
+    mkdirSync(join(repo, 'release'), { recursive: true });
+    appendFileSync(join(repo, 'release', 'exports.log'), `${new Date().toISOString()} private=${sha} export=${exported} release=${date} out=${target}\n`);
+    console.log(`export: committed ${exported.slice(0, 12)} "Release ${date}" in ${target} (no remote, not pushed)`);
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
+try {
+  main();
+} catch (e) {
+  if (!(e instanceof ExportError)) throw e;
+  console.error(`export: ${e.message}`);
+  process.exitCode = e.code;
+}

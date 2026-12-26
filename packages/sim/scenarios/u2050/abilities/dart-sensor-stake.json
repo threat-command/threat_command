@@ -1,0 +1,229 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.dart-sensor-stake",
+  "description": "FI-6a-3 proof (the Sensor stake): with no Command Hub on the map, a Dart drops a Sensor Stake (a Mesh node of radius 150 that lasts 20 seconds) beside a Longbow. The Longbow, ordered at an enemy Depot 534 away, has the Mesh range (500) and fires from where it stands inside the first two seconds. The stake lapses at tick 605; at tick 630 the same Longbow is ordered at the Depot again, now has its plain 400 range, and has to drive to reach it. Fails when the stake has no aura: the Longbow has to drive from the start and fires late.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 29,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "dart",
+      "template": "u2050.Dart",
+      "owner": "a",
+      "pos": [
+        640,
+        620
+      ]
+    },
+    {
+      "ref": "longbow",
+      "template": "u2050.Longbow",
+      "owner": "a",
+      "pos": [
+        600,
+        620
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1120,
+        500
+      ]
+    },
+    {
+      "ref": "depot2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        1120,
+        740
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "dart"
+      ],
+      "power": "u2050.Power_SensorStake",
+      "pos": [
+        620,
+        620
+      ]
+    },
+    {
+      "tick": 1860,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot"
+    },
+    {
+      "tick": 2480,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "depot2"
+    }
+  ],
+  "run": {
+    "maxTicks": 2800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "minTick": 1860,
+      "maxTick": 1920,
+      "min": 1
+    },
+    {
+      "check": "travel",
+      "ref": "longbow",
+      "fromTick": 2490,
+      "atLeast": 20
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b7832723",
+      "43a0a193",
+      "038cf88f",
+      "51539a77",
+      "142b9919",
+      "47fb53f5",
+      "7390c2a9",
+      "75350391",
+      "2a3e7f44",
+      "eaa87122",
+      "367eff68",
+      "dabb50c2",
+      "57b4bf04",
+      "b448b2fa",
+      "3743b2d2",
+      "0dff1c50",
+      "d2087774",
+      "97c0c385",
+      "f3307549",
+      "0f2d3565",
+      "79af11bd",
+      "182295f5",
+      "aa2561ad",
+      "8ceb8895",
+      "2fb91329",
+      "20d96552",
+      "e27fd2a2",
+      "e144e76e",
+      "1a0453da",
+      "482dd3f2",
+      "4cad1670",
+      "45218584",
+      "ad3a28d0",
+      "c0a88180",
+      "0ab61f33",
+      "e2368fa3",
+      "6045a9f9",
+      "e997e381",
+      "464d039b",
+      "ce38641f",
+      "cc834435",
+      "9cf72681",
+      "da39a04c",
+      "5e435418",
+      "0b8aa936",
+      "93d21e46",
+      "9b9da628",
+      "9f37d7ae",
+      "210fe566",
+      "b810825c",
+      "6c6964ec",
+      "9c9de92b",
+      "b77fe8d7",
+      "5b4c54f1",
+      "2f5af7c5",
+      "f9c2d6f3",
+      "2b7e7383",
+      "a181167d",
+      "41bd1ca5",
+      "15d74c34",
+      "d52b642c",
+      "f526966b",
+      "1836a6ee",
+      "8eff5a2e",
+      "0102aab4",
+      "e5fd011f",
+      "d5f24c5b",
+      "9f4d0524",
+      "46f008d4",
+      "01c662de",
+      "510179d9",
+      "133fb162",
+      "4e555d4c",
+      "f9aa10a1",
+      "943e7d18",
+      "4cf42729",
+      "685ebaad",
+      "bd660469",
+      "efa757b9",
+      "d455ef5b",
+      "be604821",
+      "f8ab87d2",
+      "e996dff0",
+      "9686b468",
+      "2f9802c6",
+      "e8d97131",
+      "6bb47d97",
+      "3490ac06",
+      "83b26374",
+      "1a32b134",
+      "ee0bdf95",
+      "9e57aee9",
+      "8dd23bb0"
+    ]
+  }
+}

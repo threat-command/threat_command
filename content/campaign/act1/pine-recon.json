@@ -1,0 +1,277 @@
+{
+  "schema": "gen.mission/0",
+  "id": "pine-recon",
+  "version": 2,
+  "number": "1.3",
+  "act": 1,
+  "words": "pine-recon",
+  "after": ["landfall"],
+  "map": { "core": "hollow-pines" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 0, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "argent", "general": "netrunner", "start": 1, "team": 1, "base": "none" },
+    { "slot": 2, "kind": "script", "faction": "kiln", "team": 2, "color": 1 }
+  ],
+  "areas": [
+    { "id": "drop", "circle": [720, 720, 250] },
+    { "id": "batA", "circle": [800, 2200, 200] },
+    { "id": "batC", "circle": [1700, 2500, 200] },
+    { "id": "batB", "circle": [2600, 1500, 200] },
+    { "id": "fall", "circle": [2500, 2400, 200] }
+  ],
+  "marks": [
+    { "while": [ "markA" ], "at": "batA", "name": "West junction" },
+    { "while": [ "markB" ], "until": [ "markA", "markC" ], "at": "batB", "name": "East junction" },
+    { "while": [ "markC" ], "at": "batC", "name": "North road" },
+    { "while": [ "markB", "markC" ], "after": [ "markA", "markB", "markC" ], "at": "fall", "name": "North-east clearing" }
+  ],
+  "units": [
+    {
+      "team": "lantern", "owner": 1, "at": "drop",
+      "units": [ { "template": "u2050.ForwardRelay", "count": 1 } ]
+    },
+    {
+      "team": "strike", "owner": 1, "at": "drop",
+      "units": [
+        { "template": "u2050.Kite", "count": 2 },
+        { "template": "u2050.Conductor", "count": 2 },
+        { "template": "u2050.Warden", "count": 6 },
+        { "template": "u2050.Shade", "count": 1 }
+      ]
+    },
+    {
+      "team": "batteryA", "owner": 2, "at": "batA",
+      "units": [ { "template": "u2050.Pyre", "count": { "easy": 2, "normal": 2, "hard": 3 } } ]
+    },
+    {
+      "team": "batteryB", "owner": 2, "at": "batB",
+      "units": [ { "template": "u2050.Pyre", "count": { "easy": 2, "normal": 2, "hard": 3 } } ]
+    },
+    {
+      "team": "batteryC", "owner": 2, "at": "batC",
+      "units": [ { "template": "u2050.Pyre", "count": { "easy": 2, "normal": 2, "hard": 3 } } ]
+    },
+    {
+      "team": "guardA", "owner": 2, "at": "batA",
+      "units": [ { "template": "u2050.Levy", "count": { "easy": 2, "normal": 4, "hard": 6 } }, { "template": "u2050.Breaker", "count": { "easy": 1, "normal": 2, "hard": 3 } }, { "template": "u2050.Thresher", "count": { "easy": 0, "normal": 1, "hard": 2 } } ]
+    },
+    {
+      "team": "guardB", "owner": 2, "at": "batB",
+      "units": [ { "template": "u2050.Levy", "count": { "easy": 3, "normal": 4, "hard": 6 } }, { "template": "u2050.Breaker", "count": { "easy": 1, "normal": 2, "hard": 3 } }, { "template": "u2050.Thresher", "count": { "easy": 0, "normal": 0, "hard": 2 } } ]
+    },
+    {
+      "team": "guardC", "owner": 2, "at": "batC",
+      "units": [ { "template": "u2050.Levy", "count": { "easy": 3, "normal": 4, "hard": 6 } }, { "template": "u2050.Breaker", "count": { "easy": 1, "normal": 2, "hard": 3 } }, { "template": "u2050.Thresher", "count": { "easy": 0, "normal": 0, "hard": 2 } } ]
+    }
+  ],
+  "teams": [],
+  "timers": [
+    { "id": "dawn", "shown": true },
+    { "id": "uplinkA", "shown": true },
+    { "id": "uplinkB", "shown": true },
+    { "id": "uplinkC", "shown": true },
+    { "id": "uplinkFB", "shown": true },
+    { "id": "uplinkFC", "shown": true }
+  ],
+  "objectives": [
+    { "id": "markA", "kind": "primary", "start": "active" },
+    { "id": "markB", "kind": "primary", "start": "active" },
+    { "id": "markC", "kind": "primary", "start": "active" },
+    { "id": "silence", "kind": "optional", "start": "active" }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [ { "type": "time", "atLeast": 1 } ],
+      "do": [
+        { "type": "startTimer", "timer": "dawn", "seconds": { "easy": 840, "normal": 780, "hard": 720 } },
+        { "type": "orderTeam", "team": "batteryA", "order": "guard", "to": "batA" },
+        { "type": "orderTeam", "team": "batteryB", "order": "guard", "to": "batB" },
+        { "type": "orderTeam", "team": "batteryC", "order": "guard", "to": "batC" },
+        { "type": "orderTeam", "team": "guardA", "order": "guard", "to": "batA" },
+        { "type": "orderTeam", "team": "guardB", "order": "guard", "to": "batB" },
+        { "type": "orderTeam", "team": "guardC", "order": "guard", "to": "batC" },
+        { "type": "say", "line": "intro" }
+      ]
+    },
+    {
+      "id": "markedA",
+      "when": [
+        { "type": "objective", "id": "markA", "is": "active" },
+        { "type": "areaHas", "area": "batA", "team": "batteryA", "count": 1 },
+        { "type": "areaHas", "area": "batA", "team": "lantern", "count": 1, "forSeconds": 20, "timer": "uplinkA" }
+      ],
+      "do": [
+        { "type": "objective", "id": "markA", "state": "complete" },
+        { "type": "say", "line": "markedA" }
+      ]
+    },
+    {
+      "id": "markedB",
+      "when": [
+        { "type": "objective", "id": "markB", "is": "active" },
+        { "type": "areaHas", "area": "batB", "team": "batteryB", "count": 1 },
+        { "type": "areaHas", "area": "batB", "team": "lantern", "count": 1, "forSeconds": 20, "timer": "uplinkB" }
+      ],
+      "do": [
+        { "type": "objective", "id": "markB", "state": "complete" },
+        { "type": "say", "line": "markedB" }
+      ]
+    },
+    {
+      "id": "markedC",
+      "when": [
+        { "type": "objective", "id": "markC", "is": "active" },
+        { "type": "areaHas", "area": "batC", "team": "batteryC", "count": 1 },
+        { "type": "areaHas", "area": "batC", "team": "lantern", "count": 1, "forSeconds": 20, "timer": "uplinkC" }
+      ],
+      "do": [
+        { "type": "objective", "id": "markC", "state": "complete" },
+        { "type": "say", "line": "markedC" }
+      ]
+    },
+    {
+      "id": "markedFB",
+      "when": [
+        { "type": "objective", "id": "markB", "is": "active" },
+        { "type": "flag", "name": "movedB" },
+        { "type": "areaHas", "area": "fall", "team": "batteryB", "count": 1 },
+        { "type": "areaHas", "area": "fall", "team": "lantern", "count": 1, "forSeconds": 20, "timer": "uplinkFB" }
+      ],
+      "do": [
+        { "type": "objective", "id": "markB", "state": "complete" },
+        { "type": "say", "line": "markedB" }
+      ]
+    },
+    {
+      "id": "markedFC",
+      "when": [
+        { "type": "objective", "id": "markC", "is": "active" },
+        { "type": "flag", "name": "movedC" },
+        { "type": "areaHas", "area": "fall", "team": "batteryC", "count": 1 },
+        { "type": "areaHas", "area": "fall", "team": "lantern", "count": 1, "forSeconds": 20, "timer": "uplinkFC" }
+      ],
+      "do": [
+        { "type": "objective", "id": "markC", "state": "complete" },
+        { "type": "say", "line": "markedC" }
+      ]
+    },
+    {
+      "id": "silencedA",
+      "when": [ { "type": "objective", "id": "markA", "is": "active" }, { "type": "teamDestroyed", "team": "batteryA" } ],
+      "do": [ { "type": "objective", "id": "markA", "state": "complete" }, { "type": "say", "line": "markedA" } ]
+    },
+    {
+      "id": "silencedB",
+      "when": [ { "type": "objective", "id": "markB", "is": "active" }, { "type": "teamDestroyed", "team": "batteryB" } ],
+      "do": [ { "type": "objective", "id": "markB", "state": "complete" }, { "type": "say", "line": "markedB" } ]
+    },
+    {
+      "id": "silencedC",
+      "when": [ { "type": "objective", "id": "markC", "is": "active" }, { "type": "teamDestroyed", "team": "batteryC" } ],
+      "do": [ { "type": "objective", "id": "markC", "state": "complete" }, { "type": "say", "line": "markedC" } ]
+    },
+    {
+      "id": "relocAB",
+      "when": [
+        { "type": "objective", "id": "markA", "is": "complete" },
+        { "type": "objective", "id": "markB", "is": "active" },
+        { "type": "objective", "id": "markC", "is": "active" }
+      ],
+      "do": [
+        { "type": "setFlag", "name": "movedB" },
+        { "type": "orderTeam", "team": "batteryB", "order": "move", "to": "fall" },
+        { "type": "orderTeam", "team": "guardB", "order": "attackMove", "to": "fall" },
+        { "type": "camera", "to": "batB" },
+        { "type": "say", "line": "moving" }
+      ]
+    },
+    {
+      "id": "relocCB",
+      "when": [
+        { "type": "objective", "id": "markC", "is": "complete" },
+        { "type": "objective", "id": "markA", "is": "active" },
+        { "type": "objective", "id": "markB", "is": "active" }
+      ],
+      "do": [
+        { "type": "setFlag", "name": "movedB" },
+        { "type": "orderTeam", "team": "batteryB", "order": "move", "to": "fall" },
+        { "type": "orderTeam", "team": "guardB", "order": "attackMove", "to": "fall" },
+        { "type": "camera", "to": "batB" },
+        { "type": "say", "line": "moving" }
+      ]
+    },
+    {
+      "id": "relocBC",
+      "when": [
+        { "type": "objective", "id": "markB", "is": "complete" },
+        { "type": "objective", "id": "markA", "is": "active" },
+        { "type": "objective", "id": "markC", "is": "active" }
+      ],
+      "do": [
+        { "type": "setFlag", "name": "movedC" },
+        { "type": "orderTeam", "team": "batteryC", "order": "move", "to": "fall" },
+        { "type": "orderTeam", "team": "guardC", "order": "attackMove", "to": "fall" },
+        { "type": "camera", "to": "batC" },
+        { "type": "say", "line": "moving" }
+      ]
+    },
+    {
+      "id": "silenced",
+      "when": [
+        { "type": "objective", "id": "silence", "is": "active" },
+        { "type": "teamDestroyed", "team": "batteryA" },
+        { "type": "teamDestroyed", "team": "batteryB" },
+        { "type": "teamDestroyed", "team": "batteryC" }
+      ],
+      "do": [
+        { "type": "objective", "id": "silence", "state": "complete" },
+        { "type": "say", "line": "silenced" }
+      ]
+    },
+    {
+      "id": "won",
+      "when": [
+        { "type": "objective", "id": "markA", "is": "complete" },
+        { "type": "objective", "id": "markB", "is": "complete" },
+        { "type": "objective", "id": "markC", "is": "complete" }
+      ],
+      "do": [
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "dawnA",
+      "when": [ { "type": "timerDone", "timer": "dawn" }, { "type": "objective", "id": "markA", "is": "active" } ],
+      "do": [ { "type": "objective", "id": "markA", "state": "failed" } ]
+    },
+    {
+      "id": "dawnB",
+      "when": [ { "type": "timerDone", "timer": "dawn" }, { "type": "objective", "id": "markB", "is": "active" } ],
+      "do": [ { "type": "objective", "id": "markB", "state": "failed" } ]
+    },
+    {
+      "id": "dawnC",
+      "when": [ { "type": "timerDone", "timer": "dawn" }, { "type": "objective", "id": "markC", "is": "active" } ],
+      "do": [ { "type": "objective", "id": "markC", "state": "failed" } ]
+    },
+    {
+      "id": "dawn",
+      "when": [ { "type": "timerDone", "timer": "dawn" } ],
+      "do": [
+        { "type": "say", "line": "dawn" },
+        { "type": "end", "result": "lose" }
+      ]
+    },
+    {
+      "id": "lanternLost",
+      "when": [ { "type": "teamDestroyed", "team": "lantern" } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    }
+  ]
+}

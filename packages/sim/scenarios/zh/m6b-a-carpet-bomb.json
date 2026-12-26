@@ -1,0 +1,311 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-a-carpet-bomb",
+  "description": "The real China Command Center (command set slot 2, Early_Command_ChinaCarpetBomb) fires Early_SuperweaponChinaCarpetBomb (science Early_SCIENCE_ChinaCarpetBomb owned; ReloadTime 150,000 ms = 4,500 ticks) at an America Barracks (1,000 health) at (1000, 1000) at tick 100. INI: OCL SUPERWEAPON_ChinaCarpetBomb = one ChinaJetCarpetBomber with 10 ChinaCarpetBomb (DeliveryDistance 350, DropDelay 300 ms = 9 ticks, DropOffset z -2). INDEPENDENT BASIS: EA creates the 10 bombs with the bomber (tick 100) and releases one every DropDelay + 1 = 10 ticks, the first bomb carries the power's completion die (EA ObjectCreationList.cpp 466-488: payload item 0), so specialPowerCompleted fires once; the bombs that land on the Barracks deal 300 each (explosion vs StructureArmor) and the last one 100: the Barracks (1,000 health) is destroyed. Recharge 4,500 ticks: not ready at 4,599, ready at 4,600. RE-RECORDED at the GLA integration (decision G-D4, planned re-record 1 of 2: the transport keys). The v5 pack writes EA's eight TransportContain keys (ScatterNearbyOnExit, OrientLikeContainerOnExit, KeepContainerVelocityOnExit, ExitPitchRate, DestroyRidersWhoAreNotFreeToExit, GoAggressiveOnExit, DelayExitInAir and WeaponBonusPassedToPassengers) on every USA and China transport, and the engine honours them, so every unload and every shot-down cargo plane differs from the pack before. Cause isolated by removing the keys from the pack in groups: with OrientLikeContainerOnExit, KeepContainerVelocityOnExit and ExitPitchRate stripped from the cargo planes and bombers every recorded hash of this scenario returns, and no other key does. Its riders now leave the plane facing its heading, keeping its velocity, so their positions, and with them every hash from the first exit, differ. Outcome: unchanged. Every expectation, the end tick and every event count are as before.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ],
+      "sciences": [
+        "zh.Early_SCIENCE_ChinaCarpetBomb"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.ChinaCommandCenter",
+      "owner": "china",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "cc"
+      ],
+      "power": "zh.Early_SuperweaponChinaCarpetBomb",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 4700
+  },
+  "expect": [
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponChinaCarpetBomb",
+      "ready": true,
+      "atTick": 99
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponChinaCarpetBomb",
+      "ready": false,
+      "atTick": 150
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponChinaCarpetBomb",
+      "ready": false,
+      "atTick": 4599
+    },
+    {
+      "check": "power",
+      "player": "china",
+      "power": "zh.Early_SuperweaponChinaCarpetBomb",
+      "ready": true,
+      "atTick": 4600
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.ChinaJetCarpetBomber"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "objectCreated",
+      "where": {
+        "template": "zh.ChinaCarpetBomb"
+      },
+      "count": 10
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "count": 10
+    },
+    {
+      "check": "event",
+      "type": "payloadDelivered",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerCompleted",
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "t1",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ee467498",
+      "c796c31d",
+      "7f9cb327",
+      "f3bf9328",
+      "f23959e2",
+      "21c9626c",
+      "5fac5907",
+      "ac4090cf",
+      "7cdf5b8d",
+      "22a8f436",
+      "316e3888",
+      "f1c3b83a",
+      "b1894ac1",
+      "8d9d5b69",
+      "e3794240",
+      "d2b2ae52",
+      "969948d3",
+      "ba9c1122",
+      "75a11510",
+      "7d49bd72",
+      "2af92711",
+      "db37d48c",
+      "59c62ffb",
+      "b7db3339",
+      "abd26e17",
+      "5e7e307e",
+      "488708c4",
+      "2625e4aa",
+      "e2545d20",
+      "96759d56",
+      "f35c126c",
+      "b99dea42",
+      "1cf6e848",
+      "9bd16afe",
+      "e861684d",
+      "6e028bdf",
+      "6179eb89",
+      "b38b9d13",
+      "ccb2c94d",
+      "949844cf",
+      "10d88d41",
+      "e9a9463b",
+      "bd06864e",
+      "7f249d48",
+      "533cef92",
+      "0de60474",
+      "6eaa5606",
+      "1bdcc1d0",
+      "0806207a",
+      "78e8a2c4",
+      "89578e76",
+      "49efae45",
+      "836841bb",
+      "4ed4f261",
+      "8bc3330f",
+      "61c036c5",
+      "af89903b",
+      "c371d809",
+      "342f9187",
+      "92e52806",
+      "8b3838e4",
+      "8ff4015a",
+      "2a165c50",
+      "a99cb10e",
+      "7aa7be7c",
+      "60db9c42",
+      "5640ba00",
+      "cbf864ee",
+      "2f066a65",
+      "d22490df",
+      "3309ca31",
+      "2182f8eb",
+      "86206139",
+      "bf76179b",
+      "5ff31945",
+      "bf65b797",
+      "ec636a86",
+      "a2d69ae0",
+      "d50c6902",
+      "4a16305c",
+      "ed41a6fe",
+      "9d7f4be4",
+      "df3b933e",
+      "1e4eba90",
+      "7f5e325a",
+      "13cf876d",
+      "dcb96923",
+      "ccddfe39",
+      "c9abf4bf",
+      "736108e9",
+      "5cb1593f",
+      "0c3b8b25",
+      "9e2c9dcb",
+      "cc72f61e",
+      "186547e4",
+      "1a10168a",
+      "20252df0",
+      "3dddd1f6",
+      "221c6448",
+      "1867943e",
+      "a4621384",
+      "151e005a",
+      "38b285fd",
+      "31ab0b17",
+      "3593af71",
+      "fb517d6b",
+      "d2a0f461",
+      "e283fc73",
+      "b32ddd45",
+      "329bb5f7",
+      "f51edbee",
+      "90844438",
+      "f3cdd3b2",
+      "a8beb3bc",
+      "17301086",
+      "f612fd5c",
+      "627f599e",
+      "831af110",
+      "963ea4e2",
+      "27d04fe5",
+      "29f04903",
+      "c2b21f39",
+      "cdf23637",
+      "59b0bf61",
+      "8b2a3c9f",
+      "09fc6dd5",
+      "9ee69b23",
+      "a9858a26",
+      "bcf5dba4",
+      "7644dfda",
+      "16b8c048",
+      "7a2f2bde",
+      "a74aaa08",
+      "c499ca0e",
+      "04506fbc",
+      "13a67492",
+      "128525a1",
+      "cd0a0ef3",
+      "2556d8fd",
+      "9f2044cf",
+      "809ddb09",
+      "f39da8fb",
+      "6bc14a05",
+      "9068b417",
+      "c8035271",
+      "95ce5618",
+      "432f979e",
+      "580ae75c",
+      "10a884a2",
+      "00fc1bd0",
+      "173fa716",
+      "a3778a34",
+      "c63417fa",
+      "c5f0a715",
+      "43b67c2b",
+      "80845de1"
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.abilities.auger-drill",
+  "description": "Auger drill (docs/plans/null-directive-completion.md WP4, docs/components/cover-shield.md \"Kind targets\"): one Auger attack-moves to an enemy Fabricator with a Tote and a Mite standing beside it, another is ordered to attack the Tote. The first drills the structure and never touches the units; the second refuses the order, stays where it stands, and the Auger never walks to the Tote. A Phalanx beside them is ordered at the Mite and refuses it (the hammer hits vehicles only); another is ordered at the Tote and kills it with the hammer (six hits of 30 on 180). The drill is armorPiercing 30 every 15 ticks against the structure armour (60 percent): 18 a shot, 36 a second (the Fabricator held 900, 774 after 300 ticks (the Auger got new tracks in the Null Directive movement change and drills one shot, 15 ticks, later: the first shot lands at tick 202), and 36 less at each 30 ticks from tick 180 on). Fails when the drill hurts a unit, when the Auger refuses the structure, or when its damage no longer matches the weapon data.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        160
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ra",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        300,
+        1100
+      ]
+    },
+    {
+      "ref": "rb",
+      "template": "u2050.Reactor",
+      "owner": "b",
+      "pos": [
+        1300,
+        1400
+      ]
+    },
+    {
+      "ref": "fab",
+      "template": "u2050.Fabricator",
+      "owner": "b",
+      "pos": [
+        900,
+        500
+      ]
+    },
+    {
+      "ref": "tote",
+      "template": "u2050.Tote",
+      "owner": "b",
+      "pos": [
+        880,
+        560
+      ]
+    },
+    {
+      "ref": "mite",
+      "template": "u2050.Mite",
+      "owner": "b",
+      "pos": [
+        860,
+        520
+      ]
+    },
+    {
+      "ref": "drillA",
+      "template": "u2050.Auger",
+      "owner": "a",
+      "pos": [
+        700,
+        500
+      ]
+    },
+    {
+      "ref": "drillB",
+      "template": "u2050.Auger",
+      "owner": "a",
+      "pos": [
+        700,
+        600
+      ]
+    },
+    {
+      "ref": "hammerA",
+      "template": "u2050.Phalanx",
+      "owner": "a",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "hammerB",
+      "template": "u2050.Phalanx",
+      "owner": "a",
+      "pos": [
+        820,
+        620
+      ]
+    },
+    {
+      "ref": "ra2",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        400,
+        1100
+      ]
+    },
+    {
+      "ref": "ra3",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        500,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackMove",
+      "objects": [
+        "drillA"
+      ],
+      "to": [
+        900,
+        500
+      ]
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "drillB"
+      ],
+      "target": "tote"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "hammerA"
+      ],
+      "target": "mite"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "hammerB"
+      ],
+      "target": "tote"
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "health",
+      "ref": "fab",
+      "min": 773.99,
+      "max": 774.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "mite",
+      "min": 59.99,
+      "max": 60.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "drillA",
+      "min": 399.99,
+      "max": 400.01,
+      "atTick": 300
+    },
+    {
+      "check": "health",
+      "ref": "drillB",
+      "min": 399.99,
+      "max": 400.01,
+      "atTick": 300
+    },
+    {
+      "check": "position",
+      "ref": "drillB",
+      "near": [
+        700,
+        600
+      ],
+      "within": 5
+    },
+    {
+      "check": "alive",
+      "ref": "tote",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "44509623",
+      "48d914c6",
+      "38adae95",
+      "c367b2e4",
+      "5a93c87f",
+      "89282a85",
+      "e1edddd1",
+      "672a93c1",
+      "de074259",
+      "66a3bbc6"
+    ]
+  }
+}

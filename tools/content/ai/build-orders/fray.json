@@ -1,0 +1,137 @@
+{
+  "schema": "gen.build-order/0",
+  "faction": "fray",
+  "draft": true,
+  "doctrine": ["abilities", "powers"],
+  "rearmAfterEscalation": 120,
+  "recruitIdle": [{"team": "Wave Infantry", "afterEscalation": 72}, {"team": "Wave Razor", "afterEscalation": 72}],
+  "center": [0.8, -0.6],
+  "radius": 149.6,
+  "walls": [
+    { "slug": "tank-trap", "count": 4, "afterEscalation": 10, "creditsAtLeast": 1000, "requires": "flak-nest" }
+  ],
+  "notBuilt": [],
+  "notBought": [],
+  "notBoughtUpgrades": [
+    { "upgrade": "Fortified Structures", "reason": "the Fray cannot pay $850 for 25% less structure damage without cutting its army: at a $2,200 bank gate a 24-game smoke (Fray v Null Directive) bought it on 0 of 24 sides, since its bank after minute 6 reaches $1,800 on at most 3 sides; a lower gate takes the money of the Rattlers (the cheaper Scrap Shrouds and Scrambler I, bought ahead of Hard Cover, cost 19% of them in the same smoke)" },
+    { "upgrade": "Scrambler II", "reason": "a hack lasts at most 15 s and only the Null Directive hacks (Scrambler I is bought against it); another 25% is under 4 s a hack for $1,200" },
+    { "upgrade": "Street Uplink", "reason": "the plan has no `hack` entry and no hacker team inside the Hideout (FI-8 D7), so nothing ever fires the Street Hack the uplink unlocks; bought with the hackers if they return (D2 item 5)" }
+  ],
+  "note": "Fray's skirmish build order. Fray has no power grid, so the order starts with the Cache. Slugs are those of docs/skins/2050/fray.json. DRAFT: the order and the army mix are ours, not Fray's design. Wave Corrosive is eligible against every faction: since card B4 the spray corrodes machines too. Against a Null Directive Core, Wave Armor Spindle trades one Rattler slot for a Mire because the standalone Corrosive wave loses factory time to higher-priority teams.",
+  "buildList": [
+    { "slug": "hideout", "pos": [0, 0], "angleDeg": 0, "rebuilds": -1, "automatic": true },
+    { "slug": "camp", "pos": [-110, 20], "angleDeg": 180 },
+    { "slug": "chop-shop", "pos": [0, 115], "angleDeg": 270 },
+    { "slug": "compound", "pos": [20, -118], "angleDeg": 0 },
+    { "slug": "hailstorm", "pos": [-110, -100], "angleDeg": 45 }
+  ],
+  "steps": [
+    { "name": "Build Supply Center", "slug": "cache", "below": 1, "supplyCenter": true },
+    { "name": "Build Infantry Production", "slug": "camp", "below": 1, "requires": "cache" },
+    { "name": "Build Vehicle Production", "slug": "chop-shop", "below": 1, "requires": "cache" },
+    { "name": "Build Workshop", "slug": "compound", "below": 1, "requires": "chop-shop", "afterEscalation": 6, "creditsAtLeast": 2250 },
+    { "name": "Build Hailstorm", "slug": "hailstorm", "below": 1, "requires": "compound", "afterEscalation": 42, "creditsAtLeast": 4300 }
+  ],
+  "defense": [
+    { "requires": "cache", "slug": "flak-nest", "afterEscalation": 4, "creditsAtMost": 1200 },
+    { "requires": "compound", "slug": "tripwire", "afterEscalation": 4, "creditsAtMost": 1200, "count": 2 }
+  ],
+  "teams": [
+    { "name": "Wave Infantry", "units": [{ "slug": "partisan", "min": 4, "max": 6 }, { "slug": "barb", "min": 2, "max": 4 }], "priority": 5, "maxInstances": 2, "wave": "any", "unlessEnemy": { "slug": "core", "atLeast": 1 }, "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Armor", "units": [{ "slug": "rattler", "min": 2, "max": 3 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "autoReinforce": true, "recruitable": false, "initialIdleFrames": 30, "savesFor": ["Build Workshop", "Wave Hero"] },
+    { "name": "Wave Scrap", "units": [{ "slug": "magpie", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Armor Spindle", "units": [{ "slug": "mire", "min": 1, "max": 1 }, { "slug": "rattler", "min": 1, "max": 2 }], "priority": 7, "maxInstances": 2, "wave": "any", "requires": "chop-shop", "requiresEnemy": { "slug": "core", "atLeast": 1 }, "autoReinforce": true, "recruitable": false, "initialIdleFrames": 30, "savesFor": ["Build Workshop", "Wave Hero"] },
+    { "name": "Wave Scrap Spindle", "units": [{ "slug": "magpie", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "chop-shop", "requiresEnemy": { "slug": "core", "atLeast": 1 }, "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Slinger", "units": [{ "slug": "sling", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "compound", "savesFor": ["Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Raiders", "units": [{ "slug": "skitter", "min": 1, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Corrosive", "units": [{ "slug": "mire", "min": 1, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Anti-Air", "units": [{ "slug": "hail", "min": 1, "max": 2 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "requiresEnemyAir": true },
+    { "name": "Wave Razor", "units": [{ "slug": "razor", "min": 1, "max": 2 }, { "slug": "tick", "min": 2, "max": 3 }, { "slug": "jack", "min": 0, "max": 1 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Mob", "units": [{ "slug": "trojan", "min": 1, "max": 1 }], "priority": 3, "maxInstances": 1, "wave": "any", "requires": "compound", "savesFor": ["Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Hero", "units": [{ "slug": "nomad", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "compound", "afterEscalation": 8, "creditsAtLeast": 2000, "holdForJetPack": true },
+    { "name": "Salvage", "units": [{ "slug": "bandit", "min": 1, "max": 1 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "stayHome": true, "recruitable": false, "savesFor": ["Build Workshop", "Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Detector", "units": [{ "slug": "rattler", "min": 1, "max": 1 }, { "slug": "snoop", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "recruitable": false, "requiresEnemyAny": [{ "slug": "wraith", "atLeast": 1 }, { "slug": "needle", "atLeast": 1 }, { "slug": "kite", "atLeast": 1 }, { "slug": "shade", "atLeast": 1 }, { "slug": "cipher", "atLeast": 1 }, { "slug": "splicer", "atLeast": 1 }, { "slug": "vesper", "atLeast": 1 }, { "slug": "hark", "atLeast": 1 }, { "slug": "mite", "atLeast": 1 }, { "slug": "jack", "atLeast": 1 }, { "slug": "nomad", "atLeast": 1 }, { "slug": "wire", "atLeast": 1 }, { "slug": "flak-nest", "atLeast": 1 }] },
+    { "name": "Home Detector", "units": [{ "slug": "snoop", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "stayHome": true, "recruitable": false, "requiresEnemyAny": [{ "slug": "wraith", "atLeast": 1 }, { "slug": "needle", "atLeast": 1 }, { "slug": "kite", "atLeast": 1 }, { "slug": "shade", "atLeast": 1 }, { "slug": "cipher", "atLeast": 1 }, { "slug": "splicer", "atLeast": 1 }, { "slug": "vesper", "atLeast": 1 }, { "slug": "hark", "atLeast": 1 }, { "slug": "mite", "atLeast": 1 }, { "slug": "jack", "atLeast": 1 }, { "slug": "nomad", "atLeast": 1 }, { "slug": "wire", "atLeast": 1 }, { "slug": "flak-nest", "atLeast": 1 }] },
+    { "name": "Tappers", "units": [{ "slug": "wire", "min": 2, "max": 2 }], "priority": 4, "maxInstances": 1, "wave": "any", "requires": "camp", "stayHome": true, "afterEscalation": 12, "recruitable": false, "lossBudget": 3 },
+    { "name": "Wave Forward", "units": [{ "slug": "ark", "min": 1, "max": 1 }], "priority": 3, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "afterEscalation": 8, "needsCredits": 2000, "savesFor": ["Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Assault", "units": [{ "slug": "ark", "min": 1, "max": 1 }, { "slug": "partisan", "min": 3, "max": 4 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "afterEscalation": 6, "needsCredits": 1200, "loadFirst": true, "recruitable": false, "savesFor": ["Wave Hero", "Build Hailstorm"] },
+    { "name": "Wave Slinger ND", "units": [{ "slug": "sling", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 3, "wave": "any", "requires": "compound", "requiresEnemy": { "slug": "core", "atLeast": 1 }, "savesFor": ["Wave Hero"] }
+  ],
+  "upgrades": [
+    { "name": "Base Stealth", "structure": "hideout", "object": true, "creditsAtLeast": 1500, "afterEscalation": 4 },
+    { "name": "Tow Winch", "structure": "compound", "creditsAtLeast": 1500, "afterEscalation": 8, "requiresUnit": "bandit" },
+    { "name": "Quick Hitch", "structure": "compound", "creditsAtLeast": 1800, "afterEscalation": 10 },
+    { "name": "Hard Cover", "structure": "compound", "creditsAtLeast": 2000, "afterEscalation": 12, "after": "Quick Hitch" },
+    { "name": "Scrap Shrouds", "structure": "flak-nest", "object": true, "creditsAtLeast": 1800, "afterEscalation": 20, "after": "Hard Cover" },
+    { "name": "Scrambler I", "structure": "hideout", "creditsAtLeast": 2400, "afterEscalation": 20, "after": "Hard Cover", "requiresEnemyAny": [{ "slug": "core", "atLeast": 1 }] }
+  ],
+  "jetPack": { "power": "NomadJetPack", "maxDefence": 400 },
+  "kits": {
+    "defaults": [
+      { "unit": "magpie", "kits": ["Plow", "Weld Rig"] },
+      { "unit": "rattler", "kits": ["Weld Rig"] },
+      { "unit": "hail", "kits": ["Weld Rig"] },
+      { "unit": "war-rig", "kits": ["Plow", "Flak Pod"] }
+    ],
+    "answers": [{ "kit": "Flak Pod", "enemyAir": true }]
+  },
+  "sciences": [["Card_Standard_R2_ScrapRain", "Card_Standard_R3_BoltOn", "Card_Standard_R4_WeldedPlating", "Card_Standard_R5_FrayFieldCommand"], ["Card_Standard_R2_GhostArmy", "Card_Standard_R3_CheapKits", "Card_Standard_R4_FrayLongBarrels", "Card_Standard_R5_HairTrigger"], ["Card_Standard_R2_SalvageCrews", "Card_Standard_R3_FraySeasonedCrews", "Card_Standard_R4_QuickBuilds", "Card_Standard_R5_ScrapKings"]],
+  "generals": {
+    "wreckers": {
+      "note": "The Economist: Standard's army without the Mire and the Ark the general gives up, and the War Rig team moved here from Standard (it was the Aggressive mode's). A cheap early team trades freely under a small mass value and an early fallback, so the first waves leave while the scrap piles up; then the Heap (a rank 2 card, bought first in every set), asked for in teams of one or two and paid in scrap, which the AI's production checks before it picks the team. The scrapKits doctrine spends the rest of the scrap on kits.",
+      "removeTeams": ["Wave Armor Spindle", "Wave Corrosive", "Wave Forward", "Wave Assault", "Wave Slinger ND"],
+      "notBought": [
+        { "science": "Card_Wreckers_R2_ScrapRain", "reason": "every set takes the Heap at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_Wreckers_R2_BoltOn", "reason": "every set takes the Heap at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_Wreckers_R5_JunkKing", "reason": "every set takes Scrap Detonation at rank 5: the Economist's wrecks are the ammunition, and the pass that fires it (doctrine/scrapDetonation.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" },
+        { "science": "Card_Wreckers_R5_EverythingBoltsOn", "reason": "every set takes Scrap Detonation at rank 5: the Economist's wrecks are the ammunition, and the pass that fires it (doctrine/scrapDetonation.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" }
+      ],
+      "teamsSaveFor": ["War Rig"],
+      "teams": [
+        { "name": "War Rig", "units": [{ "slug": "war-rig", "min": 1, "max": 1 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "afterEscalation": 18, "creditsAtLeast": 1400, "lossBudget": 3 },
+        { "name": "Wave Trade", "units": [{ "slug": "partisan", "min": 3, "max": 4 }, { "slug": "barb", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "camp" },
+        { "name": "Wave Heap", "units": [{ "slug": "heap", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "compound", "requiresScience": "Unit_Heap", "autoReinforce": true, "recruitable": false }
+      ],
+      "mass": { "value": 3000, "enemyPercent": 90, "fallbackAfter": 30 },
+      "sciences": [["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_StripCrews", "Card_Wreckers_R4_RollingYard", "Card_Wreckers_R5_ScrapDetonation"], ["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_HeapArmour", "Card_Wreckers_R4_SalvageRights", "Card_Wreckers_R5_ScrapDetonation"], ["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_GhostArmy", "Card_Wreckers_R4_WeldedPlating", "Card_Wreckers_R5_ScrapDetonation"]]
+    },
+    "ghost-cell": {
+      "note": "The Turtle (ambush): Standard's army without the Sling and the Magpie the general gives up. The Mirages (a rank 2 card, bought first in every set) and a Jack stay home with the Camps' free Snare Posts, so the Jack's Override takes the machine that comes in and the Turncoat card (rank 5, every set) turns the hurt column; the army leaves as one mass, once it holds one stolen unit (measured in F14), or at the fallback time. Mirage Project and the Turncoat pass are the doctrine's (F10).",
+      "removeTeams": ["Wave Scrap", "Wave Scrap Spindle", "Wave Slinger", "Wave Slinger ND"],
+      "notBought": [
+        { "science": "Card_GhostCell_R4_WideMirage", "reason": "every set takes Seasoned Crews at rank 4: Veteran vehicles are the Turtle's edge against the Null Directive, whose Spindles and Mandates out-trade plain Rattlers (the Sling that would answer them is the one thing the general gives up)" },
+        { "science": "Card_GhostCell_R4_HotWired", "reason": "every set takes Seasoned Crews at rank 4: Veteran vehicles are the Turtle's edge against the Null Directive, whose Spindles and Mandates out-trade plain Rattlers (the Sling that would answer them is the one thing the general gives up)" },
+        { "science": "Card_GhostCell_R2_GhostArmy", "reason": "every set takes the Mirage at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_GhostCell_R2_ScrapRain", "reason": "every set takes the Mirage at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_GhostCell_R5_GhostCellFieldCommand", "reason": "every set takes Turncoat at rank 5: the turned column is the ambush's payoff, and the pass that presses it (doctrine/turncoat.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" },
+        { "science": "Card_GhostCell_R5_HairTrigger", "reason": "every set takes Turncoat at rank 5: the turned column is the ambush's payoff, and the pass that presses it (doctrine/turncoat.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" }
+      ],
+      "teams": [
+        { "name": "Mirage Line", "units": [{ "slug": "mirage", "min": 2, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "requiresScience": "Unit_Mirage", "unlessEnemy": { "slug": "core", "atLeast": 1 }, "stayHome": true, "recruitable": false, "lossBudget": 4 },
+        { "name": "Jack Guard", "units": [{ "slug": "jack", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "stayHome": true, "recruitable": false, "afterEscalation": 6, "lossBudget": 3 }
+      ],
+      "mass": { "value": 8000, "enemyPercent": 110, "fallbackAfter": 60, "stolenAtLeast": 1 },
+      "sciences": [["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_BoltOn", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"], ["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_QuickHands", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"], ["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_SnareWeb", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"]]
+    },
+    "sky-rats": {
+      "note": "The Raider: Standard's army without the Rattler and the Trojan the general gives up. Gnats fly in flights of two or three, and every wave burns the enemy's harvesters and supply centres first (attackFirst). The Buzzard (a rank 2 card, bought first in every set) is flown as a team of its own and throws its Ticks at vehicles (the Razor's launch rule, F10). Short mass value and fallback so the flights leave often.",
+      "removeTeams": ["Wave Armor", "Wave Armor Spindle", "Wave Mob", "Wave Detector"],
+      "notBought": [
+        { "science": "Card_SkyRats_R4_RatLines", "reason": "every set takes Hot Rotors at rank 4: the Gnats and Buzzards are the whole army, so the damage card is the only rank 4 pick that adds to the Null Directive fight" },
+        { "science": "Card_SkyRats_R4_SpotterGnats", "reason": "every set takes Hot Rotors at rank 4: the Gnats and Buzzards are the whole army, so the damage card is the only rank 4 pick that adds to the Null Directive fight" },
+        { "science": "Card_SkyRats_R2_ScrapRain", "reason": "every set takes the Buzzard at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_SkyRats_R2_GhostArmy", "reason": "every set takes the Buzzard at rank 2: the general's own unit is its style and the plan is built around it, so the rank 2 pick is never spent on this card" },
+        { "science": "Card_SkyRats_R5_ArmouredGnats", "reason": "every set takes Locust Run at rank 5: the Raider's harvester hunt is its style, and the pass that flies it (doctrine/strikeCorridor.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" },
+        { "science": "Card_SkyRats_R5_CheapRotors", "reason": "every set takes Locust Run at rank 5: the Raider's harvester hunt is its style, and the pass that flies it (doctrine/strikeCorridor.ts) only ever runs when a set holds it (a 96-game smoke bought it on no side while it sat in one set of three)" }
+      ],
+      "teams": [
+        { "name": "Wave Gnat", "units": [{ "slug": "gnat", "min": 2, "max": 3 }], "priority": 5, "maxInstances": 2, "wave": "any", "requires": "chop-shop", "creditsAtLeast": 1200 },
+        { "name": "Wave Buzzard", "units": [{ "slug": "buzzard", "min": 1, "max": 2 }], "priority": 6, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "requiresScience": "Unit_Buzzard" }
+      ],
+      "attackFirst": ["harvester", "supply"],
+      "raidPriority": 12,
+      "mass": { "value": 3500, "enemyPercent": 100, "fallbackAfter": 36 },
+      "sciences": [["Card_SkyRats_R2_Buzzard", "Card_SkyRats_R3_BoltOn", "Card_SkyRats_R4_HotRotors", "Card_SkyRats_R5_LocustRun"], ["Card_SkyRats_R2_Buzzard", "Card_SkyRats_R3_RotorPlating", "Card_SkyRats_R4_HotRotors", "Card_SkyRats_R5_LocustRun"], ["Card_SkyRats_R2_Buzzard", "Card_SkyRats_R3_TickRacks", "Card_SkyRats_R4_HotRotors", "Card_SkyRats_R5_LocustRun"]]
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "gen.mission/0",
+  "id": "ford",
+  "version": 2,
+  "number": "1.2",
+  "act": 1,
+  "words": "ford",
+  "after": ["landfall"],
+  "map": { "core": "calder-ford" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 10000, "noRushMinutes": 9, "superweapons": "none" },
+  "players": [
+    { "slot": 1, "kind": "human", "faction": "argent", "general": "hardlight", "start": 1, "team": 1 },
+    { "slot": 2, "kind": "ai", "faction": "kiln", "general": "standard", "start": 2, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } },
+    { "slot": 3, "kind": "script", "faction": "kiln", "team": 2, "colorOf": 2 }
+  ],
+  "areas": [
+    { "id": "home", "circle": [850, 850, 450] },
+    { "id": "westFord", "circle": [1100, 820, 220] },
+    { "id": "westRoad", "circle": [150, 400, 150] },
+    { "id": "kilnBank", "circle": [1950, 1950, 200] },
+    { "id": "fordMid", "circle": [1500, 1250, 150] },
+    { "id": "seCrossing", "circle": [2750, 900, 180] },
+    { "id": "seFord", "circle": [2720, 620, 150] },
+    { "id": "seRoad", "circle": [1900, 500, 150] },
+    { "id": "nwCrossing", "circle": [700, 2650, 180] },
+    { "id": "nwFord", "circle": [370, 2400, 150] },
+    { "id": "nwRoad", "circle": [460, 1500, 150] },
+    { "id": "westCannonNear", "circle": [1620, 1165, 520] },
+    { "id": "eastCannonNear", "circle": [1580, 2035, 520] }
+  ],
+  "marks": [
+    { "while": [ "hold" ], "at": "seFord", "name": "South-east ford" },
+    { "while": [ "hold" ], "at": "nwFord", "name": "North-west ford" },
+    { "while": [ "cross" ], "at": [ 2480, 2480 ], "r": 300, "name": "Kiln camp" }
+  ],
+  "units": [
+    {
+      "team": "garrison", "owner": 1, "at": "westFord",
+      "units": [ { "template": "u2050.Warden", "count": 4 }, { "template": "u2050.Lancer", "count": 2 } ]
+    }
+  ],
+  "objects": [
+    { "team": "outpost", "owner": 1, "template": "u2050.FusionPlant", "at": [1020, 760] },
+    { "team": "outpost", "owner": 1, "template": "u2050.RailBattery", "at": [1180, 840] },
+    { "team": "outpost", "owner": 1, "template": "u2050.RailBattery", "at": [1150, 920] }
+  ],
+  "teams": [
+    {
+      "id": "wave1", "owner": 3,
+      "units": [
+        { "template": "u2050.Levy", "count": { "easy": 3, "normal": 6, "hard": 8 } },
+        { "template": "u2050.Breaker", "count": { "easy": 0, "normal": 2, "hard": 3 } }
+      ]
+    },
+    {
+      "id": "wave2", "owner": 3,
+      "units": [
+        { "template": "u2050.Levy", "count": { "easy": 3, "normal": 6, "hard": 8 } },
+        { "template": "u2050.Ram", "count": { "easy": 1, "normal": 2, "hard": 3 } }
+      ]
+    },
+    {
+      "id": "wave3", "owner": 3,
+      "units": [
+        { "template": "u2050.Levy", "count": { "easy": 4, "normal": 7, "hard": 9 } },
+        { "template": "u2050.Breaker", "count": { "easy": 2, "normal": 3, "hard": 4 } },
+        { "template": "u2050.Anvil", "count": { "easy": 0, "normal": 1, "hard": 2 } }
+      ]
+    },
+    {
+      "id": "wave4", "owner": 3,
+      "units": [
+        { "template": "u2050.Ram", "count": { "easy": 2, "normal": 3, "hard": 4 } },
+        { "template": "u2050.Anvil", "count": { "easy": 1, "normal": 2, "hard": 3 } },
+        { "template": "u2050.Levy", "count": { "easy": 3, "normal": 6, "hard": 8 } }
+      ]
+    },
+    {
+      "id": "relief", "owner": 1,
+      "units": [
+        { "template": "u2050.Warden", "count": { "easy": 12, "normal": 6, "hard": 6 } },
+        { "template": "u2050.Lancer", "count": { "easy": 6, "normal": 3, "hard": 3 } },
+        { "template": "u2050.Sabre", "count": { "easy": 4, "normal": 2, "hard": 2 } },
+        { "template": "u2050.Longbow", "count": { "easy": 4, "normal": 2, "hard": 2 } }
+      ]
+    }
+  ],
+  "timers": [ { "id": "relief", "shown": true }, { "id": "firstWave", "shown": false }, { "id": "westCannon", "shown": false }, { "id": "eastCannon", "shown": false } ],
+  "objectives": [
+    { "id": "hold", "kind": "primary", "start": "active" },
+    { "id": "outpost", "kind": "optional", "start": "active" },
+    { "id": "cross", "kind": "primary", "start": "hidden" }
+  ],
+  "triggers": [
+    {
+      "id": "open",
+      "when": [ { "type": "time", "atLeast": 1 } ],
+      "do": [
+        { "type": "startTimer", "timer": "relief", "seconds": { "easy": 360, "normal": 540, "hard": 600 } },
+        { "type": "startTimer", "timer": "firstWave", "seconds": { "easy": 210, "normal": 195, "hard": 180 } },
+        { "type": "say", "line": "intro" }
+      ]
+    },
+    {
+      "id": "wave1",
+      "when": [ { "type": "timerDone", "timer": "firstWave" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave1", "at": "seCrossing" },
+        { "type": "orderTeam", "team": "wave1", "order": "attackMove", "to": "home", "via": [ "seFord", "seRoad", "westFord" ] },
+        { "type": "say", "line": "wave" }
+      ]
+    },
+    {
+      "id": "wave2",
+      "when": [ { "type": "time", "atLeast": 270 } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave2", "at": "nwCrossing" },
+        { "type": "orderTeam", "team": "wave2", "order": "attackMove", "to": "home", "via": [ "nwFord", "nwRoad" ] },
+        { "type": "say", "line": "waveNorth" }
+      ]
+    },
+    {
+      "id": "wave3",
+      "when": [ { "type": "time", "atLeast": 390 } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave3", "at": "seCrossing" },
+        { "type": "orderTeam", "team": "wave3", "order": "attackMove", "to": "home", "via": [ "seFord", "seRoad", "westFord" ] },
+        { "type": "say", "line": "waveSouth" }
+      ]
+    },
+    {
+      "id": "wave4",
+      "when": [ { "type": "time", "atLeast": 510 } ],
+      "do": [
+        { "type": "spawnTeam", "team": "wave4", "at": "nwCrossing" },
+        { "type": "orderTeam", "team": "wave4", "order": "attackMove", "to": "home", "via": [ "nwFord", "nwRoad" ] },
+        { "type": "say", "line": "waveNorth" }
+      ]
+    },
+    {
+      "id": "cannonWarningWest",
+      "when": [ { "type": "areaHas", "area": "westCannonNear", "player": 1, "count": 1 } ],
+      "do": [ { "type": "startTimer", "timer": "westCannon", "seconds": 60 }, { "type": "say", "line": "cannon" } ]
+    },
+    {
+      "id": "cannonClearWest",
+      "when": [ { "type": "timerDone", "timer": "westCannon" }, { "type": "not", "of": { "type": "areaHas", "area": "westCannonNear", "player": 1, "count": 1 } } ],
+      "do": [ { "type": "setFlag", "name": "westCannonClear" } ]
+    },
+    {
+      "id": "cannonAgainWest",
+      "when": [ { "type": "flag", "name": "westCannonClear" }, { "type": "areaHas", "area": "westCannonNear", "player": 1, "count": 1 } ],
+      "do": [ { "type": "say", "line": "cannonAgain" } ]
+    },
+    {
+      "id": "cannonWarningEast",
+      "when": [ { "type": "areaHas", "area": "eastCannonNear", "player": 1, "count": 1 } ],
+      "do": [ { "type": "startTimer", "timer": "eastCannon", "seconds": 60 }, { "type": "say", "line": "cannon" } ]
+    },
+    {
+      "id": "cannonClearEast",
+      "when": [ { "type": "timerDone", "timer": "eastCannon" }, { "type": "not", "of": { "type": "areaHas", "area": "eastCannonNear", "player": 1, "count": 1 } } ],
+      "do": [ { "type": "setFlag", "name": "eastCannonClear" } ]
+    },
+    {
+      "id": "cannonAgainEast",
+      "when": [ { "type": "flag", "name": "eastCannonClear" }, { "type": "areaHas", "area": "eastCannonNear", "player": 1, "count": 1 } ],
+      "do": [ { "type": "say", "line": "cannonAgain" } ]
+    },
+    {
+      "id": "outpostLost",
+      "when": [
+        { "type": "objective", "id": "outpost", "is": "active" },
+        { "type": "teamDestroyed", "team": "outpost" }
+      ],
+      "do": [
+        { "type": "objective", "id": "outpost", "state": "failed" },
+        { "type": "say", "line": "outpostLost" }
+      ]
+    },
+    {
+      "id": "relief",
+      "when": [ { "type": "timerDone", "timer": "relief" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "relief", "at": "westRoad" },
+        { "type": "orderTeam", "team": "relief", "order": "move", "to": "home" },
+        { "type": "ping", "to": "westRoad" },
+        { "type": "objective", "id": "hold", "state": "complete" },
+        { "type": "objective", "id": "cross", "state": "active" },
+        { "type": "say", "line": "relief" }
+      ]
+    },
+    {
+      "id": "outpostHeld",
+      "when": [
+        { "type": "timerDone", "timer": "relief" },
+        { "type": "objective", "id": "outpost", "is": "active" }
+      ],
+      "do": [ { "type": "objective", "id": "outpost", "state": "complete" } ]
+    },
+    {
+      "id": "bank",
+      "when": [
+        { "type": "objective", "id": "cross", "is": "active" },
+        { "type": "areaHas", "area": "kilnBank", "player": 1, "count": 1 }
+      ],
+      "do": [ { "type": "say", "line": "bank" } ]
+    },
+    {
+      "id": "won",
+      "when": [ { "type": "playerDefeated", "player": 2 } ],
+      "do": [
+        { "type": "objective", "id": "cross", "state": "complete" },
+        { "type": "say", "line": "won" },
+        { "type": "end", "result": "win" }
+      ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [
+        { "type": "say", "line": "lost" },
+        { "type": "end", "result": "lose" }
+      ]
+    }
+  ]
+}

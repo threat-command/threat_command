@@ -1,0 +1,1291 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.ford-probe",
+  "description": "Campaign mission 1.2 The Ford (docs/plans/campaign-act1.md, T2b): the committed mission (content/campaign/act1/ford.json, Easy) on Calder Ford with the 2050 rules: Argent (a, slot 1, idle) at the west ford with its outpost and a garrison, a Kiln skirmish AI at Easy (b, slot 2) behind its no-rush time, and the script player c (slot 3). `open` starts the relief timer and the first-wave timer (210 s on Easy) at 30 ticks and says the intro; at tick 6330 the first Vanguard wave is spawned at the Kiln bank and sent over the ford. Run to tick 6630, so the hashes cover the placed garrison and outpost, the timer, the spawn and the first steps of the crossing. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.calder-ford",
+    "logicHash": "5477f6a9392216071a3e6b5d7fb4b573faebd3fc72115f62a297e151d7e60719"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 10000,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 10000,
+      "type": "computer",
+      "allies": [
+        "c"
+      ],
+      "ai": {
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        720,
+        720
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "am",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        767.76,
+        660.42
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        2480,
+        2480
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "br",
+      "template": "u2050.Rigger",
+      "owner": "b",
+      "pos": [
+        2436.06,
+        2536.96
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 6630
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 0
+    }
+  ],
+  "noRushTicks": 16200,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "ford",
+    "version": 1,
+    "number": "1.2",
+    "act": 1,
+    "words": "ford",
+    "map": {
+      "core": "calder-ford"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 10000,
+      "noRushMinutes": 9,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "argent",
+        "general": "hardlight",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 2,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "kiln",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "home",
+        "x": 850,
+        "y": 850,
+        "r": 450
+      },
+      {
+        "id": "westFord",
+        "x": 1100,
+        "y": 820,
+        "r": 220
+      },
+      {
+        "id": "westRoad",
+        "x": 150,
+        "y": 400,
+        "r": 150
+      },
+      {
+        "id": "kilnBank",
+        "x": 1950,
+        "y": 1950,
+        "r": 200
+      },
+      {
+        "id": "fordMid",
+        "x": 1500,
+        "y": 1250,
+        "r": 150
+      },
+      {
+        "id": "seCrossing",
+        "x": 2750,
+        "y": 900,
+        "r": 180
+      },
+      {
+        "id": "seFord",
+        "x": 2720,
+        "y": 620,
+        "r": 150
+      },
+      {
+        "id": "seRoad",
+        "x": 1900,
+        "y": 500,
+        "r": 150
+      },
+      {
+        "id": "nwCrossing",
+        "x": 700,
+        "y": 2650,
+        "r": 180
+      },
+      {
+        "id": "nwFord",
+        "x": 370,
+        "y": 2400,
+        "r": 150
+      },
+      {
+        "id": "nwRoad",
+        "x": 460,
+        "y": 1500,
+        "r": 150
+      },
+      {
+        "id": "westCannonNear",
+        "x": 1620,
+        "y": 1165,
+        "r": 520
+      },
+      {
+        "id": "eastCannonNear",
+        "x": 1580,
+        "y": 2035,
+        "r": 520
+      }
+    ],
+    "units": [
+      {
+        "team": "garrison",
+        "owner": 1,
+        "at": "westFord",
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 4
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "wave1",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 4
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 4
+          },
+          {
+            "template": "u2050.Ram",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Levy",
+            "count": 5
+          },
+          {
+            "template": "u2050.Breaker",
+            "count": 2
+          },
+          {
+            "template": "u2050.Anvil",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "owner": 3,
+        "units": [
+          {
+            "template": "u2050.Ram",
+            "count": 2
+          },
+          {
+            "template": "u2050.Anvil",
+            "count": 1
+          },
+          {
+            "template": "u2050.Levy",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "relief",
+        "owner": 1,
+        "units": [
+          {
+            "template": "u2050.Warden",
+            "count": 12
+          },
+          {
+            "template": "u2050.Lancer",
+            "count": 6
+          },
+          {
+            "template": "u2050.Sabre",
+            "count": 4
+          },
+          {
+            "template": "u2050.Longbow",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "outpost",
+        "kind": "optional",
+        "start": "active"
+      },
+      {
+        "id": "cross",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "relief",
+            "seconds": {
+              "easy": 360,
+              "normal": 540,
+              "hard": 600
+            }
+          },
+          {
+            "type": "startTimer",
+            "timer": "firstWave",
+            "seconds": {
+              "easy": 210,
+              "normal": 195,
+              "hard": 180
+            }
+          },
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "wave1",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "firstWave"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave1",
+            "at": "seCrossing"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave1",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "seFord",
+              "seRoad",
+              "westFord"
+            ]
+          },
+          {
+            "type": "say",
+            "line": "wave"
+          }
+        ]
+      },
+      {
+        "id": "wave2",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 270
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave2",
+            "at": "nwCrossing"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave2",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "nwFord",
+              "nwRoad"
+            ]
+          },
+          {
+            "type": "say",
+            "line": "waveNorth"
+          }
+        ]
+      },
+      {
+        "id": "wave3",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 390
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave3",
+            "at": "seCrossing"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave3",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "seFord",
+              "seRoad",
+              "westFord"
+            ]
+          },
+          {
+            "type": "say",
+            "line": "waveSouth"
+          }
+        ]
+      },
+      {
+        "id": "wave4",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 510
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "wave4",
+            "at": "nwCrossing"
+          },
+          {
+            "type": "orderTeam",
+            "team": "wave4",
+            "order": "attackMove",
+            "to": "home",
+            "via": [
+              "nwFord",
+              "nwRoad"
+            ]
+          },
+          {
+            "type": "say",
+            "line": "waveNorth"
+          }
+        ]
+      },
+      {
+        "id": "cannonWarningWest",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "westCannonNear",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "westCannon",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "cannon"
+          }
+        ]
+      },
+      {
+        "id": "cannonClearWest",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "westCannon"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "westCannonNear",
+              "player": 1,
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "westCannonClear"
+          }
+        ]
+      },
+      {
+        "id": "cannonAgainWest",
+        "when": [
+          {
+            "type": "flag",
+            "name": "westCannonClear"
+          },
+          {
+            "type": "areaHas",
+            "area": "westCannonNear",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "cannonAgain"
+          }
+        ]
+      },
+      {
+        "id": "cannonWarningEast",
+        "when": [
+          {
+            "type": "areaHas",
+            "area": "eastCannonNear",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "eastCannon",
+            "seconds": 60
+          },
+          {
+            "type": "say",
+            "line": "cannon"
+          }
+        ]
+      },
+      {
+        "id": "cannonClearEast",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "eastCannon"
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "areaHas",
+              "area": "eastCannonNear",
+              "player": 1,
+              "count": 1
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "eastCannonClear"
+          }
+        ]
+      },
+      {
+        "id": "cannonAgainEast",
+        "when": [
+          {
+            "type": "flag",
+            "name": "eastCannonClear"
+          },
+          {
+            "type": "areaHas",
+            "area": "eastCannonNear",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "cannonAgain"
+          }
+        ]
+      },
+      {
+        "id": "outpostLost",
+        "when": [
+          {
+            "type": "objective",
+            "id": "outpost",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "outpost"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "outpost",
+            "state": "failed"
+          },
+          {
+            "type": "say",
+            "line": "outpostLost"
+          }
+        ]
+      },
+      {
+        "id": "relief",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "relief"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "relief",
+            "at": "westRoad"
+          },
+          {
+            "type": "orderTeam",
+            "team": "relief",
+            "order": "move",
+            "to": "home"
+          },
+          {
+            "type": "ping",
+            "to": "westRoad"
+          },
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "cross",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "relief"
+          }
+        ]
+      },
+      {
+        "id": "outpostHeld",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "relief"
+          },
+          {
+            "type": "objective",
+            "id": "outpost",
+            "is": "active"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "outpost",
+            "state": "complete"
+          }
+        ]
+      },
+      {
+        "id": "bank",
+        "when": [
+          {
+            "type": "objective",
+            "id": "cross",
+            "is": "active"
+          },
+          {
+            "type": "areaHas",
+            "area": "kilnBank",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "bank"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "cross",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "relief",
+        "shown": true
+      },
+      {
+        "id": "firstWave",
+        "shown": false
+      },
+      {
+        "id": "westCannon",
+        "shown": false
+      },
+      {
+        "id": "eastCannon",
+        "shown": false
+      }
+    ],
+    "objects": [
+      {
+        "team": "outpost",
+        "owner": 1,
+        "template": "u2050.FusionPlant",
+        "at": [
+          1020,
+          760
+        ]
+      },
+      {
+        "team": "outpost",
+        "owner": 1,
+        "template": "u2050.RailBattery",
+        "at": [
+          1180,
+          840
+        ]
+      },
+      {
+        "team": "outpost",
+        "owner": 1,
+        "template": "u2050.RailBattery",
+        "at": [
+          1150,
+          920
+        ]
+      }
+    ],
+    "hash": 2932827047
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a2eac137",
+      "8b329d92",
+      "c5cf68da",
+      "772511f3",
+      "05ec9100",
+      "b1e72a2c",
+      "89c1c73e",
+      "4358b558",
+      "312a1c8b",
+      "4a3ce01a",
+      "067d7a36",
+      "06f23fe5",
+      "78b7a9f9",
+      "c90d5169",
+      "c1eb84d4",
+      "57368850",
+      "09e5f4a7",
+      "5943eb0b",
+      "b28fb2ad",
+      "237a6d33",
+      "13267baf",
+      "458e74f2",
+      "0a6e10ea",
+      "b8318288",
+      "48c690b7",
+      "6c36111b",
+      "11860284",
+      "45a2aee2",
+      "375a0a0f",
+      "0fbde280",
+      "6c430bef",
+      "5df1de1f",
+      "1ce57691",
+      "8c4aa48c",
+      "524d16dd",
+      "00b0f718",
+      "a56fad9f",
+      "a134a1a2",
+      "48d848fc",
+      "1b6cfb8d",
+      "4b2b414e",
+      "9e4e6849",
+      "8d875ea5",
+      "5e63cf4c",
+      "1c8e25df",
+      "a6220675",
+      "faebad94",
+      "c73ef989",
+      "1ebdfa3b",
+      "424ba9e3",
+      "b0676a12",
+      "c0fc86fa",
+      "b0e9dede",
+      "73feb799",
+      "0d366a91",
+      "1a6325fc",
+      "eb0f44d1",
+      "197289ca",
+      "4ea298b1",
+      "c94569b1",
+      "c6025264",
+      "baec2d1a",
+      "e251a72d",
+      "8a6b74b2",
+      "14133ca9",
+      "17a10851",
+      "9c3c262f",
+      "8e3c27d6",
+      "28d8d4c0",
+      "6ef046f9",
+      "6f8ca052",
+      "6bc62663",
+      "7ab8fc7e",
+      "b68dd4ab",
+      "7a2965b6",
+      "efb2c3c1",
+      "6d1ffec4",
+      "f964678f",
+      "06794bfb",
+      "2b602628",
+      "c8400ba5",
+      "7890be8f",
+      "80f7d0cd",
+      "792b7b76",
+      "876ec3e9",
+      "e1c75f7f",
+      "4c145b79",
+      "7d7194fb",
+      "cfacdbb2",
+      "ad77ceee",
+      "32a53fa3",
+      "502530ed",
+      "d9029b7d",
+      "a6522dc5",
+      "8b36ba3f",
+      "333f86a0",
+      "b534f1f2",
+      "9c733747",
+      "1b0517be",
+      "5bfe9aa8",
+      "c617e7aa",
+      "27087049",
+      "b4738a9f",
+      "0399debd",
+      "5dc3bd8a",
+      "07b6886a",
+      "30dcdf19",
+      "ebbfad67",
+      "44a2e44d",
+      "f5ea3841",
+      "12c14482",
+      "d0f7eed1",
+      "dba09c57",
+      "0299bbd5",
+      "fe370569",
+      "9a685dca",
+      "94c40720",
+      "8092dd7e",
+      "f30fe916",
+      "89bf6b3f",
+      "9adadf38",
+      "e89598ee",
+      "f468ef75",
+      "da348981",
+      "1c1755ab",
+      "013c7035",
+      "84b7832f",
+      "257c3312",
+      "cedb044c",
+      "54709a66",
+      "3767cd80",
+      "7c138e55",
+      "2525025f",
+      "b1bc11a0",
+      "1b5687ca",
+      "9c8f4004",
+      "74135ef4",
+      "b10188da",
+      "12507527",
+      "30e1d3bd",
+      "3b807863",
+      "c9bfe6b9",
+      "35ad899f",
+      "a6b37bac",
+      "690aa92e",
+      "043d1d55",
+      "41cf9b95",
+      "fb2bffe1",
+      "a781ee86",
+      "45551fe2",
+      "33de8651",
+      "5602deff",
+      "273e791c",
+      "9bf7c3e7",
+      "d8e820e6",
+      "de2b9bc3",
+      "52479670",
+      "9e5c31e3",
+      "630cbfd3",
+      "7a7c3440",
+      "c3d11b70",
+      "cb325357",
+      "7d8f5b2b",
+      "af56c637",
+      "9580e16b",
+      "55858690",
+      "8151a69f",
+      "1864757a",
+      "f28c1912",
+      "4f580114",
+      "8a29e856",
+      "993573e3",
+      "f5e3b342",
+      "185239e6",
+      "bf9dfcd7",
+      "8704cb3b",
+      "1ba48198",
+      "37fabb1c",
+      "24e06e30",
+      "2211db76",
+      "6f74df17",
+      "0c7691e4",
+      "fdf21e50",
+      "df245ed8",
+      "914e915a",
+      "bba325e4",
+      "4a8ac8e7",
+      "89691833",
+      "13419dc5",
+      "72f3ddaf",
+      "ba868c88",
+      "b4d0d991",
+      "0a2d03df",
+      "a7ef3f9d",
+      "e38d8a3b",
+      "4ddaf0fc",
+      "0f1a509e",
+      "c65890c9",
+      "e21ecf4b",
+      "98e08e95",
+      "0b4d3808",
+      "f5a9447e",
+      "0428d0dc",
+      "7c7c09af",
+      "9a7f83bb",
+      "2c65ca61",
+      "c192eaa6",
+      "cfbeab7b",
+      "82959155",
+      "302eeb97",
+      "ddcc20d4",
+      "81af0da9",
+      "8d3aedd9",
+      "1a1b822b",
+      "e5d42403",
+      "98f8ed5c",
+      "5ad679fe",
+      "8e7da293",
+      "e0bf9114",
+      "a1d70395",
+      "5a1c2110"
+    ],
+    "controllers": [
+      "6428cf25",
+      "89370212",
+      "53cfb844",
+      "f7f1fc4f",
+      "21adcbdc",
+      "d7a3ef54",
+      "1253ebeb",
+      "df2ff252",
+      "f90fda9b",
+      "40594127",
+      "ad8c0930",
+      "0f70a8e5",
+      "fa94f58c",
+      "bce533d9",
+      "bf83ce21",
+      "a074c318",
+      "ec0c7601",
+      "639b38bf",
+      "dbc9db29",
+      "3250a291",
+      "9002c267",
+      "bc2b1d3a",
+      "27bee25d",
+      "2217f7ef",
+      "1f93404e",
+      "6a866643",
+      "cc1dbd23",
+      "54734be8",
+      "418488cf",
+      "4d0a5320",
+      "8c8d3cc1",
+      "834561a3",
+      "3d369458",
+      "068ad354",
+      "a41ec31e",
+      "19bf7bda",
+      "feb55dad",
+      "22279742",
+      "2d9c635d",
+      "c91d6056",
+      "db167206",
+      "a334863f",
+      "2ac56a24",
+      "c63cb635",
+      "a1195786",
+      "17219fa4",
+      "5bd786b5",
+      "76346388",
+      "805d24cc",
+      "cd4a3d0c",
+      "b00ffe16",
+      "616c7adc",
+      "37540db3",
+      "1a8df48c",
+      "05aec4f2",
+      "4004ef1d",
+      "f90c2c71",
+      "70207e3a",
+      "ac8237c8",
+      "3bea0f37",
+      "2cd90ebc",
+      "c4cc2d9b",
+      "db859aa0",
+      "0f6be507",
+      "5a9f2d00",
+      "bf236c68",
+      "d6d92a66",
+      "ab83c524",
+      "6e625967",
+      "bba6978d",
+      "e98c2bfb",
+      "6b557e84",
+      "01c7540c",
+      "20fe4bee",
+      "b77a8b73",
+      "79e62c8f",
+      "42235e0d",
+      "673dab84",
+      "f864b1ba",
+      "c53309c2",
+      "4faab6a5",
+      "f094e5de",
+      "e5c1f98c",
+      "400f3907",
+      "0373732e",
+      "fadd19b6",
+      "5f72d6b3",
+      "836c703b",
+      "38583f3e",
+      "732472e2",
+      "9e8b209b",
+      "1ad2ee1d",
+      "f0ce23a7",
+      "d797cadf",
+      "1fd2b47e",
+      "55af7b49",
+      "b2944ac5",
+      "98b50f99",
+      "48f48ce3",
+      "21bbb755",
+      "fc21958f",
+      "764128b6",
+      "0161051d",
+      "77f82b07",
+      "7b11d6b9",
+      "899e9299",
+      "4f723c13",
+      "aa696b31",
+      "d0856197",
+      "31c524c8",
+      "1916c3b3",
+      "87796ac7",
+      "45a490ad",
+      "df717c2d",
+      "c1109b4e",
+      "a37fcb14",
+      "a4a11f73",
+      "12046148",
+      "9190acba",
+      "b9e5eecd",
+      "4d9c6f06",
+      "2b83d56d",
+      "e9b089a7",
+      "f68ff89c",
+      "8b590c12",
+      "be0cac6b",
+      "0befbdf3",
+      "ee117bb8",
+      "787bccc1",
+      "90c2af9f",
+      "ab530121",
+      "400f90b9",
+      "d5daf5df",
+      "560b7121",
+      "5096f961",
+      "5a0374af",
+      "e001384b",
+      "1837bb51",
+      "8a7205b3",
+      "4b4562d9",
+      "5a0e6eef",
+      "fb901ec1",
+      "a39c9739",
+      "20d39e20",
+      "694ad7e8",
+      "e9473ea0",
+      "81e29d23",
+      "8dbb2917",
+      "98177347",
+      "b58d85af",
+      "a10b1d15",
+      "8517c506",
+      "f68e1fd6",
+      "b0e5adb2",
+      "9d9035f9",
+      "34a9365b",
+      "5908a606",
+      "7af31998",
+      "ea4c1482",
+      "c9264024",
+      "4ae343b9",
+      "22bb58cd",
+      "1fd18fdb",
+      "c3fb6715",
+      "d94ac00a",
+      "ac545e3c",
+      "68c321c7",
+      "e3acaa44",
+      "a012ba87",
+      "0e404b2e",
+      "2fdd9838",
+      "e7554514",
+      "b4c833bf",
+      "87e35d09",
+      "b1e02d37",
+      "e66469ed",
+      "b78de514",
+      "2ade8a28",
+      "976a52fe",
+      "23e9ef5b",
+      "411cc411",
+      "1ad5e925",
+      "9b42ee83",
+      "34509289",
+      "7067829f",
+      "944823b0",
+      "a8c0fce3",
+      "3326050c",
+      "6ff37087",
+      "d4a3fe8d",
+      "2305f137",
+      "3326052d",
+      "fc953c0b",
+      "69e10729",
+      "29c36b58",
+      "af00e845",
+      "5058a08a",
+      "46d83cb0",
+      "7f6c4f16",
+      "d1516004",
+      "b26054fa",
+      "eb087b83",
+      "306aa984",
+      "8878298a",
+      "7c503aa9",
+      "20ea33be",
+      "4c724f26",
+      "a14912ec",
+      "487debea",
+      "5b21bf38",
+      "2e35bb84",
+      "c6918315",
+      "bd1d040c",
+      "138cda82",
+      "2648265c",
+      "5828788e",
+      "5e5845a1",
+      "4d91ad8b",
+      "9d4e6db5",
+      "306d8bbe",
+      "f4dac940"
+    ]
+  }
+}

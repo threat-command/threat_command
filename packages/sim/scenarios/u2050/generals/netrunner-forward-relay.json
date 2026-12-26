@@ -1,0 +1,238 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.netrunner-forward-relay",
+  "description": "The Forward Relay (FI-5e, solar.io's answer 2026-11-12): a Netrunner Argent's mobile Mesh anchor (S4; it was the Aggressive mode's) with point defence and an arc gun. Player a's Command Hub is at (600, 500); Forward Relay M stands 1500 east of it. (1) A Sabre beside M has the Mesh's +25 percent range: it hits an enemy Depot 272 away from where it stands without moving; a Sabre alone 1200 from any node, with the same Depot distance, has to walk up to it. (2) Player b's Longbow 380 from M fires missiles at it: the relay's point defence shoots them down and M stays at full health. (3) A second Forward Relay G has an enemy Levy 125 away: its arc gun kills it. Fails when the relay is no Mesh anchor, when it has no point defence, and when it has no arc gun.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralNetrunner"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        600,
+        500
+      ]
+    },
+    {
+      "ref": "relayM",
+      "template": "u2050.ForwardRelay",
+      "owner": "a",
+      "pos": [
+        2100,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sabre1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        2160,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot1",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        2432,
+        500
+      ]
+    },
+    {
+      "ref": "longbow",
+      "template": "u2050.Longbow",
+      "owner": "b",
+      "pos": [
+        2100,
+        880
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "sabre2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        600,
+        1700
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "depot2",
+      "template": "u2050.Depot",
+      "owner": "b",
+      "pos": [
+        872,
+        1700
+      ]
+    },
+    {
+      "ref": "relayG",
+      "template": "u2050.ForwardRelay",
+      "owner": "a",
+      "pos": [
+        3300,
+        1500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "levy",
+      "template": "u2050.Levy",
+      "owner": "b",
+      "pos": [
+        3175,
+        1500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "sabre1"
+      ],
+      "target": "depot1"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "sabre2"
+      ],
+      "target": "depot2"
+    },
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "longbow"
+      ],
+      "target": "relayM"
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "sabre1",
+      "near": [
+        2160,
+        500
+      ],
+      "within": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sabre1"
+      },
+      "min": 1
+    },
+    {
+      "check": "health",
+      "ref": "depot1",
+      "min": 0,
+      "max": 1099.99
+    },
+    {
+      "check": "travel",
+      "ref": "sabre2",
+      "atLeast": 20
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "longbow"
+      },
+      "min": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "relayM"
+      },
+      "min": 2
+    },
+    {
+      "check": "object",
+      "ref": "relayM",
+      "field": "health",
+      "is": 250
+    },
+    {
+      "check": "alive",
+      "ref": "levy",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "b5b4675f",
+      "689daba4",
+      "f8663919",
+      "6e925a25",
+      "47656f68",
+      "d37774bc",
+      "0a6bb1b8",
+      "371d6ff4",
+      "6dcf4762",
+      "42af743b",
+      "bdda269c",
+      "d7011e9d",
+      "231b8eea",
+      "96fd6ad0",
+      "291d74d6"
+    ]
+  }
+}

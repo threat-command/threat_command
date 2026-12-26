@@ -1,0 +1,213 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.dies-with-building",
+  "description": "FI-5b, done-when T2: the Cipher inside a Kiln Depot-equivalent dies the tick its building is destroyed (tapEnded, reason buildingLost) and not before: two Argent Sabres shoot the Fusion Furnace from tick 600, the furnace falls, the hacker falls with it. Fails when the hacker outlives its building.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "furnace",
+      "template": "u2050.FusionFurnace",
+      "owner": "b",
+      "pos": [
+        800,
+        400
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        500,
+        700
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        560,
+        760
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "cipher"
+      ],
+      "target": "furnace",
+      "kind": "tap"
+    },
+    {
+      "tick": 600,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "s1",
+        "s2"
+      ],
+      "target": "furnace"
+    }
+  ],
+  "run": {
+    "maxTicks": 2400
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "cipher",
+      "field": "health",
+      "is": 90,
+      "atTick": 590
+    },
+    {
+      "check": "alive",
+      "ref": "furnace",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "cipher",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "buildingLost"
+      }
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "40483282",
+      "daffd55b",
+      "5e9323b1",
+      "b87a507d",
+      "eb81f958",
+      "4ac99743",
+      "77488b40",
+      "1c5fb9ea",
+      "4ef4eb2e",
+      "3067e54f",
+      "6d495cbc",
+      "86413448",
+      "5430c495",
+      "25f6df5a",
+      "a18bebb8",
+      "c45c2ccd",
+      "f5dca7ee",
+      "fc30dfa0",
+      "c5194f75",
+      "dcfdde2d",
+      "a669ba8b",
+      "0d6f990e",
+      "2c093205",
+      "823a7e5b",
+      "24ab7bfc",
+      "75865fd9",
+      "004546a7",
+      "5f012899",
+      "719463d0",
+      "4d21f37e",
+      "d250b26c",
+      "6c02d298",
+      "ec5cada3",
+      "93d2b2a6",
+      "3451e081",
+      "258a671e",
+      "3215bcbf",
+      "1d3a8892",
+      "529812e2",
+      "59ff6181",
+      "03e4c8ae",
+      "59daab91",
+      "d308dca6",
+      "f683e3ee",
+      "f1132a87",
+      "3c976c95",
+      "1ac389fc",
+      "646a0d66",
+      "b1783565",
+      "07d3a023",
+      "62f53652",
+      "eb072e79",
+      "93969c62",
+      "2df621ac",
+      "66cf709d",
+      "7e3b8d3b",
+      "c74d8918",
+      "25ac99fe",
+      "6b30ceb3",
+      "872aac02",
+      "dbdd05d5",
+      "3ee6ba1f",
+      "4be7deb5",
+      "97c369c0",
+      "fcf0fb4a",
+      "f6adc048",
+      "848fbcf7",
+      "472bbd6c",
+      "abeeb725",
+      "b22537db",
+      "32b23f31",
+      "4ffe921e",
+      "2436c070",
+      "51214bf6",
+      "32b1733c",
+      "0c9a3611",
+      "8bff4660",
+      "d745be52",
+      "82a837ac",
+      "50d53a26"
+    ]
+  }
+}

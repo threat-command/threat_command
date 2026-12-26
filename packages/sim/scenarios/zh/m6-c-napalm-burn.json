@@ -1,0 +1,151 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6-c-napalm-burn",
+  "description": "A stock fire field (zh.FireFieldSmall: SmallFireFieldWeapon, 5 flame damage in a 30 radius every 250 ms = 8 ticks, no initial delay) burns a Humvee 10 away (240 health, HumveeArmor takes 50 percent of flame, FlammableUpdate: limit 20 flame damage within 2000 ms, aflame 5000 ms = 150 ticks, 3 damage per 500 ms = 15 ticks, no burned delay). INDEPENDENT BASIS (Weapon.ini / Armor.ini / object INI values above, EA rules): the field shoots at ticks 1, 9, 17 ... (1 + 8k), each shot deals 2.5 after armour, so the Humvee has 237.5 at tick 8, 235 at tick 9, 222.5 at tick 56 (seven shots) and 220 at tick 57, where the eighth shot brings the dealt flame damage to 20 and sets it aflame (one aflame event). The field is killed at tick 60 (the next shot would be at 65). The fire deals 1.5 (3 at 50 percent) at ticks 72, 87, ... 207 (ten burns, ignition + 15k up to ignition + 150) and goes out at tick 207 (one extinguished event): 220 at tick 71, 218.5 at tick 72, 205 from tick 207 on.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "humvee",
+      "template": "zh.AmericaVehicleHumvee",
+      "owner": "usa",
+      "pos": [
+        410,
+        400
+      ]
+    },
+    {
+      "ref": "field",
+      "template": "zh.FireFieldSmall",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 60,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "field"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 300
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 237.5,
+      "atTick": 8
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 235,
+      "atTick": 9
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 222.5,
+      "atTick": 56
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 220,
+      "atTick": 57
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 220,
+      "atTick": 71
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 218.5,
+      "atTick": 72
+    },
+    {
+      "check": "object",
+      "ref": "humvee",
+      "field": "health",
+      "is": 205,
+      "atTick": 250
+    },
+    {
+      "check": "event",
+      "type": "aflame",
+      "where": {
+        "id": "humvee"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "extinguished",
+      "where": {
+        "id": "humvee"
+      },
+      "count": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e2bf9267",
+      "97ed1b6f",
+      "9ba7c074",
+      "f9d35bbf",
+      "07668970",
+      "05d3566b",
+      "e2dd4f10",
+      "c6e9cbbe",
+      "211c76d2",
+      "59179b39"
+    ]
+  }
+}

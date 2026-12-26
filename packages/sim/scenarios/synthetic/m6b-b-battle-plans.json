@@ -1,0 +1,184 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-b-battle-plans",
+  "description": "Battle plans. A usa Strategy Center chooses Hold the Line at tick 1; the plan is active 210 ticks later (7,000 ms animation). A china rifleman (5 damage per 15 ticks) shoots a usa ranger from tick 300: every hit is 5 x 0.9 = 4.5 (Hold the Line damage scalar). A second ranger, shot by a second china rifleman from tick 5 to tick 100 (before the plan is active), takes the plain 5 per hit. A ranger made later in the match gets the bonus too (mutation 15) - see the unit test BP2; this scenario pins the timing. INDEPENDENT BASIS (BattlePlanUpdate.cpp:322-403, Player.cpp:3406-3640): the player's plan counts only while ACTIVE; a member takes damage x HoldTheLinePlanArmorDamageScalar.",
+  "ruleset": {
+    "pack": "fixture:m6b",
+    "schema": "^4"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 100,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "centre",
+      "template": "fx.StrategyCentre",
+      "owner": "usa",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "r1",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "e1",
+      "template": "fx.B.Enemy",
+      "owner": "china",
+      "pos": [
+        850,
+        700
+      ]
+    },
+    {
+      "ref": "r2",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        700,
+        900
+      ]
+    },
+    {
+      "ref": "e2",
+      "template": "fx.B.Enemy",
+      "owner": "china",
+      "pos": [
+        740,
+        900
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "battlePlan",
+      "objects": [
+        "centre"
+      ],
+      "plan": "holdTheLine"
+    },
+    {
+      "tick": 5,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "e2"
+      ],
+      "target": "r2"
+    },
+    {
+      "tick": 100,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "e2"
+      ]
+    },
+    {
+      "tick": 300,
+      "player": "china",
+      "type": "attackObject",
+      "objects": [
+        "e1"
+      ],
+      "target": "r1"
+    }
+  ],
+  "run": {
+    "maxTicks": 480
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r2",
+        "amount": 5
+      },
+      "min": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r2",
+        "amount": 4.5
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r1",
+        "amount": 4.5
+      },
+      "min": 5
+    },
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "r1",
+        "amount": 5
+      },
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "d275dc37",
+      "ba1a31b7",
+      "9686def0",
+      "712c1ab8",
+      "e7cecc24",
+      "fc95e099",
+      "24edbd95",
+      "b0706dc7",
+      "bf59a9e2",
+      "687019c8",
+      "8a5dc570",
+      "0f63b5dc",
+      "1e1ab9ab",
+      "23306c4b",
+      "49a9b66e",
+      "55bae584"
+    ]
+  }
+}

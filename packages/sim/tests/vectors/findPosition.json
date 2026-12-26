@@ -1,0 +1,283 @@
+{
+ "comment": "Vectors for findPositionAround (docs/components/find-position.md). Computed by an independent float32 implementation of PartitionManager::findPositionAround written from the C++ (scratch script, not the sim): rings 5 apart from minRadius, angle spacing (5 / (dist + 1)) * (2 pi / 6), ceil((2 pi / spacing) / 2) samples per ring alternating left and right of the start angle, a probe sphere of radius 5 against each obstacle (strict overlap). Nothing here was recorded from a sim run. Obstacles are axis-aligned boxes by half extents or circles by radius.",
+ "tolerance": 0.001,
+ "cases": [
+  {
+   "name": "free ground returns the center",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 0,
+   "obstacles": [],
+   "expect": [
+    500.0,
+    500.0
+   ],
+   "basis": "ring 0 has one sample, at angle 0 and radius 0: the center"
+  },
+  {
+   "name": "minimum radius 20 starts on the ring at the start angle",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 20,
+   "maxRadius": 100,
+   "startAngle": 0,
+   "obstacles": [],
+   "expect": [
+    520.0,
+    500.0
+   ],
+   "basis": "first sample: (500 + 20 cos 0, 500 + 20 sin 0)"
+  },
+  {
+   "name": "minimum radius 20 starts at the start angle 90 degrees",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 20,
+   "maxRadius": 100,
+   "startAngle": 1.5707963705062866,
+   "obstacles": [],
+   "expect": [
+    500.0,
+    520.0
+   ],
+   "basis": "first sample at angle pi/2"
+  },
+  {
+   "name": "inside a 40 x 40 box the first free sample is 25 east (box edge 20 + probe 5)",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    }
+   ],
+   "expect": [
+    525.0,
+    500.0
+   ],
+   "basis": "rings of 5; ring 25 at angle 0 is exactly 5 from the box, which does not overlap (strict)"
+  },
+  {
+   "name": "same box, start angle 90 degrees: 25 north",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 1.5707963705062866,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    }
+   ],
+   "expect": [
+    500.0,
+    525.0
+   ],
+   "basis": "as above rotated by the start angle"
+  },
+  {
+   "name": "same box, start angle 45 degrees",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 0.7853981852531433,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    }
+   ],
+   "expect": [
+    512.98388671875,
+    527.0447387695312
+   ],
+   "basis": "the ring walk alternates left and right of the start angle"
+  },
+  {
+   "name": "same box, start angle 200 degrees",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 3.4906585216522217,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    }
+   ],
+   "expect": [
+    471.8092346191406,
+    489.7393798828125
+   ],
+   "basis": "start angle past pi"
+  },
+  {
+   "name": "a second box on the east side pushes the result to the next free sample",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    },
+    {
+     "shape": "box",
+     "x": 535,
+     "y": 500,
+     "hx": 10,
+     "hy": 10
+    }
+   ],
+   "expect": [
+    515.868896484375,
+    525.4593505859375
+   ],
+   "basis": "the east sample at ring 25 now overlaps the second box"
+  },
+  {
+   "name": "a circle obstacle (radius 16)",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 100,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "circle",
+     "x": 500,
+     "y": 500,
+     "r": 16
+    }
+   ],
+   "expect": [
+    525.0,
+    500.0
+   ],
+   "basis": "circle radius 16 + probe 5 = 21: ring 25 is the first clear ring"
+  },
+  {
+   "name": "nothing within the maximum radius",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 30,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 100,
+     "hy": 100
+    }
+   ],
+   "expect": null,
+   "basis": "a box 200 wide fills every ring up to 30"
+  },
+  {
+   "name": "maximum radius smaller than the clearance returns nothing",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 0,
+   "maxRadius": 20,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 500,
+     "y": 500,
+     "hx": 20,
+     "hy": 20
+    }
+   ],
+   "expect": null,
+   "basis": "rings 0..20 are all within 25 of the box"
+  },
+  {
+   "name": "minimum equals maximum: a single ring",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 40,
+   "maxRadius": 40,
+   "startAngle": 3.1415927410125732,
+   "obstacles": [],
+   "expect": [
+    460.0,
+    500.0
+   ],
+   "basis": "one ring of radius 40 starting at angle pi: (460, 500)"
+  },
+  {
+   "name": "single ring blocked on its first sample uses the next sample to the left",
+   "center": [
+    500,
+    500
+   ],
+   "minRadius": 40,
+   "maxRadius": 40,
+   "startAngle": 0,
+   "obstacles": [
+    {
+     "shape": "box",
+     "x": 540,
+     "y": 500,
+     "hx": 10,
+     "hy": 10
+    }
+   ],
+   "expect": null,
+   "basis": "angle spacing on a ring of 40 is (5/41) * (2pi/6)"
+  }
+ ]
+}

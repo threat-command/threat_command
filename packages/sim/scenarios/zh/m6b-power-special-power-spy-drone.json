@@ -1,0 +1,296 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-power-special-power-spy-drone",
+  "description": "The real America starting building AmericaCommandCenter (OCLSpecialPower SpecialPowerSpyDrone: ReloadTime 90,000 ms = 2,700 ticks, RequiredScience SCIENCE_SpyDrone, SharedSyncedTimer Yes; OCL SUPERWEAPON_SpyDrone) is placed finished. The player starts at rank 1 (ranks grant purchase points 1, 1, 1, 1, 3) and buys SCIENCE_SpyDrone (PrerequisiteSciences SCIENCE_AMERICA SCIENCE_Rank1, cost 1) at tick 100; until then the order to fire is refused noScience (tick 50: the command is accepted exactly when its button is active, and the button needs the science), after it the power can be used (science owned at tick 100). A shared-synced timer lives on the player (EA Player.cpp 3293-3366): with no entry yet it answers \"now\", so the power is timer-ready from the start and what gates it is the science. INDEPENDENT BASIS (SpecialPowerModule.cpp 389-425 and 752-776, the INI values above): the power is fired at (1,000, 1,000) at tick 200 (specialPowerFired once, the OCL requested once); the same order at tick 201 is refused notReady; the timer is reset to 200 + 2700 = 2900: not ready at 2899, ready at 2900. What the power does when it lands is pinned by the hand-written m6b-a twins; this twin pins the request, the gate and the timer.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "src",
+      "template": "zh.AmericaCommandCenter",
+      "owner": "usa",
+      "pos": [
+        200,
+        200
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 50,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SpecialPowerSpyDrone",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 100,
+      "player": "usa",
+      "type": "purchaseScience",
+      "science": "zh.SCIENCE_SpyDrone"
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SpecialPowerSpyDrone",
+      "pos": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "tick": 201,
+      "player": "usa",
+      "type": "specialPower",
+      "objects": [
+        "src"
+      ],
+      "power": "zh.SpecialPowerSpyDrone",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2930
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "tick": 50
+      },
+      "count": 1
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.SCIENCE_SpyDrone",
+      "owns": false,
+      "atTick": 99
+    },
+    {
+      "check": "science",
+      "player": "usa",
+      "science": "zh.SCIENCE_SpyDrone",
+      "owns": true,
+      "atTick": 100
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpyDrone",
+      "ready": true,
+      "atTick": 199
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "oclRequested",
+      "where": {
+        "tick": 200
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady",
+        "tick": 201
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpyDrone",
+      "ready": false,
+      "atTick": 202
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpyDrone",
+      "ready": false,
+      "atTick": 2899
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpyDrone",
+      "ready": true,
+      "atTick": 2900
+    },
+    {
+      "check": "power",
+      "player": "usa",
+      "power": "zh.SpecialPowerSpyDrone",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "674004e4",
+      "a63eac2c",
+      "5d016046",
+      "e27289cd",
+      "3b606d37",
+      "68fa8b7d",
+      "22b80810",
+      "5dddab62",
+      "784de351",
+      "77b4ed3e",
+      "dc5b321b",
+      "6352718d",
+      "60be1735",
+      "4bf0c474",
+      "7d4595b7",
+      "5c9962e6",
+      "ed3aaf8b",
+      "2ae4b1dd",
+      "eb21a1a9",
+      "8413cd2c",
+      "8af0c8cc",
+      "332f46c7",
+      "bde88dd5",
+      "e03ba303",
+      "ec9c9c1b",
+      "a4ff24d7",
+      "1d4fc51b",
+      "1b8323f3",
+      "4e0ca76c",
+      "05310019",
+      "4cc1210d",
+      "0224c1ec",
+      "c8e8e811",
+      "d43c41dd",
+      "dc4a228b",
+      "585a308c",
+      "a77ae737",
+      "c0536be9",
+      "6aa9dc76",
+      "b3963e74",
+      "bf6e158c",
+      "49ea6f16",
+      "5c2d90a9",
+      "0b6c6ea7",
+      "09598227",
+      "725d6fe9",
+      "107aaded",
+      "922929a3",
+      "287d34fe",
+      "b5a01011",
+      "a05c10b2",
+      "4ceff6ba",
+      "b30637dc",
+      "55b20e8c",
+      "f9333902",
+      "6624e586",
+      "410a3f68",
+      "adffea4c",
+      "7fc1de72",
+      "4883cbd1",
+      "39189893",
+      "4cabe95f",
+      "d4131135",
+      "55ffeeb5",
+      "2f9e34bf",
+      "a232732c",
+      "a1fc18b3",
+      "6f4a69a1",
+      "fa32f6ab",
+      "73bb0d49",
+      "d36ad95e",
+      "649b3434",
+      "532e6fa3",
+      "932b1631",
+      "b116a7c4",
+      "66a10446",
+      "ed0cf334",
+      "51b1dbb2",
+      "eded8779",
+      "9be3f0bf",
+      "900a549d",
+      "2f198d42",
+      "10e0374f",
+      "00d95779",
+      "8e6db7b6",
+      "41dffb13",
+      "a8aa27a5",
+      "cb77215e",
+      "ec4fac88",
+      "5eee7d5b",
+      "499b7e8d",
+      "ed875b04",
+      "f2fc6d3a",
+      "244423cc",
+      "62dcd02e",
+      "e683ee11",
+      "08920a5b"
+    ]
+  }
+}

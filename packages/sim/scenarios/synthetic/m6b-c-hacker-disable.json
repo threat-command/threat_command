@@ -1,0 +1,153 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "synthetic.m6b-c-hacker-disable",
+  "description": "A Hacker-like unit (fxc.Hacker: UnpackTime 7300 ms = 219 ticks, PreparationTime 3000 ms = 90, PersistentPrepTime 333 ms = 10, EffectDuration 2000 ms = 60) stands within its 150 start range of a USA building and is ordered at tick 10. BASIS (SpecialAbilityUpdate.cpp, a persistent ability): the order is taken in the step of tick 11; the unpack ends at tick 11 + 1 + 219 = 231, the preparation counts 90 more, the building is disabled (hacked) in the update of tick 321 and again every 10 ticks (the last before the death is 591), so it stays disabled while the hacker works. The hacker is killed in the step of tick 601: the renewal of tick 591 set the disable to run to tick 651, so the building is still disabled at tick 650 and free at tick 651.",
+  "ruleset": {
+    "pack": "fixture:m6bC",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "enemies": [
+        "china"
+      ],
+      "money": 5000
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "enemies": [
+        "usa"
+      ],
+      "money": 5000
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hk",
+      "template": "fxc.Hacker",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "fxc.Building",
+      "owner": "usa",
+      "pos": [
+        441,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 10,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "hk"
+      ],
+      "power": "fxc.PowerHackerDisable",
+      "target": "bld"
+    },
+    {
+      "tick": 600,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "hk"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 700
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 320
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 321
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 500
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 602
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 650
+    },
+    {
+      "check": "object",
+      "ref": "bld",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 651
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "33077a6f",
+      "9149906d",
+      "fb188775",
+      "fb776b5d",
+      "b209fee5",
+      "456e943d",
+      "fb733ae5",
+      "93d0e423",
+      "cc4f5cb8",
+      "02e09058",
+      "e49dc01c",
+      "fe9aaa9c",
+      "53a78b4c",
+      "66898ffc",
+      "1c80733c",
+      "2a2eba27",
+      "44a5d5d9",
+      "df9d74f8",
+      "ed5d0c8e",
+      "eed0f54c",
+      "59ddacde",
+      "13837091",
+      "eefb3e57"
+    ]
+  }
+}

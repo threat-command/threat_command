@@ -1,0 +1,25 @@
+{
+  "about": "Crate vectors (docs/components/crates.md). Typed by hand from CrateData chances and the rules of CreateCrateDie.cpp and CrateCollide.cpp, not recorded from the sim. A crate data with CreationChance c drops a crate on a fraction c of the deaths that pass its filters; its CrateObject weights are cut points on one draw in [0, 1), so an entry with weight w is picked on a fraction w of the drops (the weights of a data may sum to less than 1, and then the missing share drops nothing).",
+  "frequency": {
+    "data": "fx.C.CrateData",
+    "chance": 0.75,
+    "weights": { "fx.MoneyCrate": 0.75, "fx.C.UnitCrate": 0.25 },
+    "trials": 4000,
+    "tolerance": 0.03
+  },
+  "collection": [
+    { "crate": "fx.MoneyCrate", "boost": null, "money": 1000 },
+    { "crate": "fx.C.BoostCrate", "boost": null, "money": 1000 },
+    { "crate": "fx.C.BoostCrate", "boost": "fx.UpgradeSupplyLines", "money": 1250 },
+    { "crate": "fx.C.EnemyCrate", "boost": null, "money": 500 },
+    { "crate": "fx.C.ScienceCrate", "boost": null, "money": 100 }
+  ],
+  "levels": [
+    { "from": "regular", "gain": 1, "to": "veteran" },
+    { "from": "veteran", "gain": 1, "to": "elite" },
+    { "from": "elite", "gain": 1, "to": "heroic" },
+    { "from": "heroic", "gain": 1, "to": "heroic" },
+    { "from": "regular", "gain": 2, "to": "elite" },
+    { "from": "veteran", "gain": 3, "to": "heroic" }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.brand-flame-purge",
+  "description": "Brand's flamer splashes a second enemy near the first without touching a friendly bystander. In a separate lane the Brand heats up on a Relay Pylon, then spends that heat on one Thermal Purge, hitting the Pylon and a nearby enemy infantryman, but not a second infantryman outside the blast.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 73,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "kiln",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "argent"
+      ]
+    },
+    {
+      "id": "argent",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "kiln"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "jet",
+      "template": "u2050.Brand",
+      "owner": "kiln",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        246,
+        200
+      ]
+    },
+    {
+      "ref": "side",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        246,
+        220
+      ]
+    },
+    {
+      "ref": "friend",
+      "template": "u2050.Cipher",
+      "owner": "kiln",
+      "pos": [
+        246,
+        180
+      ]
+    },
+    {
+      "ref": "edge",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        246,
+        232
+      ]
+    },
+    {
+      "ref": "purge",
+      "template": "u2050.Brand",
+      "owner": "kiln",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "ref": "pylon",
+      "template": "u2050.RelayPylon",
+      "owner": "argent",
+      "pos": [
+        546,
+        500
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        500,
+        550
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        436,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "kiln",
+      "type": "attackObject",
+      "objects": [
+        "jet"
+      ],
+      "target": "target"
+    },
+    {
+      "tick": 1,
+      "player": "kiln",
+      "type": "attackObject",
+      "objects": [
+        "purge"
+      ],
+      "target": "pylon"
+    },
+    {
+      "tick": 361,
+      "player": "kiln",
+      "type": "specialPower",
+      "objects": [
+        "purge"
+      ],
+      "power": "u2050.Ability_BrandThermalPurge"
+    }
+  ],
+  "run": {
+    "maxTicks": 361,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "target",
+      "field": "health",
+      "atTick": 6,
+      "min": 80.39,
+      "max": 80.41
+    },
+    {
+      "check": "object",
+      "ref": "side",
+      "field": "health",
+      "atTick": 6,
+      "min": 85.19,
+      "max": 85.21
+    },
+    {
+      "check": "object",
+      "ref": "friend",
+      "field": "health",
+      "atTick": 6,
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "object",
+      "ref": "edge",
+      "field": "health",
+      "atTick": 6,
+      "min": 90,
+      "max": 90
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "purge",
+        "power": "u2050.Ability_BrandThermalPurge"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "weaponDetonated",
+      "where": {
+        "source": "purge",
+        "weapon": "u2050.Weapon_BrandThermalPurgeBlast"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "purge",
+      "field": "heat",
+      "atTick": 360,
+      "min": 90,
+      "max": 100
+    },
+    {
+      "check": "object",
+      "ref": "purge",
+      "field": "heat",
+      "atTick": 361,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "near",
+      "field": "health",
+      "atTick": 361,
+      "min": 25.99,
+      "max": 26.01
+    },
+    {
+      "check": "object",
+      "ref": "far",
+      "field": "health",
+      "atTick": 361,
+      "min": 90,
+      "max": 90
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "245adc12",
+      "1fa35577",
+      "aae6f116",
+      "9ea9cc6b",
+      "96db0122",
+      "f202d6e9",
+      "e69312a4",
+      "6ca4882b",
+      "5bc6880e",
+      "c6ee2820",
+      "26caf841",
+      "66364a51"
+    ]
+  }
+}

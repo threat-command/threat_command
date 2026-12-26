@@ -1,0 +1,156 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 7,
+  "id": "u2050.argent.kite-detects-stealth",
+  "description": "C2 (solar.io, 2026-12-12: build it): the Argent Kite spots stealthed units. Player a's Wraith stands still and hides (stealth while stationary); player b's Kite hovers 160 away, inside its detector range of 200 (its own sight). BASIS (docs/components/stealth-detector.md): a detector marks every stealthed object of a non-ally within its range every 500 ms, and a detected object can be targeted. A second Wraith of a stands 700 from the Kite and stays hidden; b's Sabre is ordered to shoot the first Wraith and damages it. Fails when the Kite has no detector: the Wraith stays stealthed, no 'detected' event, the Sabre never shoots.",
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wraith",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        400,
+        300
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        400,
+        1000
+      ]
+    },
+    {
+      "ref": "kite",
+      "template": "u2050.Kite",
+      "owner": "b",
+      "pos": [
+        560,
+        300
+      ]
+    },
+    {
+      "ref": "sabre",
+      "template": "u2050.Sabre",
+      "owner": "b",
+      "pos": [
+        560,
+        520
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 120,
+      "player": "b",
+      "type": "attackObject",
+      "objects": [
+        "sabre"
+      ],
+      "target": "wraith"
+    }
+  ],
+  "run": {
+    "maxTicks": 360
+  },
+  "expect": [
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "wraith",
+      "is": "detected",
+      "atTick": 90
+    },
+    {
+      "check": "stealth",
+      "viewer": "b",
+      "ref": "far",
+      "is": "stealthed",
+      "atTick": 90
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "wraith",
+        "detector": "kite"
+      },
+      "min": 1
+    },
+    {
+      "check": "event",
+      "type": "detected",
+      "where": {
+        "id": "far"
+      },
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "sabre"
+      },
+      "min": 2
+    },
+    {
+      "check": "object",
+      "ref": "wraith",
+      "field": "health",
+      "atTick": 360,
+      "min": 1,
+      "max": 400
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "110467fc",
+      "4ac837fa",
+      "12483c43",
+      "8ec037cd",
+      "4bdf5579",
+      "fcf6a4ce",
+      "6da733d2",
+      "07b4b614",
+      "0b4b49aa",
+      "ae029016",
+      "ef63b095",
+      "48084332"
+    ]
+  }
+}

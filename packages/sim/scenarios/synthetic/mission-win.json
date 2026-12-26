@@ -1,0 +1,915 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "fx.FactionUsa",
+      "money": 0,
+      "enemies": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "fx.FactionChina",
+      "money": 400,
+      "type": "computer",
+      "allies": [
+        "c"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "type": "computer"
+    }
+  ],
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "synthetic-mission",
+    "version": 1,
+    "number": "T.1",
+    "act": 0,
+    "words": "synthetic",
+    "map": {
+      "core": "fx.skirmish"
+    },
+    "difficulty": "easy",
+    "setup": {
+      "cash": 0
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "fx.FactionUsa",
+        "general": "g",
+        "start": 1,
+        "team": 1
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "fx.FactionChina",
+        "general": "g",
+        "start": 2,
+        "team": 2,
+        "level": "easy"
+      },
+      {
+        "slot": 3,
+        "kind": "script",
+        "faction": "fx.FactionChina",
+        "team": 2,
+        "colorOf": 2
+      }
+    ],
+    "areas": [
+      {
+        "id": "landing",
+        "x": 400,
+        "y": 400,
+        "r": 100
+      },
+      {
+        "id": "ridge",
+        "x": 900,
+        "y": 300,
+        "r": 80
+      }
+    ],
+    "units": [
+      {
+        "team": "landingParty",
+        "owner": 1,
+        "at": "landing",
+        "units": [
+          {
+            "template": "fx.HeavyTank",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "probe",
+        "owner": 3,
+        "units": [
+          {
+            "template": "fx.Blind",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "establish",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "mesh",
+        "kind": "optional",
+        "start": "hidden"
+      },
+      {
+        "id": "hold",
+        "kind": "primary",
+        "start": "hidden"
+      },
+      {
+        "id": "break",
+        "kind": "primary",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "intro",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "established",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "fx.Hq",
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "establish",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "mesh",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "mesh"
+          }
+        ]
+      },
+      {
+        "id": "probe",
+        "when": [
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "objective",
+                "id": "establish",
+                "is": "complete"
+              },
+              {
+                "type": "time",
+                "atLeast": 300
+              }
+            ]
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "probe",
+            "at": "ridge"
+          },
+          {
+            "type": "orderTeam",
+            "team": "probe",
+            "order": "attackMove",
+            "to": "landing"
+          },
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "probe"
+          }
+        ]
+      },
+      {
+        "id": "held",
+        "when": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "is": "active"
+          },
+          {
+            "type": "teamDestroyed",
+            "team": "probe"
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hold",
+            "state": "complete"
+          },
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "break"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 2
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "break",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "hash": 4012453720
+  },
+  "id": "synthetic.mission-win",
+  "description": "Campaign WU A (docs/plans/campaign.md section 6): a synthetic mission on the skirmish fixture. The director says intro and, because slot 1 owns its Hq, completes `establish`, opens `mesh`, spawns the probe (slot 3, a script player) and orders it to the landing; the landing party kills it (`hold` complete, `break` active); the scenario then sends three tanks at slot 2's Hq, slot 2 falls, and the director ends the mission: gameOver cause mission, winner a, one tick after slot 2 is defeated. Basis: only the director ends it (the victory service never declares in a mission world); the five says and six objective changes are the triggers of the document, each firing once.",
+  "objects": [
+    {
+      "ref": "ahq",
+      "template": "fx.Hq",
+      "owner": "a",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "bhq",
+      "template": "fx.Hq",
+      "owner": "b",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "t1",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1000
+      ]
+    },
+    {
+      "ref": "t2",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1020
+      ]
+    },
+    {
+      "ref": "t3",
+      "template": "fx.HeavyTank",
+      "owner": "a",
+      "pos": [
+        900,
+        1040
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "target": "bhq"
+    }
+  ],
+  "run": {
+    "maxTicks": 1800
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 5
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 6
+    },
+    {
+      "check": "event",
+      "type": "playerDefeated",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1
+    },
+    {
+      "check": "victory",
+      "winners": [
+        "a"
+      ],
+      "defeated": [
+        "b"
+      ],
+      "cause": "mission",
+      "minTick": 1036,
+      "maxTick": 1036
+    },
+    {
+      "check": "interval",
+      "from": {
+        "event": "playerDefeated"
+      },
+      "to": {
+        "event": "gameOver"
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "check": "alive",
+      "ref": "ahq",
+      "is": true
+    },
+    {
+      "check": "alive",
+      "ref": "bhq",
+      "is": false
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "69e0a774",
+      "d02bbdd6",
+      "bafd9aa4",
+      "62cfbf5d",
+      "7412339c",
+      "ede42540",
+      "3293f6bb",
+      "d6b0e9d5",
+      "09a61f05",
+      "d8b297e9",
+      "34b577e5",
+      "075e944b",
+      "e54c5486",
+      "c4973493",
+      "fec74ae3",
+      "06fb9bfb",
+      "81b72a39",
+      "1d2b3777",
+      "85f5da54",
+      "d555f938",
+      "c66b821e",
+      "47537e62",
+      "607c0c9f",
+      "d9db8f54",
+      "c99a2445",
+      "4fc1e1e3",
+      "eea58af6",
+      "f76fa224",
+      "4a8621c7",
+      "d3786ff3",
+      "49938112",
+      "3c1a4f41",
+      "1a9c0348",
+      "be0c0448",
+      "f78b0747",
+      "79a190ab",
+      "fd56f071",
+      "c1eec4d7",
+      "df06ef96",
+      "93d3271e",
+      "daa9a5ec",
+      "f32710cd",
+      "c9a80ac8",
+      "8ec07b3f",
+      "d8c53779",
+      "4fc21fc7",
+      "336d3372",
+      "a96528b4",
+      "fe0a341f",
+      "7b026795",
+      "dd513710",
+      "1283ee37",
+      "ba813305",
+      "c77e941e",
+      "bbc04997",
+      "b7874a85",
+      "ba4b49f2",
+      "d34fe844",
+      "c1a8cec9",
+      "b332cb60"
+    ],
+    "controllers": [
+      "81ea03cc",
+      "81ea03cc",
+      "81ea03cc",
+      "81ea03cc",
+      "81ea03cc",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "f7cebcca",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e",
+      "35cbc85e"
+    ]
+  }
+}

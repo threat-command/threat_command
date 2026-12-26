@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-a-radar-van-scan",
+  "description": "The Radar Van Scan (EA SUPERWEAPON_RadarVanScan, RadarVanPing). BASIS: the van's Scan starts paused and the Radar Van Scan upgrade (given at tick 3) starts its timer: Reload 30000 ms = 900 ticks, so ready at tick 903; the ping has vision 150, lives 10000 ms = 300 ticks (deletion) and shrinks after 7500 ms. Fired at tick 920 on an enemy building at (800, 800) that nobody else can see: seen from tick 921 until the ping is gone.",
+  "ruleset": {
+    "pack": "fixture:glaA",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "fx.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "van",
+      "template": "fxg.RadarVan",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "foe",
+      "template": "fxg.Trapped",
+      "owner": "usa",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "debug.setUpgrade",
+      "objects": [
+        "van"
+      ],
+      "upgrade": "fxg.Upgrade_RadarVanScan",
+      "on": true
+    },
+    {
+      "tick": 920,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "van"
+      ],
+      "power": "fxg.PowerRadarScan",
+      "pos": [
+        800,
+        800
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "sight",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "hidden",
+      "atTick": 910
+    },
+    {
+      "check": "sight",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "visible",
+      "atTick": 930
+    },
+    {
+      "check": "sight",
+      "viewer": "gla",
+      "ref": "foe",
+      "is": "visible",
+      "atTick": 1200
+    },
+    {
+      "check": "exists",
+      "template": "fxg.RadarPing",
+      "player": "gla",
+      "count": 1,
+      "atTick": 930
+    },
+    {
+      "check": "exists",
+      "template": "fxg.RadarPing",
+      "player": "gla",
+      "count": 0,
+      "atTick": 1240
+    },
+    {
+      "check": "power",
+      "player": "gla",
+      "power": "fxg.PowerRadarScan",
+      "fired": 1
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "10f6f649",
+      "c649bb93",
+      "edc94c55",
+      "510da7bf",
+      "075bd8f1",
+      "08e5159b",
+      "734bfb9d",
+      "c4dd6467",
+      "3c729f54",
+      "55acaee6",
+      "ac7c4c50",
+      "57e44f22",
+      "8a48e39c",
+      "5c739bce",
+      "e9ef23b8",
+      "b3b4a14a",
+      "913c9824",
+      "bc7f7ce1",
+      "197db267",
+      "06ac430d",
+      "0bcf9563",
+      "dfd13a09",
+      "7f946bcf",
+      "04ae8c15",
+      "2428576b",
+      "8249004c",
+      "0854ef4a",
+      "e2673b68",
+      "c0651a76",
+      "e6615514",
+      "55834da4",
+      "e6e74fbc",
+      "43485e90",
+      "73ba08a2",
+      "dd6b180a",
+      "65061021",
+      "15f808b2",
+      "35472c5a",
+      "d324a711",
+      "e5165921",
+      "afe3ccd1",
+      "c5ac88d3",
+      "5b5c840c",
+      "2c73f8cf",
+      "8d1f2e9c",
+      "21e513a4",
+      "9db1eb82",
+      "09ba4528",
+      "f3c21886",
+      "9fc8e5dc"
+    ]
+  }
+}

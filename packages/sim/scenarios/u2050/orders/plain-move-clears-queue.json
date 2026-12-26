@@ -1,0 +1,150 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.orders.plain-move-clears-queue",
+  "description": "A plain (non-queued) order clears the queue, as EA doMoveTo does. The Sabre is queued to A, B and C; on the way to B a plain move sends it to D. It must stop at D: if the queued B and C survived, it would end at C. BASIS: GameLogicDispatch.cpp doMoveTo (clearWaypointQueue before aiMoveToPosition).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 13,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        600
+      ]
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        500,
+        800
+      ],
+      "queue": true
+    },
+    {
+      "tick": 7,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        300,
+        800
+      ],
+      "queue": true
+    },
+    {
+      "tick": 130,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "s1"
+      ],
+      "to": [
+        700,
+        600
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 600
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "s1",
+      "near": [
+        700,
+        600
+      ],
+      "within": 30
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s1",
+      "from": [
+        700,
+        600
+      ],
+      "atMost": 40,
+      "fromTick": 300
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "19094548",
+      "7de15aa7",
+      "61ab1cf6",
+      "adcba38a",
+      "430b9852",
+      "4f25faa5",
+      "068b9ad6",
+      "371f0e26",
+      "6b7dbcae",
+      "ad58e5ec",
+      "845eac86",
+      "0d66afcc",
+      "bd5876af",
+      "819dec43",
+      "31eb8377",
+      "0a617213",
+      "b45b4040",
+      "60f6bde6",
+      "22d99739",
+      "cb0f4b84"
+    ]
+  }
+}

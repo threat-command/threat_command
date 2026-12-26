@@ -1,0 +1,208 @@
+{
+  "schema": "gen.archetypes/0",
+  "kind": "objects",
+  "draft": true,
+  "note": "Objects a faction never builds from a button: escort and power drones, add-ons, holes, and the helper objects of the ability templates (a field, an eye, a charge: they draw nothing, `unit-bindings.json` noModel). They are objects of the ruleset so the art and the later powers can name them; none is buildable. DRAFT numbers of ours.",
+  "entries": {
+    "support.drone.gun": {
+      "category": "support", "kinds": ["vehicle", "canAttack", "drone", "machine"], "hp": 90, "armor": "drone",
+      "geometry": { "shape": "sphere", "majorRadius": 6, "minorRadius": 6, "height": 6 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "drone", "weapons": { "primary": "droneGun" }, "cost": { "money": 300, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.drone", { "use": "slaved", "with": { "attackWithinAura": true } }]
+    },
+    "support.drone.repair": {
+      "category": "support", "kinds": ["vehicle", "canAttack", "drone"], "hp": 90, "armor": "drone",
+      "geometry": { "shape": "sphere", "majorRadius": 6, "minorRadius": 6, "height": 6 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "drone", "weapons": { "primary": "droneGun" }, "cost": { "money": 300, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.heli", { "use": "slaved", "with": { "repairRatePerSecond": 12 } }]
+    },
+    "support.drone.missile": {
+      "category": "support", "kinds": ["vehicle", "canAttack", "drone"], "hp": 90, "armor": "drone",
+      "geometry": { "shape": "sphere", "majorRadius": 6, "minorRadius": 6, "height": 6 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": "drone", "weapons": { "primary": "droneMissile" }, "cost": { "money": 400, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.heli", "slaved"]
+    },
+    "support.drone.sensor": {
+      "category": "support", "kinds": ["vehicle", "drone"], "hp": 80, "armor": "drone",
+      "geometry": { "shape": "sphere", "majorRadius": 6, "minorRadius": 6, "height": 6 }, "vision": { "range": 280, "shroudClearRange": 280 },
+      "locomotor": "drone", "weapons": {}, "cost": { "money": 200, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.heli", "slaved", { "use": "stealthDetector", "with": { "detectionRange": 280 } }]
+    },
+    "munition.loiter": {
+      "category": "support", "kinds": ["vehicle", "aircraft", "smallMissile"], "hp": 40, "armor": "drone",
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 4 }, "vision": { "range": 180, "shroudClearRange": 180 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "support.drone.air": {
+      "category": "support", "kinds": ["vehicle", "aircraft", "drone"], "hp": 80, "armor": "drone",
+      "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 8, "height": 6 }, "vision": { "range": 250, "shroudClearRange": 250 },
+      "locomotor": "hover", "weapons": {}, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.heli"]
+    },
+    "support.aircraft.gunship": {
+      "category": "support", "kinds": ["vehicle", "aircraft"], "hp": 600, "armor": "aircraft",
+      "geometry": { "shape": "box", "majorRadius": 40, "minorRadius": 10, "height": 10 }, "vision": { "range": 220, "shroudClearRange": 220 },
+      "locomotor": "gunshipOrbit", "weapons": {}, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.basic"]
+    },
+    "support.aircraft.bomber": {
+      "category": "support", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 180, "armor": "aircraft",
+      "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 12, "height": 6 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": "jet", "weapons": { "primary": "bomb" }, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.heli"]
+    },
+    "support.structure.addon": {
+      "category": "support", "kinds": ["structure", "portableStructure"], "transportSlots": 1, "hp": 400, "armor": "defense",
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 10, "height": 10 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "support.structure.addonGun": {
+      "category": "support", "kinds": ["structure", "canAttack", "portableStructure"], "transportSlots": 1, "hp": 400, "armor": "defense",
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 10, "height": 10 }, "vision": { "range": 200, "shroudClearRange": 200 },
+      "locomotor": null, "weapons": { "primary": "turretGun" }, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["ai.basic"]
+    },
+    "helper.charge": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile"], "hp": 10, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 2, "minorRadius": 2, "height": 2 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.field": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile"], "hp": 1, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 1, "minorRadius": 1, "height": 1 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "support.structure.hole": {
+      "category": "support", "kinds": ["structure", "rebuildHole"], "hp": 400, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 16, "minorRadius": 16, "height": 4 }, "vision": { "range": 100, "shroudClearRange": 100 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": [{ "use": "rebuildHole", "with": { "workerObjectName": "$builder" } }]
+    },
+    "helper.mine": {
+      "category": "support", "kinds": ["immobile", "mine"], "hp": 100, "armor": "structure",
+      "geometry": { "shape": "cylinder", "majorRadius": 4, "minorRadius": 4, "height": 2 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.trap": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile", "boobyTrap"], "hp": 10, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 2, "minorRadius": 2, "height": 2 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.bomb": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide"], "hp": 10, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 3, "minorRadius": 3, "height": 3 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics"]
+    },
+    "support.structure.addonMast": {
+      "category": "support", "kinds": ["structure", "portableStructure"], "transportSlots": 1, "hp": 400, "armor": "defense",
+      "geometry": { "shape": "box", "majorRadius": 10, "minorRadius": 10, "height": 10 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 5, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": [{ "use": "propagandaTower", "with": { "upgradeRequired": "u2050.Upgrade_LoopBroadcast" } }]
+    },
+    "helper.wall": {
+      "category": "support", "kinds": ["structure", "defensiveWall"], "hp": 600, "armor": "wall",
+      "geometry": { "shape": "box", "majorRadius": 30, "minorRadius": 4, "height": 20 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.smoke": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile"], "hp": 1, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 30, "minorRadius": 30, "height": 1 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.pile": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile", "wreck"], "hp": 1, "armor": "structure",
+      "geometry": { "shape": "box", "majorRadius": 12, "minorRadius": 9, "height": 6 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.eye": {
+      "category": "support", "kinds": ["unattackable", "inert", "noCollide", "immobile"], "hp": 1, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 1, "minorRadius": 1, "height": 1 }, "vision": { "range": 250, "shroudClearRange": 250 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.cloud": {
+      "category": "support", "kinds": ["unattackable", "aircraft", "selectable"], "hp": 1000, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 20, "minorRadius": 20, "height": 10 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": "cloud", "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["ai.heli"]
+    },
+    "helper.carrier": {
+      "category": "support", "kinds": ["aircraft"], "hp": 200, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 15, "minorRadius": 15, "height": 10 }, "vision": { "range": 150, "shroudClearRange": 150 },
+      "locomotor": "plane", "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics"]
+    },
+    "helper.striker": { "category": "support", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 300, "armor": "aircraft", "geometry": { "shape": "box", "majorRadius": 14, "minorRadius": 8, "height": 6 }, "vision": { "range": 200, "shroudClearRange": 200 }, "locomotor": "jetSupersonic", "weapons": { "primary": "corridorBomb" }, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 }, "buildCompletion": "placedByPlayer", "components": ["ai.drone", "physics"] },
+    "helper.locustGnat": { "category": "support", "kinds": ["vehicle", "aircraft", "canAttack"], "hp": 110, "armor": "aircraft", "geometry": { "shape": "cylinder", "majorRadius": 10, "minorRadius": 10, "height": 6 }, "vision": { "range": 200, "shroudClearRange": 200 }, "locomotor": "hoverRun", "weapons": { "primary": "locustGnatGun" }, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 }, "buildCompletion": "placedByPlayer", "components": ["ai.drone", "physics"] },
+    "helper.cargo": {
+      "category": "support", "kinds": ["aircraft"], "hp": 120, "armor": "aircraft",
+      "geometry": { "shape": "cylinder", "majorRadius": 8, "minorRadius": 8, "height": 6 }, "vision": { "range": 150, "shroudClearRange": 0 },
+      "locomotor": "cargo", "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics"]
+    },
+    "helper.crate": {
+      "category": "support", "kinds": ["crate", "unattackable"], "hp": 10, "armor": "structure", "transportSlots": 1,
+      "geometry": { "shape": "box", "majorRadius": 5, "minorRadius": 5, "height": 5 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics.parachuted"]
+    },
+    "helper.payload": {
+      "category": "support", "kinds": ["projectile"], "hp": 10, "armor": "structure", "transportSlots": 1,
+      "geometry": { "shape": "sphere", "majorRadius": 3, "minorRadius": 3, "height": 3 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics"]
+    },
+    "helper.pod": {
+      "category": "support", "kinds": ["parachute"], "hp": 50, "armor": "structure", "transportSlots": 1,
+      "geometry": { "shape": "sphere", "majorRadius": 5, "minorRadius": 5, "height": 8 }, "vision": { "range": 150, "shroudClearRange": 0 },
+      "locomotor": "chute", "locomotorSets": { "freefall": "freefall" }, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics", "ai.basic"]
+    },
+    "helper.gunner": {
+      "category": "support", "kinds": ["infantry", "portableStructure", "canAttack"], "hp": 100, "armor": "infantry", "transportSlots": 1,
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 200, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": { "primary": "machineGun" }, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": ["physics", "ai.basic"]
+    },
+    "helper.bore": {
+      "category": "support", "kinds": ["unattackable"], "hp": 99999999, "armor": "structure",
+      "geometry": { "shape": "cylinder", "majorRadius": 7, "minorRadius": 1, "height": 60 }, "vision": { "range": 100, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "helper.mobMember": {
+      "category": "support", "kinds": ["infantry", "canAttack"], "hp": 60, "armor": "infantry", "transportSlots": 1, "crush": { "crusherLevel": 0, "crushableLevel": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 8 }, "vision": { "range": 140, "shroudClearRange": 0 },
+      "locomotor": "legs", "weapons": { "primary": "machineGun" }, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "appearsAtRallyPoint", "components": ["ai.basic", "squish", "poisoned", "mobMemberSlaved"]
+    },
+    "munition.missile": {
+      "category": "support", "kinds": ["projectile"], "hp": 40, "armor": "structure", "subdual": { "capPercentOfHp": 100, "healRateMs": 0, "healPercentOfHp": 0 },
+      "geometry": { "shape": "sphere", "majorRadius": 3, "minorRadius": 3, "height": 3 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "munition.ballistic": {
+      "category": "support", "kinds": ["projectile"], "hp": 80, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 4, "minorRadius": 4, "height": 4 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    },
+    "munition.shell": {
+      "category": "support", "kinds": ["projectile"], "hp": 40, "armor": "structure",
+      "geometry": { "shape": "sphere", "majorRadius": 3, "minorRadius": 3, "height": 3 }, "vision": { "range": 0, "shroudClearRange": 0 },
+      "locomotor": null, "weapons": {}, "cost": { "money": 0, "buildTimeSec": 0, "refund": 0 },
+      "buildCompletion": "placedByPlayer", "components": []
+    }
+  }
+}

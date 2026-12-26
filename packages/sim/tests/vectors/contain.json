@@ -1,0 +1,13 @@
+{
+  "about": "Container vectors (docs/components/contain.md). Typed by hand: an exit path point given in the container's own frame (x forward, y left) is turned by the container yaw and added to its position (OpenContain::exitObjectViaDoor, getSingleLogicalBonePosition); a transport with ExitDelay 100 ms lets one rider out per 3 ticks; scatter puts a rider of a dead container between the bounding circle radius and 1.5 times it away.",
+  "exitPoint": [
+    { "yaw": 0, "local": [20, 0], "container": [400, 400], "world": [420, 400] },
+    { "yaw": 1.5707963267948966, "local": [20, 0], "container": [400, 400], "world": [400, 420] },
+    { "yaw": 3.141592653589793, "local": [20, 0], "container": [400, 400], "world": [380, 400] },
+    { "yaw": -1.5707963267948966, "local": [20, 0], "container": [400, 400], "world": [400, 380] },
+    { "yaw": 1.5707963267948966, "local": [0, 20], "container": [400, 400], "world": [380, 400] },
+    { "yaw": 0, "local": [60, 0], "container": [100, 250], "world": [160, 250] }
+  ],
+  "evacuation": { "riders": 3, "exitDelayTicks": 3, "releasedTickOffsets": [0, 3, 6] },
+  "scatterRing": { "box": [15, 10], "min": 18.027756377319946, "max": 27.04163456597992 }
+}

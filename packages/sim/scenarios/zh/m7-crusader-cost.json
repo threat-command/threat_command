@@ -1,0 +1,196 @@
+{
+  "schema": "gen.scenario/3",
+  "id": "zh.m7-crusader-cost",
+  "description": "The gate overlay applied before the content is compiled: the Crusader costs 675. BASIS (stock INI values, plan fact F11): zh.AmericaTankCrusader costs 900 and builds in 10 s = 300 frames; the gate overlay (content/overlays/m7-gate.json) sets its cost to 675. The USA has $2,700, a completed war factory (needs 1 power) and a power plant (produces 5): full power. Four Crusaders are ordered at tick 1 and each is paid when queued: floor(2700 / 900) = 3 queue at 900 (the 4th order is refused cannotAfford, money 0), and all 4 queue at 675 (4 x 675 = 2,700, money 0). The war factory door opens for 3250 ms = 98 ticks and a unit takes 300 + 98 + 1 = 399 ticks from one to the next (the cycle of the synthetic m5-a-factory-rally: 300 frames then the door), so the Crusaders exist on ticks 399, 798, 1197 and 1596. At 675: all 4 Crusaders queue (money 0 from tick 2) and exist on ticks 399, 798, 1197 and 1596, so there are 4 at the end of the run against the base twin's 3. Run without its overlay this file gives the base twin's hashes (tests/scenario/m7Revert.test.ts).",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ],
+      "money": 2700
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "wf",
+      "template": "zh.AmericaWarFactory",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "plant",
+      "template": "zh.AmericaPowerPlant",
+      "owner": "usa",
+      "pos": [
+        700,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "setRally",
+      "objects": [
+        "wf"
+      ],
+      "to": [
+        600,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "train",
+      "objects": [
+        "wf"
+      ],
+      "template": "zh.AmericaTankCrusader",
+      "count": 4
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e298ad6a",
+      "ccf3ef81",
+      "8f8724f3",
+      "37993931",
+      "4b1e58a0",
+      "627fb043",
+      "e5fdfa10",
+      "64e110d1",
+      "0725603b",
+      "394e7bd1",
+      "aa713c25",
+      "0e4929d7",
+      "d3a99ccf",
+      "287a3a60",
+      "df7a9cba",
+      "dd6f6ad0",
+      "e5a357e4",
+      "5359d918",
+      "e8d574de",
+      "7eec5088",
+      "5010a0c2",
+      "008222d5",
+      "1829e7ef",
+      "e024089b",
+      "60d708cc",
+      "9ca509d1",
+      "a7ccdc02",
+      "5ee8b9b0",
+      "d98c6f84",
+      "4ad74ac6",
+      "e1a18dfd",
+      "f85bf22c",
+      "8f651cb7",
+      "c171613f",
+      "0aefc53b",
+      "58b16924",
+      "c50bd91e",
+      "7729bf3c",
+      "68365efc",
+      "eb255b8d",
+      "5ce2f547",
+      "a959ea8c",
+      "142b3e1a",
+      "677159fe",
+      "af543c69",
+      "c037dfb9",
+      "48d08cf1",
+      "c6c466db",
+      "90370af6",
+      "4ef27071",
+      "46058634",
+      "f3e58b47",
+      "813d00d1",
+      "7d9c71bc",
+      "7792416c"
+    ]
+  },
+  "run": {
+    "maxTicks": 1650
+  },
+  "overlays": [
+    "content/overlays/m7-gate.json"
+  ],
+  "expect": [
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 0,
+      "atTick": 2
+    },
+    {
+      "check": "event",
+      "type": "productionQueued",
+      "count": 4
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "cannotAfford"
+      },
+      "count": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 3,
+      "max": 3,
+      "atTick": 1595
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 4,
+      "max": 4,
+      "atTick": 1596
+    },
+    {
+      "check": "templateCount",
+      "owner": "usa",
+      "template": "zh.AmericaTankCrusader",
+      "min": 4,
+      "max": 4
+    },
+    {
+      "check": "event",
+      "type": "unitProduced",
+      "count": 4
+    }
+  ]
+}

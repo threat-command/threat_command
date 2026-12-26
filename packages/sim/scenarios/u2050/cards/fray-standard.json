@@ -1,0 +1,221 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.fray-standard",
+  "description": "Fray Standard ladder cards (generals F12). A Fray player (a) with no general has 4000 skill points (a purchase point for each of ranks 2 to 5) and buys two cards. A power card, Scrap Rain (rank 2): the press at tick 3 is refused `noScience`, the card is bought at tick 4 and grants u2050.Science_ScrapRain, its rank 2 rival Ghost Army is refused `excluded` at tick 5, the press at tick 10 fires and five scrap piles lie there at tick 100. A trait card, Welded Plating (rank 4, ground vehicles have 10 percent more health): a Rattler standing from the start has 220 health at tick 7 and 242 at tick 40, the card having been bought at tick 12. Fails when the cards' grants are taken out of the rules (tools/content/tests/frayCards.scenario.test.ts). Fray has no unit card on its Standard ladder.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "keepB",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        2400
+      ]
+    },
+    {
+      "ref": "rattlerA",
+      "template": "u2050.Rattler",
+      "owner": "a",
+      "pos": [
+        650,
+        340
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_ScrapRain",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_ScrapRain"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R2_GhostArmy"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_ScrapRain",
+      "pos": [
+        1200,
+        800
+      ]
+    },
+    {
+      "tick": 12,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Standard_R4_WeldedPlating"
+    }
+  ],
+  "run": {
+    "maxTicks": 120,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_ScrapRain",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_ScrapRain",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "noScience",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "excluded",
+        "player": 1
+      },
+      "minTick": 5,
+      "maxTick": 5,
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.ScrapRainPile",
+      "player": "a",
+      "count": 5,
+      "atTick": 100
+    },
+    {
+      "check": "object",
+      "ref": "rattlerA",
+      "field": "health",
+      "min": 219.99,
+      "max": 220.01,
+      "atTick": 7
+    },
+    {
+      "check": "object",
+      "ref": "rattlerA",
+      "field": "health",
+      "min": 241.99,
+      "max": 242.01,
+      "atTick": 40
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e2f73e12",
+      "72d1c4dc",
+      "37871e3a",
+      "d732a661"
+    ]
+  }
+}

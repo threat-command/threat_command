@@ -1,0 +1,713 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-ai-disguise",
+  "description": "The AI disguises its Bomb Truck on the nearest enemy vehicle of a type (`teamAllUseCommandButtonOnNearestObjectType` with `Command_DisguiseAsVehicle`, then `teamHunt`; EA StealthUpdate.cpp:939). BASIS: the faction fxgc.AiGlaTrucks builds a power plant and a barracks, forms teamTrucks around the pre-placed Bomb Truck, and its Disguise script (every 3 s) presses the disguise button at the nearest USA fxgc.Crusader (the one at (700,700), nearer than the one at (1000,1000) from the base at (150,150)): the truck is disguised (one `disguised` event, as fxgc.Crusader of USA, 60 ticks of transition, halfway 30). It then hunts; within RevealDistanceFromTarget 100 of its victim it gives itself away: one `undisguised` event with reason nearTarget. The AI reports no unsupported kind and no command is refused.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 51,
+  "map": {
+    "simMap": {
+      "schema": "gen.sim-map/0",
+      "id": "fx.skirmish",
+      "recipe": {
+        "kind": "flat",
+        "cells": [
+          120,
+          120
+        ],
+        "height": 0
+      },
+      "waypoints": [
+        {
+          "name": "player1Start",
+          "pos": [
+            150,
+            150,
+            0
+          ]
+        },
+        {
+          "name": "player2Start",
+          "pos": [
+            1050,
+            1050,
+            0
+          ]
+        },
+        {
+          "name": "Center1a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1b"
+          ]
+        },
+        {
+          "name": "Center1b",
+          "pos": [
+            400,
+            400,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ],
+          "links": [
+            "Center1c"
+          ]
+        },
+        {
+          "name": "Center1c",
+          "pos": [
+            220,
+            220,
+            0
+          ],
+          "labels": [
+            "Center1"
+          ]
+        },
+        {
+          "name": "Center2a",
+          "pos": [
+            600,
+            600,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2b"
+          ]
+        },
+        {
+          "name": "Center2b",
+          "pos": [
+            800,
+            800,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ],
+          "links": [
+            "Center2c"
+          ]
+        },
+        {
+          "name": "Center2c",
+          "pos": [
+            980,
+            980,
+            0
+          ],
+          "labels": [
+            "Center2"
+          ]
+        },
+        {
+          "name": "Flank1a",
+          "pos": [
+            1000,
+            300,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1b"
+          ]
+        },
+        {
+          "name": "Flank1b",
+          "pos": [
+            600,
+            250,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ],
+          "links": [
+            "Flank1c"
+          ]
+        },
+        {
+          "name": "Flank1c",
+          "pos": [
+            250,
+            150,
+            0
+          ],
+          "labels": [
+            "Flank1"
+          ]
+        },
+        {
+          "name": "Flank2a",
+          "pos": [
+            300,
+            1000,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2b"
+          ]
+        },
+        {
+          "name": "Flank2b",
+          "pos": [
+            600,
+            950,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ],
+          "links": [
+            "Flank2c"
+          ]
+        },
+        {
+          "name": "Flank2c",
+          "pos": [
+            950,
+            1050,
+            0
+          ],
+          "labels": [
+            "Flank2"
+          ]
+        },
+        {
+          "name": "Backdoor1a",
+          "pos": [
+            150,
+            1000,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1b"
+          ]
+        },
+        {
+          "name": "Backdoor1b",
+          "pos": [
+            100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ],
+          "links": [
+            "Backdoor1c"
+          ]
+        },
+        {
+          "name": "Backdoor1c",
+          "pos": [
+            120,
+            250,
+            0
+          ],
+          "labels": [
+            "Backdoor1"
+          ]
+        },
+        {
+          "name": "Backdoor2a",
+          "pos": [
+            1000,
+            150,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2b"
+          ]
+        },
+        {
+          "name": "Backdoor2b",
+          "pos": [
+            1100,
+            600,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ],
+          "links": [
+            "Backdoor2c"
+          ]
+        },
+        {
+          "name": "Backdoor2c",
+          "pos": [
+            1080,
+            950,
+            0
+          ],
+          "labels": [
+            "Backdoor2"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "name": "InnerPerimeter1",
+          "points": [
+            [
+              50,
+              50
+            ],
+            [
+              250,
+              50
+            ],
+            [
+              250,
+              250
+            ],
+            [
+              50,
+              250
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              400,
+              0
+            ],
+            [
+              400,
+              400
+            ],
+            [
+              0,
+              400
+            ]
+          ]
+        },
+        {
+          "name": "InnerPerimeter2",
+          "points": [
+            [
+              950,
+              950
+            ],
+            [
+              1150,
+              950
+            ],
+            [
+              1150,
+              1150
+            ],
+            [
+              950,
+              1150
+            ]
+          ]
+        },
+        {
+          "name": "OuterPerimeter2",
+          "points": [
+            [
+              800,
+              800
+            ],
+            [
+              1200,
+              800
+            ],
+            [
+              1200,
+              1200
+            ],
+            [
+              800,
+              1200
+            ]
+          ]
+        },
+        {
+          "name": "CombatZone",
+          "points": [
+            [
+              400,
+              400
+            ],
+            [
+              800,
+              400
+            ],
+            [
+              800,
+              800
+            ],
+            [
+              400,
+              800
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxgc.AiGlaTrucks",
+      "money": 10000,
+      "enemies": [
+        "usa"
+      ],
+      "ai": {
+        "difficulty": "normal"
+      }
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "gcc",
+      "template": "fx.CommandCenter",
+      "owner": "gla",
+      "pos": [
+        150,
+        150
+      ]
+    },
+    {
+      "ref": "gd1",
+      "template": "fx.Dozer",
+      "owner": "gla",
+      "pos": [
+        200,
+        200
+      ]
+    },
+    {
+      "ref": "gd2",
+      "template": "fx.Dozer",
+      "owner": "gla",
+      "pos": [
+        212,
+        200
+      ]
+    },
+    {
+      "ref": "truck",
+      "template": "fxgc.BombTruck",
+      "owner": "gla",
+      "pos": [
+        230,
+        230
+      ]
+    },
+    {
+      "ref": "ucc",
+      "template": "fx.CommandCenter",
+      "owner": "usa",
+      "pos": [
+        1050,
+        1050
+      ]
+    },
+    {
+      "ref": "near",
+      "template": "fxgc.Crusader",
+      "owner": "usa",
+      "pos": [
+        700,
+        700
+      ]
+    },
+    {
+      "ref": "farc",
+      "template": "fxgc.Crusader",
+      "owner": "usa",
+      "pos": [
+        1000,
+        1000
+      ]
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 3000
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "disguised",
+      "where": {
+        "id": "truck",
+        "as": "fxgc.Crusader",
+        "asPlayer": 2
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "undisguised",
+      "where": {
+        "id": "truck",
+        "reason": "nearTarget"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "aiUnsupported",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "67736903",
+      "880e610f",
+      "f3065e57",
+      "b230ac67",
+      "1ae3c3ff",
+      "5d34507f",
+      "7e516bb3",
+      "55b5c28b",
+      "73edf477",
+      "f52d7ad2",
+      "c4d3102c",
+      "1271c8c6",
+      "a759b473",
+      "1b54b561",
+      "4a63e9e6",
+      "bcdba9fc",
+      "c92e91b5",
+      "36744dc8",
+      "6e15a266",
+      "8a86ed9b",
+      "ee77ba74",
+      "6de3f76a",
+      "2393c73c",
+      "7344f6e9",
+      "058eb031",
+      "1b79a644",
+      "dcc503c5",
+      "4173330c",
+      "8dcb5bf3",
+      "1c4a3f3b",
+      "8baac92e",
+      "e7c3b3dd",
+      "c04713e7",
+      "f880b15d",
+      "7d0f7538",
+      "904be02d",
+      "4370b1b7",
+      "a6a0d90b",
+      "c93edce8",
+      "90cc0411",
+      "4dd1197f",
+      "905760a0",
+      "f3506afd",
+      "39256b32",
+      "73d96eba",
+      "16c8cc4a",
+      "f1af23a9",
+      "2b4aa28e",
+      "bfeb0dab",
+      "97dbd38f",
+      "6cb710ce",
+      "327a7e70",
+      "569bd032",
+      "0418ecf9",
+      "435d1f2e",
+      "90efee40",
+      "ce71dbae",
+      "3339f6a0",
+      "d3a504a6",
+      "b0951b7d",
+      "50d8c648",
+      "6a8690ae",
+      "1f8c3a95",
+      "b9646927",
+      "e8098aa5",
+      "ee53bb4b",
+      "a64ce771",
+      "fe64f59f",
+      "6fb8bd3a",
+      "93ef93ec",
+      "8360fce7",
+      "98260025",
+      "5392c4f0",
+      "30544522",
+      "62ce4adc",
+      "a73578ce",
+      "c1107f61",
+      "c5c3e4ab",
+      "46935ec8",
+      "3471b3fa",
+      "17dfe8cc",
+      "02e4fd69",
+      "8fda17a3",
+      "917173e5",
+      "e6e3c4ff",
+      "3afaba42",
+      "0baac335",
+      "8b675e07",
+      "c2ba2786",
+      "e8fd66d0",
+      "625cd36e",
+      "ead492ec",
+      "04cec60a",
+      "0cc54bb1",
+      "12f2b672",
+      "82fd01b0",
+      "662eecbe",
+      "f7a359ff",
+      "8b437a3d",
+      "1897534b"
+    ],
+    "controllers": [
+      "314a7372",
+      "d30f777a",
+      "15b4fbfb",
+      "a01f6177",
+      "aa2a8a8f",
+      "1166593b",
+      "97da5f3a",
+      "453a84d8",
+      "2ad92fd8",
+      "6d954500",
+      "d6f5fea6",
+      "e8632ed6",
+      "53208b35",
+      "c53894ff",
+      "e379ffff",
+      "967092dc",
+      "0d38f985",
+      "ebede533",
+      "3f6e686d",
+      "e73cbc36",
+      "acdb35aa",
+      "23bf2ec0",
+      "196b5427",
+      "70aff3d9",
+      "fa6d1489",
+      "75d55aea",
+      "49bc5ffa",
+      "e62c9fb4",
+      "a719efcf",
+      "b2f5b844",
+      "7d4391bc",
+      "1134e205",
+      "db75e633",
+      "6f7048e3",
+      "9ca9e32d",
+      "6c658a50",
+      "18c52afa",
+      "4c309972",
+      "0cc141ab",
+      "71055eb0",
+      "af6139b9",
+      "b6ef85f1",
+      "7c71456c",
+      "aa4139d0",
+      "8dce06b3",
+      "1c95b3e6",
+      "70015f8e",
+      "3ccb84e9",
+      "e13b3484",
+      "0540aa95",
+      "961d52f4",
+      "04548b23",
+      "be09c022",
+      "a6f3a46f",
+      "cc11b1c0",
+      "23971a22",
+      "bacb82cf",
+      "4f5dc496",
+      "267b37f1",
+      "be762cc6",
+      "ed68ba15",
+      "88eded01",
+      "8eca2b6a",
+      "73a721a3",
+      "e947004a",
+      "6a4b14b1",
+      "1e03a6b8",
+      "82beab57",
+      "350f18bb",
+      "0b035ae7",
+      "8b813f93",
+      "7c3de49c",
+      "7e65ff00",
+      "c4a5458c",
+      "aeb407eb",
+      "afb80a99",
+      "929dbd55",
+      "ba75d269",
+      "a4e6ab95",
+      "701de6c6",
+      "98c73492",
+      "e7148b9e",
+      "b289f132",
+      "48399767",
+      "e1d1d16c",
+      "686cc2ea",
+      "17241706",
+      "2af2c2ed",
+      "6ec143c8",
+      "8a855a44",
+      "26685027",
+      "bf75c2ae",
+      "28615195",
+      "37e2f5f9",
+      "9b5d1855",
+      "5fabaa7c",
+      "14f072f1",
+      "ff3b4cf6",
+      "023feb5a",
+      "ea336706"
+    ]
+  }
+}

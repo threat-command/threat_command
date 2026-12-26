@@ -1,0 +1,440 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.cards.fray-wreckers",
+  "description": "Wreckers ladder cards (generals F12, docs/plans/2050-generals-fray-build.md). A Fray player (a) with the Wreckers general has 4000 skill points and buys three cards. A unit card, the Heap (rank 2): the press to train one at tick 3 is refused `prerequisites`, the card is bought at tick 4, and the Heap is made at tick 1380 once three Tinkers have stripped the wrecks of three Kiln Rams (each leaves 157 scrap; Wreckers' 1.3 yield banks 612, 204 a wreck) and the order at tick 900 has charged 500 scrap (612 at tick 890, 112 at tick 1000, no money). A trait card, Heap Armour (rank 3, Heaps and Magpies have 20 percent more health): a Magpie standing from the start has 400 health at tick 4 and 480 at tick 40. A power card, Scrap Detonation (rank 5): a Kiln Ram (b) is killed at tick 1500 and leaves a wreck; the press at tick 1510 blows it and a Ram of b 30 away drops from 415 to 265 health (150 damage). Fails when the grant of the unit card, the trait card or the power card is taken out of the rules (tools/content/tests/frayCards.scenario.test.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralWreckers"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "keepB",
+      "template": "u2050.Camp",
+      "owner": "b",
+      "pos": [
+        3700,
+        2400
+      ]
+    },
+    {
+      "ref": "tinker1",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        700,
+        500
+      ]
+    },
+    {
+      "ref": "tinker2",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        760,
+        500
+      ]
+    },
+    {
+      "ref": "tinker3",
+      "template": "u2050.Tinker",
+      "owner": "a",
+      "pos": [
+        820,
+        500
+      ]
+    },
+    {
+      "ref": "magpieA",
+      "template": "u2050.Magpie",
+      "owner": "a",
+      "pos": [
+        650,
+        340
+      ]
+    },
+    {
+      "ref": "ram1",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1000,
+        700
+      ]
+    },
+    {
+      "ref": "ram2",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1100,
+        700
+      ]
+    },
+    {
+      "ref": "ram3",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        1200,
+        700
+      ]
+    },
+    {
+      "ref": "ram4",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2000,
+        1500
+      ]
+    },
+    {
+      "ref": "ram5",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        2030,
+        1500
+      ]
+    },
+    {
+      "ref": "workshopA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 2,
+      "player": "a",
+      "type": "debug.addSkillPoints",
+      "amount": 4000
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Heap",
+      "count": 1
+    },
+    {
+      "tick": 4,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Wreckers_R2_Heap"
+    },
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Wreckers_R3_HeapArmour"
+    },
+    {
+      "tick": 6,
+      "player": "a",
+      "type": "purchaseScience",
+      "science": "u2050.Science_Card_Wreckers_R5_ScrapDetonation"
+    },
+    {
+      "tick": 7,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram1"
+      ]
+    },
+    {
+      "tick": 8,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram2"
+      ]
+    },
+    {
+      "tick": 9,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram3"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker1"
+      ],
+      "target": "#15"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker2"
+      ],
+      "target": "#16"
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "gatherScrap",
+      "objects": [
+        "tinker3"
+      ],
+      "target": "#17"
+    },
+    {
+      "tick": 900,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Heap",
+      "count": 1
+    },
+    {
+      "tick": 1500,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "ram4"
+      ]
+    },
+    {
+      "tick": 1510,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "hideA"
+      ],
+      "power": "u2050.Power_ScrapDetonation",
+      "pos": [
+        2000,
+        1500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1700,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Heap",
+      "owns": false,
+      "atTick": 3
+    },
+    {
+      "check": "science",
+      "player": "a",
+      "science": "u2050.Science_Unit_Heap",
+      "owns": true,
+      "atTick": 5
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "prerequisites",
+        "player": 1
+      },
+      "minTick": 3,
+      "maxTick": 3,
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "magpieA",
+      "field": "health",
+      "min": 399.99,
+      "max": 400.01,
+      "atTick": 4
+    },
+    {
+      "check": "object",
+      "ref": "magpieA",
+      "field": "health",
+      "min": 479.99,
+      "max": 480.01,
+      "atTick": 40
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 612,
+      "atTick": 890
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "scrap",
+      "is": 112,
+      "atTick": 1000
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Heap",
+      "player": "a",
+      "count": 1,
+      "atTick": 1700
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "power": "u2050.Power_ScrapDetonation"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ram5",
+      "field": "health",
+      "min": 414.99,
+      "max": 415.01,
+      "atTick": 1505
+    },
+    {
+      "check": "object",
+      "ref": "ram5",
+      "field": "health",
+      "min": 264.99,
+      "max": 265.01,
+      "atTick": 1520
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "343ff97f",
+      "c67ddc7a",
+      "841492b7",
+      "8ca5c3db",
+      "1b2494b5",
+      "84feb856",
+      "e911dd3e",
+      "568e9d60",
+      "da15fed9",
+      "340adb16",
+      "9fb3646f",
+      "7d18b129",
+      "6cfaa575",
+      "05c4d5c7",
+      "985190b7",
+      "66a8def3",
+      "c929a178",
+      "801d6f27",
+      "046f67ad",
+      "6e1a9ea0",
+      "d8093d1a",
+      "ed3f59b9",
+      "65e0713d",
+      "3d68c965",
+      "01d67dba",
+      "fdd53a6e",
+      "bdd4d9b5",
+      "2ed93764",
+      "94b64bcd",
+      "dae277c3",
+      "eb5797fb",
+      "efe37464",
+      "83a56cd2",
+      "2360a021",
+      "c7ef07c5",
+      "97e47d07",
+      "cc549ff0",
+      "f6ae521b",
+      "5cded690",
+      "2f74d90c",
+      "4669b27a",
+      "5b677124",
+      "d0b2dc36",
+      "86d659aa",
+      "22735678",
+      "0923bacb",
+      "966be1ab",
+      "9b85dae0",
+      "7bc4d07b",
+      "3ae13cfe",
+      "b8f933da",
+      "29bcf50b",
+      "91b24843",
+      "6d863483",
+      "e4549475",
+      "e0f63570"
+    ]
+  }
+}

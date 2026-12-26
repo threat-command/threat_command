@@ -1,0 +1,243 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.breaker-thermite",
+  "description": "A Breaker is ordered onto an enemy Rigger 160 away. It runs up, plants a Thermite Charge that rides the Rigger, and 4 seconds later the charge deals 600 damage that no armour reduces: the Rigger (330 health) is destroyed and the Breaker is untouched by the blast. A second Breaker is ordered onto an own Rigger and onto an enemy Cipher: both orders are refused and no charge is planted.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 91,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "kiln",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "argent"
+      ]
+    },
+    {
+      "id": "argent",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "kiln"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "breaker",
+      "template": "u2050.Breaker",
+      "owner": "kiln",
+      "pos": [
+        100,
+        150
+      ]
+    },
+    {
+      "ref": "rigger",
+      "template": "u2050.Rigger",
+      "owner": "argent",
+      "pos": [
+        260,
+        150
+      ]
+    },
+    {
+      "ref": "other",
+      "template": "u2050.Breaker",
+      "owner": "kiln",
+      "pos": [
+        100,
+        450
+      ]
+    },
+    {
+      "ref": "friend",
+      "template": "u2050.Rigger",
+      "owner": "kiln",
+      "pos": [
+        160,
+        450
+      ]
+    },
+    {
+      "ref": "soldier",
+      "template": "u2050.Cipher",
+      "owner": "argent",
+      "pos": [
+        160,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 901,
+      "player": "kiln",
+      "type": "specialPower",
+      "objects": [
+        "breaker"
+      ],
+      "power": "u2050.Ability_BreakerThermite",
+      "target": "rigger"
+    },
+    {
+      "tick": 901,
+      "player": "kiln",
+      "type": "specialPower",
+      "objects": [
+        "other"
+      ],
+      "power": "u2050.Ability_BreakerThermite",
+      "target": "friend"
+    },
+    {
+      "tick": 901,
+      "player": "kiln",
+      "type": "specialPower",
+      "objects": [
+        "other"
+      ],
+      "power": "u2050.Ability_BreakerThermite",
+      "target": "soldier"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "breaker",
+        "power": "u2050.Ability_BreakerThermite"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "other"
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rigger",
+      "player": "argent",
+      "min": 1,
+      "max": 1,
+      "atTick": 1050
+    },
+    {
+      "check": "exists",
+      "template": "u2050.BreakerCharge",
+      "player": "kiln",
+      "min": 1,
+      "max": 1,
+      "atTick": 1050
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rigger",
+      "player": "argent",
+      "min": 0,
+      "max": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "exists",
+      "template": "u2050.BreakerCharge",
+      "player": "kiln",
+      "min": 0,
+      "max": 0,
+      "atTick": 1500
+    },
+    {
+      "check": "object",
+      "ref": "breaker",
+      "field": "health",
+      "atTick": 1500,
+      "min": 110,
+      "max": 110
+    },
+    {
+      "check": "object",
+      "ref": "friend",
+      "field": "health",
+      "atTick": 1500,
+      "min": 330,
+      "max": 330
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "02f2dd1f",
+      "4074e5bb",
+      "40f1fde3",
+      "38971aae",
+      "08fe5963",
+      "31a26199",
+      "791a153f",
+      "a5df125a",
+      "d0153585",
+      "572f0645",
+      "9fcd15e9",
+      "54ae1fd4",
+      "00f3812b",
+      "923e2733",
+      "64b3249b",
+      "bfb156c8",
+      "985500f8",
+      "0a2a0e48",
+      "0c378eb3",
+      "05266da6",
+      "b9e1eae5",
+      "8d0cef78",
+      "795d4f57",
+      "b396ec35",
+      "e48957b8",
+      "fe2981b0",
+      "396f84fd",
+      "2886ad09",
+      "e637eb8d",
+      "f9727f46",
+      "d63e016f",
+      "0185d6e5",
+      "1c57cd14",
+      "211b7eb8",
+      "c7d181e3",
+      "498449a4",
+      "a98e23e8",
+      "263377f9",
+      "60c35e4a",
+      "a74bd976",
+      "24c778c4",
+      "1bea8891",
+      "5c5cdcb6",
+      "d44c45f0",
+      "4857e9fc",
+      "925ee5be",
+      "561cf3a2",
+      "5da7a283",
+      "bd71560f",
+      "c5f6ad31"
+    ]
+  }
+}

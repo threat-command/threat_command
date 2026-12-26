@@ -1,0 +1,279 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.economy.grid-lease",
+  "description": "Track E proof (the Null Directive's Grid Lease, docs/plans/2050-long-term-income.md section 3.4, docs/components/exchange.md): the Core makes 4 and each of two Reactors 6, so the grid makes 16. At tick 40 (a toggle is ready 30 ticks after its building stands) the toggle of Reactor r1 is pressed: its 6 leaves the grid (production 10) and it pays 40 every 10 seconds (ticks 340 and 640: 80 by tick 650). At tick 730 the lease is ended: the 6 is back (16) and the pay stops (still 80 at tick 1000). At tick 830 r2 is leased (10; its first payment at 1130 and its second at 1430: 160 in all). At tick 1480 r2 is destroyed: the grid makes the Core and r1, 10, and not 4 (the lease left behind), and the money stays 160 at tick 1990.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 41,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "n",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [],
+      "upgrades": [
+        "u2050.Upgrade_GridLease"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hq",
+      "template": "u2050.Core",
+      "owner": "n",
+      "pos": [
+        400,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r1",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        600,
+        400
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "r2",
+      "template": "u2050.Reactor",
+      "owner": "n",
+      "pos": [
+        700,
+        400
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 40,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r1"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 730,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r1"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 830,
+      "player": "n",
+      "type": "specialPower",
+      "objects": [
+        "r2"
+      ],
+      "power": "u2050.Ability_ReactorGridLease"
+    },
+    {
+      "tick": 1480,
+      "player": "n",
+      "type": "debug.kill",
+      "objects": [
+        "r2"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 2000
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 16,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 0,
+      "atTick": 9
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 50
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 0,
+      "atTick": 330
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 40,
+      "atTick": 350
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 80,
+      "atTick": 650
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 729
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 16,
+      "atTick": 735
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 80,
+      "atTick": 1000
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 835
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 80,
+      "atTick": 1120
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 120,
+      "atTick": 1140
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 160,
+      "atTick": 1440
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 1479
+    },
+    {
+      "check": "player",
+      "player": "n",
+      "field": "energyProduction",
+      "is": 10,
+      "atTick": 1485
+    },
+    {
+      "check": "money",
+      "player": "n",
+      "is": 160,
+      "atTick": 1990
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e358c25b",
+      "51b94450",
+      "7d3553ce",
+      "d0d936b4",
+      "77c6f222",
+      "b2fe9f20",
+      "bce6916e",
+      "b0dbf48c",
+      "32d0b1d7",
+      "a6a89b4d",
+      "906b4fdb",
+      "55dceed5",
+      "19336bef",
+      "67d096d9",
+      "aeba1cb3",
+      "dd6f0aed",
+      "55cce4cf",
+      "69298b8a",
+      "2594e660",
+      "f921c3e6",
+      "8be8990c",
+      "ef0a877c",
+      "5d2ab15a",
+      "77ed4e40",
+      "cba360a6",
+      "bdedb02d",
+      "19284217",
+      "a327cf40",
+      "b8b815ca",
+      "12cac214",
+      "a622a46e",
+      "99bd8318",
+      "8e6d4b9e",
+      "c0fa2994",
+      "57faed6d",
+      "5d720da7",
+      "5a35e209",
+      "4b889349",
+      "873821d3",
+      "ed04d66d",
+      "ac14cfcf",
+      "3140d131",
+      "1cfe82ae",
+      "77404408",
+      "cb29d082",
+      "95f5f2b4",
+      "447c10c6",
+      "7d084a6a",
+      "9ad59a9c",
+      "dade6799",
+      "cea680f4",
+      "bf2ab641",
+      "3b0b8f82",
+      "52fa2344",
+      "1a6aec98",
+      "e040e651",
+      "b83e7423",
+      "120c8dc0",
+      "5d8ff582",
+      "5dc97d46",
+      "64e41bc4",
+      "4dadf4b7",
+      "63d29795",
+      "163ee4ec",
+      "4d70ebae",
+      "7f8877c5"
+    ]
+  }
+}

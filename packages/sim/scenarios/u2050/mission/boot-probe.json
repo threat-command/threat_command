@@ -1,0 +1,1300 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.mission.boot-probe",
+  "description": "Campaign mission 4.1 Boot (docs/plans/campaign-act4.md section 2): the committed mission (content/campaign/act4/boot.json, Hard) on Hollowmere with the 2050 rules: the Null Directive (a, slot 1, idle, no base) at start 1 with the Assembler and the Reactor the mission places at the south-west hamlet, against a Kiln skirmish AI at Hard (b, slot 2, start 4). The boot log says its line at tick 150 (0:05); at tick 600 (0:20) the first-minute pull opens the optional objective, says the MERIDIAN line, and the Varga line follows at 0:30. Slot 1 never builds, so at 6:00 (tick 10,800) the mission lands the load of six Writs on one Reactor: the grid browns out, the hold starts with the shown fault countdown, MERIDIAN and Varga speak, the camera pans to the hamlet, and the 45-second hold ends the mission lost at tick 12,151. The run goes to tick 12,300, so the hashes cover the timed brownout hold on real content from its first tick to the game over. Needs --map-refs packages/mapkit/cli/mapRefs.ts.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 64,
+  "map": {
+    "ref": "u2050.hollowmere",
+    "logicHash": "9fa5b27f6f75987af696385ea0bd395288f3c12ba2008b61bfa9a9facf12e80a"
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 5000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 5000,
+      "type": "computer",
+      "ai": {
+        "difficulty": "hard"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "ref": "bhq",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        3000,
+        5200
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [],
+  "run": {
+    "maxTicks": 12300
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "missionSay",
+      "count": 7
+    },
+    {
+      "check": "event",
+      "type": "missionCamera",
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "missionObjective",
+      "count": 1,
+      "minTick": 600,
+      "maxTick": 600
+    },
+    {
+      "check": "event",
+      "type": "gameOver",
+      "count": 1
+    }
+  ],
+  "noRushTicks": 10800,
+  "mission": {
+    "schema": "gen.mission/0",
+    "id": "boot",
+    "version": 1,
+    "number": "4.1",
+    "act": 4,
+    "words": "boot",
+    "map": {
+      "core": "hollowmere"
+    },
+    "difficulty": "hard",
+    "setup": {
+      "cash": 5000,
+      "noRushMinutes": 6,
+      "superweapons": "none"
+    },
+    "players": [
+      {
+        "slot": 1,
+        "kind": "human",
+        "faction": "null-directive",
+        "general": "standard",
+        "start": 1,
+        "team": 1,
+        "base": "none",
+        "deny": [
+          "u2050.Spindle",
+          "u2050.Phalanx",
+          "u2050.Auger",
+          "u2050.Mandate",
+          "u2050.Writ",
+          "u2050.Blackout"
+        ]
+      },
+      {
+        "slot": 2,
+        "kind": "ai",
+        "faction": "kiln",
+        "general": "standard",
+        "start": 4,
+        "team": 2,
+        "level": "hard"
+      }
+    ],
+    "areas": [
+      {
+        "id": "substation",
+        "x": 1975,
+        "y": 770,
+        "r": 150
+      },
+      {
+        "id": "hamlet",
+        "x": 1700,
+        "y": 740,
+        "r": 240
+      },
+      {
+        "id": "hollow",
+        "x": 3000,
+        "y": 800,
+        "r": 350
+      }
+    ],
+    "units": [
+      {
+        "team": "boot",
+        "owner": 1,
+        "at": "substation",
+        "units": [
+          {
+            "template": "u2050.Assembler",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "load",
+        "owner": 1,
+        "units": [
+          {
+            "template": "u2050.Writ",
+            "count": 6
+          }
+        ]
+      }
+    ],
+    "objectives": [
+      {
+        "id": "boot",
+        "kind": "primary",
+        "start": "active"
+      },
+      {
+        "id": "hollow",
+        "kind": "optional",
+        "start": "hidden"
+      }
+    ],
+    "triggers": [
+      {
+        "id": "open",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 5
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "intro"
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 20
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hollow",
+            "state": "active"
+          },
+          {
+            "type": "say",
+            "line": "pull"
+          }
+        ]
+      },
+      {
+        "id": "varga",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 30
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "varga"
+          }
+        ]
+      },
+      {
+        "id": "hollowDone",
+        "when": [
+          {
+            "type": "objective",
+            "id": "hollow",
+            "is": "active"
+          },
+          {
+            "type": "areaHas",
+            "area": "hollow",
+            "player": 1,
+            "count": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "hollow",
+            "state": "complete"
+          },
+          {
+            "type": "say",
+            "line": "hollow"
+          }
+        ]
+      },
+      {
+        "id": "dim",
+        "when": [
+          {
+            "type": "brownout",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "dim"
+          }
+        ]
+      },
+      {
+        "id": "faultHard",
+        "when": [
+          {
+            "type": "brownout",
+            "player": 1,
+            "forSeconds": 45,
+            "timer": "fault"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "fault"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      },
+      {
+        "id": "booted",
+        "when": [
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Core",
+            "count": 1
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Fabricator",
+            "count": 1
+          },
+          {
+            "type": "owns",
+            "player": 1,
+            "template": "u2050.Reactor",
+            "count": 4
+          }
+        ],
+        "do": [
+          {
+            "type": "objective",
+            "id": "boot",
+            "state": "complete"
+          },
+          {
+            "type": "setFlag",
+            "name": "loadDue"
+          }
+        ]
+      },
+      {
+        "id": "loadHard",
+        "when": [
+          {
+            "type": "time",
+            "atLeast": 360
+          },
+          {
+            "type": "not",
+            "of": {
+              "type": "flag",
+              "name": "loadDue"
+            }
+          }
+        ],
+        "do": [
+          {
+            "type": "setFlag",
+            "name": "loadDue"
+          }
+        ]
+      },
+      {
+        "id": "load",
+        "when": [
+          {
+            "type": "flag",
+            "name": "loadDue"
+          }
+        ],
+        "do": [
+          {
+            "type": "spawnTeam",
+            "team": "load",
+            "at": "hamlet"
+          },
+          {
+            "type": "orderTeam",
+            "team": "load",
+            "order": "guard",
+            "to": "hamlet"
+          },
+          {
+            "type": "camera",
+            "to": "hamlet"
+          },
+          {
+            "type": "say",
+            "line": "load"
+          }
+        ]
+      },
+      {
+        "id": "carryHard",
+        "when": [
+          {
+            "type": "flag",
+            "name": "loadDue"
+          }
+        ],
+        "do": [
+          {
+            "type": "startTimer",
+            "timer": "carry",
+            "seconds": 360
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "when": [
+          {
+            "type": "flag",
+            "name": "loadDue"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "answer"
+          }
+        ]
+      },
+      {
+        "id": "won",
+        "when": [
+          {
+            "type": "timerDone",
+            "timer": "carry"
+          },
+          {
+            "type": "objective",
+            "id": "boot",
+            "is": "complete"
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "won"
+          },
+          {
+            "type": "end",
+            "result": "win"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "when": [
+          {
+            "type": "playerDefeated",
+            "player": 1
+          }
+        ],
+        "do": [
+          {
+            "type": "say",
+            "line": "lost"
+          },
+          {
+            "type": "end",
+            "result": "lose"
+          }
+        ]
+      }
+    ],
+    "timers": [
+      {
+        "id": "fault",
+        "shown": true
+      },
+      {
+        "id": "carry",
+        "shown": true
+      }
+    ],
+    "objects": [
+      {
+        "team": "substation",
+        "owner": 1,
+        "template": "u2050.Reactor",
+        "at": [
+          1975,
+          770
+        ]
+      }
+    ],
+    "hash": 3326136701
+  },
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7a771f2b",
+      "89372304",
+      "a0d46ddc",
+      "8f81b77d",
+      "a8e4bb73",
+      "27c5fc13",
+      "3f38b618",
+      "31b1c889",
+      "8c0f979b",
+      "8d35ae39",
+      "6b3d0679",
+      "db561ebc",
+      "b0e50c4a",
+      "265fd422",
+      "f31d8998",
+      "051301ed",
+      "a320ad82",
+      "2b0d5797",
+      "8e609063",
+      "77310d7e",
+      "f939b50c",
+      "1c1f5ac3",
+      "405c96f6",
+      "c83aa2e3",
+      "b6a64ddb",
+      "6163151b",
+      "dddc1b6f",
+      "70422e82",
+      "646eaad6",
+      "1ab915a3",
+      "94d9a2e1",
+      "d70c1ee3",
+      "5d13f1d4",
+      "9cdcb0e5",
+      "c5902bfe",
+      "c379634c",
+      "d1567b7e",
+      "271b5b72",
+      "2730e88a",
+      "154858a8",
+      "d4d99482",
+      "d71afd61",
+      "55f68e27",
+      "54e27612",
+      "25ba4aa8",
+      "b16493d5",
+      "277e6b89",
+      "12e56ab2",
+      "5499bcdb",
+      "d0a73b81",
+      "8a9ba494",
+      "ed372eab",
+      "54875843",
+      "0aa5782b",
+      "da62c4e1",
+      "4e04a219",
+      "7d6b6b8f",
+      "75a12af0",
+      "d56ea896",
+      "e3cec58b",
+      "8ffd2f30",
+      "2e9cd5f9",
+      "444e6565",
+      "fa496389",
+      "ea6659e3",
+      "f364102b",
+      "309ff53f",
+      "8f54e32e",
+      "b7db8af5",
+      "9d72c354",
+      "38c8b552",
+      "57c8d6e0",
+      "fbcddc2c",
+      "cac80428",
+      "6b2cf041",
+      "17ab197c",
+      "71a0a288",
+      "ae7b9a0c",
+      "6be589e0",
+      "57d85c12",
+      "5f20bd48",
+      "6f106df4",
+      "68063f69",
+      "9d2af3b5",
+      "3c358ab1",
+      "6dedfc21",
+      "5b3c7b42",
+      "9b2f0338",
+      "03bfa24a",
+      "bc332532",
+      "9ceded2e",
+      "82fd2a40",
+      "1770f87d",
+      "bf899055",
+      "5c0f413f",
+      "b951f2a4",
+      "3ed057ab",
+      "52e30edd",
+      "3da3dc59",
+      "a5e20a53",
+      "562fd2dd",
+      "6376566e",
+      "4efccde2",
+      "0fa3ec40",
+      "c6f25bae",
+      "48fc5018",
+      "23970020",
+      "2441e33e",
+      "205f6bfc",
+      "7779727a",
+      "bd160101",
+      "199e0567",
+      "37d27450",
+      "96be1279",
+      "4f852e07",
+      "5e694354",
+      "7f66483c",
+      "33ad713b",
+      "dd95d6ae",
+      "22d23a67",
+      "f57fd722",
+      "61e85b4b",
+      "96e9ca59",
+      "afc449c5",
+      "e608887a",
+      "bacca40c",
+      "397b7c6f",
+      "1e4351b8",
+      "8d5d45cc",
+      "5f89941f",
+      "c004f166",
+      "e587e56b",
+      "9542b8f4",
+      "8a5f0b61",
+      "3b517d64",
+      "91a8bce1",
+      "3dcff5ae",
+      "3b98cd7f",
+      "e9ac5589",
+      "9e99b0ef",
+      "0e64b19a",
+      "e4ab7e23",
+      "cb2cc9fa",
+      "cb00744f",
+      "34a05ec4",
+      "cdfa16a1",
+      "c5ab1ac6",
+      "1f1bbb25",
+      "861ea790",
+      "fe4c504a",
+      "1ba96b5e",
+      "0b01d2e2",
+      "d0ca902e",
+      "0993ea5a",
+      "2432262a",
+      "a1ec254e",
+      "07b9b19a",
+      "61c72636",
+      "168bdd1a",
+      "95d2906e",
+      "66a0de2a",
+      "53c40ddd",
+      "2caabaea",
+      "a18939de",
+      "061da082",
+      "d5e7542e",
+      "5cc42e3a",
+      "8fa22bf6",
+      "e461432a",
+      "c6761912",
+      "bd43d72d",
+      "6eb34009",
+      "11d87e8d",
+      "cad5ad31",
+      "ee4e761d",
+      "ce37b402",
+      "59a928f6",
+      "ac70194a",
+      "701c0428",
+      "ac841422",
+      "d7892fde",
+      "d1b479a2",
+      "bf5de846",
+      "567400ea",
+      "adf11fe6",
+      "bfde5cc2",
+      "37cca385",
+      "1809e5da",
+      "bac9db66",
+      "598aaa52",
+      "8859ae06",
+      "bda46c41",
+      "38b90a8a",
+      "89402126",
+      "7a17ea5a",
+      "71000645",
+      "5ade6452",
+      "c72ee83e",
+      "13b7c4da",
+      "fc485cc6",
+      "74f990fa",
+      "67995abe",
+      "1d644e2a",
+      "53c20489",
+      "2ab5b702",
+      "4cb18c86",
+      "04e6909a",
+      "f9c41875",
+      "59c1507e",
+      "6937a7f2",
+      "d413a90e",
+      "62bed2aa",
+      "cffd89e5",
+      "85a89a9b",
+      "87424e47",
+      "916f93c3",
+      "a2a9d867",
+      "13b43f4b",
+      "4375523e",
+      "9c8601d2",
+      "87e177f9",
+      "ff9996aa",
+      "000b5156",
+      "df520d21",
+      "6c3efd6a",
+      "33e8f796",
+      "d6bab9ba",
+      "29e5bc2e",
+      "a376bafa",
+      "e9576723",
+      "313507aa",
+      "3d35378e",
+      "cc5cac72",
+      "1059a64e",
+      "ee297daa",
+      "c9fdc9b6",
+      "ffccee3a",
+      "c9c9685e",
+      "05379bc2",
+      "341e717d",
+      "f125f906",
+      "2e10c22a",
+      "8e9b34d6",
+      "fbfcf442",
+      "76fc69d6",
+      "561ef06a",
+      "83f2079c",
+      "79167612",
+      "1392195e",
+      "4aad075a",
+      "e0e5b816",
+      "7c61efea",
+      "28dd1db6",
+      "71291f12",
+      "9e6d0376",
+      "b10b094a",
+      "069614e1",
+      "daad5c0d",
+      "2e009989",
+      "97628cdd",
+      "342f5731",
+      "1f6fff76",
+      "8da32e4a",
+      "17dcb5a2",
+      "d80dbe42",
+      "cf6c4cb6",
+      "6761880a",
+      "3ac87fc6",
+      "078e240a",
+      "5b0ea3ae",
+      "9139ebfa",
+      "5ac853f6",
+      "fffc2986",
+      "7fba8b20",
+      "da782c29",
+      "580f7232",
+      "ebf6328f",
+      "70f5c61c",
+      "45202f6d",
+      "9a2d7494",
+      "84768c64",
+      "9cd7a866",
+      "26c2d7d4",
+      "e6c68e78",
+      "4725b320",
+      "811c26f8",
+      "2d212022",
+      "b5da7c6a",
+      "7da44d33",
+      "82b78f9d",
+      "2b3a13aa",
+      "4c8a6086",
+      "637da60a",
+      "7163c9ab",
+      "8c0c6d7c",
+      "fbdb3ca1",
+      "72238273",
+      "5d6028cd",
+      "b59c9365",
+      "f5e1a3d4",
+      "fc5b0de7",
+      "ca0b116a",
+      "15818741",
+      "877c14e5",
+      "4f74b4f2",
+      "d23aaf77",
+      "c93f5ccf",
+      "e1d3de9b",
+      "b5c88b1c",
+      "bf6698a9",
+      "e7ef71ce",
+      "df8193ef",
+      "9d624f10",
+      "2b671305",
+      "ad0925b2",
+      "6ddc8144",
+      "a53f8027",
+      "3b3693ca",
+      "71c28c99",
+      "43ee059d",
+      "7855553f",
+      "b5959c82",
+      "32ef2d89",
+      "5232e98b",
+      "b7eced7b",
+      "5a5c0f32",
+      "b44476dd",
+      "798536f0",
+      "3cbcfc27",
+      "da24a486",
+      "fe3ab469",
+      "9d80093c",
+      "d9899a84",
+      "1f0ca83d",
+      "4b35633e",
+      "ed073dee",
+      "be5cf184",
+      "7460aa4d",
+      "dd6e6f7e",
+      "3205ee5b",
+      "7a963f55",
+      "985aaf84",
+      "ca2ea68f",
+      "af5088be",
+      "7bc440d5",
+      "05060948",
+      "cd98ca40",
+      "b97f6845",
+      "9fe8ac96",
+      "f89f2774",
+      "022f9993",
+      "84810bf3",
+      "0247010d",
+      "ade69b04",
+      "3fe48ce3",
+      "9859d766",
+      "094e5929",
+      "1c7f753d",
+      "a6b652b7",
+      "32afa559",
+      "610ded8c",
+      "01dc7861",
+      "4552e751",
+      "73b8e2a1",
+      "f2abd91b",
+      "9967f62e",
+      "3caee793",
+      "a1edd5e0",
+      "2a75bc4c",
+      "82e15d14",
+      "dd2a409a",
+      "7fc85b4a",
+      "5ae639a6",
+      "84e122c2",
+      "1fe264d6",
+      "47c8925b",
+      "78062350",
+      "b057254c",
+      "1f293776",
+      "1f2b7d08",
+      "274de3d5",
+      "ba6fee76",
+      "1a13c979",
+      "31b1c152",
+      "7077dfd5",
+      "09927574",
+      "4a53f9f4",
+      "0f35de54",
+      "2bfec7e5",
+      "935c3cfa",
+      "b08e522f",
+      "f9408170",
+      "a269e130",
+      "260fdc4c",
+      "d49b864a",
+      "d4948f35",
+      "ab03a085",
+      "d4653051",
+      "528e7f06",
+      "814dff52",
+      "f88aacba",
+      "51d61d64",
+      "5a97343b",
+      "56bdd450",
+      "c57fb8bb",
+      "edca34dc",
+      "1b6ae92e",
+      "9dc44d29",
+      "7edc01bd",
+      "5a2639ca"
+    ],
+    "controllers": [
+      "985422a7",
+      "c9c7a108",
+      "b5131ea4",
+      "a2b835fd",
+      "eb5670e7",
+      "4507f9d9",
+      "47daeee8",
+      "3e622fd8",
+      "5469c6e7",
+      "d006d082",
+      "1ae5b33f",
+      "8f15fb96",
+      "e1f5a9b1",
+      "0df44d82",
+      "9a64a6ba",
+      "c52c55b8",
+      "d21a2e0a",
+      "41e6f31c",
+      "31e2fe10",
+      "980c5a54",
+      "bad26be5",
+      "93cbb672",
+      "64d97063",
+      "4eeeb9a4",
+      "e44d47bd",
+      "b49b2150",
+      "fd36c570",
+      "6446e1bb",
+      "fce17166",
+      "2fc4ca46",
+      "d311bbe5",
+      "79adb1cd",
+      "70aba39c",
+      "d4334f70",
+      "c28b68e1",
+      "de3693e4",
+      "1077edff",
+      "f4182d88",
+      "f160f20f",
+      "f16edabc",
+      "8307fb44",
+      "ae1a12d2",
+      "b7adb81d",
+      "095f937a",
+      "97bb0c70",
+      "540e7c24",
+      "50ebdebd",
+      "e523a158",
+      "06e05e74",
+      "ccc8a601",
+      "9e4211b0",
+      "d5a8d997",
+      "0b9a4761",
+      "9a6bf3fa",
+      "dda1bf41",
+      "bdac035c",
+      "646d7007",
+      "2ea139b6",
+      "6400f35e",
+      "8dcbd01b",
+      "aff1d9f7",
+      "93171c96",
+      "ec31df29",
+      "de82b48f",
+      "cbd2bf36",
+      "8b5a9e15",
+      "77a0b482",
+      "7791c1a1",
+      "31ff1181",
+      "b542df27",
+      "52be1c8c",
+      "8b80f347",
+      "1fa901fd",
+      "ce667a89",
+      "953cda08",
+      "08ab52f8",
+      "b2834169",
+      "cc4ab676",
+      "a9ed1e08",
+      "fa252c0e",
+      "09dad191",
+      "da66949f",
+      "75dc0b3d",
+      "95f23f86",
+      "c3d486fd",
+      "444a9d4f",
+      "dcd9918c",
+      "04bf0451",
+      "29ebef0e",
+      "8222a5e8",
+      "7d0bf4fc",
+      "cb0c86a5",
+      "5aff5a07",
+      "5cb88212",
+      "9d0cc611",
+      "7c630eed",
+      "db5741b1",
+      "ac10b47b",
+      "00a533f4",
+      "f6d59f1a",
+      "300a50db",
+      "3c27ca8e",
+      "1eeccba4",
+      "4f087916",
+      "380cf3d4",
+      "dfbe78ab",
+      "5356be8b",
+      "14b028f5",
+      "39443637",
+      "61508df4",
+      "81b33fac",
+      "6199a868",
+      "2f9023cc",
+      "c5cdd1ac",
+      "2b586905",
+      "ddfac471",
+      "522b8544",
+      "42d1f1c7",
+      "7ad71901",
+      "b22f9ae3",
+      "f9dbef71",
+      "96055ff1",
+      "a3669a9f",
+      "693eb990",
+      "0cb4d8de",
+      "e16cef9a",
+      "0fcae4ea",
+      "b5b07d83",
+      "81be63af",
+      "d1b99337",
+      "4eb046f1",
+      "d1263cde",
+      "f683c977",
+      "632da904",
+      "7808c77c",
+      "6c3502a8",
+      "d4e9eb27",
+      "5d736416",
+      "dd27b62d",
+      "9399ecfc",
+      "0ad8e7e6",
+      "9af2632f",
+      "d5ea01d6",
+      "0f980fc1",
+      "1688674d",
+      "e669044a",
+      "5788bec8",
+      "8e4851cc",
+      "05ab0044",
+      "6981c8e0",
+      "4ce1833a",
+      "f63a55b7",
+      "0b36f07e",
+      "a398a07e",
+      "e7cef23d",
+      "c881d86d",
+      "2fe337b7",
+      "f1773ef7",
+      "402bbe13",
+      "5f0cbbd3",
+      "4ad6064c",
+      "a2ecc87c",
+      "244c3a0e",
+      "b15317ea",
+      "b168949a",
+      "50fd7a12",
+      "8e75137d",
+      "f963912d",
+      "ecc60081",
+      "fc04731a",
+      "f5309d05",
+      "b8db3fb1",
+      "35940ddd",
+      "73212075",
+      "5f816831",
+      "759e75eb",
+      "b1138426",
+      "9bc17d4a",
+      "3e14ea7f",
+      "254cfef1",
+      "07a86951",
+      "0468b5ac",
+      "1c93288c",
+      "85d31fa8",
+      "16b66fc0",
+      "eb77d739",
+      "6997c5e2",
+      "ac49ff33",
+      "4977a904",
+      "7d669a70",
+      "deb722e4",
+      "f8e16cd0",
+      "37474b48",
+      "f197fd8c",
+      "b42b1161",
+      "0c38bb1b",
+      "7305da8b",
+      "95741713",
+      "192ba417",
+      "b16cbe5f",
+      "6a71547d",
+      "9a420ced",
+      "98682a0a",
+      "482998d1",
+      "4c6d7c1b",
+      "bf607eb0",
+      "c03510f6",
+      "b20dcd02",
+      "ad7a0bda",
+      "fb4138ee",
+      "f857f5d0",
+      "69fd715d",
+      "9bab7020",
+      "49b87017",
+      "527f742b",
+      "d7cb6267",
+      "7e2f1a0c",
+      "7816be50",
+      "d5522a10",
+      "de5918e7",
+      "3894a55d",
+      "8499a0bf",
+      "290c3560",
+      "3b0fb09c",
+      "8e60d3bc",
+      "cbe27109",
+      "25a625e0",
+      "f4ad3ec4",
+      "d8e59851",
+      "9702ca45",
+      "7f1bfd1c",
+      "a31d6d67",
+      "d17a2b83",
+      "0a7511ab",
+      "0ed0fe97",
+      "c3b3ef19",
+      "723c3e1a",
+      "aa853921",
+      "7f4a8a04",
+      "b5a72b4f",
+      "6e99ff2b",
+      "5161f396",
+      "dcc518fe",
+      "a21729ea",
+      "8e43c6aa",
+      "a437c8d1",
+      "10489b94",
+      "91f1b3de",
+      "c6edf04e",
+      "3cce3c52",
+      "33aed9f2",
+      "3e62e20c",
+      "22be216c",
+      "e093a6c8",
+      "b5b0c707",
+      "38163a6c",
+      "c2112319",
+      "e67c8b29",
+      "cf586b0d",
+      "a7bd324d",
+      "5a5987ef",
+      "411ce12d",
+      "e008dd84",
+      "815f2572",
+      "b40ca79e",
+      "546b07fa",
+      "5f76e740",
+      "856c4f5c",
+      "d86dd7bc",
+      "4531ec70",
+      "5d8a6670",
+      "46cc503d",
+      "e0af9085",
+      "57ecc5fa",
+      "2c302d87",
+      "4df5336c",
+      "0583e994",
+      "66d75ad9",
+      "4d0cfdec",
+      "5df6c905",
+      "aec4f291",
+      "10cb7929",
+      "76653e57",
+      "55c5d3eb",
+      "af4b2e26",
+      "2e7cadda",
+      "b1d655cd",
+      "470c9b04",
+      "36258d10",
+      "62a2823c",
+      "357746b3",
+      "d81d757c",
+      "a29b6175",
+      "e6f9db60",
+      "f0c03694",
+      "4e62c67b",
+      "4d0e637b",
+      "491c5212",
+      "2907da57",
+      "e09064b3",
+      "a88e02e0",
+      "23af4b6d",
+      "1db56570",
+      "415ec6fd",
+      "db0db684",
+      "e1433add",
+      "c698f3bb",
+      "fca8c228",
+      "8ab3997d",
+      "b8910438",
+      "08359be3",
+      "6055eda2",
+      "aaea5873",
+      "e34d43ae",
+      "e66b0feb",
+      "ea6a58ec",
+      "2e591dd5",
+      "8b192680",
+      "84f4a5a5",
+      "28666abc",
+      "9a1c3e55",
+      "37ac294b",
+      "5e09decf",
+      "75a9cb1e",
+      "c40d85db",
+      "3377da5c",
+      "44846498",
+      "92dba101",
+      "eddf69c8",
+      "934b6625",
+      "e85c1afe",
+      "d158331c",
+      "f39e070d",
+      "77bcf10d",
+      "a850b120",
+      "ee240d4b",
+      "a0c94412",
+      "6c299db3",
+      "9ce12fea",
+      "cc060328",
+      "f8a6bb32",
+      "f04d70b1",
+      "91027414",
+      "96ed52b9",
+      "7699f8a0",
+      "95c85807",
+      "28f8dafb",
+      "f3bf16ee",
+      "b167038f",
+      "8d0d7436",
+      "85920d24",
+      "da09d07b",
+      "f68ff182",
+      "8e0e723b",
+      "5a69b04e",
+      "43260247",
+      "e232a9ed",
+      "79df14c4",
+      "c987027d",
+      "43dca0a6",
+      "fb1adb80",
+      "5184be49",
+      "1226bdd4",
+      "b2e133d3",
+      "acf30fcd",
+      "bcbdb4e4",
+      "eb28555c",
+      "f471a778",
+      "2be92ede",
+      "3a641b98",
+      "e571d906",
+      "dccaf132",
+      "3e679c83",
+      "3b0020e9",
+      "311ec871",
+      "c6539635",
+      "4fa90944",
+      "f06bda92",
+      "561d9100",
+      "6e26aa48",
+      "2f34a579",
+      "4e3ad670",
+      "4a72286e",
+      "305694ba",
+      "5801a0dd",
+      "972ab3d4",
+      "9dcc5098",
+      "cde75f59",
+      "5745daa3",
+      "b6b5e8f9",
+      "19840fa0",
+      "6d03d17d",
+      "c17bf646",
+      "d4c28bd9",
+      "f41645d3",
+      "a4aa6932",
+      "ffb8a771",
+      "a55e06ab",
+      "22f926ae",
+      "c1b1580b",
+      "6c8f1b8a",
+      "4ccb489a",
+      "87a364e5",
+      "0aa3ec29",
+      "d0cfb75c",
+      "7d406fbc",
+      "448de0dd",
+      "c5a72d95",
+      "2e57c44c",
+      "dc5ba46e"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema": "gen.scenario/0",
+  "id": "zh.comanche-crossing",
+  "description": "A Comanche flies a 2,400-unit diagonal over a 120-high ridge that crosses its path at the middle, on the real ruleset with the real hover locomotor. BOUNDS FROM THE RULESET AND OBSERVED RUNS (all MOVEMENT-DEPENDENT, re-check whenever locomotion changes): the locomotor is speed 120/s (4 per tick), acceleration 60/s^2, preferred height 100, surface-relative. The hover physics caps speed per axis (WP-B documents EA's component-wise forward-speed quirk), so on a 45 degree heading it covers 4 per tick on x AND y, 5.66 along the line: 2,400 / 5.66 is 424 ticks, plus the acceleration ramp and take-off gives the observed 469 (axis-aligned it would be 2,400 / 4 + ramp = about 630); endTick is bounded to 430..520. Altitude above the terrain after take-off (tick 90): the controller lags a sheer 120-high step, observed 0..117.9 (it skims the ridge top at about 118), so the bound is -5..125; level flight is 100.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^1"
+  },
+  "seed": 1,
+  "map": {
+    "synthetic": {
+      "kind": "ridge",
+      "cells": [
+        200,
+        200
+      ],
+      "base": 0,
+      "height": 120,
+      "width": 100,
+      "from": [
+        400,
+        1600
+      ],
+      "to": [
+        1600,
+        400
+      ]
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "heli",
+      "template": "zh.AmericaVehicleComanche",
+      "owner": "usa",
+      "pos": [
+        150,
+        150
+      ],
+      "yawDeg": 45
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "usa",
+      "type": "move",
+      "objects": [
+        "heli"
+      ],
+      "to": [
+        1847,
+        1847
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1000,
+    "until": {
+      "allArrived": true
+    }
+  },
+  "expect": [
+    {
+      "check": "position",
+      "ref": "heli",
+      "near": [
+        1847,
+        1847
+      ],
+      "within": 20
+    },
+    {
+      "check": "endTick",
+      "min": 430,
+      "max": 520
+    },
+    {
+      "check": "altitude",
+      "ref": "heli",
+      "min": -5,
+      "max": 125,
+      "fromTick": 90
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "3b770237",
+      "7b6fccee",
+      "28508593",
+      "c9db888b",
+      "86b44ae2",
+      "a506fc1c",
+      "3c5678c8",
+      "cd35e659",
+      "4d5e3d87",
+      "38eb6c2c",
+      "fcea4bab",
+      "3665f09d",
+      "d433b53e",
+      "5b85ebc3",
+      "d6bad6da"
+    ]
+  }
+}

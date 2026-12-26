@@ -1,0 +1,152 @@
+/*
+  The map editor's theme (MK-9). Every colour, font, size and space the editor's screens use is one of these custom properties; editor.css holds only structure and refers to them.
+  A game theme restyles the editor by setting them (for example on `html[data-ed-theme="u2050"]`), never by editing editor.css.
+
+  Two themes ship: "field" (the default: warm graphite, because the editor frames a 3D view and lives inside a game whose shell is dark) and "paper" (warm cream, light).
+  The `--ed-3d-*` properties colour the 3D view (markers, brush, overlays); the screens read them and hand them to the view, so they restyle it too.
+*/
+:root {
+  /* type */
+  --ed-font: "Instrument Sans", "Geist", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --ed-font-mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ed-fs-xs: 11px;
+  --ed-fs-sm: 12px;
+  --ed-fs: 13px;
+  --ed-fs-md: 14px;
+  --ed-fs-lg: 16px;
+  --ed-fs-xl: 20px;
+  --ed-fs-2xl: 26px;
+  --ed-lh: 1.45;
+  --ed-weight: 450;
+  --ed-weight-strong: 600;
+
+  /* space and shape: a 4 px scale, one radius */
+  --ed-s1: 4px;
+  --ed-s2: 8px;
+  --ed-s3: 12px;
+  --ed-s4: 16px;
+  --ed-s5: 20px;
+  --ed-s6: 24px;
+  --ed-s8: 32px;
+  --ed-radius: 6px;
+  --ed-radius-sm: 4px;
+  --ed-control-h: 30px;
+  --ed-tool-h: 34px;
+  --ed-hit: 36px;
+
+  /* layout */
+  --ed-top-h: 52px;
+  --ed-status-h: 30px;
+  --ed-rail-w: 68px;
+  --ed-tools-w: clamp(236px, 13vw, 300px);
+  --ed-side-w: clamp(304px, 17vw, 384px);
+  --ed-sheet-w: clamp(360px, 21vw, 440px);
+
+  /* motion */
+  --ed-fast: 120ms;
+  --ed-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* field (default): warm graphite */
+  --ed-bg: #12110f;
+  --ed-panel: #1b1a17;
+  --ed-panel-2: #24221f;
+  --ed-panel-3: #2d2b27;
+  --ed-line: #34312c;
+  --ed-line-2: #48443d;
+  --ed-ink: #eee9e0;
+  --ed-ink-2: #bdb5a8;
+  --ed-ink-3: #9a9286;
+  --ed-accent: #56c2d6;
+  --ed-accent-ink: #082126;
+  --ed-accent-soft: rgba(86, 194, 214, 0.14);
+  --ed-accent-line: rgba(86, 194, 214, 0.55);
+  --ed-ok: #73c48f;
+  --ed-warn: #e6b450;
+  --ed-err: #ee7a68;
+  --ed-ok-soft: rgba(115, 196, 143, 0.12);
+  --ed-warn-soft: rgba(230, 180, 80, 0.12);
+  --ed-err-soft: rgba(238, 122, 104, 0.12);
+  --ed-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --ed-scrim: rgba(10, 9, 8, 0.62);
+  --ed-focus: #56c2d6;
+  --ed-canvas-surround: #0d0c0b;
+
+  /* the 3D view (packages/client/src/editor/viewStyle.ts names them) */
+  --ed-3d-brush: #f6f2ea;
+  --ed-3d-preview: #5cc8dc;
+  --ed-3d-selection: #5cc8dc;
+  --ed-3d-supply: #f0b43c;
+  --ed-3d-tech: #b48ce6;
+  --ed-3d-prop: #8aa274;
+  --ed-3d-other: #aaa498;
+  --ed-3d-path-center: #5cc8dc;
+  --ed-3d-path-flank: #a4d46c;
+  --ed-3d-path-backdoor: #ec8fca;
+  --ed-3d-locked: #f29b4b;
+  --ed-3d-area: #ebe5d9;
+  --ed-3d-lane: #f2d45c;
+  --ed-3d-road: #c9a36a;
+  --ed-3d-bridge: #e6d7b0;
+  --ed-3d-water: #4fa3e8;
+  --ed-3d-error: #ef5b48;
+  --ed-3d-warning: #f0b43c;
+  --ed-3d-grid: #ffffff;
+  --ed-3d-symmetry: #c99bf0;
+  --ed-3d-pass-cliff: #e8604c;
+  --ed-3d-pass-block: #b44ce0;
+  --ed-3d-pass-open: #4cc37a;
+  --ed-3d-unbuildable: #e8604c;
+  --ed-3d-overlay-alpha: 0.55;
+  --ed-3d-player-1: #2f6de0;
+  --ed-3d-player-2: #e0382c;
+  --ed-3d-player-3: #2fb34c;
+  --ed-3d-player-4: #ffc21f;
+  --ed-3d-player-5: #8a45c8;
+  --ed-3d-player-6: #29c4d6;
+  --ed-3d-player-7: #f08a22;
+  --ed-3d-player-8: #ec6fb1;
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --ed-fs-xs: 12px;
+    --ed-fs-sm: 13px;
+    --ed-fs: 14px;
+    --ed-fs-md: 15px;
+    --ed-fs-lg: 17px;
+    --ed-fs-xl: 22px;
+    --ed-fs-2xl: 28px;
+    --ed-control-h: 32px;
+    --ed-tool-h: 38px;
+    --ed-top-h: 56px;
+    --ed-status-h: 32px;
+    --ed-rail-w: 74px;
+  }
+}
+
+/* paper: warm cream, light */
+:root[data-ed-theme="paper"] {
+  --ed-bg: #efece5;
+  --ed-panel: #fdfcf9;
+  --ed-panel-2: #f5f2ec;
+  --ed-panel-3: #ebe7df;
+  --ed-line: #e4dfd5;
+  --ed-line-2: #d3cdc1;
+  --ed-ink: #1b1a16;
+  --ed-ink-2: #4a463f;
+  --ed-ink-3: #6a645a;
+  --ed-accent: #146c80;
+  --ed-accent-ink: #ffffff;
+  --ed-accent-soft: rgba(20, 108, 128, 0.1);
+  --ed-accent-line: rgba(20, 108, 128, 0.5);
+  --ed-ok: #2a7342;
+  --ed-warn: #8a5700;
+  --ed-err: #b03a28;
+  --ed-ok-soft: rgba(42, 115, 66, 0.08);
+  --ed-warn-soft: rgba(138, 87, 0, 0.08);
+  --ed-err-soft: rgba(176, 58, 40, 0.08);
+  --ed-shadow: 0 1px 0 rgba(27, 26, 22, 0.06), 0 8px 24px rgba(27, 26, 22, 0.12);
+  --ed-scrim: rgba(27, 26, 22, 0.38);
+  --ed-focus: #146c80;
+  --ed-canvas-surround: #dcd7cc;
+}

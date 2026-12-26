@@ -1,0 +1,131 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.anvil-crush-wreck",
+  "description": "FI-6b-1 proof (the Anvil's dozer blade, a crushed wreck goes and its scrap with it): a Kiln Ram (the second player's) is destroyed at (700, 500) at tick 5 and leaves a wreck; a Kiln Anvil at (500, 500) is ordered to that place at tick 10. BASIS: the blade removes the wreck as it comes up to it, so nothing is left to gather. There is a wreck at tick 100 and none at tick 450 (a wreck stands 90 to 120 seconds). Fails when the blade is gone (the wreck stands at tick 450).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 71,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "an",
+      "template": "u2050.Anvil",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "rm",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        700,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Rattler",
+      "owner": "b",
+      "pos": [
+        1000,
+        1000
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "b",
+      "type": "debug.kill",
+      "objects": [
+        "rm"
+      ]
+    },
+    {
+      "tick": 10,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "an"
+      ],
+      "to": [
+        700,
+        500
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 450
+  },
+  "expect": [
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 1,
+      "atTick": 100
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Wreck",
+      "player": "neutral",
+      "count": 0,
+      "atTick": 450
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "cd1b2188",
+      "3524803a",
+      "9f9e71b3",
+      "62b9074d",
+      "be281645",
+      "a9111e40",
+      "5a139bda",
+      "c768cb92",
+      "d62a7914",
+      "4411dbbf",
+      "514013ab",
+      "bfc42f12",
+      "f0795eae",
+      "e1513f9a",
+      "9abc7a2e"
+    ]
+  }
+}

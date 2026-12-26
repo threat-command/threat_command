@@ -1,0 +1,147 @@
+{
+  "schema": "gen.scenario/1",
+  "id": "zh.m6-c-barracks-heal",
+  "description": "A USA Ranger (180 health, HumanArmor takes 150 percent of flame) stands in a stock fire field for two shots (ticks 1 and 9: 5 x 1.5 = 7.5 each), so it has 165 once the field is killed at tick 12. At tick 14 it is ordered into the stock barracks (HealContain, TimeForFullHeal 2000 ms = 60 ticks). INDEPENDENT BASIS (HealContain.cpp:62-100): inside it regains max / 60 = 3 per tick, so it is back at 180 within 5 ticks of going in and comes out 60 ticks after it went in: one contained and one released event, health 180 and not contained at tick 500.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "barracks",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "zh.AmericaInfantryRanger",
+      "owner": "usa",
+      "pos": [
+        520,
+        400
+      ]
+    },
+    {
+      "ref": "field",
+      "template": "zh.FireFieldSmall",
+      "owner": "china",
+      "pos": [
+        520,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 12,
+      "player": "china",
+      "type": "debug.kill",
+      "objects": [
+        "field"
+      ]
+    },
+    {
+      "tick": 14,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "barracks"
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "health",
+      "is": 165,
+      "atTick": 13
+    },
+    {
+      "check": "event",
+      "type": "contained",
+      "where": {
+        "passenger": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "released",
+      "where": {
+        "passenger": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "contained",
+      "is": 0,
+      "atTick": 500
+    },
+    {
+      "check": "object",
+      "ref": "ranger",
+      "field": "health",
+      "is": 180,
+      "atTick": 500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "fff0b1f1",
+      "7b108a7e",
+      "6ea4ea06",
+      "3f2a7607",
+      "9f745e08",
+      "583bf745",
+      "e7e0bbcd",
+      "32596d1e",
+      "e9ae04d9",
+      "88ad840a",
+      "0c97f7e2",
+      "d37b966c",
+      "4204a7e5",
+      "e3a9496c",
+      "4f154b23",
+      "8e96b859"
+    ]
+  }
+}

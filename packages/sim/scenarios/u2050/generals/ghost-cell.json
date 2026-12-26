@@ -1,0 +1,364 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.generals.ghost-cell",
+  "description": "Ghost Cell (F11): a Fray player with the Ghost Cell general (a) and one with none (c, Standard) each have a Hideout, a Chop Shop, a Camp, a Workshop and $100,000, and are told at tick 3 to train a Sling, a Magpie and a Rattler at the Chop Shop and a Jack at the Camp. The Ghost Cell refuses the Sling and the Magpie it gives up (two notInCommandSet) and takes the Rattler and the Jack; Standard takes all four. Vehicles cost 10 percent less and the Jack a third less: the Ghost Cell pays 427 (475 less 10 percent, floored) and 301 (450 less 33 percent, floored) and has $99,272 left at tick 9; Standard pays 1050 + 880 + 475 + 450 and has $97,145. The Jack builds 30 percent faster: the Ghost Cell's is out by tick 200 (it comes at tick 170) and Standard's is not (it comes at tick 242). The Ghost Cell's Camp brings a free Snare Post (u2050.SnarePostFree) beside it, and Standard's brings none. Fails when the bars are not swapped, when vehicles or Jacks cost what they always did, when the Jack builds in the usual time, or when the Camp brings no Post (or Standard's brings one).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 32,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        400,
+        300
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ],
+      "upgrades": [
+        "u2050.Upgrade_GeneralGhostCell"
+      ]
+    },
+    {
+      "id": "c",
+      "faction": "u2050.FactionFray",
+      "money": 100000,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hideA",
+      "template": "u2050.Hideout",
+      "owner": "a",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "ref": "shopA",
+      "template": "u2050.ChopShop",
+      "owner": "a",
+      "pos": [
+        600,
+        300
+      ]
+    },
+    {
+      "ref": "campA",
+      "template": "u2050.Camp",
+      "owner": "a",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "ref": "hideC",
+      "template": "u2050.Hideout",
+      "owner": "c",
+      "pos": [
+        300,
+        1300
+      ]
+    },
+    {
+      "ref": "shopC",
+      "template": "u2050.ChopShop",
+      "owner": "c",
+      "pos": [
+        600,
+        1300
+      ]
+    },
+    {
+      "ref": "campC",
+      "template": "u2050.Camp",
+      "owner": "c",
+      "pos": [
+        900,
+        1300
+      ]
+    },
+    {
+      "ref": "compoundA",
+      "template": "u2050.Workshop",
+      "owner": "a",
+      "pos": [
+        1200,
+        300
+      ]
+    },
+    {
+      "ref": "compoundC",
+      "template": "u2050.Workshop",
+      "owner": "c",
+      "pos": [
+        1200,
+        1300
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Sling",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Magpie",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "shopA"
+      ],
+      "template": "u2050.Rattler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "a",
+      "type": "train",
+      "objects": [
+        "campA"
+      ],
+      "template": "u2050.Jack",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Sling",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Magpie",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "shopC"
+      ],
+      "template": "u2050.Rattler",
+      "count": 1
+    },
+    {
+      "tick": 3,
+      "player": "c",
+      "type": "train",
+      "objects": [
+        "campC"
+      ],
+      "template": "u2050.Jack",
+      "count": 1
+    }
+  ],
+  "run": {
+    "maxTicks": 1500,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notInCommandSet",
+        "player": 1
+      },
+      "count": 2
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "player": 2
+      },
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Sling",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Magpie",
+      "player": "a",
+      "count": 0
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Sling",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Magpie",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rattler",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Rattler",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "a",
+      "is": 99272,
+      "atTick": 9
+    },
+    {
+      "check": "money",
+      "player": "c",
+      "is": 97145,
+      "atTick": 9
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Jack",
+      "player": "a",
+      "count": 1,
+      "atTick": 200
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Jack",
+      "player": "c",
+      "count": 0,
+      "atTick": 200
+    },
+    {
+      "check": "exists",
+      "template": "u2050.Jack",
+      "player": "c",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.SnarePostFree",
+      "player": "a",
+      "count": 1
+    },
+    {
+      "check": "exists",
+      "template": "u2050.SnarePostFree",
+      "player": "c",
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6d3714c1",
+      "b2155840",
+      "3a3437d1",
+      "97130107",
+      "7f6490cc",
+      "80b8447e",
+      "b0531908",
+      "80b90716",
+      "02942a03",
+      "49565584",
+      "3ca0b9b0",
+      "7435fbba",
+      "493d372a",
+      "80337520",
+      "0f71dc15",
+      "760c7ccc",
+      "f5625375",
+      "7939d4e7",
+      "3bc5e55a",
+      "88c34789",
+      "9435d921",
+      "d93bc82b",
+      "45bdf298",
+      "7a0d7ff1",
+      "85951d4e",
+      "327a63ec",
+      "7e9092b3",
+      "e7273947",
+      "f81b734d",
+      "a27999e0",
+      "66affbc1",
+      "60455b4c",
+      "16f34c05",
+      "db428bca",
+      "d6f2117c",
+      "055e0d88",
+      "abaa6b8f",
+      "185fa4fa",
+      "03ea6020",
+      "e9cfd35b",
+      "3101cf73",
+      "e768b7f1",
+      "ecbe6af0",
+      "fb320bd1",
+      "640696f9",
+      "303be9bb",
+      "3f15393d",
+      "135be6b5",
+      "1c538f81",
+      "5a17e49a"
+    ]
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.powers.kiln.firebreak",
+  "description": "Kiln capstone Firebreak (docs/plans/2050-generals-kiln-build.md K11; solar.io, 2026-12-17). No card grants the power yet (K13), so the Kiln player (b) is given its science at the start; the power is ready once its 300 s reload from the Command Bunker being made has run (tick 9000). At tick 9010 b draws a line of 700 from (300, 600) to (1000, 600): refused invalidTarget (the button's line limit is 600), and no reload starts. At 9020 it draws 600 from (300, 600) to (900, 600): 16 Firebreak segments, one every 40 (0 to 600, so 15 gaps + 1), laid one every 3 ticks (9020 to 9065), each burning 30 s (900 ticks: the first is gone at 9920, the last at 9965); the segments burn enemies only, 5 damage in a radius of 20 every 15 ticks. A second press at 9200 is refused notReady (the 300 s recharge). Argent Masons (260 health): stand sits on the line at (600, 600) and burns down to 20 health by tick 9990 and no further after the wall is gone (still 20 at 10590); early at (500, 480) is ordered across the line to (500, 720) at 9070 and ends with 250 (two pulses); late is ordered across the same way at 10100, after the wall is gone, and keeps all 260; clear stands 90 below the line at (400, 690) and is untouched. The Kiln Ram on the line at (880, 600) is inside the wall and has no heat and all its 415 health: with no fire.friendlyHeat factor a Kiln unit is not hurt by its own wall. Its sister firebreak-friendly-heat.json gives the Kiln player the factor.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ],
+      "sciences": [
+        "u2050.Science_Firebreak"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "a",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "kb",
+      "template": "u2050.CommandBunker",
+      "owner": "b",
+      "pos": [
+        900,
+        200
+      ]
+    },
+    {
+      "ref": "early",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        500,
+        480
+      ]
+    },
+    {
+      "ref": "late",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        500,
+        480
+      ]
+    },
+    {
+      "ref": "clear",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        400,
+        690
+      ]
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "b",
+      "pos": [
+        880,
+        600
+      ]
+    },
+    {
+      "ref": "stand",
+      "template": "u2050.Mason",
+      "owner": "a",
+      "pos": [
+        600,
+        600
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 9010,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "kb"
+      ],
+      "power": "u2050.Power_Firebreak",
+      "pos": [
+        300,
+        600
+      ],
+      "to": [
+        1000,
+        600
+      ]
+    },
+    {
+      "tick": 9020,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "kb"
+      ],
+      "power": "u2050.Power_Firebreak",
+      "pos": [
+        300,
+        600
+      ],
+      "to": [
+        900,
+        600
+      ]
+    },
+    {
+      "tick": 9070,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "early"
+      ],
+      "to": [
+        500,
+        720
+      ]
+    },
+    {
+      "tick": 9200,
+      "player": "b",
+      "type": "specialPower",
+      "objects": [
+        "kb"
+      ],
+      "power": "u2050.Power_Firebreak",
+      "pos": [
+        300,
+        600
+      ],
+      "to": [
+        900,
+        600
+      ]
+    },
+    {
+      "tick": 10100,
+      "player": "a",
+      "type": "move",
+      "objects": [
+        "late"
+      ],
+      "to": [
+        500,
+        720
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 10600,
+    "controllers": "off"
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "reason": "notReady"
+      },
+      "count": 1
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 2
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.FirebreakSegment",
+      "atTick": 9019,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.FirebreakSegment",
+      "atTick": 9070,
+      "min": 16,
+      "max": 16
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.FirebreakSegment",
+      "atTick": 9919,
+      "min": 16,
+      "max": 16
+    },
+    {
+      "check": "templateCount",
+      "owner": "b",
+      "template": "u2050.FirebreakSegment",
+      "atTick": 9970,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "check": "object",
+      "ref": "stand",
+      "field": "health",
+      "min": 1,
+      "max": 259,
+      "atTick": 9100
+    },
+    {
+      "check": "object",
+      "ref": "stand",
+      "field": "health",
+      "min": 19.9,
+      "max": 20.1,
+      "atTick": 9990
+    },
+    {
+      "check": "object",
+      "ref": "stand",
+      "field": "health",
+      "min": 19.9,
+      "max": 20.1,
+      "atTick": 10590
+    },
+    {
+      "check": "object",
+      "ref": "early",
+      "field": "health",
+      "min": 249.9,
+      "max": 250.1,
+      "atTick": 9300
+    },
+    {
+      "check": "object",
+      "ref": "late",
+      "field": "health",
+      "min": 259.9,
+      "max": 260.1,
+      "atTick": 10590
+    },
+    {
+      "check": "object",
+      "ref": "clear",
+      "field": "health",
+      "min": 259.9,
+      "max": 260.1,
+      "atTick": 10590
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "health",
+      "min": 414.9,
+      "max": 415.1,
+      "atTick": 9500
+    },
+    {
+      "check": "object",
+      "ref": "ram",
+      "field": "heat",
+      "min": 0,
+      "max": 0,
+      "atTick": 9500
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "a838424e",
+      "3cd58fa9",
+      "24509fda",
+      "5863977d",
+      "696826ef",
+      "1b63a9ad",
+      "ac790212",
+      "8a4f9e77",
+      "e10e4952",
+      "d0e8db4a",
+      "8de89c1a",
+      "e25127c6",
+      "44f4ff4a",
+      "aee2139e",
+      "0be37333",
+      "754235ef",
+      "bd8a69d0",
+      "c44153ea",
+      "b13d1fa1",
+      "1c063750",
+      "c24fa693",
+      "68c2a362",
+      "d8295fc9",
+      "62c131cc",
+      "8ead23af",
+      "3cc7c917",
+      "6fdd4c48",
+      "ee70ff71",
+      "a3f402fe",
+      "3ea8714b",
+      "4c7f5e61",
+      "1b49716e",
+      "16c2d797",
+      "180ebb80",
+      "1631bde9",
+      "9e8273b8",
+      "fcd62392",
+      "715c56a5",
+      "2b30fc3f",
+      "116cb50e",
+      "3711a478",
+      "a10df727",
+      "075c9c0c",
+      "6dbe3fc9",
+      "f3f00e83",
+      "f72e3d00",
+      "4530d772",
+      "1c4484bc",
+      "69a698b1",
+      "9a9a5e0f",
+      "a07703e8",
+      "3f21d925",
+      "a356c748",
+      "4d629e8e",
+      "d526b519",
+      "a9290573",
+      "f6e09a96",
+      "3a7f0b78",
+      "3313938b",
+      "d2af6f98",
+      "30852061",
+      "b551a30b",
+      "6e8fdbd1",
+      "1532c292",
+      "58213794",
+      "2cb7ad85",
+      "a8d981f3",
+      "5e4ce698",
+      "9c96a089",
+      "e5f577e3",
+      "054196c9",
+      "bedda824",
+      "eaed243e",
+      "5c70ae5c",
+      "9def8c12",
+      "6ccfb95d",
+      "6d1dc19e",
+      "7e8e0f00",
+      "e3bcf842",
+      "a7b08618",
+      "15cdec51",
+      "2c57ae97",
+      "ed00a5a1",
+      "4dacea23",
+      "df9cd250",
+      "92254c1d",
+      "58c7eb87",
+      "f79d75a1",
+      "33f1add8",
+      "54b91512",
+      "0841d500",
+      "6936e082",
+      "b19201a9",
+      "15e705b2",
+      "65b99fc0",
+      "69b2a8ca",
+      "ab5000b8",
+      "b6810b9d",
+      "3f0cceab",
+      "f0da2759",
+      "2e16d8c7",
+      "45711780",
+      "8a9b0ae1",
+      "98a68627",
+      "4a04445d",
+      "827d8868",
+      "cc3587e6",
+      "6a388644",
+      "77ee0972",
+      "95ccb655",
+      "4b20b9d6",
+      "932b2574",
+      "85151136",
+      "ff90b018",
+      "44f4e669",
+      "4770e09f",
+      "f2c8bdd1",
+      "92ffd243",
+      "23b6f568",
+      "b5505ded",
+      "94429697",
+      "03d32059",
+      "cf1c577c",
+      "5701a5a6",
+      "df29cb70",
+      "7654de22",
+      "861f1fc4",
+      "4bff8b92",
+      "260c1cc0",
+      "da584aae",
+      "f62d48f4",
+      "2d31a859",
+      "5f5c536b",
+      "cb752149",
+      "17f15a6f",
+      "343a291c",
+      "71866ea3",
+      "49691013",
+      "c63e7883",
+      "9d25b9ff",
+      "66e3a283",
+      "bb813997",
+      "3dac72a3",
+      "bc97711f",
+      "751e4684",
+      "cf226c79",
+      "6263427d",
+      "5c926581",
+      "98d24f0d",
+      "3ea3d065",
+      "dede5b4d",
+      "90e4a11d",
+      "14d01234",
+      "63ac9f1f",
+      "9911c91b",
+      "83ef59b7",
+      "03eb5a9b",
+      "addfb0df",
+      "1b1cf30b",
+      "59dcbde7",
+      "7cc4990b",
+      "7aa4d948",
+      "26bfa255",
+      "2846ffa1",
+      "dd3ef1cd",
+      "aedd8d89",
+      "52b9ed51",
+      "8661cf59",
+      "9fd10611",
+      "5ac7ae54",
+      "71ee649b",
+      "e0c5076b",
+      "2bbf092b",
+      "6f3d486b",
+      "97b753eb",
+      "ffc63f77",
+      "1e5ea23b",
+      "0d8b549f",
+      "7cf49924",
+      "93cc9da1",
+      "1c217985",
+      "536d7d5d",
+      "c747163d",
+      "6c4f27c5",
+      "47040515",
+      "97d6b73d",
+      "fc177fcc",
+      "33dfc44f",
+      "8606f8f7",
+      "21465daf",
+      "0ae1a637",
+      "3341c47f",
+      "45503163",
+      "a0401c97",
+      "0fde2793",
+      "ff2a18b0",
+      "65b73ed5",
+      "869efcb9",
+      "16485b09",
+      "9934d0e9",
+      "2cb35f59",
+      "24df9c19",
+      "521bc649",
+      "7a9e1e1c",
+      "1062cc83",
+      "b65ef553",
+      "561b4623",
+      "52e97aff",
+      "ce848783",
+      "6f533c57",
+      "d123d353",
+      "f737c61f",
+      "93553eb4",
+      "c3ba5999",
+      "03c30d7d",
+      "9cfcd271",
+      "f9ee581d",
+      "562c17b9",
+      "1df6ef2d",
+      "550eb7ed",
+      "47c6d4c4",
+      "5cf43a3f",
+      "381ab0c7",
+      "9eab1f77",
+      "c71a3cfb",
+      "c87096ff",
+      "ecb34bfb",
+      "59c3c4e7",
+      "38d57bcb",
+      "bdcee648",
+      "2f79a6c5",
+      "42119101",
+      "eadd0d2d",
+      "e5792bf1",
+      "c63e0031",
+      "2fb22a09",
+      "a5be3f81",
+      "bb71e9e4",
+      "cf9fd5ab",
+      "2fb62b47",
+      "29883e6b",
+      "cee473df",
+      "c449387b",
+      "df610fd7",
+      "f7a2ba3b",
+      "f02cb3bf",
+      "114ca134",
+      "affcb771",
+      "5b760dd5",
+      "509b26e9",
+      "46840ebd",
+      "bbecf555",
+      "2110a8e5",
+      "8c40d12d",
+      "eb9133fd",
+      "a6e4ce4f",
+      "f1a57bf7",
+      "6736854f",
+      "3204f4d7",
+      "000dc9bf",
+      "072e5e27",
+      "de6f8597",
+      "43c9efe3",
+      "c368d060",
+      "f69eea25",
+      "b9ca1b11",
+      "814f8549",
+      "3b8a7fb9",
+      "835b2ac9",
+      "31bb2409",
+      "03a16a29",
+      "5ef84f79",
+      "3c415dff",
+      "b5a5623b",
+      "7e0d3982",
+      "bef21535",
+      "f8511548",
+      "ba38e173",
+      "29dcab6e",
+      "2eb93539",
+      "f70bb5f0",
+      "7270ea4a",
+      "63a9509f",
+      "b5c5c4cc",
+      "ce3b5215",
+      "254f630e",
+      "a41cf033",
+      "565e7ee0",
+      "a8bba8d1",
+      "1c8d16cd",
+      "bbf1b0a3",
+      "090bec38",
+      "0de836f5",
+      "e6c790aa",
+      "5fa88ebf",
+      "8a1f1e34",
+      "62c184cd",
+      "838d8d4e",
+      "ed7de8a2",
+      "1a614949",
+      "5e0bf4cd",
+      "37e613bb",
+      "fd4d6722",
+      "f6f4255b",
+      "1e964be3",
+      "a4585525",
+      "d77c1b38",
+      "c81990ca",
+      "979d0bd6",
+      "b8ec49cb",
+      "98d4081f",
+      "65fa4777",
+      "135472fa",
+      "7efbdbcf",
+      "c71d6f71",
+      "0a4c4852",
+      "da94809c",
+      "f619457a",
+      "088be4ec",
+      "330a351c",
+      "0c3f20cd",
+      "1c1cab52",
+      "35cdfd98",
+      "5a2779ff",
+      "5745ddbf",
+      "be511069",
+      "9b3b4a32",
+      "fcdb9bff",
+      "52c17bd4",
+      "c376cc26",
+      "5c7a4184",
+      "a696209e",
+      "9bfc1ac0",
+      "b6acd66b",
+      "d53d2b05",
+      "a601abf5",
+      "642ea3ab",
+      "ebc4da58",
+      "3ed4317a",
+      "69f63138",
+      "d20f7d90",
+      "0c5c81a0",
+      "64a49278",
+      "49afaf65",
+      "c9f55ad6",
+      "0119e2aa",
+      "4d125293",
+      "29ccdd39",
+      "79bb9e6c",
+      "b360d45e",
+      "54ccdff8",
+      "ed61c88b",
+      "75df764d"
+    ]
+  }
+}

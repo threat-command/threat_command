@@ -1,0 +1,189 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.kiln.static-faraday-override",
+  "description": "FI-6b-6 proof (the Faraday field refuses an Override): the Wraith-Override scene of u2050.abilities.wraith-override with a Kiln Static 135 east of the Blockhouse (bh), so the Blockhouse is inside the Static's 150 field and the Wraith, 235 from the Static, is not seen by its detector. The Wraith's Override at tick 1850, which turns an unprotected Blockhouse, is refused invalidTarget and the Blockhouse stays Kiln's the whole run. Fails when the Static has no Faraday aura: the Blockhouse is Argent's at tick 2000.",
+  "seed": 62,
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "w",
+      "template": "u2050.Wraith",
+      "owner": "a",
+      "pos": [
+        500,
+        500
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "bh",
+      "template": "u2050.Blockhouse",
+      "owner": "b",
+      "pos": [
+        600,
+        500
+      ],
+      "yawDeg": 180
+    },
+    {
+      "ref": "st",
+      "template": "u2050.Static",
+      "owner": "b",
+      "pos": [
+        735,
+        500
+      ],
+      "yawDeg": 180
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1850,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "w"
+      ],
+      "power": "u2050.Ability_WraithOverride",
+      "target": "bh"
+    }
+  ],
+  "run": {
+    "maxTicks": 2100
+  },
+  "expect": [
+    {
+      "check": "owner",
+      "ref": "bh",
+      "is": "b",
+      "atTick": 1800
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 1,
+      "where": {
+        "reason": "invalidTarget"
+      },
+      "minTick": 1850,
+      "maxTick": 1860
+    },
+    {
+      "check": "owner",
+      "ref": "bh",
+      "is": "b",
+      "atTick": 2000
+    },
+    {
+      "check": "alive",
+      "ref": "bh",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "99335e57",
+      "892ae5a1",
+      "851e8cdb",
+      "20ab46ea",
+      "fce1ac16",
+      "2f8377f5",
+      "63db25db",
+      "4ba86804",
+      "d9136325",
+      "4c3416e4",
+      "2bead324",
+      "ee454cb4",
+      "3140588d",
+      "20d97787",
+      "1bc2c540",
+      "b045acca",
+      "b8037690",
+      "f61cf1ef",
+      "6f91022c",
+      "2f92eadf",
+      "0d23efbb",
+      "a66f0d64",
+      "69853edc",
+      "6ca430fc",
+      "f855461d",
+      "5cf80283",
+      "2f4ae222",
+      "5fa09762",
+      "1e56f434",
+      "41d1160d",
+      "c0619d79",
+      "27b506ae",
+      "856a3faf",
+      "21dc65fa",
+      "e844cf3b",
+      "45f2ea18",
+      "afa68573",
+      "b0451ad0",
+      "f170defc",
+      "66868ec9",
+      "c6393d79",
+      "00f2f6f2",
+      "cdb19859",
+      "86e69c1c",
+      "7780fe52",
+      "5955a4cd",
+      "9f69940d",
+      "bee4fbc7",
+      "71c337d6",
+      "8deaa64a",
+      "c41508c6",
+      "b0f77666",
+      "3edece6e",
+      "87cf1137",
+      "3cd45f44",
+      "e674d1d7",
+      "7476ca06",
+      "5d73e5d5",
+      "a38ba81b",
+      "8fd600cf",
+      "bc17b4e7",
+      "0366df1d",
+      "c0394c6e",
+      "1fdf88af",
+      "49cc05ea",
+      "608661b9",
+      "a89ae3e5",
+      "b2b90d49",
+      "25057591",
+      "5daf37d4"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "gen.mission/0",
+  "id": "boot",
+  "version": 1,
+  "number": "4.1",
+  "act": 4,
+  "words": "boot",
+  "after": ["deep-bore"],
+  "map": { "core": "hollowmere" },
+  "difficulty": { "default": "easy" },
+  "setup": { "cash": 5000, "noRushMinutes": { "easy": 8, "normal": 7, "hard": 6 }, "superweapons": "none" },
+  "players": [
+    {
+      "slot": 1, "kind": "human", "faction": "null-directive", "general": "standard", "start": 1, "team": 1, "base": "none",
+      "deny": ["u2050.Spindle", "u2050.Phalanx", "u2050.Auger", "u2050.Mandate", "u2050.Writ", "u2050.Blackout"]
+    },
+    { "slot": 2, "kind": "ai", "faction": "kiln", "general": "standard", "start": 4, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } }
+  ],
+  "areas": [
+    { "id": "substation", "circle": [1975, 770, 150] },
+    { "id": "hamlet", "circle": [1700, 740, 240] },
+    { "id": "hollow", "circle": [3000, 800, 350], "shown": true, "name": "Hollow" }
+  ],
+  "units": [
+    { "team": "boot", "owner": 1, "at": "substation", "units": [ { "template": "u2050.Assembler", "count": 1 } ] }
+  ],
+  "objects": [
+    { "team": "substation", "owner": 1, "template": "u2050.Reactor", "at": [1975, 770] }
+  ],
+  "teams": [
+    { "id": "load", "owner": 1, "units": [ { "template": "u2050.Writ", "count": { "easy": 3, "normal": 5, "hard": 6 } } ] }
+  ],
+  "timers": [ { "id": "fault", "shown": true }, { "id": "carry", "shown": true } ],
+  "objectives": [
+    { "id": "boot", "kind": "primary", "start": "active" },
+    { "id": "hollow", "kind": "optional", "start": "hidden" }
+  ],
+  "triggers": [
+    { "id": "open", "when": [ { "type": "time", "atLeast": 5 } ], "do": [ { "type": "say", "line": "intro" } ] },
+    {
+      "id": "pull",
+      "when": [ { "type": "time", "atLeast": 20 } ],
+      "do": [
+        { "type": "objective", "id": "hollow", "state": "active" },
+        { "type": "say", "line": "pull" }
+      ]
+    },
+    { "id": "varga", "when": [ { "type": "time", "atLeast": 30 } ], "do": [ { "type": "say", "line": "varga" } ] },
+    {
+      "id": "hollowDone",
+      "when": [ { "type": "objective", "id": "hollow", "is": "active" }, { "type": "areaHas", "area": "hollow", "player": 1, "count": 1 } ],
+      "do": [ { "type": "objective", "id": "hollow", "state": "complete" }, { "type": "say", "line": "hollow" } ]
+    },
+    { "id": "dim", "when": [ { "type": "brownout", "player": 1 } ], "do": [ { "type": "say", "line": "dim" } ] },
+    {
+      "id": "faultEasy", "difficulty": ["easy"],
+      "when": [ { "type": "brownout", "player": 1, "forSeconds": 90, "timer": "fault" } ],
+      "do": [ { "type": "say", "line": "fault" }, { "type": "end", "result": "lose" } ]
+    },
+    {
+      "id": "faultNormal", "difficulty": ["normal"],
+      "when": [ { "type": "brownout", "player": 1, "forSeconds": 60, "timer": "fault" } ],
+      "do": [ { "type": "say", "line": "fault" }, { "type": "end", "result": "lose" } ]
+    },
+    {
+      "id": "faultHard", "difficulty": ["hard"],
+      "when": [ { "type": "brownout", "player": 1, "forSeconds": 45, "timer": "fault" } ],
+      "do": [ { "type": "say", "line": "fault" }, { "type": "end", "result": "lose" } ]
+    },
+    {
+      "id": "booted",
+      "when": [
+        { "type": "owns", "player": 1, "template": "u2050.Core", "count": 1 },
+        { "type": "owns", "player": 1, "template": "u2050.Fabricator", "count": 1 },
+        { "type": "owns", "player": 1, "template": "u2050.Reactor", "count": 4 }
+      ],
+      "do": [ { "type": "objective", "id": "boot", "state": "complete" }, { "type": "setFlag", "name": "loadDue" } ]
+    },
+    {
+      "id": "loadEasy", "difficulty": ["easy"],
+      "when": [ { "type": "time", "atLeast": 540 }, { "type": "not", "of": { "type": "flag", "name": "loadDue" } } ],
+      "do": [ { "type": "setFlag", "name": "loadDue" } ]
+    },
+    {
+      "id": "loadNormal", "difficulty": ["normal"],
+      "when": [ { "type": "time", "atLeast": 480 }, { "type": "not", "of": { "type": "flag", "name": "loadDue" } } ],
+      "do": [ { "type": "setFlag", "name": "loadDue" } ]
+    },
+    {
+      "id": "loadHard", "difficulty": ["hard"],
+      "when": [ { "type": "time", "atLeast": 360 }, { "type": "not", "of": { "type": "flag", "name": "loadDue" } } ],
+      "do": [ { "type": "setFlag", "name": "loadDue" } ]
+    },
+    {
+      "id": "load",
+      "when": [ { "type": "flag", "name": "loadDue" } ],
+      "do": [
+        { "type": "spawnTeam", "team": "load", "at": "hamlet" },
+        { "type": "orderTeam", "team": "load", "order": "guard", "to": "hamlet" },
+        { "type": "camera", "to": "hamlet" },
+        { "type": "say", "line": "load" }
+      ]
+    },
+    { "id": "carryEasy", "difficulty": ["easy"], "when": [ { "type": "flag", "name": "loadDue" } ], "do": [ { "type": "startTimer", "timer": "carry", "seconds": 300 } ] },
+    { "id": "carryNormal", "difficulty": ["normal"], "when": [ { "type": "flag", "name": "loadDue" } ], "do": [ { "type": "startTimer", "timer": "carry", "seconds": 360 } ] },
+    { "id": "carryHard", "difficulty": ["hard"], "when": [ { "type": "flag", "name": "loadDue" } ], "do": [ { "type": "startTimer", "timer": "carry", "seconds": 360 } ] },
+    { "id": "answer", "when": [ { "type": "flag", "name": "loadDue" } ], "do": [ { "type": "say", "line": "answer" } ] },
+    {
+      "id": "won",
+      "when": [ { "type": "timerDone", "timer": "carry" }, { "type": "objective", "id": "boot", "is": "complete" } ],
+      "do": [ { "type": "say", "line": "won" }, { "type": "end", "result": "win" } ]
+    },
+    {
+      "id": "lost",
+      "when": [ { "type": "playerDefeated", "player": 1 } ],
+      "do": [ { "type": "say", "line": "lost" }, { "type": "end", "result": "lose" } ]
+    }
+  ]
+}

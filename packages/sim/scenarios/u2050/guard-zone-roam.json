@@ -1,0 +1,309 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.guard-zone-roam",
+  "description": "Guard Area (solar.io, 2026-10-25). Three Sabres, three Wardens and a Mantis are told to guard a circle of radius 120 at (600, 600) from 300 units west of it. They walk in, spread over the circle and keep roaming inside it: from tick 500 none is more than 135 from the centre, each walks at least 240 units after tick 200, and at the end the squad is 60 or more apart on average. BASIS: GuardState with a radius draws roam points from the sim's rng (ai/states/guard.ts).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        570
+      ]
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ]
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Sabre",
+      "owner": "a",
+      "pos": [
+        300,
+        630
+      ]
+    },
+    {
+      "ref": "w1",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        270,
+        570
+      ]
+    },
+    {
+      "ref": "w2",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        270,
+        600
+      ]
+    },
+    {
+      "ref": "w3",
+      "template": "u2050.Warden",
+      "owner": "a",
+      "pos": [
+        270,
+        630
+      ]
+    },
+    {
+      "ref": "m1",
+      "template": "u2050.Mantis",
+      "owner": "a",
+      "pos": [
+        240,
+        600
+      ]
+    },
+    {
+      "ref": "far",
+      "template": "u2050.Anvil",
+      "owner": "b",
+      "pos": [
+        1100,
+        1100
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "guardZone",
+      "objects": [
+        "s1",
+        "s2",
+        "s3",
+        "w1",
+        "w2",
+        "w3",
+        "m1"
+      ],
+      "at": [
+        600,
+        600
+      ],
+      "radius": 120
+    }
+  ],
+  "run": {
+    "maxTicks": 1200
+  },
+  "expect": [
+    {
+      "check": "spread",
+      "refs": [
+        "s1",
+        "s2",
+        "s3",
+        "w1",
+        "w2",
+        "w3",
+        "m1"
+      ],
+      "atTick": 1199,
+      "min": 60
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s1",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "s1",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s2",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "s2",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "s3",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "s3",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w1",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "w1",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w2",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "w2",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "w3",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "w3",
+      "atLeast": 240,
+      "fromTick": 200
+    },
+    {
+      "check": "maxExcursion",
+      "ref": "m1",
+      "from": [
+        600,
+        600
+      ],
+      "atMost": 135,
+      "fromTick": 500
+    },
+    {
+      "check": "travel",
+      "ref": "m1",
+      "atLeast": 240,
+      "fromTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "ef552fb6",
+      "a2602150",
+      "e7079558",
+      "c0ef3f00",
+      "2c0dceb9",
+      "e0fac073",
+      "23a53f64",
+      "93881de3",
+      "1cfaaaa8",
+      "1f3b9957",
+      "46891760",
+      "83c72153",
+      "2158bcd9",
+      "2a4d0ce5",
+      "c4a36152",
+      "7de0081f",
+      "082203ac",
+      "a64510db",
+      "9b5076b8",
+      "4e529d30",
+      "0006863b",
+      "fd8cde97",
+      "4fa3d594",
+      "1a270802",
+      "cb24ba13",
+      "38b8cc39",
+      "782c18ab",
+      "703ac0e0",
+      "0e0a5c93",
+      "f36d5034",
+      "b49b2271",
+      "758fe16d",
+      "1fc0fd88",
+      "1220bac4",
+      "90ca1966",
+      "0475f447",
+      "1e7afe36",
+      "21063d53",
+      "4fca5e87",
+      "81203301"
+    ]
+  }
+}

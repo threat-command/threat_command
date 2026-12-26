@@ -1,0 +1,128 @@
+{
+  "schema": "gen.scenario/4",
+  "id": "zh.m6b-c-black-lotus-cash",
+  "description": "The real Black Lotus cash hack (SpecialAbilityBlackLotusStealCashHack: StartAbilityRange 150, UnpackTime 6,730 ms = 202 ticks, PreparationTime 6,000 ms = 180, EffectValue 1,000; ReloadTime 2,000 ms = 60) is ordered at tick 70 against an America Barracks 100 away; America has 1,500, China 100. INDEPENDENT BASIS (SpecialAbilityUpdate.cpp 1478-1527): the power is fired at the start of the preparation, 70 + 1 + 1 + 202 = 274; the steal is min(1,000, the victim's cash) taken from the victim and deposited to the thief in the update that triggers, 274 + 180 = 454: 1,500 / 100 before, 500 / 1,100 from then on.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^4"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 1500,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "zh.FactionChina",
+      "money": 100,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "lotus",
+      "template": "zh.ChinaInfantryBlackLotus",
+      "owner": "china",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "bld",
+      "template": "zh.AmericaBarracks",
+      "owner": "usa",
+      "pos": [
+        500,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 70,
+      "player": "china",
+      "type": "specialPower",
+      "objects": [
+        "lotus"
+      ],
+      "power": "zh.SpecialAbilityBlackLotusStealCashHack",
+      "target": "bld"
+    }
+  ],
+  "run": {
+    "maxTicks": 500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "tick": 274
+      },
+      "count": 1
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 1500,
+      "atTick": 453
+    },
+    {
+      "check": "money",
+      "player": "usa",
+      "is": 500,
+      "atTick": 454
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 100,
+      "atTick": 453
+    },
+    {
+      "check": "money",
+      "player": "china",
+      "is": 1100,
+      "atTick": 454
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "098a8df9",
+      "d054972e",
+      "f2da2741",
+      "bea116e6",
+      "7accfeb5",
+      "2d6594f6",
+      "d264084e",
+      "39dc2266",
+      "14bf16fa",
+      "43b6ccba",
+      "b1dabb66",
+      "99cbec5a",
+      "eb6dcbde",
+      "5ed10c97",
+      "5850d6af",
+      "871e3285"
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schema": "gen.scenario/2",
+  "id": "synthetic.m6-c-crush",
+  "description": "A China crusher tank (crusher level 2) is ordered east along y = 400 through a USA infantryman standing at (360, 400); a second, level-0 tank is ordered along y = 700 through another. INDEPENDENT BASIS (SquishCollide.cpp:97-122): an enemy crusher whose body reaches the infantryman (it counts as radius 1) and that is moving toward it kills it with crush damage; a crusher level of 0 never does. The crusher (speed 2 per tick) covers the 44 units from x = 300 to the infantryman's reach in about 25 ticks, so the infantryman dies (one objectDied with the crushed death, killed by the tank) well before tick 80; the level-0 tank is held back by the infantryman and the infantryman lives. A China infantryman standing in the first tank's path further on (x = 500) is its ally and survives.",
+  "ruleset": {
+    "pack": "fixture:skirmish",
+    "schema": "^3"
+  },
+  "seed": 5,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 0,
+      "enemies": [
+        "usa"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "crusher",
+      "template": "fx.zC6.Crusher",
+      "owner": "china",
+      "pos": [
+        300,
+        400
+      ]
+    },
+    {
+      "ref": "victim",
+      "template": "fx.zC6.Squishy",
+      "owner": "usa",
+      "pos": [
+        360,
+        400
+      ]
+    },
+    {
+      "ref": "friend",
+      "template": "fx.zC6.Squishy",
+      "owner": "china",
+      "pos": [
+        500,
+        400
+      ]
+    },
+    {
+      "ref": "light",
+      "template": "fx.zC6.Light",
+      "owner": "china",
+      "pos": [
+        300,
+        700
+      ]
+    },
+    {
+      "ref": "spared",
+      "template": "fx.zC6.Squishy",
+      "owner": "usa",
+      "pos": [
+        360,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "crusher"
+      ],
+      "to": [
+        700,
+        400
+      ]
+    },
+    {
+      "tick": 1,
+      "player": "china",
+      "type": "move",
+      "objects": [
+        "light"
+      ],
+      "to": [
+        700,
+        700
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "alive",
+      "ref": "victim",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "objectDied",
+      "where": {
+        "victim": "victim",
+        "deathType": "crushed",
+        "killer": "crusher"
+      },
+      "count": 1
+    },
+    {
+      "check": "alive",
+      "ref": "friend"
+    },
+    {
+      "check": "alive",
+      "ref": "spared"
+    },
+    {
+      "check": "position",
+      "ref": "crusher",
+      "near": [
+        700,
+        400
+      ],
+      "within": 20,
+      "byTick": 200
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "7a47a8bb",
+      "ac6e07e2",
+      "3a25bc77",
+      "9e2872db",
+      "6166207a",
+      "6dc0b2ab"
+    ]
+  }
+}

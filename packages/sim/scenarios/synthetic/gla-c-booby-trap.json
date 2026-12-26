@@ -1,0 +1,143 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "synthetic.gla-c-booby-trap",
+  "description": "A Rebel traps a civilian building and an enemy Ranger entering it sets the trap off (docs/components/booby-trap.md; EA Object.cpp:932-975, OpenContain.cpp:289). BASIS: the Rebel (gla) walks to the hut and plants the sticky bomb at tick ~2 plus the walk; the Ranger (usa, 120 health) is ordered in at tick 200. The trap is a geometry blast: 100 inside the hut's radius + 10, 40 out to radius + 30 (the hut is a 25 x 25 box, radius 35.36); the Ranger touches the hut at its edge, so it takes at least 40 and is left with 90 or less. One boobyTrapDetonated event, victim the Ranger. The Rebel's own side would not have set it off.",
+  "ruleset": {
+    "pack": "fixture:glaC",
+    "schema": "^5"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "fxg.FactionGla",
+      "money": 5000,
+      "enemies": [
+        "usa",
+        "china"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "fx.FactionUsa",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "china"
+      ]
+    },
+    {
+      "id": "china",
+      "faction": "fx.FactionChina",
+      "money": 5000,
+      "enemies": [
+        "gla",
+        "usa"
+      ]
+    },
+    {
+      "id": "civ",
+      "faction": "fx.FactionUsa",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "hut",
+      "template": "fxgc.Hut",
+      "owner": "civ",
+      "pos": [
+        600,
+        600
+      ]
+    },
+    {
+      "ref": "rebel",
+      "template": "fxgc.Rebel",
+      "owner": "gla",
+      "pos": [
+        520,
+        600
+      ]
+    },
+    {
+      "ref": "ranger",
+      "template": "fx.Ranger",
+      "owner": "usa",
+      "pos": [
+        540,
+        700
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 3,
+      "player": "gla",
+      "type": "specialPower",
+      "objects": [
+        "rebel"
+      ],
+      "power": "fxgc.PowerBoobyTrap",
+      "target": "hut"
+    },
+    {
+      "tick": 200,
+      "player": "usa",
+      "type": "enter",
+      "objects": [
+        "ranger"
+      ],
+      "target": "hut"
+    }
+  ],
+  "run": {
+    "maxTicks": 420
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "boobyTrapDetonated",
+      "where": {
+        "target": "hut",
+        "victim": "ranger"
+      },
+      "count": 1
+    },
+    {
+      "check": "health",
+      "ref": "ranger",
+      "min": 1,
+      "max": 90
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5b1c6fcf",
+      "5cf4e45a",
+      "a43a3df0",
+      "83ad485a",
+      "103385fb",
+      "ee9677aa",
+      "879d46f5",
+      "9676f76d",
+      "2cb52a9a",
+      "432cbc3f",
+      "78c96220",
+      "c935ae43",
+      "6d4b6611",
+      "68ec91d4"
+    ]
+  }
+}

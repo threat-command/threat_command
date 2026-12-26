@@ -1,0 +1,184 @@
+{
+  "schema": "gen.scenario/6",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "id": "u2050.units.fray.tick-latch",
+  "description": "FI-6c-8 proof (the Tick Latch, docs/components/latch.md): a Fray Tick (tk) at (300, 300) is ordered onto an enemy Kiln Rigger (v, unarmed, 330 health) at (380, 300) at tick 5. A Kiln Ram (ram) at (900, 300) is ordered to (440, 300) at tick 100 and then stands beside the latched Tick. v is ordered to (380, 700) at tick 110. (1) v is disabled at tick 150: the Tick holds it. (2) The Ram, armed and within weapon range of the latched Tick, does not shoot it: the Tick still has health at tick 195. (3) Detonate (the Tick's power, tick 200) blows the Tick: it is dead, v is damaged (the blast is 270 on 330 health) and no longer disabled at tick 300, and it then walks its order. Fails when the Tick has no latch: the order is refused and v is not disabled at tick 150.",
+  "seed": 61,
+  "players": [
+    {
+      "id": "f",
+      "faction": "u2050.FactionFray",
+      "money": 0,
+      "enemies": [
+        "k"
+      ]
+    },
+    {
+      "id": "k",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "f"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "tk",
+      "template": "u2050.Tick",
+      "owner": "f",
+      "pos": [
+        300,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "v",
+      "template": "u2050.Rigger",
+      "owner": "k",
+      "pos": [
+        380,
+        300
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "ram",
+      "template": "u2050.Ram",
+      "owner": "k",
+      "pos": [
+        900,
+        300
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "f",
+      "type": "enterAndCollide",
+      "objects": [
+        "tk"
+      ],
+      "target": "v",
+      "kind": "latch"
+    },
+    {
+      "tick": 100,
+      "player": "k",
+      "type": "move",
+      "objects": [
+        "ram"
+      ],
+      "to": [
+        440,
+        300
+      ]
+    },
+    {
+      "tick": 110,
+      "player": "k",
+      "type": "move",
+      "objects": [
+        "v"
+      ],
+      "to": [
+        380,
+        700
+      ]
+    },
+    {
+      "tick": 200,
+      "player": "f",
+      "type": "specialPower",
+      "objects": [
+        "tk"
+      ],
+      "power": "u2050.Ability_TickLatch"
+    }
+  ],
+  "run": {
+    "maxTicks": 330
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "count": 0
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "disabled",
+      "is": 1,
+      "atTick": 150
+    },
+    {
+      "check": "object",
+      "ref": "tk",
+      "field": "health",
+      "min": 1,
+      "atTick": 195
+    },
+    {
+      "check": "object",
+      "ref": "v",
+      "field": "disabled",
+      "is": 0,
+      "atTick": 300
+    },
+    {
+      "check": "alive",
+      "ref": "tk",
+      "is": false
+    },
+    {
+      "check": "alive",
+      "ref": "v",
+      "is": true
+    },
+    {
+      "check": "health",
+      "ref": "v",
+      "min": 1,
+      "max": 200
+    },
+    {
+      "check": "travel",
+      "ref": "v",
+      "atLeast": 30,
+      "fromTick": 210
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "bc5dca81",
+      "17559135",
+      "ef46ae6b",
+      "289c1b44",
+      "4678f9c6",
+      "2d5a461a",
+      "1387cbe4",
+      "d85bbc65",
+      "dda592b3",
+      "573b7907",
+      "1e746780"
+    ]
+  }
+}

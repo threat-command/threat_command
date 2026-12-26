@@ -1,0 +1,179 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.taps.flush-from-hq-bay",
+  "description": "FI-5b, done-when T4: a Kiln Splicer taps the Argent Command Hub. The Argent Cipher (no upgrade bought) goes into the Hub's hacker bay at tick 600 and, sitting there, ends the Tap within a scan (tapEnded flushed, the Splicer dies). Fails when a hacker in the bay does not flush.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "s1",
+      "template": "u2050.Splicer",
+      "owner": "a",
+      "pos": [
+        400,
+        400
+      ]
+    },
+    {
+      "ref": "hub",
+      "template": "u2050.CommandHub",
+      "owner": "b",
+      "pos": [
+        900,
+        400
+      ]
+    },
+    {
+      "ref": "cipher",
+      "template": "u2050.Cipher",
+      "owner": "b",
+      "pos": [
+        1300,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 5,
+      "player": "a",
+      "type": "enterAndCollide",
+      "objects": [
+        "s1"
+      ],
+      "target": "hub",
+      "kind": "tap"
+    },
+    {
+      "tick": 600,
+      "player": "b",
+      "type": "enter",
+      "objects": [
+        "cipher"
+      ],
+      "target": "hub"
+    }
+  ],
+  "run": {
+    "maxTicks": 1500
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "tapPlaced",
+      "count": 1
+    },
+    {
+      "check": "object",
+      "ref": "s1",
+      "field": "health",
+      "is": 100,
+      "atTick": 590
+    },
+    {
+      "check": "alive",
+      "ref": "s1",
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "tapEnded",
+      "count": 1,
+      "where": {
+        "reason": "flushed"
+      },
+      "minTick": 600
+    },
+    {
+      "check": "alive",
+      "ref": "cipher",
+      "is": true
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "0a8dcd90",
+      "2b2031d4",
+      "efd82387",
+      "8fdb98ec",
+      "f101b031",
+      "465cd943",
+      "16cc093e",
+      "f3619464",
+      "11119d0a",
+      "970c2f58",
+      "fbbf0af6",
+      "4aa99341",
+      "a1aa7583",
+      "f67e5a93",
+      "ad60cde6",
+      "1805c55c",
+      "4c38df6f",
+      "670f863f",
+      "d4d059fe",
+      "259bf97f",
+      "3cc5b321",
+      "64846001",
+      "b95614c4",
+      "fea7c723",
+      "dfc0eaf8",
+      "d4e6fe1a",
+      "00b28f55",
+      "ab4d3619",
+      "6ffba185",
+      "6d5fcdf9",
+      "46a87620",
+      "671082af",
+      "ed149ec4",
+      "5c4e75ee",
+      "e6c06f65",
+      "9b42c61a",
+      "5ba2c2c7",
+      "2d713122",
+      "23e61965",
+      "f0a75673",
+      "ef770a23",
+      "7bfdeef9",
+      "4a2de4f4",
+      "df684c52",
+      "2be08f82",
+      "f361be08",
+      "3ca261e8",
+      "307dce2e",
+      "7518c489",
+      "e0fd7090"
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "gen.scenario/5",
+  "id": "zh.gla-a-stinger-site",
+  "description": "SpawnPointProductionExitUpdate + SpawnBehavior on the stock GLAStingerSite: three Stinger soldiers at the SpawnPoint bones, held; a dead one is replaced SpawnReplaceDelay after it is noticed. BASIS: SpawnNumber 3, SpawnReplaceDelay 30000 ms = 900 ticks. The first soldier (object 3, after cc and the site) is killed at tick 100: two stand until tick 1000 at least, three by 1040.",
+  "ruleset": {
+    "pack": "zh-rules",
+    "schema": "^5"
+  },
+  "seed": 7,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        200,
+        200
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "gla",
+      "faction": "zh.FactionGLA",
+      "money": 5000,
+      "enemies": [
+        "usa"
+      ]
+    },
+    {
+      "id": "usa",
+      "faction": "zh.FactionAmerica",
+      "money": 5000,
+      "enemies": [
+        "gla"
+      ]
+    },
+    {
+      "id": "wild",
+      "faction": "zh.FactionChina",
+      "money": 0
+    }
+  ],
+  "objects": [
+    {
+      "ref": "cc",
+      "template": "zh.GLACommandCenter",
+      "owner": "gla",
+      "pos": [
+        100,
+        100
+      ]
+    },
+    {
+      "ref": "site",
+      "template": "zh.GLAStingerSiteNoHole",
+      "owner": "gla",
+      "pos": [
+        400,
+        400
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "tick": 100,
+      "player": "gla",
+      "type": "debug.kill",
+      "objects": [
+        "#3"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 1100
+  },
+  "expect": [
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 60
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 2,
+      "max": 2,
+      "atTick": 990
+    },
+    {
+      "check": "templateCount",
+      "owner": "gla",
+      "template": "zh.GLAInfantryStingerSoldier",
+      "min": 3,
+      "max": 3,
+      "atTick": 1040
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "e54f8521",
+      "ef3c802f",
+      "9d8f7d63",
+      "2c604a99",
+      "fc4ef32d",
+      "2ff6f3dc",
+      "1d3b6af2",
+      "0740f5ec",
+      "d8886b61",
+      "8d535379",
+      "daaa9244",
+      "c4d0074a",
+      "2febec0c",
+      "917c64e5",
+      "459d1ae3",
+      "fc965141",
+      "d1ad2ff1",
+      "2ec76c48",
+      "2d6f44b1",
+      "990ade1f",
+      "37f70289",
+      "6852c96c",
+      "a52ec3f4",
+      "235afd40",
+      "6660fa74",
+      "e8744e67",
+      "cdb6739b",
+      "57e6b4ff",
+      "6f0fe3af",
+      "b87c843f",
+      "919da543",
+      "8d2670df",
+      "80c73d2d",
+      "78e98572",
+      "c983af61",
+      "a7b08352"
+    ]
+  }
+}

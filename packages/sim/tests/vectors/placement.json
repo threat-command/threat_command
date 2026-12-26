@@ -1,0 +1,1500 @@
+{
+ "comment": "Placement vectors (docs/components/placement.md; EA BuildAssistant::isLocationLegalToBuild). Every expectation is derived by hand from the footprints (40 x 40 hut, 104 x 94 China supply center, 100 x 122 dock, 50 x 50 war factory), the margin 30, the height limit 10 and the supply border 20, as the basis says; nothing here was recorded from a run. Maps: flat 1200 x 800; ramp (height = slope x world x, from x = 0); strip (a lake over x in [500, 700], all y); cliff (a plateau at x >= 600 whose edge makes cells 59 to 61 cliffs). The builder is a dozer at (300, 300) unless null. The shroud flag always passes (no fog of war in M5).",
+ "cases": [
+  {
+   "name": "left edge: the footprint touches the 30 margin",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    50,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "left samples at x = 30; the test is x < lo + 30, and 30 < 30 is false"
+  },
+  {
+   "name": "left edge: one unit inside the margin",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    49,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "left samples at x = 29 < 30"
+  },
+  {
+   "name": "right edge: the footprint touches the margin",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    1150,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "right samples at x = 1170; the test is x > hi - 30 = 1170, false"
+  },
+  {
+   "name": "right edge: one unit inside the margin",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    1151,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "right samples at x = 1171 > 1170"
+  },
+  {
+   "name": "bottom edge ok",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    50
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "samples at y = 30, not below the margin"
+  },
+  {
+   "name": "bottom edge restricted",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    49
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "samples at y = 29"
+  },
+  {
+   "name": "top edge ok",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    750
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "samples at y = 770 = 800 - 30, not above"
+  },
+  {
+   "name": "top edge restricted",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    751
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "samples at y = 771"
+  },
+  {
+   "name": "off the map on the left",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    -1,
+    400
+   ],
+   "yaw": 0,
+   "flags": [],
+   "expect": "restrictedTerrain",
+   "basis": "a location outside the map extent is never legal, whatever the flags"
+  },
+  {
+   "name": "off the map at the top",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    801
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "y above the map extent 800"
+  },
+  {
+   "name": "rotated 45 degrees: the corner reaches 28.3 from the center",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    58,
+    400
+   ],
+   "yaw": 0.7853981633974483,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "yaw 45: the corner sample is at x = 58 - 20 sqrt(2) = 29.7 < 30"
+  },
+  {
+   "name": "rotated 45 degrees: just inside",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    62,
+    400
+   ],
+   "yaw": 0.7853981633974483,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "corner sample at 62 - 28.28 = 33.7 >= 30"
+  },
+  {
+   "name": "no terrain flag: the edge is not looked at",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    10,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "the margin is part of the terrain check; with only noOverlap it is skipped"
+  },
+  {
+   "name": "ramp of 0.249 per unit: a 40-wide hut spreads 9.96",
+   "map": {
+    "kind": "ramp",
+    "slope": 0.249
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "40 x 0.249 = 9.96 <= 10"
+  },
+  {
+   "name": "ramp of 0.251 per unit: the same hut spreads 10.04",
+   "map": {
+    "kind": "ramp",
+    "slope": 0.251
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "notFlatEnough",
+   "basis": "40 x 0.251 = 10.04 > 10"
+  },
+  {
+   "name": "a 104-wide supply center on a gentle ramp of 0.09",
+   "map": {
+    "kind": "ramp",
+    "slope": 0.09
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "ok",
+   "basis": "104 x 0.09 = 9.36 <= 10"
+  },
+  {
+   "name": "the same center on a ramp of 0.2 spreads 20.8",
+   "map": {
+    "kind": "ramp",
+    "slope": 0.2
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "notFlatEnough",
+   "basis": "104 x 0.2 = 20.8 > 10"
+  },
+  {
+   "name": "dry land beside a lake",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    440,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "ok",
+   "basis": "footprint x in [420, 460]; the lake starts at 500"
+  },
+  {
+   "name": "footprint reaches into the lake",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    490,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "footprint x up to 510, inside the lake [500, 700]"
+  },
+  {
+   "name": "on a cliff face",
+   "map": {
+    "kind": "cliff"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    590,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "restrictedTerrain",
+   "basis": "the plateau edge (x = 600) makes cell 59 a cliff; the footprint x in [570, 610] covers it"
+  },
+  {
+   "name": "clear of the cliff",
+   "map": {
+    "kind": "cliff"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "ok",
+   "basis": "footprint x in [380, 420], far from the cliff cell"
+  },
+  {
+   "name": "a site in the lake with every flag: the path check comes first",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    490,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "noClearPath",
+   "basis": "EA checks CLEAR_PATH before TERRAIN_RESTRICTIONS, and nothing can path into the lake"
+  },
+  {
+   "name": "overlapping an own structure by one unit",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    439,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "new footprint [419, 459] overlaps [380, 420]"
+  },
+  {
+   "name": "touching an own structure does not overlap",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    441,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "new footprint [421, 461] clear of [380, 420]"
+  },
+  {
+   "name": "an enemy structure at the same place",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 2,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "immobile objects block whatever team they are on"
+  },
+  {
+   "name": "an enemy tank in the footprint",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 2,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "an enemy of the builder cannot be moved away"
+  },
+  {
+   "name": "an own tank in the footprint",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "own movable units step aside"
+  },
+  {
+   "name": "an enemy tank beside the footprint",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 2,
+     "x": 440,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "the tank (15 x 10) at x = 440 spans [425, 455], outside [380, 420]"
+  },
+  {
+   "name": "a tree in the footprint is cleared",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tree",
+     "owner": 0,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "shrubbery is removed for construction"
+  },
+  {
+   "name": "a disabled own unit cannot get out of the way",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 1,
+     "x": 400,
+     "y": 400,
+     "disabled": "emp"
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "EMP-disabled own tank in the footprint"
+  },
+  {
+   "name": "a script build (no builder) ignores an enemy unit",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 2,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": null,
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "ok",
+   "basis": "with no builder every relationship is neutral"
+  },
+  {
+   "name": "enemy-only overlap ignores an own structure",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noEnemyOverlap"
+   ],
+   "expect": "ok",
+   "basis": "noEnemyOverlap alone only counts enemies"
+  },
+  {
+   "name": "enemy-only overlap still stops on an enemy unit",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Tank",
+     "owner": 2,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noEnemyOverlap"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "an enemy tank in the footprint"
+  },
+  {
+   "name": "without the overlap flags an overlapping structure is not looked at",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain"
+   ],
+   "expect": "ok",
+   "basis": "only the terrain check runs"
+  },
+  {
+   "name": "supply center west of the dock, touching the border",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    478,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "center half 52 + expanded dock half 70 = 122: x = 600 - 122 = 478 touches, strict overlap needed"
+  },
+  {
+   "name": "supply center one unit inside the border",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    479,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "tooCloseToSupplies",
+   "basis": "600 - 479 = 121 < 122"
+  },
+  {
+   "name": "supply center north of the dock, touching",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    600,
+    528
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "center half 47 + expanded dock half 81 = 128: y = 400 + 128"
+  },
+  {
+   "name": "supply center north, one unit inside",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    600,
+    527
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "tooCloseToSupplies",
+   "basis": "127 < 128"
+  },
+  {
+   "name": "supply center diagonal: corners overlap although the centers are 175 apart",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    721,
+    527
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "tooCloseToSupplies",
+   "basis": "dx 121 < 122 and dy 127 < 128; center distance 175.4 is more than the supply radius plus one border (169) and less than plus two (189)"
+  },
+  {
+   "name": "supply center diagonal, touching corners",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BChinaCenter",
+   "pos": [
+    722,
+    528
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "dx 122 and dy 128: corners meet, no overlap"
+  },
+  {
+   "name": "a hut is not kept away from supplies",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    478,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "only cannotBuildNearSupplies kinds are checked"
+  },
+  {
+   "name": "the USA center is kept away too",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.BDock",
+     "owner": 0,
+     "x": 600,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.BUsaCenter",
+   "pos": [
+    600,
+    525
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "tooCloseToSupplies",
+   "basis": "half 45 + expanded half 81 = 126; one unit inside"
+  },
+  {
+   "name": "a hut in the exit lane of an existing factory",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.WarFactory",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    465,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "the factory lane is x in [425, 455], y in [375, 425]; the hut spans [445, 485]"
+  },
+  {
+   "name": "a hut just beyond the exit lane",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.WarFactory",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    476,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "hut [456, 496] is clear of the lane [425, 455]"
+  },
+  {
+   "name": "a new factory whose lane runs into an existing hut",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 465,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.WarFactory",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "new lane [425, 455] overlaps the hut [445, 485]"
+  },
+  {
+   "name": "a new factory with the hut beyond its lane",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.Hut",
+     "owner": 1,
+     "x": 476,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.WarFactory",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "hut [456, 496] clear of [425, 455]"
+  },
+  {
+   "name": "two factories facing each other with overlapping lanes",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.WarFactory",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.WarFactory",
+   "pos": [
+    500,
+    400
+   ],
+   "yaw": 3.141592653589793,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "objectsInTheWay",
+   "basis": "existing lane [425, 455]; the new one faces west: [445, 475]; the lanes overlap"
+  },
+  {
+   "name": "two factories facing each other with lanes apart",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [
+    {
+     "template": "fx.WarFactory",
+     "owner": 1,
+     "x": 400,
+     "y": 400
+    }
+   ],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.WarFactory",
+   "pos": [
+    520,
+    400
+   ],
+   "yaw": 3.141592653589793,
+   "flags": [
+    "noOverlap"
+   ],
+   "expect": "ok",
+   "basis": "new lane [465, 495] clear of [425, 455]"
+  },
+  {
+   "name": "a site across a lake the dozer cannot cross",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    900,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "clearPath"
+   ],
+   "expect": "noClearPath",
+   "basis": "the lake [500, 700] spans the whole map height, so the zones differ"
+  },
+  {
+   "name": "a site on the dozer side of the lake",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.Hut",
+   "pos": [
+    420,
+    300
+   ],
+   "yaw": 0,
+   "flags": [
+    "clearPath"
+   ],
+   "expect": "ok",
+   "basis": "same zone"
+  },
+  {
+   "name": "no builder: nothing to path from",
+   "map": {
+    "kind": "strip"
+   },
+   "objects": [],
+   "builder": null,
+   "template": "fx.Hut",
+   "pos": [
+    900,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "clearPath"
+   ],
+   "expect": "ok",
+   "basis": "a script build skips the path check"
+  },
+  {
+   "name": "an unknown template",
+   "map": {
+    "kind": "flat"
+   },
+   "objects": [],
+   "builder": {
+    "template": "fx.BDozer",
+    "owner": 1,
+    "x": 300,
+    "y": 300
+   },
+   "template": "fx.NoSuchThing",
+   "pos": [
+    400,
+    400
+   ],
+   "yaw": 0,
+   "flags": [
+    "terrain",
+    "clearPath",
+    "noOverlap",
+    "shroud"
+   ],
+   "expect": "genericFailure",
+   "basis": "nothing to place"
+  }
+ ]
+}

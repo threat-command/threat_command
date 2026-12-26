@@ -1,0 +1,113 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.kiln.pyre-shell-over-wall",
+  "description": "FI-6b-1 proof (the Pyre's shell flies over walls): a Kiln Pyre at (300, 600) is ordered to shell an unarmed Argent Hush at (600, 600); an Argent Workshop (a tall building) stands at (350, 600), 50 units in front of the Pyre, whose hull is turned 90 degrees so it is narrow along the shot, where the shell is still low. With the old collision mask the shell strikes the Workshop in flight and never reaches the Hush. BASIS: the weapon's projectileCollidesWith is empty, so the shell touches only its victim. The Hush is damaged and the Workshop is whole at tick 200. Fails when the shell collides with structures (the Workshop is hit).",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 72,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionKiln",
+      "money": 0,
+      "enemies": [
+        "b"
+      ]
+    },
+    {
+      "id": "b",
+      "faction": "u2050.FactionArgent",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "py",
+      "template": "u2050.Pyre",
+      "owner": "a",
+      "pos": [
+        300,
+        600
+      ],
+      "yawDeg": 90
+    },
+    {
+      "ref": "cp",
+      "template": "u2050.Workshop",
+      "owner": "b",
+      "pos": [
+        350,
+        600
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "hu",
+      "template": "u2050.Hush",
+      "owner": "b",
+      "pos": [
+        600,
+        600
+      ],
+      "yawDeg": 0
+    }
+  ],
+  "commands": [
+    {
+      "tick": 1,
+      "player": "a",
+      "type": "attackObject",
+      "objects": [
+        "py"
+      ],
+      "target": "hu"
+    }
+  ],
+  "run": {
+    "maxTicks": 200
+  },
+  "expect": [
+    {
+      "check": "event",
+      "type": "damaged",
+      "where": {
+        "victim": "hu"
+      },
+      "min": 1
+    },
+    {
+      "check": "object",
+      "ref": "cp",
+      "field": "health",
+      "atTick": 200,
+      "min": 1000,
+      "max": 1000
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "6ae3304f",
+      "d3b2e006",
+      "1931aa96",
+      "09e04d1d",
+      "90035053",
+      "3dd5b104"
+    ]
+  }
+}

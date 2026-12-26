@@ -1,0 +1,76 @@
+{
+  "schema": "gen.map-palette/0",
+  "id": "u2050",
+  "starts": { "buildListRadius": 200 },
+  "supply": { "main": "u2050.SupplyDock", "expansion": "u2050.SupplyDock", "value": 400 },
+  "tech": [],
+  "objectives": { "cannon": "u2050.obj.MisfireCannon", "droneTower": "u2050.obj.DroneTower", "factory": "u2050.obj.WarFactory", "solar": "u2050.obj.SolarTower" },
+  "objectiveRules": {
+    "range": { "cannon": 480, "droneTower": 180 },
+    "geometry": {
+      "cannon": { "shape": "box", "majorRadius": 28, "minorRadius": 16, "height": 42 },
+      "droneTower": { "shape": "box", "majorRadius": 14, "minorRadius": 14, "height": 60 },
+      "factory": { "shape": "box", "majorRadius": 30, "minorRadius": 30, "height": 48 },
+      "solar": { "shape": "box", "majorRadius": 26, "minorRadius": 26, "height": 66 }
+    }
+  },
+  "garrisons": { "u2050.prop.PoliceStation": "u2050.garrison.PoliceStation", "u2050.prop.FireStation": "u2050.garrison.FireStation", "u2050.prop.Hospital": "u2050.garrison.Hospital", "u2050.prop.Church": "u2050.garrison.Church", "u2050.prop.Supermarket": "u2050.garrison.Supermarket", "u2050.prop.CivBlock": "u2050.garrison.CivBlock", "u2050.prop.RowShop": "u2050.garrison.RowShop", "u2050.prop.CivShop": "u2050.garrison.CivShop", "u2050.prop.CivWarehouse": "u2050.garrison.CivWarehouse", "u2050.prop.TownHouse": "u2050.garrison.TownHouse", "u2050.prop.CivHouse": "u2050.garrison.CivHouse", "u2050.prop.Farmhouse": "u2050.garrison.Farmhouse", "u2050.prop.Barn": "u2050.garrison.Barn", "u2050.prop.SkiLodge": "u2050.garrison.SkiLodge", "u2050.prop.Motel": "u2050.garrison.Motel", "u2050.prop.CivCottage": "u2050.garrison.CivCottage" },
+  "props": {
+    "u2050.temperate": [
+      { "class": "tree", "templates": ["u2050.prop.TreePine", "u2050.prop.TreeOak", "u2050.prop.TreeBirch"], "blocking": true, "radius": 6 },
+      { "class": "deadtree", "templates": ["u2050.prop.TreeDead"], "blocking": true, "radius": 5 },
+      { "class": "bush", "templates": ["u2050.prop.BushLow", "u2050.prop.BushTall"], "blocking": false, "radius": 6 },
+      { "class": "rock", "templates": ["u2050.prop.RockSmall"], "blocking": false, "radius": 7 },
+      { "class": "boulder", "templates": ["u2050.prop.RockMedium", "u2050.prop.Boulder"], "blocking": true, "radius": 20 },
+      { "class": "building", "templates": ["u2050.prop.CivCottage", "u2050.prop.CivHouse"], "blocking": true, "radius": 30 },
+      { "class": "building-large", "templates": ["u2050.prop.CivShop", "u2050.prop.CivWarehouse", "u2050.prop.CivBlock"], "blocking": true, "radius": 42 },
+      { "class": "town-house", "templates": ["u2050.prop.TownHouse"], "blocking": true, "radius": 26 },
+      { "class": "ranch", "templates": ["u2050.prop.SuburbRanch"], "blocking": true, "radius": 34 },
+      { "class": "suburb-house", "templates": ["u2050.prop.SuburbHouse"], "blocking": true, "radius": 29 },
+      { "class": "row-shop", "templates": ["u2050.prop.RowShop"], "blocking": true, "radius": 36 },
+      { "class": "farmhouse", "templates": ["u2050.prop.Farmhouse"], "blocking": true, "radius": 30 },
+      { "class": "barn", "templates": ["u2050.prop.Barn"], "blocking": true, "radius": 33 },
+      { "class": "car", "templates": ["u2050.prop.CarSedan", "u2050.prop.CarTruck"], "blocking": true, "radius": 15 },
+      { "class": "wreck", "templates": ["u2050.prop.CarWreck"], "blocking": true, "radius": 13 },
+      { "class": "fence", "templates": ["u2050.prop.FenceSegment"], "blocking": true, "radius": 21 }
+    ],
+    "u2050.arid": [
+      { "class": "tree", "templates": ["u2050.prop.TreeDead"], "blocking": true, "radius": 6, "share": 0.12 },
+      { "class": "deadtree", "templates": ["u2050.prop.TreeDead"], "blocking": true, "radius": 5 },
+      { "class": "bush", "templates": ["u2050.prop.BushLow", "u2050.prop.BushTall"], "blocking": false, "radius": 6 },
+      { "class": "rock", "templates": ["u2050.prop.RockSmall"], "blocking": false, "radius": 7 },
+      { "class": "boulder", "templates": ["u2050.prop.RockMedium", "u2050.prop.Boulder"], "blocking": true, "radius": 20 },
+      { "class": "building", "templates": ["u2050.prop.MobileHome", "u2050.prop.CivCottage"], "blocking": true, "radius": 30 },
+      { "class": "building-large", "templates": ["u2050.prop.CivShop", "u2050.prop.CivWarehouse"], "blocking": true, "radius": 42 },
+      { "class": "town-house", "templates": ["u2050.prop.TownHouse"], "blocking": true, "radius": 26 },
+      { "class": "ranch", "templates": ["u2050.prop.SuburbRanch"], "blocking": true, "radius": 34 },
+      { "class": "suburb-house", "templates": ["u2050.prop.SuburbHouse"], "blocking": true, "radius": 29 },
+      { "class": "row-shop", "templates": ["u2050.prop.RowShop"], "blocking": true, "radius": 36 },
+      { "class": "farmhouse", "templates": ["u2050.prop.Farmhouse"], "blocking": true, "radius": 30 },
+      { "class": "barn", "templates": ["u2050.prop.Barn"], "blocking": true, "radius": 33 },
+      { "class": "car", "templates": ["u2050.prop.CarSedan", "u2050.prop.CarTruck"], "blocking": true, "radius": 15 },
+      { "class": "wreck", "templates": ["u2050.prop.CarWreck"], "blocking": true, "radius": 13 },
+      { "class": "fence", "templates": ["u2050.prop.FenceSegment"], "blocking": true, "radius": 21 }
+    ],
+    "generic.temperate": [
+      { "class": "tree", "templates": ["u2050.prop.TreePine", "u2050.prop.TreeOak", "u2050.prop.TreeBirch"], "blocking": true, "radius": 6 },
+      { "class": "deadtree", "templates": ["u2050.prop.TreeDead"], "blocking": true, "radius": 5 },
+      { "class": "bush", "templates": ["u2050.prop.BushLow", "u2050.prop.BushTall"], "blocking": false, "radius": 6 },
+      { "class": "rock", "templates": ["u2050.prop.RockSmall"], "blocking": false, "radius": 7 },
+      { "class": "boulder", "templates": ["u2050.prop.RockMedium", "u2050.prop.Boulder"], "blocking": true, "radius": 20 },
+      { "class": "building", "templates": ["u2050.prop.CivCottage", "u2050.prop.CivHouse"], "blocking": true, "radius": 30 },
+      { "class": "building-large", "templates": ["u2050.prop.CivShop", "u2050.prop.CivWarehouse", "u2050.prop.CivBlock"], "blocking": true, "radius": 42 },
+      { "class": "town-house", "templates": ["u2050.prop.TownHouse"], "blocking": true, "radius": 26 },
+      { "class": "ranch", "templates": ["u2050.prop.SuburbRanch"], "blocking": true, "radius": 34 },
+      { "class": "suburb-house", "templates": ["u2050.prop.SuburbHouse"], "blocking": true, "radius": 29 },
+      { "class": "row-shop", "templates": ["u2050.prop.RowShop"], "blocking": true, "radius": 36 },
+      { "class": "farmhouse", "templates": ["u2050.prop.Farmhouse"], "blocking": true, "radius": 30 },
+      { "class": "barn", "templates": ["u2050.prop.Barn"], "blocking": true, "radius": 33 },
+      { "class": "car", "templates": ["u2050.prop.CarSedan", "u2050.prop.CarTruck"], "blocking": true, "radius": 15 },
+      { "class": "wreck", "templates": ["u2050.prop.CarWreck"], "blocking": true, "radius": 13 },
+      { "class": "fence", "templates": ["u2050.prop.FenceSegment"], "blocking": true, "radius": 21 }
+    ]
+  },
+  "ai": { "labels": { "center": "Center", "flank": "Flank", "backdoor": "Backdoor" } },
+  "biomes": ["u2050.temperate", "u2050.arid", "generic.temperate"]
+}

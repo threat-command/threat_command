@@ -1,0 +1,309 @@
+{
+  "schema": "gen.scenario/6",
+  "id": "u2050.units.null-directive.spindle-high-draw",
+  "description": "A Spindle cannot engage the distant enemy Core with its standard rifle. High-Draw takes its grid from 2/10 to 4/10 and hits the Core across the gap. Four Stalkers bring demand to 10, then a fifth causes a real tier-1 brown-out even after shedding the Spindle's extra 2. The Spindle returns to its standard rifle and cannot fire across the gap, even after power returns.",
+  "ruleset": {
+    "pack": "u2050-rules",
+    "schema": "^6"
+  },
+  "seed": 11,
+  "map": {
+    "synthetic": {
+      "kind": "flat",
+      "cells": [
+        120,
+        120
+      ],
+      "height": 0
+    }
+  },
+  "players": [
+    {
+      "id": "a",
+      "faction": "u2050.FactionNullDirective",
+      "money": 5000,
+      "enemies": [
+        "e"
+      ]
+    },
+    {
+      "id": "e",
+      "faction": "u2050.FactionNullDirective",
+      "money": 0,
+      "enemies": [
+        "a"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "ref": "core",
+      "template": "u2050.Core",
+      "owner": "a",
+      "pos": [
+        100,
+        900
+      ]
+    },
+    {
+      "ref": "reactor",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        700
+      ]
+    },
+    {
+      "ref": "spindle",
+      "template": "u2050.Spindle",
+      "owner": "a",
+      "pos": [
+        500,
+        450
+      ],
+      "yawDeg": 0
+    },
+    {
+      "ref": "target",
+      "template": "u2050.Core",
+      "owner": "e",
+      "pos": [
+        800,
+        450
+      ]
+    },
+    {
+      "ref": "s1",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        100,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "s2",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        140,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "s3",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        180,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "s4",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        220,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "s5",
+      "template": "u2050.Stalker",
+      "owner": "a",
+      "pos": [
+        260,
+        500
+      ],
+      "complete": false
+    },
+    {
+      "ref": "reserve",
+      "template": "u2050.Reactor",
+      "owner": "a",
+      "pos": [
+        100,
+        300
+      ],
+      "complete": false
+    }
+  ],
+  "commands": [
+    {
+      "tick": 30,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "spindle"
+      ],
+      "power": "u2050.Ability_SpindleHighDraw"
+    },
+    {
+      "tick": 100,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "tick": 130,
+      "player": "a",
+      "type": "specialPower",
+      "objects": [
+        "spindle"
+      ],
+      "power": "u2050.Ability_SpindleHighDraw"
+    },
+    {
+      "tick": 160,
+      "player": "a",
+      "type": "debug.complete",
+      "objects": [
+        "reserve"
+      ]
+    }
+  ],
+  "run": {
+    "maxTicks": 220
+  },
+  "expect": [
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "atTick": 20,
+      "is": 2
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "spindle"
+      },
+      "maxTick": 29,
+      "count": 0
+    },
+    {
+      "check": "event",
+      "type": "specialPowerFired",
+      "where": {
+        "source": "spindle",
+        "power": "u2050.Ability_SpindleHighDraw"
+      },
+      "count": 1
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "atTick": 31,
+      "is": 4
+    },
+    {
+      "check": "setFlag",
+      "ref": "spindle",
+      "set": "weapon",
+      "flag": "highDraw",
+      "atTick": 31,
+      "is": true
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "spindle",
+        "weapon": "u2050.Weapon_SpindleHighDraw"
+      },
+      "minTick": 30,
+      "maxTick": 99,
+      "min": 1
+    },
+    {
+      "check": "object",
+      "ref": "target",
+      "field": "health",
+      "atTick": 99,
+      "max": 1676
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "energyConsumption",
+      "atTick": 101,
+      "is": 12
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "atTick": 101,
+      "is": 1
+    },
+    {
+      "check": "setFlag",
+      "ref": "spindle",
+      "set": "weapon",
+      "flag": "highDraw",
+      "atTick": 101,
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "commandRejected",
+      "where": {
+        "commandType": "specialPower",
+        "reason": "underpowered"
+      },
+      "minTick": 130,
+      "maxTick": 131,
+      "count": 1
+    },
+    {
+      "check": "player",
+      "player": "a",
+      "field": "brownoutTier",
+      "atTick": 161,
+      "is": 0
+    },
+    {
+      "check": "setFlag",
+      "ref": "spindle",
+      "set": "weapon",
+      "flag": "highDraw",
+      "atTick": 161,
+      "is": false
+    },
+    {
+      "check": "event",
+      "type": "weaponFired",
+      "where": {
+        "source": "spindle"
+      },
+      "minTick": 100,
+      "count": 0
+    }
+  ],
+  "hashes": {
+    "every": 30,
+    "values": [
+      "5185b45c",
+      "b3651ed4",
+      "4b0b1a71",
+      "dfe1e63b",
+      "c8c462e2",
+      "cc78c43b",
+      "ef588ad0"
+    ]
+  }
+}
