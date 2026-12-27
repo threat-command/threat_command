@@ -22,7 +22,7 @@
 - `npm run ship -- tools`: fetch the pinned gltfpack 0.22 (checksum-verified) into `tools/ship/.bin`. The ship end-to-end tests (`tools/ship/tests/ship.test.ts`) need it; without it they skip and print one `[real-data] SKIPPED` line on stderr, and `GEN_REAL_REQUIRED=1` makes that a failure. Pinned builds exist for macOS, Windows and x86-64 Linux only; on arm64 Linux set `GLTFPACK` to a gltfpack 0.22 binary. Linux needs `unzip` for the fetch. The ship logic tests need nothing installed and always run.
 - `npm run typecheck`: `tsc -b`.
 - `npm run threat-command -- import --data "<your Zero Hour folder>" --out <dir> --profile stock --maps official`: convert your install to packs on the command line.
-- `npm run assets:fetch`: download the 2050 asset packs (about 10 GB) from the public game; `--base <url>` or `TC_ASSETS_URL` for another copy.
+- `npm run assets:fetch`: download the 2050 asset packs (about 10 GB) from the public game (not live yet, so the default source fails until it is); `--base <url>` or `TC_ASSETS_URL` for another copy.
 - `npm run release:preflight -- <dir>`: the maintainers' release gates (EA data, private markers, secrets, licences, asset provenance) over a clean export. Run it on an export, not on a checkout with `node_modules`. It needs `betterleaks`. In the public repository the private-marker gate reports an error and the run exits 2, because its marker list is not published.
 
 Suites named `*.real.test.ts` use real Zero Hour data. They read the data from the environment variable each one names, or from a stock import in the cache directory. With none present they skip.

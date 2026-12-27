@@ -23,7 +23,7 @@ Then open http://127.0.0.1:7110/ and pick a game (or add `?game=zh` or `?game=20
 To run the tests: `npm test` (the fast run), or `npm run test:full` (fast and slow). The ship end-to-end tests skip until you fetch the pinned gltfpack with `npm run ship -- tools` (macOS, Windows and x86-64 Linux; Linux also needs `unzip`). On arm64 Linux there is no pinned build: point `GLTFPACK` at a gltfpack 0.22 binary. Details are in `docs/DEVELOPING.md`.
 
 - **Zero Hour**: the game asks for your install folder (the one that holds the `.big` files). It reads the folder in your browser and keeps a converted copy there, or in a folder you choose. To convert on the command line instead, see `docs/DEVELOPING.md`.
-- **2050**: the code and rules are in this repository. The large art and audio packs (about 10 GB) are downloaded separately with `npm run assets:fetch`, from the public game by default (`--base` or `TC_ASSETS_URL` for another copy).
+- **2050**: the code and rules are in this repository. The large art and audio packs (about 10 GB) are downloaded separately with `npm run assets:fetch`, from the public game by default (`--base` or `TC_ASSETS_URL` for another copy). **The public site is not live yet, so this download does not work until it is**; Zero Hour, from your own install, does not need it.
 
 ## Browsers and systems
 
