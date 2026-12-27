@@ -19,6 +19,18 @@ function pageCss(doc: Document): string {
   return css;
 }
 
+// The page copy is parsed as XML, which forbids characters HTML allows (NUL and other controls, lone surrogates): one of them
+// anywhere in the live DOM, say a NUL-joined key in a data- attribute, and the browser refuses to draw the whole copy.
+const XML_ILLEGAL = /[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+
+/** Comments draw nothing, and XML forbids "--" inside one, which HTML allows: drop them all. */
+function dropComments(node: Node): void {
+  for (const child of Array.from(node.childNodes ?? [])) {
+    if (child.nodeType === 8) node.removeChild(child);
+    else dropComments(child);
+  }
+}
+
 /** Copies the live page into a detached tree: canvases become images, form values are baked in, scripts are dropped. */
 export function snapshotPage(doc: Document): { markup: string; width: number; height: number } {
   const win = doc.defaultView as Window;
@@ -49,11 +61,12 @@ export function snapshotPage(doc: Document): { markup: string; width: number; he
   const kill: Element[] = [];
   root.querySelectorAll('*').forEach((n) => { if (SKIP.has(n.tagName)) kill.push(n); });
   kill.forEach((n) => n.remove());
+  dropComments(root);
   const style = doc.createElement('style');
   style.textContent = pageCss(doc);
   root.querySelector('head')?.appendChild(style);
   root.setAttribute('xmlns', XHTML_NS);
-  const markup = new XMLSerializer().serializeToString(root);
+  const markup = new XMLSerializer().serializeToString(root).replace(XML_ILLEGAL, '\uFFFD');
   return { markup, width, height };
 }
 

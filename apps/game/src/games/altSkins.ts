@@ -37,7 +37,7 @@ export interface AltSkins {
   /** The download a unit's art belongs to: units that share one report the same key and are counted once. */
   groupOf?(unitId: string): string;
   /** Fetches these units' art now, on the load screen, and reports the fraction done (0..1) as groups arrive. Absent when the art is all in the bundle. */
-  preload?(unitIds: readonly string[], onProgress: (fraction: number, waiting?: { done: number; total: number }) => void): Promise<void>;
+  preload?(unitIds: readonly string[], onProgress: (fraction: number, waiting?: { done: number; total: number; files?: { done: number; total: number } }) => void): Promise<void>;
   /** The release's map-prop art (docs/plans/map-props-art.md 0): the map layer draws it instead of the stand-ins where it has a template. Absent without a release. */
   readonly props?: PropArtSource;
 }

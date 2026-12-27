@@ -124,6 +124,15 @@ function dominationRowEl(d: DominationRow): HTMLElement {
   return row;
 }
 
+/** Ways to win: the person's side's objectives in a Domination match, shown while no hold runs (`setObjectives`). */
+export interface ObjectiveTally { held: number; total: number }
+
+function tallyRowEl(t: ObjectiveTally): HTMLElement {
+  const row = el('div', 'pw-timer own tally', el('span', 'pw-timer-name', 'Objectives held'), el('span', 'pw-timer-time', `${t.held} of ${t.total}`), el('span', 'pw-timer-note', 'Hold them all to start the countdown'));
+  row.setAttribute('aria-label', `Objectives held: ${t.held} of ${t.total}`);
+  return row;
+}
+
 export class PowerUi {
   readonly shortcutBar = el('div', 'pw-shortcuts');
   readonly promoButton = el('button', 'pw-promo-btn') as HTMLButtonElement;
@@ -142,6 +151,7 @@ export class PowerUi {
   private noRushText: string | null = null;
   /** Ways to win: the domination countdown row (who holds, the time left, how far the hold has run, 0..1), or null while no hold runs. */
   domination: DominationRow | null = null;
+  private tally: ObjectiveTally | null = null;
   /** What was last drawn, for tests and QA hooks. */
   shortcuts: ShortcutCell[] = [];
   promotion: PromotionView | null = null;
@@ -187,6 +197,7 @@ export class PowerUi {
     this.shortcutKey = this.promoKey = this.timerKey = '';
     this.noRushText = null;
     this.domination = null;
+    this.tally = null;
     this.shortcutBar.replaceChildren();
     this.promoPanel.replaceChildren();
     this.promoPanel.hidden = true;
@@ -382,6 +393,12 @@ export class PowerUi {
    * The domination countdown (ways to win) as the first row of the timer list, above everything else there: "Your side holds every objective 2:41" in the friend's colour or
    * "Enemy holds every objective 2:41" in the foe's, with a rule along its foot that fills as the hold runs. Null takes it down.
    */
+  setObjectives(t: ObjectiveTally | null): void {
+    if (t?.held === this.tally?.held && t?.total === this.tally?.total) return;
+    this.tally = t;
+    this.paintTimers();
+  }
+
   setDomination(row: DominationRow | null): void {
     const d = this.domination;
     if (row === d || (row !== null && d !== null && row.text === d.text && row.ours === d.ours && Math.round(row.progress * 200) === Math.round(d.progress * 200))) return;
@@ -392,12 +409,13 @@ export class PowerUi {
   private paintTimers(): void {
     const rows = this.timers;
     const dom = this.domination;
-    const key = JSON.stringify([this.noRushText, dom === null ? null : [dom.text, dom.ours, Math.round(dom.progress * 200)], rows.map((r) => [r.player, r.source, r.text, r.note])]);
+    const tally = dom === null ? this.tally : null; // a running hold says it better
+    const key = JSON.stringify([tally, this.noRushText, dom === null ? null : [dom.text, dom.ours, Math.round(dom.progress * 200)], rows.map((r) => [r.player, r.source, r.text, r.note])]);
     if (key === this.timerKey) return;
     this.timerKey = key;
-    this.timerList.hidden = rows.length === 0 && this.noRushText === null && dom === null;
+    this.timerList.hidden = rows.length === 0 && this.noRushText === null && dom === null && tally === null;
     const noRush = this.noRushText === null ? [] : [el('div', 'pw-timer own norush', el('span', 'pw-timer-name', 'No rush'), el('span', 'pw-timer-time', this.noRushText), el('span', 'pw-timer-note', 'Enemy bases won’t attack yet'))];
-    const hold = dom === null ? [] : [dominationRowEl(dom)];
+    const hold = dom !== null ? [dominationRowEl(dom)] : tally !== null ? [tallyRowEl(tally)] : [];
     this.timerList.replaceChildren(...hold, ...noRush, ...rows.map((r) => {
       const row = el('div', `pw-timer ${r.own ? 'own' : 'enemy'}${r.ready ? ' ready' : ''}${r.paused ? (r.unpowered ? ' unpowered' : ' disabled') : ''}`, el('span', 'pw-timer-name', `${r.own ? '' : 'Enemy '}${r.label}`), el('span', 'pw-timer-time', r.text));
       if (r.note !== null) row.append(el('span', 'pw-timer-note', r.note));

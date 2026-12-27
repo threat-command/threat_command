@@ -104,7 +104,7 @@ describe('compileMission, Act 1 additions', () => {
     const pins: Record<string, [number, number, number]> = {
       'dark-harbour': [2699248137, 268438428, 3875184545],
       ford: [932498890, 1300155703, 2718201883],
-      lift: [2496927727, 3772423177, 2868097060],
+      lift: [1601271329, 477926151, 2275150264],
       'pine-recon': [484764295, 35551180, 789376821],
     };
     for (const [id, [easy, normal, hard]] of Object.entries(pins)) {

@@ -49,7 +49,7 @@ export function gameUrl(search: string, game: GameId): string {
 const MODS_KEPT = ['qa', 'qa-library', 'dev-data'];
 
 /**
- * The mod app of a game (docs/plans/mod-app.md 5.3): `/mod.html?game=<id>`, with `qa`, `qa-library` and `dev-data` carried over from the page's own query and everything
+ * The mod app of a game (docs/plans/mod-app.md 5.3): `mod.html?game=<id>` beside the game's own page (the site serves it under `/play/`, so never from the root), with `qa`, `qa-library` and `dev-data` carried over from the page's own query and everything
  * else (including `mods=off`) dropped. The options screens open it in the tab named `modsTab(game)`.
  */
 export function modsUrl(search: string, game: GameId): string {
@@ -57,7 +57,7 @@ export function modsUrl(search: string, game: GameId): string {
   const to = new URLSearchParams();
   to.set('game', game);
   for (const k of MODS_KEPT) { const v = from.get(k); if (v !== null) to.set(k, v); }
-  return `/mod.html?${to.toString()}`;
+  return `mod.html?${to.toString()}`;
 }
 
 /** The name of the browser tab a game's mod app opens in: one per game, reused on the next click so the paused game is never lost. */

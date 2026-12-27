@@ -82,7 +82,7 @@ export class Hud {
     folder.addEventListener('click', () => h.onOpenFolder());
     const tuning = el('button', { type: 'button', id: 'btn-tuning', textContent: 'Tuning', title: 'Open the tuning panel (T)' });
     tuning.addEventListener('click', () => h.onTuning());
-    const saves = el('button', { type: 'button', id: 'btn-saves', textContent: 'Saves', title: 'Save or load a game (F5 quicksave, F9 quickload)' });
+    const saves = el('button', { type: 'button', id: 'btn-saves', textContent: 'Saves', title: 'Save or load a game (F5 quicksave, Shift+F9 quickload)' });
     saves.addEventListener('click', () => h.onSaves?.());
     saves.hidden = h.onSaves === undefined;
     const help = el('span', { class: 'help', textContent: 'Left click: the order under the cursor (attack, move, enter, repair ...) or select; drag a box to select; right click deselects (Alternate mouse: left selects, right orders). Shift+A then click: attack-move. G then click a friendly unit or the ground: guard, P then drag on the ground: guard an area (the 2050 game), Shift+S stop (A and S alone when WASD camera is off), Ctrl+click: force fire. Arrows and WASD pan, wheel zoom, middle-drag or Q/E rotate, Space pause, . step, F1-F3 debug.' });

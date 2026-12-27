@@ -362,6 +362,17 @@ export function objectiveRows(objectives: readonly MissionObjective[], states: R
   return rows;
 }
 
+/**
+ * A won mission's rows: a primary still open reads as done (the win is what it asked for, even where the trigger that would tick it shares the winning step, 4.4's relays),
+ * and a way to do a primary that was not taken (`choiceOf`, 3.2's fourth crossing) is left out. A failed one stays failed.
+ */
+export function wonRows<T extends ObjectiveRow>(objectives: readonly MissionObjective[], rows: readonly T[]): T[] {
+  const choice = new Set(objectives.filter((o) => o.choiceOf !== undefined).map((o) => o.id));
+  return rows
+    .filter((r) => !(r.state === 'active' && choice.has(r.id)))
+    .map((r) => (r.state === 'active' && r.kind === 'primary' ? { ...r, state: 'complete' as const } : r));
+}
+
 /** The panel's `data-objectives` marker: every objective as `id:state`, in the mission's order (QA reads it; the panel never shows a hidden one). */
 export const objectivesMarker = (objectives: readonly MissionObjective[], states: ReadonlyMap<string, ObjectiveState>): string =>
   objectives.map((o) => `${o.id}:${states.get(o.id) ?? o.start}`).join(',');

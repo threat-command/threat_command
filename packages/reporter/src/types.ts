@@ -8,9 +8,11 @@ export interface Category { id: string; label: string }
 export interface ReporterConfig {
   /** App name, `^[a-z0-9_-]{1,40}$`. Sent as X-Report-App and written to report.json. */
   app: string;
+  /** Human-readable heading only. Never used to route a report. */
+  displayName?: string;
   appVersion: string;
   commit: string;
-  /** Full upload URL, e.g. `https://reports.noet.me/v1/reports`. */
+  /** Full upload URL, e.g. `https://reports.noet.online/v1/reports`. */
   endpoint?: string;
   /** The app's public key, base64 (32 bytes, X25519). */
   publicKey?: string;

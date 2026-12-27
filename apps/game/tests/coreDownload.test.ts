@@ -4,7 +4,7 @@ import { ContentDownloader, PRIORITY } from '@threat-command/client/content/down
 import type { FetchLike } from '@threat-command/client/content/download';
 import { MemoryContentStore } from '@threat-command/client/store/contentStore';
 import type { ContentStore } from '@threat-command/client/store/contentStore';
-import { BACKOFF_FIRST_MS, CORE_FULL_WORDS, CORE_MARKER, CORE_NOT_PERSISTED, CORE_OFF, CORE_SPARE_BYTES, CORE_TIER_BYTES, CORE_UPDATE_WORDS, CORE_WORDS, CoreFeed, coreLine, coreTemplates, FULL_MARKER, GAME_UPDATE_WORDS, GAME_WORDS, paceCore, releaseFiles, runCoreDownload, timeLeftText } from '../src/content/coreDownload';
+import { BACKOFF_FIRST_MS, CORE_FULL_WORDS, CORE_MARKER, CORE_NOT_PERSISTED, CORE_OFF, CORE_SPARE_BYTES, CORE_TIER_BYTES, CORE_UPDATE_WORDS, CORE_WORDS, CoreFeed, coreLine, coreTemplates, FULL_MARKER, GAME_UPDATE_WORDS, GAME_WORDS, paceCore, releaseFiles, runCoreDownload } from '../src/content/coreDownload';
 import type { CoreFile, CoreRules, CoreState } from '../src/content/coreDownload';
 import { fakeServer, sha, enc } from '../../../packages/client/tests/helpers/contentRelease';
 import type { ReleaseSpec } from '../../../packages/client/tests/helpers/contentRelease';
@@ -97,6 +97,32 @@ describe('the core download', () => {
     expect(await runCoreDownload({ downloader: await open(store, again.fetch), store, files: FILES, feed: feed2, wait: quick })).toBe('done');
     expect(again.asked).toEqual([]);
     expect(seen).toEqual([CORE_OFF]); // nothing was ever said
+  });
+
+  it('says it is downloading while it still looks through the store, without asking the store about files it never had', async () => {
+    const g = gated();
+    const store = keptStore();
+    const dl = await open(store, g.fetch);
+    await store.write(`content/${FILES[0]?.hash}`, enc(body('a')));
+    await store.write(`content/${FILES[1]?.hash}`, enc('cut short'));
+    const size = store.size.bind(store);
+    const asked: string[] = [];
+    let answer = (): void => {};
+    const answered = new Promise<void>((r) => { answer = r; });
+    // a page that draws slowly: the store's answers about its files do not come
+    store.size = async (path) => { if (/^content\/[0-9a-f]{64}$/.test(path)) { asked.push(path.slice(8)); await answered; } return size(path); };
+    const feed = new CoreFeed();
+    const run = runCoreDownload({ downloader: dl, store, files: FILES, feed, wait: quick });
+    await until(() => asked.length > 0 && feed.state.status === 'running');
+    expect(feed.state).toMatchObject({ status: 'running', total: 0, whole: true });
+    expect(coreLine(feed.state)?.text).toBe(GAME_WORDS);
+    // the two that are there, both at once; the six never stored are known from one listing
+    expect(asked.map(nameOf)).toEqual(['a', 'b']);
+    answer();
+    await pump(g, run);
+    expect(await run).toBe('done');
+    expect(g.asked.map(nameOf).sort()).toEqual(['b', 'c', 'd', 'e', 'f', 'g', 'h']);
+    expect(feed.state).toEqual(CORE_OFF);
   });
 
   it('lets a match jump the queue and never fetches a file on its way twice', async () => {
@@ -391,18 +417,35 @@ describe('the whole release', () => {
 });
 
 describe('the words', () => {
-  const running: CoreState = { status: 'running', done: 210_400_000, total: 628_000_000, secondsLeft: 33, update: false, persisted: true, whole: false };
+  const running: CoreState = { status: 'running', done: 210_400_000, total: 628_000_000, update: false, persisted: true, whole: false };
 
-  it('says one time, the megabytes and the time left', () => {
-    expect(coreLine(running)).toEqual({ text: CORE_WORDS, detail: '210 of 628 MB · about 35 s left', note: '' });
+  it('says one time and the megabytes, and no time left', () => {
+    expect(coreLine(running)).toEqual({ text: CORE_WORDS, detail: '210 of 628 MB', note: '' });
     expect(CORE_WORDS).toBe("Downloading the game's core files, one time");
   });
 
   it('says when the browser may clear them, calls a later download an update, and says nothing when there is nothing to fetch', () => {
     expect(coreLine({ ...running, persisted: false })?.note).toBe(CORE_NOT_PERSISTED);
     expect(coreLine({ ...running, update: true })?.text).toBe(CORE_UPDATE_WORDS);
-    expect(coreLine({ ...running, secondsLeft: null })?.detail).toBe('210 of 628 MB');
     expect(coreLine(CORE_OFF)).toBeNull();
-    expect(timeLeftText(200)).toBe('about 4 min left');
   });
 });
+
+describe('the file count beside the megabytes', () => {
+  it('counts each file as it arrives, so a slow download is seen to move', async () => {
+    const g = gated();
+    const store = keptStore();
+    const feed = new CoreFeed();
+    const dl = await open(store, g.fetch);
+    const run = runCoreDownload({ downloader: dl, store, files: FILES, feed, wait: quick });
+    await until(() => g.waiting.length > 0);
+    expect(feed.state.files).toEqual({ done: 0, total: 8 });
+    expect(coreLine(feed.state)?.detail).toContain('MB · 0 of 8 files');
+    const seen: number[] = [];
+    feed.subscribe((s) => { if (s.files !== undefined) seen.push(s.files.done); });
+    await pump(g, run);
+    expect(seen).toContain(1);
+    expect(seen.at(-1)).toBe(8);
+  });
+});
+

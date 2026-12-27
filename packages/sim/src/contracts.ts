@@ -3130,6 +3130,8 @@ export interface ReadonlyWorldView {
   mission?(): MissionView | null;
   /** Campaign: the object ids the mission recorded for a team (placed at the start or spawned), empty before the team exists. Optional: stand-in views may leave it out. */
   teamMembers?(team: string): readonly ObjectId[];
+  /** The template a packed object unpacks into (a Caravan made from a Hideout: `u2050.Hideout`), or null. Optional: stand-in views may leave it out. */
+  packedAs?(id: ObjectId): string | null;
   readonly tick: number;
   readonly seed: number;
   readonly content: SimContent;

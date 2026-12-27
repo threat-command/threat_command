@@ -1,5 +1,5 @@
 // Ties it together: open the dialog, build + seal on Send, upload at send time, queue on failure, resend later.
-import { buildBundle, BundleError, filterExtras } from './bundle';
+import { buildBundle, BundleError, defaultPlatform, filterExtras } from './bundle';
 import { captureDom } from './capture';
 import { openReportDialog } from './dialog';
 import type { ReportDialog, SendOutcome } from './dialog';
@@ -84,11 +84,12 @@ export function createReporter(config: ReporterConfig, deps: ReporterDeps = {}):
     let extras: Record<string, Uint8Array | string> = {};
     try { extras = filterExtras(await config.collectExtras?.(), config.extrasAllowList); } catch { /* same */ }
 
+    const platform = config.platform ?? defaultPlatform();
     const onSend = async (s: Submission): Promise<SendOutcome> => {
       if (!upload) return { ok: false, message: 'This build cannot send reports.' };
       let envelope: Uint8Array;
       try {
-        const { zip } = buildBundle({ config, submission: s, ...(context ? { context } : {}), extras, ...(deps.now ? { now: deps.now() } : {}) });
+        const { zip } = buildBundle({ config: { ...config, platform }, submission: s, ...(context ? { context } : {}), extras, ...(deps.now ? { now: deps.now() } : {}) });
         envelope = await sealEnvelope(zip, upload.publicKey, upload.keyId);
       } catch (e) {
         return { ok: false, message: e instanceof BundleError ? e.message : 'Could not prepare the report.' };
@@ -102,11 +103,14 @@ export function createReporter(config: ReporterConfig, deps: ReporterDeps = {}):
         return { ok: false, message: e instanceof OutboxFullError ? e.message : `Could not send it, and could not save it to send later (${r.message}).` };
       }
       notifySent(true);
+      if (r.status === 429) return { ok: true, message: 'Report limit reached. Your report is saved on this device. We’ll retry automatically when the limit resets.' };
       return { ok: true, message: 'Could not reach the report server. Your report is saved and will be sent when it is back.' };
     };
 
     return openReportDialog({
       app: config.app,
+      displayName: config.displayName,
+      metadata: { appVersion: config.appVersion, commit: config.commit, platform },
       categories: config.categories,
       screenshot,
       ...(captureProblem ? { captureProblem } : {}),

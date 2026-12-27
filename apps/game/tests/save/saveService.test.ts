@@ -139,6 +139,30 @@ describe('the save service', () => {
     expect(refused.s.lastLoad).toBeNull();
   });
 
+  it('a save made with other mods says so, names the mod that is on and the way back: load, quickload (F9) and the menu\'s line', async () => {
+    // the words the worker's refusal reaches the page with (restore.test.ts holds them to the real host)
+    const refusal = 'tick 0: This save was made with different game content (content hash 52eae58b; this build has e9055db2). The ruleset, the importer or the start overlays changed since.';
+    const { s, host, said } = service();
+    const e = await s.save('Mine');
+    await s.quicksave();
+    said.length = 0;
+    s.register('2050.skirmish', async () => { throw new Error(refusal); });
+    const menu: string[] = [];
+    s.onLoadFailed = (line) => { menu.push(line); return false; };
+    let mod: string | null = 'Cheap Masons';
+    Object.assign(host, { modOn: () => mod });
+    for (const load of [() => s.load(e.id), () => s.quickload()]) {
+      expect(await load()).toBe(false);
+      const line = said.pop() as string;
+      expect(line).toContain('The save could not be loaded. It was made with different mods or game content. The mod “Cheap Masons” is on now. In Options, Mod Units, set the mods back');
+      expect(line).not.toContain('Try again');
+      expect(menu.pop()).toBe(line);
+    }
+    mod = null;
+    expect(await s.load(e.id)).toBe(false);
+    expect(said.pop()).toContain('No mod is on now. In Options, Mod Units');
+  });
+
   it('a load that fails puts the running game back where it was', async () => {
     const { s, host, said, calls, launched } = service();
     const e = await s.save('target');
@@ -177,20 +201,24 @@ describe('the save service', () => {
     expect(autos.map((e) => e.tick).sort((a, b) => a - b)).toEqual([18000, 27000, 36000, 45000, 54000]);
   });
 
-  it('F5 quicksaves and F9 quickloads in a game; out of a game F5 is left to the browser', async () => {
+  it('F5 quicksaves and Shift+F9 quickloads (never F9 or Ctrl+F9, the camera keys) in a game; out of a game F5 is left to the browser', async () => {
     const { s, host, launched } = service();
     const listeners: ((e: KeyboardEvent) => void)[] = [];
     const win = { addEventListener: (_t: string, l: (e: KeyboardEvent) => void) => listeners.push(l) } as unknown as Window;
     s.start(win);
-    const press = (key: string): { prevented: boolean } => {
-      const ev = { key, repeat: false, target: null, prevented: false, preventDefault() { this.prevented = true; } };
+    const press = (key: string, mods: { shiftKey?: boolean; ctrlKey?: boolean } = {}): { prevented: boolean } => {
+      const ev = { key, shiftKey: false, ctrlKey: false, metaKey: false, altKey: false, ...mods, repeat: false, target: null, prevented: false, preventDefault() { this.prevented = true; } };
       for (const l of listeners) l(ev as unknown as KeyboardEvent);
       return ev;
     };
     expect(press('F5').prevented).toBe(true);
     // the save runs async after the key; wait for it rather than a fixed 10 ms, which a loaded machine overruns
     await vi.waitFor(async () => expect((await (await s.library()).list()).map((e) => e.id)).toEqual(['2050-quicksave']), { timeout: 5000 });
-    expect(press('F9').prevented).toBe(true);
+    expect(press('F9').prevented).toBe(false);
+    expect(press('F9', { ctrlKey: true }).prevented).toBe(false);
+    expect(press('F9', { ctrlKey: true, shiftKey: true }).prevented).toBe(false);
+    expect(launched).toHaveLength(0);
+    expect(press('F9', { shiftKey: true }).prevented).toBe(true);
     await vi.waitFor(() => expect(launched).toHaveLength(1), { timeout: 5000 });
     host.gameStart = null;
     expect(press('F5').prevented).toBe(false);

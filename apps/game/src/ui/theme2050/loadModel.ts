@@ -16,7 +16,7 @@ export const STEP_TEXT: Readonly<Record<LoadStep, string>> = {
 };
 
 /** `download`: the match's files still on their way, in MB, while the art step waits for them. */
-export interface LoadState { step: LoadStep; fraction: number; text: string; download?: { done: number; total: number } }
+export interface LoadState { step: LoadStep; fraction: number; text: string; download?: { done: number; total: number; files?: { done: number; total: number } } }
 export const LOAD_START: LoadState = { step: 'rules', fraction: 0, text: STEP_TEXT.rules };
 
 /** The step a progress message names, or null for a message the screen does not know (it keeps its state). */
@@ -71,11 +71,15 @@ export function onMessage(s: LoadState, text: string): LoadState {
     const fraction = part > 0 && s.text.startsWith('Playing the opening') ? Math.max(s.fraction, part * STEP_END.start) : part * STEP_END.start;
     return { step: 'start', fraction: Math.min(fraction, STEP_END.start), text: `Playing the opening: ${clockOf(Number(opening[1]))} of ${clockOf(of)}` };
   }
+  // after the opening, the screen holds for the art of what it handed over (`App.holdForStartingArt`): its words take over from the opening's, so the count is seen to move
+  const forces = /^Loading your forces: (.+)$/.exec(text);
+  if (forces !== null) return { step: 'start', fraction: Math.max(s.fraction, STEP_END.start), text: `Loading your forces: ${forces[1]}` };
   // while the opening plays its words and bar stay; the art that finishes preparing meanwhile does not take them back
   if (s.text.startsWith('Playing the opening')) return s;
   const m = stepOfMessage(text);
   if (m === null) return s;
   const next = advance(s, m.step, m.part);
-  const mb = /^Loading art .* (\d+) of (\d+) MB$/.exec(text);
-  return mb === null || next.step !== 'art' ? next : { ...next, download: { done: Number(mb[1]), total: Number(mb[2]) } };
+  const mb = /^Loading art .* (\d+) of (\d+) MB(?: · (\d+) of (\d+) files)?$/.exec(text);
+  if (mb === null || next.step !== 'art') return next;
+  return { ...next, download: { done: Number(mb[1]), total: Number(mb[2]), ...(mb[3] === undefined ? {} : { files: { done: Number(mb[3]), total: Number(mb[4]) } }) } };
 }

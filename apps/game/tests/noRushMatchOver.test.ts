@@ -14,7 +14,7 @@ function host() {
     skirmishLive: true, skirmishPlayers: [], noRushTicks: 30 * 60 * 8, noRushSeen: false, lastOutcome: null as string | null, endShown: false, overShown: false, ownDefeat: null,
     book: null, altSkins: null, planBadge: null, holdSeen: null, skinAudioOnly: true,
     relation: () => 'enemies', hud: { say: (t: string) => said.push(t) }, endScreen: { show: quiet },
-    powerUi: { setNoRush: (t: string | null) => rows.push(t), setShortcuts: quiet, setPromotion: quiet, hidePromotion: quiet, setBadge: quiet, setDomination: quiet, setTimers: quiet },
+    powerUi: { setNoRush: (t: string | null) => rows.push(t), setShortcuts: quiet, setPromotion: quiet, hidePromotion: quiet, setBadge: quiet, setDomination: quiet, setObjectives: quiet, setTimers: quiet },
   });
   return { app, rows, said };
 }

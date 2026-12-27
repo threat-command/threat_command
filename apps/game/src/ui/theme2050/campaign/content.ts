@@ -122,8 +122,13 @@ export class CampaignWords {
     return c === null ? id : c.title !== '' ? c.title : c.text !== '' ? c.text : id;
   }
 
-  /** The result card's words. A win with a side picked reads that side's own card (`<words>.debrief.win.<side>`) first, then the shared one. */
-  debrief(doc: Pick<MissionDoc, 'words'>, result: 'win' | 'lose', side?: string | null): HelpCardText | null {
+  /**
+   * The result card's words. A win with a side picked reads that side's own card (`<words>.debrief.win.<side>`) first, then the shared one. A loss reads the card of a line
+   * said as it ended (`<words>.debrief.lose.<line>`), where there is one: the reason it was lost.
+   */
+  debrief(doc: Pick<MissionDoc, 'words'>, result: 'win' | 'lose', side?: string | null, lines: readonly string[] = []): HelpCardText | null {
+    const why = result === 'lose' ? lines.map((l) => this.card(`${doc.words}.debrief.lose.${l}`)).find((c) => c !== null) : null;
+    if (why !== undefined && why !== null) return why;
     const own = result === 'win' && side !== undefined && side !== null ? this.card(`${doc.words}.debrief.win.${side}`) : null;
     return own ?? this.card(`${doc.words}.debrief.${result}`);
   }

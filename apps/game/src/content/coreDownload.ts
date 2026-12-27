@@ -28,6 +28,8 @@ export const CORE_TIER_BYTES = 385_000_000;
 export const CORE_MAP_TEMPLATES: readonly string[] = ['u2050.SupplyDock', 'u2050.obj.MisfireCannon', 'u2050.obj.DroneTower', 'u2050.obj.WarFactory', 'u2050.obj.SolarTower'];
 /** Room left free beyond the files themselves before the download is started. */
 export const CORE_SPARE_BYTES = 200_000_000;
+/** A look through the store longer than this puts the download's line up before it knows the sizes. */
+export const SCAN_NOTICE_MS = 500;
 /** Written once every core file is stored: after it, missing core files are an update. */
 export const CORE_MARKER = 'content/core.json';
 /** Written once every file of the release is stored: after it, missing files are an update. */
@@ -191,36 +193,18 @@ export function releaseFiles(downloader: ContentDownloader, first: readonly Core
   return [...out].map(([hash, size]) => ({ hash, size }));
 }
 
-/** Bytes a second over the last ten seconds of samples of a running byte count; the line's measured speed. Pure. */
-export class RateMeter {
-  private samples: { at: number; bytes: number }[] = [];
-  sample(bytes: number, at: number): void {
-    this.samples.push({ at, bytes });
-    while (this.samples.length > 2 && at - (this.samples[1] as { at: number }).at >= 10_000) this.samples.shift();
-  }
-  /** Null until three seconds have been watched and something has arrived. */
-  rate(): number | null {
-    const a = this.samples[0];
-    const b = this.samples[this.samples.length - 1];
-    if (a === undefined || b === undefined || b.at - a.at < 3000 || b.bytes <= a.bytes) return null;
-    return (1000 * (b.bytes - a.bytes)) / (b.at - a.at);
-  }
-}
+export interface FileCount { done: number; total: number }
 
-export function timeLeftText(seconds: number | null): string {
-  if (seconds === null || !Number.isFinite(seconds)) return '';
-  if (seconds < 60) return `about ${Math.max(5, Math.ceil(seconds / 5) * 5)} s left`;
-  return `about ${Math.ceil(seconds / 60)} min left`;
-}
-
-export const mbText = (done: number, total: number): string => `${Math.floor(done / 1e6)} of ${Math.ceil(total / 1e6)} MB`;
+/** "608 of 616 MB · 812 of 830 files": on a slow line the MB stand still for a minute at a time, and the files that arrive meanwhile show the download is alive. */
+export const mbText = (done: number, total: number, files?: FileCount): string => `${Math.floor(done / 1e6)} of ${Math.ceil(total / 1e6)} MB${files === undefined ? '' : ` · ${files.done} of ${files.total} files`}`;
 
 export interface CoreState {
   /** `running`: files are missing and are being fetched (or waiting their turn). `full`: the store would not take a file. `off`: nothing to show (not started, all held, or not allowed). */
   status: 'off' | 'running' | 'full';
   done: number;
   total: number;
-  secondsLeft: number | null;
+  /** The same count in files. */
+  files?: FileCount;
   update: boolean;
   persisted: boolean;
   /** True when every file of the release is being fetched; false when there is no room for that. */
@@ -231,7 +215,7 @@ export interface CoreState {
   stalled?: boolean;
 }
 
-export const CORE_OFF: CoreState = { status: 'off', done: 0, total: 0, secondsLeft: null, update: false, persisted: false, whole: false };
+export const CORE_OFF: CoreState = { status: 'off', done: 0, total: 0, update: false, persisted: false, whole: false };
 
 export function coreWords(s: CoreState): string {
   if (s.stalled === true) return STALLED_WORDS;
@@ -247,7 +231,7 @@ export function coreLine(s: CoreState): { text: string; detail: string; note: st
   if (s.status === 'full') return { text: CORE_FULL_WORDS, detail: '', note: '' };
   return {
     text: coreWords(s),
-    detail: s.total === 0 ? '' : [mbText(s.done, s.total), timeLeftText(s.secondsLeft)].filter((x) => x !== '').join(' · '),
+    detail: s.total === 0 ? '' : mbText(s.done, s.total, s.files),
     note: s.persisted || s.stalled === true ? '' : CORE_NOT_PERSISTED,
   };
 }
@@ -320,11 +304,14 @@ export async function runCoreDownload(o: CoreRunOptions): Promise<'done' | 'skip
   const unique = (list: readonly CoreFile[]): CoreFile[] => [...new Map(list.map((f) => [f.hash, f])).values()];
   const core = unique(o.files);
   const everything = unique([...core, ...(o.rest ?? [])]);
-  const absent = new Set<string>();
-  for (const f of everything) if (!(await downloader.has(f.hash))) absent.add(f.hash);
   const sum = (list: readonly CoreFile[]): number => list.reduce((a, f) => a + f.size, 0);
   const lacking = (list: readonly CoreFile[]): CoreFile[] => list.filter((f) => absent.has(f.hash));
   const stored = async (path: string): Promise<boolean> => (await store.size(path).catch(() => null)) !== null;
+  // looking through the store takes a while on a slow machine: a first download then says it has begun, on the line that carries the way to stop it
+  const first = !(await stored(FULL_MARKER)) && !(await stored(CORE_MARKER));
+  let said = false;
+  const notice = first ? setTimeout(() => { said = true; feed.publish({ ...CORE_OFF, status: 'running', whole: true }); }, SCAN_NOTICE_MS) : undefined;
+  const absent = await downloader.lacking(everything.map((f) => f.hash));
   const write = async (path: string): Promise<void> => { try { if (!(await stored(path))) await store.write(path, new TextEncoder().encode(JSON.stringify({ version: downloader.index.version }))); } catch { /* the words only */ } };
   const mark = async (): Promise<void> => {
     if (lacking(core).length === 0) await write(CORE_MARKER);
@@ -404,13 +391,26 @@ export async function runCoreDownload(o: CoreRunOptions): Promise<'done' | 'skip
   let armyHashes = armyFiles();
   let seen = feed.version;
   let current = await plan();
-  if (current === null) return 'skipped';
-  if (current.queue.length === 0) { await mark(); return current.all.length >= everything.length ? 'done' : 'skipped'; }
+  clearTimeout(notice);
+  if (current === null || current.queue.length === 0) {
+    if (said) feed.publish(CORE_OFF);
+    if (current === null) return 'skipped';
+    await mark();
+    return current.all.length >= everything.length ? 'done' : 'skipped';
+  }
   const marked = await stored(current.whole ? FULL_MARKER : CORE_MARKER);
   // an update counts what changed; a first download counts the whole of what the player will have
   let total = 0;
   let done = 0;
-  const count = (): void => { total = sum(marked ? (current as NonNullable<typeof current>).queue : (current as NonNullable<typeof current>).all); done = total - sum((current as NonNullable<typeof current>).queue); };
+  const files: FileCount = { done: 0, total: 0 };
+  const count = (): void => {
+    const c = current as NonNullable<typeof current>;
+    const list = marked ? c.queue : c.all;
+    total = sum(list);
+    done = total - sum(c.queue);
+    files.total = list.length;
+    files.done = list.length - c.queue.length;
+  };
   count();
   let queue = [...current.queue];
   let failures = 0;
@@ -428,14 +428,11 @@ export async function runCoreDownload(o: CoreRunOptions): Promise<'done' | 'skip
     const at = queue.findIndex((x) => !armyHashes.has(x.hash));
     queue.splice(at < 0 ? queue.length : at, 0, f);
   };
-  const meter = new RateMeter();
   let over = false;
   const publish = (): void => {
     // a file still on its way when the run ends must not put the line back
     if (over || current === null) return;
-    meter.sample(downloader.stats.bytesFetched, now());
-    const rate = failures >= BACKOFF_AFTER ? null : meter.rate();
-    feed.publish({ status: 'running', done, total, secondsLeft: rate === null ? null : (total - done) / rate, update: marked, persisted, whole: current.whole, ...(current.first === undefined ? {} : { first: current.first }), ...(failures >= BACKOFF_AFTER ? { stalled: true } : {}) });
+    feed.publish({ status: 'running', done, total, files: { ...files }, update: marked, persisted, whole: current.whole, ...(current.first === undefined ? {} : { first: current.first }), ...(failures >= BACKOFF_AFTER ? { stalled: true } : {}) });
   };
   publish();
   // not awaited: Firefox asks the player, and the download must not wait for the answer
@@ -453,8 +450,7 @@ export async function runCoreDownload(o: CoreRunOptions): Promise<'done' | 'skip
         current = await plan();
         if (current === null) break;
         queue = current.queue.filter((f) => !live.has(f.hash));
-        total = sum(marked ? current.queue : current.all);
-        done = total - sum(current.queue);
+        count();
         publish();
       }
       if (queue.length === 0 && live.size === 0) break;
@@ -470,7 +466,7 @@ export async function runCoreDownload(o: CoreRunOptions): Promise<'done' | 'skip
           // during a match the line is out of sight: the ticker is enough
           .then(() => {
             failures = 0; retryAt = 0; absent.delete(f.hash);
-            if (current?.all.some((x) => x.hash === f.hash) === true) done += f.size;
+            if (current?.all.some((x) => x.hash === f.hash) === true) { done += f.size; files.done++; }
             if (!feed.playing) publish();
           }, (e: unknown) => {
             if (e === REFUSED) {

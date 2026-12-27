@@ -19,7 +19,7 @@ import type { ReportEnv } from './context';
 import type { ReporterApp, ReportFacts } from './facts';
 import { canvasPng, startCapture } from './domCapture';
 import type { ScreenCapture } from './domCapture';
-import { REPORT_APP, reportSettings } from './settings';
+import { REPORT_APP, REPORT_DISPLAY_NAME, reportSettings } from './settings';
 import type { ReportSettings } from './settings';
 
 /** The game's report tags, as the drop box's categories. The first is the default. */
@@ -118,6 +118,7 @@ export class GameReporter {
     this.outbox = deps.shared?.outbox ?? new Outbox(new IdbOutboxStore(undefined, `report-intake-outbox-${REPORT_APP}`));
     this.config = {
       app: REPORT_APP,
+      displayName: REPORT_DISPLAY_NAME,
       appVersion: b?.id ?? 'unknown',
       commit: b?.gitSha ?? 'unknown',
       categories: REPORT_CATEGORIES,

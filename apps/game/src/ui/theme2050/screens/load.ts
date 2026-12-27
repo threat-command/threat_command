@@ -12,7 +12,7 @@ import { LOAD_START, advance, onMessage } from '../loadModel';
 import type { LoadState, LoadStep } from '../loadModel';
 import { drawPreview, previewPixels, suppliesOf } from '../mapPreview';
 import { wordmark } from './mainMenu';
-import { CORE_OFF, coreWords, mbText, RateMeter, timeLeftText } from '../../../content/coreDownload';
+import { CORE_OFF, coreWords, mbText } from '../../../content/coreDownload';
 import type { CoreState } from '../../../content/coreDownload';
 import { pageIsStale } from '../../../boot/staleBuild';
 
@@ -59,14 +59,13 @@ export class LoadScreen {
   private readonly fill = h('i', { class: 'sh-load__fill' });
   private readonly step = h('span', { class: 'sh-load__step', role: 'status', 'aria-live': 'polite' });
   private readonly pct = h('span', { class: 'sh-load__pct' });
-  /** Shown only while the load waits on files: what is downloading, how much, how long. */
+  /** Shown only while the load waits on files: what is downloading and how much. */
   private readonly downloadText = h('span', {});
   private readonly downloadDetail = h('span', { class: 'sh-core__detail' });
   private readonly downloadNote = h('span', { class: 'sh-core__note', text: MORE_IN_PLAY });
   private readonly download = h('p', { class: 'sh-core sh-load__download', id: 'sh-load-download', hidden: true },
     this.downloadText, this.downloadDetail, this.downloadNote);
   private core: CoreState = CORE_OFF;
-  private meter = new RateMeter();
   private readonly bar = h('div', { class: 'sh-load__bar', role: 'progressbar', 'aria-label': 'Loading', 'aria-valuemin': '0', 'aria-valuemax': '100' }, this.fill);
   private redraw: (() => void) | null = null;
   private readonly updated = h('div', { class: 'sh-load__updated', role: 'alert', hidden: true },
@@ -94,7 +93,6 @@ export class LoadScreen {
   /** `title` is the map's name, or the mission's; `kind` is the small line over it: what is loading ("Skirmish", "Mission 3.3", "Finale"). */
   show(title: string, facts: string, slots: readonly SkirmishSlotSetup[], tip: string, kind = 'Skirmish', scripted: readonly ScriptedSide[] = []): void {
     this.state = LOAD_START;
-    this.meter = new RateMeter();
     this.kicker.textContent = `${kind} · 2050`;
     this.title.textContent = title;
     this.facts.textContent = facts;
@@ -169,8 +167,7 @@ export class LoadScreen {
   setCore(s: CoreState): void { this.core = s; this.paint(); }
 
   private move(next: LoadState): void {
-    if (next.fraction !== this.state.fraction || next.text !== this.state.text || next.download?.done !== this.state.download?.done) this.movedAt = Date.now();
-    if (next.download !== undefined && next.download !== this.state.download) this.meter.sample(next.download.done * 1e6, Date.now());
+    if (next.fraction !== this.state.fraction || next.text !== this.state.text || next.download?.done !== this.state.download?.done || next.download?.files?.done !== this.state.download?.files?.done) this.movedAt = Date.now();
     this.state = next;
     this.paint();
   }
@@ -185,11 +182,10 @@ export class LoadScreen {
     const d = this.state.download;
     this.download.hidden = d === undefined;
     if (d === undefined) return;
-    const rate = this.meter.rate();
     // the MB beside the headline are this match's; the background download's own total goes under them, named as such
     this.downloadText.textContent = MATCH_WORDS;
-    this.downloadNote.textContent = this.core.status !== 'running' ? MORE_IN_PLAY : `${coreWords(this.core)}: ${mbText(this.core.done, this.core.total)}. It carries on while you play.`;
-    this.downloadDetail.textContent = [`${d.done} of ${d.total} MB`, timeLeftText(rate === null ? null : ((d.total - d.done) * 1e6) / rate)].filter((x) => x !== '').join(' · ');
+    this.downloadNote.textContent = this.core.status !== 'running' ? MORE_IN_PLAY : `${coreWords(this.core)}: ${mbText(this.core.done, this.core.total, this.core.files)}. It carries on while you play.`;
+    this.downloadDetail.textContent = `${d.done} of ${d.total} MB${d.files === undefined ? '' : ` · ${d.files.done} of ${d.files.total} files`}`;
   }
 
   get progress(): LoadState { return this.state; }

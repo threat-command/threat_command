@@ -1,5 +1,5 @@
 // Mission 2.3 "Burned Out", headless on the page's start path (docs/plans/campaign-act2.md, "Acceptance for every mission unit"): a win (a scripted player packs the Hideout and settles it in the
-// far pocket), a loss (Hard, idle: the noose closes), the cost of the near pocket, the first minutes of an idle Easy game (S3) and the twist's timetable. On tests/slow-tests.txt by its glob.
+// far pocket), a loss (Hard, idle: the yard falls, the Hideout with it), the cost of the near pocket, the first minutes of an idle Easy game (S3) and the twist's timetable. On tests/slow-tests.txt by its glob.
 import { describe, expect, it } from 'vitest';
 import { lastMission } from './missionHost';
 import { MINUTE, finalOver, objectiveStates, owned, timerEnd } from './missionDriver';
@@ -22,13 +22,14 @@ describe('Burned Out headless', () => {
     expect(lastMission(run.messages)?.ended).toBe('win');
   }, 900_000);
 
-  it('loss: Hard, slot 1 idle: the squads break the yard, the noose closes with no Hideout in a pocket and the mission ends lost', async () => {
+  it('loss: Hard, slot 1 idle: the squads break the yard, and the mission ends lost when the Hideout falls', async () => {
     const run = await startBurned({ difficulty: 'hard' });
     const limit = 16 * MINUTE;
     for (let t = 0; t < limit && finalOver(run) === undefined; t++) run.host.stepOnce();
     process.stderr.write(`[burned-out loss] ended at tick ${run.world.tick}\n`);
     expect(finalOver(run)).toMatchObject({ over: true, winners: [2], cause: 'mission' });
-    expect(run.world.tick).toBeGreaterThanOrEqual(timerEnd(run, 'noose')!); // by the noose, not by the base falling first
+    expect(run.world.tick).toBeLessThan(timerEnd(run, 'noose')!); // by the lost Hideout, which nobody can rebuild, not by the noose
+    expect(owned(run, 1).filter((o) => o.template.id === 'u2050.Hideout' || o.template.id === 'u2050.Caravan')).toEqual([]);
     expect(timerEnd(run, 'noose')).toBe(30 + 840 * SEC);
     expect(objectiveStates(run)).toEqual({ leave: 'active', settle: 'failed' });
     expect(run.world.mission?.()?.ended).toBe('lose');
@@ -61,8 +62,10 @@ describe('Burned Out headless', () => {
   it('the near pocket costs: the same player settling at Marl Pit meets the sweep and the Hideout does not hold for the minute', async () => {
     const run = await startBurned({ difficulty: 'easy' });
     for (let t = 0; t < 6 * MINUTE && finalOver(run) === undefined; t++) { driveBurned(run, t, MARL); run.host.stepOnce(); }
-    expect(finalOver(run)).toBeUndefined();
-    expect(objectiveStates(run)['settle']).toBe('active');
+    // the Hideout is lost to the sweep, and nobody can build another: the mission ends there, not at the noose
+    expect(run.world.mission?.()?.ended).toBe('lose');
+    expect(objectiveStates(run)['settle']).toBe('failed');
     expect(hideoutIn(run, MARL)).toBe(false);
+    expect(run.world.tick).toBeLessThan(6 * MINUTE);
   }, 900_000);
 });

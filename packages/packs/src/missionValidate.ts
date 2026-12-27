@@ -407,6 +407,19 @@ function validateBody(v: unknown, ctx: MissionContext, side?: string): Validatio
     if (o['start'] !== 'hidden' && o['start'] !== 'active') err(`${at}.start`, `needs "hidden" or "active", got ${JSON.stringify(o['start'])}`);
   });
 
+  list('objectives').forEach((o, i) => {
+    if (!isObj(o) || o['choiceOf'] === undefined) return;
+    if (!list('objectives').some((p) => isObj(p) && p['id'] === o['choiceOf'] && p['kind'] === 'primary')) err(`$.objectives[${i}].choiceOf`, `${JSON.stringify(o['choiceOf'])} is not a primary objective`);
+  });
+
+  // ---- without (optional): neutral map objects left out
+  if (v['without'] !== undefined && !Array.isArray(v['without'])) err('$.without', 'needs a list');
+  else (v['without'] as unknown[] | undefined)?.forEach((w, i) => {
+    const at = isObj(w) && Array.isArray(w['at']) ? w['at'] : [];
+    if (!isObj(w) || !isStr(w['template']) || at.length !== 2 || !at.every(isNum)) err(`$.without[${i}]`, 'needs { template, at: [x, y] }');
+    else if (ctx.templates !== undefined && !ctx.templates.has(w['template'])) err(`$.without[${i}].template`, `unknown template "${w['template']}"`);
+  });
+
   // ---- triggers: collect the flags that are set first, so a flag read before it is set in file order still counts
   const flagsSet = new Set<string>();
   for (const t of list('triggers')) if (isObj(t) && Array.isArray(t['do'])) for (const a of t['do']) if (isObj(a) && a['type'] === 'setFlag' && isStr(a['name'])) flagsSet.add(a['name']);
@@ -442,6 +455,7 @@ function validateBody(v: unknown, ctx: MissionContext, side?: string): Validatio
         if (!isStr(c['template'])) err(`${at}.template`, 'needs a template');
         else if (ctx.templates !== undefined && !ctx.templates.has(c['template'])) err(`${at}.template`, `unknown template "${c['template']}"`);
       } else if (!isStr(c['team']) || !teams.has(c['team'])) err(`${at}.team`, `unknown team ${JSON.stringify(c['team'])}`);
+      if (c['packed'] !== undefined && (c['packed'] !== true || c['template'] === undefined)) err(`${at}.packed`, 'only true, and only with "template"');
       if (!isInt(c['count']) || (c['count'] as number) < 0) err(`${at}.count`, 'needs a whole number of 0 or more');
       if (c['forSeconds'] !== undefined) {
         if (!isNum(c['forSeconds']) || (c['forSeconds'] as number) <= 0) err(`${at}.forSeconds`, 'needs seconds above 0');

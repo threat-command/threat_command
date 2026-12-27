@@ -19,6 +19,8 @@ type Timer = { fn: () => void; ms: number };
 /** The App fields `requestSkin`, `loadSkins` and `endArtRetries` read, as the real App carries them. */
 type Host = {
   skinRequested: Set<string>;
+  skinLoading: Map<string, Promise<SkinTemplate | null>>;
+  fetchSkin: unknown;
   skinTemplates: Map<string, SkinTemplate>;
   altSkins: AltSkins;
   units: { setSkin(t: string, s: SkinTemplate): void; markNoSkin(t: string): void };
@@ -33,6 +35,7 @@ type Host = {
 };
 
 const requestSkin = (App.prototype as unknown as { requestSkin(this: Host, t: string): Promise<SkinTemplate | null> }).requestSkin;
+const fetchSkin = (App.prototype as unknown as { fetchSkin: unknown }).fetchSkin;
 const loadSkins = (App.prototype as unknown as { loadSkins(this: Host, templates: readonly string[], onEach?: (done: number, total: number) => void): Promise<void> }).loadSkins;
 const endArtRetries = (App.prototype as unknown as { endArtRetries?(this: Host): void }).endArtRetries;
 
@@ -68,6 +71,8 @@ function host(load: (id: string) => Promise<LoadedUnit>): Host & { setSkin: stri
   for (let i = 1; i <= 8; i++) alias[`x.T${i}`] = `unit-${i}`; // a match's load is more than one batch of four
   const h: Host & { setSkin: string[]; noSkin: string[] } = {
     skinRequested: new Set<string>(),
+    skinLoading: new Map(),
+    fetchSkin,
     skinTemplates: new Map<string, SkinTemplate>(),
     altSkins: { label: 'qa', alias, wreck: { 'x.Tank': 'unit-x-wreck' }, load },
     units: { setSkin: (t) => { setSkin.push(t); }, markNoSkin: (t) => { noSkin.push(t); } },

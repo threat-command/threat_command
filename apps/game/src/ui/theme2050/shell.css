@@ -145,6 +145,11 @@
     radial-gradient(42% 62% at 90% 70%, rgb(var(--sh-shade) / 0.82) 0%, rgb(var(--sh-shade) / 0.46) 55%, rgb(var(--sh-shade) / 0) 100%),
     linear-gradient(0deg, rgb(var(--sh-shade) / 0.78) 0%, rgb(var(--sh-shade) / 0) 24%);
 }
+.sh-notice {
+  position: absolute; left: 50%; top: calc(var(--sh-u) * 24); transform: translateX(-50%); z-index: 6; width: max-content; max-width: min(820px, calc(100vw - 32px)); padding: calc(var(--sh-u) * 10) calc(var(--sh-u) * 18);
+  border: 1px solid var(--ed-line-2); border-radius: var(--ed-radius); background: var(--ed-panel, #1a1b1e); color: var(--ed-ink); font: 500 max(13px, calc(var(--sh-u) * 16)) / 1.4 var(--ed-font); pointer-events: none; text-wrap: pretty;
+}
+.sh-notice[hidden] { display: none; }
 .sh-menu__col { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; }
 .sh-wm { display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 10); }
 .sh-wm__tile { width: calc(var(--sh-u) * 32); height: calc(var(--sh-u) * 32); flex: none; }
@@ -274,6 +279,8 @@
 .sh-credits__body { flex: 1 1 auto; overflow-y: auto; padding: calc(var(--sh-u) * 8) calc(var(--sh-u) * 32) calc(var(--sh-u) * 24); }
 .sh-credits__group { padding-top: calc(var(--sh-u) * 22); display: grid; gap: calc(var(--sh-u) * 6); }
 .sh-credits__group p { color: var(--ed-ink-2); }
+.sh-credits__group a { color: var(--ed-accent); text-decoration: underline; overflow-wrap: anywhere; }
+.sh-credits__group a:hover { color: var(--sh-accent-hi); }
 
 /* ── skirmish setup (view 4) ──────────────────────────────────────────────── */
 .sh-setup { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--ed-bg); }
@@ -299,7 +306,9 @@
 .sh-ftab[aria-checked="true"] { background: var(--ed-panel-3); color: var(--ed-ink); border-color: var(--faction); box-shadow: inset 0 0 0 1px var(--faction); }
 .sh-ftab .sh-face { width: calc(var(--sh-u) * 64); height: calc(var(--sh-u) * 46); border: 0; background: transparent; }
 .sh-ftab .sh-face--random .sh-emblem { width: calc(var(--sh-u) * 26); height: calc(var(--sh-u) * 26); }
-.sh-ftab__name { display: inline-flex; align-items: center; gap: calc(var(--sh-u) * 6); }
+/* a column is narrow at 1280 wide: a two-word name wraps, and each line must still fit inside the tile ("Directive" is the longest word) */
+.sh-ftab__name { max-width: 100%; text-align: center; line-height: 1.3; letter-spacing: 0.04em; }
+.sh-ftab__name .sh-lamp { display: inline-block; margin-right: calc(var(--sh-u) * 5); }
 /* Any is not a faction: one slim bar under the four, so the factions keep to one row and the panel keeps its height for what the faction brings */
 .sh-ftab[data-faction="random"] { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: calc(var(--sh-u) * 8); padding: calc(var(--sh-u) * 6) calc(var(--sh-u) * 8); }
 .sh-ftab[data-faction="random"] .sh-face { width: calc(var(--sh-u) * 20); height: calc(var(--sh-u) * 20); }

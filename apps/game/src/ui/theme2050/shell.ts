@@ -153,6 +153,9 @@ export const BACKDROP_FORM = (): GenerateForm => ({ ...defaultForm(2050, BIOME_2
 export class Shell2050 {
   state: ShellState = 'starting';
   readonly root: HTMLElement;
+  /** A line on the menu (a load that failed and ended there): the HUD's own notice is under the shell. */
+  private readonly notice = h('div', { class: 'sh-notice', role: 'alert', hidden: true });
+  private noticeTimer: ReturnType<typeof setTimeout> | null = null;
   readonly menu: MainMenu;
   readonly options: OptionsScreen;
   readonly credits: CreditsScreen;
@@ -310,7 +313,7 @@ export class Shell2050 {
       back: () => { this.briefing.hide(); void this.openCampaign(this.briefing.el.dataset['mission']); },
       manual: (topic) => this.openManual(topic, 'campaign'),
     });
-    this.root = h('div', { class: 'sh', id: 'shell-2050' }, this.tips.el, this.coach.el, this.challengePanel.el, this.missionPanel.el, this.offer.el, this.challenges.el, this.campaign.el, this.briefing.el, this.menu.el, this.options.el, this.options.keys.el, this.credits.el, this.load.el, this.score.el, this.escape.el, this.saves.el, this.manual.el, this.terms.el, this.downloads.el, this.replays?.list, this.replays?.controls);
+    this.root = h('div', { class: 'sh', id: 'shell-2050' }, this.tips.el, this.coach.el, this.challengePanel.el, this.missionPanel.el, this.offer.el, this.challenges.el, this.campaign.el, this.briefing.el, this.menu.el, this.options.el, this.options.keys.el, this.credits.el, this.load.el, this.score.el, this.escape.el, this.saves.el, this.manual.el, this.terms.el, this.downloads.el, this.replays?.list, this.replays?.controls, this.notice);
     // the menu's buttons exist from here, but `mount` is still waiting for the ruleset (seconds, a minute under load): nothing may be pressed before it sets the sides and shows the menu
     this.root.inert = true;
     let running = false;
@@ -434,6 +437,7 @@ export class Shell2050 {
     this.applyUiScale();
     // a 2050 save starts its game again through `launch` with the save's setup, slots and map (the replay is the save service's)
     this.app.saves.register('2050.skirmish', (save) => this.loadGame(save));
+    this.app.saves.onLoadFailed = (line) => this.takeLoadFailure(line);
     this.app.saves.onProgress = (tick, of, phase) => { if (this.state === 'loading') this.load.message(phase === 'checkpoint' ? 'Restoring the saved game' : `Replaying the saved game ${tick}/${of}`); };
     this.root.inert = false;
     this.toMenu();
@@ -872,8 +876,23 @@ export class Shell2050 {
   private paintShell(outcome?: Outcome): void {
     const html = document.documentElement;
     if (this.state === 'game') delete html.dataset.shell; else html.dataset.shell = this.state;
+    if (this.state !== 'menu') this.notice.hidden = true;
     paceCore(this.state);
     this.app.audio?.setScreen(this.state === 'replay' ? 'game' : this.state, outcome);
+  }
+
+  /** A failed load's words, shown here when no game is on screen (the HUD's line would lie under the menu or the load screen); false leaves them to the HUD. */
+  private takeLoadFailure(line: string): boolean {
+    if (this.state === 'game') return false;
+    this.showNotice(line);
+    return true;
+  }
+
+  private showNotice(line: string): void {
+    this.notice.textContent = line;
+    this.notice.hidden = false;
+    if (this.noticeTimer !== null) clearTimeout(this.noticeTimer);
+    this.noticeTimer = setTimeout(() => { this.notice.hidden = true; }, 15000);
   }
 
   toMenu(): void {

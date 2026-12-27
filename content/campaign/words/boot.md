@@ -96,4 +96,21 @@ The Core, the Fabricator and four Reactors stand, and the hamlet's load was carr
 kicker: Mission failed
 title: Grid fault
 topic: basics
-The grid ran short for longer than the limit, or the base was lost. Build Reactors before units, and watch the fault timer: it starts over the moment supply returns.
+The grid ran short for longer than the limit. Build Reactors before units, and watch the fault timer: it starts over the moment supply returns.
+
+## boot.debrief.lose.lost
+kicker: Mission failed
+title: Base lost
+topic: basics
+The Core and every other building that keeps you in the fight were destroyed. Build away from trouble, and keep a unit near the base.
+
+## boot.debrief.lose.noBuilder
+kicker: Mission failed
+title: Nothing left to build with
+topic: basics
+The Assembler was lost before a Core was standing, and only a Core can make another. Keep it out of the line of fire until the Core is up.
+
+## boot.say.noBuilder
+kicker: meridian
+title: MERIDIAN
+No Assembler and no Core. Nothing can be built. Boot cancelled.

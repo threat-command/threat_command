@@ -1,7 +1,7 @@
 {
   "schema": "gen.mission/0",
   "id": "burned-out",
-  "version": 1,
+  "version": 2,
   "number": "2.3",
   "act": 2,
   "words": "burned-out",
@@ -167,6 +167,14 @@
         { "type": "say", "line": "burned" },
         { "type": "end", "result": "lose" }
       ]
+    },
+    {
+      "id": "noHideout",
+      "when": [
+        { "type": "time", "atLeast": 1 },
+        { "type": "not", "of": { "type": "owns", "player": 1, "template": "u2050.Hideout", "packed": true, "count": 1 } }
+      ],
+      "do": [ { "type": "objective", "id": "settle", "state": "failed" }, { "type": "say", "line": "noHideout" }, { "type": "end", "result": "lose" } ]
     },
     {
       "id": "lost",

@@ -1,7 +1,7 @@
 {
   "schema": "gen.mission/0",
   "id": "lift",
-  "version": 2,
+  "version": 3,
   "number": "1.4",
   "act": 1,
   "words": "lift",
@@ -122,13 +122,15 @@
     { "id": "warnB", "when": [ {"type":"time","atLeast":570} ], "do": [ {"type":"camera","to":"shore"}, {"type":"say","line":"landingSoon"} ] },
     { "id": "landB", "when": [ {"type":"time","atLeast":600} ], "do": [ {"type":"spawnTeam","team":"landB","at":"shore"}, {"type":"orderTeam","team":"landB","order":"attackMove","to":"sheds"}, {"type":"say","line":"landing"} ] },
     { "id": "allIn", "when": [ {"type":"objective","id":"all","is":"active"}, {"type":"areaHas","area":"harbour","player":2,"count":15} ], "do": [ {"type":"objective","id":"all","state":"complete"}, {"type":"say","line":"allIn"} ] },
-    { "id": "wonEasy", "when": [ {"type":"timerDone","timer":"tierEasy"}, {"type":"areaHas","area":"harbour","player":2,"count":9} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"say","line":"won"}, {"type":"end","result":"win"} ] },
-    { "id": "wonNormal", "when": [ {"type":"timerDone","timer":"tierNormal"}, {"type":"areaHas","area":"harbour","player":2,"count":11} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"say","line":"won"}, {"type":"end","result":"win"} ] },
-    { "id": "wonHard", "when": [ {"type":"timerDone","timer":"tierHard"}, {"type":"areaHas","area":"harbour","player":2,"count":12} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"say","line":"won"}, {"type":"end","result":"win"} ] },
-    { "id": "shortEasy", "when": [ {"type":"timerDone","timer":"tierEasy"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":9}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
-    { "id": "shortNormal", "when": [ {"type":"timerDone","timer":"tierNormal"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":11}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
-    { "id": "shortHard", "when": [ {"type":"timerDone","timer":"tierHard"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":12}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
-    { "id": "escortLost", "when": [ {"type":"teamDestroyed","team":"escort"} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"escortLost"}, {"type":"end","result":"lose"} ] },
-    { "id": "lastShip", "when": [ {"type":"timerDone","timer":"last"} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"lastShip"}, {"type":"end","result":"lose"} ] }
+    { "id": "enoughEasy", "when": [ {"type":"timerDone","timer":"tierEasy"}, {"type":"areaHas","area":"harbour","player":2,"count":9} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"setFlag","name":"enough"} ] },
+    { "id": "enoughNormal", "when": [ {"type":"timerDone","timer":"tierNormal"}, {"type":"areaHas","area":"harbour","player":2,"count":11} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"setFlag","name":"enough"} ] },
+    { "id": "enoughHard", "when": [ {"type":"timerDone","timer":"tierHard"}, {"type":"areaHas","area":"harbour","player":2,"count":12} ], "do": [ {"type":"objective","id":"quota","state":"complete"}, {"type":"setFlag","name":"enough"} ] },
+    { "id": "holdBoats", "when": [ {"type":"flag","name":"enough"}, {"type":"owns","player":2,"template":"u2050.Dart","count":15}, {"type":"not","of":{"type":"objective","id":"all","is":"complete"}} ], "do": [ {"type":"say","line":"holdBoats"} ] },
+    { "id": "won", "when": [ {"type":"flag","name":"enough"}, {"type":"any","of":[ {"type":"objective","id":"all","is":"complete"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":15}}, {"type":"teamDestroyed","team":"escort"}, {"type":"timerDone","timer":"last"} ]} ], "do": [ {"type":"say","line":"won"}, {"type":"end","result":"win"} ] },
+    { "id": "shortEasy", "when": [ {"type":"not","of":{"type":"flag","name":"enough"}}, {"type":"timerDone","timer":"tierEasy"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":9}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
+    { "id": "shortNormal", "when": [ {"type":"not","of":{"type":"flag","name":"enough"}}, {"type":"timerDone","timer":"tierNormal"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":11}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
+    { "id": "shortHard", "when": [ {"type":"not","of":{"type":"flag","name":"enough"}}, {"type":"timerDone","timer":"tierHard"}, {"type":"not","of":{"type":"owns","player":2,"template":"u2050.Dart","count":12}} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"tooFew"}, {"type":"end","result":"lose"} ] },
+    { "id": "escortLost", "when": [ {"type":"not","of":{"type":"flag","name":"enough"}}, {"type":"teamDestroyed","team":"escort"} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"escortLost"}, {"type":"end","result":"lose"} ] },
+    { "id": "lastShip", "when": [ {"type":"not","of":{"type":"flag","name":"enough"}}, {"type":"timerDone","timer":"last"} ], "do": [ {"type":"objective","id":"quota","state":"failed"}, {"type":"say","line":"lastShip"}, {"type":"end","result":"lose"} ] }
   ]
 }

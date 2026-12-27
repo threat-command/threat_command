@@ -99,6 +99,8 @@ export class ContentTimeoutError extends Error {
   }
 }
 
+/** Store checks `lacking` has under way at once. */
+const HAS_AT_ONCE = 64;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -252,6 +254,26 @@ export class ContentDownloader {
     const size = (this.sizes ??= this.view.allHashes()).get(hash); // made once: the background asks about every file of the release
     const stored = await this.opts.store.size(blobPath(hash)).catch(() => null);
     return stored !== null && (size === undefined || stored === size);
+  }
+
+  /**
+   * Which of these files are not held, as `has` would say one by one. One listing answers for what was never stored and the rest are asked about together: a store call waits
+   * for the page's main thread, so thousands of them in turn take most of an hour on a page that draws slowly.
+   */
+  async lacking(hashes: Iterable<string>): Promise<Set<string>> {
+    const listed = new Set((await this.opts.store.list('content').catch(() => [])).map((e) => e.name));
+    const out = new Set<string>();
+    const ask: string[] = [];
+    for (const h of new Set(hashes)) {
+      if (this.memory.has(h)) continue;
+      if (listed.has(h)) ask.push(h); else out.add(h);
+    }
+    for (let i = 0; i < ask.length; i += HAS_AT_ONCE) {
+      const group = ask.slice(i, i + HAS_AT_ONCE);
+      const held = await Promise.all(group.map((h) => this.has(h)));
+      group.forEach((h, n) => { if (held[n] !== true) out.add(h); });
+    }
+    return out;
   }
 
   /** Writes a file the store refused earlier (it is held in memory meanwhile); true when the store has it or nothing was owed. */

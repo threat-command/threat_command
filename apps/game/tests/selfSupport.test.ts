@@ -106,7 +106,7 @@ describe('a download whose server cannot be reached', () => {
     Object.defineProperty(store, 'kind', { value: 'folder' });
     let fails = 4;
     const downloader = {
-      has: async () => false, ensureStored: async () => { if (fails-- > 0) throw new TypeError('Failed to fetch'); }, persist: async () => true,
+      has: async () => false, lacking: async (hashes: Iterable<string>) => new Set(hashes), ensureStored: async () => { if (fails-- > 0) throw new TypeError('Failed to fetch'); }, persist: async () => true,
       foregroundActive: () => false, stats: { bytesFetched: 0 }, backgroundSlots: 1, index: { version: 'v' },
     } as unknown as ContentDownloader;
     const feed = new CoreFeed();

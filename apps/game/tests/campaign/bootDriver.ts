@@ -1,6 +1,6 @@
 // The scripted player for mission 4.1 "Boot" (docs/plans/campaign-act4.md section 2). The autopilot cannot play this one (it works from a Core, and slot 1 starts with one Assembler), so
 // this driver gives every order, as a person would: the Assembler builds a Core, a Fabricator and the Reactors, one at a time, on the nearest spot the placement ghost shows green
-// (`checkPlacement`), away from the neutral Drone Tower on the hamlet's edge (range 180). A Reactor goes up whenever the grid is short, which is what the fault countdown asks for.
+// (`checkPlacement`). A Reactor goes up whenever the grid is short, which is what the fault countdown asks for.
 // The base grows at the hamlet beside the substation, or, for `site: 'hollow'`, after the Assembler has walked to the hollow.
 import { checkPlacement, hasStatus } from '@threat-command/sim';
 import type { Run } from './missionHost';
@@ -12,9 +12,6 @@ const ASSEMBLER = 'u2050.Assembler';
 const CORE = 'u2050.Core';
 const FABRICATOR = 'u2050.Fabricator';
 const REACTOR = 'u2050.Reactor';
-/** The map's neutral Drone Tower on the south edge of the hamlet: it fires on anything within its 180 range, so nothing is built within 260 of it. */
-const TOWER = { x: 1826.5, y: 1027.5 };
-const KEEP_OFF = 260;
 /** The least gap between a new building's centre and anything slot 1 owns, builder included. */
 const GAP = 95;
 const doc = missionDoc(ID);
@@ -34,7 +31,7 @@ export const standingOf = (run: Run, template: string): number => owned(run, 1).
 /** Whether the boot objective's list stands: a Core, a Fabricator and four Reactors. */
 export const booted = (run: Run): boolean => standingOf(run, CORE) >= 1 && standingOf(run, FABRICATOR) >= 1 && standingOf(run, REACTOR) >= 4;
 
-/** The nearest spot to `centre` the ghost shows green for `template`, at least `KEEP_OFF` from the Drone Tower, or null. `skip` passes over that many good spots first (a refused spot is not asked twice). */
+/** The nearest spot to `centre` the ghost shows green for `template`, or null. `skip` passes over that many good spots first (a refused spot is not asked twice). */
 export function spotFor(run: Run, builder: number, template: string, centre: { x: number; y: number }, skip: number): { x: number; y: number } | null {
   let left = skip;
   for (let i = 0; i < 40; i++) {
@@ -42,7 +39,6 @@ export function spotFor(run: Run, builder: number, template: string, centre: { x
     for (let j = 0; j < 16; j++) {
       const a = j * (Math.PI / 8) + i * 0.4;
       const p = { x: centre.x + Math.cos(a) * r, y: centre.y + Math.sin(a) * r };
-      if (Math.hypot(p.x - TOWER.x, p.y - TOWER.y) < KEEP_OFF) continue;
       // leave a lane round everything slot 1 owns, so the Assembler is never walled in by its own buildings
       if (owned(run, 1).some((o) => Math.hypot(p.x - o.pos.x, p.y - o.pos.y) < GAP)) continue;
       if (checkPlacement(run.world, 1, builder, template, p, 0) !== 'ok') continue;

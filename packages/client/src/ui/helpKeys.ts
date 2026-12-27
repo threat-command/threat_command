@@ -3,14 +3,14 @@
 // A `{{key:<action>}}` token names one of:
 //   a keymap action               `order.attackMove`, `game.pause`, `help.manual` ...: its chords, "Shift+A" (two chords: "← or A")
 //   a family of keymap actions    `camera.scroll` (the four scroll directions), `group.set`, `group.recall`, `group.add` (groups 1 to 9)
-//   a key outside the keymap      `menu` (Esc or F10, the 2050 HUD's), `save.quick` and `load.quick` (F5 and F9, the save service's)
+//   a key outside the keymap      `menu` (Esc or F10, the 2050 HUD's), `save.quick` and `load.quick` (F5 and Shift+F9, the save service's)
 // so a rebound key (K6) or the WASD option changes the help's words with no edit to a topic.
 import { chordLabel, isAction } from '../input/keymap';
 import type { Action, Chord, Keymap } from '../input/keymap';
 import type { KeyLabels } from './helpModel';
 
 /** Keys the keymap does not hold (fixed by the screen that answers them). */
-export const FIXED_KEYS: Readonly<Record<string, string>> = { menu: 'Esc or F10', 'save.quick': 'F5', 'load.quick': 'F9' };
+export const FIXED_KEYS: Readonly<Record<string, string>> = { menu: 'Esc or F10', 'save.quick': 'F5', 'load.quick': 'Shift+F9' };
 
 const DIRECTIONS = ['camera.up', 'camera.left', 'camera.down', 'camera.right'] as const;
 const ARROW_ORDER = ['arrowup', 'arrowleft', 'arrowdown', 'arrowright'] as const;

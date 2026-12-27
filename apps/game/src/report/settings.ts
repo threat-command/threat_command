@@ -14,6 +14,8 @@ export interface ReportSettings {
 
 /** The app name the drop box knows this game by. */
 export const REPORT_APP = 'threat_command';
+/** What the player is shown in its place (the report dialog's heading). */
+export const REPORT_DISPLAY_NAME = 'Threat Command';
 
 declare const __GEN_REPORT__: ReportSettings | null | undefined;
 

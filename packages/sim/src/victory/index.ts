@@ -6,7 +6,7 @@
 //     and the survivors are the winners;
 //   - a defeated player sees the whole map for good (`revealMapForPlayerPermanently`), its containers are emptied, every object it
 //     still owns is killed and its money is zeroed (`Player::killPlayer`).
-// Deviation, so sandboxes and unit-test worlds are not "won" on tick 1: only players that have owned a counting structure take part.
+// Deviation, so sandboxes and unit-test worlds are not "won" on tick 1: only players that have owned a finished counting structure take part.
 // A world needs at least two such players before anyone can be defeated or the game can end; a player who never had one cannot lose.
 // The checks run in tick step 6b, after delayed damage, so a structure killed in step 6 defeats its owner the same tick.
 
@@ -129,7 +129,8 @@ export function createVictoryService(world: VictoryWorld, rules: VictoryRules = 
       for (const o of objects) {
         if (!countsForVictory(o)) continue;
         has[o.owner] = true;
-        st.armed[o.owner] = true;
+        // a foundation keeps a participant standing, but does not make one: a player with no base yet (a mission's) does not fall with its first building site
+        if (!hasStatus(o.status, 'underConstruction')) st.armed[o.owner] = true;
       }
       if (decapitation) {
         for (const o of objects) {

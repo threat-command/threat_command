@@ -12,6 +12,7 @@ import type {
 } from '../contracts';
 import { buttonStatus, canMakeUnit, canResearch, canStartBuild, inRoster, powerTargetVerdict } from '../commands/availability';
 import { buttonFor } from '../commands/powers';
+import { packedAs } from '../combat/pack';
 import { enterCollideVerdict } from '../contain/enterCollide';
 import { canPurchaseScience } from '../player/science';
 import { pathfinderOf } from '../construction/queries';
@@ -64,6 +65,7 @@ export function createReadonlyView(world: World): ReadonlyWorldView {
   return {
     // Campaign: the mission's state as the director reads it; a world without a mission answers null and no members
     mission: () => (world.missionSpec === undefined || world.missionState === undefined ? null : missionViewOf(world.missionSpec, world.missionState, (id) => liveMembers({ get: (i) => asView(world.get(i)) }, [id]).length > 0)),
+    packedAs: (id: ObjectId) => { const o = world.get(id); return o === undefined ? null : packedAs(world, o)?.id ?? null; },
     teamMembers: (team: string) => (world.missionState === undefined ? [] : teamMembersOf(world.missionState, team)),
     get tick() { return world.tick; },
     seed: world.seed,

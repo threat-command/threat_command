@@ -22,7 +22,7 @@ Get 9 trucks to the harbour on Easy, 11 on Normal or 12 on Hard before the last 
 kicker: Optional
 title: Leave nobody behind
 topic: basics
-Bring all fifteen trucks to the harbour.
+Bring all fifteen trucks to the harbour. Once enough are in, the ship holds for the rest while all fifteen are still alive, until its hour.
 
 ## lift.timer.last
 kicker: Timer
@@ -99,6 +99,11 @@ Every truck is in. Nobody left on the road.
 kicker: halloran
 title: Commander Halloran
 Enough trucks are aboard and the ship is clear. Those frames at the relays, Varga, I want everything you have on them.
+
+## lift.say.holdBoats
+kicker: quill
+title: Lt. Dara Quill
+Enough are aboard to sail. All fifteen are still rolling, so the ship holds until its hour. Bring the rest in.
 
 ## lift.say.tooFew
 kicker: quill

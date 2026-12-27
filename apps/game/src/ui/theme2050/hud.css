@@ -261,8 +261,9 @@
 :root[data-game-theme="u2050"] .cb-tip-dl dt { font-weight: 650; font-size: max(10px, calc(var(--u) * 11)); font-stretch: var(--sh-stretch-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-ink-3); padding-top: 0.2em; }
 :root[data-game-theme="u2050"] .cb-tip-dl dd { margin: 0; color: var(--ed-ink); }
 :root[data-game-theme="u2050"] .cb-tip-why { margin-top: calc(var(--u) * 10); color: var(--ed-err); font-weight: 600; }
-/* while a tooltip shows, the bar rises over the Rank pill (z 4) that sits where the tooltip's last line falls, so "why it is refused" is never hidden; the promotion panel (z 6) stays on top */
-:root[data-game-theme="u2050"] .controlbar:has(> .cb-tip:not([hidden])) { z-index: 5; }
+/* while a tooltip shows, the bar rises over everything its tooltip can fall on: the Rank pill (z 4) where its last line sits, so "why it is refused" is never hidden, and the
+   promotion cards (z 6, promotionCards.css) that open above the bar */
+:root[data-game-theme="u2050"] .controlbar:has(> .cb-tip:not([hidden])) { z-index: 7; }
 /* a usable button's own line ("80 scrap each", "2 of 3 are near enough"): a note, not a refusal */
 :root[data-game-theme="u2050"] .cb-tip-why--note { color: var(--ed-ink-2); font-weight: 500; }
 

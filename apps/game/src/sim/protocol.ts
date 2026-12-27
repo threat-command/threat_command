@@ -386,6 +386,8 @@ export interface UiState {
   mesh?: import('@threat-command/client/ui/meshModel').MeshSelection;
   /** Ways to win (sim worker, `VictoryService.domination`): the running domination hold, present only while one runs. */
   domination?: DominationView;
+  /** Ways to win, a Domination match: the living objectives, and how many the local player's side owns; absent in every other mode and on a map with none. */
+  objectives?: { held: number; total: number };
   /** Campaign (sim worker, `World.mission()`): the objectives' states and how the mission ended; present only in a mission game. */
   mission?: MissionView;
   /** Campaign (sim worker, `missionTargets.ts`): the last buildings an open destroy-all objective needs, to mark on the ground and the radar; absent while there are many. */

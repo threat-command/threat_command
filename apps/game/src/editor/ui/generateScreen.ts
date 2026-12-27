@@ -5,6 +5,7 @@ import type { UiContext } from './context';
 import { button, h, segmented, slider, toggle } from './dom';
 import { icon } from './icons';
 import { layoutsFor } from '@threat-command/mapkit';
+import { BIOMES_2050, biome2050Of } from '../../ui/theme2050/maps';
 import { defaultForm, formFrom, generateError, parseSeed, PreviewRunner, randomSeed, settingsOf, sizeFits, symmetryChoices, withPlayers } from './generate';
 import type { GenerateForm, SymmetryChoice } from './generate';
 import { SIZES } from './library';
@@ -51,10 +52,12 @@ export class GenerateScreen {
 
   private set<K extends keyof GenerateForm>(key: K, value: GenerateForm[K]): void {
     const next = key === 'players' ? withPlayers(this.form, value as number) : { ...this.form, [key]: value };
+    // a new biome brings its own default amount of water (the arid one is drier), unless the player set another: as the skirmish setup does
+    if (key === 'biome' && this.form.waterAmount === defaultForm(0, this.form.biome).waterAmount) next.waterAmount = defaultForm(0, value as string).waterAmount;
     // a layout family that does not suit the new count or size goes back to Any
     if (next.layout !== undefined && next.layout !== 'auto' && !layoutsFor(next.players, next.size).includes(next.layout)) next.layout = 'auto';
     this.form = next;
-    if (key === 'players' || key === 'size' || key === 'wild' || key === 'water') this.build();
+    if (key === 'players' || key === 'size' || key === 'wild' || key === 'water' || key === 'biome') this.build();
     this.request();
   }
 
@@ -97,6 +100,7 @@ export class GenerateScreen {
     const players = segmented({ name: 'players', label: 'Players', value: f.players, options: [2, 3, 4, 5, 6, 7, 8].map((n) => ({ value: n, label: String(n) })), onChange: (v) => this.set('players', v) });
     const sym = segmented({ name: 'symmetry', label: 'Layout', value: symmetryChoices(f.players).some((c) => c.id === f.symmetry) ? f.symmetry : 'auto', grid: true,
       options: symmetryChoices(f.players).map((c) => ({ value: c.id, label: SYM_SHORT[c.id], title: c.label })), onChange: (v) => { this.set('symmetry', v); sym.set(v); } });
+    const biome = segmented({ name: 'biome', label: 'Biome', value: biome2050Of(f.biome), options: BIOMES_2050.map((id) => ({ value: id, label: sentenceCase(typeName(id)) })), onChange: (v) => this.set('biome', v) });
     const suited = layoutsFor(f.players, f.size);
     const layoutNow = f.layout !== undefined && suited.includes(f.layout as never) ? f.layout : 'auto';
     const FAMILY: Record<string, string> = { auto: 'Any', star: 'Star', ring: 'Ring road', fronts: 'Fronts', valley: 'Valley', corridors: 'Corridors', scatter: 'Scattered' };
@@ -125,7 +129,7 @@ export class GenerateScreen {
       labelled('Players', players.el),
       labelled('Size', sizeCards),
       labelled('Layout', family.el),
-      h('div', { class: 'ed-field' }, h('div', { class: 'ed-field__label', text: 'Biome' }), h('div', { class: 'ed-value', text: sentenceCase(typeName(f.biome)) }), h('p', { class: 'ed-hint', text: 'More biomes arrive with the 2050 world pack.' })),
+      labelled('Biome', biome.el),
       h('div', { class: 'ed-group' }, h('h3', { class: 'ed-eyebrow', text: 'Symmetry' }), f.wild ? h('p', { class: 'ed-note', text: 'Wild mode is on: the map has no symmetry.' }) : labelled('Mirroring', sym.el), wild.el),
       seg('resources', 'Resources', [{ value: 'low', label: 'Low' }, { value: 'standard', label: 'Standard' }, { value: 'high', label: 'High' }]),
       seg('water', 'Water', [{ value: 'none', label: 'None' }, { value: 'lakes', label: 'Lakes' }, { value: 'river', label: 'River' }, { value: 'mixed', label: 'River and lakes' }, { value: 'coast', label: 'Coast' }]),

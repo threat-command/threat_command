@@ -56,12 +56,12 @@ describe('switching URLs', () => {
 });
 
 describe('the mod app URL (docs/plans/mod-app.md 5.3)', () => {
-  it('is /mod.html?game=<id> and keeps only qa, qa-library and dev-data (literal cases)', () => {
-    expect(modsUrl('', '2050')).toBe('/mod.html?game=2050');
-    expect(modsUrl('?game=2050&qa=mods', '2050')).toBe('/mod.html?game=2050&qa=mods');
-    expect(modsUrl('?game=zh&dev-data=1&qa=mods', 'zh')).toBe('/mod.html?game=zh&qa=mods&dev-data=1');
-    expect(modsUrl('?qa-library=lib&dev-data=1&map=tournament-desert&mods=off&seed=4&game=2050', 'zh')).toBe('/mod.html?game=zh&qa-library=lib&dev-data=1');
-    expect(modsUrl('?game=2050&qa=a%20b', '2050')).toBe('/mod.html?game=2050&qa=a+b');
+  it('is a relative mod.html?game=<id> and keeps only qa, qa-library and dev-data (literal cases)', () => {
+    expect(modsUrl('', '2050')).toBe('mod.html?game=2050');
+    expect(modsUrl('?game=2050&qa=mods', '2050')).toBe('mod.html?game=2050&qa=mods');
+    expect(modsUrl('?game=zh&dev-data=1&qa=mods', 'zh')).toBe('mod.html?game=zh&qa=mods&dev-data=1');
+    expect(modsUrl('?qa-library=lib&dev-data=1&map=tournament-desert&mods=off&seed=4&game=2050', 'zh')).toBe('mod.html?game=zh&qa-library=lib&dev-data=1');
+    expect(modsUrl('?game=2050&qa=a%20b', '2050')).toBe('mod.html?game=2050&qa=a+b');
   });
   it('names one tab per game', () => {
     expect(modsTab('zh')).toBe('gen-mod-zh');

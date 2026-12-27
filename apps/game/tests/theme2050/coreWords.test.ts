@@ -10,7 +10,7 @@ import { installFakeDom } from './fakeDom';
 import type { FakeElement } from './fakeDom';
 
 const find = (e: FakeElement, id: string): FakeElement | undefined => (e.id === id || e.attrs.get('id') === id ? e : e.children.map((c) => find(c, id)).find((x) => x !== undefined));
-const RUNNING: CoreState = { status: 'running', done: 100e6, total: 628e6, secondsLeft: null, update: false, persisted: true, whole: false };
+const RUNNING: CoreState = { status: 'running', done: 100e6, total: 628e6, update: false, persisted: true, whole: false };
 
 describe('the core download on the screens', () => {
   const dom = installFakeDom();
@@ -25,6 +25,14 @@ describe('the core download on the screens', () => {
     expect(waiting).toMatchObject({ step: 'art', download: { done: 84, total: 212 } });
     expect(onMessage(waiting, 'Loading art 100/100').download).toBeUndefined();
     expect(onMessage(waiting, 'Starting...').download).toBeUndefined();
+  });
+
+  it('shows how many files of a load are in, beside the megabytes', () => {
+    const screen = new LoadScreen(() => new Set(), () => null, async () => false);
+    screen.show('Firebreak', '', [], '');
+    screen.message('Loading art 50/100 · 608 of 616 MB · 812 of 830 files');
+    const line = find(screen.el as unknown as FakeElement, 'sh-load-download') as FakeElement;
+    expect(line.textContent).toContain('608 of 616 MB · 812 of 830 files');
   });
 
   it('shows the line on the menu only while there is something to fetch', () => {
@@ -59,7 +67,7 @@ describe('the core download on the screens', () => {
     expect(idleLine({ total: 2.9e9, missing: 2.9e9 }).detail).toBe(''); // nothing here yet: the button already says the size
   });
 
-  it('shows the same on the load screen with the time left, and that more arrives in play', () => {
+  it('shows the same on the load screen with no time left, and that more arrives in play', () => {
     const screen = new LoadScreen(() => new Set(), () => null, async () => false);
     screen.setCore(RUNNING);
     screen.show('Firebreak', '', [], '');
@@ -69,7 +77,8 @@ describe('the core download on the screens', () => {
     for (let mb = 0; mb <= 50; mb += 10) { screen.message(`Loading art ${mb}/100 · ${mb} of 200 MB`); vi.advanceTimersByTime(1000); }
     expect(line.hidden).toBe(false);
     expect(line.textContent).toContain(MATCH_WORDS);
-    expect(line.textContent).toContain('50 of 200 MB · about 15 s left');
+    expect(line.textContent).toContain('50 of 200 MB');
+    expect(line.textContent).not.toContain('left');
     expect(line.textContent).toContain(`${CORE_WORDS}: 100 of 628 MB. It carries on while you play.`);
     screen.setCore(CORE_OFF); // the core is held: only this match's art is on its way
     expect(line.textContent).toContain(MATCH_WORDS);

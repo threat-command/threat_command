@@ -18,6 +18,7 @@ function hud(posted: FromSim[]) {
     sync(): void { for (const m of posted.splice(0)) { if (m.t === 'tick') tick = m.tick; else if (m.t === 'ui') ui = m.ui; } },
     get tick(): number { return tick; },
     row: (local = 1) => dominationLeft(tick, ui?.domination, local),
+    tally: () => ui?.objectives,
   };
 }
 
@@ -36,6 +37,12 @@ describe('the domination countdown, live (real 2050 world, one human and AIs, Do
     const step = (n: number): void => { for (let i = 0; i < n; i++) h.stepOnce(); screen.sync(); };
 
     step(5);
+    expect(screen.row()).toBeNull();
+    // how far along the person is shows from the start, not only once a side holds everything
+    expect(screen.tally()).toEqual({ held: 0, total: 2 });
+    give(objectives[0] as SimObject, 1);
+    step(2);
+    expect(screen.tally()).toEqual({ held: 1, total: 2 });
     expect(screen.row()).toBeNull();
     for (const o of objectives) give(o, 1);
     step(2);

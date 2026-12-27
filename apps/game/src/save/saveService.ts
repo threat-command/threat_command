@@ -1,6 +1,6 @@
 // Save and load for the page (docs/plans/save-load.md): makes a save from the running game (the worker's log and hashes, the viewer's state, a thumbnail), keeps it in the save
 // library, and loads one by starting its game again through the game's own launcher with the worker replaying the log. Autosave every 5 game-minutes (three slots), quicksave F5 and
-// quickload F9. The screens (the `.wnd` save/load popup, the 2050 screen, the plain dialog) call this; none of them knows the format. Nothing here is sent anywhere.
+// quickload Shift+F9 (F9 alone is 2050's camera view 4). The screens (the `.wnd` save/load popup, the 2050 screen, the plain dialog) call this; none of them knows the format. Nothing here is sent anywhere.
 import { SAVE_SCHEMA, SaveFormatError, defaultTitle, parseSave } from '@threat-command/client/save/format';
 import { packCheckpoint, unpackCheckpoint } from '@threat-command/client/save/pack';
 import { CHECKPOINT_FORMAT } from '@threat-command/sim';
@@ -39,6 +39,8 @@ export interface SaveHost {
   /** Draws a frame now, so the canvas holds the picture when it is read (a WebGL canvas reads blank outside a frame); a host that needs nothing leaves it out. */
   renderForThumbnail?(): void;
   say(text: string, ms?: number): void;
+  /** The label of the mod that changes the game the page starts now; null with none. Named in a load refused for different content. */
+  modOn?(): string | null;
 }
 
 /** Starts a saved game's game again (the restore plan is already on the App): resolves when the replay reached the save tick, throws with the reason it was refused. */
@@ -54,14 +56,24 @@ export class SaveRefusedError extends Error {
 const NOT_NOW = 'This game cannot be saved right now.';
 const OTHER_VERSION = 'This version of the game plays it differently, so it cannot be continued. Reload the page to update, or load another save.';
 
+/**
+ * The worker's refusal of a save whose content hash differs (sim/simHost.ts): mods switched or edited since the save, or a game update. The save keeps only the hash, so which
+ * of the two it was, and which mod it was made with, cannot be told; the mod that is on now (`modOn`; undefined: not known) can.
+ */
+function otherContent(modOn: string | null | undefined): string {
+  const now = modOn === undefined ? '' : modOn === null ? 'No mod is on now. ' : `The mod “${modOn}” is on now. `;
+  return `It was made with different mods or game content. ${now}In Options, Mod Units, set the mods back to how they were when you saved (on, off or changed), then load it again. If your mods are the same, the game has been updated since and this save cannot be continued.`;
+}
+
 /** What the player can do about a failed save, load or file, in plain words. */
-export function adviceFor(e: unknown): string {
+export function adviceFor(e: unknown, modOn?: string | null): string {
   const name = typeof e === 'object' && e !== null ? (e as { name?: unknown }).name : undefined;
   const text = message(e);
   if (e instanceof SaveRefusedError) {
     if (e.advice !== undefined) return e.advice;
     if (e.reason === 'map-identity') return 'Its map has changed since it was saved, so this version cannot open it. Start a new game on that map, or load another save.';
   }
+  if (text.includes('made with different game content')) return otherContent(modOn);
   if (name === 'QuotaExceededError') return 'Browser storage is full. Delete old saves or free some disk space, then try again.';
   if (name === 'NotAllowedError' || name === 'SecurityError') return 'The browser is blocking storage. Allow this page to store data (private windows often block it), then try again.';
   if (e instanceof SaveLibraryError) {
@@ -75,13 +87,15 @@ export function adviceFor(e: unknown): string {
     if (text.includes('newer build')) return 'It was made by a newer version of the game. Reload the page to update, then try again.';
     return 'The file is damaged or is not a Threat Command save. Use another save, or a copy you exported.';
   }
+  // offline, a load stops at the first file the browser does not hold ("Failed to fetch"): say that, so the player does not take the save for broken
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'You are offline, and this needs files from the game’s server. Reconnect, then try again.';
   return 'Try again. If it keeps happening, reload the page; Options keeps a log to send with a report.';
 }
 
 /** The line a player sees for a failure (`what` happened, then what to do); the raw detail goes to the log. */
-export function saveProblem(what: string, e: unknown): string {
+export function saveProblem(what: string, e: unknown, modOn?: string | null): string {
   console.warn(`[save] ${what}: ${message(e)}`);
-  return `${what}. ${adviceFor(e)}`;
+  return `${what}. ${adviceFor(e, modOn)}`;
 }
 
 const THUMB_W = 320;
@@ -160,6 +174,8 @@ export class SaveService {
   lastRefusalReason: SaveRefusalReason | null = null;
   /** The load screen's line while a replay runs ("Replaying 3:10 of 10:00"), or (`phase` `checkpoint`, save/load stage 2) while a checkpoint is restored. */
   onProgress: (tick: number, of: number, phase?: 'checkpoint' | 'replay') => void = () => undefined;
+  /** Called with the line of a load that failed, for a screen that covers the HUD (the 2050 menu), where `say` cannot be seen. */
+  onLoadFailed: (line: string) => boolean = () => false;
   /** Called after every write or delete, so an open list can refresh. */
   onChanged: () => void = () => undefined;
   autosaveEvery = AUTOSAVE_EVERY_TICKS;
@@ -347,8 +363,10 @@ export class SaveService {
     } catch (e) {
       this.lastRefusal = message(e);
       this.lastRefusalReason = e instanceof SaveRefusedError ? e.reason : 'other';
-      const line = saveProblem('The save could not be loaded', e);
-      h.say(running === null ? line : `${line} ${await this.backTo(running, autosaveFrom)}`, 10000);
+      const line = saveProblem('The save could not be loaded', e, h.modOn?.());
+      const told = running === null ? line : `${line} ${await this.backTo(running, autosaveFrom)}`;
+      // one box: the screen that shows it itself takes down the HUD's message (the failed start's own included)
+      if (this.onLoadFailed(told)) h.say('', 0); else h.say(told, 10000);
       return false;
     } finally {
       h.pendingRestore = null;
@@ -425,12 +443,13 @@ export class SaveService {
     try { return await fn(); } finally { this.busy = false; }
   }
 
-  /** The autosave timer and the F5 / F9 keys. Idempotent. */
+  /** The autosave timer and the F5 / Shift+F9 keys. Idempotent. */
   start(win: Window = window): void {
     if (this.timer !== null) return;
     this.timer = setInterval(() => { void this.autosaveTick(); }, 1000);
     win.addEventListener('keydown', (e) => {
-      if (e.key !== 'F5' && e.key !== 'F9') return;
+      // F9 and Ctrl+F9 are camera view 4 (`input/keymap.ts`): only Shift+F9 loads
+      if (e.key !== 'F5' && !isQuickloadKey(e)) return;
       const t = e.target as HTMLElement | null;
       if (t !== null && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       // F5 in a game never reloads the page; out of one it stays the browser's
@@ -441,6 +460,10 @@ export class SaveService {
     });
   }
 }
+
+/** Shift+F9 and nothing else: a camera key must never load a game. */
+export const isQuickloadKey = (e: Pick<KeyboardEvent, 'key' | 'shiftKey' | 'ctrlKey' | 'metaKey' | 'altKey'>): boolean =>
+  e.key === 'F9' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey;
 
 export function message(e: unknown): string {
   return e instanceof SaveFormatError || e instanceof Error ? e.message : String(e);

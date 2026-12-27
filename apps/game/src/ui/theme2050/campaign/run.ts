@@ -11,7 +11,7 @@ import type { Outcome } from '@threat-command/client/ui/endStats';
 import { markAreas, shownAreas, targetAreas } from './areas';
 import type { ShownArea } from './areas';
 import type { CampaignWords } from './content';
-import { DIFFICULTY_LABEL, alliesOf, clockOf, completionSeconds, objectiveChanges, objectiveRows, objectivesMarker, playerFaction, resultOf, sideName, statesOf, timerRows, timersMarker } from './model';
+import { DIFFICULTY_LABEL, alliesOf, clockOf, completionSeconds, objectiveChanges, objectiveRows, wonRows, objectivesMarker, playerFaction, resultOf, sideName, statesOf, timerRows, timersMarker } from './model';
 import type { MissionResult, TimerRow } from './model';
 import type { CommsLine, MissionPanelState, MissionPanelView, PanelObjective } from './panel';
 
@@ -218,11 +218,13 @@ export class MissionRun {
     const s = this.panelState();
     const won = o.result === 'won';
     const side = this.deps.side ?? null;
-    const debrief = this.deps.words.debrief(this.deps.doc, won ? 'win' : 'lose', side);
+    // the lines of the last step that said anything: a loss with its own reason has a card under the line its trigger says
+    const last = this.comms.filter((c) => c.tick === this.comms[0]?.tick).map((c) => c.key.slice(c.key.indexOf(':') + 1));
+    const debrief = this.deps.words.debrief(this.deps.doc, won ? 'win' : 'lose', side, last);
     const finale = won ? this.deps.finale ?? null : null;
     const allies = alliesOf(this.deps.doc);
     this.deps.view.result({
-      ...s, fresh: null, flash: null, timers: [], result: o.result, actComplete: finale, campaignComplete: won ? this.deps.campaignComplete ?? null : null,
+      ...s, ...(won ? { objectives: wonRows(this.deps.doc.objectives, s.objectives) } : {}), fresh: null, flash: null, timers: [], result: o.result, actComplete: finale, campaignComplete: won ? this.deps.campaignComplete ?? null : null,
       ...(side === null ? {} : { side: sideName(side) }), ...(allies.length === 0 ? {} : { allies }),
       kicker: debrief?.kicker || (won ? 'Mission complete' : 'Mission failed'),
       title: debrief?.title ?? (won ? 'Mission complete' : 'Mission failed'),

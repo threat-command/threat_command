@@ -39,7 +39,7 @@ describe('the committed missions', () => {
       const text = readFileSync(`${repo}content/campaign/words/${id}.md`, 'utf8');
       for (const m of text.matchAll(/^## (\S+\.say\.\S+)\nkicker: (\S+)$/gm)) { says++; expect(people.has(`person.${m[2]}`), `${m[1]} names ${m[2]}`).toBe(true); }
     }
-    expect(says).toBe(57); // 51, Landfall's last-building hint, Dark Harbour's, and The Ford's two later waves and two cannon warnings
+    expect(says).toBe(58); // 51, Landfall's last-building hint, Dark Harbour's, and The Ford's two later waves and two cannon warnings, and Lift's held boats
   });
 
   it('the words file has the cards every screen reads, and the people file the speakers', () => {

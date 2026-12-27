@@ -1,7 +1,7 @@
 {
   "schema": "gen.mission/0",
   "id": "boot",
-  "version": 1,
+  "version": 2,
   "number": "4.1",
   "act": 4,
   "words": "boot",
@@ -16,6 +16,7 @@
     },
     { "slot": 2, "kind": "ai", "faction": "kiln", "general": "standard", "start": 4, "team": 2, "level": { "easy": "easy", "normal": "normal", "hard": "hard" } }
   ],
+  "without": [ { "template": "u2050.obj.DroneTower", "at": [1826.5, 1027.5] } ],
   "areas": [
     { "id": "substation", "circle": [1975, 770, 150] },
     { "id": "hamlet", "circle": [1700, 740, 240] },
@@ -109,6 +110,15 @@
       "id": "won",
       "when": [ { "type": "timerDone", "timer": "carry" }, { "type": "objective", "id": "boot", "is": "complete" } ],
       "do": [ { "type": "say", "line": "won" }, { "type": "end", "result": "win" } ]
+    },
+    {
+      "id": "noBuilder",
+      "when": [
+        { "type": "time", "atLeast": 1 },
+        { "type": "not", "of": { "type": "owns", "player": 1, "template": "u2050.Assembler", "count": 1 } },
+        { "type": "not", "of": { "type": "owns", "player": 1, "template": "u2050.Core", "count": 1 } }
+      ],
+      "do": [ { "type": "say", "line": "noBuilder" }, { "type": "end", "result": "lose" } ]
     },
     {
       "id": "lost",

@@ -94,6 +94,7 @@ export function chordFromEvent(e: KeyEventLike): Chord | null {
 /** Keys the game answers before the keymap, wherever it is: the game menu, full screen and the issue reporter. */
 export function gameKeyReason(c: Chord): string | null {
   if (c.key === 'f10' && !c.ctrl && c.alt !== true) return 'F10 opens the game menu';
+  if (c.key === 'f9' && !c.ctrl && c.alt !== true && c.shift === true) return 'Shift+F9 loads the quicksave';
   if (c.key === 'enter' && c.alt === true && !c.ctrl) return 'Alt+Enter switches full screen';
   if (c.key === 'b' && c.ctrl && c.alt === true) return 'Ctrl+Alt+B sends an issue report';
   return null;

@@ -12,7 +12,8 @@ export interface StackLayer { overlay: OverlayV1; enabled: boolean }
 /** Bottom to top. The top layer is the active overlay. */
 export interface TuningStack { readonly layers: readonly StackLayer[] }
 
-export const VANILLA_LABEL = 'Vanilla Zero Hour';
+/** The empty stack, named for the game it is the stock of ("Vanilla 2050"). */
+export const vanillaLabel = (game: string): string => `Vanilla ${game}`;
 /** The HUD's short name for the empty stack (plan 9.5). */
 export const VANILLA_HUD = 'Vanilla';
 

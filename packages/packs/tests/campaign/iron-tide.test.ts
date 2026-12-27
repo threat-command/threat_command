@@ -10,9 +10,9 @@ const doc = (): MissionDoc => JSON.parse(readFileSync(new URL('../../../../conte
 describe('iron-tide (mission 3.2)', () => {
   it('pins its compiled hash on each difficulty', () => {
     const d = doc();
-    expect(compileMission(d, 'easy').hash).toBe(1210957446);
-    expect(compileMission(d, 'normal').hash).toBe(2439508920);
-    expect(compileMission(d, 'hard').hash).toBe(3220823381);
+    expect(compileMission(d, 'easy').hash).toBe(1645001009);
+    expect(compileMission(d, 'normal').hash).toBe(4090420563);
+    expect(compileMission(d, 'hard').hash).toBe(2029282782);
   });
 
   it('is Act 3, after Redcut, on Ironvale, with Kiln at start 1 and Argent at start 4', () => {

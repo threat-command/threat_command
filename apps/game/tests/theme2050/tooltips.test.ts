@@ -314,6 +314,11 @@ describe('every button of the 2050 game says what it does', () => {
     const { ScoreScreen } = await import('../../src/ui/theme2050/screens/score');
     const c = new CreditsScreen(() => {});
     expect(untipped(c.el as unknown as FakeElement)).toEqual([]);
+    const links: FakeElement[] = [];
+    const walk = (e: FakeElement): void => { if (e.tagName === 'a') links.push(e); e.children.forEach(walk); };
+    walk(c.el as unknown as FakeElement);
+    expect(links.map((a) => [a.textContent, a.attrs.get('href'), a.attrs.get('target'), a.attrs.get('rel')])).toEqual(
+      [['https://github.com/threat-command/threat_command', 'https://github.com/threat-command/threat_command', '_blank', 'noopener']]);
     const s = new ScoreScreen({ menu: () => {}, setup: () => {}, again: () => {}, watch: () => {}, replays: () => {}, saveReplay: async () => 'Calder Ford - Victory.tcreplay' });
     const sel = s.el as unknown as FakeElement;
     expect(controls(sel)).toBe(6);

@@ -126,14 +126,17 @@ describe('the build button starts the download', () => {
 });
 
 describe("the load screen's megabytes", () => {
-  it('reports the bytes of the files still on their way, and none when they are all stored', async () => {
+  it('reports the bytes and the count of the files still on their way, and none when they are all stored', async () => {
     const { src } = await source();
-    const seen: ({ done: number; total: number } | undefined)[] = [];
+    const seen: ({ done: number; total: number; files: { done: number; total: number } } | undefined)[] = [];
     await src.preloadUnits(['u2050.A'], (_f, w) => seen.push(w));
     const waiting = seen.filter((w) => w !== undefined);
     expect(waiting[0]?.done).toBe(0);
     expect(waiting[0]?.total).toBeGreaterThan(0);
     expect(waiting.length).toBeGreaterThan(1);
+    expect(waiting[0]?.files.done).toBe(0);
+    expect(waiting.at(-1)?.files.done).toBeGreaterThan(0);
+    expect(waiting.at(-1)?.files.total).toBe(waiting[0]?.files.total);
     expect(seen.at(-1)).toBeUndefined();
     const warm: unknown[] = [];
     await src.preloadUnits(['u2050.A'], (_f, w) => warm.push(w));

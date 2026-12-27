@@ -16,7 +16,7 @@ import type { OverlayClassification, OverlayIssue, OverlayV1 } from '@threat-com
 import type { SimEvent } from '@threat-command/sim';
 import { DEFAULT_SCOPE, changeCount, cloneIdFor, edit as editOverlay, isOwnClone, patchFor, rescope, reset as resetField } from '@threat-command/client/tuning/model';
 import type { EditOp, EditScope, EditTarget } from '@threat-command/client/tuning/model';
-import { StackController, VANILLA_LABEL, loadLastStack, loadPausePreference, saveLastStack, savePausePreference, stackLabel } from '@threat-command/client/tuning/presets';
+import { StackController, loadLastStack, loadPausePreference, saveLastStack, savePausePreference, stackLabel, vanillaLabel } from '@threat-command/client/tuning/presets';
 import type { KeyValueStore } from '@threat-command/client/tuning/presets';
 import { derivedOf, formatNumber, formatValue, groupFieldViews, provenanceOf } from '@threat-command/client/tuning/provenance';
 import type { ViewGroup } from '@threat-command/client/tuning/provenance';
@@ -84,6 +84,8 @@ const fieldKey = (g: ViewGroup<TuningFieldView>, v: TuningFieldView): string => 
 export class TuningPanel {
   readonly root: HTMLElement;
   private opened = false;
+  /** The game being tuned, as its values are called. */
+  private readonly game = activeContentSet().id === 'zh' ? 'Zero Hour' : activeContentSet().label;
   private readonly ctrl = new StackController({ pack: activeContentSet().layout.rules, schema: '^3' });
   private readonly store = safeStorage();
   private readonly env: StorageEnv;
@@ -210,10 +212,11 @@ export class TuningPanel {
 
   toggle(): void { if (this.opened) this.close(); else this.open(); }
 
-  /** The HUD's top bar wraps on narrow screens: the drawer starts below whatever height it has. */
+  /** The HUD's top bar wraps on narrow screens, and the match's music buttons hold the top right corner: the drawer starts below whichever reaches lower. */
   private placeBelowBar(): void {
-    const bar = this.root.parentElement?.querySelector('.bar');
-    if (bar) this.root.style.setProperty('--tn-top', `${Math.round(bar.getBoundingClientRect().bottom + 6)}px`);
+    const over = [this.root.parentElement?.querySelector('.bar'), document.querySelector('#music-player .mp-bar')];
+    const bottom = Math.max(0, ...over.map((e) => e?.getBoundingClientRect().bottom ?? 0));
+    this.root.style.setProperty('--tn-top', `${Math.round(bottom + 6)}px`);
   }
 
   /** The template id of the first selected object, or null; the app calls it when the selection changes. */
@@ -251,7 +254,7 @@ export class TuningPanel {
       if (this.pending !== null) this.inForce = this.pending;
       this.pending = null;
       this.status = this.inForce.length === 0
-        ? { text: `Vanilla Zero Hour is in the game (tick ${e.tick}).`, tone: 'good' }
+        ? { text: `${vanillaLabel(this.game)} is in the game (tick ${e.tick}).`, tone: 'good' }
         : { text: `Applied at tick ${e.tick}: ${e.live} live${e.newObjects > 0 ? `, ${e.newObjects} for new units` : ''}.`, tone: 'good' };
       this.hooks.stackLabel?.(stackLabel(this.inForce));
       this.renderHead();
@@ -598,10 +601,10 @@ export class TuningPanel {
 
   private renderHead(): void {
     const inGame = this.inForce;
-    this.inForceEl.replaceChildren('In game: ', h('b', { text: inGame.length === 0 ? VANILLA_LABEL : stackLabel(inGame) }));
+    this.inForceEl.replaceChildren('In game: ', h('b', { text: inGame.length === 0 ? vanillaLabel(this.game) : stackLabel(inGame) }));
     const layers = this.ctrl.stack.layers;
     const vanillaOn = layers.filter((l) => l.enabled).length === 0;
-    const chips: Node[] = [h('button', { type: 'button', class: `tn-chip tn-vanilla${vanillaOn ? ' on' : ''}`, id: 'tuning-vanilla', 'aria-pressed': String(vanillaOn), title: 'Back to stock Zero Hour values, at once', text: 'Vanilla', onclick: () => this.vanilla() })];
+    const chips: Node[] = [h('button', { type: 'button', class: `tn-chip tn-vanilla${vanillaOn ? ' on' : ''}`, id: 'tuning-vanilla', 'aria-pressed': String(vanillaOn), title: `Back to stock ${this.game} values, at once`, text: 'Vanilla', onclick: () => this.vanilla() })];
     layers.forEach((l, i) => {
       const top = i === layers.length - 1;
       const n = changeCount(l.overlay);
@@ -623,7 +626,7 @@ export class TuningPanel {
     for (const [id, o] of this.ctrl.library) if (!known.has(`dev:${id}`)) known.set(`lib:${id}`, o.label);
     this.presetSelect.replaceChildren(
       h('option', { value: '', text: 'Presets…' }),
-      h('option', { value: 'vanilla', text: VANILLA_LABEL }),
+      h('option', { value: 'vanilla', text: vanillaLabel(this.game) }),
       ...[...known].map(([value, label]) => h('option', { value, text: value.startsWith('dev:') ? `${label}  (preset folder)` : label })),
     );
     const active = this.ctrl.active;
@@ -781,7 +784,7 @@ export class TuningPanel {
     const out: Node[] = [tr];
     if (changed) {
       const steps = h('ol', { class: 'tn-steps', 'aria-label': `${f.label}: where the value comes from` });
-      steps.append(h('li', { class: 'tn-step base' }, h('span', { class: 'tn-step-who', text: p.origin.kind === 'clone' ? `copy of ${shortId(p.origin.from)}` : 'Zero Hour' }), h('span', { class: 'tn-step-what', text: p.start })));
+      steps.append(h('li', { class: 'tn-step base' }, h('span', { class: 'tn-step-who', text: p.origin.kind === 'clone' ? `copy of ${shortId(p.origin.from)}` : this.game }), h('span', { class: 'tn-step-what', text: p.start })));
       for (const s of p.steps) steps.append(h('li', { class: 'tn-step' }, h('span', { class: 'tn-step-who', text: s.label }), h('span', { class: 'tn-step-what', text: `${s.opText}${s.op === 'set' ? '' : ` → ${s.after}`}${s.rounded ? ' (rounded)' : ''}` })));
       // the other locomotors at the set took the same change from their own values
       for (const o of f.others) {
@@ -824,7 +827,7 @@ export class TuningPanel {
       text = this.ctrl.working.length === 0 ? 'Vanilla is not in the game yet.' : n === 0 ? 'No changes yet: edit a field below.' : `${n === 1 ? '1 change' : `${n} changes`} not in the game yet. Apply to send ${n === 1 ? 'it' : 'them'}.`;
       tone = n === 0 && this.ctrl.working.length > 0 ? 'quiet' : 'info';
     } else {
-      text = this.ctrl.working.length === 0 ? 'The game runs stock Zero Hour values.' : 'The game runs this stack.';
+      text = this.ctrl.working.length === 0 ? `The game runs stock ${this.game} values.` : 'The game runs this stack.';
       tone = 'quiet';
     }
     this.statusEl.textContent = text;

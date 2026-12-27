@@ -114,3 +114,14 @@ kicker: Mission failed
 title: The noose closed
 topic: basics
 The Hideout was caught on the road or the cell fell before it settled. Pack it early, scout both pockets with the Gnats and escort the Caravan, which is slow and unarmed. The air sweep goes for the nearer pocket the first time you pack. Fight through it, or turn for the farther one.
+
+## burned-out.debrief.lose.noHideout
+kicker: Mission failed
+title: The Hideout is gone
+topic: basics
+The Caravan that carries your Hideout, or the Hideout itself, was destroyed, and nobody can build another. Keep it behind your fighters on the road.
+
+## burned-out.say.noHideout
+kicker: haskett
+title: Old Haskett
+That was the Hideout. There's no building another out here, Juno. Nowhere left to set up. It's over.

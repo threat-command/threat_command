@@ -265,6 +265,12 @@ describe('the build-time settings', () => {
 });
 
 describe('what the game hands the shared reporter', () => {
+  it('heads the dialog with the game\'s name, and files under the same app id as before', () => {
+    const r = new GameReporter({ getApp: () => null, win: fakeWindow('MacIntel').win, settings: null });
+    expect(r.config.displayName).toBe('Threat Command');
+    expect(r.config.app).toBe('threat_command');
+  });
+
   it('capture pauses the sim on the reported tick, the context and commands.json describe that moment, and closing the dialog resumes it', async () => {
     const { host, client } = wire();
     await client.init(SETUP);

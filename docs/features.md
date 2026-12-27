@@ -40,14 +40,14 @@ The front door offers **2050** and **Zero Hour**. Press 1 or 2, or add `?game=20
 - Up to eight players, by map. Each computer player is Easiest, Easy, Medium or Hard; teams and colours are yours to set.
 - Maps: 11 built-in maps (2 to 6 players), **Generate** (2 to 8 players; size, layout, temperate or arid, water, roads, supply, seed), or **My maps** from the editor.
 - Starting cash $7,500 to $75,000; build queue size; superweapons none, one or unlimited.
-- Ways to win: Annihilation, Decapitation or Domination (needs a map with objectives).
+- Ways to win: Annihilation, Decapitation or Domination (needs a map with objectives; the screen shows how many of them your side holds, then the countdown once one side holds them all).
 - No rush: off, 1, 3, 5 or 10 minutes.
-- **Start at**: join a match already in progress (2 to 45 minutes in), optionally with a quiet opening.
+- **Start at**: join a match already in progress (2 to 45 minutes in), optionally with a quiet opening. The loading screen stays until your own units' art is in.
 
 ### In a match
 
 - Mouse: left click selects, right click orders (switchable in Options).
-- Keys: number keys select builders, army, aircraft, infantry, vehicles or gatherers until you set your own groups; Ctrl+A selects the army; F5 quicksaves, F9 quickloads; F6 to F9 go to camera views (with Ctrl, save one). The full list is in the Field Manual, and **Options → Keys** rebinds it.
+- Keys: number keys select builders, army, aircraft, infantry, vehicles or gatherers until you set your own groups; Ctrl+A selects the army; F5 quicksaves, Shift+F9 quickloads; F6 to F9 go to camera views (with Ctrl, save one). The full list is in the Field Manual, and **Options → Keys** rebinds it.
 - **Esc** menu: save, load, options, Field Manual, restart, surrender, exit.
 - Music player: top right.
 - Tuning panel: **T**.
@@ -59,7 +59,7 @@ Volumes; detail, resolution, brightness, interface size, adaptive quality; colou
 
 ### Map editor
 
-**Main menu → Map editor.** Start a new or generated map or open a built-in one. Shape height, paint textures, set passability, place objects, roads, bridges and water, set player starts and the computer player's routes. Undo and redo, live checks, test play. Maps can be exported and imported as `.tcmap` files and backed up as one file. Saved maps appear under **My maps** in the skirmish setup.
+**Main menu → Map editor.** Start a new or generated map or open a built-in one. The generator makes temperate or arid maps. Shape height, paint textures, set passability, place objects, roads, bridges and water, set player starts and the computer player's routes. Undo and redo, live checks, test play. Maps can be exported and imported as `.tcmap` files and backed up as one file. Saved maps appear under **My maps** in the skirmish setup.
 
 ## Zero Hour
 

@@ -1,4 +1,4 @@
-// The credits (WP-4F): who and what made the 2050 game, from docs/licensing.md's table of sources. Plain text; Escape or Back returns to the main menu.
+// The credits (WP-4F): who and what made the 2050 game, from docs/licensing.md's table of sources. Plain text but for the source code's address, a link; Escape or Back returns to the main menu.
 import { button, h } from '../dom';
 import { FACTION_KEYS, FACTION_LABEL, joinList } from '../factions';
 
@@ -18,6 +18,13 @@ export const CREDITS: readonly { head: string; lines: readonly string[] }[] = [
   { head: 'Not in this game', lines: ['No art, sound, map or data of Zero Hour. Zero Hour belongs to Electronic Arts.'] },
 ];
 
+/** One credit line; the source code's address in it is a link, opened in a new tab so the game stays. */
+function line(text: string): HTMLElement {
+  if (!text.endsWith(SOURCE_CODE_URL)) return h('p', { text });
+  return h('p', {}, text.slice(0, -SOURCE_CODE_URL.length),
+    h('a', { href: SOURCE_CODE_URL, target: '_blank', rel: 'noopener', title: 'Open the source code in a new tab', text: SOURCE_CODE_URL }));
+}
+
 export class CreditsScreen {
   readonly el: HTMLElement;
 
@@ -26,7 +33,7 @@ export class CreditsScreen {
     this.el = h('section', { class: 'sh-sheet sh-credits', id: 'sh-credits', hidden: true, role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sh-credits-title' },
       h('div', { class: 'sh-sheet__panel sh-sheet__panel--narrow' },
         h('header', { class: 'sh-sheet__head' }, h('div', { class: 'sh-kicker', text: 'Threat Command 2050' }), h('h1', { class: 'sh-title', id: 'sh-credits-title', text: 'Credits' })),
-        h('div', { class: 'sh-credits__body' }, ...CREDITS.map((c) => h('section', { class: 'sh-credits__group' }, h('h2', { class: 'sh-section-title', text: c.head }), ...c.lines.map((l) => h('p', { text: l }))))),
+        h('div', { class: 'sh-credits__body' }, ...CREDITS.map((c) => h('section', { class: 'sh-credits__group' }, h('h2', { class: 'sh-section-title', text: c.head }), ...c.lines.map(line)))),
         h('footer', { class: 'sh-sheet__foot' }, h('span', { class: 'sh-grow' }), back)));
     this.el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onBack(); } });
   }

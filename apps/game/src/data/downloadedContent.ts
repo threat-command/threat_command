@@ -75,9 +75,9 @@ export class DownloadedContentSource extends PackContentSource {
   /**
    * The load screen's fetch: every group these units need, at the "needed" priority (ahead of the background stream), and `onProgress` with the share of the bytes whose group has
    * arrived. A group that fails is skipped (the unit keeps its stand-in) and counts as done, so the screen never waits on it. While files that were not stored are on their way,
-   * `waiting` says how many of their bytes are in, file by file (the screen's "MB of MB" line).
+   * `waiting` says how many of their bytes are in, file by file (the screen's "MB of MB" line), and how many of the files.
    */
-  async preloadUnits(ids: readonly string[], onProgress: (fraction: number, waiting?: { done: number; total: number }) => void): Promise<void> {
+  async preloadUnits(ids: readonly string[], onProgress: (fraction: number, waiting?: { done: number; total: number; files: { done: number; total: number } }) => void): Promise<void> {
     const groups = new Map<string, number>();
     for (const id of ids) { const g = this.groupInfo(id); if (g !== null) groups.set(g.group, g.bytes); }
     const total = [...groups.values()].reduce((a, b) => a + b, 0);
@@ -87,9 +87,10 @@ export class DownloadedContentSource extends PackContentSource {
     const missing = new Map<string, number>();
     for (const [hash, size] of this.downloader.view.hashesOf([...groups.keys()])) if (!(await this.downloader.has(hash))) missing.set(hash, size);
     const need = [...missing.values()].reduce((a, b) => a + b, 0);
+    const count = missing.size;
     let got = 0;
     let fraction = 0;
-    const report = (): void => onProgress(fraction, got < need ? { done: got, total: need } : undefined);
+    const report = (): void => onProgress(fraction, got < need ? { done: got, total: need, files: { done: count - missing.size, total: count } } : undefined);
     const arrived = (hash: string): void => { const size = missing.get(hash); if (size !== undefined) { missing.delete(hash); got += size; report(); } };
     if (need > 0) report();
     await Promise.all([...groups].map(async ([group, bytes]) => {

@@ -39,6 +39,10 @@ describe('Lift headless', () => {
     expect(run.world.tick).toBeLessThan(limit);
     expect(harbourCount(run)).toBeGreaterThanOrEqual(9);
     expect(objectiveStates(run)['quota']).toBe('complete');
+    // 2ftp6wqy2p7h: with all 15 alive the ship holds past the quota, so the bonus can be had
+    expect(alive(run)).toBe(15);
+    expect(harbourCount(run)).toBe(15);
+    expect(objectiveStates(run)['all']).toBe('complete');
     expect(run.world.mission?.()?.ended).toBe('win');
     expect(lastMission(run.messages)?.ended).toBe('win');
     // the machines woke: their frames left the relay cluster for the headland causeway

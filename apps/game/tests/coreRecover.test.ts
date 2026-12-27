@@ -109,14 +109,14 @@ describe('the start of the background download', () => {
     const write = store.write.bind(store);
     store.write = async (p, b) => { await new Promise((r) => setTimeout(r, 50)); await write(p, b); };
     opened.mockResolvedValue({ downloader, store });
-    const asked = vi.spyOn(downloader, 'has'); // a run asks about every file once as it begins
+    const asked = vi.spyOn(downloader, 'lacking'); // a run asks what is missing once, as it begins
     const { startCoreDownload, coreFeed } = await fresh();
     const started = startCoreDownload(rulesPack());
     await vi.waitFor(() => expect(gc).toHaveBeenCalled(), { timeout: 10_000 });
     coreFeed.want(['x']);
-    await vi.waitFor(() => expect(asked).toHaveBeenCalledTimes(NAMES.length)); // the pick's run is under way
+    await vi.waitFor(() => expect(asked).toHaveBeenCalledTimes(1)); // the pick's run is under way
     removed();
     await started;
-    expect(asked).toHaveBeenCalledTimes(NAMES.length);
+    expect(asked).toHaveBeenCalledTimes(1);
   }, 30_000);
 });

@@ -39,6 +39,7 @@ Optional fields (Act 1; every one is absent when unused, and a mission that uses
 |---|---|
 | `timers` | `{ id, shown }[]`. A shown timer's label is the words key `<words>.timer.<id>`. |
 | `objects` | `{ team, owner, template, at: [x, y], yaw? }[]`: single objects placed at the start and recorded under `team`. `owner` may be `0` (neutral: a prop or capturable; the spacing check ignores it). `later: true` (optional) holds the object back: it is not placed at the start but by a `placeObjects` for its `team` (a team may mix start and later objects). A mission with no `later` object compiles and plays as before. |
+| `without` | (optional) `{ template, at: [x, y] }[]`: neutral objects of the map this mission leaves out (4.1 drops the Drone Tower over the ground beside its start). Absent when unused. |
 | `after` | Mission ids that must be won first. The board reads it; it is not compiled, so it never reaches the sim or the hash. |
 
 A `Scaled` number is either a number or `{ "easy": n, "normal": n, "hard": n }`.
@@ -63,7 +64,8 @@ For a finale where the person picks their faction. `sides?: string[]` (two or mo
 - `areas`: `{ id, circle: [x, y, r], shown?: true, name?: string }` in map units. `name` (shown areas only; client only) is written over the ring (and over a map structure's badge, where one stands there), and its first word on the radar. `shown` draws the area as a ring on the ground (client only; never compiled, so it never reaches the sim or the hash).
 - `units`: groups placed at the start (setup, not commands): `{ team, owner, at: <area id>, units: [{ template, count: Scaled }] }`.
 - `teams`: groups a trigger spawns later: `{ id, owner, units: [...] }`.
-- `objectives`: `{ id, kind: "primary" | "optional", start: "hidden" | "active", tally? }`. `tally` names a flag some action sets; the objective panel then counts towards it ("2 of 4"), from the `atLeast` of `teamDestroyed` conditions in the first trigger of this difficulty that sets the flag.
+- Result cards: `<words>.debrief.win` and `<words>.debrief.lose`; `<words>.debrief.lose.<line>` (optional) is read instead when that line was said as the mission was lost, to give the reason.
+- `objectives`: `{ id, kind: "primary" | "optional", start: "hidden" | "active", tally?, choiceOf? }`. `choiceOf` names the primary objective this one is one way to complete (3.2's crossings): a won mission's result card leaves out the ways not taken, and lists no primary as still to do. `tally` names a flag some action sets; the objective panel then counts towards it ("2 of 4"), from the `atLeast` of `teamDestroyed` conditions in the first trigger of this difficulty that sets the flag.
 
 ### Triggers
 
@@ -72,7 +74,7 @@ For a finale where the person picks their faction. `sides?: string[]` (two or mo
 | Condition | Holds when |
 |---|---|
 | `time { atLeast }` | game seconds reached |
-| `owns { player, template \| team, count, forSeconds?, timer? }` | exactly one of `template` and `team`: the player has at least `count` live, finished objects of the template, or of the team's recorded members. `forSeconds` and `timer` hold as for `areaHas` (top level of `when` only) |
+| `owns { player, template \| team, count, packed?, forSeconds?, timer? }` | exactly one of `template` and `team`: the player has at least `count` live, finished objects of the template, or of the team's recorded members. `packed: true` (with `template`) also counts an object packed up from that template, which unpacks into it again (a Hideout on the road as a Caravan). `forSeconds` and `timer` hold as for `areaHas` (top level of `when` only) |
 | `atLeast { count, of }` | at least `count` (1 to the list's length) of the inner conditions hold. Pure; no timed condition inside |
 | `teamDestroyed { team, left? }` | the team had members and none is alive, or, with `left`, at most that many are |
 | `playerDefeated { player }` | the victory service has defeated the player |

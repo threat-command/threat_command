@@ -23,7 +23,7 @@ import { silenceReason } from '@threat-command/client/ui/silenceModel';
 import type { MissionDirector, VictoryCause, WorldCheckpoint } from '@threat-command/sim';
 import type { MissionStart } from '@threat-command/packs/sim';
 // Campaign: the director's entry points. A relative import until the sim's index exports them (WU A); the same module either way.
-import { createMissionDirector, placeMission } from '@threat-command/sim';
+import { createMissionDirector, objectiveHolders, placeMission } from '@threat-command/sim';
 import { simLevel } from './inProgress';
 import { supplyFactsOf } from './supplyFacts';
 import { sideTaps, tapFactsOf, type SideTaps } from './tapFacts';
@@ -1084,6 +1084,7 @@ export class SimHost {
       ...this.signatureSelection(world, ids),
       ...this.claimSelection(world, ids),
       ...this.dominationFact(world),
+      ...this.objectiveTally(world),
       ...this.missionFact(world),
     };
   }
@@ -1093,6 +1094,14 @@ export class SimHost {
     const m = world.mission?.() ?? null;
     const targets = m === null || this.missionStart === null ? [] : missionTargets(this.missionStart.mission, world);
     return m === null ? {} : { ...(targets.length === 0 ? {} : { missionTargets: targets }), mission: { id: m.id, objectives: m.objectives.map((o) => ({ id: o.id, state: o.state, ...(o.tally === undefined ? {} : { tally: { done: o.tally.done, need: o.tally.need } }) })), ended: m.ended, ...(m.timers === undefined ? {} : { timers: m.timers.map((t) => ({ id: t.id, end: t.end })) }) } };
+  }
+
+  /** Ways to win, Domination: how far along the person's side is, said from the start and not only once a side holds everything. */
+  private objectiveTally(world: World): Pick<UiState, 'objectives'> {
+    if (this.playback !== null || world.victoryMode !== 'domination') return {};
+    const owners = objectiveHolders(world).map((h) => h.owner);
+    const held = owners.filter((p) => p === LOCAL_PLAYER || (p > 0 && world.relationship(LOCAL_PLAYER, p) === 'allies')).length;
+    return owners.length === 0 ? {} : { objectives: { held, total: owners.length } };
   }
 
   /** Ways to win: the running domination hold (`VictoryService.domination`), present only while one runs, so a game without one sends the same `ui` as before. */

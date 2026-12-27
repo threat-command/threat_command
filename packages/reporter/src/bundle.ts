@@ -42,7 +42,6 @@ export interface Bundle { zip: Uint8Array; manifest: ReportManifest; files: stri
 export function buildBundle(input: BundleInput): Bundle {
   const { config, submission: s } = input;
   const now = input.now ?? new Date();
-  if (s.kind === 'bug' && !s.screenshot) throw new BundleError('A bug report needs a screenshot.');
   const email = s.email.trim();
   if (email && !isPlausibleEmail(email)) throw new BundleError('That email address does not look right.');
   const manifest: ReportManifest = {

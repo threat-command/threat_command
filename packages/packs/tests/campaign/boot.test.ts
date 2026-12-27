@@ -10,9 +10,9 @@ const doc = (): MissionDoc => JSON.parse(readFileSync(new URL('../../../../conte
 describe('boot (mission 4.1)', () => {
   it('pins its compiled hash on each difficulty', () => {
     const d = doc();
-    expect(compileMission(d, 'easy').hash).toBe(2048728423);
-    expect(compileMission(d, 'normal').hash).toBe(2442813157);
-    expect(compileMission(d, 'hard').hash).toBe(3326136701);
+    expect(compileMission(d, 'easy').hash).toBe(3496566755);
+    expect(compileMission(d, 'normal').hash).toBe(3411816089);
+    expect(compileMission(d, 'hard').hash).toBe(2181518961);
   });
 
   it('is Act 4, on Hollowmere, after Deep Bore: a bare start with one Assembler and a placed Reactor, the Writ denied, and no script player', () => {

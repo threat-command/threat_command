@@ -286,6 +286,20 @@ describe('the domination row of the timer list', () => {
     expect(list(ui).hidden).toBe(true);
   });
 
+  it('before anyone holds everything it says how many the person holds, and a running hold takes the row', () => {
+    const ui = make();
+    ui.setObjectives({ held: 3, total: 8 });
+    expect(list(ui).hidden).toBe(false);
+    expect((list(ui).all('pw-timer')[0] as FakeElement).getAttribute('aria-label')).toBe('Objectives held: 3 of 8');
+    ui.setDomination({ text: '2:41', ours: false, progress: 0.1 });
+    expect(list(ui).all('pw-timer').length).toBe(1);
+    expect((list(ui).all('pw-timer')[0] as FakeElement).textContent).toBe(`${dominationLabel(false)}2:41`);
+    ui.setDomination(null);
+    expect((list(ui).all('pw-timer')[0] as FakeElement).textContent).toContain('3 of 8');
+    ui.reset();
+    expect(list(ui).all('pw-timer')).toEqual([]);
+  });
+
   it('a new game starts without it', () => {
     const ui = make();
     ui.setDomination({ text: '1:00', ours: true, progress: 0.5 });

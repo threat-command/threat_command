@@ -10,9 +10,9 @@ const doc = JSON.parse(readFileSync(fileURLToPath(new URL('../../../../content/c
 
 describe('Burned Out compiled', () => {
   it('pins the compiled hash on each difficulty', () => {
-    expect(compileMission(doc, 'easy').hash).toBe(1342494887);
-    expect(compileMission(doc, 'normal').hash).toBe(1554591513);
-    expect(compileMission(doc, 'hard').hash).toBe(2966010315);
+    expect(compileMission(doc, 'easy').hash).toBe(3376596926);
+    expect(compileMission(doc, 'normal').hash).toBe(3021960916);
+    expect(compileMission(doc, 'hard').hash).toBe(19001020);
     expect(compileMission(doc).hash).toBe(compileMission(doc, 'easy').hash); // Easy is the default
   });
 

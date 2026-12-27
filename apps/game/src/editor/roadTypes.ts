@@ -2,7 +2,10 @@
 import type { MapPaletteV0, RoadTypesV0 } from '@threat-command/packs';
 
 /** The palette the editor works with: the fixture palette's identity, supply docks and analysis host, with the 2050 content's props (so trees, rocks, houses and cars can be placed and scattered). */
-export function withWorldProps(base: MapPaletteV0, world: MapPaletteV0): MapPaletteV0 { return { ...base, props: world.props }; }
+export function withWorldProps(base: MapPaletteV0, world: MapPaletteV0): MapPaletteV0 {
+  // the world's biomes come with its props (the arid one); the base's stay first, the editor's default
+  return { ...base, props: world.props, biomes: [...new Set([...base.biomes, ...world.biomes])] };
+}
 
 /** A map drawn with the world's supply and tech templates (the committed 2050 core maps) is opened under the editor's own, which its check, its palette and its test game know; playing
  *  it swaps them back, as for a generated map. Without this an opened core map "places no supply site" and cannot be test-played. Changes the folder's objects in place. */

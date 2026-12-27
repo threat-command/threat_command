@@ -68,7 +68,7 @@ A save names everything a load depends on (`docs/formats/save.md`):
 | --- | --- | --- |
 | `schema` `gen.save/1` | before anything | refuse: "made by a newer build" or "not a save" |
 | `game` (`zh`, `2050`, fixture) and the start path | before anything | refuse: this build cannot start that kind of game |
-| `contentHash` (the compiled ruleset after start overlays, `SimContent.contentHash`) | in the worker, before the first tick | refuse: the ruleset or importer changed |
+| `contentHash` (the compiled ruleset after start overlays, `SimContent.contentHash`) | in the worker, before the first tick | refuse: the ruleset, importer or start overlays (mods) changed. The player is told it was made with different mods or content, the mod that is on now, and to set the mods back (the save records only the hash, so not which mod it was made with) |
 | map `logicHash` (where the start path has one: generated and library 2050 maps) | after the map is made, before the sim starts | refuse: the map changed |
 | `build` (git sha) | recorded only | informational: a different build still loads when the hashes agree |
 | `checkpoints` and `hash`, `controllersHash` | during and after the replay | refuse: "this build plays the game differently (diverged by tick T)" |

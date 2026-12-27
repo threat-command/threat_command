@@ -11,6 +11,8 @@ export interface SendOutcome { ok: boolean; message: string }
 
 export interface DialogOptions {
   app: string;
+  displayName?: string;
+  metadata?: { appVersion: string; commit: string; platform: string };
   categories: Category[];
   screenshot: Screenshot | null;
   /** Why there is no screenshot, when `screenshot` is null. */
@@ -34,8 +36,8 @@ export interface ReportDialog {
 
 const CSS = `.rpt-back{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;font:14px system-ui,sans-serif}
 .rpt{background:#1b1d22;color:#eee;border-radius:10px;padding:16px;width:min(760px,96vw);max-height:94vh;overflow:auto;display:grid;gap:10px}
-.rpt h2{margin:0;font-size:16px}.rpt label{display:grid;gap:4px}.rpt small{color:#9aa}.rpt textarea,.rpt input[type=email],.rpt select{background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:6px;font:inherit}
-.rpt textarea{min-height:90px}.rpt .rpt-shot{position:relative;line-height:0;border:1px solid #444}.rpt .rpt-shot img,.rpt .rpt-shot canvas{width:100%;height:auto;display:block}.rpt .rpt-shot canvas{position:absolute;inset:0;cursor:crosshair}
+.rpt-attached{overflow-wrap:anywhere}.rpt h2{margin:0;font-size:16px}.rpt label{display:grid;gap:4px}.rpt small{color:#9aa}.rpt textarea,.rpt input[type=email],.rpt select{background:#111;color:#eee;border:1px solid #444;border-radius:6px;padding:6px;font:inherit}
+.rpt textarea{min-height:90px}.rpt .rpt-shot{position:relative;line-height:0;border:1px solid #444}.rpt .rpt-shot small{display:block;line-height:1.4;padding:6px}.rpt .rpt-shot img,.rpt .rpt-shot canvas{width:100%;height:auto;display:block}.rpt .rpt-shot canvas{position:absolute;inset:0;cursor:crosshair}
 .rpt .rpt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rpt button{background:#2d6cdf;color:#fff;border:0;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}.rpt button.rpt-sub{background:#333}.rpt button[aria-pressed=true]{outline:2px solid #ff2d87}
 .rpt button:disabled{opacity:.5}.rpt .rpt-status{min-height:1.2em}.rpt ul{margin:0;padding-left:18px}.rpt pre{margin:4px 0 0;padding:6px;background:#111;border:1px solid #444;border-radius:6px;max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px ui-monospace,monospace}`;
 
@@ -86,7 +88,8 @@ export function openReportDialog(o: DialogOptions): ReportDialog {
     overlay = el(doc, 'canvas', { width, height });
     shotBox.append(img, overlay);
   } else {
-    shotBox.append(el(doc, 'small', { textContent: o.captureProblem ? `No screenshot: ${o.captureProblem}` : 'No screenshot was captured.' }));
+    const why = o.captureProblem ? `No screenshot: ${o.captureProblem}.` : 'No screenshot was captured.';
+    shotBox.append(el(doc, 'small', { textContent: `${why} You can still send the report without one.` }));
   }
   const redraw = (preview?: { tool: Tool; x0: number; y0: number; x1: number; y1: number }) => {
     const ctx = overlay?.getContext('2d');
@@ -134,7 +137,17 @@ export function openReportDialog(o: DialogOptions): ReportDialog {
   const refreshAttached = () => {
     attached.replaceChildren();
     const add = (t: string) => attached.append(el(doc, 'li', { textContent: t }));
-    add('Your notes');
+    add('Your notes, report type and category');
+    if (o.metadata) {
+      const { appVersion, commit, platform } = o.metadata;
+      add(`App version ${appVersion}, build ${commit.slice(0, 8)} and report date and time`);
+      const info = el(doc, 'details', {}, [
+        el(doc, 'summary', { textContent: 'Browser and operating system · View details' }),
+        el(doc, 'div', { textContent: platform }),
+        el(doc, 'div', { textContent: `App ID: ${o.app} · Build: ${commit} · Format: report/2` }),
+      ]);
+      attached.append(el(doc, 'li', {}, [info]));
+    }
     if (o.screenshot && (kind === 'bug' || includeShot.checked)) add(stack.count ? 'Screenshot, plus a marked-up copy (anything you blacked out is blacked out in both)' : 'Screenshot');
     const keys = o.context ? Object.keys(o.context) : [];
     if (o.context && keys.length) {
@@ -182,6 +195,11 @@ export function openReportDialog(o: DialogOptions): ReportDialog {
   };
   const doSend = async () => {
     if (sending || finished) return;
+    if (!notes.value.trim()) {
+      say('Describe the problem or idea in Notes before sending.');
+      notes.focus();
+      return;
+    }
     sending = true; send.disabled = true; say('Sending...');
     try {
       const out = await o.onSend(await read());
@@ -206,7 +224,7 @@ export function openReportDialog(o: DialogOptions): ReportDialog {
 
   const actions = el(doc, 'div', { class: 'rpt-row' }, [send, cancel]);
   root.append(
-    el(doc, 'h2', { textContent: `Report a problem or idea (${o.app})` }),
+    el(doc, 'h2', { textContent: `Report a problem or idea (${o.displayName?.trim() || o.app})` }),
     shotBox,
     ...(overlay ? [el(doc, 'div', { class: 'rpt-row' }, [...toolBtns, undo])] : []),
     el(doc, 'div', { class: 'rpt-row' }, [el(doc, 'label', {}, ['Type', kindSel]), el(doc, 'label', {}, ['Category', catSel]), includeRow]),

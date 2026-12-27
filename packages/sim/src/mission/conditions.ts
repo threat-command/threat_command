@@ -101,7 +101,7 @@ export function ownsNow(c: Extract<Condition, { type: 'owns' }>, ctx: MissionDir
     return n >= c.count;
   }
   // live and finished: a structure still under construction does not count
-  for (const o of world.objectsOf(c.player)) if (o.template.id === c.template && finished(o)) n++;
+  for (const o of world.objectsOf(c.player)) if (finished(o) && (o.template.id === c.template || (c.packed === true && world.packedAs?.(o.id) === c.template))) n++;
   return n >= c.count;
 }
 

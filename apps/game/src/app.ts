@@ -219,7 +219,7 @@ import type { LookParams } from '@threat-command/client/look/params';
 import type { LookCamera, LookLod, LookMapInfo, LookSnapshot } from '@threat-command/client/look/contracts';
 import type { RestorePlan } from './sim/protocol';
 import type { SaveStart, SaveView } from './save/types';
-import { SaveService } from './save/saveService';
+import { SaveService, isQuickloadKey } from './save/saveService';
 import { QUALITY_DEVICE_MAX_AGE_MS, deviceCarry, deviceStore, recallQuality, recordReload, reloadAllowed, rememberQuality, sessionStore } from './save/contextResume';
 import type { ResumeStore } from './save/contextResume';
 import type { MapV4 } from '@threat-command/packs';
@@ -513,6 +513,8 @@ export class App {
   private rallyArmed = false;
   private readonly skinTemplates = new Map<string, SkinTemplate>();
   private readonly skinRequested = new Set<string>();
+  /** The art requests still on their way, so a second asker (a load screen holding for them) can wait too. */
+  private readonly skinLoading = new Map<string, Promise<SkinTemplate | null>>();
   /** A unit's art that failed to load is asked for again after a pause (`requestSkin`), then every minute for as long as the match is up; `skinEpoch` drops the late answers and timers of the match before. */
   private readonly skinRetries = new RetryLedger([2000, 6000, 15000, 40000, 60000, 60000], { repeatMs: 60_000 });
   private skinEpoch = 0;
@@ -664,7 +666,7 @@ export class App {
     if (typeof window !== 'undefined') {
       this.saves.start(window);
       window.addEventListener('keydown', (e) => {
-        if (this.replayActive && (e.key === 'F5' || e.key === 'F9')) { e.preventDefault(); e.stopImmediatePropagation(); }
+        if (this.replayActive && (e.key === 'F5' || isQuickloadKey(e))) { e.preventDefault(); e.stopImmediatePropagation(); }
       }, true);
     }
     this.hud = new Hud(root, {
@@ -1561,6 +1563,8 @@ export class App {
     this.endTargeting();
     this.powerUi.reset();
     this.controlBar.root.hidden = true;
+    // a message of the match ("You took the Solar Tower") must not stay over the menu or the campaign list
+    this.hud.say('', 0);
     this.hud.setSkirmishLayout(false);
     this.client.pause();
     this.units?.sync([], this.syncOptions(0));
@@ -2076,6 +2080,12 @@ export class App {
 
   // ── mods (docs/plans/mod-app.md 3.6) ─────────────────────────────────────
 
+  /** For a refused load (save/saveService.ts): the mod this page's last start took, when it changes anything. */
+  modOn(): string | null {
+    const { label, changes } = modsInGameOf(this.modInForce, null, { tracksSaved: false });
+    return changes > 0 ? label : null;
+  }
+
   /** What the options screens and the Mod Units tooltip say about the game's mod. */
   private modsStatus(): ReturnType<typeof statusOf> {
     return statusOf(this.modsRead, this.content.label, this.modsDisabled(), false);
@@ -2257,6 +2267,7 @@ export class App {
     this.minimap.setLitFog(env?.has('lit') === true ? env.lit : null);
     this.lookHost.world.values.cloudTame = env?.has('clouds') === true ? 1 : 0; // the tamed 2050 clouds of the proof; 0 (EA's clouds, unchanged) in Zero Hour
     this.skinRequested.clear();
+    this.skinLoading.clear();
     this.skinRetries.clear();
     this.skinEpoch++;
     this.skinsLive = true; // this match's art retries are its own: leaving the match stops them
@@ -2327,9 +2338,26 @@ export class App {
     // a save of this game starts it again with the opening that was played: the seed and the stage that worked
     if (this.gameStart !== null) this.gameStart = { ...this.gameStart, prelude: { ...now } };
     this.saves.gameStarted(r.tick);
+    await this.holdForStartingArt(progress);
     this.client.resume();
     const note = openingNote(firstOpening, now, wipes);
     if (note !== '') this.hud.say(note, 12000);
+  }
+
+  /**
+   * A start in progress hands over a base and an army the load screen's art (`preloadMatchArt`) did not count on: with the art downloading as the person plays, they stood as
+   * stand-in boxes for most of a minute. The load screen stays until the art of what the person owns at the handover is in.
+   */
+  private async holdForStartingArt(progress?: (t: string) => void): Promise<void> {
+    if (!this.skinsOpen) return;
+    // the person's own only: every unit is some 20 MB, and the map's objects were on the load screen's list already
+    const templates = [...new Set([...this.client.store.cur.values()].filter((p) => p.owner === LOCAL).flatMap((p) => (p.disguise === null ? [p.template] : [p.template, p.disguise.template])))];
+    const alt = this.altSkins;
+    if (alt?.preload !== undefined) {
+      const ids = [...new Set(templates.flatMap((t) => alt.alias[t] ?? []))];
+      await alt.preload(ids, (f, waiting) => progress?.(`Loading your forces: ${Math.round(f * 100)}%${waiting === undefined ? '' : ` · ${mbText(waiting.done, waiting.total, waiting.files)}`}`));
+    }
+    await this.loadSkins(templates, (i, n) => progress?.(`Loading your forces: ${i} of ${n}`));
   }
 
   /** Save and load: the 3D view's canvas (the save's thumbnail) and the toast line. */
@@ -2397,7 +2425,7 @@ export class App {
     });
     const ids = [...new Set(plan.templates.flatMap((t) => { const u = unitOf(t); return u === undefined ? [] : [u]; }))];
     this.diag(`art for the match: ${plan.always.length} always, ${plan.tierOne.length} of the first tier, ${plan.streamed.length} left to stream`);
-    await alt.preload(ids, (f, waiting) => progress(`Loading art ${Math.round(f * 100)}/100${waiting === undefined ? '' : ` · ${mbText(waiting.done, waiting.total)}`}`));
+    await alt.preload(ids, (f, waiting) => progress(`Loading art ${Math.round(f * 100)}/100${waiting === undefined ? '' : ` · ${mbText(waiting.done, waiting.total, waiting.files)}`}`));
     // only the always set is built before the first frame; the first tier is on disk by now, so its skins build from the store the moment something asks (a build button, a placed structure)
     return plan.always;
   }
@@ -2420,8 +2448,14 @@ export class App {
 
   /** `priority` is how soon the art is wanted if nothing on the field says sooner (`demandArt`). */
   private async requestSkin(t: string, priority: Priority = PRIORITY.unseen): Promise<SkinTemplate | null> {
-    if (this.skinRequested.has(t)) return this.skinTemplates.get(t) ?? null;
+    if (this.skinRequested.has(t)) return this.skinTemplates.get(t) ?? this.skinLoading.get(t) ?? null;
     this.skinRequested.add(t);
+    const loading = this.fetchSkin(t, priority);
+    this.skinLoading.set(t, loading);
+    try { return await loading; } finally { if (this.skinLoading.get(t) === loading) this.skinLoading.delete(t); }
+  }
+
+  private async fetchSkin(t: string, priority: Priority): Promise<SkinTemplate | null> {
     const epoch = this.skinEpoch; // the match that asked: an answer after a quit or a new start is not this match's to apply
     const alt = this.altSkins;
     // `wreck:<template>` asks for the wreck art the bindings name for that template; its scale is the template's own
@@ -3006,6 +3040,7 @@ export class App {
     const friend = (p: number): boolean => this.relation(LOCAL, p) === 'allies';
     const hold = dominationLeft(store.tick, ui.domination, LOCAL, friend);
     this.powerUi.setDomination(hold === null ? null : { text: hold.text, ours: hold.ours, progress: hold.progress });
+    this.powerUi.setObjectives(this.lastOutcome === null ? ui.objectives ?? null : null);
     const change = dominationChange(this.holdSeen, ui.domination, LOCAL, this.lastOutcome !== null, friend);
     this.holdSeen = change.seen;
     if (change.notice !== null) this.hud.say(change.notice, 7000, 'domination');

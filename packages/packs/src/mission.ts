@@ -33,7 +33,10 @@ export interface MissionTimer { id: string; shown: boolean }
  */
 export interface MissionObject { team: string; owner: Slot; template: string; at: [x: number, y: number]; yaw?: number; later?: true; side?: string[] }
 /** `tally` (optional) names the flag that completes the objective: the panel then counts its progress, from the `atLeast` of `teamDestroyed` in the trigger that sets the flag. */
-export interface MissionObjective { id: string; kind: 'primary' | 'optional'; start: 'hidden' | 'active'; tally?: string }
+/** `choiceOf` (optional) names the primary objective this one is one way to complete (3.2's crossings): a won mission's result card leaves out the ways not taken. */
+export interface MissionObjective { id: string; kind: 'primary' | 'optional'; start: 'hidden' | 'active'; tally?: string; choiceOf?: string }
+/** A neutral object of the map that this mission leaves out: the one of `template` standing at `at`. */
+export interface MissionWithout { template: string; at: [x: number, y: number] }
 
 export type MissionPlayer =
   /**
@@ -51,7 +54,7 @@ export type Condition =
    * The player has at least `count` live, finished objects. Exactly one of `template` and `team` (the team's recorded members). `forSeconds` and `timer` are
    * as for `areaHas`: a hold, top level of a trigger's `when` only.
    */
-  | { type: 'owns'; player: Slot; template?: string; team?: string; count: number; forSeconds?: number; timer?: string; brokenSay?: string }
+  | { type: 'owns'; player: Slot; template?: string; team?: string; count: number; /** With `template`: also count an object packed up from that template, which unpacks into it again (a Hideout on the road as a Caravan). */ packed?: true; forSeconds?: number; timer?: string; brokenSay?: string }
   | { type: 'teamDestroyed'; team: string; left?: number }             // had members, no more than `left` (default 0) alive
   | { type: 'playerDefeated'; player: Slot }
   | { type: 'objective'; id: string; is: ObjectiveState }
@@ -144,6 +147,8 @@ export interface MissionDoc {
   teams: MissionTeam[];
   timers?: MissionTimer[];
   objects?: MissionObject[];
+  /** Neutral map objects the mission leaves out of the match (a gun over the ground the person must build on). */
+  without?: MissionWithout[];
   /** Mission ids that must be won first. The board reads it; it is not compiled, so it never reaches the sim or the hash. */
   after?: string[];
   /** The area the camera opens on when a new game starts, where the start building is not the force to look at (Five Fingers' Jacks). The client's alone: not compiled, so not in the sim or the hash. */
@@ -192,6 +197,8 @@ export interface CompiledMission {
   timers?: MissionTimer[];
   /** Absent when the document declares none. */
   objects?: MissionObject[];
+  /** Absent when the document declares none. */
+  without?: MissionWithout[];
   objectives: MissionObjective[];
   triggers: MissionTrigger[];
   /** FNV-1a 32 over the canonical JSON of every other field. */
@@ -266,5 +273,6 @@ export function compileMission(doc: MissionDoc, difficulty: MissionDifficulty = 
   };
   if (doc.timers !== undefined) body.timers = doc.timers.map((t) => ({ ...t }));
   if (doc.objects !== undefined) body.objects = forSide(doc.objects, side).map(({ side: _kept, ...o }) => ({ ...o, at: [o.at[0], o.at[1]] }));
+  if (doc.without !== undefined) body.without = doc.without.map((w) => ({ template: w.template, at: [w.at[0], w.at[1]] }));
   return { ...body, hash: fnv1a32Text(stableJson(body)) };
 }
