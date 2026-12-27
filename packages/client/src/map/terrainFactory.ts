@@ -13,6 +13,7 @@ import { TerrainView } from './terrainView';
 import type { WorldLookUniforms } from '../look/worldLook';
 import type { WaterStyle } from './water';
 import type { EnvGroundInput } from './envGround';
+import type { TerrainInput } from './terrainView';
 
 const dec = new TextDecoder();
 
@@ -33,6 +34,8 @@ export interface TerrainContext {
   waterStyle?: WaterStyle;
   /** The ground relief of the 2050 environment look proof (slice 4); absent: the terrain is drawn as before. */
   envGround?: EnvGroundInput;
+  /** The season the map is drawn in and what stands over its ground; absent: summer. */
+  season?: NonNullable<TerrainInput['season']>;
 }
 export type TerrainFactory = (ctx: TerrainContext) => Promise<TerrainLayer> | TerrainLayer;
 
@@ -43,12 +46,12 @@ export const realTerrainFactory: TerrainFactory = async (ctx) => {
   const water = await readJson<WaterSettingsV0>(loaded.skinPack, 'water.json');
   const input = await loadTerrainInput({ maps: loaded.mapPack, skin: loaded.skinPack, map: loaded.map, look: loaded.look, types, water });
   const view = new TerrainView(ctx.vs.scene, ctx.mapRoot, ctx.worldLook, ctx.waterStyle ?? 'zh');
-  view.load(ctx.envGround === undefined ? input : { ...input, envGround: ctx.envGround });
+  view.load({ ...input, ...(ctx.envGround === undefined ? {} : { envGround: ctx.envGround }), ...(ctx.season === undefined ? {} : { season: ctx.season }) });
   return {
     snapshot: () => ({ ...view.snapshot(), kind: 'terrain-view' }),
     dispose: () => view.dispose(),
     setWaterTime: (seconds) => view.water.setTime(seconds),
-    minimap: bakeMinimap({ map: input.map, heights: input.heights, cells: input.cells, slotImages: input.slotImages }),
+    minimap: bakeMinimap({ map: input.map, heights: input.heights, cells: input.cells, slotImages: input.slotImages, ...(ctx.season === undefined ? {} : { season: { id: ctx.season.id, types: input.look.textures.map((t) => t.type) } }) }),
     typeAt: (x, y) => {
       // cells.png is north first, `border` cells wide around the playable area: the cell of a sim point is (x / 10 + border, y / 10 + border) counted from the south
       const { samplesX, samplesY, border } = input.map.grid;

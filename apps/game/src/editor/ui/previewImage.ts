@@ -1,5 +1,7 @@
 // A map preview's pixels (MK-9): each texture's colour, shaded by the slope of the ground under a light from the north-west, with water laid over. The colours come from the screens
 // (the texture swatches' average colour, the theme's water). Pure, so Node tests check the shading and the water.
+import { FLAT_WATER, seasonFlat } from '@threat-command/client/look/season';
+import { seasonOf } from '@threat-command/packs';
 import type { MapPreview } from '../api';
 
 export type Rgb = readonly [number, number, number];
@@ -40,15 +42,17 @@ export function averageRgb(rgba: ArrayLike<number>): Rgb {
 
 export function previewPixels(p: MapPreview, c: PreviewColors): Uint8ClampedArray {
   const out = new Uint8ClampedArray(p.width * p.height * 4);
+  const season = seasonOf(p.season);
+  const water = season === 'summer' ? c.water : FLAT_WATER[season];
+  const flat = p.textures.map((t) => seasonFlat(season, t, c.textures[t] ?? c.fallback));
   for (let y = 0; y < p.height; y++) {
     for (let x = 0; x < p.width; x++) {
       const k = y * p.width + x;
       const t = p.paint[k] as number;
-      const type = t === 255 ? undefined : p.textures[t];
-      const base = (type === undefined ? undefined : c.textures[type]) ?? c.fallback;
+      const base = (t === 255 ? undefined : flat[t]) ?? c.fallback;
       const s = shadeAt(p, x, y);
       let rgb: [number, number, number] = [base[0] * s, base[1] * s, base[2] * s];
-      if (p.water[k] === 1) rgb = [rgb[0] * 0.3 + c.water[0] * 0.7, rgb[1] * 0.3 + c.water[1] * 0.7, rgb[2] * 0.3 + c.water[2] * 0.7];
+      if (p.water[k] === 1) rgb = [rgb[0] * 0.3 + water[0] * 0.7, rgb[1] * 0.3 + water[1] * 0.7, rgb[2] * 0.3 + water[2] * 0.7];
       out[k * 4] = rgb[0]; out[k * 4 + 1] = rgb[1]; out[k * 4 + 2] = rgb[2]; out[k * 4 + 3] = 255;
     }
   }

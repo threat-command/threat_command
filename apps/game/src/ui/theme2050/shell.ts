@@ -105,6 +105,7 @@ import type { GeneralChoice } from './campaign/model';
 import type { CampaignComplete, SideView } from './campaign/screens';
 import { withLast, withWin } from './campaign/store';
 import { compileMission } from '@threat-command/packs';
+import { seasonOf } from '@threat-command/packs';
 import type { MissionDifficulty, MissionDoc, MissionStart } from '@threat-command/packs';
 import { actionOf, chordLabel, defaultKeymap } from '@threat-command/client/input/keymap';
 import type { Chord } from '@threat-command/client/input/keymap';
@@ -888,11 +889,12 @@ export class Shell2050 {
     return true;
   }
 
-  private showNotice(line: string): void {
+  private showNotice(line: string, reload = false): void {
     this.notice.textContent = line;
+    if (reload) this.notice.append(h('button', { type: 'button', class: 'sh-notice__reload', title: 'Load the page again.', onclick: () => location.reload() }, 'Reload'));
     this.notice.hidden = false;
     if (this.noticeTimer !== null) clearTimeout(this.noticeTimer);
-    this.noticeTimer = setTimeout(() => { this.notice.hidden = true; }, 15000);
+    this.noticeTimer = setTimeout(() => { this.notice.hidden = true; }, reload ? 60_000 : 15_000);
   }
 
   toMenu(): void {
@@ -1086,7 +1088,8 @@ export class Shell2050 {
       if (load !== undefined) { this.toMenu(); throw e; }
       if (next !== null) this.toMenu(); else this.toSetup();
       console.error(`the game could not start: ${this.lastError}`);
-      this.app.hud.say('The game could not start. Try again, or pick another map. If it keeps happening, reload the page; Options keeps a log to send with a report.', 8000);
+      // the shell's own line: the HUD's notice is under the menu and setup screens, so the failure would look like nothing at all
+      this.showNotice('The game could not start. Check the connection and try again, or pick another map. If it is refused again, reload the page; Options keeps a log to send with a report.', true);
     }
   }
 
@@ -1298,7 +1301,9 @@ export function formFrom(raw: unknown): GenerateForm | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
   for (const [k, v] of Object.entries(base)) if (typeof r[k] !== typeof v) return null;
-  return { ...base, ...(r as Partial<GenerateForm>), biome: biome2050Of(typeof r['biome'] === 'string' ? r['biome'] : null) };
+  const { season, ...rest } = r;
+  const known = seasonOf(season); // a season this build does not know is no season
+  return { ...base, ...(rest as Partial<GenerateForm>), ...(known === 'summer' ? {} : { season: known }), biome: biome2050Of(typeof r['biome'] === 'string' ? r['biome'] : null) };
 }
 
 /** The map's name in the menu's last-setup line. */

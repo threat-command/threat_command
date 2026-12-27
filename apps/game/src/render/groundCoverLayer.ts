@@ -6,6 +6,7 @@
 import { Mesh, RawTexture, ShaderMaterial, Texture, VertexData, type Scene, type TransformNode } from '@babylonjs/core';
 import { whiteTexture } from '@threat-command/client/map/lookTextures';
 import { LOOK_SHARED_UNIFORMS_GLSL, LOOK_SHARED_UNIFORM_NAMES, spliceChunks, terrainChunks } from '@threat-command/client/map/terrainShaderChunks';
+import type { SeasonId } from '@threat-command/client/look/season';
 import type { WorldLookUniforms } from '@threat-command/client/look/worldLook';
 import { insideFootprint, type Footprint } from '@threat-command/client/map/footprint';
 import { CHUNK, COVER_KINDS, DRAW_DISTANCE, F, STRIDE, fadeAt, planChunk, type CoverChunk, type CoverKind, type CoverWorld } from '@threat-command/client/map/groundCover';
@@ -24,10 +25,13 @@ const CARD: Readonly<Partial<Record<CoverKind, readonly [number, number]>>> = {
 const hash = (n: number): number => { let h = Math.imul(n + 1, 2654435761); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; };
 
 interface Palette { root: readonly [number, number, number]; tip: readonly [number, number, number] }
-const GREEN: Palette = { root: [36, 62, 22], tip: [128, 158, 54] };
-const LUSH: Palette = { root: [40, 70, 24], tip: [104, 142, 48] };
-const STRAW: Palette = { root: [96, 80, 44], tip: [186, 166, 98] };
-const WEED: Palette = { root: [40, 64, 26], tip: [96, 128, 52] };
+type Greens = Readonly<Record<'green' | 'lush' | 'straw' | 'weed', Palette>>;
+/** The colours of what grows, by season: green in summer, ochre and russet in autumn, and in winter dead stalks under frost, about as light as the snow they stand in. */
+const GREENS: Readonly<Record<SeasonId, Greens>> = {
+  summer: { green: { root: [36, 62, 22], tip: [128, 158, 54] }, lush: { root: [40, 70, 24], tip: [104, 142, 48] }, straw: { root: [96, 80, 44], tip: [186, 166, 98] }, weed: { root: [40, 64, 26], tip: [96, 128, 52] } },
+  autumn: { green: { root: [88, 66, 26], tip: [190, 148, 62] }, lush: { root: [82, 72, 28], tip: [160, 138, 56] }, straw: { root: [100, 78, 42], tip: [200, 164, 92] }, weed: { root: [84, 48, 24], tip: [162, 92, 42] } },
+  winter: { green: { root: [164, 158, 146], tip: [212, 218, 226] }, lush: { root: [156, 150, 138], tip: [204, 210, 218] }, straw: { root: [170, 160, 142], tip: [214, 214, 212] }, weed: { root: [150, 142, 132], tip: [198, 200, 204] } },
+};
 const FLOWER_HEAD: Readonly<Record<string, readonly [number, number, number]>> = { flowerW: [222, 218, 204], flowerY: [204, 174, 80], flowerV: [150, 126, 178] };
 
 function putPx(out: Uint8Array, size: number, x: number, y: number, r: number, g: number, b: number): void {
@@ -58,7 +62,8 @@ function blades(out: Uint8Array, size: number, seed: number, count: number, lenM
 }
 
 /** The pixels of a card of `kind`: RGBA, `size` square, row 0 the foot; everything but the plant is clear. */
-export function coverPixels(kind: CoverKind, size: number): Uint8Array {
+export function coverPixels(kind: CoverKind, size: number, season: SeasonId = 'summer'): Uint8Array {
+  const { green: GREEN, lush: LUSH, straw: STRAW, weed: WEED } = GREENS[season];
   const out = new Uint8Array(size * size * 4);
   const k = COVER_KINDS.indexOf(kind) * 17;
   switch (kind) {
@@ -319,7 +324,7 @@ export class GroundCoverLayer {
       std.backFaceCulling = false;
       if (card !== undefined) {
         const size = 64;
-        const tex = RawTexture.CreateRGBATexture(coverPixels(kind, size), size, size, this.scene, true, false, Texture.TRILINEAR_SAMPLINGMODE);
+        const tex = RawTexture.CreateRGBATexture(coverPixels(kind, size, world.season), size, size, this.scene, true, false, Texture.TRILINEAR_SAMPLINGMODE);
         tex.hasAlpha = true;
         tex.wrapU = Texture.CLAMP_ADDRESSMODE;
         tex.wrapV = Texture.CLAMP_ADDRESSMODE;

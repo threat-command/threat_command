@@ -5,6 +5,8 @@
 // The paint decides: grass types get tufts and wildflowers, loam and worn ground get sparse weeds, pebbles and twigs, gravel and sand get pebbles and a few weeds, a harvested field gets
 // stubble, and cobble, paving, roads, water, cliffs, bare rock, crop rows and steep slopes get nothing.
 
+import type { SeasonId } from '../look/season';
+
 export type CoverKind = 'tuft' | 'dry' | 'flowerW' | 'flowerY' | 'flowerV' | 'weed' | 'stubble' | 'pebble' | 'twig';
 export const COVER_KINDS: readonly CoverKind[] = ['tuft', 'dry', 'flowerW', 'flowerY', 'flowerV', 'weed', 'stubble', 'pebble', 'twig'];
 
@@ -30,6 +32,16 @@ export const COVER_RULES: Readonly<Record<string, Readonly<Partial<Record<CoverK
   [`${T}Sand`]: { dry: 0.006, weed: 0.002, pebble: 0.006 },
   [`${T}Gravel`]: { dry: 0.003, weed: 0.004, pebble: 0.022 },
   [`${T}Stubble`]: { stubble: 0.075, weed: 0.002, pebble: 0.001 },
+};
+
+/**
+ * What a season leaves of each kind (a share of what the paint gives it in summer): in winter the grass is under the snow and only a rare frosted straw stands out of it (specks on white
+ * read as infantry from the top of the zoom range); in autumn the flowers are over. The colours turn in the layer that draws them. Summer is not in the table: every kind as the
+ * paint gives it.
+ */
+export const SEASON_COVER: Readonly<Record<Exclude<SeasonId, 'summer'>, Readonly<Record<CoverKind, number>>>> = {
+  autumn: { tuft: 0.9, dry: 1, flowerW: 0, flowerY: 0, flowerV: 0, weed: 1, stubble: 1, pebble: 1, twig: 1 },
+  winter: { tuft: 0, dry: 0.25, flowerW: 0, flowerY: 0, flowerV: 0, weed: 0, stubble: 0.4, pebble: 0.12, twig: 0.25 },
 };
 
 /** The most any type asks of a kind: the candidate count of a chunk is this times its area, each candidate then accepted by its own type's share. */
@@ -152,6 +164,8 @@ export interface CoverWorld {
   starts: readonly (readonly [number, number])[];
   /** The map's seed (from its id). */
   seed: number;
+  /** The season the map is drawn in; absent: summer. */
+  season?: SeasonId;
 }
 
 /** Floats per instance in a chunk's list. */
@@ -196,7 +210,8 @@ export function planChunk(world: CoverWorld, cx: number, cy: number): CoverChunk
   const area = CHUNK * CHUNK;
   COVER_KINDS.forEach((kind, ki) => {
     const max = MAX_DENSITY[kind];
-    if (max <= 0) return;
+    const left = world.season === undefined || world.season === 'summer' ? 1 : SEASON_COVER[world.season][kind];
+    if (max <= 0 || left <= 0) return;
     const n = Math.ceil(max * area);
     const list: number[] = [];
     for (let i = 0; i < n; i++) {
@@ -207,7 +222,7 @@ export function planChunk(world: CoverWorld, cx: number, cy: number): CoverChunk
       const type = world.typeAt(x, y);
       const d = coverDensity(type, kind);
       if (d <= 0) continue;
-      let keep = (d / max) * patchOf(kind, x, y, world.seed);
+      let keep = (d / max) * patchOf(kind, x, y, world.seed) * left;
       for (const s of world.starts) if (Math.hypot(s[0] - x, s[1] - y) < PAD_RADIUS) { keep *= PAD_KEEP; break; }
       if (hash01(cx, cy, i * 4 + 2, salt) >= keep) continue;
       if (world.blocked(x, y)) continue;

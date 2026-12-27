@@ -1,11 +1,11 @@
 // A map's picture for the setup and load screens (WP-4F): the playable area as relief, coloured by height on a temperate ramp and shaded by slope under a light from the north-west,
 // with standing water and rivers laid over; then (drawPreview) the start positions as numbered badges in the colour of the player on each, and the supply sites. Built from a compiled
 // map alone (`GeneratedMapResult.map` and `.heights`), so a core map, a saved one and a generated one look alike. `previewPixels` is pure; `drawPreview` paints a canvas.
-import type { MapV0, MapV3 } from '@threat-command/packs';
+import { seasonOf, type MapSeasonV0, type MapV0, type MapV3 } from '@threat-command/packs';
 import { markCanvas } from '../../flight/canvasRegistry';
 
 export interface PreviewSource {
-  map: Pick<MapV0, 'grid' | 'boundaries' | 'waterAreas' | 'startPositions' | 'objects'> & { roads?: MapV3['roads']; bridges?: MapV3['bridges'] };
+  map: Pick<MapV0, 'grid' | 'boundaries' | 'waterAreas' | 'startPositions' | 'objects'> & { roads?: MapV3['roads']; bridges?: MapV3['bridges']; meta?: { season?: MapSeasonV0 } };
   /** samplesX * samplesY height bytes, north first. */
   heights: Uint8Array;
   /** samplesX * samplesY cliff bytes, north first (255 = cliff): what the compiler made, so the picture shows the walls a unit cannot climb. */
@@ -46,17 +46,30 @@ export function propKindOf(id: string): PropKind | null {
   return null;
 }
 
-export function rampAt(t: number): Rgb {
+/** What a season paints the picture with: the ground's ramp, the water, the roads, the trees and the ring of a start's flat area. */
+interface PreviewInks { ramp: readonly (readonly [number, Rgb])[]; water: Rgb; cliff: Rgb; road: Rgb; street: Rgb; bridge: Rgb; forest: Rgb; rock: Rgb; ring: Rgb }
+const SUMMER_INKS: PreviewInks = { ramp: RAMP, water: WATER, cliff: CLIFF, road: ROAD, street: STREET, bridge: BRIDGE, forest: FOREST, rock: ROCK, ring: [255, 255, 255] };
+/** Snow is light, so in winter everything that lies on it is dark, the roads and the ring too; in autumn the ground is straw and the trees rust. */
+export const PREVIEW_INKS: Readonly<Record<MapSeasonV0, PreviewInks>> = {
+  summer: SUMMER_INKS,
+  autumn: { ...SUMMER_INKS, ramp: [[0, [104, 84, 40]], [0.35, [142, 112, 52]], [0.7, [160, 134, 88]], [1, [182, 166, 138]]], water: [46, 90, 118], forest: [146, 52, 20] },
+  winter: {
+    ...SUMMER_INKS, ramp: [[0, [178, 190, 206]], [0.35, [196, 206, 219]], [0.7, [212, 220, 230]], [1, [228, 233, 240]]], water: [34, 66, 92], cliff: [62, 64, 72],
+    road: [112, 98, 82], street: [66, 68, 76], bridge: [236, 240, 246], forest: [84, 92, 98], rock: [104, 106, 112], ring: [40, 52, 70],
+  },
+};
+
+export function rampAt(t: number, ramp: PreviewInks['ramp'] = RAMP): Rgb {
   const x = Math.max(0, Math.min(1, t));
-  for (let i = 1; i < RAMP.length; i++) {
-    const [b, cb] = RAMP[i] as readonly [number, Rgb];
-    const [a, ca] = RAMP[i - 1] as readonly [number, Rgb];
+  for (let i = 1; i < ramp.length; i++) {
+    const [b, cb] = ramp[i] as readonly [number, Rgb];
+    const [a, ca] = ramp[i - 1] as readonly [number, Rgb];
     if (x <= b) {
       const k = (x - a) / (b - a || 1);
       return [ca[0] + (cb[0] - ca[0]) * k, ca[1] + (cb[1] - ca[1]) * k, ca[2] + (cb[2] - ca[2]) * k];
     }
   }
-  return (RAMP[RAMP.length - 1] as readonly [number, Rgb])[1];
+  return (ramp[ramp.length - 1] as readonly [number, Rgb])[1];
 }
 
 function inside(poly: readonly (readonly number[])[], x: number, y: number): boolean {
@@ -74,6 +87,7 @@ function inside(poly: readonly (readonly number[])[], x: number, y: number): boo
 export function previewPixels(src: PreviewSource, size: number): PreviewImage {
   const { map, heights } = src;
   const { samplesX, samplesY, border } = map.grid;
+  const ink = PREVIEW_INKS[seasonOf(map.meta?.season)];
   const playW = (map.boundaries[0]?.[0] ?? samplesX - 1 - 2 * border) * 10;
   const playH = (map.boundaries[0]?.[1] ?? samplesY - 1 - 2 * border) * 10;
   const scale = size / Math.max(playW, playH);
@@ -99,7 +113,7 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
       const ci = Math.floor(fi);
       const cj = Math.floor(fj);
       const ground = hAt(ci, cj);
-      const base = rampAt((ground - lo) / range);
+      const base = rampAt((ground - lo) / range, ink.ramp);
       const dx = hAt(ci + 1, cj) - hAt(ci - 1, cj);
       const dy = hAt(ci, cj + 1) - hAt(ci, cj - 1);
       // ground rising to the east faces the west and catches the north-west light; ground rising to the north faces away from it
@@ -107,7 +121,7 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
       let r = base[0] * shade; let g = base[1] * shade; let b = base[2] * shade;
       for (const a of map.waterAreas) {
         const wet = a.kind === 'river' ? inside(a.points, x, y) : ground * step < a.height && inside(a.points, x, y);
-        if (wet) { r = r * 0.15 + WATER[0] * 0.85; g = g * 0.15 + WATER[1] * 0.85; b = b * 0.15 + WATER[2] * 0.85; break; }
+        if (wet) { r = r * 0.15 + ink.water[0] * 0.85; g = g * 0.15 + ink.water[1] * 0.85; b = b * 0.15 + ink.water[2] * 0.85; break; }
       }
       const o = (py * w + px) * 4;
       out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
@@ -119,7 +133,7 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
       for (let px = 0; px < w; px++) {
         const ci = Math.floor(border + (((px + 0.5) / w) * playW) / 10);
         const cj = Math.floor(border + (((h - py - 0.5) / h) * playH) / 10);
-        if ((src.cliffs[(samplesY - 1 - cj) * samplesX + ci] as number) === 255) blend(out, (py * w + px) * 4, CLIFF, 0.8);
+        if ((src.cliffs[(samplesY - 1 - cj) * samplesX + ci] as number) === 255) blend(out, (py * w + px) * 4, ink.cliff, 0.8);
       }
     }
   }
@@ -135,8 +149,8 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
   const dotR = Math.max(0.8, w / 260);
   for (const o of map.objects) {
     const k = propKindOf(o.object);
-    if (k === 'tree') dot(o.position[0], o.position[1], FOREST, 0.55, dotR);
-    else if (k === 'rock') dot(o.position[0], o.position[1], ROCK, 0.7, dotR * 0.8);
+    if (k === 'tree') dot(o.position[0], o.position[1], ink.forest, 0.55, dotR);
+    else if (k === 'rock') dot(o.position[0], o.position[1], ink.rock, 0.7, dotR * 0.8);
   }
   // water over the forest edge, then roads and bridges on top of everything but the badges
   const line = (ax: number, ay: number, bx: number, by: number, c: Rgb, a: number, r: number): void => {
@@ -154,9 +168,9 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
   // generator 1.5.0 draws two kinds of road: gravel tracks (the lane roads, farm roads and forest tracks) and paved streets (settlements and the connectors to them). The tracks go down
   // first, narrower and tan; the streets over them, a little wider and lighter, so a town reads as a grid and a track as a line through the country.
   const paved = (t: string): boolean => /asphalt|paved|street/i.test(t);
-  for (const r of map.roads ?? []) if (!paved(r.type)) line(r.from[0], r.from[1], r.to[0], r.to[1], ROAD, 0.95, Math.max(1, w / 260));
-  for (const r of map.roads ?? []) if (paved(r.type)) line(r.from[0], r.from[1], r.to[0], r.to[1], STREET, 1, Math.max(1.2, w / 200));
-  for (const b of map.bridges ?? []) line(b.from[0], b.from[1], b.to[0], b.to[1], BRIDGE, 1, Math.max(1.6, w / 170));
+  for (const r of map.roads ?? []) if (!paved(r.type)) line(r.from[0], r.from[1], r.to[0], r.to[1], ink.road, 0.95, Math.max(1, w / 260));
+  for (const r of map.roads ?? []) if (paved(r.type)) line(r.from[0], r.from[1], r.to[0], r.to[1], ink.street, 1, Math.max(1.2, w / 200));
+  for (const b of map.bridges ?? []) line(b.from[0], b.from[1], b.to[0], b.to[1], ink.bridge, 1, Math.max(1.6, w / 170));
   for (const o of map.objects) if (propKindOf(o.object) === 'village') dot(o.position[0], o.position[1], VILLAGE, 1, dotR * 1.5);
   // a start's flat area: a soft ring
   if (src.startRadius !== undefined) {
@@ -166,8 +180,8 @@ export function previewPixels(src: PreviewSource, size: number): PreviewImage {
       for (let yy = Math.floor(cy - rr - 2); yy <= Math.ceil(cy + rr + 2); yy++) for (let xx = Math.floor(cx - rr - 2); xx <= Math.ceil(cx + rr + 2); xx++) {
         if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
         const d = Math.hypot(xx + 0.5 - cx, yy + 0.5 - cy);
-        if (d <= rr) blend(out, (yy * w + xx) * 4, [255, 255, 255], 0.1);
-        if (Math.abs(d - rr) < 0.9) blend(out, (yy * w + xx) * 4, [255, 255, 255], 0.55);
+        if (d <= rr) blend(out, (yy * w + xx) * 4, ink.ring, 0.1);
+        if (Math.abs(d - rr) < 0.9) blend(out, (yy * w + xx) * 4, ink.ring, 0.55);
       }
     }
   }

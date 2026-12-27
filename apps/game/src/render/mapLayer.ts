@@ -24,7 +24,7 @@ import { validateRoadTypes } from '@threat-command/packs';
 import { PropLayer, type PropLayerStats } from './propLayer';
 import { StandInPropProvider } from './propProvider';
 import { RetryLedger } from '../content/retryLedger';
-import { onOnline } from '../content/online';
+import { onOnline } from '@threat-command/client/content/online';
 import { ArtPropProvider, CompositePropProvider, type PropArtSource } from './propArt';
 import { PROP_ENTRIES, isPropTemplate } from './propStandIns';
 import { SurfaceMap, type Surface } from '@threat-command/client/render/groundMarks';
@@ -35,6 +35,8 @@ import { atmosphereLook, sunElevationDeg, type Atmosphere } from '@threat-comman
 import { loadEnvGround } from './envGroundAssets';
 import { DecorLayer, type DecorStats } from './envDecor';
 import { GroundCoverLayer, type CoverStats } from './groundCoverLayer';
+import { foliageCode, seasonFromLocation, seasonTake, type SeasonId } from '@threat-command/client/look/season';
+import { seasonMask, type SeasonMask } from '@threat-command/client/map/seasonMask';
 import { CoverBlockers, type CoverDisc, type CoverRoad } from '@threat-command/client/map/groundCover';
 import { MapDecalLayer, type MapDecalStats } from './mapDecals';
 import { readMapDecals } from '@threat-command/client/map/mapDecals';
@@ -68,6 +70,22 @@ export function propLookOf(biome: string | null | undefined, template: string): 
   return biome === 'u2050.arid' && (template === 'u2050.prop.BushLow' || template === 'u2050.prop.BushTall') ? 'u2050.prop.BushDry' : template;
 }
 
+/** The painted ground as tracks and footprints meet it in winter: where snow lies thick it is snow, whatever is under it. Ground that is half swept keeps its own print. */
+const underSnow = (typeAt: (x: number, y: number) => string | null) => (x: number, y: number): string | null => {
+  const type = typeAt(x, y);
+  return type !== null && seasonTake('winter', type) >= 0.7 ? 'u2050.terrain.Snow' : type;
+};
+
+/** What stands over the ground in a season, from the trees and bushes of a map: the drawn crown reaches further than the trunk the sim knows. */
+function crownMask(grid: HeightGrid, props: readonly { template: string; x: number; y: number; scale?: number }[]): SeasonMask | null {
+  const crowns = props.flatMap((p) => {
+    const e = PROP_ENTRIES[p.template];
+    if (e === undefined || foliageCode(p.template, 0) === 1) return [];
+    return [{ x: p.x, y: p.y, r: (e.class === 'tree' ? 17 : 7) * (p.scale ?? 1), weight: foliageCode(p.template, 0) < 2 ? 0.4 : 0.9 }];
+  });
+  return seasonMask((grid.samplesX - 1 - 2 * grid.border) * 10, (grid.samplesY - 1 - 2 * grid.border) * 10, crowns);
+}
+
 /** The decor templates that were map objects before the hero maps moved their scatter into the decor list: the ground cover and the tuft planner still keep clear of them. */
 const SCATTER_DECOR: ReadonlySet<string> = new Set(['u2050.prop.BushLow', 'u2050.prop.BushTall', 'u2050.prop.RockSmall', 'u2050.prop.StreetLight']);
 
@@ -96,7 +114,13 @@ export class MapLayer {
   /** `propArt`: where the real art of the map props comes from (the 2050 release); null draws the stand-ins. Asked at each load, so a release opened later is used. */
   /** `atmosphere`: the 2050 atmosphere preset (`?atmos=`) of the game now shown, null for none (Zero Hour, the menu backdrop): it replaces the baked terrain light and sets the sun the baked shadows and the ground relief take. Asked at each load. */
   /** `envLook`: the 2050 environment look proof (`?envlook=proof`) of the game now shown; null (or every slice off) draws the map as it always was. Asked at each load. */
-  constructor(private readonly scene: Scene, private readonly worldLook?: WorldLookUniforms, private readonly propArt: () => PropArtSource | null = () => null, private readonly envLook: () => EnvLook | null = () => null, private readonly atmosphere: (mapId: string) => Atmosphere | null = () => null) {}
+  constructor(private readonly scene: Scene, private readonly worldLook?: WorldLookUniforms, private readonly propArt: () => PropArtSource | null = () => null, private readonly envLook: () => EnvLook | null = () => null, private readonly atmosphere: (mapId: string, season: SeasonId) => Atmosphere | null = () => null) {}
+
+  /** Whether the game now shown has seasons (the 2050 game; Zero Hour's maps are drawn as they are). Asked at each load. */
+  seasons: () => boolean = () => false;
+  private shown: SeasonId = 'summer';
+  /** The season the loaded map is drawn in. */
+  get season(): SeasonId { return this.shown; }
 
   /** One selection for terrain, live lighting and later shadow rebakes, even after a URL change. */
   private bakedAtmosphere: Atmosphere | null = null;
@@ -127,7 +151,9 @@ export class MapLayer {
     this.clear();
     const t0 = performance.now();
     // the atmosphere's own terrain light replaces the map look's before anything bakes it (terrain, water and road colours all read `look.lighting`)
-    const atmos = this.atmosphere(given.id);
+    const season: SeasonId = this.seasons() ? seasonFromLocation((given.map as { meta?: { season?: unknown } }).meta?.season) : 'summer';
+    this.shown = season;
+    const atmos = this.atmosphere(given.id, season);
     this.bakedAtmosphere = atmos;
     const loaded = atmos === null ? given : { ...given, look: atmosphereLook(given.look, atmos) };
     const { map, look } = loaded;
@@ -142,9 +168,15 @@ export class MapLayer {
     // the ground relief (slice 4, on in every 2050 game): normal and height pictures for the photographed types the map uses, lit by the same sun as the units (30 degrees with the shadows slice, else 40)
     const proofNow = this.envLook();
     const envGround = proofNow?.has('ground') === true ? await loadEnvGround(sunTowardSim(sunElevationDeg(atmos, proofNow.has('shadows'))), new Set(look.textures.map((t) => t.type))) : null;
+    // the map's props, known before the ground is made: in a season the ground under their crowns is another ground
+    const placements = map.objects.filter((o) => isPropTemplate(o.object)).map((o, i) => ({ template: propLookOf((map as { meta?: { biome?: string } }).meta?.biome, o.object), x: o.position[0], y: o.position[1], angle: o.angle, uid: `p${i}`, ...(o.scale === undefined ? {} : { scale: o.scale }) }));
+    // the map's authored decor (clutter kit, render only: not in `map.objects`, so never in the sim, and not in `placements`, so the scatter planner and the shadow bake do not see it)
+    const decorList = await readMapDecor(loaded.mapPack, map.heights);
+    const decorPlacements = (decorList ?? []).map((d) => ({ template: `u2050.prop.${d.template}`, x: d.pos[0], y: d.pos[1], angle: d.angle, uid: `d:${d.uid}`, ...(d.scale === undefined ? {} : { scale: d.scale }) }));
     const ctx: TerrainContext = {
       vs: { scene: this.scene }, mapRoot: root, loaded, grid, waterStyle: this.waterStyle(), ...(this.worldLook === undefined ? {} : { worldLook: this.worldLook }),
       ...(envGround === null ? {} : { envGround }),
+      ...(season === 'summer' ? {} : { season: { id: season, mask: crownMask(grid, [...placements, ...decorPlacements]) } }),
     };
     this.terrain = await realTerrainFactory(ctx);
     this.minimap = this.terrain.minimap ?? null;
@@ -154,17 +186,13 @@ export class MapLayer {
     const o: ObjectLayerSnapshot = await objects.build(map, look, grid, (done, total) => onProgress?.(`Building objects ${done}/${total}...`));
     const m3 = map as unknown as { roads?: MapRoadV3[]; bridges?: MapBridgeV3[] };
     // the props' real art, where the release has it (docs/plans/map-props-art.md 0): loaded before the bridges and the prop layer, which take it synchronously
-    const placements = map.objects.filter((o) => isPropTemplate(o.object)).map((o, i) => ({ template: propLookOf((map as { meta?: { biome?: string } }).meta?.biome, o.object), x: o.position[0], y: o.position[1], angle: o.angle, uid: `p${i}`, ...(o.scale === undefined ? {} : { scale: o.scale }) }));
-    // the map's authored decor (clutter kit, render only: not in `map.objects`, so never in the sim, and not in `placements`, so the scatter planner and the shadow bake do not see it)
-    const decorList = await readMapDecor(loaded.mapPack, map.heights);
-    const decorPlacements = (decorList ?? []).map((d) => ({ template: `u2050.prop.${d.template}`, x: d.pos[0], y: d.pos[1], angle: d.angle, uid: `d:${d.uid}`, ...(d.scale === undefined ? {} : { scale: d.scale }) }));
     const source = this.propArt();
     let art: ArtPropProvider | null = null;
     let propArt: MapLayerStats['propArt'] = null;
     if (source !== null && (placements.length > 0 || decorPlacements.length > 0 || (m3.bridges?.length ?? 0) > 0)) {
       onProgress?.('Loading the map props...');
       const t1 = performance.now();
-      art = new ArtPropProvider(this.scene, source);
+      art = new ArtPropProvider(this.scene, source, season);
       // the 2050 bridges are the code kit's (map-props-art.md 3), so the release's glb kit of `u2050.bridge.Span` is not loaded
       const templates = [...new Set([...placements.map((p) => p.template), ...decorPlacements.map((p) => p.template), ...(m3.bridges ?? []).map((b) => b.template).filter((t) => CODE_KIT_TEMPLATES[t] === undefined)])];
       await art.prepare(templates);
@@ -178,7 +206,7 @@ export class MapLayer {
       const parsed = validateRoadTypes(JSON.parse(new TextDecoder().decode(await loaded.mapPack.read('roads.json'))));
       if (parsed.ok && parsed.value) {
         onProgress?.('Laying roads and bridges...');
-        this.roads = new RoadLayer(this.scene, root, loaded.skinPack);
+        this.roads = new RoadLayer(this.scene, root, loaded.skinPack, season);
         roadSegments = (await this.roads.build(m3.roads ?? [], parsed.value, grid, terrainLighting(look.lighting[look.timeOfDay].terrain))).segments;
         this.bridgeLoader = new ModelLoader(this.scene, loaded.skinPack);
         this.bridges = new BridgeLayer(this.scene, root, this.bridgeLoader);
@@ -193,7 +221,7 @@ export class MapLayer {
     // the generated 2050 map's props (trees, rocks, villages, cars, fences): thin instances, drawn here and not by the unit layer
     let propStats: PropLayerStats | null = null;
     if (placements.length > 0 || decorPlacements.length > 0) {
-      this.props = new PropLayer(this.scene, root, new CompositePropProvider(art, new StandInPropProvider()));
+      this.props = new PropLayer(this.scene, root, new CompositePropProvider(art, new StandInPropProvider()), season);
       propStats = this.props.build([...placements, ...decorPlacements], grid);
     }
     this.art = art;
@@ -229,7 +257,7 @@ export class MapLayer {
       const k = (j * grid.samplesX + i) * 4;
       return [baked[k] as number, baked[k + 1] as number, baked[k + 2] as number];
     };
-    if (this.terrain.typeAt !== undefined) lookLink.ground = { surface: this.surfaces(grid, map.waterAreas, m3, this.terrain.typeAt), light };
+    if (this.terrain.typeAt !== undefined) lookLink.ground = { surface: this.surfaces(grid, map.waterAreas, m3, season === 'winter' ? underSnow(this.terrain.typeAt) : this.terrain.typeAt), light };
     // the ground cover: what the paint says grows here, off the roads, water, props and base pads; planned chunk by chunk as the camera reaches them
     if (lookLink.isOn('groundCover') && this.terrain.typeAt !== undefined) {
       const w = (grid.samplesX - 1 - 2 * grid.border) * 10;
@@ -257,7 +285,7 @@ export class MapLayer {
       this.cover.build({
         width: w, height: h, typeAt, heightAt: (x, y) => groundHeight(grid, x, y),
         blocked: (x, y) => blockers.blocked(x, y) || inWater(x, y),
-        starts: map.startPositions.map((s) => [s[0], s[1]] as const), seed: seedOf(loaded.id),
+        starts: map.startPositions.map((s) => [s[0], s[1]] as const), seed: seedOf(loaded.id), ...(season === 'summer' ? {} : { season }),
       }, { ...(this.worldLook === undefined ? {} : { worldLook: this.worldLook }), light });
       this.cover.setQuality(this.coverShare);
     }

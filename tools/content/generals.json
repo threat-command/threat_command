@@ -146,14 +146,13 @@
     {
       "key": "grid", "faction": "null-directive", "label": "Grid",
       "tagline": "Your power is my power. It wins by turning your lights off.",
-      "desc": "Adds the Herald, a walking reactor, from the start, and Linked Sentinels: Sentinels and Vetoes share damage and take less of it. Adds the Lien, which drains power from an enemy building into your grid (by card). Gives up the Auger and the Phalanx. Taps take half as much again, the Blackout lasts 5 seconds longer, and units have 10% less health.",
+      "desc": "Adds the Herald, a walking reactor, from the start, and Linked Sentinels: Sentinels and Vetoes share damage and take less of it. Adds the Lien, which drains power from an enemy building into your grid (by card). Gives up the Auger and the Phalanx. Taps take half as much again and the Blackout lasts 5 seconds longer.",
       "adds": [{ "slug": "herald", "from": "start" }, { "slug": "lien", "from": "card" }],
       "removes": ["auger", "phalanx"],
       "grants": {
         "upgrade": { "on": ["sentinel", "veto"], "effects": [{ "use": "armorLattice" }] }
       },
       "tilt": {
-        "health": [{ "kinds": ["infantry", "vehicle"], "percent": -10 }],
         "factors": { "tap.take": 1.5, "blackout.duration": 1.5 }
       }
     }

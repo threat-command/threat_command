@@ -11,6 +11,7 @@
 import type { LightV0, MapLookV0 } from '@threat-command/packs';
 import { SUN_BEARING_DEG, SUN_ELEVATION_DEG, SUN_ELEVATION_SHADOWS_DEG, sunTowardSim } from './envLook';
 import { parseLookParam } from './params';
+import type { SeasonId } from './season';
 
 export type Rgb = readonly [number, number, number];
 export type AtmosId = 'clear' | 'golden' | 'haze';
@@ -80,6 +81,32 @@ export const ATMOSPHERES: Readonly<Record<AtmosId, Atmosphere>> = {
   },
 };
 
+/**
+ * The light of a map with a season: one preset each, since the season is the weather (a summer map's preset comes from its id). `id` names the sound bed they share with the three above.
+ */
+export const SEASON_ATMOSPHERES: Readonly<Record<Exclude<SeasonId, 'summer'>, Atmosphere>> = {
+  // A soft low gold: warm, but the ground carries the colour, so the light is much paler than the sunset's copper.
+  autumn: {
+    id: 'golden',
+    fog: { color: [0.90, 0.80, 0.66], density: 0.00095, falloff: 1 / 110, base: 0, start: 240, max: 0.30 },
+    sky: { zenith: [0.38, 0.50, 0.68], horizon: [0.90, 0.80, 0.66] },
+    sun: { elevationDeg: 28, color: [1.0, 0.87, 0.68], intensity: 1.0 },
+    hemi: { color: [0.68, 0.76, 0.94], ground: [0.38, 0.30, 0.20], intensity: 0.16 },
+    terrain: { ambient: [0.43, 0.43, 0.47], diffuse: [1.14, 0.95, 0.68] },
+    cloudShadow: 0.8,
+  },
+  // A low pale sun over snow: blue in the shade, almost white in the light, and lit from below by the ground.
+  winter: {
+    id: 'clear',
+    fog: { color: [0.78, 0.84, 0.91], density: 0.00085, falloff: 1 / 110, base: 0, start: 245, max: 0.30 },
+    sky: { zenith: [0.42, 0.55, 0.74], horizon: [0.78, 0.84, 0.91] },
+    sun: { elevationDeg: 27, color: [1.0, 0.94, 0.86], intensity: 0.95 },
+    hemi: { color: [0.72, 0.83, 1.0], ground: [0.50, 0.54, 0.60], intensity: 0.20 },
+    terrain: { ambient: [0.50, 0.57, 0.68], diffuse: [0.76, 0.68, 0.56] },
+    cloudShadow: 0.6,
+  },
+};
+
 /** Mapless previews keep golden. Hash the content id, never the display name, match seed or session order. */
 export const DEFAULT_ATMOS = 'golden' as const;
 
@@ -90,17 +117,19 @@ function mapAtmosphere(mapId: string): AtmosId {
   return ATMOS_IDS[(hash >>> 0) % ATMOS_IDS.length]!;
 }
 
-export function parseAtmosphere(search: string, mapId = ''): Atmosphere | null {
+/** `?atmos=` wins; then the season's own light; then the stable pick from the map's id. */
+export function parseAtmosphere(search: string, mapId = '', season: SeasonId = 'summer'): Atmosphere | null {
   const params = new URLSearchParams(search);
   if (parseLookParam(params.get('look')).off.has('atmos')) return null;
   const asked = params.get('atmos');
   if (asked === 'off') return null;
   const id = ATMOS_IDS.find((i) => i === asked);
+  if (id === undefined && season !== 'summer') return SEASON_ATMOSPHERES[season];
   return ATMOSPHERES[id ?? mapAtmosphere(mapId)];
 }
 
-export function atmosphereFromLocation(mapId = ''): Atmosphere | null {
-  return parseAtmosphere(typeof location === 'undefined' ? '' : location.search, mapId);
+export function atmosphereFromLocation(mapId = '', season: SeasonId = 'summer'): Atmosphere | null {
+  return parseAtmosphere(typeof location === 'undefined' ? '' : location.search, mapId, season);
 }
 
 /** The sun's elevation the 2050 game uses: the preset's, else 30 degrees with the shadows slice, else 40. Every user of the sun (units, baked prop shadows, ground relief) asks here. */

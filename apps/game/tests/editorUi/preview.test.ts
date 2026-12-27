@@ -75,3 +75,23 @@ describe('preview pixels', () => {
     expect(averageRgb([10, 20, 30, 255, 30, 40, 50, 255, 255, 255, 255, 0])).toEqual([20, 30, 40]);
   });
 });
+
+describe('the season of a map in its preview', () => {
+  const inSeason = (season?: string): MapPreview => {
+    const f = folder();
+    if (season !== undefined) (f.doc as { meta: unknown }).meta = { season };
+    return previewOf(f, 40, () => false);
+  };
+  const colors = { textures: { 'generic.terrain.Grass': [96, 122, 58], 'generic.terrain.Rock': [120, 118, 112] }, fallback: [96, 122, 58], water: [60, 120, 180] } as Parameters<typeof previewPixels>[1];
+  /** The mean colour of the south half, the grass. */
+  const grass = (p: MapPreview): readonly number[] => { const px = previewPixels(p, colors); return averageRgb(px.slice(px.length / 2)); };
+
+  it('is in the data only when the map has one, and colours the picture', () => {
+    expect('season' in inSeason()).toBe(false);
+    expect([inSeason('winter').season, inSeason('autumn').season]).toEqual(['winter', 'autumn']);
+    const [summer, autumn, winter] = [grass(inSeason()), grass(inSeason('autumn')), grass(inSeason('winter'))] as [number[], number[], number[]];
+    expect(summer[1]).toBeGreaterThan(summer[0] as number);
+    expect(autumn[0]).toBeGreaterThan(autumn[1] as number);
+    for (let k = 0; k < 3; k++) expect(winter[k]).toBeGreaterThan((summer[k] as number) + 30);
+  });
+});

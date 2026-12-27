@@ -49,7 +49,7 @@ describe('Fray plans per general (F13)', () => {
     expect(unitsOf(p)).not.toContain('u2050.Sling');
     expect(unitsOf(p)).not.toContain('u2050.Magpie');
     const execute = p.scripts.find((s) => s.name === 'Wave Execute Normal')!;
-    expect(execute.when.flat().some((c) => c.kind === 'stagedValue' && c.args.includes(8000))).toBe(true);
+    expect(execute.when.flat().some((c) => c.kind === 'stagedValue' && c.args.includes(1500))).toBe(true);
     // F14: the army also leaves once it holds one stolen unit; no other Fray plan has the row
     expect(execute.when.filter((g) => g.some((c) => c.kind === 'stolenUnits' && c.args.includes(1))).length).toBe(1);
     for (const other of [planOf(undefined), planOf('Wreckers'), planOf('SkyRats')]) expect(other.scripts.some((x) => x.when.flat().some((c) => c.kind === 'stolenUnits'))).toBe(false);

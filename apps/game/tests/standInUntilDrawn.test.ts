@@ -8,7 +8,8 @@ import type { VisualStatesV1 } from '@threat-command/packs';
 import { conditionBit } from '@threat-command/packs/sim';
 import type { LoadedUnit } from '@threat-command/client/data/unitSource';
 import { UnitLayer, type SyncOptions } from '../src/render/units';
-import { SkinTemplate } from '../src/render/skin';
+import { MODEL_RETRY_MS, SkinTemplate } from '../src/render/skin';
+import { onArtFailures } from '../src/render/artFailures';
 import type { Pose } from '../src/sim/snapshotStore';
 import type { TemplateInfo } from '../src/sim/protocol';
 
@@ -44,6 +45,7 @@ describe('the stand-in stays until the model can be drawn', () => {
   let scene: Scene;
   let layer: UnitLayer;
   let load: Record<string, () => void>;
+  let fail: Record<string, () => void>;
   let compiled: Set<string>;
 
   beforeEach(async () => {
@@ -55,6 +57,7 @@ describe('the stand-in stays until the model can be drawn', () => {
     await vi.waitFor(() => expect(warm.isReady(true)).toBe(true));
     warm.dispose(false, true);
     load = {};
+    fail = {};
     compiled = new Set();
     // Babylon's own answer for every mesh but the model's, which is "compiling" until the test says otherwise
     const real = Mesh.prototype.isReady;
@@ -71,7 +74,11 @@ describe('the stand-in stays until the model can be drawn', () => {
         mesh.material = mat; mesh.parent = root;
         c.transformNodes.push(root); c.meshes.push(mesh); c.materials.push(mat);
         scene.removeTransformNode(root); scene.removeMesh(mesh); scene.removeMaterial(mat);
-        p = new Promise((done) => { load[path] = () => done(c); });
+        p = new Promise((done, refused) => {
+          load[path] = () => done(c);
+          // as SkinTemplate.container does: a refused load is forgotten, so the next ask reads again
+          fail[path] = () => { containers.delete(path); refused(new TypeError('Failed to fetch dynamically imported module: pbrMaterial.pure.js')); };
+        });
         containers.set(path, p);
       }
       return p;
@@ -119,5 +126,28 @@ describe('the stand-in stays until the model can be drawn', () => {
     compiled.add('models/damaged.glb');
     await frame(damaged());
     expect(shown()).toEqual(['models/damaged.glb']);
+  });
+
+  it('a model that will not load leaves the plain stand-in, says so, and is asked for again until it arrives', async () => {
+    compiled.add('models/whole.glb');
+    let now = 1_000;
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    const warned: boolean[] = [];
+    const off = onArtFailures((failed) => warned.push(failed));
+    await frame();
+    fail['models/whole.glb']!();
+    await frame();
+    await frame();
+    expect(shown()).toEqual(['body1']);
+    expect(scene.meshes.filter((m) => m.material?.wireframe === true)).toEqual([]); // no magenta box
+    expect(warned).toEqual([true]);
+    now += MODEL_RETRY_MS[0]!;
+    await frame();
+    load['models/whole.glb']!();
+    await frame();
+    await frame();
+    expect(shown()).toEqual(['models/whole.glb']);
+    expect(warned).toEqual([true, false]);
+    off();
   });
 });

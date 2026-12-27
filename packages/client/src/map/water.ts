@@ -21,6 +21,7 @@ import type { RgbaImage } from '@threat-command/formats';
 import type { MapLookV0, MapV0, WaterSettingsV0 } from '@threat-command/packs';
 import { terrainLighting, waterColor } from './lighting';
 import { riverMesh, standingWaterQuads, trapezoidMesh, type Pt3 } from './waterGeometry';
+import type { SeasonId } from '../look/season';
 import { buildWater2050Mesh, type RiverCourse } from './water2050';
 import { bindWater2050Frame, createWater2050Material, createWaterSurfaceTexture } from './water2050Material';
 import type { WorldLookUniforms } from '../look/worldLook';
@@ -131,6 +132,8 @@ export interface WaterInput {
   heights?: Uint8Array;
   /** River courses (`maps/<slug>/rivers.json`): the 2050 look's flow. */
   rivers?: readonly RiverCourse[];
+  /** The map's season, for the 2050 look (ice at the banks, leaves on the water); absent: summer. */
+  season?: SeasonId;
 }
 
 export interface WaterSnapshot {
@@ -309,7 +312,7 @@ export class WaterView {
     if (m.indices.length === 0) return;
     const surface = createWaterSurfaceTexture(this.scene);
     this.textures.push(surface);
-    const mat = createWater2050Material(this.scene, { heights: input.heightTexture, cells: input.cellsTexture, grid }, surface, this.worldLook);
+    const mat = createWater2050Material(this.scene, { heights: input.heightTexture, cells: input.cellsTexture, grid }, surface, this.worldLook, input.season);
     this.material2050 = mat;
     const mesh = new Mesh('water2050', this.scene);
     const vd = new VertexData();

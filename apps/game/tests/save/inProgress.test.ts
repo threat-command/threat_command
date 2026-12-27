@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { setup2050 } from './fixtures2050';
 import type { FromSim, RestorePlan, RestoreResult, SimSaveState, SimSetup } from '../../src/sim/protocol';
 import { SimHost } from '../../src/sim/simHost';
-import { freshPlan } from '../../src/sim/inProgress';
+import { freshPlan, needsArmy, nextOpening } from '../../src/sim/inProgress';
 import type { World } from '@threat-command/sim';
 
 const hex = (n: number): string => (n >>> 0).toString(16).padStart(8, '0');
@@ -30,9 +30,9 @@ function host() {
 const restoredOf = (posted: FromSim[]): RestoreResult | undefined => (posted.find((p) => p.t === 'restored') as { result: RestoreResult } | undefined)?.result;
 
 /** The fast-forward of a new game, as the page starts it. */
-function fastForward(setup: SimSetup, ticks: number) {
+function fastForward(setup: SimSetup, ticks: number, needArmy = false) {
   const x = host();
-  x.h.handle({ t: 'init', setup, restore: freshPlan(ticks) });
+  x.h.handle({ t: 'init', setup, restore: freshPlan(ticks, needArmy) });
   for (let i = 0; i < 1000 && x.h.isRestoring; i++) x.h.pump(i);
   return { ...x, result: restoredOf(x.posted), world: x.h.currentWorld as World };
 }
@@ -107,6 +107,23 @@ describe('start in progress: the fast-forward and the handover', () => {
     expect(ofAi(w, 2, T) + ofAi(w, 3, T) + ofAi(w, 4, T)).toBeGreaterThan(3);
     // and the three others are still computer players
     expect([2, 3, 4].map((p) => w.players[p]?.type)).toEqual(['computer', 'computer', 'computer']);
+  }, 240_000);
+
+  it('turns down an opening that hands the person no armed unit, and the next seed hands over an army (Argent at 5:00 on seed 61 keeps its base and money and has lost its army)', async () => {
+    const T = 5 * MIN;
+    const setup = await opening('u2050.FactionArgent', 5);
+    const armedOf = (w: World): number => w.objects().filter((o) => o.owner === 1 && !o.template.kinds.includes('structure') && o.template.kinds.includes('canAttack')).length;
+    const bare = fastForward(setup, T, true);
+    expect(bare.result).toMatchObject({ ok: false, code: 'unarmed', tick: T });
+    // not asked (a load, a replay, the last try), the same opening is handed over as it is
+    const asIs = fastForward(setup, T);
+    expect(asIs.result).toMatchObject({ ok: true, tick: T });
+    expect(armedOf(asIs.world)).toBe(0);
+    const wipes = [{ seed: setup.seed, ticks: T, at: T, unarmed: true }];
+    const next = nextOpening({ ticks: T, difficulty: 'hard', seed: setup.seed }, wipes)!;
+    const again = fastForward({ ...setup, seed: next.opening.seed } as SimSetup, T, needsArmy(wipes));
+    expect(again.result).toMatchObject({ ok: true, tick: T });
+    expect(armedOf(again.world)).toBeGreaterThanOrEqual(1);
   }, 240_000);
 
   it('hands over the rank and sciences the opening earned (minute 9, with the first seed from 61 whose four Hard AIs still have the person\'s side at 9:00: a Hard four-way match is chaos that any change to the fights moves, and a side overrun before the stage hands nothing over, which is the wiped case the test below covers; the person is Null Directive)', async () => {

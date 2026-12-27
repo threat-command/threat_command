@@ -5,7 +5,8 @@ import type { UiContext } from './context';
 import { button, h, segmented, slider, toggle } from './dom';
 import { icon } from './icons';
 import { layoutsFor } from '@threat-command/mapkit';
-import { BIOMES_2050, biome2050Of } from '../../ui/theme2050/maps';
+import { seasonOf } from '@threat-command/packs';
+import { BIOMES_2050, biome2050Of, SEASONS_2050 } from '../../ui/theme2050/maps';
 import { defaultForm, formFrom, generateError, parseSeed, PreviewRunner, randomSeed, settingsOf, sizeFits, symmetryChoices, withPlayers } from './generate';
 import type { GenerateForm, SymmetryChoice } from './generate';
 import { SIZES } from './library';
@@ -101,6 +102,7 @@ export class GenerateScreen {
     const sym = segmented({ name: 'symmetry', label: 'Layout', value: symmetryChoices(f.players).some((c) => c.id === f.symmetry) ? f.symmetry : 'auto', grid: true,
       options: symmetryChoices(f.players).map((c) => ({ value: c.id, label: SYM_SHORT[c.id], title: c.label })), onChange: (v) => { this.set('symmetry', v); sym.set(v); } });
     const biome = segmented({ name: 'biome', label: 'Biome', value: biome2050Of(f.biome), options: BIOMES_2050.map((id) => ({ value: id, label: sentenceCase(typeName(id)) })), onChange: (v) => this.set('biome', v) });
+    const season = segmented({ name: 'season', label: 'Season', value: seasonOf(f.season), options: SEASONS_2050.map((o) => ({ ...o })), onChange: (v) => { this.set('season', v); season.set(v); } });
     const suited = layoutsFor(f.players, f.size);
     const layoutNow = f.layout !== undefined && suited.includes(f.layout as never) ? f.layout : 'auto';
     const FAMILY: Record<string, string> = { auto: 'Any', star: 'Star', ring: 'Ring road', fronts: 'Fronts', valley: 'Valley', corridors: 'Corridors', scatter: 'Scattered' };
@@ -130,6 +132,7 @@ export class GenerateScreen {
       labelled('Size', sizeCards),
       labelled('Layout', family.el),
       labelled('Biome', biome.el),
+      labelled('Season', season.el),
       h('div', { class: 'ed-group' }, h('h3', { class: 'ed-eyebrow', text: 'Symmetry' }), f.wild ? h('p', { class: 'ed-note', text: 'Wild mode is on: the map has no symmetry.' }) : labelled('Mirroring', sym.el), wild.el),
       seg('resources', 'Resources', [{ value: 'low', label: 'Low' }, { value: 'standard', label: 'Standard' }, { value: 'high', label: 'High' }]),
       seg('water', 'Water', [{ value: 'none', label: 'None' }, { value: 'lakes', label: 'Lakes' }, { value: 'river', label: 'River' }, { value: 'mixed', label: 'River and lakes' }, { value: 'coast', label: 'Coast' }]),

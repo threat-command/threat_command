@@ -1,4 +1,4 @@
-// `npm run maps:hero -- calder-ford|hollow-pines|saltreach|marrowdyke|ashgrove|brightmesa|redcut|ironvale|coldwater|hollowmere [--out DIR]`: writes a hero map's source folder to content/maps/core/<slug>/ and its camera spots beside this script.
+// `npm run maps:hero -- calder-ford|hollow-pines|saltreach|marrowdyke|ashgrove|brightmesa|redcut|ironvale|coldwater|hollowmere|stairfell|kestrel-vale|razorback [--out DIR]`: writes a hero map's source folder to content/maps/core/<slug>/ and its camera spots beside this script.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { SPOTS, writeCalderFord } from './calder-ford';
@@ -11,6 +11,9 @@ import { SPOTS as REDCUT_SPOTS, writeRedcut } from './redcut';
 import { SPOTS as COLD_SPOTS, writeColdwater } from './coldwater';
 import { SPOTS as HOLLOWMERE_SPOTS, writeHollowmere } from './hollowmere';
 import { SPOTS as IRON_SPOTS, writeIronvale } from './ironvale';
+import { SPOTS as STAIR_SPOTS, writeStairfell } from './stairfell';
+import { SPOTS as KESTREL_SPOTS, writeKestrelVale } from './kestrel-vale';
+import { SPOTS as RAZOR_SPOTS, writeRazorback } from './razorback';
 
 const repo = (rel: string): string => fileURLToPath(new URL(`../../../${rel}`, import.meta.url));
 const MAPS: Record<string, { write: (out: string) => { folder: string; objects: number }; spots: readonly unknown[] }> = {
@@ -24,6 +27,9 @@ const MAPS: Record<string, { write: (out: string) => { folder: string; objects: 
   coldwater: { write: writeColdwater, spots: COLD_SPOTS },
   hollowmere: { write: writeHollowmere, spots: HOLLOWMERE_SPOTS },
   ironvale: { write: writeIronvale, spots: IRON_SPOTS },
+  stairfell: { write: writeStairfell, spots: STAIR_SPOTS },
+  'kestrel-vale': { write: writeKestrelVale, spots: KESTREL_SPOTS },
+  razorback: { write: writeRazorback, spots: RAZOR_SPOTS },
 };
 const slug = process.argv[2] ?? '';
 const map = MAPS[slug];

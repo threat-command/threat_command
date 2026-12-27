@@ -4,7 +4,7 @@
 
 import { encodePngRaw } from '@threat-command/formats';
 import type { Deflate } from '@threat-command/formats';
-import { validateMapSrc } from '@threat-command/packs';
+import { seasonOf, validateMapSrc } from '@threat-command/packs';
 import type { BridgeTemplateV0, MapAreaV1, MapBridgeV3, MapLookV1, MapPaletteV0, MapRoadV3, MapSrcDecalV0, MapSrcDecorV0, MapSrcRoadV0, MapSrcV0, MapV4, PtV0, RoadTypesV0 } from '@threat-command/packs';
 import { fromMapPack } from '@threat-command/sim';
 import type { MapPackInput } from '@threat-command/sim';
@@ -170,7 +170,7 @@ function buildDoc(src: MapSrcV0, ai: DerivedAi, dirPrefix: string): MapV4 {
     civilianPlayer: 'civilian',
     roads: roadSegments(src.roads),
     bridges: src.bridges.map((b): MapBridgeV3 => ({ template: b.template, from: [b.from[0], b.from[1]], to: [b.to[0], b.to[1]], name: b.name, health: null, ...(b.overpass === true ? { overpass: true } : {}) })),
-    meta: { title: src.meta.title, author: src.meta.author, description: src.meta.description, sizeClass: src.meta.sizeClass, biome: src.meta.biome, generated: src.meta.lineage.generator !== null, lineage: src.meta.lineage, logicHash: null, lookHash: null, sourceHash: null },
+    meta: { title: src.meta.title, author: src.meta.author, description: src.meta.description, sizeClass: src.meta.sizeClass, biome: src.meta.biome, generated: src.meta.lineage.generator !== null, lineage: src.meta.lineage, logicHash: null, lookHash: null, sourceHash: null, ...(seasonOf(src.meta.season) === 'summer' ? {} : { season: seasonOf(src.meta.season) }) },
   };
 }
 
@@ -235,7 +235,9 @@ export async function compile(folder: MapSrcFolder, opts: CompileOptions = {}): 
   const decalPart = out.decals.length === 0 ? [] : [utf8('gen.map-decals/0\n'), utf8(sortedJson(out.decals)), utf8('\n')];
   // the authored scenery is look too: in `lookHash` only when there is some, never in `logicHash`
   const decorPart = out.decor.length === 0 ? [] : [utf8('gen.map-decor/0\n'), utf8(sortedJson(out.decor)), utf8('\n')];
-  const lookHash = await sha256Hex(utf8('gen.map-look-hash/0\n'), utf8(sortedJson({ ...out.look, id: undefined })), utf8('\n'), new Uint8Array(out.cells.buffer, out.cells.byteOffset, out.cells.byteLength).slice(), ...decalPart, ...decorPart);
+  // the season is look: in `lookHash` only when the map has one that is not summer (the look every map had before seasons), never in `logicHash`
+  const seasonPart = out.map.meta.season === undefined ? [] : [utf8(`gen.map-season/0\n${out.map.meta.season}\n`)];
+  const lookHash = await sha256Hex(utf8('gen.map-look-hash/0\n'), utf8(sortedJson({ ...out.look, id: undefined })), utf8('\n'), new Uint8Array(out.cells.buffer, out.cells.byteOffset, out.cells.byteLength).slice(), ...decalPart, ...decorPart, ...seasonPart);
   const sourceHash = await sourceHashOf(folder);
   out.logicHash = logicHash;
   out.lookHash = lookHash;

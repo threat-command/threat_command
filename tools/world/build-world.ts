@@ -161,7 +161,8 @@ function fieldTile(crop: Rgb, soil: Rgb, kind: 'crops' | 'stubble'): Rgb {
 
 /**
  * One road atlas (512 x 512 RGBA). The straight strip is the 128 px band centred on row 85, tileable along u, its alpha feathered at both edges with a rough edge so a road is not a ruler
- * line. The junction pieces are drawn at EA's offsets: each is the road surface under an alpha shape that joins the straight strip's body (a disc for the 4-way, tee, Y and H, arcs for the curves).
+ * line. The junction and curve pieces stand where the engine's `load*` functions sample them (`roadJunctions.ts`): each offset there is the piece's ANCHOR (the joint), not a corner of its
+ * picture, and 128 px is one road width. A piece is the road surface under the arms that meet there, each with the straight strip's own edge, so it joins the strips without a step.
  */
 function roadAtlas(tex: Rgb, r: RoadSrc): Uint8Array {
   const data = new Uint8Array(SIZE * SIZE * 4);
@@ -178,41 +179,37 @@ function roadAtlas(tex: Rgb, r: RoadSrc): Uint8Array {
     data[o] = cr; data[o + 1] = cg; data[o + 2] = cb; data[o + 3] = clamp8(a * 255);
   };
   const half = 64;
+  const rough = (x: number, y: number): number => (hash2(x >> 2, y >> 2, 3) - 0.5) * 6;
+  /** The road's alpha `d` pixels from its centre line. */
+  const edge = (d: number, x: number, y: number): number => sstep(half + rough(x, y), half - r.feather + rough(x, y), d);
   // the straight strip: rows 21..149, centre 85
-  for (let y = 0; y < 170; y++) for (let x = 0; x < SIZE; x++) {
-    const d = Math.abs(y - 85);
-    const rough = (hash2(x >> 2, y >> 2, 3) - 0.5) * 6;
-    put(x, y, sstep(half + rough, half - r.feather + rough, d));
-  }
-  // a piece: alpha from a signed shape distance (negative inside), over the same surface
-  const piece = (x0: number, y0: number, w: number, h: number, inside: (px: number, py: number) => number): void => {
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const dist = inside(x, y);
-      put(x0 + x, y0 + y, sstep(r.feather * 0.4, -r.feather * 0.4, dist) * (x > 1 && y > 1 && x < w - 2 && y < h - 2 ? 1 : 0));
-    }
+  for (let y = 0; y < 170; y++) for (let x = 0; x < SIZE; x++) put(x, y, edge(Math.abs(y - 85), x, y));
+  // a piece: the alpha of the shape at (dx, dy) from its anchor, over the box x0..x1, y0..y1 round it
+  const piece = (ax: number, ay: number, [x0, y0, x1, y1]: readonly [number, number, number, number], alpha: (dx: number, dy: number, x: number, y: number) => number): void => {
+    for (let y = ay + y0; y <= ay + y1; y++) for (let x = ax + x0; x <= ax + x1; x++) put(x, y, alpha(x - ax, y - ay, x, y));
   };
-  const bandHalf = 36;
-  // tee and 4-way: a cross of bands
-  const cross = (px: number, py: number, w: number, h: number, arms: { l: boolean; r: boolean; t: boolean; b: boolean }): number => {
-    const cx = w / 2;
-    const cy = h / 2;
-    let d = 1e9;
-    d = Math.min(d, Math.hypot(px - cx, py - cy) - bandHalf);
-    if (arms.l) d = Math.min(d, Math.max(Math.abs(py - cy) - bandHalf, px - cx));
-    if (arms.r) d = Math.min(d, Math.max(Math.abs(py - cy) - bandHalf, cx - px));
-    if (arms.t) d = Math.min(d, Math.max(Math.abs(px - cx) - bandHalf, py - cy));
-    if (arms.b) d = Math.min(d, Math.max(Math.abs(px - cx) - bandHalf, cy - py));
-    return d;
+  /** An arm running from the anchor toward (ux, uy): the distance to that ray. */
+  const arm = (dx: number, dy: number, ux: number, uy: number): number => (dx * ux + dy * uy > 0 ? Math.abs(dx * uy - dy * ux) : Math.hypot(dx, dy));
+  const D = Math.SQRT1_2;
+  // tee: the through road runs up and down, the stem goes right. 4-way: both run through.
+  piece(425, 255, [-67, -67, 67, 67], (dx, dy, x, y) => Math.max(edge(Math.abs(dx), x, y), dx >= 0 ? edge(Math.abs(dy), x, y) : 0));
+  piece(425, 425, [-67, -67, 67, 67], (dx, dy, x, y) => Math.max(edge(Math.abs(dx), x, y), edge(Math.abs(dy), x, y)));
+  // Y: one arm up, two down at 45 degrees
+  piece(255, 226, [-101, -37, 101, 101], (dx, dy, x, y) => edge(Math.min(arm(dx, dy, 0, -1), arm(dx, dy, -D, D), arm(dx, dy, D, D)), x, y));
+  // slanted tee: the through road runs up and down, the arm leaves down and to the right
+  piece(202, 364, [-64, -35, 154, 138], (dx, dy, x, y) => edge(Math.min(Math.abs(dx), arm(dx, dy, D, D)), x, y));
+  // the fade at a road's loose end: clear beyond it (left), solid where it meets the strip
+  piece(106, 425, [-31, -68, 17, 68], (dx, dy, x, y) => edge(Math.abs(dy), x, y) * sstep(-31, 17, dx));
+  // curves: 30 degrees of a ring, entering at the anchor's left heading right and turning UP (`loadCurve` bends to its left); its radius is 1.5 road widths, or half a width for a tight bend (`loadCurve`)
+  const curve = (ay: number, radius: number): void => {
+    const outer = radius + half + 3;
+    piece(4, ay, [-4, -radius, Math.ceil(outer * 0.53), half + 3], (dx, dy, x, y) => {
+      const turned = Math.atan2(dx, radius + dy);
+      return turned < -0.03 || turned > Math.PI / 6 + 0.01 ? 0 : edge(Math.abs(Math.hypot(dx, radius + dy) - radius), x, y);
+    });
   };
-  piece(425, 255, 87, 87, (x, y) => cross(x, y, 87, 87, { l: true, r: true, t: false, b: true }));
-  piece(425, 425, 87, 87, (x, y) => cross(x, y, 87, 87, { l: true, r: true, t: true, b: true }));
-  piece(255, 226, 120, 120, (x, y) => cross(x, y, 120, 120, { l: true, r: true, t: false, b: true }));
-  piece(202, 364, 90, 60, (x, y) => Math.abs(y - 30) - bandHalf * 0.8);
-  piece(106, 425, 64, 87, (x, y) => Math.abs(x - 32) - 26);
-  // curves: a quarter ring around the lower-left corner of the piece
-  const ring = (cx: number, cy: number, radius: number) => (x: number, y: number): number => Math.abs(Math.hypot(x - cx, y - cy) - radius) - bandHalf * 0.8;
-  piece(4, 255, 250, 165, ring(0, 165, 165 - bandHalf * 0.8 - 8));
-  piece(4, 425, 100, 87, ring(0, 87, 87 - bandHalf * 0.8 - 6));
+  curve(255, 192);
+  curve(425, 64);
   return encodePngRaw({ width: SIZE, height: SIZE, channels: 4, bitDepth: 8, data }, { deflate });
 }
 

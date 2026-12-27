@@ -2,6 +2,7 @@
 // Links that carry any other direct-start parameter (`mapsettings`, `rules`, `autopilot`, `scenario`) keep the old start (games/native2050.ts, the fixture placeholder).
 import { defaultForm, defaultSizeFor } from '../../editor/ui/generate';
 import type { MapSizeId } from '../../editor/ui/generate';
+import { seasonOf } from '@threat-command/packs';
 import { biome2050Of } from './maps';
 import { sideInfo } from '@threat-command/client/ui/skirmishChoice';
 import { noRushOf, setNoRush } from '@threat-command/client/ui/skirmishSetup';
@@ -19,7 +20,7 @@ export function isDirectMapStart(params: URLSearchParams): boolean {
 }
 
 /**
- * The shell's setup for a direct-start link: you against a Medium AI on the named core map (`mapcore` wins) or on the map generated from `mapseed` (`&mapsize=S|M|L|XL`, default Medium; `&mapbiome=u2050.arid`, default temperate).
+ * The shell's setup for a direct-start link: you against a Medium AI on the named core map (`mapcore` wins) or on the map generated from `mapseed` (`&mapsize=S|M|L|XL`, default Medium; `&mapbiome=u2050.arid`, default temperate; `&mapseason=autumn|winter`, default summer).
  * `&general=<key>` (`standard` or a general of your faction) sets your slot's general, for QA and test saves, and `&norush=<1|3|5|10>` the minutes the AI does not attack; `generals` is the game's list (`activeContentSet().generals`).
  */
 export async function directSetup(params: URLSearchParams, coreStarts: (slug: string) => Promise<number>, generals: readonly GeneralEntry[] = []): Promise<Setup2050> {
@@ -39,5 +40,6 @@ async function directMap(params: URLSearchParams, coreStarts: (slug: string) => 
   if (seedParam === '' || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error(`?mapseed=${seedParam} is not a seed (an integer 0..4294967295)`);
   const size = params.get('mapsize');
   const sized: MapSizeId = size === 'S' || size === 'M' || size === 'L' || size === 'XL' ? size : defaultSizeFor(2);
-  return newSetup({ source: 'generate', form: { ...defaultForm(seed, biome2050Of(params.get('mapbiome'))), roads: 'some', size: sized } }, 2);
+  const season = seasonOf(params.get('mapseason'));
+  return newSetup({ source: 'generate', form: { ...defaultForm(seed, biome2050Of(params.get('mapbiome'))), roads: 'some', size: sized, ...(season === 'summer' ? {} : { season }) } }, 2);
 }

@@ -16,6 +16,7 @@ import { activeContentSet, hasActiveContentSet } from '@threat-command/client/co
 import { pan, rotateBy, zoomBy } from '../input/camera';
 import { projectToScreen } from '../input/selection';
 import type { CameraBounds, CameraState } from '../input/camera';
+import { seasonOf } from '@threat-command/packs';
 import type { MapBiomeV0, MapGenSettingsV0, MapPaletteV0 } from '@threat-command/packs';
 import { GeneratedMapsSource } from '../data/generatedMaps';
 import { ensureContentSet } from '../content/games';
@@ -856,7 +857,7 @@ export class EditorSession implements EditorApi {
     const cls = (v: ValidationView | null): ValidationView | null => (v === null ? null : { ...v, stale: v.stale || this.doc.revision !== this.validationRev });
     const store = this.library;
     return {
-      mapId: d.meta.id, title: d.meta.title, author: d.meta.author, description: d.meta.description, biome: d.meta.biome, timeOfDay: d.meta.timeOfDay, weather: d.meta.weather, sizeClass: d.meta.sizeClass,
+      mapId: d.meta.id, title: d.meta.title, author: d.meta.author, description: d.meta.description, biome: d.meta.biome, season: seasonOf(d.meta.season), timeOfDay: d.meta.timeOfDay, weather: d.meta.weather, sizeClass: d.meta.sizeClass,
       cells: [d.grid.samplesX - 1 - 2 * d.grid.border, d.grid.samplesY - 1 - 2 * d.grid.border], generated: d.meta.lineage.generator !== null, persisted: this.persisted,
       storeLabel: this.storeLabel, storeWritable: store?.writable ?? false, dirty: this.doc.dirty, canUndo: this.doc.canUndo, canRedo: this.doc.canRedo, undoDepth: this.doc.undoDepth, revision: this.doc.revision,
       logicHash: this.logicHash, tool: this.toolId, options: this.options, hint: this.tool.hint, overlay: this.overlayMode, grid: this.gridOn, symmetry: this.symmetry, showAi: this.showAi, showLanes: this.showLanes,

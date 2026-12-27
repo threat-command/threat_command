@@ -54,8 +54,10 @@ for (let t = 0; t < MAX_TICKS && done < 0; t++) {
     const obj = world.get(o.id);
     if (obj === undefined) continue;
     let k = step.get(o.id)!;
-    // advance through every waypoint within 60 units, then send the unit to the next one a stretch (up to 150 units) ahead
-    while (k < path.length - 1 && Math.hypot(obj.pos.x - path[k]![0], obj.pos.y - path[k]![1]) < 60) k++;
+    // advance through every waypoint within 60 units or already passed (the one after it is nearer: a unit that takes a bend wider than 60 would otherwise be sent back to it for ever),
+    // then send the unit to the next one a stretch (up to 150 units) ahead
+    const off = (i: number): number => Math.hypot(obj.pos.x - path[i]![0], obj.pos.y - path[i]![1]);
+    while (k < path.length - 1 && (off(k) < 60 || off(k + 1) < off(k))) k++;
     if (k !== step.get(o.id) || t % 60 === 0) { // a unit that stopped is told again once a second or two
       let j = k;
       let run = 0;

@@ -8,6 +8,7 @@
 // Babylon side: water2050Material.ts (the shader) and WaterView (water.ts).
 import { HEIGHT_STEP } from './lighting';
 import { WATER_CELL } from './waterGeometry';
+import type { SeasonId } from '../look/season';
 
 /** A river's course as the map compiler writes it: the centre line in the direction of flow, the nominal wet width, and whether it closes on itself (the ring river). */
 export interface RiverCourse {
@@ -83,6 +84,26 @@ export const WATER_2050 = {
   foamStrength: 0.55,
   foamTile: 23,
 } as const;
+
+/** The numbers of the water a season changes; `shore` is the season's own (water2050Material.ts SEASON_WATER): x and y the depth the ice or the leaves reach out to, z the ice's share on running water, w the light. */
+type Numbers<T> = T extends readonly number[] ? { readonly [I in keyof T]: number } : number;
+type WaterLook = { readonly [K in keyof typeof WATER_2050]: Numbers<(typeof WATER_2050)[K]> };
+type WaterSeason = Partial<WaterLook> & { readonly shore: readonly [number, number, number, number] };
+const WATER_SEASONS: Readonly<Record<Exclude<SeasonId, 'summer'>, WaterSeason>> = {
+  // cold, clear and nearly black, so the ice and the snowy bank stand off it; little foam and a grey sky in it
+  winter: {
+    shallow: [0.17, 0.21, 0.21], deep: [0.04, 0.10, 0.135], riverDeep: [0.05, 0.115, 0.135], clearDepth: 2.2, waveStrength: [0.2, 0.1], foamStrength: 0.15,
+    skyZenith: [0.38, 0.47, 0.60], skyMid: [0.55, 0.63, 0.72], skyHorizon: [0.78, 0.84, 0.91], skyGain: 1.05, shore: [1.8, 6.4, 0.85, 1.0],
+  },
+  // browner, with the leaves steeped in it
+  autumn: {
+    shallow: [0.28, 0.235, 0.115], deep: [0.075, 0.135, 0.115], riverDeep: [0.125, 0.145, 0.085], skyZenith: [0.30, 0.42, 0.62], skyMid: [0.58, 0.62, 0.66], skyHorizon: [0.90, 0.82, 0.70], skyGain: 1.15,
+    shore: [1.5, 1.5, 1, 1.0],
+  },
+};
+/** The water's numbers in a season: `WATER_2050` itself in summer. */
+export const waterOf = (season: SeasonId): WaterLook & { readonly shore: readonly [number, number, number, number] } =>
+  (season === 'summer' ? { ...WATER_2050, shore: [0, 0, 0, 0] } : { ...WATER_2050, ...WATER_SEASONS[season] });
 
 /** Mid-stream speed (world units a second) of a river `width` wide. */
 export function riverSpeed(width: number): number {

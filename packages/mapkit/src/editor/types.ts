@@ -1,7 +1,7 @@
 // The editor model's vocabulary (docs/plans/maps-2050.md 5.2): every edit is a plain JSON command `{ op, args }`, so undo and redo, autosave, tests and agents that tune maps
 // from the command line all run the same code. No DOM, no Babylon, no game names.
 
-import type { MapSrcAiPathV0, MapSrcV0, PtV0 } from '@threat-command/packs';
+import type { MapSeasonV0, MapSrcAiPathV0, MapSrcV0, PtV0 } from '@threat-command/packs';
 
 export type Pt = PtV0;
 export type Shape = 'circle' | 'square';
@@ -72,7 +72,7 @@ export type EditCommand =
   | { op: 'ai.area.set'; args: { name: string; points: Pt[] } }
   | { op: 'ai.area.unlock'; args: { name: string } }
   // map
-  | { op: 'meta.set'; args: { title?: string; author?: string; description?: string; biome?: string; timeOfDay?: MapSrcV0['meta']['timeOfDay']; weather?: MapSrcV0['meta']['weather'] } }
+  | { op: 'meta.set'; args: { title?: string; author?: string; description?: string; biome?: string; timeOfDay?: MapSrcV0['meta']['timeOfDay']; weather?: MapSrcV0['meta']['weather']; season?: MapSeasonV0 } }
   | { op: 'map.resize'; args: { cellsX: number; cellsY: number; anchor?: Anchor } }
   | { op: 'map.symmetry'; args: { mode: SymmetryMode; parts?: SymmetryPart[] } };
 

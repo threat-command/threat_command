@@ -11,6 +11,7 @@ import type { MapBiomeV0, MapGenSettingsV0, MapLibraryV0, MapPaletteV0, MapRepor
 import { TIMES_OF_DAY, MAP_WEATHERS } from './validateMaps';
 import { MAX_MAP_DECALS, MAX_STRIP_POINTS } from './mapDecals';
 import { MAX_MAP_DECOR } from './mapDecor';
+import { MAP_SEASONS } from './mapSeason';
 import type { ValidationIssue, ValidationResult } from './validate';
 
 const pt = tuple(num, num);
@@ -20,16 +21,16 @@ const rec = (of: T): T => ({ k: 'rec', of });
 
 export const MAP_SRC_TYPE: T = withOptional({
   schema: lit('gen.map-src/0'),
-  meta: obj({
+  meta: withOptional({
     id: ne, title: str, author: str, description: str, game: str,
     requires: obj({ palette: str, world: nstr }),
     sizeClass: oneOf('S', 'M', 'L', 'XL', 'custom'), biome: str,
-    timeOfDay: oneOf(...TIMES_OF_DAY), weather: oneOf(...MAP_WEATHERS),
+    timeOfDay: oneOf(...TIMES_OF_DAY), weather: oneOf(...MAP_WEATHERS), season: oneOf(...MAP_SEASONS),
     lineage: obj({ generator: nullable(withOptional({ generator: str, version: str, settings: any, objectiveRoutes: arr({ k: 'or', of: [
       obj({ uid: ne, role: oneOf('cannon', 'droneTower'), status: lit('routeSite'), from: int(1, 8), to: int(1, 8), floor: num, coverage: num, roadCoverage: num }),
       obj({ uid: ne, role: oneOf('cannon', 'droneTower'), status: lit('noRouteSite'), reason: ne }),
     ] }, 0, 16) }, ['objectiveRoutes'])), from: nullable(obj({ id: str, logicHash: str })) }),
-  }),
+  }, ['season']),
   grid: obj({ samplesX: int(2), samplesY: int(2), border: int(0) }),
   textures: arr(obj({ type: ne, tilesAcross: int(1) }), 1, 254),
   players: arr(obj({ start: pt, team: nullable(int(0)) }), 1, 8),
@@ -61,7 +62,8 @@ export const MAPGEN_SETTINGS_TYPE: T = withOptional({
   roads: oneOf('none', 'some', 'many'), resources: oneOf('low', 'standard', 'high'),
   expansions: int(0, 4), tech: oneOf('none', 'some', 'many'), density: int(0, 100), lanes: int(2, 3), baseExits: int(1, 3),
   layout: oneOf('auto', 'star', 'ring', 'fronts', 'valley', 'corridors', 'scatter'), objectives: oneOf('none', 'standard'),
-}, ['players', 'teams', 'size', 'biome', 'symmetry', 'relief', 'plateaus', 'cliffs', 'water', 'waterAmount', 'roads', 'resources', 'expansions', 'tech', 'density', 'lanes', 'baseExits', 'layout', 'objectives']);
+  season: oneOf(...MAP_SEASONS),
+}, ['players', 'teams', 'size', 'biome', 'symmetry', 'relief', 'plateaus', 'cliffs', 'water', 'waterAmount', 'roads', 'resources', 'expansions', 'tech', 'density', 'lanes', 'baseExits', 'layout', 'objectives', 'season']);
 
 export const MAP_PALETTE_TYPE: T = withOptional({
   schema: lit('gen.map-palette/0'), id: ne,

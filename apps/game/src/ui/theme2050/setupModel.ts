@@ -10,6 +10,7 @@ import { stageOf } from '../../sim/inProgress';
 import type { GeneralEntry, ModeEntry } from '@threat-command/client/content/contentSet';
 import { VICTORY_MODES, VICTORY_RULES } from '@threat-command/sim';
 import type { VictoryMode } from '@threat-command/sim';
+import { seasonOf } from '@threat-command/packs';
 
 export type MapPick = { source: 'generate'; form: GenerateForm } | { source: 'core'; slug: string } | { source: 'mine'; id: string };
 
@@ -200,7 +201,7 @@ export function mapKey(p: MapPick): string {
   if (p.source === 'mine') return `mine:${p.id}`;
   const f = p.form;
   // every field of the form that reaches the generator, so two forms that make different maps never share a picture or a cached map
-  return `generate:${f.seed}:${f.players}:${f.size}:${f.water}:${f.waterAmount}:${f.roads}:${f.resources}:${f.relief}:${f.layout ?? 'auto'}:${f.symmetry}${f.wild ? 'w' : ''}:${f.cliffs}:${f.plateaus}:${f.density}:${f.expansions}:${f.tech}:${f.lanes}`;
+  return `generate:${f.seed}:${f.players}:${f.size}:${f.water}:${f.waterAmount}:${f.roads}:${f.resources}:${f.relief}:${f.layout ?? 'auto'}:${f.symmetry}${f.wild ? 'w' : ''}:${f.cliffs}:${f.plateaus}:${f.density}:${f.expansions}:${f.tech}:${f.lanes}:${f.biome}:${seasonOf(f.season)}`;
 }
 
 /**

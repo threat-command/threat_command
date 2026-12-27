@@ -14,7 +14,7 @@ const slots: SkirmishSlotSetup[] = [
 
 describe('the 2050 shell: a start that fails after its art began', () => {
   it.each([
-    ['ends the match art retries before returning to the setup screen', false, ['endArtRetries', 'toSetup']],
+    ['ends the match art retries before returning to the setup screen, which then says the game could not start', false, ['endArtRetries', 'toSetup', 'notice']],
     ['stays on the load screen with its reload notice when the page is older than the server', true, ['endArtRetries']],
   ])('%s', async (_name, stale, expected) => {
     const calls: string[] = [];
@@ -44,6 +44,8 @@ describe('the 2050 shell: a start that fails after its art began', () => {
       newSource: (): { add: (r: unknown) => string } => ({ add: (): string => 'map-1' }),
       paintShell: (): void => undefined,
       toSetup: (): void => { calls.push('toSetup'); },
+      // the shell's own line: the HUD's is under the setup screen
+      showNotice: (line: string): void => { if (line.startsWith('The game could not start.')) calls.push('notice'); },
     }) as unknown as Shell2050;
     const setup = { map: { source: 'core', slug: 'x' }, starts: 2, model: { mapId: 'x', cash: 1000, slots: [] }, teams: [0, 0] } as unknown as Setup2050;
     const map = { id: 'm', map: { label: 'QA map' }, sourceHash: '', logicHash: 'l' } as unknown as GeneratedMapResult;

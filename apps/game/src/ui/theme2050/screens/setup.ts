@@ -19,7 +19,8 @@ import { emblem, glyph } from '../glyphs';
 import { FACTION_LABEL, SIGNATURE, factionLookOf, randomLine } from '../factions';
 import type { FactionLook } from '../factions';
 import { artImg } from '../icons';
-import { coreCards, mapSizeName, mineCards, resolveMap, BIOME_2050, biome2050Of, SIZE_NAMES } from '../maps';
+import { seasonOf } from '@threat-command/packs';
+import { coreCards, mapSizeName, mineCards, resolveMap, BIOME_2050, biome2050Of, SEASONS_2050, seasonLabel, SIZE_NAMES } from '../maps';
 import type { MapCard, MapServices } from '../maps';
 import { drawPreview, objectiveCountOf, previewPixels, startAt, suppliesOf } from '../mapPreview';
 import type { PreviewImage } from '../mapPreview';
@@ -320,6 +321,7 @@ export class SetupScreen {
       seg('players', 'Players', f.players, [2, 3, 4, 5, 6, 7, 8].map((n) => ({ value: n, label: String(n), title: `A map with ${n} starts` })), 'players'),
       seg('size', 'Size', f.size as string, GEN_SIZES.map((z) => (sizeFits(z.value as GenerateForm['size'], f.players) ? z : { ...z, disabled: true, title: `Too small for ${f.players} players` })), 'size'),
       seg('biome', 'Biome', biome2050Of(f.biome), GEN_BIOME, 'biome'),
+      seg('season', 'Season', seasonOf(f.season), SEASONS_2050, 'season'),
       seg('layout', 'Layout', layoutNow, [{ value: 'auto', label: 'Any', title: LAYOUT_TIP.auto }, ...layoutsFor(f.players, f.size).map((l) => ({ value: l as string, label: LAYOUT_LABEL[l], title: LAYOUT_TIP[l] }))], 'layout'),
       seg('water', 'Water', f.water as string, GEN_WATER, 'water'),
       seg('roads', 'Roads', f.roads as string, GEN_ROADS, 'roads'),
@@ -420,7 +422,8 @@ export class SetupScreen {
     // the size in words: of the ground once the map is made, of the settings before that
     const extent = r?.map.boundaries[0];
     const size = extent !== undefined ? mapSizeName([extent[0] * 10, extent[1] * 10]) : p.source === 'generate' ? SIZE_NAMES[p.form.size] : undefined;
-    this.mapFacts.textContent = [`${this.setup.starts} players`, size ?? null, made === undefined ? null : `${LAYOUT_LABEL[made]} layout`, biomeLabel(meta?.biome ?? (p.source === 'generate' ? biome2050Of(p.form.biome) : null)), objectivesLabel(this.objectives)].filter((x) => x !== null).join(' · ');
+    const shownSeason = seasonOf(meta?.season ?? (p.source === 'generate' ? p.form.season : undefined));
+    this.mapFacts.textContent = [`${this.setup.starts} players`, size ?? null, made === undefined ? null : `${LAYOUT_LABEL[made]} layout`, biomeLabel(meta?.biome ?? (p.source === 'generate' ? biome2050Of(p.form.biome) : null)), shownSeason === 'summer' ? null : seasonLabel(shownSeason), objectivesLabel(this.objectives)].filter((x) => x !== null).join(' · ');
     // opening on the core maps: no name or facts for the generated map that is about to be replaced; on My maps, none for another tab's map
     if (this.openOnCore || this.noPick) { this.mapTitle.textContent = ''; this.mapFacts.textContent = ''; }
     this.renderVictory();

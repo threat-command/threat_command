@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { validateSkirmishPlans } from '@threat-command/packs';
 import type { SkirmishAiEntryV3 } from '@threat-command/packs';
 import { aiVocabulary } from '@threat-command/sim';
-import { buildPlan, BuildOrderError, loadBuildOrder, rosterIdsOf } from '../build-ai';
+import { buildPlan, BuildOrderError, loadBuildOrder, rosterIdsOf, type BuildOrderDefense } from '../build-ai';
 import { buildRules } from '../build-rules';
 import { planProblems } from '../content';
 import { clone, entriesOf, REPO, toolchain } from './helpers';
@@ -231,7 +231,7 @@ describe('the AI plans', () => {
     // Kiln's generals: Ironclad's Crucible Line (a budget of four) and Firestorm's Cinder Raid (six) join the Splicers they share with Standard
     const kilnGeneralBudgets: Record<string, Record<string, number>> = { 'u2050.Upgrade_GeneralIronclad': { Splicers: 2, 'Crucible Line': 4 }, 'u2050.Upgrade_GeneralFirestorm': { Splicers: 2, 'Cinder Raid': 6 } };
     // Argent's generals: the Standard plan has no Forward Relay (it is the Netrunner's, in a team of its own with a budget of three since 067a8e975), the Raider has the Stratos Link and the Talon Raid (a budget of six since 626d1dbca)
-    const generalBudgets: Record<string, Record<string, number>> = { 'u2050.Upgrade_GeneralSkyward': { 'Stratos Picket': 2, Tappers: 3, 'Stratos Link': 2, 'Talon Raid': 6, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralHardlight': { 'Canopy Escort': 3, 'Canopy Guard': 3, 'Kite Picket': 4, Tappers: 3, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralNetrunner': { 'Forward Relay': 3, 'Rookery Wing': 3, 'Kite Picket': 4, Tappers: 3, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralWreckers': { Tappers: 3, 'War Rig': 3 }, 'u2050.Upgrade_GeneralGhostCell': { Tappers: 3, 'Mirage Line': 4, 'Jack Guard': 3 }, 'u2050.Upgrade_GeneralSkyRats': { Tappers: 3 }, 'u2050.Upgrade_GeneralSwarm': { Tappers: 3, 'Wave Batch': 3 } };
+    const generalBudgets: Record<string, Record<string, number>> = { 'u2050.Upgrade_GeneralSkyward': { 'Stratos Picket': 2, Tappers: 3, 'Stratos Link': 2, 'Talon Raid': 3, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralHardlight': { 'Canopy Escort': 3, 'Canopy Guard': 3, 'Kite Picket': 4, Tappers: 3, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralNetrunner': { 'Forward Relay': 3, 'Rookery Wing': 3, 'Kite Picket': 4, Tappers: 3, 'Point Defence': 4 }, 'u2050.Upgrade_GeneralWreckers': { Tappers: 3, 'War Rig': 3 }, 'u2050.Upgrade_GeneralGhostCell': { Tappers: 3, 'Mirage Line': 4, 'Jack Guard': 3 }, 'u2050.Upgrade_GeneralSkyRats': { Tappers: 3 }, 'u2050.Upgrade_GeneralSwarm': { Tappers: 3, 'Wave Batch': 3 } };
     // every Argent plan also has the Point Defence Lumen (card B2: one Lumen for shells and rockets against a side that does not fly; a budget of four so it is not fed to the enemy for ever)
     budgets['u2050.FactionArgent'] = { 'Kite Picket': 4, Tappers: 3, 'Point Defence': 4 };
     for (const p of plans) {
@@ -284,12 +284,13 @@ describe('the AI plans', () => {
     }
   });
 
-  it('a base defence can carry unlessEnemy: Colossus skips its second Sentinel pair against the Fray', () => {
+  it('a base defence can carry requiresEnemy and unlessEnemy: against the Fray, Colossus adds a second early Sentinel and skips the later one', () => {
     const colossus = plans.find((p) => p.id === 'u2050.FactionNullDirective' && p.general === 'u2050.Upgrade_GeneralColossus')!;
     const when = (name: string) => colossus.scripts.find((s) => s.name === name)!.when[0]!;
-    const noHideout = { kind: 'hasObjectCount', args: ['u2050.Hideout', { cmp: 'lt' }, 1, { player: 'enemy' }] };
-    expect(when('Build Defense 3')).toContainEqual(noHideout);
-    expect(when('Build Defense')).not.toContainEqual(noHideout);
+    const hideout = (cmpName: string) => ({ kind: 'hasObjectCount', args: ['u2050.Hideout', { cmp: cmpName }, 1, { player: 'enemy' }] });
+    expect(when('Build Defense 2')).toContainEqual(hideout('ge'));
+    expect(when('Build Defense 4')).toContainEqual(hideout('lt'));
+    expect(JSON.stringify(when('Build Defense'))).not.toContain('u2050.Hideout');
   });
 
   it('an enemy-count condition naming a slug no faction has is refused', () => {
@@ -297,6 +298,9 @@ describe('the AI plans', () => {
     order.teams[0]!.unlessEnemy = { slug: 'no-such-unit', atLeast: 3 };
     const f = models.find((m) => m.slug === 'fray')!;
     expect(() => buildPlan(f, order, lib, [], [], [], [], rosterIdsOf(models))).toThrow(new BuildOrderError('fray build order, team "Wave Infantry" unlessEnemy: "no-such-unit" is not an entry of any faction document'));
+    delete order.teams[0]!.unlessEnemy;
+    (order.defense as BuildOrderDefense[])[0]!.requiresEnemy = { slug: 'no-such-unit', atLeast: 1 };
+    expect(() => buildPlan(f, order, lib, [], [], [], [], rosterIdsOf(models))).toThrow(/requiresEnemy: "no-such-unit" is not an entry of any faction document/);
   });
 });
 

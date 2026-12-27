@@ -32,6 +32,12 @@ function reach(entry: string): Set<string> {
 }
 
 describe('the production bundle', () => {
+  it('sends every chunk import through the retry, so one cut off by the connection can be asked for again (retry-imports.ts)', () => {
+    const bare = [...chunks].filter(([, code]) => /(?<![.\w$])import\(\s*["'`]\.\.?\//.test(code)).map(([name]) => name);
+    expect(bare).toEqual([]);
+    expect([...chunks.values()].some((code) => code.includes('__tcI_('))).toBe(true);
+  });
+
   it('was built, with the game chunk, the install worker and the intake as separate chunks', () => {
     const names = [...chunks.keys()];
     expect(names.some((n) => n.startsWith('app-'))).toBe(true);

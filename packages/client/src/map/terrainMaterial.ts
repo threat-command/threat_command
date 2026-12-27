@@ -10,13 +10,15 @@
 //
 // Mip level selection uses explicit gradients (textureGrad): the UV is wrapped with mod() per cell, and the
 // automatic derivative would jump at every wrap and pick the smallest mip along a seam.
-import { Constants, RawTexture, ShaderMaterial, Vector2, Vector3, type RawTexture2DArray, type Scene, type Texture } from '@babylonjs/core';
+import { Constants, RawTexture, ShaderMaterial, Vector2, Vector3, type BaseTexture, type RawTexture2DArray, type Scene, type Texture } from '@babylonjs/core';
 import { CLIFF_ENTRIES_PER_ROW } from './terrainData';
 import { whiteTexture } from './lookTextures';
 import { LOOK_SHARED_UNIFORMS_GLSL, LOOK_SHARED_UNIFORM_NAMES, spliceChunks, terrainChunks } from './terrainShaderChunks';
 import type { WorldLookUniforms } from '../look/worldLook';
+import type { SeasonId } from '../look/season';
+import { terrainSeasonGlsl, type TerrainSeasonGlsl } from './seasonShader';
 
-const VERTEX = /* glsl */ `#version 300 es
+const vertexSource = (s: TerrainSeasonGlsl): string => /* glsl */ `#version 300 es
 precision highp float;
 in vec3 position;
 in vec4 color;
@@ -25,15 +27,21 @@ uniform vec2 borderCells;
 out vec2 vGrid;
 out vec3 vColor;
 out vec3 vWorld;
-void main() {
+${s.vertexDecl}void main() {
   gl_Position = worldViewProjection * vec4(position, 1.0);
   vGrid = position.xy / 10.0 + borderCells;
   vColor = color.rgb;
   vWorld = position;
-}
+${s.vertexMain}}
 `;
 
-const fragmentSource = (chunksGlsl: string): string => /* glsl */ `#version 300 es
+/** The plain blend of a second layer (the ground without relief); with a season its take is blended too, so the one statement becomes a block. */
+const plainBlend = (channel: 'g' | 'b', s: TerrainSeasonGlsl): string => {
+  const mix = `col = mix(col, layerColor(float(${channel} & 255), cell, st, geomFlip, cliff, gdx, gdy), a);`;
+  return s.blendA === '' ? `if (a > 0.0) ${mix}` : `if (a > 0.0) { ${mix}${s.blendA} }`;
+};
+
+const fragmentSource = (chunksGlsl: string, s: TerrainSeasonGlsl): string => /* glsl */ `#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2D;
@@ -57,7 +65,7 @@ uniform sampler2DArray envNH; // the ground relief of the 2050 environment look 
 uniform float envGroundOn;
 uniform vec3 envSun;
 ${LOOK_SHARED_UNIFORMS_GLSL}
-
+${s.decl}
 const float CELL_NONE = 255.0;
 const float GROUND_RELIEF = 1.0;   // how much the photographed normals are exaggerated: the baked light is soft, so the ground needs the push to read under the 40 degree sun
 const float DETAIL_SCALE = 2.7;    // the detail tap's frequency over the base tap's
@@ -150,7 +158,7 @@ vec3 layerSample(float slot, vec2 cell, vec2 st, bool geomFlip, float cliffIdx, 
     hgt = h;
     relief = 1.0;
   }
-  return colour;
+${s.layer}  return colour;
 }
 
 vec3 layerColor(float slot, vec2 cell, vec2 st, bool geomFlip, float cliffIdx, vec2 gdx, vec2 gdy) {
@@ -176,7 +184,7 @@ void heightBlend(inout vec3 col, inout vec3 nrm, inout float hgt, inout float re
   nrm = normalize(mix(nrm, nrmB, t));
   hgt = mix(hgt, hgtB, t);
   relief = max(relief, reliefB);
-}
+${s.blendT}}
 
 // Large-scale variation of the ground's brightness and tint, from world position: it breaks the repeat of the 80 unit tiles (a field of one grass tile shows its grid otherwise) and gives
 // the ground patches of lighter and darker, drier and wetter. Value noise at about 220 and 50 units; the mean stays 1, so average brightness is as before.
@@ -197,7 +205,7 @@ vec3 groundMacro(vec2 w) {
   return vec3(1.0 + (a - 0.5) * 0.34 + (b - 0.5) * 0.10, 1.0 + (a - 0.5) * 0.34, 1.0 + (a - 0.5) * 0.34 - (b - 0.5) * 0.10);
 }
 
-// the look pass's hooks (terrainShaderChunks.ts): identity until WP-B and WP-C fill them
+${s.functions}// the look pass's hooks (terrainShaderChunks.ts): identity until WP-B and WP-C fill them
 ${chunksGlsl}
 
 void main() {
@@ -221,7 +229,7 @@ void main() {
     vec3 nrm;
     float hgt;
     float relief;
-    col = layerSample(float(r & 255), cell, st, geomFlip, cliff, gdx, gdy, nrm, hgt, relief);
+    col = layerSample(float(r & 255), cell, st, geomFlip, cliff, gdx, gdy, nrm, hgt, relief);${s.base}
     if (g != 0) {
       int bits = (g >> 8) & 15;
       vec4 w = cornerWeights(st, ((g >> 12) & 1) == 1, dws, dwt);
@@ -242,29 +250,29 @@ void main() {
         heightBlend(col, nrm, hgt, relief, cB, nB, hB, rB, a);
       }
     }
-    if (relief > 0.5) {
+${s.relief}    if (relief > 0.5) {
       // the baked vertex light holds the big shapes; the detail lights the normal against the sun, relative to flat ground, so level ground is lit exactly as before
       float flatLight = max(envSun.z, 0.2);
       float detail = clamp(max(dot(nrm, envSun), 0.0) / flatLight, 0.5, 1.35);
       col *= detail;
     }
   } else {
-    col = layerColor(float(r & 255), cell, st, geomFlip, cliff, gdx, gdy);
+    col = layerColor(float(r & 255), cell, st, geomFlip, cliff, gdx, gdy);${s.base}
     if (g != 0) {
       int bits = (g >> 8) & 15;
       vec4 w = cornerWeights(st, ((g >> 12) & 1) == 1, dws, dwt);
       float a = dot(w, vec4(float(bits & 1), float((bits >> 1) & 1), float((bits >> 2) & 1), float((bits >> 3) & 1)));
-      if (a > 0.0) col = mix(col, layerColor(float(g & 255), cell, st, geomFlip, cliff, gdx, gdy), a);
+      ${plainBlend('g', s)}
     }
     if (b != 0) {
       int bits = (b >> 8) & 15;
       vec4 w = cornerWeights(st, ((b >> 12) & 1) == 1, dws, dwt);
       float a = dot(w, vec4(float(bits & 1), float((bits >> 1) & 1), float((bits >> 2) & 1), float((bits >> 3) & 1)));
-      if (a > 0.0) col = mix(col, layerColor(float(b & 255), cell, st, geomFlip, cliff, gdx, gdy), a);
+      ${plainBlend('b', s)}
     }
   }
   if (envGroundOn > 0.5) col *= groundMacro(vWorld.xy);
-  col *= lookPulseLight(vColor, vWorld);
+${s.ground}  col *= lookPulseLight(vColor, vWorld);
   if (macroEnabled > 0.5) col *= texture(macro, (vGrid - borderCells) / 31.5).rgb;
   col = lookLightmap(col, vGrid);
   col = lookCloud(col, vWorld.xy);
@@ -285,6 +293,8 @@ export interface TerrainShaderResources {
   layerCount: number;
   /** The ground relief of the 2050 environment look proof: the normal and height array and the sun. Absent: the shader's relief path is off and `envNH` holds the colour array as a stand-in. */
   relief?: { texture: RawTexture2DArray; sun: readonly [number, number, number] };
+  /** The map's season (look/season.ts), with what stands over the ground as an 8-bit picture over the playable size. Absent: summer, the shader as it was. */
+  season?: { id: SeasonId; mask: BaseTexture; world: readonly [number, number]; levels: readonly [number, number, number] };
 }
 
 /** A float RGBA texture that is read with texelFetch only (no filtering, no mips). */
@@ -295,10 +305,11 @@ export function createFloatTexture(scene: Scene, data: Float32Array, width: numb
   return tex;
 }
 
-/** The terrain fragment shader with the look hooks spliced in (exported for tests). */
-export function terrainFragmentSource(): string {
-  return fragmentSource(spliceChunks(terrainChunks()).glsl);
+/** The terrain fragment shader with the look hooks spliced in (exported for tests), and with a season's ground when the map has one. */
+export function terrainFragmentSource(season: SeasonId = 'summer'): string {
+  return fragmentSource(spliceChunks(terrainChunks()).glsl, terrainSeasonGlsl(season));
 }
+export const terrainVertexSource = (season: SeasonId = 'summer'): string => vertexSource(terrainSeasonGlsl(season));
 
 /**
  * `look` (optional) is the world's shared look uniforms: the material is registered with it, so cloud, light map and shadow values reach the shader and the packages' binders run on it.
@@ -306,10 +317,12 @@ export function terrainFragmentSource(): string {
  */
 export function createTerrainMaterial(scene: Scene, res: TerrainShaderResources, look?: WorldLookUniforms): ShaderMaterial {
   const chunks = spliceChunks(terrainChunks());
-  const mat = new ShaderMaterial('terrainMaterial', scene, { vertexSource: VERTEX, fragmentSource: fragmentSource(chunks.glsl) }, {
+  const season = res.season === undefined || res.season.id === 'summer' ? null : res.season;
+  const splice = terrainSeasonGlsl(season?.id ?? 'summer');
+  const mat = new ShaderMaterial('terrainMaterial', scene, { vertexSource: vertexSource(splice), fragmentSource: fragmentSource(chunks.glsl, splice) }, {
     attributes: ['position', 'color'],
-    uniforms: ['worldViewProjection', 'borderCells', 'cellCount', 'layerCount', 'macroEnabled', 'envGroundOn', 'envSun', ...LOOK_SHARED_UNIFORM_NAMES, ...chunks.uniforms],
-    samplers: ['terrain', 'cells', 'cliffs', 'slotInfo', 'macro', 'envNH', ...chunks.samplers],
+    uniforms: ['worldViewProjection', 'borderCells', 'cellCount', 'layerCount', 'macroEnabled', 'envGroundOn', 'envSun', ...(season === null ? [] : ['seasonWorld', 'seasonLevels']), ...LOOK_SHARED_UNIFORM_NAMES, ...chunks.uniforms],
+    samplers: ['terrain', 'cells', 'cliffs', 'slotInfo', 'macro', 'envNH', ...(season === null ? [] : ['seasonMask']), ...chunks.samplers],
   });
   mat.backFaceCulling = false;
   mat.setTexture('terrain', res.terrain);
@@ -326,6 +339,11 @@ export function createTerrainMaterial(scene: Scene, res: TerrainShaderResources,
   // "Two textures of different types use the same sampler location" until the shadow, cloud and light-map binders run (not at all at Low and Medium, or with `?look=-shadows`, `-clouds`).
   const stand = whiteTexture(scene);
   for (const name of chunks.samplers) mat.setTexture(name, stand);
+  if (season !== null) {
+    mat.setTexture('seasonMask', season.mask);
+    mat.setVector2('seasonWorld', new Vector2(season.world[0], season.world[1]));
+    mat.setVector3('seasonLevels', new Vector3(season.levels[0], season.levels[1], season.levels[2]));
+  }
   mat.setFloat('macroEnabled', res.macro ? 1 : 0);
   mat.setFloat('layerCount', res.layerCount);
   mat.setVector2('borderCells', new Vector2(res.border, res.border));

@@ -245,6 +245,8 @@ export interface RestorePlan {
    * save (`hash`, `controllersHash` and `contentHash` are empty), and the fast-forward ends with `wiped` when the person's side is defeated, or the game decided, before the tick.
    */
   fresh?: true;
+  /** With `fresh`: end with `unarmed` when the person's side reaches the tick with no armed unit. */
+  needArmy?: boolean;
 }
 
 /** What a checkpoint holds besides the world (save/load stage 2): the worker host's own state at the save tick. */
@@ -287,11 +289,14 @@ export type RestoreResult =
   | { ok: true; tick: number; hash: string; controllersHash: string; ms: number; via: 'checkpoint' | 'replay'; from: number; fallback?: string }
   /** `diverged`: a checkpoint on the way differed (the build plays this game differently from the one that saved it); `final`: the hashes at the save tick differed. */
   | { ok: false; code: 'diverged' | 'final'; tick: number; expected: string; got: string; message: string }
-  /** A start in progress whose fast-forward ended before the handover tick: the person's side was defeated (or the game decided) at `tick`. */
-  | { ok: false; code: 'wiped'; tick: number; expected: ''; got: ''; message: string };
+  /**
+   * A start in progress that cannot be handed over. `wiped`: the fast-forward ended before the handover tick, the person's side defeated (or the game decided) at `tick`. `unarmed`
+   * (only with `RestorePlan.needArmy`): it reached the handover tick with no armed unit on that side.
+   */
+  | { ok: false; code: 'wiped' | 'unarmed'; tick: number; expected: ''; got: ''; message: string };
 
 /** The log of a terminal match, not a save: no pending orders or full-state checkpoint. */
-export interface ReplayTape extends Omit<RestorePlan, 'pending' | 'fresh' | 'state'> { simVersion: string; mapHash: string }
+export interface ReplayTape extends Omit<RestorePlan, 'pending' | 'fresh' | 'needArmy' | 'state'> { simVersion: string; mapHash: string }
 export type ReplaySetup = Pick<SimSetup, 'seed' | 'roster' | 'overlays'> & { skirmish: SkirmishSetup; rulesPack?: string };
 export interface ReplayFinish {
   matchId: string;

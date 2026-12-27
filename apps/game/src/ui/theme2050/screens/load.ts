@@ -15,12 +15,15 @@ import { wordmark } from './mainMenu';
 import { CORE_OFF, coreWords, mbText } from '../../../content/coreDownload';
 import type { CoreState } from '../../../content/coreDownload';
 import { pageIsStale } from '../../../boot/staleBuild';
+import { onDecoderWait } from '@threat-command/client/render/decoderNet';
 
 /** A load that shows no new progress for this long asks whether the page is out of date, and asks again at this interval. */
 export const STALL_MS = 20_000;
 export const MATCH_WORDS = 'Downloading art for this match';
 export const MORE_IN_PLAY = 'More art arrives during play as it is needed.';
 export const UPDATED_TEXT = 'The game was updated while this page was open. Reload to carry on.';
+/** Said while the load waits for a file the connection did not deliver (`decoderNet.ts`). */
+export const WAITING_TEXT = 'Waiting for the connection. The load carries on by itself when it returns.';
 
 /** A side a mission plays by script: it has no slot, so no start or AI level, but it is who you fight. */
 export interface ScriptedSide { faction: string; color: number }
@@ -71,6 +74,11 @@ export class LoadScreen {
   private readonly updated = h('div', { class: 'sh-load__updated', role: 'alert', hidden: true },
     h('span', { text: UPDATED_TEXT }),
     h('button', { type: 'button', class: 'sh-btn sh-btn--primary', 'data-act': 'reload', title: 'Load the new version of the game. It opens at the main menu.', text: 'Reload', onclick: () => location.reload() }));
+  /** Shown while the load cannot go on without a file the connection did not deliver; the load itself keeps asking. */
+  private readonly offline = h('div', { class: 'sh-load__offline', role: 'alert', hidden: true },
+    h('span', { text: WAITING_TEXT }),
+    h('button', { type: 'button', class: 'sh-btn', 'data-act': 'reload', title: 'Reload the page. It opens at the main menu.', text: 'Reload', onclick: () => location.reload() }));
+  private unwatchDecoders: (() => void) | null = null;
   private watch: ReturnType<typeof setInterval> | null = null;
   private movedAt = 0;
 
@@ -85,7 +93,7 @@ export class LoadScreen {
       this.teams,
       h('footer', { class: 'sh-load__bottom' },
         h('div', { class: 'sh-load__tipwrap' }, h('span', { class: 'sh-label', text: 'Tip' }), this.tip),
-        h('div', { class: 'sh-load__progress' }, h('div', { class: 'sh-load__line' }, this.step, this.pct), this.bar, this.download, this.updated)));
+        h('div', { class: 'sh-load__progress' }, h('div', { class: 'sh-load__line' }, this.step, this.pct), this.bar, this.download, this.offline, this.updated)));
     new ResizeObserver(() => this.redraw?.()).observe(this.canvas);
   }
 
@@ -112,6 +120,8 @@ export class LoadScreen {
     this.el.hidden = false;
     this.updated.hidden = true;
     this.stopWatch();
+    this.unwatchDecoders?.();
+    this.unwatchDecoders = onDecoderWait((waiting) => { this.offline.hidden = !waiting; });
     this.movedAt = Date.now();
     this.watch = setInterval(() => { if (this.state.step !== 'done' && Date.now() - this.movedAt >= STALL_MS) void this.showIfUpdated(); }, STALL_MS / 2);
   }
@@ -190,5 +200,5 @@ export class LoadScreen {
 
   get progress(): LoadState { return this.state; }
 
-  hide(): void { this.el.hidden = true; this.redraw = null; this.stopWatch(); }
+  hide(): void { this.el.hidden = true; this.redraw = null; this.stopWatch(); this.unwatchDecoders?.(); this.unwatchDecoders = null; }
 }

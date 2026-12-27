@@ -7,7 +7,7 @@ import { SPAWN_KINDS } from '../../../packages/sim/src';
 import { isScatterTemplate } from '../hero/kit';
 
 const rules = (JSON.parse(readFileSync(new URL('../../../content/packs/u2050-rules/rules/objects.json', import.meta.url), 'utf8')) as { entries: { id: string; kinds: string[] }[] }).entries;
-const MAPS = ['ashgrove', 'brightmesa', 'calder-ford', 'coldwater', 'hollow-pines', 'hollowmere', 'ironvale', 'marrowdyke', 'redcut', 'saltreach'];
+const MAPS = ['ashgrove', 'brightmesa', 'calder-ford', 'coldwater', 'hollow-pines', 'hollowmere', 'ironvale', 'kestrel-vale', 'marrowdyke', 'razorback', 'redcut', 'saltreach', 'stairfell'];
 const source = (slug: string) => JSON.parse(readFileSync(new URL(`../../../content/maps/core/${slug}/map.json`, import.meta.url), 'utf8')) as { objects: { template: string }[]; decor?: { uid: string; template: string }[] };
 
 describe('what counts as scatter', () => {

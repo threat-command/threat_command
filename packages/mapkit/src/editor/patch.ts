@@ -162,7 +162,8 @@ export class Recorder {
         const n = after as Record<string, unknown>;
         const pb: Record<string, unknown> = {};
         const pa: Record<string, unknown> = {};
-        for (const f of Object.keys(n)) if (JSON.stringify(n[f]) !== JSON.stringify(b[f])) { pb[f] = b[f]; pa[f] = n[f]; }
+        // a property that comes or goes (`season`) is undefined on the side that lacks it, and `applyPatch` takes it away there
+        for (const f of new Set([...Object.keys(b), ...Object.keys(n)])) if (JSON.stringify(n[f]) !== JSON.stringify(b[f])) { pb[f] = b[f]; pa[f] = n[f]; }
         keys.push({ key, before: pb, after: pa });
         bytes += JSON.stringify(pa).length * 4;
         continue;
@@ -219,7 +220,10 @@ export function applyPatch(folder: MapSrcFolder, p: Patch, side: 'before' | 'aft
   }
   for (const k of p.keys) {
     const v = structuredClone(side === 'before' ? k.before : k.after);
-    if (k.key === 'meta') Object.assign(doc.meta, v);
+    if (k.key === 'meta') {
+      const meta = doc.meta as unknown as Record<string, unknown>;
+      for (const [f, x] of Object.entries(v as Record<string, unknown>)) if (x === undefined) delete meta[f]; else meta[f] = x;
+    }
     else (doc as unknown as Record<string, unknown>)[k.key] = v;
   }
   for (const t of p.tiles) writeTile(folder, t.layer, t.tx, t.ty, side === 'before' ? t.before : t.after);

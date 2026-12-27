@@ -1,6 +1,6 @@
 // The generate screen's model (MK-9, docs/plans/maps-2050.md 4.2 and 5.3 "Generate"): the settings form with its defaults, the generator settings it makes, and the live preview
 // runner that turns a burst of changes into one generation at a time, always ending on the latest settings. Pure (timers are injected), so Node tests drive it.
-import type { MapGenSettingsV0 } from '@threat-command/packs';
+import type { MapGenSettingsV0, MapSeasonV0 } from '@threat-command/packs';
 import { SIZES } from './library';
 
 export type SymmetryChoice = 'auto' | 'rotate' | 'mirror-x' | 'mirror-y' | 'mirror-diag' | 'mirror-xy';
@@ -11,6 +11,8 @@ export interface GenerateForm {
   players: number;
   size: 'S' | 'M' | 'L' | 'XL';
   biome: string;
+  /** The season the map is drawn in: a look, never another map. Absent (a setup from before there were seasons): summer. */
+  season?: MapSeasonV0;
   symmetry: SymmetryChoice;
   /** Opt-in: no symmetry at all. Starts and resources are placed freely and fairness is only measured. */
   wild: boolean;
@@ -91,6 +93,8 @@ export function settingsOf(f: GenerateForm): MapGenSettingsV0 {
     water: f.water, waterAmount: clampInt(f.waterAmount, 0, 100), roads: f.roads, resources: f.resources,
     expansions: clampInt(f.expansions, 0, 4), tech: f.tech, density: clampInt(f.density, 0, 100), lanes: clampInt(f.lanes, 2, 3),
     layout: f.layout ?? 'auto',
+    // summer is no season, so its settings (and the map id made from them) are what they were before there were any
+    ...(f.season === undefined || f.season === 'summer' ? {} : { season: f.season }),
   };
 }
 
@@ -107,7 +111,7 @@ export function formFrom(s: Partial<MapGenSettingsV0> | null, fallback: Generate
     ...(s.roads === undefined ? {} : { roads: s.roads }), ...(s.density === undefined ? {} : { density: s.density }), ...(s.seed === undefined ? {} : { seed: s.seed }),
     ...(s.relief === undefined ? {} : { relief: s.relief }), ...(s.cliffs === undefined ? {} : { cliffs: s.cliffs }), ...(s.plateaus === undefined ? {} : { plateaus: s.plateaus }),
     ...(s.expansions === undefined ? {} : { expansions: s.expansions }), ...(s.tech === undefined ? {} : { tech: s.tech }), ...(s.lanes === undefined ? {} : { lanes: s.lanes }),
-    ...(s.layout === undefined ? {} : { layout: s.layout }),
+    ...(s.layout === undefined ? {} : { layout: s.layout }), ...(s.season === undefined ? {} : { season: s.season }),
   };
 }
 

@@ -154,6 +154,8 @@ export function ridgeAt(spec: RidgeSpec, p: Pt): { h: number; d: number } {
 // ───────────────────────────────────────────────────────────── the map under construction
 export interface HeroSpec {
   id: string; title: string; author: string; description: string; palette: string; game: string; biome: string;
+  /** Look only (docs/formats/map-src.md "Season"): left out for summer. */
+  season?: 'autumn' | 'winter';
   /** Playable size in world units (a multiple of 10). */
   size: number; border: number; base: number; seed: number;
   textures: { type: string; tilesAcross: number }[];
@@ -389,7 +391,7 @@ export class HeroMap {
     const decor = [...this.decor, ...moved];
     const doc: MapSrcV0 = {
       schema: 'gen.map-src/0',
-      meta: { id: s.id, title: s.title, author: s.author, description: s.description, game: s.game, requires: { palette: s.palette, world: null }, sizeClass: meta.sizeClass, biome: s.biome, timeOfDay: meta.timeOfDay, weather: 'normal', lineage: { generator: null, from: null } },
+      meta: { id: s.id, title: s.title, author: s.author, description: s.description, game: s.game, requires: { palette: s.palette, world: null }, sizeClass: meta.sizeClass, biome: s.biome, ...(s.season === undefined ? {} : { season: s.season }), timeOfDay: meta.timeOfDay, weather: 'normal', lineage: { generator: null, from: null } },
       grid: { samplesX: this.sx, samplesY: this.sy, border: s.border },
       textures: s.textures,
       players: this.players.map((p) => ({ start: rp(p.start), team: p.team })),

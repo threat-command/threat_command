@@ -13,7 +13,8 @@
 import { Constants, Matrix, RawTexture, ShaderMaterial, Vector2, Vector3, Vector4, type Scene } from '@babylonjs/core';
 import { whiteTexture } from './lookTextures';
 import { lookCloudChunk, lookShadowChunk, LOOK_SHARED_UNIFORMS_GLSL, LOOK_SHARED_UNIFORM_NAMES } from './terrainShaderChunks';
-import { WATER_2050, waterSurfaceTexels } from './water2050';
+import { WATER_2050, waterOf, waterSurfaceTexels } from './water2050';
+import type { SeasonId } from '../look/season';
 import type { WorldLookUniforms } from '../look/worldLook';
 
 const VERTEX = /* glsl */ `#version 300 es
@@ -36,7 +37,40 @@ void main() {
 /** Seconds of one flow phase: the ripples slide this long before they cross-fade back (shorter pulses more, longer stretches more). */
 export const FLOW_PERIOD = 1.5;
 
-const fragmentSource = (): string => {
+/**
+ * What a season adds before the waterline's own fade (nothing in summer, so the shader is then the text it always was). Winter: ice grown out from the banks, with snow on it by the shore, a
+ * darker wet rim, and open water beyond it: water always shows as water, since nothing walks on it. Autumn: leaves washed up along the waterline and a few adrift.
+ */
+const SEASON_WATER: Readonly<Record<SeasonId, string>> = {
+  summer: '',
+  winter: `
+  float iceA = texture(surface, vPos.xy / 233.0 + vec2(0.17, 0.41)).b;
+  float iceB = texture(surface, vPos.xy / 61.0 + vec2(0.53, 0.09)).b;
+  float reach = mix(iceParams.x, iceParams.y, clamp(iceA * 0.65 + iceB * 0.55 - 0.1, 0.0, 1.0)) * mix(1.0, iceParams.z, murk);
+  float ice = 1.0 - smoothstep(reach - 0.35, reach, depth);
+  if (ice > 0.0) {
+    float inner = 1.0 - smoothstep(0.0, reach * 0.75, depth);
+    float vein = smoothstep(0.86, 0.98, 1.0 - abs(texture(surface, vPos.xy / 47.0).b * 2.0 - 1.0));
+    vec3 iceColor = mix(vec3(0.50, 0.62, 0.70), vec3(0.84, 0.88, 0.93), smoothstep(0.15, 0.85, inner + (iceB - 0.5) * 0.5)) + vein * 0.10;
+    iceColor *= shade * iceParams.w;
+    float a = ice * 0.94;
+    col = col * (1.0 - a) + iceColor * a;
+    alpha = alpha * (1.0 - a) + a;
+  }
+`,
+  autumn: `
+  float raft = texture(surface, vPos.xy / 83.0 + vec2(0.29, 0.77)).b;
+  float leaves = (1.0 - smoothstep(0.0, iceParams.x, depth)) * smoothstep(0.42, 0.62, raft) * 0.75;
+  vec2 lq = (vPos.xy - vec2(0.8, 0.6) * waterTime * 0.9) / 2.6;
+  float lr = fract(sin(dot(floor(lq), vec2(12.9898, 78.233))) * 43758.5453);
+  leaves = max(leaves, step(1.0 - 0.02 * smoothstep(0.50, 0.68, raft), lr) * (1.0 - smoothstep(0.22, 0.36, length(fract(lq) - 0.5))) * 0.9);
+  vec3 leafColor = mix(vec3(0.60, 0.36, 0.12), vec3(0.74, 0.50, 0.17), fract(raft * 7.0)) * shade * iceParams.w;
+  col = col * (1.0 - leaves) + leafColor * leaves;
+  alpha = alpha * (1.0 - leaves) + leaves;
+`,
+};
+
+const fragmentSource = (season: SeasonId = 'summer'): string => {
   const cloud = lookCloudChunk();
   const shadow = lookShadowChunk();
   return /* glsl */ `#version 300 es
@@ -69,7 +103,7 @@ uniform vec4 bodyParams;
 uniform vec4 waveParams;
 uniform vec4 glintParams;
 uniform vec4 foamParams;
-${LOOK_SHARED_UNIFORMS_GLSL}
+${season === 'summer' ? '' : 'uniform vec4 iceParams;\n'}${LOOK_SHARED_UNIFORMS_GLSL}
 ${cloud.glsl}
 ${shadow.glsl}
 
@@ -159,7 +193,7 @@ void main() {
     col = col * (1.0 - foam) + foamColor * foam;
     alpha = alpha * (1.0 - foam) + foam;
   }
-
+${SEASON_WATER[season]}
   // the waterline itself: a few hundredths of a unit of fade so the edge does not alias
   float edge = smoothstep(0.0, 0.05, depth);
   fragColor = vec4(col * edge, alpha * edge);
@@ -168,7 +202,7 @@ void main() {
 };
 
 /** The fragment shader (exported for the tests). */
-export function water2050FragmentSource(): string { return fragmentSource(); }
+export function water2050FragmentSource(season: SeasonId = 'summer'): string { return fragmentSource(season); }
 export const WATER_2050_VERTEX = VERTEX;
 
 export interface Water2050Resources {
@@ -195,17 +229,17 @@ const c3 = (c: readonly number[]): Vector3 => new Vector3(c[0], c[1], c[2]);
  * The 2050 water material. `look` (optional) is the world's shared look uniforms: registered with it, the material gets the shadow map and the cloud map as the terrain does
  * (and loses them at the quality steps that drop them, where the terms are the identity).
  */
-export function createWater2050Material(scene: Scene, res: Water2050Resources, surface: RawTexture, look?: WorldLookUniforms): ShaderMaterial {
+export function createWater2050Material(scene: Scene, res: Water2050Resources, surface: RawTexture, look?: WorldLookUniforms, season: SeasonId = 'summer'): ShaderMaterial {
   const cloud = lookCloudChunk();
   const shadow = lookShadowChunk();
-  const mat = new ShaderMaterial('water2050', scene, { vertexSource: VERTEX, fragmentSource: fragmentSource() }, {
+  const mat = new ShaderMaterial('water2050', scene, { vertexSource: VERTEX, fragmentSource: fragmentSource(season) }, {
     attributes: ['position', 'flow'],
     uniforms: ['world', 'worldViewProjection', 'cameraPosition', 'borderCells', 'cellCount', 'waterTime', 'sunDir', 'sunColor', 'skyZenith', 'skyMid', 'skyHorizon', 'skyGain',
-      'shallowColor', 'deepColor', 'riverColor', 'riverParams', 'bodyParams', 'waveParams', 'glintParams', 'foamParams', ...LOOK_SHARED_UNIFORM_NAMES, ...cloud.uniforms, ...shadow.uniforms],
+      'shallowColor', 'deepColor', 'riverColor', 'riverParams', 'bodyParams', 'waveParams', 'glintParams', 'foamParams', ...(season === 'summer' ? [] : ['iceParams']), ...LOOK_SHARED_UNIFORM_NAMES, ...cloud.uniforms, ...shadow.uniforms],
     samplers: ['heights', 'cells', 'surface', ...cloud.samplers, ...shadow.samplers],
     needAlphaBlending: true,
   });
-  const w = WATER_2050;
+  const w = waterOf(season);
   mat.backFaceCulling = false;
   mat.alphaMode = Constants.ALPHA_PREMULTIPLIED;
   mat.disableDepthWrite = true;
@@ -232,6 +266,7 @@ export function createWater2050Material(scene: Scene, res: Water2050Resources, s
   mat.setVector4('waveParams', new Vector4(w.waveTile[0], w.waveTile[1], w.waveStrength[0], w.waveStrength[1]));
   mat.setVector4('glintParams', new Vector4(w.glintSharp[0], w.glintSharp[1], w.glintSheen[0], w.glintSheen[1]));
   mat.setVector4('foamParams', new Vector4(w.foamDepth, w.foamStrength, w.foamTile, w.f0));
+  if (season !== 'summer') mat.setVector4('iceParams', new Vector4(...w.shore));
   // the shadow chunk's uniforms hold harmless values until the shadow binder runs (it is off at Low and Medium and at the governor's "no shadows" step)
   mat.setMatrix('lookShadowMatrix', Matrix.Identity());
   look?.registerMaterial(mat);

@@ -51,7 +51,7 @@ describe('a load that fails for want of a connection', () => {
     expect(await saves.loadSave(save as never)).toBe(false);
     const boxes = [toast, notice.hidden ? '' : notice.textContent].filter((t) => t !== '');
     expect(boxes).toHaveLength(1);
-    expect(boxes[0]).toContain('made with different mods or game content');
+    expect(boxes[0]).toContain('The game has been updated since you saved');
     vi.useRealTimers();
   });
 

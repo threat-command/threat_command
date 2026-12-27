@@ -1,6 +1,7 @@
 // The entity commands (docs/plans/maps-2050.md 5.2): objects, roads and bridges, water, players, the AI's lanes, paths and areas, and the map's properties. Each takes the
 // recorder, changes the document through it, and throws an `EditError` (with the document untouched by the caller's rollback) when its arguments do not make sense.
 
+import { MAP_SEASONS } from '@threat-command/packs';
 import type { MapSrcAiAreaV0, MapSrcAiPathV0, MapSrcBridgeV0, MapSrcObjectV0, MapSrcRoadV0, MapSrcV0, MapSrcWaterV0 } from '@threat-command/packs';
 import { CELL, checkPoints } from './brush';
 import { dist, round3 } from './geom';
@@ -426,9 +427,13 @@ export function metaSet(rec: Recorder, a: Args<'meta.set'>): void {
   if (a.title !== undefined && (typeof a.title !== 'string' || a.title.trim() === '')) throw new EditError(op, 'the title cannot be empty');
   if (a.timeOfDay !== undefined && !['morning', 'afternoon', 'evening', 'night'].includes(a.timeOfDay)) throw new EditError(op, `"${a.timeOfDay}" is not a time of day`);
   if (a.weather !== undefined && !['normal', 'snowy'].includes(a.weather)) throw new EditError(op, `"${a.weather}" is not a weather`);
+  if (a.season !== undefined && !MAP_SEASONS.includes(a.season)) throw new EditError(op, `"${a.season as string}" is not a season`);
   rec.key('meta');
   for (const k of ['title', 'author', 'description', 'biome', 'timeOfDay', 'weather'] as const) {
     const v = a[k];
     if (v !== undefined) (m as unknown as Record<string, unknown>)[k] = v;
   }
+  // summer is written as no season, so a map that goes back to it is the map it was
+  if (a.season === 'summer') delete m.season;
+  else if (a.season !== undefined) m.season = a.season;
 }

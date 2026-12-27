@@ -24,27 +24,28 @@ export function setLookDataSource(s: LookDataSource | null): void {
   looks.clear();
 }
 
-const guard = <T>(p: () => Promise<T | null>): Promise<T | null> => p().catch(() => null);
+/** A read that fails is null to its caller and is not remembered: the next ask reads again (a connection that dropped). */
+const guard = <T>(cache: Map<string, Promise<T | null>>, key: string, read: () => Promise<T | null>): Promise<T | null> => {
+  let p = cache.get(key);
+  if (p === undefined) {
+    p = read().catch(() => { cache.delete(key); return null; });
+    cache.set(key, p);
+  }
+  return p;
+};
 
 export const lookData = {
   get available(): boolean { return source !== null; },
   doc<T>(doc: string, key?: string): Promise<T | null> {
     if (source === null) return Promise.resolve(null);
-    const k = `${doc}:${key ?? ''}`;
-    let p = docs.get(k);
-    if (p === undefined) { p = guard(() => source!.skinDoc(doc, key)); docs.set(k, p); }
-    return p as Promise<T | null>;
+    return guard(docs, `${doc}:${key ?? ''}`, () => source!.skinDoc(doc, key)) as Promise<T | null>;
   },
   file(path: string): Promise<Uint8Array | null> {
     if (source === null) return Promise.resolve(null);
-    let p = files.get(path);
-    if (p === undefined) { p = guard(() => source!.skinFile(path)); files.set(path, p); }
-    return p;
+    return guard(files, path, () => source!.skinFile(path));
   },
   mapLook(mapId: string): Promise<MapLookV0 | null> {
     if (source === null) return Promise.resolve(null);
-    let p = looks.get(mapId);
-    if (p === undefined) { p = guard(() => source!.mapLook(mapId)); looks.set(mapId, p); }
-    return p;
+    return guard(looks, mapId, () => source!.mapLook(mapId));
   },
 };

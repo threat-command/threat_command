@@ -51,5 +51,6 @@ export function previewOf(folder: MapSrcFolder, size: number, isSupply: (templat
     textures: d.textures.map((t) => t.type),
     starts: d.players.map((p) => toPixel(p.start[0], p.start[1])),
     supplies: d.objects.filter((o) => isSupply(o.template)).map((o) => toPixel(o.pos[0], o.pos[1])),
+    ...(d.meta?.season === undefined ? {} : { season: d.meta.season }),
   };
 }

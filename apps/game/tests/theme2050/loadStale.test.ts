@@ -1,6 +1,7 @@
 // A page left open across a deploy: a load that stops moving, on a server that now has another build, says to reload instead of waiting for ever.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LoadScreen, STALL_MS, UPDATED_TEXT } from '../../src/ui/theme2050/screens/load';
+import { LoadScreen, STALL_MS, UPDATED_TEXT, WAITING_TEXT } from '../../src/ui/theme2050/screens/load';
+import { decoderFile } from '@threat-command/client/render/decoderNet';
 import { entryScriptOf, pageIsStale } from '../../src/boot/staleBuild';
 import { installFakeDom } from './fakeDom';
 import type { FakeElement } from './fakeDom';
@@ -43,6 +44,25 @@ describe('a load on a page older than the server', () => {
     await vi.advanceTimersByTimeAsync(STALL_MS * 4);
     expect(slow.notice().hidden).toBe(true);
     slow.screen.hide();
+  });
+
+  it('says it is waiting for the connection while a decoder file has not arrived, and stops saying so when it has', async () => {
+    let up = false;
+    vi.stubGlobal('fetch', async () => { if (!up) throw new TypeError('Failed to fetch'); return new Response('x'); });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const t = open(async () => false);
+    const waiting = (): FakeElement => find(t.screen.el as unknown as FakeElement, 'sh-load__offline') as FakeElement;
+    expect(waiting().hidden).toBe(true);
+    const file = decoderFile('/decoders/test.js');
+    await vi.advanceTimersByTimeAsync(10);
+    expect(waiting().hidden).toBe(false);
+    expect(waiting().textContent).toContain(WAITING_TEXT);
+    up = true;
+    await vi.advanceTimersByTimeAsync(STALL_MS);
+    await file;
+    expect(waiting().hidden).toBe(true);
+    warn.mockRestore();
+    t.screen.hide();
   });
 
   it('knows a stale page by its entry script', async () => {

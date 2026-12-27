@@ -1,7 +1,7 @@
 # Vendored decoders (DS-2)
 
 Our own copies of the scripts and wasm modules Babylon.js 9.28 loads to read compressed models (`EXT_meshopt_compression`) and textures (`KHR_texture_basisu`, KTX2 with Basis ETC1S or UASTC).
-Babylon defaults every one of these URLs to `cdn.babylonjs.com`. `packages/client/src/render/decoders.ts` points Babylon at these files instead, served by `packages/client/src/dev/decodersPlugin.ts` at `<base>decoders/` (dev server, preview, and emitted into every build).
+Babylon defaults every one of these URLs to `cdn.babylonjs.com`. `packages/client/src/render/decoders.ts` points Babylon at these files instead, served by `packages/client/src/dev/decodersPlugin.ts` at `<base>decoders/` (dev server, preview, and emitted into every build). In the browser the page fetches them itself, asking again until they arrive, and hands Babylon `blob:` URLs (`src/render/decoderNet.ts`): Babylon's own loaders never recover from a dropped connection.
 
 | File | What it is | Licence |
 |---|---|---|

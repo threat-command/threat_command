@@ -60,25 +60,29 @@ export function terrainNormal(heights: Uint8Array, samplesX: number, samplesY: n
   return [nx / len, ny / len, nz / len];
 }
 
-/** RGBA floats (alpha 1) per sample, south-first, each channel a byte value / 255 as the game stores it. */
-export function terrainVertexColors(heights: Uint8Array, samplesX: number, samplesY: number, lighting: TerrainLighting): Float32Array {
+/**
+ * RGBA floats per sample, south-first, each colour channel a byte value / 255 as the game stores it. The alpha is 1, or with `slope` the up part of the sample's normal (1 level, 0 a wall),
+ * which the ground of a map with a season reads (seasonShader.ts: snow does not lie on a cliff).
+ */
+export function terrainVertexColors(heights: Uint8Array, samplesX: number, samplesY: number, lighting: TerrainLighting, slope = false): Float32Array {
   const out = new Float32Array(samplesX * samplesY * 4);
-  terrainVertexColorsInto(out, heights, samplesX, samplesY, lighting, { x0: 0, y0: 0, x1: samplesX - 1, y1: samplesY - 1 });
+  terrainVertexColorsInto(out, heights, samplesX, samplesY, lighting, { x0: 0, y0: 0, x1: samplesX - 1, y1: samplesY - 1 }, slope);
   return out;
 }
 
 /** Recomputes the colours of the samples in a box (inclusive) in place: what the map editor does after a brush stroke (a sample's colour depends on its neighbours, so pass the box grown by one). */
 export function terrainVertexColorsInto(
-  out: Float32Array, heights: Uint8Array, samplesX: number, samplesY: number, lighting: TerrainLighting, box: { x0: number; y0: number; x1: number; y1: number },
+  out: Float32Array, heights: Uint8Array, samplesX: number, samplesY: number, lighting: TerrainLighting, box: { x0: number; y0: number; x1: number; y1: number }, slope = false,
 ): void {
   for (let j = Math.max(0, box.y0); j <= Math.min(samplesY - 1, box.y1); j++) {
     for (let i = Math.max(0, box.x0); i <= Math.min(samplesX - 1, box.x1); i++) {
-      const c = doTheLight(terrainNormal(heights, samplesX, samplesY, i, j), lighting);
+      const n = terrainNormal(heights, samplesX, samplesY, i, j);
+      const c = doTheLight(n, lighting);
       const o = (j * samplesX + i) * 4;
       out[o] = c[0] / 255;
       out[o + 1] = c[1] / 255;
       out[o + 2] = c[2] / 255;
-      out[o + 3] = 1;
+      out[o + 3] = slope ? n[2] : 1;
     }
   }
 }

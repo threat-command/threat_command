@@ -31,7 +31,7 @@ import { outcomeFor } from '@threat-command/client/ui/endStats';
 import { applyOverrides, boundKeysOf, cameraDirections, chordLabel, defaultKeymap, holdsCameraKey } from '@threat-command/client/input/keymap';
 import { AlertLog } from '@threat-command/client/input/alerts';
 import { trackAlerts } from './sim/alertTracker';
-import { dispatchKey } from './input/keys';
+import { dispatchKey, modalUp } from './input/keys';
 import type { KeyHost } from './input/keys';
 import type { Action, Keymap } from '@threat-command/client/input/keymap';
 import { armedKind } from '@threat-command/client/input/armed';
@@ -69,7 +69,8 @@ import { sideOfFaction } from '@threat-command/client/audio/realCatalog';
 import { audioCatalogFor, loadSkinAudioDoc, readSkinAudioFile, SKIN_AUDIO_DIR } from './audio/skinAudioPack';
 import { configureSides, otherSide, sideFromParam, sideInfo, sideOfFaction as skirmishSideOf } from '@threat-command/client/ui/skirmishChoice';
 import { RetryLedger } from './content/retryLedger';
-import { onOnline } from './content/online';
+import { mountArtWarning } from './ui/artWarning';
+import { onOnline } from '@threat-command/client/content/online';
 import { activeContentSet, hasActiveContentSet, mapIdOf } from '@threat-command/client/content/contentSet';
 import { rulesSkirmishOf } from './sim/rulesSkirmish';
 import { PromotionCards, pickCommand } from './ui/theme2050/promotionCards';
@@ -173,7 +174,7 @@ import { claimLine, factoryGroupNotice, holderStanding, objectiveInfoLines, obje
 import { SimClient } from './sim/client';
 import type { Roster, ScenarioWatch, SkirmishReady, SkirmishSetup, SkirmishSlotSetup, TemplateInfo } from './sim/protocol';
 import type { ThemedArt } from './games/native2050';
-import { SUPERWEAPON_LIMIT_2050, clockOf, freshPlan, nextOpening, openingMessage, openingNote, preludeDifficulty, preludeOf, stageOf, ticksOfMinutes } from './sim/inProgress';
+import { SUPERWEAPON_LIMIT_2050, clockOf, freshPlan, needsArmy, nextOpening, openingMessage, openingNote, preludeDifficulty, preludeOf, stageOf, ticksOfMinutes } from './sim/inProgress';
 import type { Opening, Wipe } from './sim/inProgress';
 import type { WorkerLike } from './sim/client';
 import { LOCAL_PLAYER } from './sim/protocol';
@@ -633,7 +634,8 @@ export class App {
     // `?propart=off` draws the map props as stand-ins even when the release has their art (the before/after of a look or cost comparison)
     const propArtOff = new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('propart') === 'off';
     this.mapLayer = new MapLayer(this.gs.scene, this.lookHost.world, () => (propArtOff ? null : this.altSkins?.props ?? null), () => this.env2050(),
-      (mapId) => this.altSkins !== null && !this.backdropLoading ? atmosphereFromLocation(mapId) : null);
+      (mapId, season) => this.altSkins !== null && !this.backdropLoading ? atmosphereFromLocation(mapId, season) : null);
+    this.mapLayer.seasons = () => this.altSkins !== null && !this.backdropLoading;
     // `?propshadow=off`: the trees, buildings and bridges cast no sun shadow (what the shadow pass costs with them)
     this.mapLayer.propShadows = new URLSearchParams(typeof location === 'undefined' ? '' : location.search).get('propshadow') !== 'off';
     // the 2050 game's lakes and rivers get its own water look (the 2050 release's skins are what make the game the 2050 one, as for the unit looks below); Zero Hour keeps EA's
@@ -686,6 +688,7 @@ export class App {
     this.hud.setWasdCamera(this.settings.wasdCamera);
     this.hud.setAlternateMouse(this.settings.alternateMouse);
     installCursors();
+    mountArtWarning(root);
     this.controlBar = new ControlBar(this.hud.root, { onButton: (c) => this.onButton(c), onCancelQueue: (p, e) => this.client.command({ type: 'cancel', player: LOCAL, objects: [p], entry: e }), onRefused: (c) => this.refuseButton(c) });
     this.controlBar.root.hidden = true;
     this.powerUi = new PowerUi(this.hud.root, {
@@ -1607,7 +1610,7 @@ export class App {
     this.setAudioSide(human.faction);
     this.pendingStart = { kind: 'setup.skirmish', map: { id: model.mapId, label: loaded.map.label ?? model.mapId, logicHash: null }, model, request, autopilot, ...(opening === null ? {} : { prelude: opening }) };
     // "Start in progress": a new game plays its opening in the worker before the first frame (a load already has its plan: the save's)
-    if (opening !== null && this.pendingRestore === null) { this.opening = opening; this.pendingRestore = freshPlan(opening.ticks); }
+    if (opening !== null && this.pendingRestore === null) { this.opening = opening; this.pendingRestore = freshPlan(opening.ticks, true); }
     const difficulty = autopilot === 'easy' || autopilot === 'hard' ? autopilot : autopilot === 'normal' || autopilot === 'medium' ? 'normal' : undefined;
     await this.beginGame({
       kind: 'rules', seed: opening?.seed ?? 1, files: rules, spawns: [], map: input, fromPlayer: true,
@@ -1908,7 +1911,7 @@ export class App {
       return;
     }
     // A new in-progress game plays its opening before the first frame; a replay instead plays it on its timeline.
-    if (setup?.prelude !== undefined && this.pendingRestore === null) { this.opening = setup.prelude; this.pendingRestore = freshPlan(setup.prelude.ticks); }
+    if (setup?.prelude !== undefined && this.pendingRestore === null) { this.opening = setup.prelude; this.pendingRestore = freshPlan(setup.prelude.ticks, true); }
     const newMatch = this.pendingRestore === null || this.pendingRestore.fresh === true;
     await this.beginGame({
       kind: 'rules', seed: setup?.prelude?.seed ?? setup?.seed ?? 61, files: rules, spawns: [], map: input, fromPlayer: true,
@@ -2311,7 +2314,8 @@ export class App {
 
   /**
    * "Start in progress": waits for the worker's fast-forward to the handover tick (the load screen shows how far it got). A fast-forward that ends because the person's side was defeated
-   * is played again from the next seed, and after `SEED_TRIES` of them to a shorter stage (`nextOpening`); the person is told when that happened. Then the game runs, the person in
+   * is played again from the next seed, and after `SEED_TRIES` of them to a shorter stage (`nextOpening`); one that hands over no armed unit is played again from the next seed
+   * (`needsArmy`). The person is told when that happened. Then the game runs, the person in
    * control.
    */
   private async playOpening(first: SimSetup, firstOpening: Opening, progress?: (t: string) => void, recording?: { id: string; mapHash: string }): Promise<void> {
@@ -2321,16 +2325,16 @@ export class App {
     this.client.onRestoreProgress = (t, of) => progress?.(openingMessage(t, of));
     progress?.(openingMessage(0, now.ticks));
     let r = await (this.client.restored as NonNullable<SimClient['restored']>);
-    while (!r.ok && r.code === 'wiped') {
-      wipes.push({ seed: now.seed, ticks: now.ticks, at: r.tick });
+    while (!r.ok && (r.code === 'wiped' || r.code === 'unarmed')) {
+      wipes.push({ seed: now.seed, ticks: now.ticks, at: r.tick, ...(r.code === 'unarmed' ? { unarmed: true } : {}) });
       const next = nextOpening(firstOpening, wipes);
-      if (next === null) { this.gameStart = null; this.client.onRestoreProgress = () => undefined; throw new Error(`Your side was defeated in every simulated opening (${wipes.map((w) => clockOf(w.at)).join(', ')}). Try an earlier stage.`); }
+      if (next === null) { this.gameStart = null; this.client.onRestoreProgress = () => undefined; throw new Error(`Your side was defeated in every simulated opening (${wipes.filter((w) => w.unarmed !== true).map((w) => clockOf(w.at)).join(', ')}). Try an earlier stage.`); }
       now = next.opening;
       const sk = (setup as { skirmish: SkirmishSetup }).skirmish;
       setup = { ...setup, seed: now.seed, skirmish: { ...sk, prelude: preludeOf(now) } } as SimSetup;
       this.lastGame = { ...(this.lastGame ?? { setup }), setup };
       progress?.(openingMessage(0, now.ticks));
-      await this.client.init(setup, freshPlan(now.ticks), undefined, recording);
+      await this.client.init(setup, freshPlan(now.ticks, needsArmy(wipes)), undefined, recording);
       r = await (this.client.restored as NonNullable<SimClient['restored']>);
     }
     this.client.onRestoreProgress = () => undefined;
@@ -4813,6 +4817,7 @@ export class App {
   /** What a key may do here (`input/keys.ts` decides which action a press is; these are the calls). */
   private readonly keyHost: KeyHost = {
     skirmishLive: () => this.skirmishLive,
+    menuUp: () => modalUp(document),
     placing: () => this.placement !== null,
     buttonCells: () => (this.skirmishLive && this.selected.size > 0 && !this.placement ? this.controlBar.cells : null),
     pressButton: (cell) => this.onButton(cell),

@@ -57,12 +57,13 @@ const NOT_NOW = 'This game cannot be saved right now.';
 const OTHER_VERSION = 'This version of the game plays it differently, so it cannot be continued. Reload the page to update, or load another save.';
 
 /**
- * The worker's refusal of a save whose content hash differs (sim/simHost.ts): mods switched or edited since the save, or a game update. The save keeps only the hash, so which
- * of the two it was, and which mod it was made with, cannot be told; the mod that is on now (`modOn`; undefined: not known) can.
+ * The worker's refusal of a save whose content hash differs (sim/simHost.ts): a game update, or mods switched or edited since the save. The save keeps only the hash, so which
+ * of the two it was, and which mod it was made with, cannot be told; the mod that is on now (`modOn`; undefined: not known) can. Most players have never used a mod, so
+ * with none on the update is said first.
  */
 function otherContent(modOn: string | null | undefined): string {
-  const now = modOn === undefined ? '' : modOn === null ? 'No mod is on now. ' : `The mod “${modOn}” is on now. `;
-  return `It was made with different mods or game content. ${now}In Options, Mod Units, set the mods back to how they were when you saved (on, off or changed), then load it again. If your mods are the same, the game has been updated since and this save cannot be continued.`;
+  if (modOn === undefined || modOn === null) return 'The game has been updated since you saved, so this save cannot be continued. Start a new game, or load another save. (If you saved with a mod on, turn it back on in Options, Mod Units, then load it again.)';
+  return `It was made with different mods or game content. The mod “${modOn}” is on now. In Options, Mod Units, set the mods back to how they were when you saved (on, off or changed), then load it again. If your mods are the same, the game has been updated since and this save cannot be continued.`;
 }
 
 /** What the player can do about a failed save, load or file, in plain words. */

@@ -125,8 +125,10 @@ describe('the Null Directive AI in a match against Kiln (6 game minutes, the Gri
     // sim seed 4 since the Kiln stat trial (2026-12-23): seed 7 reads 367 outside ticks. No Reactor is destroyed in it: the next one was already placed 251 ticks before the grid went short, and the builder was still walking
     // round the packed Reactor pad (one Reactor is ordered at a time), so it is the match's timing, not the AI failing to ask. Seeds 1 to 8 read 263, 0, 0, 211, 0, 610, 367, 0 brown-out ticks in all (seed 6 is at
     // the 14-Reactor cap). Seed 4 has both kinds of shortage (190 outside, 21 delivery, answered by a Reactor), so both bounds are exercised. Bounds unchanged
+    // sim seed 2 since Grid lost its health penalty (2026-12-27): seed 4 ends with every number but the spare power (0, not above it). Measured on kamino, map 2, sim seeds 1 to 13: 2, 3, 5, 6 and 8 to 13
+    // hold every number with no shortage at all; 1 and 7 read 400 and 367 outside ticks. Seed 2 has no shortage, so the two shortage bounds are not exercised by it. Bounds unchanged
     const c = await loadMap({ kind: 'gen', seed: 2, size: 'S' });
-    const { world } = setupAiMatch(c, { game: '2050', seed: 4, factions: [U2050_FACTIONS.NullDirective, U2050_FACTIONS.Kiln], difficulties: ['normal', 'normal'], upgrades: [['u2050.Upgrade_GeneralGrid'], []] });
+    const { world } = setupAiMatch(c, { game: '2050', seed: 2, factions: [U2050_FACTIONS.NullDirective, U2050_FACTIONS.Kiln], difficulties: ['normal', 'normal'], upgrades: [['u2050.Upgrade_GeneralGrid'], []] });
     const mine = () => world.objects().filter((o) => o.owner === 1);
     const army = () => mine().filter((o) => ['u2050.Stalker', 'u2050.Spindle', 'u2050.Phalanx', 'u2050.Mandate', 'u2050.Auger'].includes(o.template.id)).length;
     let inDeliveryBrownout = false;

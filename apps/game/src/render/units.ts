@@ -1149,7 +1149,7 @@ export class UnitLayer {
         if (v.projectile) v.body?.setEnabled(false);
       }
       // the stand-in is up until the model can be drawn, not merely until its art is known; in a swap of looks the old picture covers that wait
-      if (!v.projectile && v.body === null && (v.skin === null || (!v.skin.drawn && v.old === null)) && this.wantsStandIn(look.template)) {
+      if (!v.projectile && v.body === null && (v.skin === null || (!v.skin.drawn && v.old === null)) && (this.wantsStandIn(look.template) || v.skin?.missing === true)) {
         this.addStandIn(v, pose, look.template, look.owner);
       }
       if (v.skin && v.teamOwner !== artOwner) { v.skin.setTeam(this.paintOf(wreckArt === null ? look.template : null, artOwner)); v.teamOwner = artOwner; }

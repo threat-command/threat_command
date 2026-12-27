@@ -11,7 +11,7 @@ export const CELL = 10;
 /** Playable cells per side of the size presets (MAP-Q1: 2,000 / 2,800 / 3,600 / 4,800 world units square). */
 export const SIZE_CELLS = { S: 200, M: 280, L: 360, XL: 480 } as const;
 
-export type ResolvedSettings = Required<Omit<MapGenSettingsV0, 'teams' | 'size' | 'layout' | 'objectives'>> & { teams: number[][] | null; size: keyof typeof SIZE_CELLS | { cells: [number, number] } };
+export type ResolvedSettings = Required<Omit<MapGenSettingsV0, 'teams' | 'size' | 'layout' | 'objectives' | 'season'>> & { teams: number[][] | null; size: keyof typeof SIZE_CELLS | { cells: [number, number] } };
 
 /** Fills every default. `{ schema, generator, seed }` alone is valid. */
 export function resolveSettings(s: MapGenSettingsV0): ResolvedSettings {

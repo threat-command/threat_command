@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { MIN_OPENING_TICKS, SEED_TRIES, STAGES, clockOf, freshPlan, nextOpening, openingMessage, openingNote, preludeDifficulty, preludeOf, stageOf, ticksOfMinutes } from '../src/sim/inProgress';
+import { MIN_OPENING_TICKS, SEED_TRIES, STAGES, UNARMED_TRIES, clockOf, freshPlan, needsArmy, nextOpening, openingMessage, openingNote, preludeDifficulty, preludeOf, stageOf, ticksOfMinutes } from '../src/sim/inProgress';
 import type { Opening } from '../src/sim/inProgress';
 import { LOAD_START, advance, onMessage } from '../src/ui/theme2050/loadModel';
 import { decodeSetup, describeSetup, encodeSetup, newSetup, withMap, withQuiet, withStage } from '../src/ui/theme2050/setupModel';
@@ -134,5 +134,32 @@ describe('the test saves the load screen lists', () => {
   it('an id that is not a test save is none, and a missing file says so', async () => {
     expect(isTestSave('s-20261026-abcd')).toBe(false);
     await expect(readTestSave('test:nope', fetcher)).rejects.toThrow(/no test save "nope"/);
+  });
+});
+
+describe('an opening that hands over no army', () => {
+  const unarmed = (seed: number) => ({ seed, ticks: first.ticks, at: first.ticks, unarmed: true });
+  const defeat = (seed: number) => ({ seed, ticks: first.ticks, at: 9 * 1800 });
+
+  it('takes the next seed at the same stage, and does not count towards shortening it', () => {
+    expect(nextOpening(first, [unarmed(500)])).toEqual({ opening: { ...first, seed: 501 }, earlier: false });
+    // two unarmed and two defeats: still a full-stage try, on a seed not yet played
+    expect(nextOpening(first, [unarmed(500), defeat(501), unarmed(502), defeat(503)])).toEqual({ opening: { ...first, seed: 504 }, earlier: false });
+    expect(nextOpening(first, [unarmed(500), defeat(501), defeat(502), defeat(503)])?.earlier).toBe(true);
+  });
+
+  it('is asked for an army a bounded number of times, and never at the shortened stage', () => {
+    expect(needsArmy([])).toBe(true);
+    expect(needsArmy(Array.from({ length: UNARMED_TRIES - 1 }, (_, i) => unarmed(500 + i)))).toBe(true);
+    expect(needsArmy(Array.from({ length: UNARMED_TRIES }, (_, i) => unarmed(500 + i)))).toBe(false);
+    expect(needsArmy(Array.from({ length: SEED_TRIES }, (_, i) => defeat(500 + i)))).toBe(false);
+    expect(freshPlan(900, true).needArmy).toBe(true);
+    expect(freshPlan(900).needArmy).toBeUndefined();
+  });
+
+  it('is told to the person in its own words, beside any defeat', () => {
+    const final = { ...first, seed: 501 };
+    expect(openingNote(first, final, [unarmed(500)])).toBe('Your side had no armed units at 12:00 in the simulated opening; the game was simulated again from another seed.');
+    expect(openingNote(first, final, [unarmed(500), defeat(501)])).toContain('defeated at 9:00 in the simulated opening');
   });
 });

@@ -1,5 +1,5 @@
 // The 2050 temperate world pack (MK-5, `content/packs/u2050-world`): CC0 terrain tiles and road atlases from ambientCG, built by `tools/world/build-world.ts`. Checked here: the types the biome
-// names all exist with tiles that decode (no checker slot), the road atlases draw (an opaque strip where the engine's straight strip samples, clear outside it), every texture's source and licence
+// names all exist with tiles that decode (no checker slot), the road atlases draw (an opaque strip where the engine's straight strip samples, and junction and curve pieces that join it without holes or spurs), every texture's source and licence
 // is recorded with the page it was confirmed on, and the pack stays a reasonable size.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { decodePng } from '@threat-command/formats';
 import type { RoadTypesV0, TerrainTypesV0 } from '@threat-command/packs';
 import { validateRoadTypes, validateTerrainTypes } from '@threat-command/packs';
+import { layoutRoads } from '../../packages/client/src/map/roadJunctions';
 import { loadBiome } from '../../packages/mapkit/cli/fixtureHost';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -96,13 +97,76 @@ describe('road atlases', () => {
       const img = await decodePng(new Uint8Array(read(r.texture as string)));
       const a = (x: number, y: number): number => (img.data as Uint8Array)[(y * 512 + x) * 4 + 3] as number;
       let centre = 0; let outside = 0;
-      for (let x = 0; x < 512; x += 8) { centre += a(x, 85) >= 250 ? 1 : 0; outside += a(x, 200) + a(x, 5) > 0 ? 1 : 0; }
+      for (let x = 0; x < 512; x += 8) { centre += a(x, 85) >= 250 ? 1 : 0; outside += a(x, 160) + a(x, 5) > 0 ? 1 : 0; }
       expect(centre, `${r.id} centre row`).toBe(64);
       expect(outside, `${r.id} outside the band`).toBe(0);
       // it tiles along the road: the atlas wraps in u
       for (let y = 40; y < 130; y += 10) expect(Math.abs(a(0, y) - a(511, y)), `${r.id} row ${y}`).toBeLessThan(40);
     }
   });
+});
+
+// Every junction piece of the atlas, drawn through the engine's own geometry: the road must be solid along the way it goes and absent beside it (no arrowhead, hole or spur at a joint).
+describe('road joints drawn with the atlases', () => {
+  type P = [number, number];
+  const at = (deg: number, r = 300): P => [500 + r * Math.cos((deg * Math.PI) / 180), 500 + r * Math.sin((deg * Math.PI) / 180)];
+  const O: P = [500, 500];
+  const seg = (type: string, from: P, to: P, tight: boolean) => ({ type, from, to, angled: [false, false] as [boolean, boolean], join: [false, false] as [boolean, boolean], tight });
+  const toSegment = (p: P, a: P, b: P): number => {
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2)));
+    return Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1]));
+  };
+  /** The centre line of a bend of `turn` degrees from a road arriving northward, rounded with `radius`. */
+  const bend = (turn: number, radius: number): P[] => {
+    const cut = radius * Math.tan((turn * Math.PI) / 360);
+    const arc = Array.from({ length: 41 }, (_, i): P => { const t = (turn * Math.PI * i) / (180 * 40); return [500 - radius + radius * Math.cos(t), 500 - cut + radius * Math.sin(t)]; });
+    return [at(270), ...arc, at(90 + turn)];
+  };
+  const line = (pts: P[]): [P, P][] => pts.slice(1).map((b, i) => [pts[i] as P, b]);
+
+  for (const road of ['u2050.road.Asphalt', 'u2050.road.Gravel']) {
+    const width = roads.roads.find((r) => r.id === road)!.width;
+    const arms = (kind: string, degrees: number[]) => ({ name: kind, kind, roads: degrees.map((d) => seg(road, O, at(d), false)), path: degrees.map((d): [P, P] => [O, at(d)]) });
+    const bends = [[60, false], [90, false], [60, true], [90, true]].map(([turn, tight]) => ({
+      name: `${tight ? 'tight ' : ''}bend of ${String(turn)} degrees`, kind: 'curve',
+      roads: [seg(road, at(270), O, tight as boolean), seg(road, O, at(90 + (turn as number)), tight as boolean)],
+      path: line(bend(turn as number, width * (tight ? 0.5 : 1.5))),
+    }));
+    const cases = [...bends, arms('tee', [0, 90, 270]), arms('fourWay', [0, 90, 180, 270]), arms('y', [90, 225, 315]), arms('h', [90, 270, 315]), arms('hFlip', [90, 270, 45])];
+    it.each(cases)(`${road}: $name`, async ({ kind, roads: segments, path }) => {
+      const tex = (await decodePng(new Uint8Array(read(roads.roads.find((r) => r.id === road)!.texture as string)))).data as Uint8Array;
+      const layout = layoutRoads(segments, roads);
+      expect(Object.entries(layout.counts).filter(([k, n]) => n > 0 && k !== 'straight').map(([k]) => k), 'the piece under test').toEqual([kind]);
+      const alpha = (x: number, y: number): number => {
+        let best = 0;
+        for (const p of layout.pieces) for (let t = 0; t < p.indices.length; t += 3) {
+          const [i, j, k] = [p.indices[t]!, p.indices[t + 1]!, p.indices[t + 2]!];
+          const P3 = p.positions;
+          const d = (P3[j * 3 + 1]! - P3[k * 3 + 1]!) * (P3[i * 3]! - P3[k * 3]!) + (P3[k * 3]! - P3[j * 3]!) * (P3[i * 3 + 1]! - P3[k * 3 + 1]!);
+          const a = ((P3[j * 3 + 1]! - P3[k * 3 + 1]!) * (x - P3[k * 3]!) + (P3[k * 3]! - P3[j * 3]!) * (y - P3[k * 3 + 1]!)) / d;
+          const b = ((P3[k * 3 + 1]! - P3[i * 3 + 1]!) * (x - P3[k * 3]!) + (P3[i * 3]! - P3[k * 3]!) * (y - P3[k * 3 + 1]!)) / d;
+          const c = 1 - a - b;
+          if (!(a >= -1e-6 && b >= -1e-6 && c >= -1e-6)) continue;
+          const u = a * p.uvs[i * 2]! + b * p.uvs[j * 2]! + c * p.uvs[k * 2]!;
+          const v = a * p.uvs[i * 2 + 1]! + b * p.uvs[j * 2 + 1]! + c * p.uvs[k * 2 + 1]!;
+          const tx = ((Math.floor(u * 512) % 512) + 512) % 512;
+          best = Math.max(best, tex[(Math.min(511, Math.max(0, Math.floor(v * 512))) * 512 + tx) * 4 + 3]!);
+        }
+        return best;
+      };
+      const holes: string[] = [];
+      const spurs: string[] = [];
+      // gravel's edge is feathered wide, so its solid core is narrower
+      const core = road.endsWith('Gravel') ? 0.2 : 0.38;
+      for (let y = 430; y <= 570; y += 2) for (let x = 430; x <= 570; x += 2) {
+        const d = Math.min(...path.map(([a, b]) => toSegment([x + 0.3, y + 0.3], a, b)));
+        if (d < width * core && alpha(x + 0.3, y + 0.3) < 200) holes.push(`${x},${y}`);
+        if (d > width * 0.68 && alpha(x + 0.3, y + 0.3) > 60) spurs.push(`${x},${y}`);
+      }
+      expect(holes.slice(0, 8), `holes in the road (${holes.length})`).toEqual([]);
+      expect(spurs.slice(0, 8), `road where there is none (${spurs.length})`).toEqual([]);
+    });
+  }
 });
 
 describe('sources and licences', () => {

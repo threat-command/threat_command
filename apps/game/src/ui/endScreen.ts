@@ -39,6 +39,8 @@ export class EndScreen {
     setup.addEventListener('click', () => { this.hide(); h.onSetup(); });
     this.root = el('div', 'end', el('div', 'en-panel', this.title, this.sub, this.table, el('div', 'en-buttons', watch, setup)));
     this.root.id = 'end';
+    this.root.setAttribute('role', 'dialog');
+    this.root.setAttribute('aria-modal', 'true');
     this.root.hidden = true;
     parent.append(this.root);
   }

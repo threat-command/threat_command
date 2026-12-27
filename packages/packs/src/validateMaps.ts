@@ -5,12 +5,14 @@ import { arr, bool, check, int, lit, nstr, nullable, num, obj, oneOf, path, rend
 import type { T } from './mapSchema';
 import type { MapAreaV1, MapIndexV0, MapIndexV1, MapLookV0, MapLookV1, MapV0, MapV1, MapV2, MapV3, RoadTypesV0, TerrainTypesV0, WaterSettingsV0 } from './maps';
 import { WEATHER_SNOW_TYPE, checkWeatherSnow } from './validateEnvironment';
+import { MAP_SEASONS } from './mapSeason';
 import type { ValidationIssue, ValidationResult } from './validate';
 
 export const TIMES_OF_DAY = ['morning', 'afternoon', 'evening', 'night'] as const;
 export const MAP_WEATHERS = ['normal', 'snowy'] as const;
 export const WATER_AREA_KINDS = ['standing', 'river'] as const;
 
+const withOptional = (props: Record<string, T>, optional: string[]): T => ({ k: 'obj', props, optional });
 const tod = oneOf(...TIMES_OF_DAY);
 const unmappedList = arr(obj({ key: str, value: any }));
 const hexColor = str;
@@ -98,10 +100,10 @@ export const MAP_TYPE_V4: T = obj({
   civilianPlayer: nstr,
   roads: arr(obj({ type: { k: 'str', nonEmpty: true }, from: vec(2), to: vec(2), angled: tuple(bool, bool), join: tuple(bool, bool), tight: bool })),
   bridges: arr(obj({ template: { k: 'str', nonEmpty: true }, from: vec(2), to: vec(2), name: nstr, health: nullable(num) })),
-  meta: obj({
+  meta: withOptional({
     title: str, author: str, description: str, sizeClass: str, biome: str, generated: bool,
-    lineage: any, logicHash: nstr, lookHash: nstr, sourceHash: nstr,
-  }),
+    lineage: any, logicHash: nstr, lookHash: nstr, sourceHash: nstr, season: oneOf(...MAP_SEASONS),
+  }, ['season']),
 });
 
 const bridgeModels = obj({ pristine: nullable(path), damaged: nullable(path), reallyDamaged: nullable(path), broken: nullable(path) });

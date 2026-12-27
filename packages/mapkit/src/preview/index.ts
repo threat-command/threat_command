@@ -5,7 +5,8 @@
 import { dmath } from '@threat-command/sim';
 import { encodePngRaw } from '@threat-command/formats';
 import type { Deflate } from '@threat-command/formats';
-import type { MapPaletteV0 } from '@threat-command/packs';
+import { FLAT_WATER, seasonFlat, seasonOf } from '@threat-command/packs';
+import type { MapPaletteV0, MapSeasonV0 } from '@threat-command/packs';
 import type { MapSrcFolder } from '../source/folder';
 import { HEIGHT_UNIT } from '../source/folder';
 
@@ -26,6 +27,13 @@ export function typeColour(type: string): [number, number, number] {
   return [80 + ((h >>> 0) % 120), 80 + ((h >>> 8) % 120), 80 + ((h >>> 16) % 120)];
 }
 
+/** What a season changes besides the ground: trees, water, and roads that are pale in summer and would vanish on snow. */
+const PREVIEW_INKS: Readonly<Record<MapSeasonV0, { tree: readonly [number, number, number]; water: readonly [number, number, number]; road: readonly [number, number, number]; paved: readonly [number, number, number] }>> = {
+  summer: { tree: [30, 80, 36], water: [40, 110, 190], road: [226, 206, 150], paved: [244, 240, 228] },
+  autumn: { tree: [150, 62, 24], water: FLAT_WATER.autumn, road: [226, 206, 150], paved: [244, 240, 228] },
+  winter: { tree: [96, 106, 116], water: FLAT_WATER.winter, road: [112, 98, 82], paved: [66, 68, 76] },
+};
+
 export interface PreviewOptions {
   size?: number;
   /** Draws the palette's supply sites and tech buildings as dots. */
@@ -42,7 +50,9 @@ export function renderPreviewPixels(f: MapSrcFolder, opts: PreviewOptions = {}):
   const W = Math.max(1, Math.round(px * scale));
   const H = Math.max(1, Math.round(py * scale));
   const data = new Uint8Array(W * H * 3);
-  const cols = f.doc.textures.map((t) => typeColour(t.type));
+  const season = seasonOf(f.doc.meta.season);
+  const ink = PREVIEW_INKS[season];
+  const cols = f.doc.textures.map((t) => seasonFlat(season, t.type, typeColour(t.type)));
   const hAt = (i: number, j: number): number => (f.height[Math.max(0, Math.min(sy - 1, j)) * sx + Math.max(0, Math.min(sx - 1, i))] as number) * HEIGHT_UNIT;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
@@ -87,19 +97,19 @@ export function renderPreviewPixels(f: MapSrcFolder, opts: PreviewOptions = {}):
           // under water only where the ground is below the surface: nested outlines (a river's two banks) fill a ring, not the island inside
           if (hAt(Math.min(sx - 1, Math.max(0, Math.round((x + 0.5) / scale / 10) + border)), j0) >= w.height) continue;
           const k = (y * W + x) * 3;
-          data[k] = (data[k] as number) * 0.35 + 40 * 0.65; data[k + 1] = (data[k + 1] as number) * 0.35 + 110 * 0.65; data[k + 2] = (data[k + 2] as number) * 0.35 + 190 * 0.65;
+          for (let c3 = 0; c3 < 3; c3++) data[k + c3] = (data[k + c3] as number) * 0.35 + (ink.water[c3] as number) * 0.65;
         }
       }
     }
   }
-  for (const r of f.doc.roads) for (const p of r.points) dot(p[0], p[1], /Asphalt/.test(r.type) ? 2 : 1, /Asphalt/.test(r.type) ? [244, 240, 228] : [226, 206, 150]);
+  for (const r of f.doc.roads) for (const p of r.points) dot(p[0], p[1], /Asphalt/.test(r.type) ? 2 : 1, /Asphalt/.test(r.type) ? ink.paved : ink.road);
   // bridges as a grey bar, then the scenery as small dots (trees, buildings, cars)
   for (const b of f.doc.bridges) {
     const len = dmath.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]);
     for (let d = 0; d <= len; d += 6) dot(b.from[0] + ((b.to[0] - b.from[0]) * d) / len, b.from[1] + ((b.to[1] - b.from[1]) * d) / len, 2, [150, 150, 156]);
   }
   for (const o of f.doc.objects) {
-    if (o.template.includes('.prop.Tree')) dot(o.pos[0], o.pos[1], 0.8, [30, 80, 36]);
+    if (o.template.includes('.prop.Tree')) dot(o.pos[0], o.pos[1], 0.8, ink.tree);
     else if (o.template.includes('.prop.Civ')) dot(o.pos[0], o.pos[1], 1.6, [96, 60, 44]);
     else if (o.template.includes('.prop.Car')) dot(o.pos[0], o.pos[1], 0.8, [200, 60, 60]);
     else if (o.template.includes('.prop.Rock') || o.template.includes('.prop.Boulder')) dot(o.pos[0], o.pos[1], 1, [120, 120, 124]);

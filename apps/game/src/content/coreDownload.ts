@@ -17,7 +17,7 @@ import type { ContentStore } from '@threat-command/client/store/contentStore';
 import { requestPersistence, persistState } from '@threat-command/client/store/persist';
 import type { StorageManagerLike } from '@threat-command/client/store/persist';
 import { preloadPlan } from './preload';
-import { onOnline } from './online';
+import { onOnline } from '@threat-command/client/content/online';
 import type { PreloadInput } from './preload';
 import { bySoonest, RulesGraph } from './armies';
 import { sizeText } from './releaseSize';

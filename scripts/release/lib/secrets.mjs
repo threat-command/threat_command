@@ -24,7 +24,11 @@ function betterleaksBinary() {
 
 function run(cmd, args) {
   return new Promise((resolvePromise, reject) => {
-    const child = spawn(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'], shell: process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd) });
+    // Windows can only start a .cmd/.bat wrapper through cmd.exe, which reads metacharacters in arguments (a --rev is caller text).
+    const shell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd);
+    if (shell && args.some((a) => /[&|<>^"%!]/.test(a))) return reject(new Error(`refusing to pass shell metacharacters to ${cmd}; point BETTERLEAKS at an .exe`));
+    // nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true -- only for that wrapper, arguments checked above
+    const child = spawn(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'], shell });
     let stderr = '';
     child.stderr.on('data', (c) => { stderr += c; });
     child.on('error', (err) => reject(new Error(`cannot run ${cmd}: ${err.message}. Install betterleaks (brew install betterleaks) or set BETTERLEAKS.`)));

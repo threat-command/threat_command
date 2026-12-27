@@ -38,7 +38,8 @@ The front door offers **2050** and **Zero Hour**. Press 1 or 2, or add `?game=20
 
 - Four factions (Argent, Kiln, Fray, Null Directive) or Random. Each has three generals, or Standard.
 - Up to eight players, by map. Each computer player is Easiest, Easy, Medium or Hard; teams and colours are yours to set.
-- Maps: 11 built-in maps (2 to 6 players), **Generate** (2 to 8 players; size, layout, temperate or arid, water, roads, supply, seed), or **My maps** from the editor.
+- Maps: 14 built-in maps (2 to 6 players), **Generate** (2 to 8 players; size, layout, temperate or arid, summer, autumn or winter, water, roads, supply, seed), or **My maps** from the editor.
+- Three built-in maps are played on height, with cliffs and ramps: **Stairfell** (autumn; 2 players; a corner shelf each, terraces below, a table hill with a cannon), **Kestrel Vale** (winter; 4 players, 2 against 2; two high shoulders over a river valley) and **Razorback** (4 players; four ridges with broad heads, a gap under each). Height changes where you can walk, not range or damage.
 - Starting cash $7,500 to $75,000; build queue size; superweapons none, one or unlimited.
 - Ways to win: Annihilation, Decapitation or Domination (needs a map with objectives; the screen shows how many of them your side holds, then the countdown once one side holds them all).
 - No rush: off, 1, 3, 5 or 10 minutes.
@@ -59,7 +60,7 @@ Volumes; detail, resolution, brightness, interface size, adaptive quality; colou
 
 ### Map editor
 
-**Main menu → Map editor.** Start a new or generated map or open a built-in one. The generator makes temperate or arid maps. Shape height, paint textures, set passability, place objects, roads, bridges and water, set player starts and the computer player's routes. Undo and redo, live checks, test play. Maps can be exported and imported as `.tcmap` files and backed up as one file. Saved maps appear under **My maps** in the skirmish setup.
+**Main menu → Map editor.** Start a new or generated map or open a built-in one. The generator makes temperate or arid maps, in summer, autumn or winter. **Map → Season** changes the season of any map of yours: the ground, trees, water and light, never how it plays. Shape height, paint textures, set passability, place objects, roads, bridges and water, set player starts and the computer player's routes. Undo and redo, live checks, test play. Maps can be exported and imported as `.tcmap` files and backed up as one file. Saved maps appear under **My maps** in the skirmish setup.
 
 ## Zero Hour
 

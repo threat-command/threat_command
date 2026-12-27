@@ -21,7 +21,7 @@ A box of four faces (no lid) with one gradient image inside the glb. The sky sub
 
 The biome `u2050.temperate` (`content/maps/biomes/u2050.temperate.json`, listed by the `fixture` palette) paints slots Grass, Meadow, Dirt (worn: lane floors and pads), Cliff (steep ground and rims), then Sand (the shore of water) and MossyGrass (rare patches). `shore` and a third `ground` are optional biome fields (`gen.map-biome/0`); a biome without them keeps four slots and its maps hash as before. Its road is `u2050.road.Gravel`; the map client (`apps/game/src/maps/client.ts`) sends the world pack's `roads.json` with each request so the compiled map's `roads.json` names the atlas (`textures/gravel-road.png`). The 2050 preview asks for `roads: 'some'` by default; `&mapsettings={...}` overrides anything, including `biome`.
 
-A tile is 512 px and spans 8 cells (80 units) at `tilesAcross` 4. The road atlas follows the engine's layout (`packages/client/src/map/roadJunctions.ts`): the straight strip is the 128 px band centred on row 85, tileable along u; the junction pieces are drawn at their offsets from the same surface.
+A tile is 512 px and spans 8 cells (80 units) at `tilesAcross` 4. The road atlas follows the engine's layout (`packages/client/src/map/roadJunctions.ts`): the straight strip is the 128 px band centred on row 85, tileable along u; the junction and curve pieces are drawn from the same surface round the anchor each `load*` function samples (the joint, not the picture's corner); a curve is 30 degrees of a ring turning to the road's left. `tests/engine/u2050World.test.ts` draws every joint through the geometry and fails on a hole or a spur.
 
 ## Weapon looks
 

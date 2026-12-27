@@ -75,13 +75,14 @@ export function packCliffs(cliffUvs: MapLookV0['cliffUvs']): PackedCliffs {
   return { texels, width, height: rows, entries: cliffUvs.length };
 }
 
-/** Per-slot data for the shader: RGBA32F, 256 x 1, R = tilesAcross (W), G = 1 when the slot has a texture. */
-export function packSlotInfo(textures: MapLookV0['textures'], present: readonly boolean[]): Float32Array {
+/** Per-slot data for the shader: RGBA32F, 256 x 1, R = tilesAcross (W), G = 1 when the slot has a texture, B the relief layer + 1 (envGround.ts), A how much of the map's season the type takes (look/season.ts; 0 in summer, when nothing reads it). */
+export function packSlotInfo(textures: MapLookV0['textures'], present: readonly boolean[], take: (type: string) => number = () => 0): Float32Array {
   const out = new Float32Array(MAX_SLOTS * 4);
   textures.forEach((t, i) => {
     if (i >= MAX_SLOTS) return;
     out[i * 4] = Math.max(1, t.tilesAcross);
     out[i * 4 + 1] = present[i] ? 1 : 0;
+    out[i * 4 + 3] = take(t.type);
   });
   return out;
 }

@@ -37,7 +37,7 @@ export class EditorTerrain {
   /** What a texture-list or size change needs: a different key means `load` again. */
   static keyOf(f: MapSrcFolder): string {
     const g = f.doc.grid;
-    return `${g.samplesX}x${g.samplesY}:${g.border}:${f.doc.meta.timeOfDay}:${f.doc.textures.map((t) => `${t.type}/${t.tilesAcross}`).join(',')}`;
+    return `${g.samplesX}x${g.samplesY}:${g.border}:${f.doc.meta.timeOfDay}:${f.doc.meta.season ?? ''}:${f.doc.textures.map((t) => `${t.type}/${t.tilesAcross}`).join(',')}`;
   }
 
   get needsReload(): boolean { return this.view === null; }
@@ -60,7 +60,7 @@ export class EditorTerrain {
     const view = new TerrainView(this.scene, this.root, this.worldLook);
     view.load({
       map, look: fullLook, heights: flipRows(this.h8 as Uint8Array<ArrayBuffer>, g.samplesX, g.samplesY), cells: flipRows(this.cells as Uint16Array<ArrayBuffer>, (g.samplesX - 1) * 4, g.samplesY - 1),
-      slotImages, macroImage, water: null,
+      slotImages, macroImage, water: null, ...(f.doc.meta.season === undefined ? {} : { season: { id: f.doc.meta.season, mask: null } }),
     });
     this.view = view;
     this.loadedKey = EditorTerrain.keyOf(f);

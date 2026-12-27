@@ -37,7 +37,7 @@ export interface BuildOrderStep {
   unlessEnemy?: EnemyCount;
 }
 /** A player upgrade the plan buys (Phase J). The upgrade is researched at `structure`, which must stand; `after` is an upgrade that must be owned first (the order is the plan's). */
-export interface BuildOrderDefense { slug: string; requires?: string; afterEscalation: number; creditsAtMost: number; count?: number; /** Asked for only while the spare power (supply minus demand) is at least this: a powered defence never goes up into a brown-out. */ minExcessPower?: number;/** Asked for only while the enemy has an aircraft (the same "EnemyAir" list as a team's `requiresEnemyAir`). */ requiresEnemyAir?: boolean; /** Asked for only while the enemy has fewer than `atLeast` of this slug, as a step's `unlessEnemy`. */ unlessEnemy?: EnemyCount }
+export interface BuildOrderDefense { slug: string; requires?: string; afterEscalation: number; creditsAtMost: number; count?: number; /** Asked for only while the spare power (supply minus demand) is at least this: a powered defence never goes up into a brown-out. */ minExcessPower?: number;/** Asked for only while the enemy has an aircraft (the same "EnemyAir" list as a team's `requiresEnemyAir`). */ requiresEnemyAir?: boolean; /** Asked for only while the enemy has at least `atLeast` of this slug. */ requiresEnemy?: EnemyCount; /** Asked for only while the enemy has fewer than `atLeast` of this slug, as a step's `unlessEnemy`. */ unlessEnemy?: EnemyCount }
 export interface BuildOrderUpgrade {
   name: string; structure: string; creditsAtLeast: number; afterEscalation?: number; after?: string;
   /** The upgrade's script has no `credits` condition: it asks from `afterEscalation` and the AI saves for it (`buildUpgrade`'s second argument), so the army cannot spend the money between two looks of a script that waits for `creditsAtLeast` (income comes in lumps of 600). `creditsAtLeast` stays the figure the teams that `savesFor` it wait for. */
@@ -365,6 +365,7 @@ export function buildPlan(f: FactionModel, order: BuildOrder, lib: ArchetypeLibr
     if (d.requires !== undefined) defenseWhen.push(step('builtByPlayer', entry(d.requires, 'defense requires').id));
     if (d.minExcessPower !== undefined) defenseWhen.push(step('excessPower', cmp('ge'), d.minExcessPower));
     if (d.requiresEnemyAir === true) defenseWhen.push(step('hasObjectCount', ENEMY_AIR, cmp('ge'), 1, { player: 'enemy' }));
+    if (d.requiresEnemy !== undefined) defenseWhen.push(step('hasObjectCount', rosterId(d.requiresEnemy.slug, `defense "${d.slug}" requiresEnemy`), cmp('ge'), d.requiresEnemy.atLeast, { player: 'enemy' }));
     if (d.unlessEnemy !== undefined) defenseWhen.push(step('hasObjectCount', rosterId(d.unlessEnemy.slug, `defense "${d.slug}" unlessEnemy`), cmp('lt'), d.unlessEnemy.atLeast, { player: 'enemy' }));
     // the first is the side's own base defence; a later one is placed by template (the same placement, `buildStructureFront`)
     const place = Array.from({ length: d.count ?? 1 }, () => (i === 0 ? step('buildDefenseFront') : step('buildStructureFront', e.id)));

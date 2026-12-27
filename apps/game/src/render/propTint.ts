@@ -6,6 +6,7 @@
 // vertex colours nothing changes (the define is off): the tint then applies in full, as the contract says for art without the attribute. WebGL only (GLSL), like the team mask.
 // Lit windows (docs/plans/window-lighting.md): the shader never guesses glass. A page's window mask (extras.gen.windowMask, tools/skin-art/window_mask.py: R glass, G the window's rank,
 // B height in it, A position across it) says where the windows are; nothing glows where the mask is 0.
+import type { ColdSeason, SeasonId } from '@threat-command/client/look/season';
 import { MaterialPluginBase, PBRBaseMaterial, ShaderLanguage, type BaseTexture, type Material, type UniformBuffer } from '@babylonjs/core';
 
 export const PROP_TINT_PLUGIN_NAME = 'GenPropTint';
@@ -29,6 +30,9 @@ const WALL_LUM = [0.26, 0.5] as const;
 const WALL_SAT = [0.18, 0.4] as const;
 const WALL_UP = [0.3, 0.55] as const;
 const WIN_DEFINE = 'GEN_PROP_WINDOWS';
+// The seasons (look/season.ts): the props of a map with one take snow on what faces up, or turn their leaves. One of the two defines at most; neither in summer.
+const SNOW_DEFINE = 'GEN_PROP_SNOW';
+const AUTUMN_DEFINE = 'GEN_PROP_AUTUMN';
 const f = (n: number): string => n.toFixed(3);
 
 // The light of a lit room (linear, added after lighting, so it reads in full sun without being neon): every lit window is the same warm lamp yellow (solar.io 12/06: all yellow), only the brightness varies.
@@ -115,6 +119,60 @@ vec3 genWindowGlow(vec4 m, float code) {
 }
 #endif
 `,
+  /** Declared only with a season: how much snow a texel has (the metal and gloss of a car under it are gone too), and a cheap value noise. */
+  seasonDefinitions: `
+#if defined(${WALL_DEFINE}) && (defined(${SNOW_DEFINE}) || defined(${AUTUMN_DEFINE}))
+float gPropSnow = 0.0;
+float genSeasonHash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float genSeasonNoise(vec2 p) {
+  vec2 i = floor(p); vec2 u = fract(p); u = u * u * (3.0 - 2.0 * u);
+  return mix(mix(genSeasonHash(i), genSeasonHash(i + vec2(1.0, 0.0)), u.x), mix(genSeasonHash(i + vec2(0.0, 1.0)), genSeasonHash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+#endif
+`,
+  /**
+   * The season on a texel, after the paint (linear albedo). The instance's foliage code (season.ts foliageCode) says what grows on the prop: 1 nothing, 1.25 needles, 2 to 3 leaves and which
+   * autumn colour they have; a leaf texel is a green one, so a trunk keeps its bark. A building's window code is above 3.5 and grows nothing.
+   */
+  seasonAlbedo: `
+#if defined(${WALL_DEFINE}) && defined(${SNOW_DEFINE})
+{
+  float sLeafy = step(1.9, vPropWin) * step(vPropWin, 3.1);
+  float sNeedle = step(1.2, vPropWin) * step(vPropWin, 1.4);
+  float sLum = dot(surfaceAlbedo, vec3(0.2126, 0.7152, 0.0722));
+  float sGreen = clamp((surfaceAlbedo.g - max(surfaceAlbedo.r * 0.9, surfaceAlbedo.b)) / max(surfaceAlbedo.g, 0.001) * 4.0, 0.0, 1.0);
+  // leaves are gone: what is left of a crown is grey-brown twigs under hoar frost
+  surfaceAlbedo = mix(surfaceAlbedo, vec3(0.115, 0.098, 0.088) * (0.45 + sLum * 7.0), sLeafy * sGreen);
+  surfaceAlbedo = mix(surfaceAlbedo, surfaceAlbedo * vec3(0.80, 0.92, 1.02), sNeedle);
+  float sN = genSeasonNoise(vPositionW.xz * 0.28) * 0.7 + genSeasonNoise(vPositionW.xz * 1.1) * 0.3;
+  float sUp = normalize(vNormalW).y + (sN - 0.5) * 0.42;
+  float sBare = smoothstep(0.34, 0.56, sUp);
+  float sCrown = smoothstep(0.25, 0.95, sUp + (sLum - 0.08) * 2.0) * mix(0.72, 0.80, sNeedle);
+  gPropSnow = mix(sBare, sCrown, max(sLeafy, sNeedle));
+  surfaceAlbedo = mix(surfaceAlbedo, vec3(0.60, 0.66, 0.74), gPropSnow);
+}
+#endif
+#if defined(${WALL_DEFINE}) && defined(${AUTUMN_DEFINE})
+{
+  float sLeafy = step(1.9, vPropWin) * step(vPropWin, 3.1);
+  float sLum = dot(surfaceAlbedo, vec3(0.2126, 0.7152, 0.0722));
+  float sGreen = clamp((surfaceAlbedo.g - max(surfaceAlbedo.r * 0.9, surfaceAlbedo.b)) / max(surfaceAlbedo.g, 0.001) * 4.0, 0.0, 1.0);
+  float sT = clamp(vPropWin - 2.0 + (genSeasonNoise(vPositionW.xz * 0.30 + vPositionW.y * 0.2) - 0.5) * 0.22, 0.0, 1.0);
+  // yellow, gold, orange, rust, crimson (each about as bright as the next: linear, unit luminance)
+  vec3 sHue = sT < 0.25 ? mix(vec3(1.62, 0.92, 0.10), vec3(1.95, 0.78, 0.07), sT * 4.0)
+            : sT < 0.55 ? mix(vec3(1.95, 0.78, 0.07), vec3(2.60, 0.60, 0.07), (sT - 0.25) / 0.30)
+            : sT < 0.80 ? mix(vec3(2.60, 0.60, 0.07), vec3(2.75, 0.54, 0.16), (sT - 0.55) / 0.25)
+            : mix(vec3(2.75, 0.54, 0.16), vec3(3.10, 0.42, 0.22), (sT - 0.80) / 0.20);
+  surfaceAlbedo = mix(surfaceAlbedo, sHue * sLum * mix(1.75, 1.15, sT), sLeafy * sGreen);
+}
+#endif
+`,
+  seasonGloss: `
+#if defined(${WALL_DEFINE}) && defined(${SNOW_DEFINE})
+metallicRoughness.r *= 1.0 - gPropSnow;
+metallicRoughness.g = mix(metallicRoughness.g, 0.92, gPropSnow);
+#endif
+`,
   /** After the albedo block: the tint reaches the texels in proportion to wallWeight (the same maths as the function above). */
   fragmentAlbedo: `
 #if defined(${DEFINE}) && defined(${WALL_DEFINE})
@@ -146,10 +204,10 @@ export function tintedAlbedoFactor(mask: number, shade: number, tint: readonly [
 
 export class PropTintPlugin extends MaterialPluginBase {
   /** Only a PBR material has the albedo hook; a StandardMaterial keeps the whole-part tint. */
-  private readonly wall: boolean;
+  protected readonly wall: boolean;
   private windowTexture: BaseTexture | null = null;
-  constructor(material: Material) {
-    super(material, PROP_TINT_PLUGIN_NAME, 210, { [DEFINE]: false, [WALL_DEFINE]: false, [WIN_DEFINE]: false });
+  constructor(material: Material, more: Readonly<Record<string, boolean>> = {}) {
+    super(material, PROP_TINT_PLUGIN_NAME, 210, { [DEFINE]: false, [WALL_DEFINE]: false, [WIN_DEFINE]: false, ...more });
     this.wall = material instanceof PBRBaseMaterial;
     this._enable(true);
   }
@@ -182,9 +240,30 @@ export class PropTintPlugin extends MaterialPluginBase {
   }
 }
 
-/** Puts the plugin on a material once (a family material is shared by every variant and part). */
-export function withPropTint(material: Material): Material {
-  if (material.pluginManager?.getPlugin(PROP_TINT_PLUGIN_NAME) == null) new PropTintPlugin(material);
+/**
+ * The same plugin on a map with a season: snow on what faces up, or leaves that turn. A class of its own, so a summer map's materials are handed the very code they were before there were seasons (the
+ * manager asks a plugin for its code while the base constructor runs, before a field could say which season it is).
+ */
+class SeasonPropTintPlugin extends PropTintPlugin {
+  constructor(material: Material, private readonly season: ColdSeason) { super(material, { [SNOW_DEFINE]: false, [AUTUMN_DEFINE]: false }); }
+  override prepareDefines(defines: Record<string, unknown>): void {
+    super.prepareDefines(defines);
+    defines[SNOW_DEFINE] = this.wall && this.season === 'winter';
+    defines[AUTUMN_DEFINE] = this.wall && this.season === 'autumn';
+  }
+  override getCustomCode(shaderType: string): { [pointName: string]: string } | null {
+    const code = super.getCustomCode(shaderType);
+    if (shaderType === 'vertex' || code === null) return code;
+    return {
+      ...code, CUSTOM_FRAGMENT_DEFINITIONS: PROP_TINT_GLSL.fragmentDefinitions + PROP_TINT_GLSL.seasonDefinitions, CUSTOM_FRAGMENT_UPDATE_ALBEDO: PROP_TINT_GLSL.fragmentAlbedo + PROP_TINT_GLSL.seasonAlbedo,
+      CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS: PROP_TINT_GLSL.seasonGloss,
+    };
+  }
+}
+
+/** Puts the plugin on a material once (a family material is shared by every variant and part, and lives as long as its map, so one season holds for its life). */
+export function withPropTint(material: Material, season: SeasonId = 'summer'): Material {
+  if (material.pluginManager?.getPlugin(PROP_TINT_PLUGIN_NAME) == null) { if (season === 'summer') new PropTintPlugin(material); else new SeasonPropTintPlugin(material, season); }
   return material;
 }
 

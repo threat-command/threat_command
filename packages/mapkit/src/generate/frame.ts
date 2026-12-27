@@ -1,5 +1,6 @@
 // Stage 1, the frame (docs/plans/maps-2050.md 4.3): the settings with their defaults and checks, the grid, and the playable square. The symmetry group is `symmetry.ts`.
 
+import { MAP_SEASONS } from '@threat-command/packs';
 import type { MapGenSettingsV0 } from '@threat-command/packs';
 import { groupNameOf } from './symmetry';
 
@@ -91,7 +92,7 @@ export const SIZE_CELLS = { S: 200, M: 280, L: 360, XL: 480 } as const;
 /** 1.2.0: the bases are 1.5 times as wide, so the classes grow to keep room between them: 2,400 / 3,200 / 4,000 / 4,800 world units square. */
 export const SIZE_CELLS_V12 = { S: 240, M: 320, L: 400, XL: 480 } as const;
 
-export type ResolvedSettings = Required<Omit<MapGenSettingsV0, 'teams' | 'size' | 'layout'>> & {
+export type ResolvedSettings = Required<Omit<MapGenSettingsV0, 'teams' | 'size' | 'layout' | 'season'>> & {
   teams: number[][] | null; size: keyof typeof SIZE_CELLS | { cells: [number, number] };
   /** 1.3.0: the layout family asked for (`auto` until `chooseLayout` picks one). Earlier versions: always `star`, and the settings they record do not name it. */
   layout: Layout | 'auto';
@@ -118,6 +119,7 @@ export function resolveSettings(s: MapGenSettingsV0, modern = false, layouts = f
     layout: layouts ? pick(s.layout, 'auto', ['auto', ...LAYOUTS], 'layout') : 'star',
     objectives: objectives ? pick(s.objectives, 'standard', ['none', 'standard'], 'objectives') : 'none',
   };
+  if (s.season !== undefined) pick(s.season, 'summer', MAP_SEASONS, 'season'); // look only: checked here, written to the map's meta by the generator, never a part of the resolved settings
   groupNameOf(r.symmetry, r.players); // throws on an impossible pair
   for (const k of ['relief', 'cliffs', 'density', 'waterAmount'] as const) if (!(r[k] >= 0 && r[k] <= 100)) throw new Error(`${k} must be 0..100`);
   if (!Number.isInteger(r.plateaus) || r.plateaus < 0 || r.plateaus > 3) throw new Error('plateaus must be an integer 0..3');

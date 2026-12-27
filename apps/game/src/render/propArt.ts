@@ -13,6 +13,7 @@ import { resolvePackPath, type ContentIndexV0, type PackSource } from '@threat-c
 import { configureDecoders, textureMimeOfPath } from '@threat-command/client/render/decoders';
 import { materialExtras, missingTextureDataUrl } from '@threat-command/client/render/materials';
 import { decodePng } from '@threat-command/formats';
+import type { SeasonId } from '@threat-command/client/look/season';
 import type { BridgeKit, BridgeKitPart } from '@threat-command/client/map/bridgeLayer';
 import type { PropMeshProvider, PropVariantPart } from './propLayer';
 import { propTintOf, withPropTint } from './propTint';
@@ -227,7 +228,7 @@ export class ArtPropProvider implements PropMeshProvider {
   /** What failed to load: templates (they draw their stand-ins) and window masks, until `prepare` is asked again and succeeds. */
   get missing(): string[] { return [...this.unloaded, ...this.unlit.keys()]; }
 
-  constructor(private readonly scene: Scene, private readonly source: PropArtSource) {}
+  constructor(private readonly scene: Scene, private readonly source: PropArtSource, private readonly season: SeasonId = 'summer') {}
 
   /** Loads the art of these templates (their wrecks and far levels of detail included). A template without art, or whose files fail, is left to the stand-ins. */
   async prepare(templates: Iterable<string>): Promise<void> {
@@ -274,7 +275,7 @@ export class ArtPropProvider implements PropMeshProvider {
         const alpha = container.materials.find((m) => m.name === `prop:${name}:cards`) ?? opaque;
         if (opaque === undefined || alpha === undefined) throw new Error(`${carrier}: no prop:${name} material`);
         this.stats.families++;
-        withPropTint(opaque); withPropTint(alpha);
+        withPropTint(opaque, this.season); withPropTint(alpha, this.season);
         await this.attachWindowMask(pack, [opaque, alpha]);
         return { opaque, alpha, container };
       })();

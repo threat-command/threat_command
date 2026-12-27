@@ -854,6 +854,7 @@ After the Fray AI economy fix the baseline (`.scratch/balance/after-fray-fix`, 1
 - **SP-D6 Cost.** Played in Node on a quiet machine, the opening takes 4 to 7 s for 5 or 12 minutes of a 2 to 4 player match and 7 to 12 s for 20 minutes (4 players, quiet); on a busy machine up to six times that. In the page the whole Start (map, art, opening) took 38 s for a 12-minute 1v1 on a busy crichton.
 - **SP-D7 Zero Hour.** Same sim and worker: `App.beginSkirmish(model, autopilot, request, opening)` takes the opening, the `setup.skirmish` launcher carries `start.prelude`, and `&stage=<minutes>` (with `&quiet=1`) on a `?map=` URL starts a Zero Hour skirmish in progress. Zero Hour's setup screens are EA's `.wnd` layouts (and the HTML fallback has no spare control; neither has "No rush" either), so there is no button: the URL is the way in. Not exercised against the install here (no Zero Hour data in this checkout): the shared path is covered by the 2050 tests.
 - **SP-D8 The ten test saves (`content/test-saves/*.tcsave`, `npm run test-saves`, docs/qa/test-saves.md).** Made by the same code path headless (`scripts/testSaves/lib.ts`: the setup the screen holds, the map generated as the page's worker does, the opening in `SimHost`, `saveOf`). Part of the game build (bundled by Vite), listed after the player's own saves on the load screen with the tag "Test save", read-only; so the dev game (7111) and pilot list the same ten. They carry no checkpoint: a checkpoint names the sim's functions by a hash of their source, which differs between Node, the dev server and the production build, so every load would be refused and replay anyway (about 15 KB to 45 KB a file instead of 0.3 to 0.7 MB). A replay reaches the saved world only where the JavaScript maths of the engine is the one that made it: Node 24 and Chrome 156 differ in `sin`, `cos`, `tan`, `atan`, `atan2`, `exp`, `log`, `cbrt` and others (measured), and eight of the ten replay exactly in Chrome 156, two (the Fray 1v1 and the Fray free-for-all) diverge by tick 300. A refused test save is not a dead end: the shell plays its opening again from the save's own setup, seed and stage and says so. They go stale whenever the rules, the sim or the generator move: the test `testSaves.test.ts` names the one that no longer loads.
+- **No army, no handover (2026-12-26).** A new opening that reaches its tick with no armed unit on the person's side (an Argent AI can lose its whole army by 5:00 and keep its base) is played again from the next seed (`RestorePlan.needArmy`, ending `unarmed`), at the same stage and not counted as a defeat. After `UNARMED_TRIES` (3) the next one is taken as it is, so a setup with no army by then still starts. Host and page only: no sim rule, no hash or replay change. Loads, replays and the test-save script never ask for it.
 
 ## 2026-10-26 · Main supply behind the base (generator 1.4.0; solar.io: "starting supply areas are away from the road... in the back away from the enemy")
 - **Measured first.** In 1.0 to 1.3 the mains stood 40 degrees either side of the way out (4 to 76 degrees from it, never behind), 99 to 208 from the nearest lane. Plan 4.9 has the table.
@@ -2002,3 +2003,45 @@ Tried once more and not kept (still out of band): Ironclad, Ghost Cell, Firestor
 ## 2026-12-26 · Lien and Hold the Load after generals balance, step 3
 
 The new build orders broke the scripted wins in 4.3 (Easy) and 4.5 (Normal). The balance content is unchanged; the missions are compensated: the two lien guards lose one Warden and one Levy on Easy (version 2), and Hold the Load Normal gets a sixth Ripper (version 3). Seed figures: `docs/qa/campaign-normal-wins.md`.
+
+## 2026-12-26 · Balance pass on the four faction generals out of band (track/balance-1226)
+AI plan changes in the generals' own overlays only. No unit, card or price moved, and no Standard plan changed, so games without these four generals play as before.
+- **Skyward.** More and bigger Mantis teams (2-3, up to three), a smaller and later Talon raid (1-2, three losses).
+- **Ghost Cell.** The F14 mass value is 1,500 instead of 8,000 and its enemy-value share (110%) is gone (one stolen unit and the 60-escalation fallback still launch it). With no mass rule at all it read about 50%, but that removed F14's attack on a stolen unit and mission 4.2's enemy never sent its hacker, so the rule stays.
+- **Swarm.** Launches at Standard's mass value (5,000, enemy 120%, fallback 72) instead of 3,200.
+- **Ironclad.** No Wave Fire Fray or Wave Fire ND teams.
+
+General against every other faction's Standard, normal v normal, both starts, maps 1-8. "Before" and "after" play the same match ids; "hold-out" is sim seeds 7-12, not used to choose the change (n=288).
+
+| General | Before | After | Hold-out |
+|---|---|---|---|
+| Argent Skyward | 29.9% (n=144) | 51.7% (n=143) | 53.8% |
+| Fray Ghost Cell | 35.4% (n=240) | 45.8% | 46.9% |
+| Null Swarm | 61.3% (n=238) | 56.9% | 54.2% |
+| Kiln Ironclad | 63.3% (n=240) | 59.0% | 53.8% |
+| Null Grid (not changed) | 36.2% (n=240) | 36.2% | not run |
+
+Single matchups are still uneven: on the hold-out Ironclad wins 25% against Argent and 72% against Fray, Ghost Cell 31% against Kiln and 57% against Argent; Skyward wins 65% against Null.
+
+- **Still out of band: Grid (36%).** Tried and not kept: more Spindles, Phalanx-style shield mix, an earlier launch, Standard's build steps, fewer Heralds and Liens (all 38-40% on 144 games), bigger infantry waves (27%). No plan change reached 40%; the next lever is the general's numbers or kit.
+- **Still over target: games at the time limit, 4.1% to 3.8%** (target 3%), over the 3,408 games of the full set. Most of the rest are Null Colossus (mirror and against Kiln). Tried and not kept: fewer defences (fewer unfinished, but Colossus fell to 39%), an earlier launch (more unfinished).
+- **Fray mirror start position.** Not a player-order effect: with the two seats swapped on maps 1-8 the start that wins stays the same (60.4% for start 1 becomes 39.6% for the player then on start 2). It depends on the map (start 1 wins 25% to 92% by map), and on 32 other maps it is 54.7% (n=128, not distinguishable from 50%). Kiln and Argent mirrors on maps 1-8 read 47.9% and 52.1%. No change.
+- **Saves and replays.** No sim code and no saved format changed, but the compiled AI plans are part of the 2050 ruleset, so its content hash moves (a test save goes from `52eae58b` to `757f9936`). The worker refuses a different content hash before the first tick (`docs/formats/save.md`): every 2050 save and replay made before this change is refused, whichever generals it holds. The test saves are regenerated. Zero Hour content is untouched.
+
+## 2026-12-27 · Null Grid loses its health penalty; fewer Colossus games at the time limit
+- **Grid.** The general's -10% infantry and vehicle health is gone. Plan: no Heralds against the Fray (a Hideout), and Liens are built only against Argent (a Command Hub) instead of against everyone but Kiln.
+- **Colossus.** One Phalanx in one team, only with 40 spare power. Base defence starts with one Sentinel (a second against the Fray) and adds one, not two, later. Build-order defences now take `requiresEnemy`.
+
+General against the other factions' Standard, normal v normal, both starts, maps 1-8. "Full set" is the match ids of the 3,408-game set that hold the general (Argent seeds 1-3, Kiln and Fray seeds 1-6); seeds 4-12 were not used to choose the Colossus change.
+
+| General | Full set before | Full set after | Sim seeds 10-12, before | Sim seeds 10-12, after |
+|---|---|---|---|---|
+| Null Grid | 36.2% (n=240) | 47.9% (n=240) | 31.2% (n=144) | 35.5% (n=141) |
+| Null Colossus | 47.3% (n=237) | 46.7% (n=240) | 31.9% (n=144) | 30.1% (n=143) |
+
+- **Grid** pooled with the design's held-out run (sim seeds 4-9, 45.1% of 288) is in band. Sim seeds 10-12 alone are not.
+- **Colossus is not shown to be in band on held-out seeds.** After the change: seeds 4-9 42.0% (n=286), 10-12 30.1%, 4-12 pooled 38.0% (n=429), all seeds 1-12 40.3% (n=573). Seeds 10-12 read low for both Null generals before and after, so the draw is part of it. Not tuned further.
+- **Games at the time limit: 131 to 117 of 3,408 (3.8% to 3.4%)**, target 3%, accepted. Colossus mirror 20 to 9 of 48.
+- **Campaign 4.3 (player is Grid),** scripted player, seeds 64 and 1-11: Easy 12 of 12 won before and after; Normal 12 of 12 before, 11 of 12 after (seed 1 unfinished at 35:00). Not easier.
+- Standard v Standard: 12 games identical (winner and length) to the full set.
+- **Saves and replays.** The 2050 rules and AI plans changed, so the content hash moved: every 2050 save and replay made before this change is refused. The test saves are regenerated. Zero Hour is untouched.

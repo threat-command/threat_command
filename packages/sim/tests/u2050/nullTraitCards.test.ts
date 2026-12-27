@@ -67,7 +67,7 @@ const HEALTH: [string, string, number, string, number, number, string][] = [
   ['HeavyFrames', 'Colossus', 3, 'u2050.Writ', 345, 45, 'u2050.Stalker'],
   ['HeavyFrames', 'Colossus', 3, 'u2050.Decree', 863, 113, 'u2050.Batch'],
   ['EscortProtocol', 'Colossus', 4, 'u2050.Phalanx', 295, 59, 'u2050.Stalker'],
-  ['HeraldPlating', 'Grid', 3, 'u2050.Herald', 135, 38, 'u2050.Stalker'],
+  ['HeraldPlating', 'Grid', 3, 'u2050.Herald', 150, 38, 'u2050.Stalker'],
 ];
 
 describe('Null trait cards: a health trait changes units standing and units made later', () => {

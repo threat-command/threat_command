@@ -791,6 +791,10 @@ export class SimHost {
       if (next - r.lastProgress >= RESTORE_PROGRESS_TICKS) { r.lastProgress = next; this.post({ t: 'restoreProgress', tick: next, of: plan.tick }); }
       if (this.deps.now() - t0 >= RESTORE_BUDGET_MS) return;
     }
+    if (plan.fresh === true && plan.needArmy === true && !world.objects().some((o) => o.owner === LOCAL_PLAYER && !o.template.kinds.includes('structure') && o.template.kinds.includes('canAttack'))) {
+      this.endRestore({ ok: false, code: 'unarmed', tick: world.tick, expected: '', got: '', message: `The person's side has no armed units at the handover.` });
+      return;
+    }
     const hash = hex8(world.hash());
     const controllersHash = hex8(world.controllersHash());
     if (plan.fresh !== true && hash !== plan.hash) { this.endRestore({ ok: false, code: 'final', tick: world.tick, expected: plan.hash, got: hash, message: `The loaded game is not the saved one: at tick ${world.tick} the world hash is ${hash}, the save has ${plan.hash}.` }); return; }

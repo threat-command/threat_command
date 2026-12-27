@@ -8,6 +8,7 @@ import type { Connect, Plugin } from 'vite';
 import { devDataPlugin } from '../../packages/client/src/dev/devDataPlugin.ts';
 import { overlayStorePlugin } from '../../packages/client/src/dev/overlayStorePlugin.ts';
 import { reportSettingsFromEnv } from './report-env.ts';
+import { retryImportsPlugin } from './retry-imports.ts';
 import { reportStorePlugin } from '../../packages/client/src/dev/reportStorePlugin.ts';
 import { importerBuildPlugin } from '../../packages/client/src/dev/importerBuildPlugin.ts';
 import { simVersionPlugin } from '../../packages/client/src/dev/simVersionPlugin.ts';
@@ -139,9 +140,10 @@ export default defineConfig(({ command }) => ({
     // keepNames: a save names the sim's classes by `Class.name` (packages/sim/src/persist/registry.ts), which minifying would rename or empty
     rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), mod: fileURLToPath(new URL('./mod.html', import.meta.url)) }, output: { keepNames: true, codeSplitting: { includeDependenciesRecursively: false, groups: BABYLON_GROUPS } } },
   },
-  worker: { format: 'es', plugins: () => [simVersionPlugin(repoRoot)], rollupOptions: { output: { keepNames: true } } },
+  worker: { format: 'es', plugins: () => [simVersionPlugin(repoRoot), retryImportsPlugin()], rollupOptions: { output: { keepNames: true } } },
   // `virtual:gen-importer-build` (the load cache's importer version) is wanted by both the dev server and the build
+  // retryImportsPlugin (retry-imports.ts): an import() cut off by the connection can be asked for again without a reload
   // decodersPlugin: our own meshopt and KTX2 decoders (DS-2). contentServePlugin: the shipped 2050 content, read-only, dev server and preview only (DS-3).
   // simVersionPlugin: `virtual:gen-sim-version`, the sim build a save's checkpoint belongs to (save/load stage 2); the worker's imports need it in `worker.plugins` too
-  plugins: [importerBuildPlugin(repoRoot), simVersionPlugin(repoRoot), decodersPlugin(), contentServePlugin(repoRoot), openPackPlugin(repoRoot), missingAssetPlugin(), ...(command === 'serve' ? [...(privateBuild ? [devDataPlugin()] : []), overlayStorePlugin(repoRoot), reportStorePlugin(repoRoot), qaLibraryPlugin(repoRoot)] : [])].filter((p) => p !== null),
+  plugins: [importerBuildPlugin(repoRoot), simVersionPlugin(repoRoot), decodersPlugin(), contentServePlugin(repoRoot), openPackPlugin(repoRoot), missingAssetPlugin(), retryImportsPlugin(), ...(command === 'serve' ? [...(privateBuild ? [devDataPlugin()] : []), overlayStorePlugin(repoRoot), reportStorePlugin(repoRoot), qaLibraryPlugin(repoRoot)] : [])].filter((p) => p !== null),
 }));

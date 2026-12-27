@@ -19,7 +19,7 @@ function recorder(): { host: KeyHost; log: string[] } {
   const log: string[] = [];
   const rec = (name: string) => (...args: unknown[]) => { log.push([name, ...args].join(' ')); };
   const host = {
-    skirmishLive: () => true, buttonCells: () => null, placing: () => false, pressButton: () => undefined,
+    skirmishLive: () => true, menuUp: () => false, buttonCells: () => null, placing: () => false, pressButton: () => undefined,
     assignGroup: rec('assign'), addToGroup: rec('add'), recallGroup: rec('recall'), rotatePlacement: rec('rotPlace'), rotateView: rec('rotView'),
     armAttackMove: rec('armAttack'), armGuard: rec('armGuard'), armGuardArea: rec('armGuardArea'), stop: rec('stop'), toggleMute: rec('mute'),
     cancel: rec('cancel'), togglePause: rec('pause'), step: rec('step'), toggleTuning: rec('tuning'), toggleDebug: rec('debug'),

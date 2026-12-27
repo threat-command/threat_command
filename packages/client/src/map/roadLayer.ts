@@ -15,6 +15,8 @@ import { MAP_HEIGHT_SCALE, MAP_XY_FACTOR, type HeightGrid } from './placement';
 import { layoutRoads, meshesByType } from './roadJunctions';
 import type { RoadLayout } from './roadJunctions';
 import { roadWorld } from './roadWorld';
+import { roadSeasonGlsl } from './seasonShader';
+import type { SeasonId } from '../look/season';
 import { whiteTexture } from './lookTextures';
 import { LOOK_SHARED_UNIFORMS_GLSL, LOOK_SHARED_UNIFORM_NAMES, spliceChunks, terrainChunks } from './terrainShaderChunks';
 
@@ -132,7 +134,8 @@ void main() {
  * The fragment shader of a road: the atlas picture times the vertex light, with the light pulses added, then the terrain's cloud, light-map and shadow terms, alpha blended.
  * EA's road vertices take the terrain's baked light (`W3DRoadBuffer.cpp` 353, `getStaticDiffuse`), so a road is as dark at night as the ground beside it.
  */
-export function roadFragmentSource(): string {
+export function roadFragmentSource(season: SeasonId = 'summer'): string {
+  const s = roadSeasonGlsl(season);
   return `#version 300 es
 precision highp float;
 precision highp sampler2D;
@@ -143,10 +146,10 @@ in vec3 vColor;
 uniform sampler2D roadTex;
 ${LOOK_SHARED_UNIFORMS_GLSL}
 ${spliceChunks(terrainChunks()).glsl}
-out vec4 fragColor;
+${s.functions}out vec4 fragColor;
 void main() {
   vec4 t = texture(roadTex, vUv);
-  vec3 col = t.rgb * lookPulseLight(vColor, vWorld);
+${s.ground}  vec3 col = t.rgb * lookPulseLight(vColor, vWorld);
   col = lookLightmap(col, vGrid);
   col = lookCloud(col, vWorld.xy);
   col = lookShadow(col, vWorld);
@@ -175,9 +178,9 @@ export function roadVertexColors(positions: ArrayLike<number>, grid: HeightGrid,
   return out;
 }
 
-function roadMaterial(scene: Scene, id: string, tex: RawTexture): ShaderMaterial {
+function roadMaterial(scene: Scene, id: string, tex: RawTexture, season: SeasonId): ShaderMaterial {
   const chunks = spliceChunks(terrainChunks());
-  const mat = new ShaderMaterial(`road:${id}`, scene, { vertexSource: ROAD_VERTEX, fragmentSource: roadFragmentSource() }, {
+  const mat = new ShaderMaterial(`road:${id}`, scene, { vertexSource: ROAD_VERTEX, fragmentSource: roadFragmentSource(season) }, {
     attributes: ['position', 'uv', 'color'], uniforms: ['worldViewProjection', ...LOOK_SHARED_UNIFORM_NAMES, ...chunks.uniforms], samplers: ['roadTex', ...chunks.samplers], needAlphaBlending: true,
   });
   mat.setTexture('roadTex', tex);
@@ -196,7 +199,8 @@ export class RoadLayer {
   private materials: (StandardMaterial | ShaderMaterial)[] = [];
   snapshot: RoadSnapshot = { segments: 0, types: 0, missingTextures: [], triangles: 0 };
 
-  constructor(private readonly scene: Scene, private readonly parent: TransformNode, private readonly skin: PackSource) {}
+  /** `season`: the map's (look/season.ts); snow or leaves lie on the roads of the junction pass. */
+  constructor(private readonly scene: Scene, private readonly parent: TransformNode, private readonly skin: PackSource, private readonly season: SeasonId = 'summer') {}
 
   /** `lighting` is the map's terrain light for its time of day: the roads of the junction pass take the terrain's vertex light (white without it). */
   async build(roads: readonly MapRoadV3[], types: RoadTypesV0, grid: HeightGrid, lighting?: TerrainLighting): Promise<RoadSnapshot> {
@@ -266,7 +270,7 @@ export class RoadLayer {
       const tex = t?.texture ? await textureOf(this.scene, this.skin, t.texture) : null;
       if (tex === null) { missing.push(m.type); continue; }
       this.textures.push(tex);
-      const mat = roadMaterial(this.scene, m.type, tex);
+      const mat = roadMaterial(this.scene, m.type, tex, this.season);
       this.materials.push(mat);
       const mesh = new Mesh(`roads:${m.type}`, this.scene, this.parent);
       const vd = new VertexData();

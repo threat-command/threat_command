@@ -88,7 +88,7 @@
   ],
   "generals": {
     "skyward": {
-      "note": "The Raider: air first. A Flight Deck as soon as a Depot and a Mesh Pylon stand and a second one later; a small Talon flight raids (two or three, and the team stops after six losses: the Talon is an interceptor, and a plan that kept buying flights of four lost 90 of 96 games to Standard), Mantis pairs and Shrikes are the strike, one Stratos holds over the base as the picket and another goes with the attack group; the Stratos is fielded from the start, so no card gates it. The ground army is Standard's without the Vigil and the Longbow the general gives up, and its Foundry is not delayed. Measured on the gate set: 6% against Standard Argent with the first plan, 46% with this one (2050-generals-build.md, T1).",
+      "note": "The Raider: air first. A Flight Deck as soon as a Depot and a Mesh Pylon stand and a second one later; a small Talon flight raids (one or two, and the team stops after three losses: the Talon is an interceptor, and a plan that kept buying flights of four lost 90 of 96 games to Standard), Mantises (two or three to a team, up to three teams) and Shrikes are the strike, one Stratos holds over the base as the picket and another goes with the attack group; the Stratos is fielded from the start, so no card gates it. The ground army is Standard's without the Vigil and the Longbow the general gives up, and its Foundry is not delayed. Measured on the gate set: 6% against Standard Argent with the first plan, 46% with this one (2050-generals-build.md, T1).",
       "steps": [
         { "name": "Build Flight Deck", "slug": "flight-deck", "below": 1, "requires": "muster-point", "alsoRequires": ["depot"], "afterEscalation": 4, "creditsAtLeast": 1300 },
         { "name": "Build Second Flight Deck", "slug": "flight-deck", "below": 2, "requires": "flight-deck", "alsoRequires": ["depot"], "afterEscalation": 16, "creditsAtLeast": 3000 }
@@ -96,8 +96,8 @@
       "removeTeams": ["Wave Artillery", "Vigil Guard", "Kite Picket"],
       "teamsSaveFor": ["Build Flight Deck"],
       "teams": [
-        { "name": "Talon Raid", "units": [{ "slug": "talon", "min": 2, "max": 3 }], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "lossBudget": 6, "savesFor": ["Build Orbital Lance"] },
-        { "name": "Wave Gunship", "units": [{ "slug": "mantis", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 2, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
+        { "name": "Talon Raid", "units": [{ "slug": "talon", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "lossBudget": 3, "savesFor": ["Build Orbital Lance"] },
+        { "name": "Wave Gunship", "units": [{ "slug": "mantis", "min": 2, "max": 3 }], "priority": 10, "maxInstances": 3, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
         { "name": "Wave Air", "units": [{ "slug": "shrike", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "flight-deck", "savesFor": ["Build Orbital Lance"] },
         { "name": "Stratos Picket", "units": [{ "slug": "stratos", "min": 1, "max": 1 }], "priority": 5, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "stayHome": true, "recruitable": false, "afterEscalation": 8, "needsCredits": 1000, "lossBudget": 2 },
         { "name": "Stratos Link", "units": [{ "slug": "stratos", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "flight-deck", "lossBudget": 2 },

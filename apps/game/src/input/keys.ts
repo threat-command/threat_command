@@ -8,6 +8,8 @@ import { isTypingTarget } from '../ui/fullscreen';
 /** What the app lets a key do. Each member is one thing the old chain did inline. */
 export interface KeyHost {
   skirmishLive(): boolean;
+  /** A modal screen covers the match (`modalUp`): Tab is then the browser's, to walk its controls. */
+  menuUp(): boolean;
   /** The command bar's cells when a button may answer (a skirmish with a selection and no placement), else null. */
   buttonCells(): readonly (BarCell | null)[] | null;
   pressButton(cell: BarCell): void;
@@ -46,6 +48,11 @@ export interface KeyHost {
   /** 2050 (K3): save the camera view in bookmark `n` (1-4), or go back to it. */
   saveBookmark(n: number): void;
   goBookmark(n: number): void;
+}
+
+/** Whether a modal screen is showing: an `aria-modal` element with nothing hidden above it. */
+export function modalUp(doc: Pick<Document, 'querySelectorAll'>): boolean {
+  return [...doc.querySelectorAll('[aria-modal="true"]')].some((el) => el.closest('[hidden]') === null);
 }
 
 const GROUP = /^group\.(recall|set|add)\.([1-9])$/;
@@ -92,7 +99,10 @@ function perform(a: Action, e: { preventDefault(): void; repeat?: boolean }, h: 
     // F1 in the 2050 game: the shell's in-game key handler (ui/theme2050/hud.ts) opens the Field Manual before the key reaches here
     case 'help.manual': return false;
     case 'camera.hq': h.jumpToHq(); return true;
-    case 'select.lastAlert': e.preventDefault(); h.lastAlert(); return true;
+    case 'select.lastAlert':
+      // Tab by default: outside a match, or on a screen over one, it stays the browser's and moves the focus
+      if (!h.skirmishLive() || h.menuUp()) return false;
+      e.preventDefault(); h.lastAlert(); return true;
     case 'select.idleWorker': h.selectIdle('worker'); return true;
     case 'select.idleArmy': h.selectIdle('army'); return true;
     case 'select.allArmy':

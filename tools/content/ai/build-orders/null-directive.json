@@ -77,7 +77,7 @@
   "blackout": { "power": "Blackout", "minEngaged": 3, "reach": 450, "afterEscalation": 16 },
   "generals": {
     "swarm": {
-      "note": "Swarm = the Swarm style (docs/plans/2050-generals-null-build.md 1.7). No Mandate or Auger team. Stalkers and Rippers come two to an order, so the waves are bigger (units, not orders); the Batch team (bought first at rank 2 in every set) joins the waves so units are printed at the front; a short mass value and an early fallback so waves leave often. Rapid Print Surge is the doctrine's pass (doctrine/rapidPrintSurge.ts). Against Fray (the enemy owns a Hideout) the shield wave is one small team (1 Phalanx, 2 to 3 Spindles): the full Spindle screen did most of the damage to Fray and won four games in five.",
+      "note": "Swarm = the Swarm style (docs/plans/2050-generals-null-build.md 1.7). No Mandate or Auger team. Stalkers and Rippers come two to an order, so the waves are bigger (units, not orders); the Batch team (bought first at rank 2 in every set) joins the waves so units are printed at the front; it launches at Standard's mass value and fallback time (an earlier, smaller launch won too often). Rapid Print Surge is the doctrine's pass (doctrine/rapidPrintSurge.ts). Against Fray (the enemy owns a Hideout) the shield wave is one small team (1 Phalanx, 2 to 3 Spindles): the full Spindle screen did most of the damage to Fray and won four games in five.",
       "removeTeams": ["Wave Heavy", "Wave Breakers"],
       "teams": [
         { "name": "Wave Infantry", "units": [{ "slug": "stalker", "min": 8, "max": 10 }, { "slug": "ripper", "min": 4, "max": 6 }], "priority": 5, "maxInstances": 3, "wave": "any", "minExcessPower": 14, "requiresEnemy": { "slug": "command-hub", "atLeast": 1 } },
@@ -88,7 +88,7 @@
         { "name": "Fray Infantry", "units": [{ "slug": "stalker", "min": 5, "max": 6 }, { "slug": "ripper", "min": 3, "max": 4 }], "priority": 5, "maxInstances": 2, "wave": "any", "requiresEnemy": { "slug": "hideout", "atLeast": 1 }, "minExcessPower": 14 },
         { "name": "Null Infantry", "units": [{ "slug": "stalker", "min": 8, "max": 10 }, { "slug": "ripper", "min": 4, "max": 6 }], "priority": 5, "maxInstances": 3, "wave": "any", "requiresEnemy": { "slug": "core", "atLeast": 1 }, "minExcessPower": 14 }
       ],
-      "mass": { "value": 3200, "enemyPercent": 100, "fallbackAfter": 48 },
+      "mass": { "value": 5000, "enemyPercent": 120, "fallbackAfter": 72 },
       "notBuilt": [],
       "notBought": [
         { "science": "Card_Swarm_R2_LeanDraw", "reason": "rank 2 is one card and the Batch is bought there in every set: the Batch is the general's army (it prints the waves at the front)" },
@@ -107,14 +107,15 @@
         { "name": "Build Power Ahead", "slug": "reactor", "below": 14, "requires": "reactor", "excessPowerBelow": 40, "delaySeconds": 4 }
       ],
       "defense": [
-        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 4, "creditsAtMost": 1500, "count": 2 },
+        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 4, "creditsAtMost": 1500, "count": 1 },
+        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 4, "creditsAtMost": 1500, "count": 1, "requiresEnemy": { "slug": "hideout", "atLeast": 1 } },
         { "requires": "fabricator", "slug": "veto", "afterEscalation": 8, "creditsAtMost": 99999, "requiresEnemyAir": true, "count": 3 },
-        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 12, "creditsAtMost": 3000, "count": 2, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
+        { "requires": "fabricator", "slug": "sentinel", "afterEscalation": 12, "creditsAtMost": 3000, "count": 1, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
         { "requires": "fabricator", "slug": "veto", "afterEscalation": 16, "creditsAtMost": 99999, "count": 3 }
       ],
       "teams": [
         { "name": "Wave Infantry", "units": [{ "slug": "stalker", "min": 5, "max": 6 }], "priority": 5, "maxInstances": 2, "wave": "any", "minExcessPower": 18 },
-        { "name": "Wave Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 2 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"] },
+        { "name": "Wave Shield", "units": [{ "slug": "phalanx", "min": 1, "max": 1 }], "priority": 8, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 40, "savesFor": ["Build Blackout", "Grid Lease"] },
         { "name": "Wave Heavy", "units": [{ "slug": "mandate", "min": 2, "max": 3 }], "priority": 11, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"], "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
         { "name": "Fray Heavy", "units": [{ "slug": "mandate", "min": 1, "max": 1 }], "priority": 11, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "hideout", "atLeast": 1 } },
         { "name": "Wave Siege", "units": [{ "slug": "writ", "min": 2, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 20, "afterEscalation": 24, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
@@ -148,10 +149,10 @@
         { "name": "Grid Lease", "structure": "core", "creditsAtLeast": 3000, "afterEscalation": 36, "stockBelow": 30000 }
       ],
       "teams": [
-        { "name": "Heralds", "units": [{ "slug": "herald", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "stayHome": true, "autoReinforce": true },
+        { "name": "Heralds", "units": [{ "slug": "herald", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "stayHome": true, "autoReinforce": true, "unlessEnemy": { "slug": "hideout", "atLeast": 1 } },
         { "name": "Wave Shield", "units": [{ "slug": "spindle", "min": 6, "max": 8 }], "priority": 8, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 22, "savesFor": ["Build Blackout", "Grid Lease"] },
         { "name": "Wave Heavy", "units": [{ "slug": "mandate", "min": 2, "max": 3 }], "priority": 11, "maxInstances": 2, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 16, "savesFor": ["Build Blackout", "Grid Lease"] },
-        { "name": "Wave Liens", "units": [{ "slug": "lien", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "requiresScience": "Unit_Lien", "minExcessPower": 14, "unlessEnemy": { "slug": "command-bunker", "atLeast": 1 } },
+        { "name": "Wave Liens", "units": [{ "slug": "lien", "min": 1, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "requiresScience": "Unit_Lien", "minExcessPower": 14, "requiresEnemy": { "slug": "command-hub", "atLeast": 1 } },
         { "name": "Kiln Siege", "units": [{ "slug": "writ", "min": 1, "max": 2 }], "priority": 10, "maxInstances": 1, "wave": "any", "requires": "fabricator", "requiresUpgrade": "Escalation Protocol", "minExcessPower": 20, "savesFor": ["Build Blackout", "Grid Lease"], "requiresEnemy": { "slug": "command-bunker", "atLeast": 1 } }
       ],
       "notBuilt": [],

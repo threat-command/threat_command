@@ -56,7 +56,7 @@ describe('every option of the setup screen reaches the generator and changes the
   }, 300_000);
 
   it('the map key names every option, so a changed option is never served a cached picture', () => {
-    for (const patch of [{ seed: 5 }, { players: 3 }, { size: 'L' }, { water: 'none' }, { waterAmount: 80 }, { roads: 'many' }, { resources: 'high' }, { relief: 90 }, { layout: 'valley' }] as Partial<GenerateForm>[]) {
+    for (const patch of [{ seed: 5 }, { players: 3 }, { size: 'L' }, { water: 'none' }, { waterAmount: 80 }, { roads: 'many' }, { resources: 'high' }, { relief: 90 }, { layout: 'valley' }, { biome: 'u2050.arid' }, { season: 'autumn' }, { season: 'winter' }] as Partial<GenerateForm>[]) {
       expect(mapKey({ source: 'generate', form: base(patch) }), JSON.stringify(patch)).not.toBe(mapKey({ source: 'generate', form: base() }));
     }
     expect(mapKey({ source: 'generate', form: base() })).toBe(mapKey({ source: 'generate', form: base() }));

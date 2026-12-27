@@ -85,7 +85,7 @@ describe('a key pressed with the game menu open', () => {
     // the App's own listener, added after the bar's (app.ts: a plain window key-down into dispatchKey)
     const done: string[] = [];
     const host = {
-      skirmishLive: () => true, buttonCells: () => [fusion], placing: () => false,
+      skirmishLive: () => true, menuUp: () => false, buttonCells: () => [fusion], placing: () => false,
       pressButton: (c: BarCell) => done.push(`press ${c.command}`), refuseButton: (c: BarCell) => done.push(`refuse ${c.command}`),
       recallGroup: (n: number) => done.push(`recall ${n}`), assignGroup: (n: number) => done.push(`set ${n}`), lastAlert: () => done.push('last alert'),
       togglePause: () => done.push('pause'), cancel: () => done.push('cancel'), goBookmark: (n: number) => done.push(`view ${n}`),

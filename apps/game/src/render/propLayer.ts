@@ -8,6 +8,7 @@
 // layer turns it Z-up once when it makes the mesh, and an instance's heading turns the front (+Z) along the object's heading.
 import { Material, Matrix, Mesh, VertexBuffer, type AbstractMesh, type Scene, type TransformNode, type VertexData } from '@babylonjs/core';
 import { groundHeight, type HeightGrid } from '@threat-command/client/map/placement';
+import { foliageCode, type SeasonId } from '@threat-command/client/look/season';
 import { MAX_OBJECT_SCALE, MIN_OBJECT_SCALE } from '@threat-command/packs';
 import { DRAW_DISTANCE, PROP_ENTRIES, hash01, isPropTemplate, propModelOf } from './propStandIns';
 import { ROTOR_RPM, WINDOWED, lampColour, roleOfPartName, rotorAngle, signalOffset, windowCode, windowLook, type PartRole } from './liveTown';
@@ -57,7 +58,7 @@ interface Inst {
   template: string; x: number; y: number;
   /** The 16 matrix floats, tint colour, distance limit squared, destroyable key. */
   m: Float32Array; tint: readonly [number, number, number]; limit2: number; key: string | null; seen: boolean; dead: boolean;
-  /** The window code of the shader (liveTown.ts windowCode), or 1 for a prop without lit windows; the uid for the animated parts. */
+  /** The window code of the shader (liveTown.ts windowCode), in a season the foliage code of what grows (season.ts), or 1; the uid for the animated parts. */
   win: number; uid: string;
 }
 
@@ -216,7 +217,7 @@ export class PropLayer {
   private lastCull: { x: number; y: number; r: number } | null = null;
   private dirty = true;
 
-  constructor(private readonly scene: Scene, private readonly parent: TransformNode, private readonly provider: PropMeshProvider) {}
+  constructor(private readonly scene: Scene, private readonly parent: TransformNode, private readonly provider: PropMeshProvider, private readonly season: SeasonId = 'summer') {}
 
   get snapshot(): PropLayerStats { return this.stat; }
   /** Every mesh the layer draws (for the shadow pass and the draw-call audit). */
@@ -236,7 +237,7 @@ export class PropLayer {
       const inst: Inst = {
         template: model, x: p.x, y: p.y, m: instanceMatrix(p.x, p.y, groundHeight(grid, p.x, p.y), p.angle, p.scale === undefined || !Number.isFinite(p.scale) ? look.scale : Math.min(MAX_OBJECT_SCALE, Math.max(MIN_OBJECT_SCALE, p.scale))), tint: look.tint,
         limit2: limit * limit, key: isDestroyable(p.template) ? `${p.template}|${Math.round(p.x)}|${Math.round(p.y)}` : null, seen: false, dead: false,
-        win: WINDOWED.has(p.template) ? windowCode(windowLook(p.uid)) : 1, uid: p.uid,
+        win: WINDOWED.has(p.template) ? windowCode(windowLook(p.uid)) : this.season === 'summer' ? 1 : foliageCode(p.template, hash01(p.uid, 17)), uid: p.uid,
       };
       g.insts.push(inst);
       this.all.push(inst);

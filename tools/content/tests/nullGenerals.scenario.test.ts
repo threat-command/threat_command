@@ -99,9 +99,9 @@ const MUTATIONS: { scenario: string; id: string; mutation: string; edit: (object
   failing: /FAIL event: [0-9]+ commandRejected events where \{"reason":"notInCommandSet","player":1\}, expected 2/,
 }, {
   scenario: GRID, id: 'u2050.generals.grid',
-  mutation: 'Grid units keep their full health',
-  edit: (objects) => dropKey(byId(objects, 'u2050.Stalker'), 'general.grid.health.0'),
-  failing: /FAIL health: stalker_a health 145, expected 130\.5\.\.131\.5/,
+  mutation: 'the Grid health cut comes back (Grid Stalkers lose a tenth of their health)',
+  edit: (objects) => { byId(objects, 'u2050.Stalker').components.push({ key: 'general.grid.health.0', type: 'upgrade.maxHealth', config: { triggeredBy: ['u2050.Upgrade_GeneralGrid'], conflictsWith: [], removesUpgrades: [], requiresAllTriggers: false, addMaxHealth: -14, changeType: 'preserveRatio' } }); return 1; },
+  failing: /FAIL health: stalker_a health 131, expected 144\.5\.\.145\.5/,
 }, {
   scenario: GRID, id: 'u2050.generals.grid',
   mutation: 'Standard builds the Herald (the Fabricator keeps Grid\'s command set)',
@@ -136,13 +136,13 @@ describe('the Null Directive\'s generals on the real 2050 rules (N8)', () => {
     expect(r.code).toBe(0);
     expect(r.out).toContain('7 passed, 0 failed, 0 skipped');
     // the numbers the bounds pin: Swarm has 2 Stalkers and 2 Rippers to Standard's 1 and 1, a Writ at 1,725 ($98,000 left of 100,000), each side at 4 power after the Rippers; Colossus pays 180 for a Stalker and
-    // 1,275 for a Writ ($96,930 left), its Writ has 345 health and draws 4; Grid's Stalker has 131 health, its Tap takes 4 of the plant's 6, its Blackout runs 450 ticks
+    // 1,275 for a Writ ($96,930 left), its Writ has 345 health and draws 4; Grid's Stalker has 145 health, its Tap takes 4 of the plant's 6, its Blackout runs 450 ticks
     expect(r.out).toMatch(/templateCount: a has 2 u2050\.Stalker at tick 1300/);
     expect(r.out).toMatch(/money: a money 98000 at tick 1300/);
     expect(r.out).toMatch(/health: writ_a health 345, expected/);
     expect(r.out).toMatch(/money: a money 96930 at tick 1000/);
     expect(r.out).toMatch(/player: a energyConsumption 7 at tick 700/);
-    expect(r.out).toMatch(/health: stalker_a health 131, expected/);
+    expect(r.out).toMatch(/health: stalker_a health 145, expected/);
     expect(r.out).toMatch(/player: b energyConsumption 4 at tick 1000/);
     expect(r.out).toMatch(/player: b brownOut 1 at tick 5049/);
     expect(r.out).toMatch(/player: d brownOut 0 at tick 4900/);

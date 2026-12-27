@@ -26,6 +26,10 @@ The 2050 game draws its lakes and rivers as realistic water to sit with the Trip
 
 The surface texture is ours (`docs/licensing.md`): 512 x 512 RGBA8 with mips (1.4 MB), made at load in about 80 ms by an inverse FFT of a seeded random spectrum (two narrow rings of wave numbers: wavelets of one size running every way interfere into the cells of a wind-ruffled surface). R and G are the slopes, B a foam pattern, A the height. No reflection or depth render target and no new pass: the sky is analytic and the shadow map is the one the terrain already samples.
 
+## Seasons
+
+A map with a season (`meta.season`, docs/formats/map-src.md) keeps this shader and gets its own numbers (`waterOf(season)` in `water2050.ts`) and one block of its own (`SEASON_WATER` in `water2050Material.ts`): in winter dark cold water with a band of broken ice along the banks, in autumn browner water with leaves drifting in clusters. In summer the block is empty, so the shader source is the one described above.
+
 ## Switches and QA hooks
 
 - `?water=zh` (2050 game): EA's look.

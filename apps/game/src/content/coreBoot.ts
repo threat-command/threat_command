@@ -6,7 +6,7 @@ import { bundledRulesFiles } from '../games/native2050';
 import { UrlMapPackSource } from '../games/placeholder2050';
 import { contentUnreachable, sharedContent2050 } from './content2050';
 import { knownGames } from './manifests';
-import { onlineOrAfter } from './online';
+import { onlineOrAfter } from '@threat-command/client/content/online';
 import { loadDownloadChoice } from './downloadChoice';
 import { neededFiles, totalBytes } from './releaseSize';
 import { armyPlanner, BACKOFF_FIRST_MS, BACKOFF_MAX_MS, CORE_OFF, coreFeed, coreFiles, releaseFiles, runCoreDownload } from './coreDownload';

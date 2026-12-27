@@ -168,6 +168,28 @@ describe('the tint mask: vertex red weighs the instance tint, green shades', () 
     scene.dispose(); engine.dispose();
   });
 
+  it('a season adds its own code to the plugin, one define each, and only on a map that has one: a summer material gets the code above', () => {
+    const engine = new NullEngine(); const scene = new Scene(engine);
+    for (const [season, on, off] of [['winter', 'GEN_PROP_SNOW', 'GEN_PROP_AUTUMN'], ['autumn', 'GEN_PROP_AUTUMN', 'GEN_PROP_SNOW']] as const) {
+      const m = new PBRMaterial(`prop:${season}`, scene);
+      withPropTint(m, season);
+      const p = m.pluginManager!.getPlugin(PROP_TINT_PLUGIN_NAME) as PropTintPlugin;
+      const defines: Record<string, unknown> = {};
+      p.prepareDefines(defines);
+      expect([defines[on], defines[off], defines['GEN_PROP_TINT']], season).toEqual([true, false, true]);
+      const code = p.getCustomCode('fragment') ?? {};
+      expect(code['CUSTOM_FRAGMENT_UPDATE_ALBEDO'], season).toContain(`defined(${on})`);
+      expect(code['CUSTOM_FRAGMENT_BEFORE_FINALCOLORCOMPOSITION'], season).toBeDefined();
+      // the snow is matt: its injection point must be registered while the plugin is being made
+      const points = (m.pluginManager as unknown as { _codeInjectionPoints: Record<string, Record<string, boolean>> })._codeInjectionPoints;
+      expect(points['fragment']?.['CUSTOM_FRAGMENT_UPDATE_METALLICROUGHNESS'], season).toBe(true);
+    }
+    const plain = new PBRMaterial('prop:summer', scene);
+    withPropTint(plain, 'summer');
+    expect(JSON.stringify((plain.pluginManager!.getPlugin(PROP_TINT_PLUGIN_NAME) as PropTintPlugin).getCustomCode('fragment'))).not.toMatch(/SNOW|AUTUMN/);
+    scene.dispose(); engine.dispose();
+  });
+
   it('a StandardMaterial (the stand-ins) keeps the whole-part tint: no wall mode (the fragment code is offered but inert without the define)', () => {
     const engine = new NullEngine(); const scene = new Scene(engine);
     const m = new StandardMaterial('prop:std', scene);

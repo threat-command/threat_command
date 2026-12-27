@@ -1,5 +1,6 @@
 // Map pack documents (Milestone 3 plan section 5.3). Types only; the cell codec is in cellCodec.ts.
 import type { WeatherSnowV0 } from './environment';
+import type { MapSeasonV0 } from './mapSeason';
 export type TimeOfDayV0 = 'morning' | 'afternoon' | 'evening' | 'night';
 export interface RgbV0 { r: number; g: number; b: number }                      // 0..1 floats (lights) — see each field
 export interface MapIndexV0 { schema: 'gen.maps/0'; maps: MapIndexEntryV0[] }  // sorted by id
@@ -79,7 +80,9 @@ export interface BridgeTemplateV0 {
  * `lineage` is the source document's lineage (`gen.map-src/0`); the three hashes are SHA-256 hex (docs/formats/map-src.md, "Identity").
  */
 export type MapV4 = Omit<MapV3, 'schema'> & { schema: 'gen.map/4'; meta: MapMetaV4 };
-export interface MapMetaV4 { title: string; author: string; description: string; sizeClass: string; biome: string; generated: boolean; lineage: unknown; logicHash: string | null; lookHash: string | null; sourceHash: string | null }
+export interface MapMetaV4 { title: string; author: string; description: string; sizeClass: string; biome: string; generated: boolean; lineage: unknown; logicHash: string | null; lookHash: string | null; sourceHash: string | null;
+  /** The season the map is drawn in (gen.map-src/0 `meta.season`); absent: summer, the look every map had before seasons. Nothing in the sim reads it. */
+  season?: MapSeasonV0 }
 
 export interface MapV0 {
   schema: 'gen.map/0' | 'gen.map/1' | 'gen.map/2' | 'gen.map/3' | 'gen.map/4'; id: string; label: string | null;

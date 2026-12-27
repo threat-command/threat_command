@@ -8,6 +8,7 @@ import { decodeCell } from '@threat-command/packs';
 import type { RgbaImage } from '@threat-command/formats';
 import type { MapLookV0, MapV0, WaterSettingsV0 } from '@threat-command/packs';
 import { terrainLighting, terrainVertexColors, terrainVertexColorsInto } from './lighting';
+import { MAP_HEIGHT_SCALE } from './placement';
 import type { TerrainLighting } from './lighting';
 import { buildTerrainPatch, buildTerrainPatches, PATCH_CELLS } from './terrainMesh';
 import type { TerrainGridSpec, TerrainPatchData } from './terrainMesh';
@@ -18,6 +19,8 @@ import { reliefLayerOfSlots, withReliefLayers, type EnvGroundInput } from './env
 import { WaterView, type WaterSnapshot, type WaterStyle } from './water';
 import type { RiverCourse } from './water2050';
 import type { WorldLookUniforms } from '../look/worldLook';
+import { groundLevels, seasonTake, type SeasonId } from '../look/season';
+import type { SeasonMask } from './seasonMask';
 
 /** The decoded data TerrainView needs. Row order of `heights` and `cells` is the PNG order: north first. */
 export interface TerrainInput {
@@ -37,6 +40,8 @@ export interface TerrainInput {
   rivers?: RiverCourse[] | null;
   /** The ground relief of the 2050 environment look proof (normal and height pictures for three types); absent: the ground is drawn as before. */
   envGround?: EnvGroundInput;
+  /** The season the ground and the water are drawn in, with what stands over the ground (seasonMask.ts). Absent: summer, the ground as it always was. */
+  season?: { id: SeasonId; mask: SeasonMask | null };
 }
 
 export interface TerrainSnapshot {
@@ -92,6 +97,8 @@ interface LiveTerrain {
   flips: Uint8Array;
   patches: TerrainPatchData[];
   cellsTex: RawTexture;
+  /** The vertex colours' alpha holds the slope (a map with a season). */
+  slope: boolean;
 }
 
 export class TerrainView {
@@ -120,7 +127,8 @@ export class TerrainView {
     const heightsSouth = flipRows(input.heights, samplesX, samplesY);
     const packed = packCells(input.cells, cellsX, cellsY);
     const lighting = terrainLighting(look.lighting[look.timeOfDay].terrain);
-    const colors = terrainVertexColors(heightsSouth, samplesX, samplesY, lighting);
+    const season = input.season === undefined || input.season.id === 'summer' ? null : { id: input.season.id, mask: input.season.mask };
+    const colors = terrainVertexColors(heightsSouth, samplesX, samplesY, lighting, season !== null);
     const patches = buildTerrainPatches({ samplesX, samplesY, border }, heightsSouth, packed.flips, colors);
 
     const layers = packTextureLayers(input.slotImages.length >= look.textures.length ? input.slotImages : [...input.slotImages, ...new Array(look.textures.length - input.slotImages.length).fill(null)]);
@@ -130,7 +138,7 @@ export class TerrainView {
     const cliffsTex = createFloatTexture(this.scene, cliffs.texels, cliffs.width, cliffs.height);
     const present = look.textures.map((_, i) => !layers.missing.includes(i));
     const reliefLayers = input.envGround === undefined ? [] : reliefLayerOfSlots(look.textures, input.envGround.types);
-    const slotInfoTex = createFloatTexture(this.scene, withReliefLayers(packSlotInfo(look.textures, present), reliefLayers), MAX_SLOTS, 1);
+    const slotInfoTex = createFloatTexture(this.scene, withReliefLayers(packSlotInfo(look.textures, present, season === null ? undefined : (t) => seasonTake(season.id, t)), reliefLayers), MAX_SLOTS, 1);
     // the relief array: a few small layers, mipmapped like the colours; bound as a stand-in (the colour array) wherever the ground has none
     const reliefTex = input.envGround !== undefined && reliefLayers.some((l) => l >= 0) ? createTerrainTextureArray(this.scene, packTextureLayers(input.envGround.layers, 512)) : null;
     let macroTex: RawTexture | null = null;
@@ -144,14 +152,24 @@ export class TerrainView {
     if (reliefTex) this.textures.push(reliefTex);
     if (macroTex) this.textures.push(macroTex);
 
+    let maskTex: RawTexture | null = null;
+    if (season !== null) {
+      const m = season.mask ?? { data: new Uint8Array(1), width: 1, height: 1 };
+      maskTex = RawTexture.CreateRTexture(m.data, m.width, m.height, this.scene, false, false, Constants.TEXTURE_BILINEAR_SAMPLINGMODE);
+      maskTex.wrapU = Constants.TEXTURE_CLAMP_ADDRESSMODE;
+      maskTex.wrapV = Constants.TEXTURE_CLAMP_ADDRESSMODE;
+      this.textures.push(maskTex);
+    }
+
     const mat = createTerrainMaterial(this.scene, {
       terrain: terrainTex, cells: cellsTex, cliffs: cliffsTex, slotInfo: slotInfoTex, macro: macroTex,
       cellCount: [cellsX, cellsY], border, layerCount: look.textures.length,
       ...(reliefTex !== null && input.envGround !== undefined ? { relief: { texture: reliefTex, sun: input.envGround.sun } } : {}),
+      ...(season === null || maskTex === null ? {} : { season: { id: season.id, mask: maskTex, world: [(cellsX - 2 * border) * 10, (cellsY - 2 * border) * 10] as const, levels: groundLevels(heightsSouth, samplesX, samplesY, border, MAP_HEIGHT_SCALE) } }),
     }, this.worldLook);
     this.material = mat;
 
-    this.live = { spec: { samplesX, samplesY, border }, lighting, heights: heightsSouth, colors, texels: packed.texels, flips: packed.flips, patches, cellsTex };
+    this.live = { spec: { samplesX, samplesY, border }, lighting, heights: heightsSouth, colors, texels: packed.texels, flips: packed.flips, patches, cellsTex, slope: season !== null };
     patches.forEach((p, n) => {
       const mesh = new Mesh(`terrain_${n}`, this.scene);
       const vd = new VertexData();
@@ -173,7 +191,7 @@ export class TerrainView {
       this.water.load({
         areas: map.waterAreas, look, settings: input.water.settings, texture: input.water.texture,
         grid: { samplesX, samplesY, border }, heightTexture: heightTex, cellsTexture: cellsTex,
-        style: this.waterStyle, heights: heightsSouth, rivers: input.rivers ?? [],
+        style: this.waterStyle, heights: heightsSouth, rivers: input.rivers ?? [], ...(season === null ? {} : { season: season.id }),
       });
       water = this.water.snapshot();
     }
@@ -215,7 +233,7 @@ export class TerrainView {
     const g = { x0: clampI(u.box.x0 - 1, samplesX - 1), y0: clampI(u.box.y0 - 1, samplesY - 1), x1: clampI(u.box.x1 + 1, samplesX - 1), y1: clampI(u.box.y1 + 1, samplesY - 1) };
     for (let j = g.y0; j <= g.y1; j++) live.heights.set(u.heights.subarray(j * samplesX + g.x0, j * samplesX + g.x1 + 1), j * samplesX + g.x0);
     // the light of a sample depends on its neighbours, so the ring is recomputed too
-    terrainVertexColorsInto(live.colors, live.heights, samplesX, samplesY, live.lighting, g);
+    terrainVertexColorsInto(live.colors, live.heights, samplesX, samplesY, live.lighting, g, live.slope);
     // cells that have a changed corner (the box grown by one sample) and their blend data
     const c = { x0: clampI(g.x0 - 1, cellsX - 1), y0: clampI(g.y0 - 1, cellsY - 1), x1: clampI(g.x1, cellsX - 1), y1: clampI(g.y1, cellsY - 1) };
     for (let j = c.y0; j <= c.y1; j++) {

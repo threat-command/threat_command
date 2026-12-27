@@ -4,6 +4,7 @@
 // Look milestone WP-B: the instance also plays the procedural motion of its draw modules (tread scroll, wheels, chassis tilt, turret pitch, barrel recoil), the transition animations and
 // finish states of `W3DModelDraw::setModelState`, and the real muzzle-flash sub-objects; and it answers where a bone is (the `BoneLocator` the effects attach to).
 import { currentWorld, writeTurn, writeVector } from './still';
+import { artFailed, artRecovered } from './artFailures';
 import { instantiateTracked } from './instanceTextures';
 import {
   AbstractMesh, Animation, InstancedMesh, LoadAssetContainerAsync, Matrix, PBRMaterial, Quaternion, Vector3,
@@ -20,7 +21,6 @@ import type { TeamColorKind } from '@threat-command/client/render/houseColorAppl
 import { parseHouseColor } from '@threat-command/client/render/houseColor';
 import type { HouseColor } from '@threat-command/client/render/houseColor';
 import type { UvScroller } from '@threat-command/client/render/materials';
-import { createPlaceholder } from '@threat-command/client/render/placeholder';
 import { retargetGroup } from '@threat-command/client/render/retarget';
 import { findAttachTarget, findNodeName, genMaterialFlags, isFootNode, meshHideNames, playbackFor, resolveHidden, speedRatio, withPrimitiveParents } from '@threat-command/client/render/stateLogic';
 import type { GenMaterialFlags } from '@threat-command/client/render/stateLogic';
@@ -311,6 +311,8 @@ interface PartRt {
   compiled: CompiledPart;
   /** The key of the picture entered ('s3' state 3, 't0' transition 0), or '' before the first. */
   enteredKey: string;
+  /** A model that would not load: how many tries failed and when the next one is due (`performance.now()`); null while none has. */
+  failed: { tries: number; at: number } | null;
   /** The headlight nodes of the picture entered (`headlightsFor` is the key they were listed for). */
   headlights: { key: string; nodes: TransformNode[] };
   pending: boolean;
@@ -420,6 +422,9 @@ function drawable(root: TransformNode): boolean {
   return ready;
 }
 
+/** The pauses before a model that failed to load is asked for again; the last one repeats. */
+export const MODEL_RETRY_MS = [1_000, 3_000, 8_000, 15_000];
+
 export class SkinInstance {
   readonly root: TransformNode;
   private readonly parts: PartRt[];
@@ -460,7 +465,7 @@ export class SkinInstance {
     if (template.stretch === null) this.root.scaling.setAll(template.scale);
     else this.root.scaling.set(template.scale * template.stretch[0], template.scale * template.stretch[1], template.scale * template.stretch[2]);
     this.parts = template.unit.visualStates.parts.map((def, i) => ({
-      def, compiled: template.compiled[i] as CompiledPart, enteredKey: '', headlights: { key: '\0', nodes: [] }, pending: false, held: null, root: null, modelRoot: null, entries: null,
+      def, compiled: template.compiled[i] as CompiledPart, enteredKey: '', failed: null, headlights: { key: '\0', nodes: [] }, pending: false, held: null, root: null, modelRoot: null, entries: null,
       nodes: new Map(), materials: [], teamMaterials: [], scrollers: [], clip: null, walk: null, left: null, settle: null, turrets: [], attached: false, sharedMats: false, clonedTextures: [],
       machine: new StateMachine(def), animDone: true, treads: [], tires: [], cab: null, trailer: null, slots: new Map(), offsets: { left: 0, right: 0, mid: 0 }, wheels: newWheels(), clock: new FrameClock(), supply: { key: '\0', bones: [], shown: -1 }, rack: { key: '\0', ticks: [], shown: -1 }, folds: null,
       fireState: fireStateIndex(def.states, template.muzzle?.fire), fireHold: new FireHold(),
@@ -521,7 +526,8 @@ export class SkinInstance {
         key = `s${want}`;
         shown = { kind: 'state', index: want };
       }
-      if (key !== '' && key !== p.enteredKey && !p.pending && shown !== null) void this.enter(p, shown, key);
+      if (key !== '' && key !== p.enteredKey && !p.pending && shown !== null && (p.failed === null || performance.now() >= p.failed.at)) void this.enter(p, shown, key);
+      else if (p.failed !== null && !p.pending && key === p.enteredKey) this.settled(p); // back to the picture it has: the one that failed is not wanted now
       if (!p.attached && p.def.attachTo) this.tryAttach(p);
       tickScrollers(p.scrollers, dt);
       this.template.tickShared(dt);
@@ -920,7 +926,17 @@ export class SkinInstance {
   }
 
   /** Whether the unit's picture is on screen (always true without `holdUntilReady`). */
-  get drawn(): boolean { return !this.holdUntilReady || this.revealed; }
+  get drawn(): boolean { return !this.missing && (!this.holdUntilReady || this.revealed); }
+
+  /** A part's model will not load and there is nothing of the unit to show in its place: the unit layer draws its stand-in. */
+  get missing(): boolean { return this.parts.some((p) => p.failed !== null) && this.parts.every((p) => p.root === null); }
+
+  /** A part has its picture (or has none to have): it stops counting as failed. */
+  private settled(p: PartRt): void {
+    if (p.failed === null) return;
+    p.failed = null;
+    if (this.parts.every((o) => o.failed === null)) artRecovered(this);
+  }
 
   private clear(p: PartRt): void {
     if (p.held?.old) disposePicture(p.held.old);
@@ -980,7 +996,7 @@ export class SkinInstance {
     try {
       const state = (shown.kind === 'state' ? p.def.states[shown.index] : p.def.transitions[shown.index]) as VisualStateV1 | VisualTransitionV1;
       // none, unsupported and the special draws (laser, stream, ...) have no model of their own to show here
-      if ((p.def.renderer !== 'model' && p.def.renderer !== 'tree') || state.model === null) { this.clear(p); p.left = null; p.enteredKey = key; return; }
+      if ((p.def.renderer !== 'model' && p.def.renderer !== 'tree') || state.model === null) { this.clear(p); p.left = null; p.enteredKey = key; this.settled(p); return; }
       if (!(await this.template.unit.pack.has(state.model))) throw new Error(`model not in pack: ${state.model}`);
       const container = await this.template.container(state.model, this.teamHex);
       if (this.disposed) return;
@@ -1048,6 +1064,7 @@ export class SkinInstance {
       this.dress?.(p.materials);
       this.tryAttach(p);
       await this.startClip(p, state, key);
+      this.settled(p);
       if (p.left !== null && p.root !== null && !this.disposed) {
         // it stopped: its legs go from where the walk left them to rest, but for what the new state's own clip moves
         p.settle = new LegSettle(p.root, p.nodes, p.left, new Set(p.clip === null ? [] : targetsOf(p.clip)));
@@ -1055,12 +1072,14 @@ export class SkinInstance {
       }
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
-      this.errors.push(message);
-      this.clear(p);
+      if (p.failed === null) this.errors.push(message);
+      // the failure may be a connection that dropped: ask again after a pause. Until then the picture drawn before stays, or the unit's plain stand-in
+      // (`drawn`), and the page says art is missing (artFailures.ts)
+      const tries = (p.failed?.tries ?? 0) + 1;
+      p.failed = { tries, at: performance.now() + (MODEL_RETRY_MS[tries - 1] ?? MODEL_RETRY_MS[MODEL_RETRY_MS.length - 1] as number) };
+      if (p.enteredKey === key) { this.clear(p); p.enteredKey = ''; } // it failed half built
       p.left = null;
-      p.enteredKey = key; // do not retry every frame
-      p.root = createPlaceholder(this.template.scene, p.def.key, message.slice(0, 40));
-      p.root.parent = this.root;
+      if (!this.disposed) artFailed(this);
     } finally {
       p.pending = false;
       // a later picture that can be drawn at once (the usual case) replaces the old one now, not a frame on
@@ -1488,6 +1507,7 @@ export class SkinInstance {
 
   dispose(): void {
     this.disposed = true;
+    artRecovered(this);
     for (const p of this.parts) this.clear(p);
     this.root.dispose(false, true);
   }

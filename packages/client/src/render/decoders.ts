@@ -12,6 +12,7 @@
 import { KhronosTextureContainer2, MeshoptCompression, Tools } from '@babylonjs/core';
 import { ForeignOriginError, isSameOrigin, pageOrigin } from '../content/origin';
 import { DECODER_FILES, KTX2_DECODER_FILES, MESHOPT_DECODER_FILE } from './decoderFiles';
+import { installDecoderLoaders } from './decoderNet';
 
 export { DECODER_FILES, KTX2_DECODER_FILES, MESHOPT_DECODER_FILE };
 
@@ -64,6 +65,7 @@ export function configureDecoders(options: ConfigureOptions = {}): DecoderUrls {
     if (!isSameOrigin(url, origin)) throw new ForeignOriginError(url, origin);
     return url;
   };
+  installDecoderLoaders(urls.ktx2, urls.meshopt);
   configured = urls;
   return urls;
 }

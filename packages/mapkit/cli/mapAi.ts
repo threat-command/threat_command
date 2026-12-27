@@ -40,14 +40,21 @@ export interface AiMatchReport {
     structuresInInner: number; peakStructuresInInner: number;
     /** Samples of this player's attacking units between the two outer perimeters: how many were within 120 units of an approach path (by role), and how many were elsewhere. */
     attackerSamples: number; onPath: { center: number; flank: number; backdoor: number }; offPath: number;
+    /** Attacking ground units that rose `CLIMB` or more (they took a ramp up), and those of them that then came down as far again (they went over a top). Sampled every 5 s. */
+    climbed: number; crossed: number;
     /** Game second the first of this player's units stood inside an enemy's OuterPerimeter, or null. */
     reachedEnemyOuterAt: number | null; /** The first enemy whose OuterPerimeter it reached. */ reachedEnemy?: number;
   }[];
+  /** Game second one side was left standing, and who; null when the time limit came first. */
+  finishedAt: number | null; winners: number[];
   stuck: number;
   /** What stood still: the owner, the template and where. */
   stuckUnits: { owner: number; template: string; at: [number, number]; second: number; /** A wall, cliff or water cell within 25 units: the map may be the cause. */ nearTerrain: boolean; /** The objects within 40 units (kind-less ids): a jam of units, or a structure or prop in the way. */ neighbours: string[] }[];
   gate: { ok: boolean; failures: string[] };
 }
+
+/** A rise or fall of this much is a change of level (vertical maps stand their levels about 43 apart; a swell of the ground is a few units). */
+const CLIMB = 30;
 
 const dist = (a: Vec2, b: Vec2): number => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 function nearSegments(p: Vec2, pts: readonly Vec2[], within: number): boolean {
@@ -104,16 +111,20 @@ export function runAiMatch(c: CompiledMap, opts: AiMatchOptions = {}): AiMatchRe
   const area = (name: string): readonly (readonly [number, number])[] => c.map.areas.find((a) => a.name === name)?.points ?? [];
   const rep = ids.map((p) => ({
     player: p, structuresBuilt: 0, unitsBuilt: 0, moneyEarned: 0, structuresLost: 0, unitsLost: 0, structuresInInner: 0, peakStructuresInInner: 0,
-    attackerSamples: 0, onPath: { center: 0, flank: 0, backdoor: 0 }, offPath: 0, reachedEnemyOuterAt: null as number | null,
+    attackerSamples: 0, onPath: { center: 0, flank: 0, backdoor: 0 }, offPath: 0, climbed: 0, crossed: 0, reachedEnemyOuterAt: null as number | null,
   }));
   const lastPos = new Map<number, { x: number; y: number; since: number }>();
   const stuckIds = new Set<number>();
+  // per unit: the lowest height since it was made, then, once it has climbed, the highest since
+  const heights = new Map<number, { low: number; high: number | null; crossed: boolean }>();
   const stuckUnits: AiMatchReport['stuckUnits'] = [];
   const probe = createPathProbe(map);
   const nearTerrain = (p: Vec2): boolean => [[0, 0], [25, 0], [-25, 0], [0, 25], [0, -25], [18, 18], [-18, 18], [18, -18], [-18, -18]].some(([dx, dy]) => !probe.isClear(p.x + (dx as number), p.y + (dy as number)));
   const ticks = minutes * 60 * 30;
+  let finishedAt: number | null = null;
   for (let t = 1; t <= ticks; t++) {
     const r = world.step();
+    if (finishedAt === null && world.victory.winners() !== null) finishedAt = Math.round(t / 30);
     stats.ingest(r.events as readonly SimEvent[]);
     if (t % 150 !== 0) continue;
     for (const r2 of rep) r2.peakStructuresInInner = Math.max(r2.peakStructuresInInner, world.objects().filter((o) => o.owner === r2.player && o.template.kinds.includes('structure') && !hasStatus(o.status, 'destroyed') && pointInPolygon(o.pos, area(`InnerPerimeter${r2.player}`))).length);
@@ -133,6 +144,12 @@ export function runAiMatch(c: CompiledMap, opts: AiMatchOptions = {}): AiMatchRe
       if (moving && prev !== undefined && dist(prev, pos) < 1 && t - prev.since >= 1800 && !stuckIds.has(o.id)) { stuckIds.add(o.id); stuckUnits.push({ owner: o.owner, template: o.template.id, at: [Math.round(pos.x), Math.round(pos.y)], second: Math.round(t / 30), nearTerrain: nearTerrain(pos), neighbours: world.objects().filter((q) => q.id !== o.id && !hasStatus(q.status, 'destroyed') && dist(q.pos, pos) < 40).map((q) => `${q.template.id.replace('u2050.', '')}${q.owner === o.owner ? '' : `@${q.owner}`}`) }); }
       if (prev === undefined || dist(prev, pos) >= 1 || !moving) lastPos.set(o.id, { x: pos.x, y: pos.y, since: t });
       if (!kinds.includes('canAttack')) continue;
+      if (!kinds.includes('aircraft') && !kinds.includes('harvester')) {
+        const z = o.pos.z;
+        const h = heights.get(o.id) ?? heights.set(o.id, { low: z, high: null, crossed: false }).get(o.id)!;
+        if (h.high === null) { h.low = Math.min(h.low, z); if (z - h.low >= CLIMB) { h.high = z; me.climbed++; } }
+        else { h.high = Math.max(h.high, z); if (!h.crossed && h.high - z >= CLIMB) { h.crossed = true; me.crossed++; } }
+      }
       // an attacker on its way: outside both outer perimeters (inside the enemy's it has arrived and is fighting, inside its own it is at home)
       if (pointInPolygon(pos, area(`OuterPerimeter${o.owner}`)) || enemies.some((e) => pointInPolygon(pos, area(`OuterPerimeter${e}`)))) continue;
       me.attackerSamples++;
@@ -166,7 +183,7 @@ export function runAiMatch(c: CompiledMap, opts: AiMatchOptions = {}): AiMatchRe
   // a unit jammed among its own base's buildings is the AI's traffic; one that stands still beside a cliff or water is the map's
   const mapStuck = stuckUnits.filter((u) => u.nearTerrain);
   if (mapStuck.length > 0) failures.push(`${mapStuck.length} units stood still for 60 s with a move order beside terrain: ${mapStuck.map((u) => `${u.template}@${u.at.join(',')}`).join(' ')}`);
-  return { map: c.id, logicHash: c.logicHash, minutes, seed, players: rep, stuck: stuckIds.size, stuckUnits, gate: { ok: failures.length === 0, failures } };
+  return { map: c.id, logicHash: c.logicHash, minutes, seed, players: rep, finishedAt, winners: [...(world.victory.winners() ?? [])], stuck: stuckIds.size, stuckUnits, gate: { ok: failures.length === 0, failures } };
 }
 
 /** The game a map is written for (`meta.game`: `fixture` or `u2050`) against the one `--game` plays. A fixture map holds `fx.*` templates, so under `--game 2050` it has no supply and a false gate failure; refuse it by name. Null when they match. */

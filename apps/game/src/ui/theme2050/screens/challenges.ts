@@ -22,7 +22,7 @@ export class ChallengesScreen {
 
   /**
    * The list's keys, heard on the document: a click on a blank part of the sheet leaves the focus on the page's body, where a listener on the sheet never hears them.
-   * Escape closes the list. Tab is also a game key (the last alert), which the App takes even on a menu: it stops here, and the browser walks the cards with it.
+   * Escape closes the list. Tab is also a game key in a match (the last alert): it stops here, and the browser walks the cards with it.
    */
   private readonly onKey = (e: KeyboardEvent): void => {
     if (this.el.hidden) return;

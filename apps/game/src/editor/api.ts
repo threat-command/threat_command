@@ -3,7 +3,7 @@
 // `OverlayMode` and `EditorViewStyle`, and `docs/formats/map-editor.md`.
 
 import type { EntityRef, MapAnalysis, SymmetryMode, ToolId, ToolOptions } from '@threat-command/mapkit';
-import type { MapGenSettingsV0 } from '@threat-command/packs';
+import type { MapGenSettingsV0, MapSeasonV0 } from '@threat-command/packs';
 import type { OverlayMode } from '@threat-command/client/editor/overlayColors';
 import type { EditorViewStyle } from '@threat-command/client/editor/viewStyle';
 
@@ -59,6 +59,8 @@ export interface MapPreview {
   /** Starts and supply sites in pixels (x right, y down). */
   starts: [number, number][];
   supplies: [number, number][];
+  /** The season the map is drawn in; absent: summer. */
+  season?: MapSeasonV0;
 }
 
 export interface TextureView {
@@ -81,6 +83,8 @@ export interface EditorState {
   author: string;
   description: string;
   biome: string;
+  /** The season the map is drawn in (`meta.season`; summer when it has none). */
+  season: MapSeasonV0;
   timeOfDay: string;
   weather: string;
   sizeClass: string;

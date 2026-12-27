@@ -158,9 +158,10 @@ describe('the save service', () => {
       expect(line).not.toContain('Try again');
       expect(menu.pop()).toBe(line);
     }
+    // with no mod on, the update comes first: most players have never used one
     mod = null;
     expect(await s.load(e.id)).toBe(false);
-    expect(said.pop()).toContain('No mod is on now. In Options, Mod Units');
+    expect(said.pop()).toContain('The save could not be loaded. The game has been updated since you saved, so this save cannot be continued.');
   });
 
   it('a load that fails puts the running game back where it was', async () => {

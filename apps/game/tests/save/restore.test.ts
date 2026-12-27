@@ -144,8 +144,9 @@ describe('a save and its load in the sim host', () => {
     x.h.handle({ t: 'init', setup, restore: { ...planOf(state), contentHash: 'ffffffff' } });
     const err = x.posted.find((p): p is Extract<FromSim, { t: 'error' }> => p.t === 'error');
     expect(err?.message).toMatch(/different game content \(content hash ffffffff; this build has [0-9a-f]+\)/);
-    // and the player is told it is the mods or the content, not to try again
-    expect(adviceFor(new Error(err?.message))).toContain('different mods or game content');
+    // and the player is told the game was updated (or, with a mod on, that it may be the mods), not to try again
+    expect(adviceFor(new Error(err?.message))).toContain('The game has been updated since you saved');
+    expect(adviceFor(new Error(err?.message), 'Cheap Masons')).toContain('different mods or game content');
     expect(x.h.isRestoring).toBe(false);
   });
 

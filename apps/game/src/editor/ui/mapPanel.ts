@@ -9,6 +9,8 @@ import type { TagTone } from './dom';
 import { icon } from './icons';
 import type { IconName } from './icons';
 import { SIZES, sizeLabel } from './library';
+import { SEASONS_2050 } from '../../ui/theme2050/maps';
+import type { MapSeasonV0 } from '@threat-command/packs';
 
 /** The analyser's messages start in lower case; a list shows them as sentences. */
 const sentence = (t: string): string => (t === '' ? t : t.charAt(0).toUpperCase() + t.slice(1));
@@ -29,6 +31,7 @@ export class MapPanel {
   private readonly checkHead: HTMLElement;
   private readonly heads = new Map<string, HTMLElement>();
   private timeSeg: { set(v: string): void } | null = null;
+  private seasonSeg: { set(v: MapSeasonV0): void } | null = null;
 
   constructor(private readonly ctx: UiContext) {
     this.checkHead = h('span', { class: 'ed-sec__count' });
@@ -59,6 +62,7 @@ export class MapPanel {
     this.sections.when('starts', JSON.stringify(s.players), () => this.renderStarts(s));
     this.sections.when('map', JSON.stringify([s.title, s.author, s.description, s.cells, s.sizeClass, s.logicHash, s.persisted, s.storeLabel, s.storeWritable, s.generated, s.mapId]), () => this.renderMap(s));
     this.timeSeg?.set(s.timeOfDay);
+    this.seasonSeg?.set(s.season);
   }
 
   private renderCheck(s: EditorState): void {
@@ -134,6 +138,11 @@ export class MapPanel {
       if (!r.ok) this.ctx.toast(r.message, 'error');
     } });
     this.timeSeg = time;
+    const season = segmented({ name: 'season', label: 'Season', value: s.season, options: SEASONS_2050.map((o) => ({ ...o })), compact: true, attr: 'data-act', onChange: (v) => {
+      const r = this.ctx.api.command({ op: 'meta.set', args: { season: v } });
+      if (!r.ok) this.ctx.toast(r.message, 'error');
+    } });
+    this.seasonSeg = season;
     const sizeNow = SIZES.find((x) => x.cells === s.cells[0] && x.cells === s.cells[1]);
     const resize = button({ kind: 'default', size: 'sm', label: sizeNow === undefined ? `${s.cells[0]} × ${s.cells[1]} cells` : sizeLabel(sizeNow.id), icon: 'chevronDown', iconEnd: true, act: 'resize-menu', attrs: { 'aria-haspopup': 'menu' }, onClick: (e) => {
       showMenu(e.currentTarget as HTMLElement, SIZES.map((z) => ({
@@ -149,6 +158,7 @@ export class MapPanel {
     this.mapBody.replaceChildren(
       text('title', 'Name', s.title), text('author', 'Author', s.author), text('description', 'Description', s.description, true),
       h('div', { class: 'ed-field' }, h('div', { class: 'ed-field__label', text: 'Time of day' }), time.el),
+      h('div', { class: 'ed-field' }, h('div', { class: 'ed-field__label', text: 'Season' }), season.el, h('p', { class: 'ed-hint', text: 'Only how the map looks: the ground, trees, water and light. Test play shows all of it.' })),
       h('div', { class: 'ed-field' }, h('div', { class: 'ed-field__label', text: 'Size' }), resize, h('p', { class: 'ed-hint', text: 'Resizing keeps the middle of the map. Undo brings the old size back.' })),
       facts,
       h('div', { class: 'ed-actions' }, button({ kind: 'default', size: 'sm', label: 'Regenerate AI data', icon: 'ai', act: 'regen-ai', title: 'Rebuild the AI paths and areas from the lanes; hand-made ones are kept', onClick: () => {

@@ -3,6 +3,7 @@
 import type { TimeOfDayV0 } from './maps';
 import type { MapSrcDecalV0 } from './mapDecals';
 import type { MapSrcDecorV0 } from './mapDecor';
+import type { MapSeasonV0 } from './mapSeason';
 
 export type PtV0 = [number, number];
 
@@ -30,6 +31,8 @@ export interface MapSrcMetaV0 {
   biome: string;
   timeOfDay: TimeOfDayV0;
   weather: 'normal' | 'snowy';
+  /** The season the map is drawn in (`MAP_SEASONS`); absent: summer. Look only: never in `logicHash`, in `lookHash` only when it is not summer. */
+  season?: MapSeasonV0;
   lineage: { generator: MapGeneratorLineageV0 | null; from: { id: string; logicHash: string } | null };
 }
 
@@ -95,6 +98,8 @@ export interface MapGenSettingsV0 {
   layout?: 'auto' | 'star' | 'ring' | 'fronts' | 'valley' | 'corridors' | 'scatter';
   /** Generator 1.9.0: `standard` places the four capturable structures (the palette's `objectives`); `none` leaves them out. Earlier versions ignore it. Default `standard`. */
   objectives?: 'none' | 'standard';
+  /** The season the map is drawn in, written to `meta.season` (absent or `summer`: not written). Look only: the same seed and settings make the same map in every season, whatever the version. */
+  season?: MapSeasonV0;
 }
 
 /** A body shape as the ruleset holds it (`geometry` of a rules object): the half extents of a box, or the radius of a cylinder or sphere. */

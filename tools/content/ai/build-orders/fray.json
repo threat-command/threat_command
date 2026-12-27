@@ -96,7 +96,7 @@
       "sciences": [["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_StripCrews", "Card_Wreckers_R4_RollingYard", "Card_Wreckers_R5_ScrapDetonation"], ["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_HeapArmour", "Card_Wreckers_R4_SalvageRights", "Card_Wreckers_R5_ScrapDetonation"], ["Card_Wreckers_R2_Heap", "Card_Wreckers_R3_GhostArmy", "Card_Wreckers_R4_WeldedPlating", "Card_Wreckers_R5_ScrapDetonation"]]
     },
     "ghost-cell": {
-      "note": "The Turtle (ambush): Standard's army without the Sling and the Magpie the general gives up. The Mirages (a rank 2 card, bought first in every set) and a Jack stay home with the Camps' free Snare Posts, so the Jack's Override takes the machine that comes in and the Turncoat card (rank 5, every set) turns the hurt column; the army leaves as one mass, once it holds one stolen unit (measured in F14), or at the fallback time. Mirage Project and the Turncoat pass are the doctrine's (F10).",
+      "note": "The Turtle (ambush): Standard's army without the Sling and the Magpie the general gives up. The Mirages (a rank 2 card, bought first in every set) and a Jack stay home with the Camps' free Snare Posts, so the Jack's Override takes the machine that comes in and the Turncoat card (rank 5, every set) turns the hurt column; the army leaves as a small mass (1,500; waiting for 8,000 lost too often), at once when it holds one stolen unit (F14), or at the fallback time. Mirage Project and the Turncoat pass are the doctrine's (F10).",
       "removeTeams": ["Wave Scrap", "Wave Scrap Spindle", "Wave Slinger", "Wave Slinger ND"],
       "notBought": [
         { "science": "Card_GhostCell_R4_WideMirage", "reason": "every set takes Seasoned Crews at rank 4: Veteran vehicles are the Turtle's edge against the Null Directive, whose Spindles and Mandates out-trade plain Rattlers (the Sling that would answer them is the one thing the general gives up)" },
@@ -110,7 +110,7 @@
         { "name": "Mirage Line", "units": [{ "slug": "mirage", "min": 2, "max": 2 }], "priority": 9, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "requiresScience": "Unit_Mirage", "unlessEnemy": { "slug": "core", "atLeast": 1 }, "stayHome": true, "recruitable": false, "lossBudget": 4 },
         { "name": "Jack Guard", "units": [{ "slug": "jack", "min": 1, "max": 1 }], "priority": 7, "maxInstances": 1, "wave": "any", "requires": "chop-shop", "stayHome": true, "recruitable": false, "afterEscalation": 6, "lossBudget": 3 }
       ],
-      "mass": { "value": 8000, "enemyPercent": 110, "fallbackAfter": 60, "stolenAtLeast": 1 },
+      "mass": { "value": 1500, "fallbackAfter": 60, "stolenAtLeast": 1 },
       "sciences": [["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_BoltOn", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"], ["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_QuickHands", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"], ["Card_GhostCell_R2_Mirage", "Card_GhostCell_R3_SnareWeb", "Card_GhostCell_R4_GhostCellSeasonedCrews", "Card_GhostCell_R5_Turncoat"]]
     },
     "sky-rats": {

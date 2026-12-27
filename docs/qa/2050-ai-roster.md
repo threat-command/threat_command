@@ -131,7 +131,7 @@ engine 52, existing 153, planned 3.
 | component:upgrade.armorSet | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 13 |
 | component:upgrade.baseShield | used today: the plan researches Base Stealth at the main building from the first minute (buildObjectUpgrade); rules that would name an object inside an enemy shield skip it (aiplayer/world.ts shieldHides), and units go in by attack-move or hunt, where their own look opens a hole | 5 |
 | component:upgrade.commandSet | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 30 |
-| component:upgrade.maxHealth | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 121 |
+| component:upgrade.maxHealth | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 120 |
 | component:upgrade.modelCondition | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 11 |
 | component:upgrade.powerPlant | planned E4: power planned ahead of the draw | 2 |
 | component:upgrade.radar | used today: worth of the owned objects it changes, against its cost (doctrine/purchases.ts) | 5 |
@@ -459,7 +459,7 @@ Rows in the table that no 2050 item uses (kept for mods and step 4): component:a
 | Upgrade_GeneralColossus | upgrade.commandSet (existing), upgrade.maxHealth (existing), upgrade:gate (existing) |
 | Upgrade_GeneralFirestorm | upgrade.commandSet (existing), upgrade.maxHealth (existing), upgrade.weaponSet (existing), upgrade:gate (existing) |
 | Upgrade_GeneralGhostCell | upgrade.commandSet (existing), upgrade.modelCondition (existing), upgrade:gate (existing) |
-| Upgrade_GeneralGrid | upgrade.armorSet (existing), upgrade.commandSet (existing), upgrade.maxHealth (existing), upgrade:gate (existing) |
+| Upgrade_GeneralGrid | upgrade.armorSet (existing), upgrade.commandSet (existing), upgrade:gate (existing) |
 | Upgrade_GeneralHardlight | upgrade.commandSet (existing), upgrade.modelCondition (existing), upgrade.weaponSet (existing), upgrade:gate (existing) |
 | Upgrade_GeneralHost | upgrade.commandSet (existing), upgrade.maxHealth (existing), upgrade:gate (existing) |
 | Upgrade_GeneralIronclad | upgrade.commandSet (existing), upgrade.maxHealth (existing), upgrade.modelCondition (existing), upgrade.speed (engine), upgrade:gate (existing) |

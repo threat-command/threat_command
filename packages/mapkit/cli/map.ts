@@ -2,7 +2,7 @@
 //
 //   generate --seed N [--players 2..8] [--size S|M|L|XL] [--symmetry auto|rotate|mirror-x|mirror-y|mirror-diag|mirror-xy|none] [--wild] [--teams "1,3;2,4"]
 //            [--relief 0..100] [--plateaus 0..3] [--cliffs 0..100] [--water none|lakes|river|coast] [--water-amount N] [--roads none|some|many] [--resources low|standard|high]
-//            [--expansions 0..4] [--tech none|some|many] [--density N] [--lanes 2|3] [--base-exits 1..3] [--layout auto|star|ring|fronts|valley|corridors|scatter] [--settings FILE] [--biome ID] [--palette fixture]
+//            [--expansions 0..4] [--tech none|some|many] [--density N] [--lanes 2|3] [--base-exits 1..3] [--layout auto|star|ring|fronts|valley|corridors|scatter] [--season summer|autumn|winter] [--settings FILE] [--biome ID] [--palette fixture]
 //            [--generator-version 1.4.0] [--id ID] [--title T] [--author A] [--out DIR] [--report]                         write a source folder (default: print its logicHash); exit 1 if no attempt passed
 //   variety  [--count 50] [--sizes M,L,XL] [--players 2,4,6] [--versions 1.2.0,1.3.0]            how alike the generated maps look: the share that are the 1.2.0 star, and how far apart they are
 //   lookbook [--out docs/qa/lookbook] [--versions 1.7.0,1.8.0] [--recipe id[,id]]     the fixed seed set of the maps plan, each version drawn and measured, with an HTML page (docs/qa/lookbook.md)
@@ -103,6 +103,7 @@ function settingsOf(a: Args, pal: MapPaletteV0): MapGenSettingsV0 {
   set('relief', num(a, 'relief')); set('plateaus', num(a, 'plateaus')); set('cliffs', num(a, 'cliffs'));
   set('water', str(a, 'water')); set('waterAmount', num(a, 'water-amount')); set('roads', str(a, 'roads')); set('resources', str(a, 'resources'));
   set('expansions', num(a, 'expansions')); set('tech', str(a, 'tech')); set('density', num(a, 'density')); set('lanes', num(a, 'lanes')); set('baseExits', num(a, 'base-exits')); set('layout', str(a, 'layout'));
+  set('season', str(a, 'season'));
   if (a.opt.has('teams')) set('teams', (a.opt.get('teams') as string).split(';').map((t) => t.split(',').map(Number)));
   set('biome', str(a, 'biome') ?? (base.biome === undefined ? pal.biomes[0] : undefined));
   const v = validateMapGenSettings(base);

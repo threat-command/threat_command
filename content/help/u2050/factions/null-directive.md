@@ -60,7 +60,6 @@ Your power is my power. It wins by turning your lights off.
 
 How it leans:
 
-- Infantry and vehicles: health -10%
 - Taps take {{rules:upgrades/u2050.Upgrade_GeneralGrid/playerEffects/factors/tap.take|factor}}
 - The Blackout lasts {{rules:upgrades/u2050.Upgrade_GeneralGrid/playerEffects/factors/blackout.duration|factor}}
 
@@ -190,8 +189,6 @@ Small spider bot with one red eye. Fast and quiet; walks into the Core to join a
 
 **Promotion cards:** Hardened Chassis, Hardened Frames
 
-**Changed by general:** Grid
-
 **Strong against:** None (unarmed) · **Weak against:** Everything · **Counter:** Any combat unit; kill Mites in the open before they reach the Core
 
 ### Assembler {{art:u2050.Assembler}}
@@ -205,8 +202,6 @@ Tracked work machine that cuts, drills and welds every Null Directive structure 
 
 **Promotion cards:** Hardened Chassis
 
-**Changed by general:** Grid
-
 **Strong against:** None (unarmed) · **Weak against:** Everything · **Counter:** Any combat unit
 
 ### Tote {{art:u2050.Tote}}
@@ -219,8 +214,6 @@ Six-legged carrier that hauls supplies from the fields to the Intake.
 - Draws power
 
 **Promotion cards:** Hardened Chassis
-
-**Changed by general:** Grid
 
 **Strong against:** None (unarmed) · **Weak against:** Everything · **Counter:** Raids on the supply route
 
@@ -236,8 +229,6 @@ Armoured humanoid machine with a rifle. The bulk of every Null Directive army: c
 - Draws power
 
 **Promotion cards:** Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons
-
-**Changed by general:** Grid
 
 **Strong against:** Infantry · **Weak against:** Vehicles, area damage · **Counter:** Tanks, area weapons, power hacks
 
@@ -257,8 +248,6 @@ Lean, rusted humanoid machine with saw-blade arms. The cheapest and fastest unit
 
 **Promotion cards:** Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons
 
-**Changed by general:** Grid
-
 **Strong against:** Infantry, light vehicles · **Weak against:** Heavy vehicles, buildings, anything with range · **Counter:** Ranged units, vehicles, garrisons
 
 ### Packet {{art:u2050.Packet}}
@@ -274,8 +263,6 @@ Small humanoid machine the size of a Ripper, with one rocket on its back that re
 
 **Promotion cards:** Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons, Packet Volley
 
-**Changed by general:** Grid
-
 **Strong against:** Aircraft · **Weak against:** Infantry, vehicles · **Counter:** Ground units
 
 ### Audit {{art:u2050.Audit}}
@@ -290,8 +277,6 @@ Slim machine on four long legs with a rotating lens ring where a head would be. 
 - Draws power
 
 **Promotion cards:** Hardened Chassis, Hardened Frames
-
-**Changed by general:** Grid
 
 **Strong against:** Stealthed units (reveals them) · **Weak against:** Everything · **Counter:** Any combat unit; kill Audits first to blind the army
 
@@ -309,8 +294,6 @@ Tall, thin skeletal machine with a long rifle, reverse-jointed legs and a narrow
 
 **Promotion cards:** Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons
 
-**Changed by general:** Grid
-
 **Strong against:** Infantry in standard mode; light vehicles and structures take more damage in High-Draw · **Weak against:** Anything that reaches it · **Counter:** Fast units, vehicles, artillery
 
 ### Phalanx {{art:u2050.Phalanx}}
@@ -326,8 +309,6 @@ Heavy humanoid machine with a riot shield and a hammer. Stands in front of the a
 - Draws power
 
 **Promotion cards:** Escort Protocol, Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons
-
-**Changed by general:** Grid
 
 **Strong against:** Rifle fire, vehicles (hammer) · **Weak against:** Area damage, flanking · **Counter:** Artillery, flame, attacks from the side
 
@@ -346,8 +327,6 @@ Heavy machine with a drill arm that bores into buildings. Ignores units. Built o
 
 **Promotion cards:** Hardened Chassis, Hardened Frames, Long Optics, Overclocked Weapons
 
-**Changed by general:** Grid
-
 **Strong against:** Structures · **Weak against:** Everything that shoots it · **Counter:** Any combat unit
 
 ### Mandate {{art:u2050.Mandate}}
@@ -365,7 +344,7 @@ Large walking mech with shoulder salvo racks and a rotary gun. The heavy core of
 
 **Promotion cards:** Hardened Chassis, Heavy Frames, Heavy Rounds, Long Optics, Overclocked Weapons
 
-**Changed by general:** Colossus, Grid
+**Changed by general:** Colossus
 
 **Strong against:** Vehicles, aircraft, infantry · **Weak against:** Area damage, power cuts · **Counter:** Tanks in numbers, artillery, hacks
 
@@ -380,7 +359,7 @@ Slow legged machine with a heavy mortar tube on its back. It walks up to a base,
 
 **Promotion cards:** Hardened Chassis, Heavy Frames, Heavy Rounds, Long Optics, Overclocked Weapons, Siege Optics
 
-**Changed by general:** Colossus, Grid
+**Changed by general:** Colossus
 
 **Strong against:** Structures and bases, from outside their reach · **Weak against:** Anything inside 150 of it, anything that reaches it · **Counter:** Fast units that close in, Mandates
 
@@ -413,8 +392,6 @@ A building-sized walker with one heavy gun, far tougher than a Writ. It walks in
 
 **Promotion cards:** Hardened Chassis, Heavy Frames, Heavy Rounds, Long Optics, Overclocked Weapons
 
-**Changed by general:** Grid
-
 **Strong against:** Holding a line, vehicles and structures at close range · **Weak against:** Aircraft, fast units that stay out of its reach · **Counter:** Aircraft, raiders
 
 ### Batch {{art:u2050.Batch}}
@@ -430,7 +407,7 @@ A walking print bay that makes Stalkers and Rippers in the field, so a wave is r
 
 **Promotion cards:** Batch Lines, Hardened Chassis
 
-**Changed by general:** Colossus, Grid
+**Changed by general:** Colossus
 
 **Strong against:** Keeping a push fed at the front · **Weak against:** Everything: it has no weapon · **Counter:** Raiders, anything that reaches it
 

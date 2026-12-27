@@ -1,6 +1,7 @@
 // Validator of `gen.map-src/0` (docs/formats/map-src.md). Hand-written (no table): every fault names the path of the field it is in.
 // Checks the document alone; the rasters are checked by @threat-command/mapkit's `validateSource`, which also uses this.
 import type { MapSrcV0, PtV0 } from './mapSrc';
+import { MAP_SEASONS } from './mapSeason';
 import type { ValidationIssue, ValidationResult } from './validate';
 import { MAP_DECAL_KINDS, MAX_MAP_DECALS, MAX_STRIP_POINTS } from './mapDecals';
 import { MAP_DECOR_TEMPLATES, MAX_DECOR_SCALE, MAX_MAP_DECOR, MAX_OBJECT_SCALE, MIN_DECOR_SCALE, MIN_OBJECT_SCALE } from './mapDecor';
@@ -78,6 +79,7 @@ export function validateMapSrc(v: unknown, ctx: MapSrcContext = {}): ValidationR
     if (!['S', 'M', 'L', 'XL', 'custom'].includes(meta.sizeClass as string)) err('meta.sizeClass', 'not S, M, L, XL or custom');
     if (!['morning', 'afternoon', 'evening', 'night'].includes(meta.timeOfDay as string)) err('meta.timeOfDay', 'not a time of day');
     if (!['normal', 'snowy'].includes(meta.weather as string)) err('meta.weather', 'not normal or snowy');
+    if (meta.season !== undefined && !(MAP_SEASONS as readonly unknown[]).includes(meta.season)) err('meta.season', `not ${MAP_SEASONS.join(', ')}`);
     if (!isObj(meta.lineage)) err('meta.lineage', 'missing');
   }
 

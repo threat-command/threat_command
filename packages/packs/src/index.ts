@@ -6,6 +6,8 @@ export type * from './maps';
 export type * from './mapSrc';
 export * from './mapDecals';
 export * from './mapDecor';
+export * from './mapSeason';
+export * from './seasonFlat';
 export { validateMapSrc, polygonSelfIntersects } from './validateMapSrc';
 export type * from './ui';
 export type * from './audio';

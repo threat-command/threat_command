@@ -1,7 +1,7 @@
 // Where the 2050 setup's maps come from (WP-4F): the committed core maps (content/maps/core), the player's own maps (the map editor's library), and maps generated from settings.
 // Every one is compiled in the map worker with the 2050 palette, so a map made in the editor (which still places the fixture palette's objects, MAP-Q8) gets the 2050 ruleset's
 // supply docks: `repalette` swaps each object a palette role names for the 2050 palette's object of the same role before the compile.
-import type { MapPaletteV0, MapGenSettingsV0 } from '@threat-command/packs';
+import type { MapPaletteV0, MapGenSettingsV0, MapSeasonV0 } from '@threat-command/packs';
 import type { GeneratedMapResult } from '../../maps/protocol';
 import type { GenerateForm } from '../../editor/ui/generate';
 import type { MapPick } from './setupModel';
@@ -16,6 +16,14 @@ export const BIOME_2050 = 'u2050.temperate';
 export const BIOMES_2050: readonly string[] = [BIOME_2050, 'u2050.arid'];
 /** A form's biome as a generated 2050 map takes it: one of `BIOMES_2050`, else the default (a remembered form from before a biome existed). */
 export const biome2050Of = (id: string | null | undefined): string => (id !== null && id !== undefined && BIOMES_2050.includes(id) ? id : BIOME_2050);
+
+/** The seasons a 2050 map can be drawn in, as the setup and the map editor offer them: the default first. A season is only a look. */
+export const SEASONS_2050: readonly { value: MapSeasonV0; label: string; title: string }[] = [
+  { value: 'summer', label: 'Summer', title: 'The country as it is: green leaves and grass' },
+  { value: 'autumn', label: 'Autumn', title: 'Red and gold trees, fallen leaves, dry grass and a low sun' },
+  { value: 'winter', label: 'Winter', title: 'Snow on the ground and the roofs, bare trees, ice along the water. Units move as they always do' },
+];
+export const seasonLabel = (season: MapSeasonV0): string => (SEASONS_2050.find((s) => s.value === season) as { label: string }).label;
 
 /** Object ids by role of a palette: supply main and expansion, then tech in order. */
 function roles(p: MapPaletteV0): Map<string, string> {

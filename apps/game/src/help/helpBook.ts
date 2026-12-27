@@ -47,7 +47,7 @@ function shippedRules(): Promise<RulesLookup> {
     const files: Record<string, { entries: { id: string }[] }> = {};
     await Promise.all(Object.entries(rulesFiles).map(async ([path, load]) => { files[path] = await load(); }));
     return withVictoryRules(rulesLookup(files));
-  })();
+  })().catch((e: unknown) => { rules = null; throw e; }); // a connection that dropped: the next call asks again
   return rules;
 }
 
@@ -60,7 +60,7 @@ export const defaultKeyLabels = (): KeyLabels => keymapLabels(defaultKeymap('205
  */
 export function helpBook(keys?: KeyLabels): Promise<HelpBook> {
   if (keys !== undefined) return shippedRules().then((r) => new HelpBook(helpSources(), { rules: r, keys }));
-  book ??= shippedRules().then((r) => { const b = new HelpBook(helpSources(), { rules: r, keys: defaultKeyLabels() }); ready = b; return b; });
+  book ??= shippedRules().then((r) => { const b = new HelpBook(helpSources(), { rules: r, keys: defaultKeyLabels() }); ready = b; return b; }, (e: unknown) => { book = null; throw e; });
   return book;
 }
 

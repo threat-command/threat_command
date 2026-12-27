@@ -57,39 +57,53 @@ export interface Opening { ticks: number; difficulty: Difficulty; seed: number; 
 /** The `SkirmishSetup.prelude` of an opening (the seed is the game's, not the prelude's). */
 export const preludeOf = (o: Opening): { ticks: number; difficulty: Difficulty; quiet?: boolean } => ({ ticks: o.ticks, difficulty: o.difficulty, ...(o.quiet === true ? { quiet: true } : {}) });
 
-/** One fast-forward that ended before its tick (the person's side was defeated, or the game decided). */
-export interface Wipe { seed: number; ticks: number; at: number }
+/** One fast-forward that could not be handed over: it ended before its tick (the person's side was defeated, or the game decided), or `unarmed`, it reached the tick with no armed unit on that side. */
+export interface Wipe { seed: number; ticks: number; at: number; unarmed?: boolean }
 
 /** Seeds tried at the chosen stage before the stage is shortened. */
 export const SEED_TRIES = 3;
+/** Openings turned down for handing over no army before one is taken as it is. */
+export const UNARMED_TRIES = 3;
 /** The shortest opening worth handing over. */
 export const MIN_OPENING_TICKS = 3 * TICKS_PER_MINUTE;
 
 /**
- * The next opening to try after `wipes` (every earlier attempt, in order), or null when none is worth trying. The first attempts keep the stage and change the seed; after `SEED_TRIES` of
- * them the stage is shortened to 70 % of the furthest any got, on that attempt's own seed (the game is the same up to that tick, so it cannot be wiped before it), rounded down to
- * 30 game-seconds. `earlier` says the stage was shortened.
+ * The next opening to try after `wipes` (every earlier attempt, in order), or null when none is worth trying. The first attempts keep the stage and change the seed; after `SEED_TRIES`
+ * defeats the stage is shortened to 70 % of the furthest any got, on that attempt's own seed (the game is the same up to that tick, so it cannot be wiped before it), rounded down to
+ * 30 game-seconds. `earlier` says the stage was shortened. An attempt turned down as unarmed takes the next seed and does not count as a defeat (the stage was not too long for the side).
  */
 export function nextOpening(first: Opening, wipes: readonly Wipe[]): { opening: Opening; earlier: boolean } | null {
-  if (wipes.length < SEED_TRIES) return { opening: { ...first, seed: first.seed + wipes.length }, earlier: false };
-  if (wipes.length > SEED_TRIES) return null;
-  const furthest = wipes.reduce((a, b) => (b.at > a.at ? b : a));
+  const defeats = wipes.filter((w) => w.unarmed !== true);
+  if (defeats.length < SEED_TRIES) return { opening: { ...first, seed: first.seed + wipes.length }, earlier: false };
+  if (defeats.length > SEED_TRIES) return null;
+  const furthest = defeats.reduce((a, b) => (b.at > a.at ? b : a));
   const ticks = Math.floor((furthest.at * 0.7) / 900) * 900;
   if (ticks < MIN_OPENING_TICKS) return null;
   return { opening: { ...first, seed: furthest.seed, ticks }, earlier: true };
 }
 
+/**
+ * Whether the next attempt is still turned down when it hands over no army (`RestorePlan.needArmy`). Bounded, so a setup where no side has an army by then still starts; never at the
+ * shortened stage, the last thing there is to try.
+ */
+export const needsArmy = (wipes: readonly Wipe[]): boolean => {
+  const unarmed = wipes.filter((w) => w.unarmed === true).length;
+  return unarmed < UNARMED_TRIES && wipes.length - unarmed < SEED_TRIES;
+};
+
 /** What the page tells the person when the opening had to be played again or shortened. Empty when it went first time. */
 export function openingNote(first: Opening, final: Opening, wipes: readonly Wipe[]): string {
   if (wipes.length === 0) return '';
-  const w = wipes.map((x) => clockOf(x.at)).join(', ');
+  const defeats = wipes.filter((x) => x.unarmed !== true);
+  if (defeats.length === 0) return `Your side had no armed units at ${clockOf(first.ticks)} in the simulated opening; the game was simulated again from another seed.`;
+  const w = defeats.map((x) => clockOf(x.at)).join(', ');
   if (final.ticks < first.ticks) return `Your side was defeated at ${w} in the simulated opening, so the game starts at ${clockOf(final.ticks)} instead of ${clockOf(first.ticks)}.`;
   return `Your side was defeated at ${w} in the simulated opening; the game was simulated again from another seed.`;
 }
 
 /** The restore plan of a new game's fast-forward to `ticks` (nothing to verify, nothing to feed). */
-export function freshPlan(ticks: number): RestorePlan {
-  return { tick: ticks, log: [], pending: [], checkpoints: [], hash: '', controllersHash: '', contentHash: '', fresh: true };
+export function freshPlan(ticks: number, needArmy = false): RestorePlan {
+  return { tick: ticks, log: [], pending: [], checkpoints: [], hash: '', controllersHash: '', contentHash: '', fresh: true, ...(needArmy ? { needArmy } : {}) };
 }
 
 /** The progress message of the fast-forward, tick counts as the load screen's model reads them back (`Playing the opening 8100/21600`). */
